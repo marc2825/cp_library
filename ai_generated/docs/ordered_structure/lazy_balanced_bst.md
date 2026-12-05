@@ -38,4 +38,4 @@ composition(f,g)はgの後にf。mappingはモノイド準同型、反転と可�
 
 `python3 verify/run_b_1_6.py`（`--sanitize` 対応）で単独／重複include、debug/releaseの比較検証、上の使用例を確認します。検証範囲の詳細は[追加分の一覧](../b_1_6/README.md)。オンライン提出・ACは未確認です。
 
-[操作できる図解](../../visualizations/b_1_6/index.html#lazy_balanced_bst) / [カテゴリ索引](README.md) / [参考資料と設計判断](../b_1_6/references.md#ordered) / [図解の簡略化](../../visualizations/b_1_6/README.md)
+[操作できる図解](../../visualizations/ordered_structure/index.html#lazy_balanced_bst) / [カテゴリ索引](README.md) / [参考資料と設計判断](../b_1_6/references.md#ordered) / [図解の簡略化](../../visualizations/b_1_6/README.md)

@@ -5,7 +5,7 @@ documentation_of: //ordered_structure/persistent_order_statistics.hpp
 
 # Persistent Order Statistics
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#persistent-kth) / [実装](../../ordered_structure/persistent_order_statistics.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/ordered_structure/index.html#persistent_order_statistics) / [実装](../../ordered_structure/persistent_order_statistics.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

@@ -7,7 +7,7 @@ documentation_of: //ordered_structure/partially_retroactive_priority_queue.hpp
 
 事前登録した時刻上で、過去のinsert/delete-min操作を追加・削除し、現在の最小値と要素数を問い合わせます。履歴全体の再生は行いません。現在に残る挿入を重み0、既に消えた挿入を+1、delete-minを-1とし、prefix和0のbridgeを既存LazySegtreeで探索します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#partially_retroactive_priority_queue)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#partially_retroactive_priority_queue)
 
 ## API・使用条件
 

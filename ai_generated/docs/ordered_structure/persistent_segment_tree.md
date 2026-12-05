@@ -5,7 +5,7 @@ documentation_of: //ordered_structure/persistent_segment_tree.hpp
 
 # Persistent Segment Tree
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#persistent) / [実装](../../ordered_structure/persistent_segment_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/ordered_structure/index.html#persistent_segment_tree) / [実装](../../ordered_structure/persistent_segment_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

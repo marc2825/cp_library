@@ -134,8 +134,9 @@
       for (let i = 0; i < n; i++) place(i, 0);
       const levels = Math.max(...depth) + 1;
       width = Math.max(320, leaves * slotWidth + 20);
-      height = levels * (68 + below) + 8 + top;
-      positions = Array.from({length: n}, (_, v) => ({x: 10 + (slot[v] + 0.5) * slotWidth, y: 26 + top + depth[v] * (68 + below)}));
+      // 頂点の上にも文があるときは段の間を広げ、辺はその文の上で止める
+      height = levels * (68 + below + top) + 8;
+      positions = Array.from({length: n}, (_, v) => ({x: 10 + (slot[v] + 0.5) * slotWidth, y: 26 + top + depth[v] * (68 + below + top)}));
     } else if (undirected) {
       const radius = n < 2 ? 0 : Math.max(80, n * 17), widest = Math.max(...widths, 44);
       width = Math.max(320, 2 * radius + widest + 40); height = 2 * radius + 56 + top + (sublabels ? 16 : 0);
@@ -182,12 +183,12 @@
         if (labelText !== null) box.append(svg("text", {class: `edge-label${hot.has(id) ? " now" : ""}`, x: lx, y: ly, "text-anchor": "middle"}, labelText));
         return;
       }
-      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, end = b.y - 20 - (tree ? top : 0);
       const offset = tree ? 0 : (id % 3 - 1) * 14 + 15, cx = (a.x + b.x) / 2 - dy / len * offset, cy = (a.y + b.y) / 2 + dx / len * offset;
-      box.append(svg("path", {class: `edge${classes}`, d: `M ${a.x} ${a.y + 18 + below} Q ${cx} ${cy} ${b.x} ${b.y - 20}`, "marker-end": tree ? null : "url(#arrow)"}));
+      box.append(svg("path", {class: `edge${classes}`, d: `M ${a.x} ${a.y + 18 + below} Q ${cx} ${cy} ${b.x} ${end}`, "marker-end": tree ? null : "url(#arrow)"}));
       if (labelText === null) return;
       // 木では親の下に辺が集まるので、数は子の側（6 割の位置）に置く
-      const lx = tree ? a.x + (b.x - a.x) * 0.6 : cx, ly = tree ? a.y + 18 + below + (b.y - 20 - a.y - 18 - below) * 0.6 + 4 : cy - 4;
+      const lx = tree ? a.x + (b.x - a.x) * 0.6 : cx, ly = tree ? a.y + 18 + below + (end - a.y - 18 - below) * 0.6 + 4 : cy - 4;
       box.append(svg("text", {class: `edge-label${hot.has(id) ? " now" : ""}`, x: lx, y: ly, "text-anchor": "middle"}, labelText));
     });
     const active = new Set(activeVertices || []);

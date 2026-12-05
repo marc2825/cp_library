@@ -55,7 +55,7 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 | Disjoint Sparse Table | [hpp](../../static_query/disjoint_sparse_table.hpp) | [説明](disjoint_sparse_table.md) | [操作](../../visualizations/static_query/index.html#disjoint_sparse_table) |
 | Binary Trie | [hpp](../../static_query/binary_trie.hpp) | [説明](binary_trie.md) | [操作](../../visualizations/static_query/index.html#binary_trie) |
 | Fast Set / Predecessor Set | [hpp](../../static_query/fast_set.hpp) | [説明](fast_set.md) | [操作](../../visualizations/static_query/index.html#fast_set) |
-| Ordered Setの共通入口 | [hpp](../../static_query/ordered_set.hpp) | [説明](ordered_set.md) | [操作](../../visualizations/a_priority/index.html#ordered_set) |
+| Ordered Setの共通入口 | [hpp](../../static_query/ordered_set.hpp) | [説明](ordered_set.md) | [操作](../../visualizations/ordered_structure/index.html#ordered_set) |
 
 今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 

@@ -46,4 +46,4 @@ Library Checker Double-Ended Priority Queue。10万のランダム両端操作�
 
 [共通の検証入口・対応範囲](../data_structure_extensions/README.md) / [一次資料と設計判断](../data_structure_extensions/references.md)。オンライン AC は未確認です。
 
-[操作できる図解](../../visualizations/data_structure_extensions/index.html#double_ended_priority_queue) / [図解の範囲](../../visualizations/data_structure_extensions/README.md) / [動く例](../../examples/ordered_structure/double_ended_priority_queue.cpp) / [カテゴリ索引](README.md)
+[操作できる図解](../../visualizations/ordered_structure/index.html#double_ended_priority_queue) / [図解の範囲](../../visualizations/data_structure_extensions/README.md) / [動く例](../../examples/ordered_structure/double_ended_priority_queue.cpp) / [カテゴリ索引](README.md)

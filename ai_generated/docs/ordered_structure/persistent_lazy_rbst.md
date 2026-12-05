@@ -7,7 +7,7 @@ documentation_of: //ordered_structure/persistent_lazy_rbst.hpp
 
 動的列の挿入・削除・反転・monoid作用を、経路コピーで完全永続化します。通常のオブジェクトコピーから過去のどの版でも更新を分岐できます。forward/backward積と遅延作用を不変ノードで共有し、サイズ比を用いたRBSTで結合します。D-23はこの実装の恒等作用版です。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#persistent_lazy_rbst)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#persistent_lazy_rbst)
 
 ## API・使用条件
 

@@ -7,7 +7,7 @@ documentation_of: //ordered_structure/dynamic_bit_vector.hpp
 
 要仕様化だったD-29を「挿入・削除可能なrank/selectビット列」と定義しました。implicit treapに部分木長と1の数を持たせ、0/1それぞれのprefix頻度とk番目の位置を探索します。動的Wavelet Matrixから共有します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#dynamic_bit_vector)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#dynamic_bit_vector)
 
 ## API・使用条件
 

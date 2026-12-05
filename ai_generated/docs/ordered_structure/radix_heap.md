@@ -38,4 +38,4 @@ key幅Wに対しpush O(1)、pop/topは償却O(W)、領域O(要素数+W)。 演�
 
 `python3 verify/run_b_1_6.py`（`--sanitize` 対応）で単独／重複include、debug/releaseの比較検証、上の使用例を確認します。検証範囲の詳細は[追加分の一覧](../b_1_6/README.md)。オンライン提出・ACは未確認です。
 
-[操作できる図解](../../visualizations/b_1_6/index.html#radix_heap) / [カテゴリ索引](README.md) / [参考資料と設計判断](../b_1_6/references.md#ordered) / [図解の簡略化](../../visualizations/b_1_6/README.md)
+[操作できる図解](../../visualizations/ordered_structure/index.html#radix_heap) / [カテゴリ索引](README.md) / [参考資料と設計判断](../b_1_6/references.md#ordered) / [図解の簡略化](../../visualizations/b_1_6/README.md)

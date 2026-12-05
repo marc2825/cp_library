@@ -7,7 +7,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 一覧では分野別の目次、検索（日本語・英名・略称。ひらがな・全角も可）、A–Z 索引から各図解へ移動できます。`index.html?q=segtree` のように検索語を付けて開くこともできます。
 - 図解の「解説」「仕様・使い方」リンクは、Markdown を変換した [html/](../html/README.html) のページを開きます。元の `.md` は GitHub や VS Code で読むためのものです。
 - 一覧は [entries.json](entries.json) から生成します。図解を追加・変更したら `entries.json` を編集し、`make site` で一覧と `html/` を再生成、`make check-site` で最新か確認します。新しいページには `<script defer src="../assets/doc-links.js"></script>` を入れてください。
-- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは [Union-Find](union_find/index.html)・[区間クエリ](range_query/index.html)・[静的クエリ](static_query/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
+- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは [Union-Find](union_find/index.html)・[区間クエリ](range_query/index.html)・[静的クエリ](static_query/index.html)・[平衡二分探索木・永続データ構造](ordered_structure/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
 
 ## 更新メモ
 
@@ -17,7 +17,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[31モードの図解](polynomial_extensions/index.html)。`make verify-polynomial-extensions`。
 
-[D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。[3モードの図解](data_structure_extensions/index.html)（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)、Rollback 付随情報は [Union-Find の図解](union_find/index.html#rollback_disjoint_set_union_with_data)、区間MEX・過半数は[静的クエリの図解](static_query/index.html#static_range_mex)へ移しました）。`make verify-data-structure-extensions`。
+[D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。[1モードの図解](data_structure_extensions/index.html)（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)、Rollback 付随情報は [Union-Find の図解](union_find/index.html#rollback_disjoint_set_union_with_data)、区間MEX・過半数は[静的クエリの図解](static_query/index.html#static_range_mex)、両端優先度付きキュー・永続 Leftist Heap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html#double_ended_priority_queue)へ移しました）。`make verify-data-structure-extensions`。
 
 [D-01：SWAG Deque](../docs/static_query/swag_deque.md)を追加しました。両端push/popと順序を保つ全体積。[半分ずつの再構築を追う図解](static_query/index.html#swag_deque)。`make verify-static-query`。
 
@@ -46,11 +46,11 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [すべての解説を開く](index.html)
 
-[3.1〜3.6 B：22モード](b_1_6/index.html) / [モデルの範囲と簡略化](b_1_6/README.md) / [公開API・使用例・検証](../docs/b_1_6/README.md)。整数・分数探索、静的クエリ、平衡木・heap、二次元更新を入力から追えます。セグメント木系の7件（Sparse・Rollback・Persistent Lazy・Sortable・Range Tree・Fractional Cascading・2D Dual）は[区間クエリの図解](range_query/index.html)へ、DSU の5件（Offline Dynamic Connectivity・Parallel・動的・加算・Incremental Bridge）は [Union-Find の図解](union_find/index.html)へ、Wavelet 系・Trie・Bitset などの8件（重み付き Wavelet Matrix・Wavelet Tree・永続 Binary Trie・Priority Sum・Dynamic Bitset・Succinct Bit Vector・Linear RMQ・Sqrt Tree）は[静的クエリの図解](static_query/index.html)へ移しました。
+[3.1〜3.6 B：13モード](b_1_6/index.html) / [モデルの範囲と簡略化](b_1_6/README.md) / [公開API・使用例・検証](../docs/b_1_6/README.md)。整数・分数探索、静的クエリ、二次元更新を入力から追えます。セグメント木系の7件（Sparse・Rollback・Persistent Lazy・Sortable・Range Tree・Fractional Cascading・2D Dual）は[区間クエリの図解](range_query/index.html)へ、DSU の5件（Offline Dynamic Connectivity・Parallel・動的・加算・Incremental Bridge）は [Union-Find の図解](union_find/index.html)へ、Wavelet 系・Trie・Bitset などの8件（重み付き Wavelet Matrix・Wavelet Tree・永続 Binary Trie・Priority Sum・Dynamic Bitset・Succinct Bit Vector・Linear RMQ・Sqrt Tree）は[静的クエリの図解](static_query/index.html)へ、平衡木・heap の9件（Splay Tree・赤黒木・重み平衡木・Lazy Balanced BST・永続平衡 BST・Skew Heap・Leftist Heap・Radix Heap・削除できる優先度付きキュー）は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
-[高度なアルゴリズムの追加：18モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。時間区間木・更新付きMo・永続木・Treap・Virtual Tree・DSU on Tree・動的木・Li Chao・Monge最適化・64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU は [Union-Find の図解](union_find/index.html#rollback)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ移しました。
+[高度なアルゴリズムの追加：15モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。時間区間木・更新付きMo・Virtual Tree・DSU on Tree・動的木・Li Chao・Monge最適化・64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU は [Union-Find の図解](union_find/index.html#rollback)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -96,16 +96,17 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 基本の 6 件（Sparse Table・単調スタック・単調キュー・スライド窓・SWAG・SWAG Deque）は `static_query/model.js`、残りの 16 件は `static_query/variants_model.js` で計算し、C++ と同じ手順・返り値で動かします。`static_query_model_test.js` と `static_query_variants_model_test.js` が素朴な実装と比べ、区間 mex・過半数・最頻値・LIS は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。16 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します。語の幅（C++ は 64 bit）やブロック幅など、図のために変えたところは各図解の「図で省略していること」に書いています。
 
-## 3.5 標準コンテナ・座標圧縮・順位管理
+## 3.5 平衡二分探索木・永続データ構造（30 件）
 
-- [set](ordered_structure/index.html#set) — 重複しない集合と前後検索。
-- [multiset](ordered_structure/index.html#multiset) — 1 個の削除と全削除。
-- [map](ordered_structure/index.html#map) — try_emplace、insert_or_assign、find、operator[]。
-- [座標圧縮](ordered_structure/index.html#compression) — ソート・同値の集約・境界位置。
-- [圧縮＋BIT](ordered_structure/index.html#statistics) — 頻度、累積順位、k 番目と前後検索。
-- [API・usage・計算量・問題例](../docs/ordered_structure/README.md)。
+[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html) / [仕様・使用例・計算量・問題例](../docs/ordered_structure/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 4 番目のページです。
 
-初期要素・登録候補・昇降順を変更し、更新・削除・検索・再生・履歴の分岐を試せます。初期 map の値はキー×10 にしています。標準コンテナの図は論理的な並びと比較の概念であり、実装依存の木の形状を再現していません。数値の図解では安全な JavaScript 整数を使い、C++ の個数上限とは別に入力を制限します。
+- 標準コンテナと座標：[set](ordered_structure/index.html#set)、[multiset](ordered_structure/index.html#multiset)、[map](ordered_structure/index.html#map)、[座標圧縮](ordered_structure/index.html#compression)、[圧縮＋BIT の順位管理](ordered_structure/index.html#statistics)
+- 順位つきの平衡二分探索木：[Treap](ordered_structure/index.html#treap)、RBST、Ordered Set、[Splay Tree](ordered_structure/index.html#splay_tree)、[赤黒木](ordered_structure/index.html#red_black_tree)、重み平衡木
+- 列を扱う木：[Implicit Treap](ordered_structure/index.html#implicit_treap)、Lazy Reversible Treap、Lazy Balanced BST、RBST Segment Tree（D-23）、永続 Lazy RBST（D-32）、[Finger Tree（D-30）](ordered_structure/index.html#finger_tree)、動的 bit 列（D-29）
+- 永続データ構造：[永続 Stack](ordered_structure/index.html#persistent_stack)、永続 Queue、[永続セグメント木](ordered_structure/index.html#persistent_segment_tree)、永続 k 番目、永続平衡 BST
+- ヒープ・優先度付きキュー：[Leftist Heap](ordered_structure/index.html#leftist_heap)、Skew Heap、永続 Leftist Heap（D-06）、[Radix Heap](ordered_structure/index.html#radix_heap)、削除できる優先度付きキュー、両端優先度付きキュー（D-02）、[部分的に遡及可能な優先度付きキュー（D-31）](ordered_structure/index.html#partially_retroactive_priority_queue)
+
+標準コンテナの 5 件は `ordered_structure/model.js`、残りの 25 件は `ordered_structure/variants_model.js` で計算します。木の形は C++ と同じ乱数（splitmix64）と同じ手順で作るので、優先度・赤黒の色・遅延の印・永続の共有まで C++ と節点ごとに一致します。`ordered_structure_model_test.js` と `ordered_structure_variants_model_test.js` が素朴な実装と比べ、RBST セグ木・永続 Lazy RBST・Finger Tree・動的 bit 列・Retroactive PQ・両端優先度付きキュー・永続 Leftist Heap は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。25 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します（advanced の `#persistent`・`#persistent-kth`・`#treap` は `#persistent_segment_tree`・`#persistent_order_statistics`・`#implicit_treap` へ）。標準コンテナの図は論理的な並びと比較の概念で、実装依存の木の形は再現していません。図のために入力の大きさを絞ったところは各図解の「図で省略していること」に書いています。
 
 ## 3.6 オフラインクエリ・二次元データ構造
 
@@ -363,6 +364,7 @@ node verify/visualizations/static_query_model_test.js
 node verify/visualizations/static_query_variants_model_test.js
 node verify/visualizations/static_query_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/ordered_structure_model_test.js
+node verify/visualizations/ordered_structure_variants_model_test.js
 node verify/visualizations/ordered_structure_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/offline_query_model_test.js
 node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chromium
@@ -456,7 +458,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.1〜3.6 A項目の補完
 
-[18モードを操作](a_priority/index.html)（Dynamic Segtree・Dynamic Lazy・Add/Assign/Affine・二次元 Fenwick／Segtree は[区間クエリの図解](range_query/index.html)へ、Union-Find の6件は [Union-Find の図解](union_find/index.html)へ、Disjoint Sparse Table・Binary Trie・Fast Set は[静的クエリの図解](static_query/index.html)へ移しました） / [図の範囲・実装との差](a_priority/README.md) / [API・検証](../docs/a_priority/README.md)。モデル検証は `node verify/visualizations/a_priority_model_test.js`、ブラウザ検証は `node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium`。
+[12モードを操作](a_priority/index.html)（Dynamic Segtree・Dynamic Lazy・Add/Assign/Affine・二次元 Fenwick／Segtree は[区間クエリの図解](range_query/index.html)へ、Union-Find の6件は [Union-Find の図解](union_find/index.html)へ、Disjoint Sparse Table・Binary Trie・Fast Set は[静的クエリの図解](static_query/index.html)へ、Treap・RBST・Ordered Set・Lazy Reversible Treap・永続 Stack・永続 Queue は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました） / [図の範囲・実装との差](a_priority/README.md) / [API・検証](../docs/a_priority/README.md)。モデル検証は `node verify/visualizations/a_priority_model_test.js`、ブラウザ検証は `node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium`。
 
 ## 3.7〜3.11 A項目の補完
 
@@ -478,7 +480,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 [3.12〜3.15 B全30モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。
 
-- [D-20〜D-33の7モード](data_structure_advanced/index.html)：RBST、Inversions、動的bit列、Finger Tree、Retroactive PQ、永続lazy、多次元box。Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ、非可換DSU・動的連結は [Union-Find の図解](union_find/index.html)へ、区間最頻値・区間 LIS は[静的クエリの図解](static_query/index.html#static_range_mode)へ移しました。
+- [D-20〜D-33の2モード](data_structure_advanced/index.html)：Inversions、多次元box。RBST セグ木・動的 bit 列・Finger Tree・Retroactive PQ・永続 lazy RBST は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ、非可換DSU・動的連結は [Union-Find の図解](union_find/index.html)へ、区間最頻値・区間 LIS は[静的クエリの図解](static_query/index.html#static_range_mode)へ移しました。
 
 ## 木の追加項目 T全7項目
 

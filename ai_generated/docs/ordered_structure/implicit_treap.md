@@ -5,7 +5,7 @@ documentation_of: //ordered_structure/implicit_treap.hpp
 
 # Implicit Treap
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#treap) / [実装](../../ordered_structure/implicit_treap.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/ordered_structure/index.html#implicit_treap) / [実装](../../ordered_structure/implicit_treap.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
