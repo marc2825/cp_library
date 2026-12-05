@@ -1,4 +1,5 @@
 #include "common.hpp"
+#include <chrono>
 #include "graph_flow/cost_scaling_b_flow.hpp"
 #include "graph_flow/min_cost_b_flow.hpp"
 #include "graph_flow/general_weighted_matching.hpp"
@@ -89,10 +90,14 @@ int main() {
     throws<std::invalid_argument>([]{CostScalingBFlow<> f(-1);});
     {   // 20万頂点の鎖：可行流の探索が再帰せず（以前は10万頂点でスタックが溢れた）、
         // SSP の双対の復元が SSP のポテンシャルから始まる（0 からだと辺の順によっては V 回の走査になった）。
+        // 双対は 0 から始めても正しく求まるので、走査回数の退行は時間でしか検出できない。
+        // 現在の実装は -O2・libstdc++ デバッグモード・ASan のいずれでも 0.2 秒以内、0 から始める実装は -O2 で約 54 秒。
         const int n=200000; CostScalingBFlow<> scaling(n); MinCostBFlow<> ssp(n);
         scaling.set_balance(0,1); scaling.set_balance(n-1,-1); ssp.set_balance(0,1); ssp.set_balance(n-1,-1);
         for(int i=0;i+1<n;++i) { scaling.add_edge(i,i+1,0,1,0); ssp.add_edge(i,i+1,0,1,1); }
-        auto a=scaling.solve(); auto b=ssp.solve();
+        auto a=scaling.solve();
+        const auto started=std::chrono::steady_clock::now(); auto b=ssp.solve();
+        CHECK(std::chrono::steady_clock::now()-started<std::chrono::seconds(5));
         CHECK(a && a->cost==0 && a->flow.back()==1); CHECK(b && b->cost==n-1 && b->flow.front()==1);
         for(int i=0;i+1<n;++i) CHECK(OptimizationWide(1)+b->potential[i]-b->potential[i+1]<=0);
     }

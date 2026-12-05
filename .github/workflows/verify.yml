@@ -30,30 +30,27 @@ jobs:
       - run: make verify-development-runtime
       - run: make verify-development-records
       - run: make verify-provenance
-      - run: node verify/visualizations/linear_algebra_extensions_model_test.js
-      - run: node verify/visualizations/string_extensions_model_test.js
-      - run: node verify/visualizations/geometry_extensions_model_test.js
-      - run: node verify/visualizations/search_parsing_extensions_model_test.js
-      - run: node verify/visualizations/optimization_extensions_model_test.js
-      - run: node verify/visualizations/numerical_analysis_model_test.js
-      - run: node verify/visualizations/polynomial_extensions_model_test.js
-      - run: node verify/visualizations/development_model_test.js
-      - run: node verify/visualizations/development_runtime_model_test.js
-      - run: node verify/visualizations/utility_search_model_test.js
-      - run: node verify/visualizations/static_query_model_test.js
-      - run: node verify/visualizations/data_structure_extensions_model_test.js
-      - run: node verify/visualizations/data_structure_advanced_model_test.js
-      - run: node verify/visualizations/tree_extensions_model_test.js
-      - run: node verify/visualizations/graph_extensions_model_test.js
-      - run: node verify/visualizations/graph_advanced_model_test.js
-      - run: node verify/visualizations/dp_extensions_model_test.js
-      - run: node verify/visualizations/combinatorics_extensions_model_test.js
-      - run: node verify/visualizations/number_theory_extensions_model_test.js
+      # Every visualization model test (verify/visualizations/*_model_test.js).
+      - run: make verify-visualizations
+      # html/ and visualizations/index.html are generated from Markdown and entries.json; fail if they are stale.
+      - run: python3 -m pip install markdown-it-py==3.0.0
+      - run: make check-site
       - run: python3 verify/run_graph_tree.py
       # Under the libstdc++ debug profile its structures test takes minutes instead of 0.3 s, so it runs here.
       - run: python3 verify/run_advanced.py
       # Under the libstdc++ debug profile this runner took 609 s locally instead of 46 s, so it runs here.
       - run: python3 verify/run_dp_optimization.py
+  # Every visualization page in a real browser (verify/visualizations/*browser_test.mjs).
+  # Runs next to the other jobs; about 8 minutes when run one test at a time.
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: make verify-visualizations-browser CHROMIUM="$(command -v google-chrome)"
   # The stdlib-debug runner suite is split across machines; shards are balanced by
   # measured CI time and list the longest runners first. Each shard also runs its
   # runners concurrently (--jobs 0) because every runner is single-threaded.

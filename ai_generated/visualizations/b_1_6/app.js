@@ -25,10 +25,12 @@ function render(){
   });
   positions.forEach((p,i)=>{const active=g.activeVertices?.includes(i),color=g.colors?.[i];svg('circle',{cx:p.x,cy:p.y,r:24,fill:color??(active?'#f0cfb5':'#eaf3ed'),stroke:color??(active?'#bd6935':'#719889')});svg('text',{x:p.x,y:p.y+4,'font-size':11,'text-anchor':'middle',fill:color?'#fff':'#203332'},g.labels?.[i]??String(i));});
  }else{
-  const rows=f.grid,cols=Math.max(1,...rows.map(row=>row.length)),longest=Math.max(1,...rows.flat().map(v=>String(v).length)),cellWidth=Math.max(55,Math.min(135,longest*6+12)),width=cols*cellWidth+70,height=Math.max(105,rows.length*42+60);$('diagram').setAttribute('viewBox',`0 0 ${width} ${height}`);
+  const rows=f.grid;
+  if(!rows.length){$('diagram').setAttribute('viewBox','0 0 760 48');svg('text',{x:20,y:30,'font-size':13,fill:'#61736f'},'この手順で表示する表はありません。結果と説明は上と下の欄で確認できます。');}
+  else{const cols=Math.max(1,...rows.map(row=>row.length)),longest=Math.max(1,...rows.flat().map(v=>String(v).length)),cellWidth=Math.max(55,Math.min(135,longest*6+12)),width=cols*cellWidth+70,height=Math.max(105,rows.length*42+60);$('diagram').setAttribute('viewBox',`0 0 ${width} ${height}`);
   for(let j=0;j<cols;j++)svg('text',{x:43+cellWidth/2+j*cellWidth,y:20,'font-size':12,'text-anchor':'middle',fill:'#61736f'},j);
   rows.forEach((row,i)=>{svg('text',{x:18,y:53+i*42,'font-size':12,fill:'#61736f'},i);row.forEach((value,j)=>{const active=f.active.some(([r,c])=>r===i&&c===j);svg('rect',{x:43+j*cellWidth,y:31+i*42,width:cellWidth-5,height:33,rx:5,fill:active?'#f0cfb5':'#eaf3ed',stroke:active?'#bd6935':'#a1b3a5'});svg('text',{x:43+(cellWidth-5)/2+j*cellWidth,y:52+i*42,'font-size':String(value).length>10?9:11,'text-anchor':'middle',fill:'#203332'},String(value));});});
-  if(!rows.length)svg('text',{x:20,y:60,'font-size':13,fill:'#61736f'},'結果と説明は上と下の欄で確認できます。');
+  }
  }
  $('first').disabled=$('previous').disabled=index===0;$('finish').disabled=$('next').disabled=index===frames.length-1;$('play').disabled=frames.length<=1;
 }

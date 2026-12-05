@@ -100,20 +100,22 @@
     },
     {
       "id": "legacy-iwiwi-radix-heap",
-      "kind": "historical",
+      "kind": "adapted",
       "sources": [
         "https://raw.githubusercontent.com/iwiwi/radix-heap/f54eba0a19782c67a9779c28263a7ce680995eda/radix_heap.h"
       ],
-      "imported_revision": null,
-      "revision_note": "取り込み時のcommitは既存記録に残っていない。reviewed_upstreamは今回確認した版であり、取り込み版を示さない。",
+      "imported_revision": "f54eba0a19782c67a9779c28263a7ce680995eda",
+      "revision_note": "取り込み時の記録はないが、本体が上流で radix_heap.h を最後に変更した f54eba0 の版と一致する（2026-12-06 に確認）。",
       "license": {
-        "id": "NOASSERTION",
-        "evidence": "https://github.com/iwiwi/radix-heap"
+        "id": "MIT",
+        "evidence": "https://github.com/iwiwi/radix-heap/blob/f54eba0a19782c67a9779c28263a7ce680995eda/README.md#licence",
+        "file": "verification/licenses/iwiwi-radix-heap-MIT.txt",
+        "sha256": "bf2cca893c3bac420e4da1e19aed6bf77ded0bcd294a87e96231cfdc379ae60e"
       },
-      "changes": "旧ファイルのby iwiwi表記とnamespace radix_heapを記録。取り込み時の差分とライセンスは未確認。",
-      "reviewed_at": "2026-10-20",
+      "changes": "radix_heap.h の本体をそのまま使い、#include <tuple>、std::size_t・std::uint32_t・std::uint64_t の using 宣言、README への URL コメントを追加。ファイル先頭に出典と MIT 全文を記載。上流の LICENSE ファイルは 2015-04-17 の 66ef5e9 で削除され、以後は README の Licence 節が許諾文。",
+      "reviewed_at": "2026-12-06",
       "local_sha256": {
-        "data_structure/radix_heap_iwiwi.hpp": "48d1c0d18726ab767a9554f0140bca4d63c1c1fb04c1854a72ba19338a450da7"
+        "data_structure/radix_heap_iwiwi.hpp": "64b41acf769fdc96e72bf6ddb0f713347560b2fee8413dd047371104f023a28e"
       },
       "reviewed_upstream": {
         "commit": "f54eba0a19782c67a9779c28263a7ce680995eda",

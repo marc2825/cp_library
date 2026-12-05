@@ -105,65 +105,20 @@ verify-site-browser:
 verify-union-find:
 	python3 verify/run_union_find.py
 
-.PHONY: verify-visualizations
+# 図解の model test（Node.js 22 以降）と browser test（加えて Chromium か Chrome）をすべて実行する。
+# 例：make verify-visualizations-browser CHROMIUM=/path/to/chromium
+VISUALIZATION_MODEL_TESTS := $(sort $(wildcard verify/visualizations/*_model_test.js))
+VISUALIZATION_BROWSER_TESTS := $(sort $(wildcard verify/visualizations/*browser_test.mjs))
+
+.PHONY: verify-visualizations verify-visualizations-browser
 verify-visualizations:
-	node verify/visualizations/search_parsing_extensions_model_test.js
-	node verify/visualizations/linear_algebra_extensions_model_test.js
-	node verify/visualizations/string_extensions_model_test.js
-	node verify/visualizations/geometry_extensions_model_test.js
-	node verify/visualizations/optimization_extensions_model_test.js
-	node verify/visualizations/numerical_analysis_model_test.js
-	node verify/visualizations/polynomial_extensions_model_test.js
-	node verify/visualizations/combinatorics_extensions_model_test.js
-	node verify/visualizations/number_theory_extensions_model_test.js
-	node verify/visualizations/dp_extensions_model_test.js
-	node verify/visualizations/tree_extensions_model_test.js
-	node verify/visualizations/graph_extensions_model_test.js
-	node verify/visualizations/graph_advanced_model_test.js
-	node verify/visualizations/data_structure_extensions_model_test.js
-	node verify/visualizations/data_structure_advanced_model_test.js
-	node verify/visualizations/utility_search_model_test.js
-	node verify/visualizations/development_runtime_model_test.js
-	node verify/visualizations/development_model_test.js
-	node verify/visualizations/foundation_tools_model_test.js
-	node verify/visualizations/big_integer_model_test.js
-	node verify/visualizations/foundation_structures_model_test.js
-	node verify/visualizations/foundation_model_test.js
-	node verify/visualizations/b_21_25_model_test.js
-	node verify/visualizations/b_16_20_model_test.js
-	node verify/visualizations/b_12_15_model_test.js
-	node verify/visualizations/b_7_11_model_test.js
-	node verify/visualizations/b_1_6_model_test.js
-	node verify/visualizations/final_a_model_test.js
-	node verify/visualizations/transform_a_model_test.js
-	node verify/visualizations/math_a_model_test.js
-	node verify/visualizations/graph_a_model_test.js
-	node verify/visualizations/a_priority_model_test.js
-	node verify/visualizations/advanced_model_test.js
-	node verify/visualizations/union_find_model_test.js
-	node verify/visualizations/range_query_model_test.js
-	node verify/visualizations/static_query_model_test.js
-	node verify/visualizations/ordered_structure_model_test.js
-	node verify/visualizations/offline_query_model_test.js
-	node verify/visualizations/graph_basic_model_test.js
-	node verify/visualizations/graph_connectivity_model_test.js
-	node verify/visualizations/graph_flow_model_test.js
-	node verify/visualizations/graph_combinatorics_model_test.js
-	node verify/visualizations/tree_model_test.js
-	node verify/visualizations/dp_optimization_model_test.js
-	node verify/visualizations/number_theory_basic_model_test.js
-	node verify/visualizations/number_theory_convolution_model_test.js
-	node verify/visualizations/combinatorics_model_test.js
-	node verify/visualizations/convolution_model_test.js
-	node verify/visualizations/fps_model_test.js
-	node verify/visualizations/linear_recurrence_model_test.js
-	node verify/visualizations/set_function_model_test.js
-	node verify/visualizations/linear_algebra_model_test.js
-	node verify/visualizations/string_algorithm_model_test.js
-	node verify/visualizations/computational_geometry_model_test.js
-	node verify/visualizations/combinatorial_optimization_model_test.js
-	node verify/visualizations/game_theory_model_test.js
-	node verify/visualizations/heuristic_search_model_test.js
+	@failed=; for test in $(VISUALIZATION_MODEL_TESTS); do echo "== $$test"; node "$$test" || failed="$$failed $$test"; done; \
+	if [ -n "$$failed" ]; then echo "failed:$$failed"; exit 1; fi; echo "$(words $(VISUALIZATION_MODEL_TESTS)) model tests passed"
+
+verify-visualizations-browser:
+	@if [ -z "$(CHROMIUM)" ]; then echo "CHROMIUM=/path/to/chromium を指定してください"; exit 2; fi
+	@failed=; for test in $(VISUALIZATION_BROWSER_TESTS); do echo "== $$test"; node "$$test" --browser "$(CHROMIUM)" || failed="$$failed $$test"; done; \
+	if [ -n "$$failed" ]; then echo "failed:$$failed"; exit 1; fi; echo "$(words $(VISUALIZATION_BROWSER_TESTS)) browser tests passed"
 
 .PHONY: verify-range-query
 verify-range-query:

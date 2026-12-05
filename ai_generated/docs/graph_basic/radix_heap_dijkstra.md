@@ -13,6 +13,8 @@ radix_heap_dijkstra(Graph<T>,start=0) -> ShortestPathResult<T>。dist/parent/par
 
 Tはbool以外の64bit以下の整数、全辺非負。有向/無向・自己ループ・多重辺可。最大値は到達不能専用、有限距離と緩和途中は最大値未満。超過overflow_error。既存iwiwi版はGCC/Clangのbit組込みを使用。
 
+内部で使う [`data_structure/radix_heap_iwiwi.hpp`](../../data_structure/radix_heap_iwiwi.hpp)（[iwiwi/radix-heap](https://github.com/iwiwi/radix-heap) の `radix_heap.h`）は CC0 ではなく MIT License に従います。全文はヘッダ先頭にあります。
+
 C++17、namespace cp、0始まり。頂点・辺IDと結果の公開配列は読み取り用です。入力を変えたら再構築/再計算してください。前提条件は呼出し側が守り、添字・符号などはdebug assertで検査します。整数の全中間値は使用型に収まる必要があります。
 
 ## Usage
