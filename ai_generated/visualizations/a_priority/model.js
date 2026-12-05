@@ -78,7 +78,24 @@ function build(mode,input){
     else if(op[0]==='add'){const v=find(p,op[1]);weight[v]+=integer(op[2]);show('寄与を追加');}else if(op[0]==='prod'){outputs.push(weight[find(p,op[1])]);show('成分和を照会',String(outputs.at(-1)));}else throw Error('操作名が不正です');
    }
   }result=mode==='persistent_disjoint_set_union'||mode==='partially_persistent_disjoint_set_union'?{versions,answers:outputs}:mode==='merge_tree'?{parent:history,children}:{parent:p,answers:outputs};
- }else if(['dynamic_segtree','dynamic_lazy_segtree','range_actions'].includes(mode)){
+ }else if(mode==='dynamic_segtree'){
+  // C++ の DynamicSegtree と同じく、set は根から葉への経路だけを作り（区間は中点 l+(r-l)/2 で分ける）、prod はノードを作らない。
+  const n=integer(input.n,0,64),nodes=[],answers=[];let root=-1;
+  const value=k=>(k<0?0:nodes[k].sum);
+  function show(title,note='',active=[]){emit(title,note,['ID','区間','和','左','右'],nodes.map((v,i)=>[i,`[${v.l},${v.r})`,v.sum,v.left,v.right]),{edges:nodes.flatMap((v,i)=>[v.left,v.right].filter(x=>x>=0).map(x=>[i,x])),activeNodes:active});}
+  function make(l,r){const k=nodes.length;nodes.push({l,r,sum:0,left:-1,right:-1});show('ノードを作る',`区間 [${l},${r}) のノード ${k} を新しく作ります。`,[k]);return k;}
+  function set(k,l,r,p,x){
+   const v=nodes[k];
+   if(r-l===1){v.sum=x;show('葉に代入',`a[${l}] = ${x}`,[k]);return;}
+   const m=l+Math.floor((r-l)/2);
+   if(p<m){if(v.left<0)v.left=make(l,m);set(v.left,l,m,p,x);}else{if(v.right<0)v.right=make(m,r);set(v.right,m,r,p,x);}
+   v.sum=value(v.left)+value(v.right);show('和を計算し直す',`ノード ${k} [${l},${r}) の和は ${v.sum}（作っていない子は 0）。`,[k]);
+  }
+  function prod(k,l,r,a,b){if(k<0||b<=l||r<=a)return 0;if(a<=l&&r<=b)return nodes[k].sum;const m=l+Math.floor((r-l)/2);return prod(nodes[k].left,l,m,a,b)+prod(nodes[k].right,m,r,a,b);}
+  show('初期状態',n?'ノードはまだありません。すべての位置を 0（単位元）とみなします。':'要素がありません。');
+  for(const op of ops()){if(op[0]==='set'){integer(op[1],0,n-1);integer(op[2]);if(root<0)root=make(0,n);set(root,0,n,op[1],op[2]);}else if(op[0]==='sum'){range(op[1],op[2],n);answers.push(prod(root,0,n,op[1],op[2]));show('区間和',`[${op[1]},${op[2]}) = ${answers.at(-1)}。ノードは作りません。`);}else throw Error('set・sum を指定してください');}
+  show('操作完了');result={sum:value(root),answers};
+ }else if(['dynamic_lazy_segtree','range_actions'].includes(mode)){
   const n=integer(input.n,0,64),nodes=[],answers=[];function make(l,r){const k=nodes.length;nodes.push({l,r,sum:0,a:1,b:0,left:-1,right:-1});return k;}if(n)make(0,n);
   function show(title,note=''){emit(title,note,['ID','区間','和','遅延a','遅延b','左','右'],nodes.map((v,i)=>[i,`[${v.l},${v.r})`,v.sum,v.a,v.b,v.left,v.right]),{edges:nodes.flatMap((v,i)=>[v.left,v.right].filter(x=>x>=0).map(x=>[i,x]))});}
   function apply(k,a,b){const v=nodes[k];v.sum=a*v.sum+b*(v.r-v.l);v.a=a*v.a;v.b=a*v.b+b;}
@@ -93,7 +110,7 @@ function build(mode,input){
   const lower=(a,x)=>a.filter(v=>v<x).length;function prefix(x,y){let z=0;if(mode==='compressed_fenwick_tree_2d'){for(let i=lower(xs,x);i>0;i-=i&-i)for(let j=lower(ys[i],y);j>0;j-=j&-j)z+=cbits[i][j];}else for(let i=x;i>0;i-=i&-i)for(let j=y;j>0;j-=j&-j)z+=bit[i][j];return z;}
   function rowprod(x,l,r){let z=0;for(l+=wb,r+=wb;l<r;l>>=1,r>>=1){if(l&1)z+=seg[x][l++];if(r&1)z+=seg[x][--r];}return z;}
   show('初期状態');for(const op of ops()){if(op[0]==='add'){const x=integer(op[1],0,h-1),y=integer(op[2],0,w-1),d=integer(op[3]);grid[x][y]+=d;if(mode==='compressed_fenwick_tree_2d'){if(!points.some(p=>p[0]===x&&p[1]===y))throw Error('更新点が未登録です');for(let i=xs.indexOf(x)+1;i<=xs.length;i+=i&-i)for(let j=ys[i].indexOf(y)+1;j<cbits[i].length;j+=j&-j){cbits[i][j]+=d;show('圧縮BITセルを更新',`(${i},${j}) += ${d}`);}}
-   else if(mode==='segtree_2d'){let i=x+hb,j=y+wb;seg[i][j]=grid[x][y];for(let k=j>>1;k;k>>=1)seg[i][k]=seg[i][k*2]+seg[i][k*2+1];for(i>>=1;i;i>>=1){seg[i][j]=seg[i*2][j]+seg[i*2+1][j];for(let k=j>>1;k;k>>=1)seg[i][k]=seg[i][k*2]+seg[i][k*2+1];show('二方向の祖先を再計算',`xノード${i}`);}}
+   else if(mode==='segtree_2d'){let i=x+hb,j=y+wb;seg[i][j]=grid[x][y];for(let k=j>>1;k;k>>=1)seg[i][k]=seg[i][k*2]+seg[i][k*2+1];show('x の葉の行を更新',`xノード${i} の y 方向を根まで再計算`);for(i>>=1;i;i>>=1){seg[i][j]=seg[i*2][j]+seg[i*2+1][j];for(let k=j>>1;k;k>>=1)seg[i][k]=seg[i][k*2]+seg[i][k*2+1];show('二方向の祖先を再計算',`xノード${i}`);}}
    else for(let i=x+1;i<=h;i+=i&-i)for(let j=y+1;j<=w;j+=j&-j){bit[i][j]+=d;show('BITセルを更新',`(${i},${j}) += ${d}`);}}
    else if(op[0]==='sum'){const[l,d,r,u]=op.slice(1);range(l,r,h);range(d,u,w);let z=0;if(mode==='segtree_2d'){for(let a=l+hb,b=r+hb;a<b;a>>=1,b>>=1){if(a&1)z+=rowprod(a++,d,u);if(b&1)z+=rowprod(--b,d,u);}}else z=prefix(r,u)-prefix(l,u)-prefix(r,d)+prefix(l,d);answers.push(z);show('長方形和',`[${l},${r})×[${d},${u}) = ${z}`);}else throw Error('操作名が不正です');}result={grid,answers};
  }else if(mode==='disjoint_sparse_table'){

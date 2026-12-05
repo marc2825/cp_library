@@ -50,15 +50,45 @@ function trace(id,input){
  }else if(id==='rbst_segment_tree'){
    const a=strings(input.values);sequence('初期列',a,'列の順序に沿って非可換積を取ります');const [p,x]=input.insert;integer(p,0,a.length);strings([x]);a.splice(p,0,x);sequence('挿入',a,'位置をsplitして新要素を結合します');const [l,r]=bounds(input.reverse,a.length);a.splice(l,r-l,...a.slice(l,r).reverse());sequence('反転',a,'forward/backwardの集約を交換します');const [ql,qr]=bounds(input.query,a.length);output(a.join(''),a.slice(ql,qr).join(''));integer(input.split,0,a.length);output(a.slice(input.split).concat(a.slice(0,input.split)).join(''));emit('split / concat','左右の列を分けて順序を交換します',['左','右'],[[a.slice(0,input.split).join(''),a.slice(input.split).join('')]]);
  }else if(id==='division_segment_tree_beats'){
-   const a=numericValues(input);a.forEach(x=>integer(x,0));sequence('初期列',a,'min/maxで一様な変換が可能か判定します');for(const [kind,l,r,x]of array(input.ops)){bounds([l,r],a.length);integer(x,kind==='divide'?1:0);requireThat(['divide','add','assign'].includes(kind),'未知の操作');const part=a.slice(l,r),low=Math.min(...part),high=Math.max(...part);const same=kind==='divide'&&Math.floor(low/x)===Math.floor(high/x),delta=kind==='divide'&&Math.floor(low/x)-low===Math.floor(high/x)-high;for(let i=l;i<r;i++)a[i]=kind==='divide'?Math.floor(a[i]/x):kind==='add'?a[i]+x:x;sequence(`${kind} [${l},${r})`,a,kind==='divide'?(same?'商が一様なので代入可能':delta?'減少量が一様なので加算可能':'子区間へ降りて変換します'):'一様なlazy作用');}output(a.reduce((s,x)=>s+x,0),a.length?Math.min(...a):'empty',a.length?Math.max(...a):0);
+   // C++ と同じく中点で分ける木をたどり、完全に含まれる節点ごとに「代入・加算・子へ降りる」を決める。
+   const a=numericValues(input);a.forEach(x=>integer(x,0));const n=a.length;
+   const show=(title,detail,active)=>steps.push({title,detail,columns:[],rows:[],values:a.slice(),active});
+   const fill=(l,r,f)=>{for(let i=l;i<r;i++)a[i]=f(a[i]);};
+   function visit(l,r,ql,qr,x,kind){
+     if(qr<=l||r<=ql)return;
+     if(ql<=l&&r<=qr){
+       if(kind==='assign'){fill(l,r,()=>x);show(`節点 [${l},${r}) に代入 ${x}`,'完全に含まれる節点に、代入の遅延を置きます。',[l,r]);return;}
+       if(kind==='add'){fill(l,r,v=>v+x);show(`節点 [${l},${r}) に加算 ${x}`,'完全に含まれる節点に、加算の遅延を置きます。',[l,r]);return;}
+       const part=a.slice(l,r),low=Math.min(...part),high=Math.max(...part),lowQ=Math.floor(low/x),highQ=Math.floor(high/x);
+       if(r-l===1){a[l]=lowQ;show(`葉 a[${l}]：${low} → ${lowQ}`,`1 要素の節点なので、商 ${lowQ} をそのまま代入します。`,[l,r]);return;}
+       if(lowQ===highQ){fill(l,r,()=>lowQ);show(`節点 [${l},${r})：代入にする`,`最小 ${low} と最大 ${high} を ${x} で割った商がどちらも ${lowQ} なので、${lowQ} の代入にまとめます。`,[l,r]);return;}
+       if(lowQ-low===highQ-high){fill(l,r,v=>v+lowQ-low);show(`節点 [${l},${r})：加算にする`,`最小 ${low} → ${lowQ}、最大 ${high} → ${highQ} で減る量が ${low-lowQ} にそろうので、${lowQ-low} の加算にまとめます。`,[l,r]);return;}
+       show(`節点 [${l},${r})：子へ降りる`,`最小 ${low} → ${lowQ}、最大 ${high} → ${highQ} で、商も減る量もそろわないので、左右の子に分けます。`,[l,r]);
+     }
+     const m=l+Math.floor((r-l)/2);visit(l,m,ql,qr,x,kind);visit(m,r,ql,qr,x,kind);
+   }
+   show('初期列',n?'各節点は区間の最小・最大・和を持ちます。割り算では、完全に含まれる節点ごとに、まとめて変換できるかを最小と最大で判定します。':'空の列です。',[0,0]);
+   for(const [kind,l,r,x]of array(input.ops)){
+     requireThat(['divide','add','assign'].includes(kind),'未知の操作');bounds([l,r],n);integer(x,kind==='divide'?1:0);
+     if(l===r){show(`${kind} [${l},${r})`,'空区間なので、C++ は何もせずに戻ります。',[l,r]);continue;}
+     if(kind==='divide'&&x===1){show(`divide [${l},${r}) を 1 で`,'1 で割っても値は変わらないので、C++ は何もせずに戻ります。',[l,r]);continue;}
+     visit(0,n,l,r,x,kind);
+   }
+   // 空の列の最小は C++ と同じく LLONG_MAX、最大は 0。
+   output(a.reduce((s,x)=>s+x,0),n?Math.min(...a):'9223372036854775807',n?Math.max(...a):0);
  }else if(['static_range_mode','static_range_lis','static_range_inversions'].includes(id)){
    const a=numericValues(input);for(const range of array(input.queries)){const[l,r]=bounds(range,a.length),part=a.slice(l,r);if(id==='static_range_mode'){const freq=new Map();part.forEach(x=>freq.set(x,(freq.get(x)||0)+1));const sorted=[...freq].sort((x,y)=>y[1]-x[1]||x[0]-y[0]);emit(`[${l},${r}) の頻度`,'最大頻度、同数なら小さい値を選びます',['値','頻度'],sorted);if(sorted.length)output(...sorted[0]);else output('empty');}else if(id==='static_range_lis'){const tails=[];for(let i=l;i<r;i++){let p=tails.findIndex(x=>x>=a[i]);if(p<0)p=tails.length;tails[p]=a[i];emit(`[${l},${r}) / 位置 ${i}`,'図解ではLISの意味をtails法で確認します。C++はSeaweedで前計算します。',['長さ','最小末尾'],tails.map((x,j)=>[j+1,x]));}output(tails.length);if(l===r)emit('空区間','長さは0です',[],[]);}else{const pairs=[];for(let i=l;i<r;i++)for(let j=i+1;j<r;j++)if(a[i]>a[j])pairs.push([i,j,a[i],a[j]]);emit(`[${l},${r}) の転倒`,'左が大きい組を数えます。C++はMo + Fenwickで端点を動かします。',['i','j','a[i]','a[j]'],pairs);output(pairs.length);}}
  }else if(id==='dynamic_bit_vector'){
    const a=numericValues(input);a.forEach(x=>integer(x,0,1));for(const op of array(input.ops)){if(op[0]==='insert'){integer(op[1],0,a.length);integer(op[2],0,1);a.splice(op[1],0,op[2]);}else{requireThat(op[0]==='erase','未知の操作');integer(op[1],0,a.length-1);a.splice(op[1],1);}emit(op.join(' '),'部分木に保持する0/1個数の意味をprefix頻度で確認します',['位置','bit','rank(0,i+1)','rank(1,i+1)'],a.map((x,i)=>[i,x,a.slice(0,i+1).filter(v=>v===0).length,a.slice(0,i+1).filter(v=>v===1).length]));}const[b,end]=input.rank;integer(b,0,1);integer(end,0,a.length);output(a.slice(0,end).filter(x=>x===b).length);for(const[bit,k]of array(input.selects)){integer(bit,0,1);integer(k,-1);output(a.map((x,i)=>x===bit?i:-1).filter(i=>i>=0)[k]??-1);}
  }else if(id==='dynamic_wavelet_matrix'){
    const a=numericValues(input),bits=integer(input.bits,1,20),limit=2**bits;a.forEach(x=>integer(x,0,limit-1));
-   function layers(label){let current=a.slice();for(let d=bits-1;d>=0;d--){const flag=current.map(x=>Math.floor(x/2**d)%2);emit(`${label} / bit ${d}`,'0側を先に、1側を後に安定分割します',['段内位置','値','bit','prefix 0'],current.map((x,i)=>[i,x,flag[i],flag.slice(0,i+1).filter(v=>v===0).length]));current=current.filter((_,i)=>!flag[i]).concat(current.filter((_,i)=>flag[i]));}}
-   for(const op of array(input.ops)){const kind=op[0];if(kind==='insert'||kind==='set'){integer(op[1],0,a.length-(kind==='set'?1:0));integer(op[2],0,limit-1);if(kind==='insert')a.splice(op[1],0,op[2]);else a[op[1]]=op[2];layers(kind);}else if(kind==='erase'){integer(op[1],0,a.length-1);output(a.splice(op[1],1)[0]);layers(kind);}else if(kind==='rank'){integer(op[2],0,a.length);output(a.slice(0,op[2]).filter(x=>x===op[1]).length);}else if(kind==='select'){output(a.map((x,i)=>x===op[1]?i:-1).filter(i=>i>=0)[op[2]]??-1);}else if(kind==='kth'){bounds(op.slice(1,3),a.length);output(a.slice(op[1],op[2]).sort((x,y)=>x-y)[op[3]]??'none');}else if(kind==='freq'){bounds(op.slice(1,3),a.length);output(a.slice(op[1],op[2]).filter(x=>op[3]<=x&&x<op[4]).length);}else throw new Error('未知の操作');}
+   // 各段の表。更新の手順は全段を、問い合わせの手順は最下段（bit 0）の表を出し、列と表の形をそろえる（変わった値の比較が崩れないように）。
+   const columns=['段内位置','値','bit','prefix 0'];
+   function tables(){const out=[];let current=a.slice();for(let d=bits-1;d>=0;d--){const flag=current.map(x=>Math.floor(x/2**d)%2);out.push([d,current.map((x,i)=>[i,x,flag[i],flag.slice(0,i+1).filter(v=>v===0).length])]);current=current.filter((_,i)=>!flag[i]).concat(current.filter((_,i)=>flag[i]));}return out;}
+   function layers(label){for(const [d,rows]of tables())steps.push({title:`${label} / bit ${d}`,detail:'0側を先に、1側を後に安定分割します',columns,rows,values:a.slice(),active:[0,0]});}
+   // 問い合わせは配列を直接数えて答え、数えた区間を強調する（段をたどる手順は省く）。
+   function ask(title,detail,l,r){steps.push({title,detail,columns,rows:tables().at(-1)?.[1]||[],values:a.slice(),active:[l,r]});}
+   for(const op of array(input.ops)){const kind=op[0];if(kind==='insert'||kind==='set'){integer(op[1],0,a.length-(kind==='set'?1:0));integer(op[2],0,limit-1);if(kind==='insert')a.splice(op[1],0,op[2]);else a[op[1]]=op[2];layers(kind);}else if(kind==='erase'){integer(op[1],0,a.length-1);output(a.splice(op[1],1)[0]);layers(kind);}else if(kind==='rank'){integer(op[1],0,limit-1);integer(op[2],0,a.length);const v=a.slice(0,op[2]).filter(x=>x===op[1]).length;output(v);ask(`rank(${op[1]}, ${op[2]}) = ${v}`,`先頭から位置 ${op[2]} の手前までにある ${op[1]} を数えます。`,0,op[2]);}else if(kind==='select'){integer(op[1],0,limit-1);integer(op[2],0);const v=a.map((x,i)=>x===op[1]?i:-1).filter(i=>i>=0)[op[2]]??-1;output(v);ask(`select(${op[1]}, ${op[2]}) = ${v}`,v<0?`${op[1]} は ${op[2]+1} 個もないので −1 です。`:`${op[1]} の ${op[2]+1} 個目（0 から数えて ${op[2]} 番目）は位置 ${v} です。`,0,a.length);}else if(kind==='kth'){bounds(op.slice(1,3),a.length);integer(op[3],0);const sorted=a.slice(op[1],op[2]).sort((x,y)=>x-y),v=sorted[op[3]]??'none';output(v);ask(`kth_smallest(${op[1]}, ${op[2]}, ${op[3]}) = ${v}`,`区間の値を小さい順に並べると ${sorted.join(' ')||'（なし）'}。0 から数えて ${op[3]} 番目です。`,op[1],op[2]);}else if(kind==='freq'){bounds(op.slice(1,3),a.length);integer(op[3],0,limit);integer(op[4],0,limit);const v=a.slice(op[1],op[2]).filter(x=>op[3]<=x&&x<op[4]).length;output(v);ask(`range_freq(${op[1]}, ${op[2]}, ${op[3]}, ${op[4]}) = ${v}`,`区間 [${op[1]}, ${op[2]}) で ${op[3]} 以上 ${op[4]} 未満の値を数えます。`,op[1],op[2]);}else throw new Error('未知の操作');}
  }else if(id==='finger_tree'){
    const original=strings(input.values),a=original.concat(strings(input.tail));integer(input.split,0,a.length);sequence('元の版',original,'コピーしても元の版を保持します');
    const shape=(a,level=0)=>{if(a.length<=1)return [[level,'Single / Empty',a.join('')]];let leftCount=Math.min(4,Math.ceil(a.length/2));const rightCount=Math.min(4,a.length-leftCount);if(a.length-leftCount-rightCount===1)leftCount--;const left=a.slice(0,leftCount),right=a.slice(a.length-rightCount),middle=a.slice(leftCount,a.length-rightCount),groups=[];while(middle.length){let size=middle.length===4?2:Math.min(3,middle.length);groups.push(middle.splice(0,size).join(''));}return [[level,'prefix digit',left.join(' | ')],...shape(groups,level+1),[level,'suffix digit',right.join(' | ')]];};

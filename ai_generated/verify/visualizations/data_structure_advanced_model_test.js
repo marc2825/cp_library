@@ -15,7 +15,7 @@ for(let trial=0;trial<500;trial++){
  const candidates=[...new Set(part)].map(x=>[x,part.filter(y=>x===y).length]).sort((x,y)=>y[1]-x[1]||x[0]-y[0]);
  assert.deepEqual(model.trace('static_range_mode',{values,queries}).result,candidates.length?candidates[0].map(String):['empty']);checks++;
  const positive=values.map(x=>x+4),divisor=random(8)+1,add=random(5),a=positive.map((x,i)=>i>=l&&i<r?Math.floor(x/divisor)+add:x);
- assert.deepEqual(model.trace('division_segment_tree_beats',{values:positive,ops:[['divide',l,r,divisor],['add',l,r,add]]}).result,[a.reduce((s,x)=>s+x,0),a.length?Math.min(...a):'empty',a.length?Math.max(...a):0].map(String));checks++;
+ assert.deepEqual(model.trace('division_segment_tree_beats',{values:positive,ops:[['divide',l,r,divisor],['add',l,r,add]]}).result,[a.reduce((s,x)=>s+x,0),a.length?Math.min(...a):'9223372036854775807',a.length?Math.max(...a):0].map(String));checks++;
  const after=values.map((x,i)=>i>=l&&i<r?x+add:x);after.reverse();
  assert.deepEqual(model.trace('persistent_lazy_rbst',{values,apply:[l,r,add],reverse:[0,n],query:[l,r]}).result,[values.reduce((s,x)=>s+x,0),after.reduce((s,x)=>s+x,0),after.slice(l,r).reduce((s,x)=>s+x,0)].map(String));checks++;
  const letters=values.map(x=>String(x)),tail=['x','y'],split=random(n+2),joined=letters.concat(tail);

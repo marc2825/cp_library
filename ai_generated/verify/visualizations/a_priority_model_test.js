@@ -26,6 +26,12 @@ for(let trial=0;trial<60;trial++){
   const values=Array(n).fill(0),ops=[],answers=[];
   for(let k=0;k<20;k++){let l=rng(n+1),r=rng(n+1);if(l>r)[l,r]=[r,l];if(k%3===0){ops.push(['sum',l,r]);answers.push(sum(values.slice(l,r)));}else if(mode==='dynamic_segtree'){const p=rng(n),v=rng(11)-5;ops.push(['set',p,v]);values[p]=v;}else{const a=rng(3)-1,b=rng(11)-5;ops.push(['affine',l,r,a,b]);for(let i=l;i<r;i++)values[i]=a*values[i]+b;}}
   assert.deepEqual(run(mode,{n,ops}),{sum:sum(values),answers});
+  if(mode==='dynamic_segtree'&&n){
+   // C++ と同じく set の経路上のノードだけを作り、sum ではノードを作らない
+   const made=new Set();for(const op of ops)if(op[0]==='set'){let l=0,r=n;for(;;){made.add(`${l},${r}`);if(r-l===1)break;const m=l+Math.floor((r-l)/2);if(op[1]<m)r=m;else l=m;}}
+   const last=build(mode,{n,ops}).frames.find(f=>f.title==='操作完了');
+   assert.equal(last.rows.filter(row=>row[0]!=='—').length,made.size);
+  }
  }
  const h=1+rng(6),w=1+rng(6),points=[],grid=Array.from({length:h},()=>Array(w).fill(0)),ops=[],answers=[];for(let x=0;x<h;x++)for(let y=0;y<w;y++)points.push([x,y]);
  for(let k=0;k<20;k++){if(k%3){const x=rng(h),y=rng(w),d=rng(21)-10;grid[x][y]+=d;ops.push(['add',x,y,d]);}else{let l=rng(h+1),r=rng(h+1),d=rng(w+1),u=rng(w+1);if(l>r)[l,r]=[r,l];if(d>u)[d,u]=[u,d];ops.push(['sum',l,d,r,u]);answers.push(sum(grid.slice(l,r).flatMap(row=>row.slice(d,u))));}}

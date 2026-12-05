@@ -230,7 +230,7 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .graph .node.changed .shape { fill: var(--changed-soft); stroke: var(--changed); stroke-width: 2; }
 .graph .node.now .shape { fill: var(--now); stroke: var(--now); stroke-width: 2; }
 .graph .node.now text { fill: var(--on-now); }
-.graph .node .sub { fill: var(--muted); font-size: 10px; }
+.graph .node .sub { fill: var(--muted); font-size: 10px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .graph .node.now .sub { fill: var(--on-now); }
 .graph marker path { fill: var(--line-strong); }
 .bars { display: flex; flex-direction: column; gap: 8px; }

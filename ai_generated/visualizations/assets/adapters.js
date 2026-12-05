@@ -6,7 +6,7 @@
  * def は viewer.js の mode に次を足したもの：
  *   modelId?（モデル側の名前。既定は def.id）, figure?: "batch" | "priority" | "trace"（図の読み方。既定は batch）,
  *   toModel?(input)（画面の入力をモデルの入力に直す）, ops[name].model?（モデル側の操作名。C++ の名前と違うとき）,
- *   gridTitle?, rowLabel?(r), colLabel?(c), graphTitle?, tableTitle?, nodeLabel?(row)（edges の頂点名）
+ *   gridTitle?, rowLabel?(r), colLabel?(c), graphTitle?, tableTitle?, nodeLabel?(row)（edges の頂点名。frame.activeNodes の ID を強調）
  * 操作ごとの区切りは、操作列の先頭 k 個だけで動かした結果と全体の結果の共通部分から求める。
  */
 (function (root) {
@@ -114,14 +114,18 @@
       else F.grid(el, {rows: frame.grid, prev: prevGrid, active, title: def.gridTitle, rowLabel: def.rowLabel, colLabel: def.colLabel});
     }
     if (Array.isArray(frame.intervals) && frame.intervals.length) F.bars(el, {intervals: frame.intervals, title: def.intervalsTitle});
-    if (Array.isArray(frame.edges) && frame.edges.length && figure === "priority") {
-      const ids = [...new Set(frame.edges.flat())].sort((a, b) => a - b), index = new Map(ids.map((v, i) => [v, i]));
+    // 辺のない根だけの木も描けるよう、表の先頭列の ID も頂点に含める
+    const nodeIds = Array.isArray(frame.edges) && figure === "priority"
+      ? [...new Set([...frame.edges.flat(), ...(frame.rows || []).map(row => row[0]).filter(Number.isInteger)])].sort((a, b) => a - b) : [];
+    if (nodeIds.length) {
+      const ids = nodeIds, index = new Map(ids.map((v, i) => [v, i]));
       const rowOf = id => (frame.rows || []).find(row => row[0] === id), prevRowOf = id => (prev && prev.rows || []).find(row => row[0] === id);
       const name = row => (row && def.nodeLabel ? def.nodeLabel(row) : undefined);
       const labels = ids.map(id => name(rowOf(id)) ?? id);
       const before = prev ? {n: ids.length, labels: ids.map(id => name(prevRowOf(id)) ?? (prevRowOf(id) ? id : labels[index.get(id)]))} : null;
       F.graph(el, {n: ids.length, tree: true, edges: frame.edges.map(([u, v]) => [index.get(u), index.get(v)]), labels,
-        sublabels: def.nodeLabel ? ids.map(id => `ID ${id}`) : undefined}, before, {title: def.graphTitle});
+        sublabels: def.nodeLabel ? ids.map(id => `ID ${id}`) : undefined,
+        activeVertices: (frame.activeNodes || []).map(id => index.get(id)).filter(i => i !== undefined)}, before, {title: def.graphTitle});
     }
     // 図があるときは表を再生バーの下へ置き、図・説明・再生バーが離れないようにする。
     const hasFigure = el.childElementCount > 0, target = hasFigure && context.details ? context.details : el;
