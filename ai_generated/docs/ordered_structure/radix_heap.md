@@ -24,7 +24,9 @@ int main() {
 
 `RadixHeap<Key,Value>`、push(key,value)、top_key/top_value/pop/size/empty/clear。Keyは符号なし32/64bitのみ。
 
-初期の最後のkeyは0。pushするkeyは直前に取り出したkey以上。topもbucketをpullするので、その後のpushにも同じ下限が必要です。同keyのValue順は未規定。元のライセンス・出典は変更していません。
+初期の最後のkeyは0。pushするkeyは直前に取り出したkey以上。topもbucketをpullするので、その後のpushにも同じ下限が必要です。同keyのValue順は未規定。
+
+本体は [`data_structure/radix_heap_iwiwi.hpp`](../../data_structure/radix_heap_iwiwi.hpp) で、[iwiwi/radix-heap](https://github.com/iwiwi/radix-heap) の `radix_heap.h` をそのまま使っています。この部分は CC0 ではなく MIT License（Copyright (c) 2015 Takuya Akiba）に従い、ヘッダ先頭に全文があります。
 
 ## 計算量
 

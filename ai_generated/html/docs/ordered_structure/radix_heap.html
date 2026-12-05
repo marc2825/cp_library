@@ -31,7 +31,8 @@ int main() {
 <p>出力: <code>8</code>。</p>
 <h2 id="apiと使用条件">APIと使用条件 <a class="heading-anchor" href="#apiと使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>RadixHeap&lt;Key,Value&gt;</code>、push(key,value)、top_key/top_value/pop/size/empty/clear。Keyは符号なし32/64bitのみ。</p>
-<p>初期の最後のkeyは0。pushするkeyは直前に取り出したkey以上。topもbucketをpullするので、その後のpushにも同じ下限が必要です。同keyのValue順は未規定。元のライセンス・出典は変更していません。</p>
+<p>初期の最後のkeyは0。pushするkeyは直前に取り出したkey以上。topもbucketをpullするので、その後のpushにも同じ下限が必要です。同keyのValue順は未規定。</p>
+<p>本体は <a href="../../../data_structure/radix_heap_iwiwi.hpp"><code>data_structure/radix_heap_iwiwi.hpp</code></a> で、<a href="https://github.com/iwiwi/radix-heap">iwiwi/radix-heap</a> の <code>radix_heap.h</code> をそのまま使っています。この部分は CC0 ではなく MIT License（Copyright (c) 2015 Takuya Akiba）に従い、ヘッダ先頭に全文があります。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>key幅Wに対しpush O(1)、pop/topは償却O(W)、領域O(要素数+W)。 演算・比較・値のコピーが O(1) の場合です。文字列などを格納すると、その処理時間・領域が加わります。</p>
 <h2 id="使用する問題と検証">使用する問題と検証 <a class="heading-anchor" href="#使用する問題と検証" aria-label="この見出しへのリンク">#</a></h2>

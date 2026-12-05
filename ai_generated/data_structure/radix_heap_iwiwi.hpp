@@ -15,6 +15,33 @@
  ■ Verify      :
  ■ References  : https://github.com/iwiwi/radix-heap/blob/master/README_ja.md
 
+ ■ Source      : iwiwi/radix-heap の radix_heap.h（commit f54eba0a19782c67a9779c28263a7ce680995eda）
+                 https://github.com/iwiwi/radix-heap/blob/f54eba0a19782c67a9779c28263a7ce680995eda/radix_heap.h
+                 本体はこの版のまま。追加は #include <tuple>、std::size_t などの using 宣言、URL のコメントのみ。
+                 このファイルは CC0 ではなく、次の MIT License に従います（上流 README の Licence 節）。
+
+   The MIT License (MIT)
+
+   Copyright (c) 2015 Takuya Akiba
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
  ■ TODO        :
 */
 
@@ -317,4 +344,4 @@ class pair_radix_heap {
     buckets_min_[i] = std::numeric_limits<unsigned_key_type>::max();
   }
 };
-}  // namespa
+}  // namespace radix_heap
