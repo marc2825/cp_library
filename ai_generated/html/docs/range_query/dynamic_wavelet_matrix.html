@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../range_query/dynamic_wavelet_matrix.hpp"><code>range_query/dynamic_wavelet_matrix.hpp</code></a></p><h1 id="dynamic-wavelet-matrixd-28">Dynamic Wavelet Matrix（D-28）</h1>
 <p>uint64列への点代入・途中挿入・削除を行いながら、頻度・k番目・rank/selectを答えます。各bit段の列をDynamicBitVectorで保持し、安定分割先の位置を更新します。登録していない値への変更も可能です。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#dynamic_wavelet_matrix">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/range_query/index.html#dynamic_wavelet_matrix">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>DynamicWaveletMatrix(bit_width=64)</code> / <code>(vector&lt;uint64_t&gt;,bit_width=64)</code>。</p>
 <ul>

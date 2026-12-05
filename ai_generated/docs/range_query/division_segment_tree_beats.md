@@ -7,7 +7,7 @@ documentation_of: //range_query/division_segment_tree_beats.hpp
 
 要仕様化だったD-24を「非負整数列への区間floor除算・加算・代入」と定義しました。区間min/maxの商が同じなら代入へ、減少量が同じなら一様加算へまとめ、どちらも成立しない節だけ子へ降ります。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#division_segment_tree_beats)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/range_query/index.html#division_segment_tree_beats)
 
 ## API・使用条件
 

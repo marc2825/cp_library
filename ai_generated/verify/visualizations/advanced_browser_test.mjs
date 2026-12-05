@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
@@ -29,7 +33,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const algorithms=JSON.parse(fs.readFileSync(path.join(root,'verify/advanced/manifest.json'),'utf8')).algorithms;
+  const algorithms=JSON.parse(fs.readFileSync(path.join(root,'verify/advanced/manifest.json'),'utf8')).algorithms.filter(e=>moved.kept('advanced',e.mode));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   let revision=0;
   for(const {mode,title}of algorithms){
@@ -40,17 +44,14 @@ try{
     for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),`broken link ${href}`);
     await click('first');await check("document.getElementById('previous').disabled");await click('next');await click('previous');await click('play');await new Promise(resolve=>setTimeout(resolve,500));await click('play');
     await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');await check("document.getElementById('input-error').textContent===''");
-    if(['beats','connectivity','persistent','smawk','eertree'].includes(mode)){await click('next');await shot(mode);}
+    if(['connectivity','persistent','smawk','eertree'].includes(mode)){await click('next');await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await check('document.documentElement.scrollWidth<=391');if(mode==='wavelet')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  await evaluate("document.getElementById('mode').value='beats';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Segment Tree Beats'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({a:[1,5,3],ops:[['chmin',0,3,2],['add',1,3,4]]})");await click('run');
-  assert.equal(await evaluate("document.getElementById('result').textContent"),'[1,6,6]');
   await evaluate("document.getElementById('mode').value='mo';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Mo with Updates'");
   await evaluate("document.getElementById('input').value=JSON.stringify({a:[],ops:[]})");await click('run');await check("document.getElementById('play').disabled && document.getElementById('next').disabled");
-  assert.deepEqual(errors,[]);console.log('21 browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed');
+  assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

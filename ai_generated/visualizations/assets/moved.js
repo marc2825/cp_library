@@ -1,0 +1,41 @@
+/* 新しい UI のページ（分野ごと）へ移した図解の一覧。作業単位でまとめた旧ページは、ここにあるモードを
+ * 選択肢から外し、古い URL（旧ページ#モード）で開かれたら新しいページへ転送する。分野を移すたびに足す。
+ * ブラウザでは window.MovedVisualizations、Node では module.exports（ブラウザテストが使う）。
+ */
+(function (root) {
+  "use strict";
+  // 新しいページ → {旧ページ: [モード]}
+  const MOVED = {
+    range_query: {
+      b_1_6: ["sparse_dynamic_segtree", "rollback_segtree", "persistent_lazy_segtree", "sortable_segtree", "range_tree", "segtree_fractional_cascading", "dual_segtree_2d"],
+      a_priority: ["dynamic_segtree", "dynamic_lazy_segtree", "range_actions", "fenwick_tree_2d", "segtree_2d"],
+      advanced: ["beats"],
+      data_structure_extensions: ["point_set_range_frequency", "dynamic_segtree_merge_split", "segment_tree_cover"],
+      foundation_structures: ["monoid_catalog", "polynomial_add_sum"],
+      data_structure_advanced: ["kinetic_segtree", "division_segment_tree_beats", "dynamic_wavelet_matrix", "dynamic_nearest_neighbor", "fenwick_tree_nd"],
+    },
+  };
+  const table = {};
+  for (const [target, pages] of Object.entries(MOVED)) {
+    for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;
+  }
+  const api = {
+    MOVED,
+    /** 旧ページ page のモード mode を移した先のページ。移していなければ null。 */
+    target(page, mode) { return (table[page] && table[page][mode]) || null; },
+    /** 旧ページに残すモードかどうか。 */
+    kept(page, mode) { return !api.target(page, mode); },
+    /** いまの URL が移したモードなら新しいページへ転送して true を返す。 */
+    redirect(page) {
+      if (typeof root.location === "undefined") return false;
+      let mode = root.location.hash.slice(1);
+      try { mode = decodeURIComponent(mode); } catch { /* そのまま使う */ }
+      const target = api.target(page, mode);
+      if (!target) return false;
+      root.location.replace(`../${target}/index.html#${encodeURIComponent(mode)}`);
+      return true;
+    },
+  };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.MovedVisualizations = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);

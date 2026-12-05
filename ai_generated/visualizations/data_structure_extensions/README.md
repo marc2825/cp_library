@@ -2,6 +2,8 @@
 
 [図解を開く](index.html) / [API・検証一覧](../../docs/data_structure_extensions/README.md) / [すべての図解](../index.html)
 
+> 区間クエリの 3 件（[point_set_range_frequency](../range_query/index.html#point_set_range_frequency)・[dynamic_segtree_merge_split](../range_query/index.html#dynamic_segtree_merge_split)・[segment_tree_cover](../range_query/index.html#segment_tree_cover)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
+
 9つのモードを選び、JSON の値・区間・操作列を変更できます。先頭/前/次/最後、再生、サンプルの復元に対応します。配列は32要素、操作は40個、時間軸は16時刻・16頂点まで。整数は原則 ±100万までの JavaScript の安全整数です。
 
 - 両端優先度キューは比較順の論理集合を表示します。std::multiset の赤黒木内部を描くものではありません。
@@ -20,4 +22,4 @@ node verify/visualizations/data_structure_extensions_model_test.js
 node verify/visualizations/data_structure_extensions_browser_test.mjs --browser /path/to/chromium --screenshot /tmp/data-structures.png
 ```
 
-ブラウザ検証は9モード、5つの変更入力、移動・再生・エラー復帰、ローカルリンク、390px 幅を確認します。C++ の検証は `make verify-data-structure-extensions`。
+ブラウザ検証はこのページの6モード、4つの変更入力、移動・再生・エラー復帰、ローカルリンク、390px 幅を確認します。C++ の検証は `make verify-data-structure-extensions`。

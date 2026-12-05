@@ -19,7 +19,7 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <h1 id="データ構造-d-20d-35">データ構造 D-20〜D-35</h1>
-<p><a href="../data_structure_extensions/README.html">前回のD-02〜D-10</a> / <a href="references.html">出典・設計判断</a> / <a href="../../../visualizations/data_structure_advanced/index.html">16モードの図解</a>。</p>
+<p><a href="../data_structure_extensions/README.html">前回のD-02〜D-10</a> / <a href="references.html">出典・設計判断</a> / <a href="../../../visualizations/data_structure_advanced/index.html">11モードの図解</a>（区間クエリの5件は<a href="../../../visualizations/range_query/index.html">区間クエリの図解</a>）。</p>
 <h2 id="実装一覧">実装一覧 <a class="heading-anchor" href="#実装一覧" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -128,7 +128,7 @@ node verify/visualizations/data_structure_advanced_browser_test.mjs --browser /p
 <li><a href="../../../verify/data_structure_advanced/sequence_test.cpp">sequence_test.cpp</a>: 7,000回の永続版分岐とaffine作用、非可換文字列の反転、Finger Treeの10,000操作と3万要素、rank/selectの2万操作、bit幅1/7/32/64のWavelet Matrixをソート・配列と比較。16bitの5千要素の回転更新も確認します。</li>
 <li><a href="../../../verify/data_structure_advanced/retroactive_spatial_test.cpp">retroactive_spatial_test.cpp</a>: 5万登録挿入＋5万delete-min（stdlib-debugのみ各千）、2比較順で各5万回の過去編集とmultisetの全履歴再生、長さ7までの全有効履歴に対する操作削除、1/2/3/5/10次元の3,000更新と全点距離比較。</li>
 <li>Static Range LIS / Static Range Inversionsの2ジャッジ形式を、各12入力の独立Python計算と比較します。</li>
-<li>図解モデルは3,016比較、ブラウザは全16モード・5変更入力・再生・入力エラー・ローカルリンク・390px表示を確認します。</li>
+<li>図解モデルは3,016比較、ブラウザは全11モード・4変更入力・再生・入力エラー・ローカルリンク・390px表示を確認します。区間クエリへ移した5件は <code>range_query_browser_test.mjs</code> で確認します。</li>
 </ul>
 </main>
 </div>

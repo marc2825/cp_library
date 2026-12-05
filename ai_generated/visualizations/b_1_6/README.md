@@ -1,6 +1,8 @@
 # 3.1〜3.6 B項目の図解
 
-[図解を開く](index.html) / [公開API・検証一覧](../../docs/b_1_6/README.md) / [一次資料](../../docs/b_1_6/references.md)。43掲載箇所に対する42モードです。Range Treeは3.3／3.6の同じ実体・同じモードを共有します。
+[図解を開く](index.html) / [公開API・検証一覧](../../docs/b_1_6/README.md) / [一次資料](../../docs/b_1_6/references.md)。43掲載箇所に対する42モードのうち、35モードをこのページに置きます。Range Treeは3.3／3.6の同じ実体・同じモードを共有します。
+
+> 区間クエリの 7 件（[sparse_dynamic_segtree](../range_query/index.html#sparse_dynamic_segtree)・[rollback_segtree](../range_query/index.html#rollback_segtree)・[persistent_lazy_segtree](../range_query/index.html#persistent_lazy_segtree)・[sortable_segtree](../range_query/index.html#sortable_segtree)・[range_tree](../range_query/index.html#range_tree)・[segtree_fractional_cascading](../range_query/index.html#segtree_fractional_cascading)・[dual_segtree_2d](../range_query/index.html#dual_segtree_2d)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
 
 入力はJSONです。アルゴリズムを選び、入力を反映してから「戻る」「次へ」「再生」で確認できます。各snapshotは説明・内部状態の表・配列または木の図を持ちます。入力を変更すると全履歴を作り直すため、処理途中の木に別の操作を適用することはありません。外部通信・CDN・npm導入は不要です。
 
@@ -47,4 +49,4 @@ node verify/visualizations/b_1_6_model_test.js
 node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium
 ```
 
-モデル検証は全モードのsampleと、小配列・全候補・直接更新・set／sort・全点走査などの独立解を比較します。ブラウザでは全42モードの入力反映、前後・再生、エラー回復、説明リンク、390px表示を確認します。C++実装の検証は別の `python3 verify/run_b_1_6.py` です。図解の成功をC++のオンラインACとして扱いません。
+モデル検証は全モードのsampleと、小配列・全候補・直接更新・set／sort・全点走査などの独立解を比較します。ブラウザではこのページの全35モードの入力反映、前後・再生、エラー回復、説明リンク、390px表示を確認します。C++実装の検証は別の `python3 verify/run_b_1_6.py` です。図解の成功をC++のオンラインACとして扱いません。

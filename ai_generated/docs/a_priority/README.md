@@ -8,7 +8,7 @@
 - [3.4 静的クエリ・整数集合](../static_query/README.md)
 - [3.5 平衡木・永続構造](../ordered_structure/README.md)
 - [3.6 オフライン・二次元](../offline_query/README.md)
-- [32モードの操作できる図解](../../visualizations/a_priority/index.html) / [一次資料・問題例・設計判断](references.md)
+- [27モードの操作できる図解](../../visualizations/a_priority/index.html)（区間クエリの5件は[区間クエリの図解](../../visualizations/range_query/index.html)） / [一次資料・問題例・設計判断](references.md)
 
 ```sh
 python3 verify/run_a_priority.py

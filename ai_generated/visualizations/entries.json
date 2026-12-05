@@ -1270,30 +1270,9 @@
   },
   {
    "page": "data_structure_extensions",
-   "mode": "point_set_range_frequency",
-   "code": "D-05",
-   "title": "Point Set Range Frequency",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
-   "page": "data_structure_extensions",
    "mode": "persistent_leftist_heap",
    "code": "D-06",
    "title": "Persistent Leftist Heap",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
-   "page": "data_structure_extensions",
-   "mode": "dynamic_segtree_merge_split",
-   "code": "D-07",
-   "title": "Dynamic Segtree merge/split",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
-   "page": "data_structure_extensions",
-   "mode": "segment_tree_cover",
-   "code": "D-08",
-   "title": "Segment Tree Cover",
    "summary": "入力を変えて、区間・版・復元する状態を追います。"
   },
   {
@@ -1531,20 +1510,6 @@
    "code": "F-09",
    "title": "CSR Graph",
    "summary": "入力順の辺を連続領域へ配置し、逆向きarcを確認します。"
-  },
-  {
-   "page": "foundation_structures",
-   "mode": "monoid_catalog",
-   "code": "F-10",
-   "title": "Monoidの集約",
-   "summary": "最大部分配列・行列・関数など7種類の結合順を追います。"
-  },
-  {
-   "page": "foundation_structures",
-   "mode": "polynomial_add_sum",
-   "code": "F-10",
-   "title": "多項式加算と区間和",
-   "summary": "添字の冪とmomentから、区間への更新量を求めます。"
   },
   {
    "page": "foundation",
@@ -2419,48 +2384,6 @@
   },
   {
    "page": "b_1_6",
-   "mode": "sparse_dynamic_segtree",
-   "title": "Sparse Dynamic Segtree",
-   "summary": "既存DynamicSegtreeの疎な節点確保を共通入口から利用します。更新した根から葉への経路だけを作り、未作成区間は単位元として扱います。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "rollback_segtree",
-   "title": "Rollback Segtree",
-   "summary": "点代入で変更する全節点の古い値をstackへ保存し、過去の状態へ巻き戻します。検索は履歴を増やしません。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "persistent_lazy_segtree",
-   "title": "Persistent Lazy Segtree",
-   "summary": "更新時に通る節点だけを複製し、任意の過去rootから区間作用の新しい版を作ります。検索は祖先のtagをcarryとして渡し、節点を変更しません。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "sortable_segtree",
-   "title": "Sortable Segtree",
-   "summary": "ソート済みrunをkey値域の疎な木で表し、区間境界でrank分割、sort時に破壊的meldをします。runの順／逆方向の積を持ち、外側のSegtreeで列順に集約します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "range_tree",
-   "title": "Range Tree",
-   "summary": "x順のセグメント木の各節点に、y順の座標とFenwick Treeを置きます。更新点の座標を固定し、各点の重みをオンラインで変更します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "segtree_fractional_cascading",
-   "title": "Segtree with Fractional Cascading",
-   "summary": "各節点にソート列を持つMerge Sort Treeで、親prefixから左右の子prefixへの対応を保持します。根だけで二分探索し、以降の検索を定数時間で子へ伝えます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "dual_segtree_2d",
-   "title": "2D Dual Segtree",
-   "summary": "矩形をx・yそれぞれのセグメント木区間へ分割し、積にtagを保持します。点取得では二軸の祖先をたどり、その点に作用した全tagを集約します。"
-  },
-  {
-   "page": "b_1_6",
    "mode": "weighted_wavelet_matrix",
    "title": "Wavelet Matrixの区間和拡張",
    "summary": "keyのbitごとにstable partitionを行い、並べ替えた重みの累積和も保持します。値域内の重み和と、keyが小さいk点の重み和を求めます。"
@@ -2978,36 +2901,6 @@
   },
   {
    "page": "a_priority",
-   "mode": "dynamic_segtree",
-   "title": "Dynamic Segtree",
-   "summary": "巨大な[0,n)のうち更新した経路だけ確保する一点代入・区間積。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "dynamic_lazy_segtree",
-   "title": "Dynamic Lazy Segtree",
-   "summary": "必要な区間だけ作る遅延木。未作成区間の初期積を利用者が指定。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "range_actions",
-   "title": "Add/Assign/Affineと区間和モノイド",
-   "summary": "再利用できる長さ付き区間和と加算・代入・アフィン作用。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "fenwick_tree_2d",
-   "title": "二次元Fenwick Tree",
-   "summary": "密な格子の一点加算と半開長方形の和。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "segtree_2d",
-   "title": "二次元Segtree",
-   "summary": "密な格子の一点代入と可換モノイドの長方形積。"
-  },
-  {
-   "page": "a_priority",
    "mode": "disjoint_sparse_table",
    "title": "Disjoint Sparse Table",
    "summary": "結合則だけで静的な区間積をO(1)照会。"
@@ -3089,12 +2982,6 @@
    "mode": "mo_on_tree",
    "title": "Mo on Tree",
    "summary": "森の頂点パスをEuler列の区間に写し、偶奇のtoggleで集計。"
-  },
-  {
-   "page": "advanced",
-   "mode": "beats",
-   "title": "Segment Tree Beats",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
    "page": "advanced",
@@ -3269,6 +3156,154 @@
    "summary": "差分と添字を掛けた差分を、2 本の BIT から復元します。",
    "source": "range_query/range_add_range_sum_fenwick_tree.hpp",
    "doc": "docs/range_query/range_add_range_sum_fenwick_tree.md"
+  },
+  {
+   "page": "range_query",
+   "mode": "segment_tree_cover",
+   "code": "D-08",
+   "title": "Segment Tree Cover",
+   "summary": "半開区間を完全二分木の標準ノードへ左から右に分解し、ノード番号と担当区間を示します。"
+  },
+  {
+   "page": "range_query",
+   "mode": "dynamic_segtree",
+   "title": "Dynamic Segtree",
+   "summary": "巨大な[0,n)のうち更新した経路だけ確保する一点代入・区間積。"
+  },
+  {
+   "page": "range_query",
+   "mode": "dynamic_lazy_segtree",
+   "title": "Dynamic Lazy Segtree",
+   "summary": "必要な区間だけ作る遅延木。未作成区間の初期積を利用者が指定。"
+  },
+  {
+   "page": "range_query",
+   "mode": "sparse_dynamic_segtree",
+   "title": "Sparse Dynamic Segtree",
+   "summary": "巨大な [0, n) のうち更新した根から葉への経路だけを作ります。作っていない区間は単位元です。"
+  },
+  {
+   "page": "range_query",
+   "mode": "rollback_segtree",
+   "title": "Rollback Segtree",
+   "summary": "一点代入で書き換えた節点の古い値を積み、指定した版まで巻き戻します。検索は履歴を増やしません。"
+  },
+  {
+   "page": "range_query",
+   "mode": "persistent_lazy_segtree",
+   "title": "Persistent Lazy Segtree",
+   "summary": "区間作用で通る節点だけを複製し、どの過去の版からでも新しい版を作ります。検索は祖先の作用を持ち運び、節点を変えません。"
+  },
+  {
+   "page": "range_query",
+   "mode": "dynamic_segtree_merge_split",
+   "code": "D-07",
+   "title": "Dynamic Segtree merge/split",
+   "summary": "疎な動的セグメント木を位置で 2 本に分け、同じ位置の点を指定した規約で結合しながら併合します。"
+  },
+  {
+   "page": "range_query",
+   "mode": "range_actions",
+   "title": "Add/Assign/Affineと区間和モノイド",
+   "summary": "再利用できる長さ付き区間和と加算・代入・アフィン作用。"
+  },
+  {
+   "page": "range_query",
+   "mode": "beats",
+   "title": "Segment Tree Beats",
+   "summary": "区間 chmin・chmax・加算と区間和です。最大値と 2 番目の値を持ち、最大値だけが変わる節点で止めます。"
+  },
+  {
+   "page": "range_query",
+   "mode": "monoid_catalog",
+   "code": "F-10",
+   "title": "Monoidの集約",
+   "summary": "最大部分配列・行列・関数など7種類の結合順を追います。"
+  },
+  {
+   "page": "range_query",
+   "mode": "polynomial_add_sum",
+   "code": "F-10",
+   "title": "多項式加算と区間和",
+   "summary": "添字の冪とmomentから、区間への更新量を求めます。"
+  },
+  {
+   "page": "range_query",
+   "mode": "kinetic_segtree",
+   "code": "D-22",
+   "title": "Kinetic Segment Tree",
+   "summary": "一次関数の区間最小を、時刻を進めながら答えます。勝者が入れ替わる時刻を各節点に持ち、期限の切れた節点だけを計算し直します。"
+  },
+  {
+   "page": "range_query",
+   "mode": "division_segment_tree_beats",
+   "code": "D-24",
+   "title": "Floor Division Segment Tree Beats",
+   "summary": "非負整数列への区間の切り捨て除算・加算・代入です。最小と最大の商がそろう節点は代入に、減る量がそろう節点は加算にまとめます。"
+  },
+  {
+   "page": "range_query",
+   "mode": "sortable_segtree",
+   "title": "Sortable Segtree",
+   "summary": "区間を昇順・降順に並べ替えながら、区間の積を答えます。並べ替えた区間を値の木で持ち、境界で分けて併合します。"
+  },
+  {
+   "page": "range_query",
+   "mode": "segtree_fractional_cascading",
+   "title": "Segtree with Fractional Cascading",
+   "summary": "各節点にソート済みの列を持ち、区間で x 未満の個数を答えます。二分探索は根だけで行い、子へは位置の対応表で降ります。"
+  },
+  {
+   "page": "range_query",
+   "mode": "point_set_range_frequency",
+   "code": "D-05",
+   "title": "Point Set Range Frequency",
+   "summary": "一点代入をしながら、区間 [l, r) に値 x がいくつあるかを答えます。標準ノードごとに値の個数を数えます。"
+  },
+  {
+   "page": "range_query",
+   "mode": "dynamic_wavelet_matrix",
+   "code": "D-28",
+   "title": "Dynamic Wavelet Matrix",
+   "summary": "挿入・削除・代入をしながら、rank・select・k 番目・値の範囲の個数を答えます。各段を動的な bit 列で持ちます。"
+  },
+  {
+   "page": "range_query",
+   "mode": "fenwick_tree_2d",
+   "title": "二次元Fenwick Tree",
+   "summary": "密な格子の一点加算と半開長方形の和。"
+  },
+  {
+   "page": "range_query",
+   "mode": "segtree_2d",
+   "title": "二次元Segtree",
+   "summary": "密な格子の一点代入と可換モノイドの長方形積。"
+  },
+  {
+   "page": "range_query",
+   "mode": "dual_segtree_2d",
+   "title": "2D Dual Segtree",
+   "summary": "長方形への作用を x と y のセグメント木の区間に分けて置き、一点取得で二軸の祖先の作用を集めます。"
+  },
+  {
+   "page": "range_query",
+   "mode": "range_tree",
+   "title": "Range Tree",
+   "summary": "x 順のセグメント木の各節点に y 順の Fenwick Tree を置き、点の重みの変更と長方形の和を扱います。"
+  },
+  {
+   "page": "range_query",
+   "mode": "dynamic_nearest_neighbor",
+   "code": "D-34",
+   "title": "Dynamic Multidimensional Nearest Neighbor",
+   "summary": "点の追加・削除・移動をしながら、二乗ユークリッド距離の最近傍を答えます。同じ距離なら小さい ID を返します。"
+  },
+  {
+   "page": "range_query",
+   "mode": "fenwick_tree_nd",
+   "code": "D-35",
+   "title": "Sparse Multidimensional Fenwick Tree",
+   "summary": "更新する座標を先に登録する多次元の疎な Fenwick Tree です。箱の和を 2^D 個の prefix 和の包除で求めます。"
   },
   {
    "page": "static_query",
@@ -4276,6 +4311,132 @@
    "mode": "local",
    "title": "局所探索",
    "summary": "最初の改善と最良改善を切り替え、局所最適まで進みます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "group_potentialized_disjoint_set_union",
+   "code": "D-20",
+   "title": "非可換群上のPotentialized DSU",
+   "summary": "頂点の群値の差（左からの逆元との積）を制約として併合します。経路圧縮でも積の順序を保ちます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "fully_dynamic_connectivity",
+   "code": "D-21",
+   "title": "Fully Dynamic Connectivity",
+   "summary": "辺の追加と削除をオンラインで行い、2 頂点が連結かを答えます。木辺を消したときは小さい側から代わりの辺を探します。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "rbst_segment_tree",
+   "code": "D-23",
+   "title": "RBST-based Segment Tree",
+   "summary": "挿入・削除できる列について、区間のモノイド積を答えます。部分木の大きさの比で根を選ぶ RBST を使います。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "static_range_mode",
+   "code": "D-25",
+   "title": "Static Range Mode",
+   "summary": "静的な列の区間で最も多い値と出現数を答えます。ブロックごとの候補と、両端の値の出現位置で確かめます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "static_range_lis",
+   "code": "D-26",
+   "title": "Static Range LIS",
+   "summary": "静的な列の任意の区間について、狭義単調増加部分列の最大長を答えます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "static_range_inversions",
+   "code": "D-27",
+   "title": "静的転倒数クエリ",
+   "summary": "区間ごとの転倒数を、Mo の順序と Fenwick Tree で数えます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "dynamic_bit_vector",
+   "code": "D-29",
+   "title": "Dynamic Rank/Select Bit Vector",
+   "summary": "挿入・削除できる bit 列で、rank と select を答えます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "finger_tree",
+   "code": "D-30",
+   "title": "Measured Persistent Finger Tree",
+   "summary": "両端への追加・連結・位置での分割を、不変なノードで行う永続な列です。要素数とモノイド積を測りながら進みます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "partially_retroactive_priority_queue",
+   "code": "D-31",
+   "title": "Partially Retroactive Priority Queue",
+   "summary": "過去の挿入・最小値の削除を後から足したり消したりして、現在の最小値を答えます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "persistent_lazy_rbst",
+   "code": "D-32",
+   "title": "Fully Persistent Lazy RBST",
+   "summary": "列の挿入・削除・反転・区間作用を経路コピーで完全永続にし、過去のどの版からでも分岐できます。"
+  },
+  {
+   "page": "data_structure_advanced",
+   "mode": "orthogonal_range_query",
+   "code": "D-33",
+   "title": "多次元直交範囲クエリ",
+   "summary": "固定次元の静的な点集合で、軸に平行な箱の中の重みの和と点の数を答えます。"
+  },
+  {
+   "page": "tree_extensions",
+   "mode": "tree_center",
+   "code": "T-01",
+   "title": "木の中心",
+   "summary": "最も遠い頂点までの距離が最小の頂点を求めます。直径の両端からの距離を使います。"
+  },
+  {
+   "page": "tree_extensions",
+   "mode": "prufer_code",
+   "code": "T-02",
+   "title": "Prüfer Code",
+   "summary": "ラベル付きの木と長さ n − 2 の列を相互に変換します。最小ラベルの葉を順に取り除きます。"
+  },
+  {
+   "page": "tree_extensions",
+   "mode": "rerooted_subtree",
+   "code": "T-03",
+   "title": "根変更時の部分木",
+   "summary": "固定根で作った HLD のまま、根を変えたときの部分木を高々 2 つの区間で表します。"
+  },
+  {
+   "page": "tree_extensions",
+   "mode": "dynamic_top_tree",
+   "code": "T-20",
+   "title": "Dynamic Top Tree",
+   "summary": "辺の link・cut と頂点の値の変更をしながら、パスや部分木の集約を答えます。"
+  },
+  {
+   "page": "tree_extensions",
+   "mode": "lazy_top_tree",
+   "code": "T-21",
+   "title": "Lazy Top Tree",
+   "summary": "link・cut に加えて、パス・部分木・成分全体へ遅延作用を行います。"
+  },
+  {
+   "page": "tree_extensions",
+   "mode": "dynamic_subtree_aggregate",
+   "code": "T-22",
+   "title": "動的部分木集約",
+   "summary": "link・cut をしながら、指定した根での部分木の集約と部分木への作用を扱います。"
+  },
+  {
+   "page": "tree_extensions",
+   "mode": "fully_dynamic_tree_dp",
+   "code": "T-23",
+   "title": "Fully Dynamic Tree DP",
+   "summary": "link・cut と頂点の値の変更をしながら、根付き木 DP の結果を木全体を計算し直さずに答えます。"
   }
  ]
 }

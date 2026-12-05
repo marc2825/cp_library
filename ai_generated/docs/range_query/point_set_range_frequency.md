@@ -45,4 +45,4 @@ Library Checker Point Set Range Frequency。142,000 のランダム更新・問�
 
 [共通の検証入口・対応範囲](../data_structure_extensions/README.md) / [一次資料と設計判断](../data_structure_extensions/references.md)。オンライン AC は未確認です。
 
-[操作できる図解](../../visualizations/data_structure_extensions/index.html#point_set_range_frequency) / [図解の範囲](../../visualizations/data_structure_extensions/README.md) / [動く例](../../examples/range_query/point_set_range_frequency.cpp) / [カテゴリ索引](README.md)
+[操作できる図解](../../visualizations/range_query/index.html#point_set_range_frequency) / [図解の範囲](../../visualizations/data_structure_extensions/README.md) / [動く例](../../examples/range_query/point_set_range_frequency.cpp) / [カテゴリ索引](README.md)

@@ -1,6 +1,8 @@
 # 3.1〜3.6 A項目の操作できる解説
 
-[index.html](index.html) をブラウザで直接開きます。32モードの入力・操作列をJSONで編集し、「入力を反映」から履歴を作り直します。「最初・戻る・次へ・最後・再生」で状態を追えます。[APIとC++検証](../../docs/a_priority/README.md) / [一次資料](../../docs/a_priority/references.md)。
+[index.html](index.html) をブラウザで直接開きます。27モードの入力・操作列をJSONで編集し、「入力を反映」から履歴を作り直します。「最初・戻る・次へ・最後・再生」で状態を追えます。[APIとC++検証](../../docs/a_priority/README.md) / [一次資料](../../docs/a_priority/references.md)。
+
+> 区間クエリの 5 件（[dynamic_segtree](../range_query/index.html#dynamic_segtree)・[dynamic_lazy_segtree](../range_query/index.html#dynamic_lazy_segtree)・[range_actions](../range_query/index.html#range_actions)・[fenwick_tree_2d](../range_query/index.html#fenwick_tree_2d)・[segtree_2d](../range_query/index.html#segtree_2d)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
 
 各モードのサンプルが入力形式を示します。演算は区間和/アフィン変換、集合は数値の昇順、木上Moは頂点集合の例です。任意のC++コールバックを実行する画面ではありません。配列は原則16要素、操作40個、Grayは6bit、部分集合対はn<=5、順列はn<=10。FastSetは10000以下、商列挙は10000以下、二次元は8×8以下。入力と途中結果はJavaScriptの安全な整数の範囲に制限します。
 
@@ -17,4 +19,4 @@ node verify/visualizations/a_priority_model_test.js
 node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium
 ```
 
-モデルは素朴配列・集合・全探索・BFSと比較します。ブラウザは全32モードの入力編集・履歴・再生・エラー回復・ローカルリンク・390px表示を検証します。
+モデルは素朴配列・集合・全探索・BFSと比較します。ブラウザはこのページの全27モードの入力編集・履歴・再生・エラー回復・ローカルリンク・390px表示を検証します。

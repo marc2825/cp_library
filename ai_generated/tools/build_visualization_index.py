@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""図解一覧 visualizations/index.html を visualizations/entries.json から生成する。
+"""図解一覧 visualizations/index.html と、図解ページの検索に使う visualizations/assets/entries.js を
+visualizations/entries.json から生成する。
 
 entries.json には図解ごとに page（visualizations/ 以下のフォルダ）・mode（#以降）・題名・要約を
 書きます。分野・解説・実装へのリンクと検索用の同義語は、verify/*/manifest.json と
@@ -7,7 +8,7 @@ catalog/features.json から自動で決めます。決まらない項目だけ 
 entries.json に書いてください。解説リンクは tools/build_docs_html.py が作る html/ を指します。
 
   python3 tools/build_visualization_index.py          # 生成
-  python3 tools/build_visualization_index.py --check  # index.html が最新でなければ終了コード 1
+  python3 tools/build_visualization_index.py --check  # 生成物が最新でなければ終了コード 1
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VIS = "visualizations"
 ENTRIES = ROOT / VIS / "entries.json"
 INDEX = ROOT / VIS / "index.html"
+ENTRIES_JS = ROOT / VIS / "assets" / "entries.js"
 
 # 大分類 → 実装カテゴリ。カテゴリ名は tools/cp_tools/feature_catalog.py と揃える。
 GROUPS = [
@@ -363,6 +365,24 @@ def render(catalog: Catalog) -> str:
 """
 
 
+def render_entries_js(catalog: Catalog) -> str:
+    """図解ページの「図解を名前で開く」が使う一覧。要約は重いので含めず、英名・略称・機能名で引けるようにする。"""
+    rows = []
+    for item in catalog.items:
+        feature = item["feature"] or {}
+        terms = [item.get("code", ""), item["mode"].replace("_", " "), feature.get("name", ""), feature.get("name_ja", ""),
+                 *feature.get("keywords", [])]
+        if item["source"]:
+            terms.append(posixpath.splitext(posixpath.basename(item["source"]))[0].replace("_", " "))
+        rows.append({"title": item["title"], "page": item["page"], "mode": item["mode"],
+                     "category": CATEGORY_NAMES.get(item["category"], ""),
+                     "terms": " ".join(dict.fromkeys(t for t in terms if t))})
+    body = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
+    return ("// tools/build_visualization_index.py が entries.json から生成。直接編集しないこと。\n"
+            "// 図解ページの「図解を名前で開く」（assets/viewer.js）が使う。\n"
+            f"window.VisualizationEntries = [\n{body}\n];\n")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="index.html が最新かを検査するだけで書き込まない")
@@ -372,17 +392,19 @@ def main(argv=None) -> int:
         for error in catalog.errors:
             print(f"error: {error}", file=sys.stderr)
         return 2
-    output = render(catalog)
-    current = INDEX.read_text(encoding="utf-8") if INDEX.is_file() else ""
+    outputs = [(INDEX, render(catalog)), (ENTRIES_JS, render_entries_js(catalog))]
+    stale = [path for path, text in outputs if (path.read_text(encoding="utf-8") if path.is_file() else "") != text]
     if args.check:
-        if current != output:
-            print("visualizations/index.html が entries.json と一致しません。make site で再生成してください。", file=sys.stderr)
+        if stale:
+            names = "・".join(path.relative_to(ROOT).as_posix() for path in stale)
+            print(f"{names} が entries.json と一致しません。make site で再生成してください。", file=sys.stderr)
             return 1
-        print(f"visualizations/index.html is up to date ({len(catalog.items)} entries)")
+        print(f"visualizations/index.html and assets/entries.js are up to date ({len(catalog.items)} entries)")
         return 0
-    if current != output:
-        INDEX.write_text(output, encoding="utf-8")
-    print(f"visualizations/index.html: {len(catalog.items)} entries")
+    for path, text in outputs:
+        if path in stale:
+            path.write_text(text, encoding="utf-8")
+    print(f"visualizations/index.html, assets/entries.js: {len(catalog.items)} entries")
     return 0
 
 

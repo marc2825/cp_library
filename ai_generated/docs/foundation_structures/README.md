@@ -7,8 +7,8 @@
 | F-08 | [seed付き複合キーハッシュ](../basic_utility/seeded_hash.md) | [hpp](../../basic_utility/seeded_hash.hpp) | [図解](../../visualizations/foundation_structures/index.html#seeded_hash) |
 | F-08 | [Open Addressing Hash Map](../basic_utility/hash_map.md) | [hpp](../../basic_utility/hash_map.hpp) | [図解](../../visualizations/foundation_structures/index.html#hash_map) |
 | F-09 | [CSR Graph・静的隣接リスト](../graph_basic/csr_graph.md) | [hpp](../../graph/csr_graph.hpp) | [図解](../../visualizations/foundation_structures/index.html#csr_graph) |
-| F-10 | [Monoid／ActedMonoidカタログ](../range_query/monoid_catalog.md) | [hpp](../../range_query/monoid_catalog.hpp) | [図解](../../visualizations/foundation_structures/index.html#monoid_catalog) |
-| F-10 | [等差数列・多項式加算と区間和](../range_query/polynomial_add_sum.md) | [hpp](../../range_query/polynomial_add_sum.hpp) | [図解](../../visualizations/foundation_structures/index.html#polynomial_add_sum) |
+| F-10 | [Monoid／ActedMonoidカタログ](../range_query/monoid_catalog.md) | [hpp](../../range_query/monoid_catalog.hpp) | [図解](../../visualizations/range_query/index.html#monoid_catalog) |
+| F-10 | [等差数列・多項式加算と区間和](../range_query/polynomial_add_sum.md) | [hpp](../../range_query/polynomial_add_sum.hpp) | [図解](../../visualizations/range_query/index.html#polynomial_add_sum) |
 
 ## 接続と契約
 
@@ -34,6 +34,6 @@ node verify/visualizations/foundation_structures_browser_test.mjs --browser /pat
 - 多項式作用は次数0/1/4、31サイズ×400操作、分配・合成・点更新・空区間を検証します。既存affine作用の非可換な更新順も確認します。
 - Python独立比較はhash1,500入力、CSR300グラフ、多項式8,000操作の合計4,470出力。Debug/Releaseでそれぞれ比較します。
 - Associative ArrayとPoint Set Range Compositeの2ジャッジ形式を各24ケースでローカル検証。オンライン提出・ACは未確認です。
-- 図解は5モード、monoidカタログ内の7種類を扱い、C++参照値と照合します。詳細は[図の範囲](../../visualizations/foundation_structures/README.md)。
+- 図解は5モード、monoidカタログ内の7種類を扱い、C++参照値と照合します。F-10 の2件は[区間クエリの図解](../../visualizations/range_query/index.html)に移し、7種類の確認は `range_query_browser_test.mjs` で行います。詳細は[図の範囲](../../visualizations/foundation_structures/README.md)。
 
 [前回F-01〜F-07](../basic_utility/foundation.md) / [一次資料](references.md)

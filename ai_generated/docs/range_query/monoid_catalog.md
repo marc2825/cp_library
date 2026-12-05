@@ -82,4 +82,4 @@ Tの演算をO(1)とすると、行列以外のop/eはO(1)時間・領域、行�
 
 `python3 verify/run_foundation_structures.py` / `--sanitize`（`make verify-foundation-structures`）で単独／重複include、全カテゴリとの混在・複数翻訳単位、Debug/Release、使用例・差分比較を検証します。オンライン提出・ACは未確認です。
 
-[追加範囲と検証](../foundation_structures/README.md) / [参考資料](../foundation_structures/references.md) / [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/foundation_structures/index.html#monoid_catalog) / [図解の範囲](../../visualizations/foundation_structures/README.md)
+[追加範囲と検証](../foundation_structures/README.md) / [参考資料](../foundation_structures/references.md) / [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/range_query/index.html#monoid_catalog) / [図解の範囲](../../visualizations/foundation_structures/README.md)
