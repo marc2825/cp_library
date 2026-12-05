@@ -7,7 +7,7 @@ documentation_of: //static_query/static_range_lis.hpp
 
 静的列の任意の半開区間について、狭義単調増加部分列の最大長を返します。Seaweedの分割統治とunit-Monge積で関係を部分置換へ圧縮し、既存WaveletMatrixの範囲頻度で答えます。同値要素には位置の逆順にrankを付け、同値をLISへ重複採用しません。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#static_range_lis)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/static_query/index.html#static_range_lis)
 
 ## API・使用条件
 

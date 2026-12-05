@@ -2,7 +2,7 @@
 
 図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は [issue #20](https://github.com/marc2825/cp_library/issues/20) にあります。
 
-共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）と [Union-Find](union_find/index.html)（17 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
+共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
 
 ## 見本
 
@@ -53,6 +53,7 @@
 | あとで再計算・再訪する | `--muted` の破線の枠 |
 | 更新がまだ届いていない（遅延など） | `--now` の点線の枠と、短いラベル |
 | まだ触れていない | `--line-strong` の実線の枠 |
+| 図解ごとの印（根・この版で作った節点など。class は root・mark） | `--line-strong` の太い実線の枠。意味は凡例に書く |
 
 グラフの辺、木の枝、配列のセルにも同じ決まりを当てます。図解に固有の状態を足すときは、凡例に載せ、色以外の手がかりを必ず付けます。
 

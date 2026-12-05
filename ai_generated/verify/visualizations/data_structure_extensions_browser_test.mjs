@@ -61,13 +61,14 @@ try{
     ['persistent_leftist_heap',{operations:[['push',0,3],['meld',1,1]]},{tops:[null,3,3],sizes:[0,1,2]}],
     ['segment_tree_over_time',{vertices:3,times:0,edges:[]},[]]
   ];
-  for(const [mode,input,want] of edited){
+  const kept=edited.filter(([mode])=>moved.kept('data_structure_extensions',mode));
+  for(const [mode,input,want] of kept){
     await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
   assert.deepEqual(errors,[]);
-  console.log(`data structure browser: ${entries.length} modes, ${edited.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
+  console.log(`data structure browser: ${entries.length} modes, ${kept.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../static_query/static_range_mode.hpp"><code>static_query/static_range_mode.hpp</code></a></p><h1 id="static-range-moded-25">Static Range Mode（D-25）</h1>
 <p>静的列の区間で最も多い値と出現数を返します。ブロック区間ごとの候補を前計算し、問い合わせでは中央の候補と両端の値を出現位置配列で再検証します。同数ならCompare順で最小の値です。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#static_range_mode">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/static_query/index.html#static_range_mode">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>StaticRangeMode&lt;T,Compare&gt;(values,compare={},block_size=0)</code>。<code>mode(l,r)</code> → <code>optional&lt;pair&lt;T,int&gt;&gt;</code>、<code>size()</code>。0のblock_sizeは自動選択。</p>
 <p>値はコピー可能、Compareはstrict weak ordering。比較で同値の値は同じ頻度として数えます。空区間はnullopt。添字はassert。構築後の更新はありません。</p>

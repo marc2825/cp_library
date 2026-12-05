@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../static_query/static_range_lis.hpp"><code>static_query/static_range_lis.hpp</code></a></p><h1 id="static-range-lisd-26">Static Range LIS（D-26）</h1>
 <p>静的列の任意の半開区間について、狭義単調増加部分列の最大長を返します。Seaweedの分割統治とunit-Monge積で関係を部分置換へ圧縮し、既存WaveletMatrixの範囲頻度で答えます。同値要素には位置の逆順にrankを付け、同値をLISへ重複採用しません。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#static_range_lis">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/static_query/index.html#static_range_lis">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>StaticRangeLIS&lt;T,Compare&gt;(values={},compare={})</code>。<code>query(l,r)</code> → 長さ、<code>size()</code>。空区間は0。Compareをgreaterにすると狭義減少列を扱えます。</p>
 <p>値比較はstrict weak ordering。添字はassert。2^29を超える長さはlength_errorですが、実際の上限はメモリに依存します。非減少LISや部分列そのものの復元はこのAPIの対象外です。</p>

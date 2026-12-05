@@ -5,6 +5,8 @@
 > 区間クエリの 3 件（[point_set_range_frequency](../range_query/index.html#point_set_range_frequency)・[dynamic_segtree_merge_split](../range_query/index.html#dynamic_segtree_merge_split)・[segment_tree_cover](../range_query/index.html#segment_tree_cover)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
 >
 > Union-Find の 1 件（[rollback_disjoint_set_union_with_data](../union_find/index.html#rollback_disjoint_set_union_with_data)）は、新しい UI の[Union-Find の図解](../union_find/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+>
+> 静的クエリの 2 件（[static_range_mex](../static_query/index.html#static_range_mex)・[range_majority](../static_query/index.html#range_majority)）は、新しい UI の[静的クエリの図解](../static_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 
 9つのモードを選び、JSON の値・区間・操作列を変更できます。先頭/前/次/最後、再生、サンプルの復元に対応します。配列は32要素、操作は40個、時間軸は16時刻・16頂点まで。整数は原則 ±100万までの JavaScript の安全整数です。
 
