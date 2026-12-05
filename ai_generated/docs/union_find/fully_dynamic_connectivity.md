@@ -7,7 +7,7 @@ documentation_of: //union_find/fully_dynamic_connectivity.hpp
 
 一般の無向グラフに対し、オンラインで辺を追加・削除します。全域森を既存Euler Tour Treeに保存し、木辺の削除時は小さい側の成分を探索して代替辺を探します。多重辺・自己ループにも別々のIDを発行します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#fully_dynamic_connectivity)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/union_find/index.html#fully_dynamic_connectivity)
 
 ## API・使用条件
 

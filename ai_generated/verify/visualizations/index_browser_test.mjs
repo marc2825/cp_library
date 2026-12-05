@@ -132,14 +132,18 @@ try {
 
   // ---- 図解ページの .md リンクは html/ の同じページへ ---------------------
   await command("Emulation.setDeviceMetricsOverride", {width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false});
-  await load(fileURL("visualizations/union_find/index.html"), "!!document.querySelector('#forest .node')");
-  await check("document.getElementById('docs-link').href.endsWith('/html/docs/union_find/disjoint_set_union.html')");
-  await check("document.getElementById('docs-link').dataset.markdownHref.endsWith('.md')");
+  await load(fileURL("visualizations/union_find/index.html"), "!!document.querySelector('.graph .node')");
+  await check("document.getElementById('doc-link').href.endsWith('/html/docs/union_find/disjoint_set_union.html')");
+  await check("document.getElementById('side-doc-link').href.endsWith('/html/docs/union_find/disjoint_set_union.html')");
+  await check("document.getElementById('doc-link').dataset.markdownHref.endsWith('.md')");
   await checkLocalLinks();
-  // JS が後から差し替えるリンクにも追従する
-  await evaluate("document.getElementById('docs-link').setAttribute('href','../../docs/union_find/README.md')");
+  // モードを切り替えて JS がリンクを差し替えても追従する
+  await evaluate("location.hash='#potential'");
+  await wait(150);
+  await check("document.getElementById('doc-link').href.endsWith('/html/docs/union_find/potentialized_disjoint_set_union.html')");
+  await evaluate("document.getElementById('doc-link').setAttribute('href','../../docs/union_find/README.md')");
   await wait(50);
-  await check("document.getElementById('docs-link').href.endsWith('/html/docs/union_find/README.html')");
+  await check("document.getElementById('doc-link').href.endsWith('/html/docs/union_find/README.html')");
   await load(fileURL("visualizations/a_priority/index.html"), "document.querySelectorAll('a[href]').length>2");
   await check("![...document.querySelectorAll('a[href]')].some(a => /\\.md([?#]|$)/.test(a.href))");
   await checkLocalLinks();

@@ -105,11 +105,13 @@
     return el;
   }
 
-  /** 頂点と辺。tree なら入次数 0 の頂点を根として段に並べる。labels[i] が前の手順と違う頂点に印を付ける。 */
-  function graph(el, {n, edges, tree, labels, sublabels, activeVertices}, prev, {title, dashed = () => false} = {}) {
+  /** 頂点と辺。tree なら入次数 0 の頂点を根として段に並べる。labels[i] が前の手順と違う頂点に印を付ける。
+   *  activeEdges は強調する辺の番号、nodeClasses[i] は頂点に足す class（root・changed など）、topLabels[i] は頂点の上に出す短い文。 */
+  function graph(el, {n, edges, tree, labels, sublabels, topLabels, activeVertices, activeEdges, nodeClasses}, prev, {title, dashed = () => false} = {}) {
     const label = i => text(labels && labels[i] !== undefined ? labels[i] : i);
     const widths = Array.from({length: n}, (_, i) => Math.max(44, label(i).length * 8 + 18));
     let positions, width, height;
+    const top = topLabels && topLabels.some(t => t !== undefined && t !== null && t !== "") ? 18 : 0;
     if (tree) {
       // 葉を深さ優先の順に並べ、親を子の真ん中に置く（辺が交差しない）
       const indegree = Array(n).fill(0), children = Array.from({length: n}, () => []), depth = Array(n).fill(-1), slot = Array(n);
@@ -128,12 +130,12 @@
       for (let i = 0; i < n; i++) place(i, 0);
       const levels = Math.max(...depth) + 1;
       width = Math.max(320, leaves * slotWidth + 20);
-      height = levels * 68 + 8;
-      positions = Array.from({length: n}, (_, v) => ({x: 10 + (slot[v] + 0.5) * slotWidth, y: 26 + depth[v] * 68}));
+      height = levels * 68 + 8 + top;
+      positions = Array.from({length: n}, (_, v) => ({x: 10 + (slot[v] + 0.5) * slotWidth, y: 26 + top + depth[v] * 68}));
     } else {
       const per = Math.min(6, Math.max(1, n));
-      width = Math.max(560, per * 130); height = Math.ceil(n / per) * 100 + 20;
-      positions = Array.from({length: n}, (_, i) => ({x: (i % per + 0.5) * width / per, y: 50 + Math.floor(i / per) * 100}));
+      width = Math.max(560, per * 130); height = Math.ceil(n / per) * 100 + 20 + top;
+      positions = Array.from({length: n}, (_, i) => ({x: (i % per + 0.5) * width / per, y: 50 + top + Math.floor(i / per) * 100}));
     }
     const box = svg("svg", {viewBox: `0 0 ${width} ${height}`, width, role: "img", "aria-label": title || "頂点と辺の図"});
     box.style.minWidth = `${Math.min(width, 640)}px`;
@@ -141,13 +143,17 @@
     const marker = svg("marker", {id: "arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse"});
     marker.append(svg("path", {d: "M 0 0 L 10 5 L 0 10 z"}));
     defs.append(marker); box.append(defs);
+    const hot = new Set(activeEdges || []);
     edges.forEach(([u, v, edgeLabel], id) => {
       const a = positions[u], b = positions[v];
       if (!a || !b) return;
       const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
       const offset = tree ? 0 : (id % 3 - 1) * 14 + 15, cx = (a.x + b.x) / 2 - dy / len * offset, cy = (a.y + b.y) / 2 + dx / len * offset;
-      box.append(svg("path", {class: `edge${dashed(edgeLabel) ? " dashed" : ""}`, d: `M ${a.x} ${a.y + 18} Q ${cx} ${cy} ${b.x} ${b.y - 20}`, "marker-end": tree ? null : "url(#arrow)"}));
-      if (edgeLabel !== undefined && edgeLabel !== null && edgeLabel !== "") box.append(svg("text", {class: "edge-label", x: cx, y: cy - 4, "text-anchor": "middle"}, edgeLabel));
+      box.append(svg("path", {class: `edge${dashed(edgeLabel) ? " dashed" : ""}${hot.has(id) ? " now" : ""}`, d: `M ${a.x} ${a.y + 18} Q ${cx} ${cy} ${b.x} ${b.y - 20}`, "marker-end": tree ? null : "url(#arrow)"}));
+      if (edgeLabel === undefined || edgeLabel === null || edgeLabel === "") return;
+      // 木では親の下に辺が集まるので、数は子の側（6 割の位置）に置く
+      const lx = tree ? a.x + (b.x - a.x) * 0.6 : cx, ly = tree ? a.y + 18 + (b.y - 20 - a.y - 18) * 0.6 + 4 : cy - 4;
+      box.append(svg("text", {class: `edge-label${hot.has(id) ? " now" : ""}`, x: lx, y: ly, "text-anchor": "middle"}, edgeLabel));
     });
     const active = new Set(activeVertices || []);
     for (let i = 0; i < n; i++) {
@@ -155,11 +161,13 @@
       if (!p) continue;
       const was = prev && prev.labels && prev.n === n ? text(prev.labels[i]) : undefined;
       const changed = was !== undefined && was !== label(i);
-      const g = svg("g", {class: `node${changed ? " changed" : ""}${active.has(i) ? " now" : ""}`});
+      const extra = nodeClasses && nodeClasses[i] ? ` ${nodeClasses[i]}` : "";
+      const g = svg("g", {class: `node${changed ? " changed" : ""}${active.has(i) ? " now" : ""}${extra}`});
       g.append(svg("rect", {x: p.x - widths[i] / 2, y: p.y - 18, width: widths[i], height: 36, rx: 8,
         class: "shape"}));
       g.append(svg("text", {x: p.x, y: p.y + 4, "text-anchor": "middle"}, label(i)));
       if (sublabels && sublabels[i] !== undefined) g.append(svg("text", {class: "sub", x: p.x, y: p.y + 32, "text-anchor": "middle"}, sublabels[i]));
+      if (topLabels && topLabels[i] !== undefined && topLabels[i] !== null) g.append(svg("text", {class: "sub", x: p.x, y: p.y - 24, "text-anchor": "middle"}, topLabels[i]));
       if (changed) g.append(svg("title", {}, `前は ${was}`));
       box.append(g);
     }

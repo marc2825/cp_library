@@ -1,4 +1,5 @@
 // 描画から独立した教材用モデル。ブラウザと Node.js の両方で検証する。
+// operation.kind: merge（u, v, w）・leader・size・potential（u）・same・diff（u, v）。
 (function (root) {
   "use strict";
   const copy = state => ({ ...state, parent: [...state.parent], size: [...state.size], weight: [...state.weight] });
@@ -40,6 +41,19 @@
     if (kind === "leader") {
       result = find(u);
       emit(`leader(${u}) = ${result}`, `この成分のサイズは ${state.size[result]}、成分数は ${state.count} です。`, [u, result]);
+    } else if (kind === "size") {
+      const root = find(u);
+      result = state.size[root];
+      emit(`size(${u}) = ${result}`, `代表元 ${root} が成分のサイズ ${result} を持ちます。根以外のサイズは使いません。`, [u, root]);
+    } else if (kind === "potential") {
+      const root = find(u);
+      result = state.weight[u];
+      emit(`potential(${u}) = ${result}`, u === root ? `頂点 ${u} は代表元なので 0 です。`
+        : `経路圧縮のあと、頂点 ${u} の親は代表元 ${root} です。親への差分 ${result} が、代表元を 0 とした相対値です。併合で代表元が変わると、この値も変わります。`, [u, root]);
+    } else if (kind === "same") {
+      const a = find(u), b = find(v);
+      result = a === b;
+      emit(`same(${u}, ${v}) = ${result}`, result ? `どちらも代表元 ${a} の成分です。` : `代表元が ${a} と ${b} で異なるので、別の成分です。`, [u, v, a, b]);
     } else {
       let a = find(u), b = find(v);
       if (kind === "diff") {

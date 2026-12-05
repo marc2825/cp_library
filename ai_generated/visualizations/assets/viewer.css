@@ -131,6 +131,8 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .swatch.later { border: 2px dashed var(--muted); }
 .swatch.pending { border: 2px dotted var(--now); }
 .swatch.outside { border: 1.5px dashed var(--line); background: var(--surface-2); }
+.swatch.root { border: 3.5px solid var(--line-strong); }
+.swatch.edge-now { height: 0; border: 0; border-top: 3px solid var(--now); border-radius: 0; vertical-align: middle; }
 .caption { padding: 14px 22px; border-radius: var(--radius); background: var(--caption-bg); color: var(--caption-ink); min-height: 96px; }
 .caption h2 { font-size: 17px; }
 .caption p { margin: 4px 0 0; overflow-wrap: anywhere; }
@@ -224,14 +226,18 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .graph svg { display: block; max-width: 100%; height: auto; }
 .graph .edge { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
 .graph .edge.dashed { stroke-dasharray: 5 4; }
-.graph .edge-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.graph .edge-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.graph .edge-label.now { fill: var(--now); font-weight: 700; }
 .graph .node .shape { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
 .graph .node text { fill: var(--ink); font-size: 12px; font-family: var(--mono); }
 .graph .node.changed .shape { fill: var(--changed-soft); stroke: var(--changed); stroke-width: 2; }
 .graph .node.now .shape { fill: var(--now); stroke: var(--now); stroke-width: 2; }
 .graph .node.now text { fill: var(--on-now); }
 .graph .node .sub { fill: var(--muted); font-size: 10px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
-.graph .node.now .sub { fill: var(--on-now); }
+.graph .node.now .sub { fill: var(--now); font-weight: 700; }
+.graph .edge.now { stroke: var(--now); stroke-width: 3; }
+.graph .node.root .shape { stroke-width: 3.5; }
+.graph .node.root.now .shape { stroke: var(--ink); }
 .graph marker path { fill: var(--line-strong); }
 .bars { display: flex; flex-direction: column; gap: 8px; }
 .bar-row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0; position: relative; }
