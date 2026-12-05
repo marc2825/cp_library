@@ -7,7 +7,7 @@ documentation_of: //ordered_structure/finger_tree.hpp
 
 1〜4要素の左右digitと、2/3要素Nodeを持つ再帰的middleからなる実際のFinger Treeです。要素数と順序付きmonoid積を計測し、両端操作・連結・位置での分割を行います。全ノードが不変で、コピーから過去版を分岐できます。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#finger_tree)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#finger_tree)
 
 ## API・使用条件
 

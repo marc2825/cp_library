@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../ordered_structure/dynamic_bit_vector.hpp"><code>ordered_structure/dynamic_bit_vector.hpp</code></a></p><h1 id="dynamic-rankselect-bit-vectord-29">Dynamic Rank/Select Bit Vector（D-29）</h1>
 <p>要仕様化だったD-29を「挿入・削除可能なrank/selectビット列」と定義しました。implicit treapに部分木長と1の数を持たせ、0/1それぞれのprefix頻度とk番目の位置を探索します。動的Wavelet Matrixから共有します。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#dynamic_bit_vector">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/ordered_structure/index.html#dynamic_bit_vector">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>DynamicBitVector()</code> / <code>(vector&lt;bool&gt;)</code>。<code>insert(p,bit)</code>, <code>erase(p)</code> → 消したbit、<code>set(p,bit)</code>, <code>access(p)</code>、<code>rank(bit,end)</code> → <code>[0,end)</code> の個数、<code>select(bit,k)</code> → k番目の位置（0-based）、見つからなければ-1。<code>size()</code>, <code>empty()</code>, <code>clear()</code>。</p>
 <p>添字はassert。負のkや存在しない出現のselectは-1。コピーは深いコピーで O(N)、元と独立に更新できます。乱数は固定seedで再現可能です。</p>

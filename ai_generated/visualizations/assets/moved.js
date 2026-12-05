@@ -28,15 +28,28 @@
       data_structure_extensions: ["static_range_mex", "range_majority"],
       data_structure_advanced: ["static_range_mode", "static_range_lis"],
     },
+    ordered_structure: {
+      b_1_6: ["splay_tree", "red_black_tree", "weight_balanced_tree", "lazy_balanced_bst", "persistent_balanced_bst", "skew_heap", "leftist_heap", "radix_heap", "erasable_priority_queue"],
+      a_priority: ["treap", "rbst", "ordered_set", "lazy_reversible_treap", "persistent_stack", "persistent_queue"],
+      advanced: ["persistent", "persistent-kth", "treap"],
+      data_structure_extensions: ["double_ended_priority_queue", "persistent_leftist_heap"],
+      data_structure_advanced: ["rbst_segment_tree", "dynamic_bit_vector", "finger_tree", "partially_retroactive_priority_queue", "persistent_lazy_rbst"],
+    },
+  };
+  // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
+  const RENAMED = {
+    advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap"},
   };
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;
   }
   const api = {
-    MOVED,
+    MOVED, RENAMED,
     /** 旧ページ page のモード mode を移した先のページ。移していなければ null。 */
     target(page, mode) { return (table[page] && table[page][mode]) || null; },
+    /** 移した先でのモード名（名前を変えていなければ同じ）。 */
+    renamed(page, mode) { return (RENAMED[page] && RENAMED[page][mode]) || mode; },
     /** 旧ページに残すモードかどうか。 */
     kept(page, mode) { return !api.target(page, mode); },
     /** いまの URL が移したモードなら新しいページへ転送して true を返す。 */
@@ -46,7 +59,7 @@
       try { mode = decodeURIComponent(mode); } catch { /* そのまま使う */ }
       const target = api.target(page, mode);
       if (!target) return false;
-      root.location.replace(`../${target}/index.html#${encodeURIComponent(mode)}`);
+      root.location.replace(`../${target}/index.html#${encodeURIComponent(api.renamed(page, mode))}`);
       return true;
     },
   };

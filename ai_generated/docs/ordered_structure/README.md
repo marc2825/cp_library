@@ -10,6 +10,8 @@
 
 値が逐次増える前後検索には std::set/map/multiset を使います。挿入される値を先に集められ、順位や k 番目も必要なら圧縮＋BIT を選べます。標準コンテナをラップし直さず、そのまま使える補助関数と使用例を用意しています。
 
+このカテゴリの図解 30 件は [平衡二分探索木・永続データ構造の図解](../../visualizations/ordered_structure/index.html) の 1 ページにまとめてあり、ページ上部のメニューで切り替えられます。
+
 ## 共通の契約
 
 - 順序・同値判定は比較器に従います。同値は `!comp(x,y) && !comp(y,x)` であり、T の `==` は不要です。
@@ -25,6 +27,7 @@
 python3 verify/run_ordered_structure.py
 python3 verify/run_ordered_structure.py --sanitize
 node verify/visualizations/ordered_structure_model_test.js
+node verify/visualizations/ordered_structure_variants_model_test.js
 ```
 
 全ヘッダの単独／重複 include（debug/release）、逆順 include、複数翻訳単位、3 使用例、4 ジャッジ用プログラムを確認します。5 座標の頻度 0/1/2 を昇順・降順で全探索した 486 状態、400 ランダム履歴・152,000 更新操作と素朴な列を比較します。
@@ -35,9 +38,9 @@ node verify/visualizations/ordered_structure_model_test.js
 
 ## 高度なアルゴリズムの追加
 
-- [Persistent Segment Tree](persistent_segment_tree.md) / [操作できる図解](../../visualizations/advanced/index.html#persistent)
-- [Persistent Order Statistics](persistent_order_statistics.md) / [操作できる図解](../../visualizations/advanced/index.html#persistent-kth)
-- [Implicit Treap](implicit_treap.md) / [操作できる図解](../../visualizations/advanced/index.html#treap)
+- [Persistent Segment Tree](persistent_segment_tree.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#persistent_segment_tree)
+- [Persistent Order Statistics](persistent_order_statistics.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#persistent_order_statistics)
+- [Implicit Treap](implicit_treap.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#implicit_treap)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -45,12 +48,12 @@ node verify/visualizations/ordered_structure_model_test.js
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
-| Treap | [hpp](../../ordered_structure/treap.hpp) | [説明](treap.md) | [操作](../../visualizations/a_priority/index.html#treap) |
-| RBST | [hpp](../../ordered_structure/rbst.hpp) | [説明](rbst.md) | [操作](../../visualizations/a_priority/index.html#rbst) |
-| Ordered Set | [hpp](../../ordered_structure/ordered_set.hpp) | [説明](ordered_set.md) | [操作](../../visualizations/a_priority/index.html#ordered_set) |
-| Lazy Reversible Treap | [hpp](../../ordered_structure/lazy_reversible_treap.hpp) | [説明](lazy_reversible_treap.md) | [操作](../../visualizations/a_priority/index.html#lazy_reversible_treap) |
-| 永続Stack | [hpp](../../ordered_structure/persistent_stack.hpp) | [説明](persistent_stack.md) | [操作](../../visualizations/a_priority/index.html#persistent_stack) |
-| 永続Queue | [hpp](../../ordered_structure/persistent_queue.hpp) | [説明](persistent_queue.md) | [操作](../../visualizations/a_priority/index.html#persistent_queue) |
+| Treap | [hpp](../../ordered_structure/treap.hpp) | [説明](treap.md) | [操作](../../visualizations/ordered_structure/index.html#treap) |
+| RBST | [hpp](../../ordered_structure/rbst.hpp) | [説明](rbst.md) | [操作](../../visualizations/ordered_structure/index.html#rbst) |
+| Ordered Set | [hpp](../../ordered_structure/ordered_set.hpp) | [説明](ordered_set.md) | [操作](../../visualizations/ordered_structure/index.html#ordered_set) |
+| Lazy Reversible Treap | [hpp](../../ordered_structure/lazy_reversible_treap.hpp) | [説明](lazy_reversible_treap.md) | [操作](../../visualizations/ordered_structure/index.html#lazy_reversible_treap) |
+| 永続Stack | [hpp](../../ordered_structure/persistent_stack.hpp) | [説明](persistent_stack.md) | [操作](../../visualizations/ordered_structure/index.html#persistent_stack) |
+| 永続Queue | [hpp](../../ordered_structure/persistent_queue.hpp) | [説明](persistent_queue.md) | [操作](../../visualizations/ordered_structure/index.html#persistent_queue) |
 
 今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
@@ -58,22 +61,22 @@ node verify/visualizations/ordered_structure_model_test.js
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|
-| Splay Tree | [hpp](../../ordered_structure/splay_tree.hpp) | [説明・usage](splay_tree.md) | [操作](../../visualizations/b_1_6/index.html#splay_tree) |
-| Red-Black Tree | [hpp](../../ordered_structure/red_black_tree.hpp) | [説明・usage](red_black_tree.md) | [操作](../../visualizations/b_1_6/index.html#red_black_tree) |
-| Weight-Balanced Tree | [hpp](../../ordered_structure/weight_balanced_tree.hpp) | [説明・usage](weight_balanced_tree.md) | [操作](../../visualizations/b_1_6/index.html#weight_balanced_tree) |
-| Lazy Balanced BST（共通入口） | [hpp](../../ordered_structure/lazy_balanced_bst.hpp) | [説明・usage](lazy_balanced_bst.md) | [操作](../../visualizations/b_1_6/index.html#lazy_balanced_bst) |
-| 永続平衡BST | [hpp](../../ordered_structure/persistent_balanced_bst.hpp) | [説明・usage](persistent_balanced_bst.md) | [操作](../../visualizations/b_1_6/index.html#persistent_balanced_bst) |
-| Skew Heap | [hpp](../../ordered_structure/skew_heap.hpp) | [説明・usage](skew_heap.md) | [操作](../../visualizations/b_1_6/index.html#skew_heap) |
-| Leftist Heap | [hpp](../../ordered_structure/leftist_heap.hpp) | [説明・usage](leftist_heap.md) | [操作](../../visualizations/b_1_6/index.html#leftist_heap) |
-| Radix Heap（共通入口） | [hpp](../../ordered_structure/radix_heap.hpp) | [説明・usage](radix_heap.md) | [操作](../../visualizations/b_1_6/index.html#radix_heap) |
-| Erasable Priority Queue | [hpp](../../ordered_structure/erasable_priority_queue.hpp) | [説明・usage](erasable_priority_queue.md) | [操作](../../visualizations/b_1_6/index.html#erasable_priority_queue) |
+| Splay Tree | [hpp](../../ordered_structure/splay_tree.hpp) | [説明・usage](splay_tree.md) | [操作](../../visualizations/ordered_structure/index.html#splay_tree) |
+| Red-Black Tree | [hpp](../../ordered_structure/red_black_tree.hpp) | [説明・usage](red_black_tree.md) | [操作](../../visualizations/ordered_structure/index.html#red_black_tree) |
+| Weight-Balanced Tree | [hpp](../../ordered_structure/weight_balanced_tree.hpp) | [説明・usage](weight_balanced_tree.md) | [操作](../../visualizations/ordered_structure/index.html#weight_balanced_tree) |
+| Lazy Balanced BST（共通入口） | [hpp](../../ordered_structure/lazy_balanced_bst.hpp) | [説明・usage](lazy_balanced_bst.md) | [操作](../../visualizations/ordered_structure/index.html#lazy_balanced_bst) |
+| 永続平衡BST | [hpp](../../ordered_structure/persistent_balanced_bst.hpp) | [説明・usage](persistent_balanced_bst.md) | [操作](../../visualizations/ordered_structure/index.html#persistent_balanced_bst) |
+| Skew Heap | [hpp](../../ordered_structure/skew_heap.hpp) | [説明・usage](skew_heap.md) | [操作](../../visualizations/ordered_structure/index.html#skew_heap) |
+| Leftist Heap | [hpp](../../ordered_structure/leftist_heap.hpp) | [説明・usage](leftist_heap.md) | [操作](../../visualizations/ordered_structure/index.html#leftist_heap) |
+| Radix Heap（共通入口） | [hpp](../../ordered_structure/radix_heap.hpp) | [説明・usage](radix_heap.md) | [操作](../../visualizations/ordered_structure/index.html#radix_heap) |
+| Erasable Priority Queue | [hpp](../../ordered_structure/erasable_priority_queue.hpp) | [説明・usage](erasable_priority_queue.md) | [操作](../../visualizations/ordered_structure/index.html#erasable_priority_queue) |
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 
 ## D項目の追加（2026-10-24）
 
-- [D-02：Double-Ended Priority Queue](double_ended_priority_queue.md) / [図解](../../visualizations/data_structure_extensions/index.html#double_ended_priority_queue)
-- [D-06：Persistent Leftist Heap](persistent_leftist_heap.md) / [図解](../../visualizations/data_structure_extensions/index.html#persistent_leftist_heap)
+- [D-02：Double-Ended Priority Queue](double_ended_priority_queue.md) / [図解](../../visualizations/ordered_structure/index.html#double_ended_priority_queue)
+- [D-06：Persistent Leftist Heap](persistent_leftist_heap.md) / [図解](../../visualizations/ordered_structure/index.html#persistent_leftist_heap)
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
 

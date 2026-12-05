@@ -8,6 +8,8 @@
 >
 > 静的クエリの 2 件（[static_range_mex](../static_query/index.html#static_range_mex)・[range_majority](../static_query/index.html#range_majority)）は、新しい UI の[静的クエリの図解](../static_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 
+> 平衡二分探索木・永続データ構造の 2 件（[double_ended_priority_queue](../ordered_structure/index.html#double_ended_priority_queue)・[persistent_leftist_heap](../ordered_structure/index.html#persistent_leftist_heap)）は、新しい UI の[平衡二分探索木・永続データ構造の図解](../ordered_structure/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+
 9つのモードを選び、JSON の値・区間・操作列を変更できます。先頭/前/次/最後、再生、サンプルの復元に対応します。配列は32要素、操作は40個、時間軸は16時刻・16頂点まで。整数は原則 ±100万までの JavaScript の安全整数です。
 
 - 両端優先度キューは比較順の論理集合を表示します。std::multiset の赤黒木内部を描くものではありません。

@@ -8,6 +8,8 @@
 >
 > 静的クエリの 1 件（[wavelet](../static_query/index.html#wavelet)）は、新しい UI の[静的クエリの図解](../static_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 
+> 平衡二分探索木・永続データ構造の 3 件（[persistent → persistent_segment_tree](../ordered_structure/index.html#persistent_segment_tree)・[persistent-kth → persistent_order_statistics](../ordered_structure/index.html#persistent_order_statistics)・[treap → implicit_treap](../ordered_structure/index.html#implicit_treap)）は、新しい UI の[平衡二分探索木・永続データ構造の図解](../ordered_structure/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。
+
 20モード。アルゴリズムを選び、JSON入力を変更して「入力を反映」で履歴を再構築します。最初・前後・最後・再生に対応し、各段階の候補・集約・親・履歴・rankを表と配列／グラフの図で表示します。入力変更は常に新しいバッチとして扱い、更新途中の状態から別操作を始めません。外部通信・追加パッケージは不要です。
 
 学習のため次の範囲に簡略化しています。

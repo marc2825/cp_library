@@ -1249,20 +1249,6 @@
   },
   {
    "page": "data_structure_extensions",
-   "mode": "double_ended_priority_queue",
-   "code": "D-02",
-   "title": "Double-Ended Priority Queue",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
-   "page": "data_structure_extensions",
-   "mode": "persistent_leftist_heap",
-   "code": "D-06",
-   "title": "Persistent Leftist Heap",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
-   "page": "data_structure_extensions",
    "mode": "segment_tree_over_time",
    "code": "D-09",
    "title": "Segment Tree over Time",
@@ -2472,60 +2458,6 @@
   },
   {
    "page": "b_1_6",
-   "mode": "splay_tree",
-   "title": "Splay Tree",
-   "summary": "検索した節点を回転で根へ持ち上げる自己調整BSTです。重複数と部分木サイズを持ち、順位検索に対応します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "red_black_tree",
-   "title": "Red-Black Tree",
-   "summary": "左傾の赤黒木です。回転・色反転で赤い右辺、連続する赤辺、黒高さの不一致を防ぎ、重複を一節点にまとめます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "weight_balanced_tree",
-   "title": "Weight-Balanced Tree",
-   "summary": "各子の節点数が部分木全体の3/4以下になる条件を維持します。条件を破る部分木はinorder列から中央分割で再構築します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "lazy_balanced_bst",
-   "title": "Lazy Balanced BST（共通入口）",
-   "summary": "既存のLazyReversibleTreapを共有します。暗黙の添字をkeyとして挿入・削除・反転・区間作用・非可換な集約をまとめます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "persistent_balanced_bst",
-   "title": "永続平衡BST",
-   "summary": "不変なTreap節点をshared_ptrで共有し、更新経路だけをコピーします。任意のオブジェクトを残したまま新しい版を作れます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "skew_heap",
-   "title": "Skew Heap",
-   "summary": "右の経路を併合してから子を交換する併合可能heapです。常に左右を交換し、償却解析で短い総処理を保証します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "leftist_heap",
-   "title": "Leftist Heap",
-   "summary": "右の経路を併合してから子を交換する併合可能heapです。null-path lengthが左>=右となるよう交換し、右の経路を対数長に保ちます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "radix_heap",
-   "title": "Radix Heap（共通入口）",
-   "summary": "既存iwiwi実装を共有します。最後に取り出したkeyとの最高相違bitでbucketを分け、単調に取り出す整数keyを扱います。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "erasable_priority_queue",
-   "title": "Erasable Priority Queue",
-   "summary": "挿入heapと削除予約heapで遅延削除します。個数辞書で存在を確認し、不在の値を消して後続の同値挿入へ影響させることを防ぎます。"
-  },
-  {
-   "page": "b_1_6",
    "mode": "rectangle_add_rectangle_sum",
    "title": "長方形加算・長方形和",
    "summary": "矩形の四隅に差分を置きます。各差分の係数(w,-wx,-wy,wxy)を疎な2D BITで集計し、原点からの積分をwXY-wxY-wyX+wxyとして計算します。"
@@ -2905,42 +2837,6 @@
   },
   {
    "page": "a_priority",
-   "mode": "treap",
-   "title": "Treap",
-   "summary": "事前登録なしの動的なキー集合と順位検索。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "rbst",
-   "title": "RBST",
-   "summary": "事前登録なしの動的なキー集合と順位検索。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "ordered_set",
-   "title": "Ordered Set",
-   "summary": "事前登録なしの動的なキー集合と順位検索。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "lazy_reversible_treap",
-   "title": "Lazy Reversible Treap",
-   "summary": "動的列の挿入・削除・区間反転・汎用の区間作用。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "persistent_stack",
-   "title": "永続Stack",
-   "summary": "任意の版からpush/popして旧版も保持する。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "persistent_queue",
-   "title": "永続Queue",
-   "summary": "任意の版からFIFO操作して分岐を保つ。二スタック反転の分岐時の再計算を避ける。"
-  },
-  {
-   "page": "a_priority",
    "mode": "compressed_fenwick_tree_2d",
    "title": "二次元BIT（座圧版）",
    "summary": "更新点だけ登録する疎な二次元BIT。登録後の点加算と長方形和はオンライン。"
@@ -2979,24 +2875,6 @@
    "page": "advanced",
    "mode": "mo",
    "title": "Mo with Updates",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "persistent",
-   "title": "Persistent Segment Tree",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "persistent-kth",
-   "title": "Persistent Order Statistics",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "treap",
-   "title": "Implicit Treap",
    "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
@@ -3447,42 +3325,242 @@
   {
    "page": "ordered_structure",
    "mode": "set",
-   "title": "set と前後検索",
-   "summary": "重複しない集合の更新、境界と同値を含む／除く検索を試します。",
+   "title": "std::set と前後検索",
+   "summary": "重複しない集合の更新と、境界と同値を含む／除く前後検索を、並んだ値の上で追います。",
    "source": "ordered_structure/ordered_associative.hpp",
    "doc": "docs/ordered_structure/ordered_associative.md"
   },
   {
    "page": "ordered_structure",
    "mode": "multiset",
-   "title": "multiset と重複の削除",
-   "summary": "1 個だけの削除と全削除、個数と順序を確認します。",
+   "title": "std::multiset と重複の削除",
+   "summary": "1 個だけの削除と全削除、同値の前後と個数を確かめます。",
    "source": "ordered_structure/ordered_associative.hpp",
    "doc": "docs/ordered_structure/ordered_associative.md"
   },
   {
    "page": "ordered_structure",
    "mode": "map",
-   "title": "map の挿入・上書き・参照",
-   "summary": "既存値の保持、上書き、不在キーを挿入する参照の違いを観察します。",
+   "title": "std::map の挿入・上書き・参照",
+   "summary": "既存の値を保つ insert、上書きする insert_or_assign、無いキーを入れる operator[] の違いを見ます。",
    "source": "ordered_structure/ordered_associative.hpp",
    "doc": "docs/ordered_structure/ordered_associative.md"
   },
   {
    "page": "ordered_structure",
    "mode": "compression",
-   "title": "座標圧縮",
-   "summary": "ソートと同値の集約、元の値と添字の対応、未登録閾値の境界を追います。",
+   "title": "座標圧縮（CoordinateCompression）",
+   "summary": "ソートと同値の集約、元の値と添字の対応、未登録の閾値での lower・upper を追います。",
    "source": "ordered_structure/coordinate_compression.hpp",
    "doc": "docs/ordered_structure/coordinate_compression.md"
   },
   {
    "page": "ordered_structure",
    "mode": "statistics",
-   "title": "座標圧縮＋BIT の順位管理",
-   "summary": "頻度の累積和と、k 番目を探す 2 の冪幅の探索を確かめます。",
+   "title": "座標圧縮＋BIT の順位管理（CompressedOrderStatistics）",
+   "summary": "頻度の累積和（BIT）と、k 番目を探す 2 の冪幅の二分探索を確かめます。",
    "source": "ordered_structure/compressed_order_statistics.hpp",
    "doc": "docs/ordered_structure/compressed_order_statistics.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "treap",
+   "title": "Treap（優先度つき二分探索木の多重集合）",
+   "summary": "キーは二分探索木、乱数の優先度はヒープ。insert の split と erase の merge で形が決まる様子を見ます。",
+   "source": "ordered_structure/treap.hpp",
+   "doc": "docs/ordered_structure/treap.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "rbst",
+   "title": "RBST（乱数で根を選ぶ二分探索木の多重集合）",
+   "summary": "部分木の大きさに比例した確率で根を選び、昇順に入れても偏らない木を作ります。",
+   "source": "ordered_structure/rbst.hpp",
+   "doc": "docs/ordered_structure/rbst.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "ordered_set",
+   "title": "Ordered Set（重複を入れない順位つき集合）",
+   "summary": "重複を入れない順位つき集合。order_of_key と find_by_order（kth）で順位と値を行き来します。",
+   "source": "ordered_structure/ordered_set.hpp",
+   "doc": "docs/ordered_structure/ordered_set.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "splay_tree",
+   "title": "Splay Tree（参照した節点を根へ上げる木）",
+   "summary": "参照した節点を zig・zig-zig・zig-zag の回転で根へ上げ、償却 O(log n) を保ちます。",
+   "source": "ordered_structure/splay_tree.hpp",
+   "doc": "docs/ordered_structure/splay_tree.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "red_black_tree",
+   "title": "Red-Black Tree（左傾赤黒木）",
+   "summary": "左傾赤黒木。回転と色反転で赤い右辺と赤の連続を直し、黒の高さをそろえます。",
+   "source": "ordered_structure/red_black_tree.hpp",
+   "doc": "docs/ordered_structure/red_black_tree.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "weight_balanced_tree",
+   "title": "Weight-Balanced Tree（部分木の大きさで釣り合う木）",
+   "summary": "子の大きさが全体の 3/4 を超えた部分木を、中央で分けて作り直します。",
+   "source": "ordered_structure/weight_balanced_tree.hpp",
+   "doc": "docs/ordered_structure/weight_balanced_tree.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "implicit_treap",
+   "title": "Implicit Treap（位置をキーにした列）",
+   "summary": "位置をキーにした Treap。split を 2 回して区間の積・反転・移動を行い、merge で戻します。",
+   "source": "ordered_structure/implicit_treap.hpp",
+   "doc": "docs/ordered_structure/implicit_treap.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "lazy_reversible_treap",
+   "title": "Lazy Reversible Treap（区間作用と反転の列）",
+   "summary": "区間への作用と反転を節点の印として持ち、通るときに子へ配ります。",
+   "source": "ordered_structure/lazy_reversible_treap.hpp",
+   "doc": "docs/ordered_structure/lazy_reversible_treap.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "lazy_balanced_bst",
+   "title": "Lazy Balanced BST（区間作用つき平衡 BST の共通入口）",
+   "summary": "区間作用つき平衡 BST の共通入口。中身は Lazy Reversible Treap と同じ操作です。",
+   "source": "ordered_structure/lazy_balanced_bst.hpp",
+   "doc": "docs/ordered_structure/lazy_balanced_bst.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "rbst_segment_tree",
+   "title": "RBST Segment Tree（split・concat できる列の区間積）",
+   "summary": "split・concat できる永続な列で区間積を答えます。更新は新しい版を作り、古い版は残ります。",
+   "source": "ordered_structure/rbst_segment_tree.hpp",
+   "doc": "docs/ordered_structure/rbst_segment_tree.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "persistent_lazy_rbst",
+   "title": "Persistent Lazy RBST（区間作用つきの完全永続列）",
+   "summary": "区間作用と反転の印をコピーした節点に付け、どの版からでも分岐できる完全永続の列です。",
+   "source": "ordered_structure/persistent_lazy_rbst.hpp",
+   "doc": "docs/ordered_structure/persistent_lazy_rbst.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "finger_tree",
+   "title": "Finger Tree（計測つきの永続 2-3 Finger Tree）",
+   "summary": "両端の digit と 2-3 節点の背骨で、両端の追加・取り出し・split・concat を永続に行います。",
+   "source": "ordered_structure/finger_tree.hpp",
+   "doc": "docs/ordered_structure/finger_tree.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "dynamic_bit_vector",
+   "title": "Dynamic Bit Vector（挿入・削除できる rank・select）",
+   "summary": "乱数の木の各節点に bit を置き、挿入・削除しながら rank と select を答えます。",
+   "source": "ordered_structure/dynamic_bit_vector.hpp",
+   "doc": "docs/ordered_structure/dynamic_bit_vector.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "persistent_stack",
+   "title": "永続 Stack（版を分岐できるスタック）",
+   "summary": "push は新しい節点を 1 個足し、pop は親をたどるだけ。版どうしで節点を共有します。",
+   "source": "ordered_structure/persistent_stack.hpp",
+   "doc": "docs/ordered_structure/persistent_stack.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "persistent_queue",
+   "title": "永続 Queue（ダブリングで先頭を探すキュー）",
+   "summary": "末尾を指す節点と大きさで版を表し、先頭はダブリングの表で探します。",
+   "source": "ordered_structure/persistent_queue.hpp",
+   "doc": "docs/ordered_structure/persistent_queue.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "persistent_segment_tree",
+   "title": "永続セグメント木（経路コピーの一点更新）",
+   "summary": "一点更新で根から葉までの経路だけをコピーし、版ごとの区間積を答えます。",
+   "source": "ordered_structure/persistent_segment_tree.hpp",
+   "doc": "docs/ordered_structure/persistent_segment_tree.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "persistent_order_statistics",
+   "title": "Persistent Order Statistics（区間の k 番目）",
+   "summary": "接頭辞ごとの版の差で、区間の k 番目・x 未満の個数・値の範囲の個数を答えます。",
+   "source": "ordered_structure/persistent_order_statistics.hpp",
+   "doc": "docs/ordered_structure/persistent_order_statistics.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "persistent_balanced_bst",
+   "title": "永続平衡 BST（不変節点の Treap）",
+   "summary": "不変な節点の Treap。insert・erase は通った経路だけをコピーし、古い版と共有します。",
+   "source": "ordered_structure/persistent_balanced_bst.hpp",
+   "doc": "docs/ordered_structure/persistent_balanced_bst.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "leftist_heap",
+   "title": "Leftist Heap（右の背骨が短いマージ可能ヒープ）",
+   "summary": "右の背骨をたどって merge し、rank が左 ≥ 右になるよう左右を入れ替えます。",
+   "source": "ordered_structure/leftist_heap.hpp",
+   "doc": "docs/ordered_structure/leftist_heap.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "skew_heap",
+   "title": "Skew Heap（毎回左右を入れ替えるマージ可能ヒープ）",
+   "summary": "右の背骨をたどって merge し、毎回左右を入れ替えます。償却 O(log n) です。",
+   "source": "ordered_structure/skew_heap.hpp",
+   "doc": "docs/ordered_structure/skew_heap.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "persistent_leftist_heap",
+   "title": "永続 Leftist Heap（コピーしながら merge する）",
+   "summary": "merge で通る節点だけをコピーし、push・pop・meld のどの版も残します。",
+   "source": "ordered_structure/persistent_leftist_heap.hpp",
+   "doc": "docs/ordered_structure/persistent_leftist_heap.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "radix_heap",
+   "title": "Radix Heap（取り出す値が単調なヒープ）",
+   "summary": "最後に取り出したキーとの最上位の違うビットでバケットを分け、単調な取り出しを速くします。",
+   "source": "ordered_structure/radix_heap.hpp",
+   "doc": "docs/ordered_structure/radix_heap.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "erasable_priority_queue",
+   "title": "Erasable Priority Queue（遅延削除つき）",
+   "summary": "消した値は削除予定のヒープに入れ、2 つの top が等しい間だけ両方から取り出します。",
+   "source": "ordered_structure/erasable_priority_queue.hpp",
+   "doc": "docs/ordered_structure/erasable_priority_queue.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "double_ended_priority_queue",
+   "title": "Double-Ended Priority Queue（最小と最大の両方）",
+   "summary": "最小と最大の両方を取り出せるキュー。同じ値は 1 個ずつ消えます。",
+   "source": "ordered_structure/double_ended_priority_queue.hpp",
+   "doc": "docs/ordered_structure/double_ended_priority_queue.md"
+  },
+  {
+   "page": "ordered_structure",
+   "mode": "partially_retroactive_priority_queue",
+   "title": "Partially Retroactive Priority Queue（過去の操作を足し引きする）",
+   "summary": "過去の時刻に insert・delete-min を足し引きし、bridge を使って今の中身を直します。",
+   "source": "ordered_structure/partially_retroactive_priority_queue.hpp",
+   "doc": "docs/ordered_structure/partially_retroactive_priority_queue.md"
   },
   {
    "page": "offline_query",
@@ -4408,45 +4486,10 @@
   },
   {
    "page": "data_structure_advanced",
-   "mode": "rbst_segment_tree",
-   "code": "D-23",
-   "title": "RBST-based Segment Tree",
-   "summary": "挿入・削除できる列について、区間のモノイド積を答えます。部分木の大きさの比で根を選ぶ RBST を使います。"
-  },
-  {
-   "page": "data_structure_advanced",
    "mode": "static_range_inversions",
    "code": "D-27",
    "title": "静的転倒数クエリ",
    "summary": "区間ごとの転倒数を、Mo の順序と Fenwick Tree で数えます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "dynamic_bit_vector",
-   "code": "D-29",
-   "title": "Dynamic Rank/Select Bit Vector",
-   "summary": "挿入・削除できる bit 列で、rank と select を答えます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "finger_tree",
-   "code": "D-30",
-   "title": "Measured Persistent Finger Tree",
-   "summary": "両端への追加・連結・位置での分割を、不変なノードで行う永続な列です。要素数とモノイド積を測りながら進みます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "partially_retroactive_priority_queue",
-   "code": "D-31",
-   "title": "Partially Retroactive Priority Queue",
-   "summary": "過去の挿入・最小値の削除を後から足したり消したりして、現在の最小値を答えます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "persistent_lazy_rbst",
-   "code": "D-32",
-   "title": "Fully Persistent Lazy RBST",
-   "summary": "列の挿入・削除・反転・区間作用を経路コピーで完全永続にし、過去のどの版からでも分岐できます。"
   },
   {
    "page": "data_structure_advanced",

@@ -51,4 +51,4 @@ push/pop/meld は O(log(a+b+1)) 時間・追加ノード（空との meld は O(
 
 [共通の検証入口・対応範囲](../data_structure_extensions/README.md) / [一次資料と設計判断](../data_structure_extensions/references.md)。オンライン AC は未確認です。
 
-[操作できる図解](../../visualizations/data_structure_extensions/index.html#persistent_leftist_heap) / [図解の範囲](../../visualizations/data_structure_extensions/README.md) / [動く例](../../examples/ordered_structure/persistent_leftist_heap.cpp) / [カテゴリ索引](README.md)
+[操作できる図解](../../visualizations/ordered_structure/index.html#persistent_leftist_heap) / [図解の範囲](../../visualizations/data_structure_extensions/README.md) / [動く例](../../examples/ordered_structure/persistent_leftist_heap.cpp) / [カテゴリ索引](README.md)

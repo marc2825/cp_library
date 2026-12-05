@@ -8,6 +8,8 @@
 >
 > 静的クエリの 2 件（[static_range_mode](../static_query/index.html#static_range_mode)・[static_range_lis](../static_query/index.html#static_range_lis)）は、新しい UI の[静的クエリの図解](../static_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 
+> 平衡二分探索木・永続データ構造の 5 件（[rbst_segment_tree](../ordered_structure/index.html#rbst_segment_tree)・[dynamic_bit_vector](../ordered_structure/index.html#dynamic_bit_vector)・[finger_tree](../ordered_structure/index.html#finger_tree)・[partially_retroactive_priority_queue](../ordered_structure/index.html#partially_retroactive_priority_queue)・[persistent_lazy_rbst](../ordered_structure/index.html#persistent_lazy_rbst)）は、新しい UI の[平衡二分探索木・永続データ構造の図解](../ordered_structure/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+
 モードを選び、JSONを変更して「実行」します。「次へ」「戻る」「再生」で制約の伝播、成分、線形値の交差、列と集約、区間の頻度、bit段の安定分割、retroactiveのbridge、boxと距離を追えます。範囲は0-based・半開区間です。ブラウザ用に列60要素・操作200件・安全な整数の範囲へ制限しています。
 
 - D-20は3要素の置換群を扱い、根からの積の順序を表示します。

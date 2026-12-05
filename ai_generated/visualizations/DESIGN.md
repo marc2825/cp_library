@@ -2,7 +2,7 @@
 
 図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は [issue #20](https://github.com/marc2825/cp_library/issues/20) にあります。
 
-共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
+共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
 
 ## 見本
 
@@ -54,6 +54,8 @@
 | 更新がまだ届いていない（遅延など） | `--now` の点線の枠と、短いラベル |
 | まだ触れていない | `--line-strong` の実線の枠 |
 | 図解ごとの印（根・この版で作った節点など。class は root・mark） | `--line-strong` の太い実線の枠。意味は凡例に書く |
+| 赤黒木の赤い節点（class は red） | `--line-strong` の太い破線の枠。凡例に「点線の枠：赤の節点」と書く |
+| 二分木の空いた側（class は ghost） | 描かない。片方の子しかない節点でも、子が左右どちらかを位置で示すための見えない節点 |
 
 グラフの辺、木の枝、配列のセルにも同じ決まりを当てます。図解に固有の状態を足すときは、凡例に載せ、色以外の手がかりを必ず付けます。
 

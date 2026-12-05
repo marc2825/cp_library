@@ -7,7 +7,7 @@ documentation_of: //ordered_structure/rbst_segment_tree.hpp
 
 要仕様化だったD-23を「挿入・削除できる列のモノイド区間積」と定義しました。左右のサイズ比で根を選ぶ実際のRBSTを用い、PersistentLazyRBSTに恒等作用を与えて実装を共有します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#rbst_segment_tree)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#rbst_segment_tree)
 
 ## API・使用条件
 

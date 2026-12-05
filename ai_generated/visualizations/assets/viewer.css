@@ -133,6 +133,7 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .swatch.outside { border: 1.5px dashed var(--line); background: var(--surface-2); }
 .swatch.root { border: 3.5px solid var(--line-strong); }
 .swatch.mark { border: 3.5px solid var(--line-strong); }
+.swatch.red { border: 2.5px dashed var(--line-strong); }
 .swatch.edge-now { height: 0; border: 0; border-top: 3px solid var(--now); border-radius: 0; vertical-align: middle; }
 .swatch.edge-dashed { height: 0; border: 0; border-top: 2px dashed var(--line-strong); border-radius: 0; vertical-align: middle; }
 .swatch.edge { height: 0; border: 0; border-top: 2px solid var(--line-strong); border-radius: 0; vertical-align: middle; }
@@ -243,6 +244,10 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .graph .node.now .sub { fill: var(--now); font-weight: 700; }
 .graph .edge.now { stroke: var(--now); stroke-width: 3; }
 .graph .node.root .shape { stroke-width: 3.5; }
+/* 二分木で片方の子しかないとき、左右がわかるよう空いた側に置く見えない節点 */
+.graph .node.ghost { visibility: hidden; }
+/* 赤黒木の赤の節点（色だけに頼らず点線の枠にする） */
+.graph .node.red .shape { stroke-dasharray: 5 3; stroke-width: 2.5; }
 .graph .node.root.now .shape { stroke: var(--ink); }
 .graph marker path { fill: var(--line-strong); }
 .bars { display: flex; flex-direction: column; gap: 8px; }
