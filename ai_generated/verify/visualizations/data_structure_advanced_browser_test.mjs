@@ -61,13 +61,14 @@ try{
     ['persistent_lazy_rbst',{values:[4,5],apply:[0,2,2],reverse:[0,2],query:[0,1]},['9','13','7']],
     ['dynamic_bit_vector',{values:[0],ops:[['insert',1,1]],rank:[0,2],selects:[[1,0],[0,2]]},['1','1','-1']]
   ];
-  for(const [mode,input,want] of edited){
+  const kept=edited.filter(([mode])=>moved.kept('data_structure_advanced',mode));
+  for(const [mode,input,want] of kept){
     await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
   assert.deepEqual(errors,[]);
-  console.log(`advanced data structure browser: ${entries.length} modes, ${edited.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
+  console.log(`advanced data structure browser: ${entries.length} modes, ${kept.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

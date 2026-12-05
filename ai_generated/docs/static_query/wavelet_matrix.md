@@ -5,7 +5,7 @@ documentation_of: //static_query/wavelet_matrix.hpp
 
 # Wavelet Matrix
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#wavelet) / [実装](../../static_query/wavelet_matrix.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/static_query/index.html#wavelet) / [実装](../../static_query/wavelet_matrix.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

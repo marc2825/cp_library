@@ -21,6 +21,13 @@
       data_structure_extensions: ["rollback_disjoint_set_union_with_data"],
       data_structure_advanced: ["group_potentialized_disjoint_set_union", "fully_dynamic_connectivity"],
     },
+    static_query: {
+      b_1_6: ["weighted_wavelet_matrix", "wavelet_tree", "persistent_binary_trie", "priority_sum", "dynamic_bitset", "succinct_bit_vector", "linear_rmq", "sqrt_tree"],
+      a_priority: ["disjoint_sparse_table", "binary_trie", "fast_set"],
+      advanced: ["wavelet"],
+      data_structure_extensions: ["static_range_mex", "range_majority"],
+      data_structure_advanced: ["static_range_mode", "static_range_lis"],
+    },
   };
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {

@@ -7,7 +7,7 @@ documentation_of: //static_query/static_range_mode.hpp
 
 静的列の区間で最も多い値と出現数を返します。ブロック区間ごとの候補を前計算し、問い合わせでは中央の候補と両端の値を出現位置配列で再検証します。同数ならCompare順で最小の値です。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#static_range_mode)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/static_query/index.html#static_range_mode)
 
 ## API・使用条件
 

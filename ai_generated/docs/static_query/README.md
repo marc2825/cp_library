@@ -13,6 +13,8 @@
 
 Sparse Table は区間の両端が任意でも使えますが、O(1) 取得には冪等性が必要です。単調キュー・SWAG は右端への追加と左端からの削除を繰り返す場合に使います。両端を伸縮する場合はSWAG Dequeを使います。値の更新や任意区間の和には [3.3 のセグ木・Fenwick Tree](../range_query/README.md) を選べます。
 
+このカテゴリの図解 22 件は [静的クエリの図解](../../visualizations/static_query/index.html) の 1 ページにまとめてあり、ページ上部のメニューで切り替えられます。
+
 ## 共通の契約
 
 - 区間は半開区間 `[l,r)`。添字が見つからない最近傍検索は -1 を返します。
@@ -29,6 +31,7 @@ Sparse Table は区間の両端が任意でも使えますが、O(1) 取得に�
 python3 verify/run_static_query.py
 python3 verify/run_static_query.py --sanitize
 node verify/visualizations/static_query_model_test.js
+node verify/visualizations/static_query_variants_model_test.js
 ```
 
 全ヘッダの単独／重複 include（debug/release）、逆順 include、複数翻訳単位、4 使用例、6 ジャッジ用プログラムを確認します。長さ 0〜8 の三値配列 9,841 個を全探索し、全区間の RMQ、最近傍、全窓を素朴解と比較します。さらに 240 ランダム FIFO 履歴・120,000 操作、20 万要素、比較・集約演算回数の線形上限を検証します。
@@ -41,7 +44,7 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 
 ## 高度なアルゴリズムの追加
 
-- [Wavelet Matrix](wavelet_matrix.md) / [操作できる図解](../../visualizations/advanced/index.html#wavelet)
+- [Wavelet Matrix](wavelet_matrix.md) / [操作できる図解](../../visualizations/static_query/index.html#wavelet)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -49,9 +52,9 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
-| Disjoint Sparse Table | [hpp](../../static_query/disjoint_sparse_table.hpp) | [説明](disjoint_sparse_table.md) | [操作](../../visualizations/a_priority/index.html#disjoint_sparse_table) |
-| Binary Trie | [hpp](../../static_query/binary_trie.hpp) | [説明](binary_trie.md) | [操作](../../visualizations/a_priority/index.html#binary_trie) |
-| Fast Set / Predecessor Set | [hpp](../../static_query/fast_set.hpp) | [説明](fast_set.md) | [操作](../../visualizations/a_priority/index.html#fast_set) |
+| Disjoint Sparse Table | [hpp](../../static_query/disjoint_sparse_table.hpp) | [説明](disjoint_sparse_table.md) | [操作](../../visualizations/static_query/index.html#disjoint_sparse_table) |
+| Binary Trie | [hpp](../../static_query/binary_trie.hpp) | [説明](binary_trie.md) | [操作](../../visualizations/static_query/index.html#binary_trie) |
+| Fast Set / Predecessor Set | [hpp](../../static_query/fast_set.hpp) | [説明](fast_set.md) | [操作](../../visualizations/static_query/index.html#fast_set) |
 | Ordered Setの共通入口 | [hpp](../../static_query/ordered_set.hpp) | [説明](ordered_set.md) | [操作](../../visualizations/a_priority/index.html#ordered_set) |
 
 今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
@@ -60,21 +63,21 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|
-| Wavelet Matrixの区間和拡張 | [hpp](../../static_query/weighted_wavelet_matrix.hpp) | [説明・usage](weighted_wavelet_matrix.md) | [操作](../../visualizations/b_1_6/index.html#weighted_wavelet_matrix) |
-| Wavelet Tree | [hpp](../../static_query/wavelet_tree.hpp) | [説明・usage](wavelet_tree.md) | [操作](../../visualizations/b_1_6/index.html#wavelet_tree) |
-| Persistent Binary Trie | [hpp](../../static_query/persistent_binary_trie.hpp) | [説明・usage](persistent_binary_trie.md) | [操作](../../visualizations/b_1_6/index.html#persistent_binary_trie) |
-| Priority Sum（上位・下位k個の和） | [hpp](../../static_query/priority_sum.hpp) | [説明・usage](priority_sum.md) | [操作](../../visualizations/b_1_6/index.html#priority_sum) |
-| Dynamic Bitset | [hpp](../../static_query/dynamic_bitset.hpp) | [説明・usage](dynamic_bitset.md) | [操作](../../visualizations/b_1_6/index.html#dynamic_bitset) |
-| Succinct Bit Vector | [hpp](../../static_query/succinct_bit_vector.hpp) | [説明・usage](succinct_bit_vector.md) | [操作](../../visualizations/b_1_6/index.html#succinct_bit_vector) |
-| Linear RMQ | [hpp](../../static_query/linear_rmq.hpp) | [説明・usage](linear_rmq.md) | [操作](../../visualizations/b_1_6/index.html#linear_rmq) |
-| Sqrt Tree | [hpp](../../static_query/sqrt_tree.hpp) | [説明・usage](sqrt_tree.md) | [操作](../../visualizations/b_1_6/index.html#sqrt_tree) |
+| Wavelet Matrixの区間和拡張 | [hpp](../../static_query/weighted_wavelet_matrix.hpp) | [説明・usage](weighted_wavelet_matrix.md) | [操作](../../visualizations/static_query/index.html#weighted_wavelet_matrix) |
+| Wavelet Tree | [hpp](../../static_query/wavelet_tree.hpp) | [説明・usage](wavelet_tree.md) | [操作](../../visualizations/static_query/index.html#wavelet_tree) |
+| Persistent Binary Trie | [hpp](../../static_query/persistent_binary_trie.hpp) | [説明・usage](persistent_binary_trie.md) | [操作](../../visualizations/static_query/index.html#persistent_binary_trie) |
+| Priority Sum（上位・下位k個の和） | [hpp](../../static_query/priority_sum.hpp) | [説明・usage](priority_sum.md) | [操作](../../visualizations/static_query/index.html#priority_sum) |
+| Dynamic Bitset | [hpp](../../static_query/dynamic_bitset.hpp) | [説明・usage](dynamic_bitset.md) | [操作](../../visualizations/static_query/index.html#dynamic_bitset) |
+| Succinct Bit Vector | [hpp](../../static_query/succinct_bit_vector.hpp) | [説明・usage](succinct_bit_vector.md) | [操作](../../visualizations/static_query/index.html#succinct_bit_vector) |
+| Linear RMQ | [hpp](../../static_query/linear_rmq.hpp) | [説明・usage](linear_rmq.md) | [操作](../../visualizations/static_query/index.html#linear_rmq) |
+| Sqrt Tree | [hpp](../../static_query/sqrt_tree.hpp) | [説明・usage](sqrt_tree.md) | [操作](../../visualizations/static_query/index.html#sqrt_tree) |
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 
 ## D項目の追加（2026-10-24）
 
-- [D-03：Static Range MEX](static_range_mex.md) / [図解](../../visualizations/data_structure_extensions/index.html#static_range_mex)
-- [D-04：Range Majority](range_majority.md) / [図解](../../visualizations/data_structure_extensions/index.html#range_majority)
+- [D-03：Static Range MEX](static_range_mex.md) / [図解](../../visualizations/static_query/index.html#static_range_mex)
+- [D-04：Range Majority](range_majority.md) / [図解](../../visualizations/static_query/index.html#range_majority)
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
 - [Static Range Mode](./static_range_mode.md)（D-25）

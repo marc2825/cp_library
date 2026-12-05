@@ -1256,20 +1256,6 @@
   },
   {
    "page": "data_structure_extensions",
-   "mode": "static_range_mex",
-   "code": "D-03",
-   "title": "Static Range MEX",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
-   "page": "data_structure_extensions",
-   "mode": "range_majority",
-   "code": "D-04",
-   "title": "Range Majority",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
-   "page": "data_structure_extensions",
    "mode": "persistent_leftist_heap",
    "code": "D-06",
    "title": "Persistent Leftist Heap",
@@ -2486,54 +2472,6 @@
   },
   {
    "page": "b_1_6",
-   "mode": "weighted_wavelet_matrix",
-   "title": "Wavelet Matrixの区間和拡張",
-   "summary": "keyのbitごとにstable partitionを行い、並べ替えた重みの累積和も保持します。値域内の重み和と、keyが小さいk点の重み和を求めます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "wavelet_tree",
-   "title": "Wavelet Tree",
-   "summary": "圧縮した値域を二分する木です。各節点に左の子へ進む要素数のprefixを持ち、位置区間を子の区間へ写します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "persistent_binary_trie",
-   "title": "Persistent Binary Trie",
-   "summary": "uint64の各bitで分岐するTrieの根から葉までをコピーし、任意の版へ挿入・削除します。XOR後の順序統計も元の版を変えずに検索します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "priority_sum",
-   "title": "Priority Sum（上位・下位k個の和）",
-   "summary": "比較器順の先頭k個と残りを二つのmultisetに分け、選ばれた側の和を保持します。kの変更や重複値の一個削除に対応します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "dynamic_bitset",
-   "title": "Dynamic Bitset",
-   "summary": "実行時長のbit列をuint64の配列に格納し、word単位の集合演算とshiftを行います。最後のwordの未使用bitを常に0に保ちます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "succinct_bit_vector",
-   "title": "Succinct Bit Vector",
-   "summary": "bit本体を64bit wordに詰め、各word直前までの1の数を保持します。rankから二分探索してselectを得ます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "linear_rmq",
-   "title": "Linear RMQ",
-   "summary": "log N/2程度の小ブロック内の単調stackをbitmaskにし、端のRMQをbit操作で答えます。ブロック最小値だけのSparse Tableは全体で線形サイズです。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "sqrt_tree",
-   "title": "Sqrt Tree",
-   "summary": "平方分割をlog log N層に再帰し、各層でprefix・suffixと完全ブロック間の積を前計算します。左右端の最高相違bitから使う層を定数時間で選びます。"
-  },
-  {
-   "page": "b_1_6",
    "mode": "splay_tree",
    "title": "Splay Tree",
    "summary": "検索した節点を回転で根へ持ち上げる自己調整BSTです。重複数と部分木サイズを持ち、順位検索に対応します。"
@@ -2967,24 +2905,6 @@
   },
   {
    "page": "a_priority",
-   "mode": "disjoint_sparse_table",
-   "title": "Disjoint Sparse Table",
-   "summary": "結合則だけで静的な区間積をO(1)照会。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "binary_trie",
-   "title": "Binary Trie",
-   "summary": "整数多重集合の順位・k番目・XOR一括変更・最小XOR側の検索。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "fast_set",
-   "title": "Fast Set / Predecessor Set",
-   "summary": "固定整数宇宙の集合を64bitの階層ビット列で管理。"
-  },
-  {
-   "page": "a_priority",
    "mode": "treap",
    "title": "Treap",
    "summary": "事前登録なしの動的なキー集合と順位検索。"
@@ -3048,12 +2968,6 @@
    "mode": "mo_on_tree",
    "title": "Mo on Tree",
    "summary": "森の頂点パスをEuler列の区間に写し、偶奇のtoggleで集計。"
-  },
-  {
-   "page": "advanced",
-   "mode": "wavelet",
-   "title": "Wavelet Matrix",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
    "page": "advanced",
@@ -3352,47 +3266,183 @@
   {
    "page": "static_query",
    "mode": "sparse",
-   "title": "Sparse Table",
-   "summary": "2 の冪の前計算と、重なりを許す 2 区間の問い合わせを追います。",
+   "title": "Sparse Table（冪等な区間の最小）",
+   "summary": "長さ 2^k の区間の表を作り、重なってよい 2 区間で最小・最大を O(1) で答えます。",
    "source": "static_query/sparse_table.hpp",
    "doc": "docs/static_query/sparse_table.md"
   },
   {
    "page": "static_query",
+   "mode": "disjoint_sparse_table",
+   "title": "Disjoint Sparse Table（冪等でない演算の区間積）",
+   "summary": "ブロックの中央から左右へ累積し、重ならない 2 つの値で区間和を O(1) で答えます。",
+   "source": "static_query/disjoint_sparse_table.hpp",
+   "doc": "docs/static_query/disjoint_sparse_table.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "sqrt_tree",
+   "title": "Sqrt Tree（区間積を O(1)・構築 O(n log log n)）",
+   "summary": "層ごとの prefix・suffix・between から、高々 3 つの積で区間積を答えます。",
+   "source": "static_query/sqrt_tree.hpp",
+   "doc": "docs/static_query/sqrt_tree.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "linear_rmq",
+   "title": "Linear RMQ（ブロックとマスクで O(1) の区間最小）",
+   "summary": "ブロック内は単調スタックのマスクと ctz、ブロック間は Sparse Table で最小の位置を答えます。",
+   "source": "static_query/linear_rmq.hpp",
+   "doc": "docs/static_query/linear_rmq.md"
+  },
+  {
+   "page": "static_query",
    "mode": "stack",
-   "title": "Monotonic Stack",
-   "summary": "最近傍の候補を捨てる理由と、等値・走査方向による違いを確認します。",
+   "title": "単調スタック（最も近い条件を満たす要素）",
+   "summary": "候補を頂上から取り除き、左右の最も近い小さい・大きい要素を O(n) で求めます。",
    "source": "static_query/monotonic_stack.hpp",
    "doc": "docs/static_query/monotonic_stack.md"
   },
   {
    "page": "static_query",
    "mode": "queue",
-   "title": "Monotonic Queue",
-   "summary": "論理キューと候補列を並べて、追加と期限切れを観察します。",
+   "title": "単調キュー（FIFO の最良値）",
+   "summary": "悪い候補を末尾から捨て、論理的な先頭と候補を分けて最良値を保ちます。",
    "source": "static_query/monotonic_queue.hpp",
    "doc": "docs/static_query/monotonic_queue.md"
   },
   {
    "page": "static_query",
    "mode": "window",
-   "title": "Sliding Window Minimum",
-   "summary": "固定長の窓を進め、最良値と最も左の添字を出力します。",
+   "title": "スライド窓の最小値",
+   "summary": "単調キューで窓を 1 つずつ進め、各窓の最小値と最も左の位置を出します。",
    "source": "static_query/sliding_window_minimum.hpp",
    "doc": "docs/static_query/sliding_window_minimum.md"
   },
   {
    "page": "static_query",
    "mode": "swag",
-   "title": "SWAG",
-   "summary": "文字列の連結と和を切り替え、2 スタックの集約の向きを確かめます。"
+   "title": "SWAG（2 本のスタックで作るキュー）",
+   "summary": "front・back の累積の向きを守り、非可換なモノイドのキューの積を保ちます。",
+   "source": "static_query/swag.hpp",
+   "doc": "docs/static_query/swag.md"
   },
   {
    "page": "static_query",
    "mode": "swag_deque",
    "code": "D-01",
-   "title": "SWAG Deque",
-   "summary": "両端を追加・削除し、半分ずつの再構築と順序を保つ集約を追います。"
+   "title": "SWAG Deque（両端の追加・削除）",
+   "summary": "空になった側を半分ずつ作り直し、両端の追加・削除とモノイド積を保ちます。",
+   "source": "static_query/swag_deque.hpp",
+   "doc": "docs/static_query/swag_deque.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "succinct_bit_vector",
+   "title": "簡潔ビットベクトル（rank・select）",
+   "summary": "語ごとの 1 の個数の累積で rank を O(1)、rank の二分探索で select を求めます。",
+   "source": "static_query/succinct_bit_vector.hpp",
+   "doc": "docs/static_query/succinct_bit_vector.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "wavelet",
+   "title": "Wavelet Matrix（区間の k 番目・個数）",
+   "summary": "上位ビットから段ごとに安定分割し、区間の k 番目・x 未満の個数・前後の値を求めます。",
+   "source": "static_query/wavelet_matrix.hpp",
+   "doc": "docs/static_query/wavelet_matrix.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "weighted_wavelet_matrix",
+   "title": "重み付き Wavelet Matrix（区間の重み和）",
+   "summary": "段ごとの重みの累積和で、キーの範囲の重み和と小さい k 個の重み和を求めます。",
+   "source": "static_query/weighted_wavelet_matrix.hpp",
+   "doc": "docs/static_query/weighted_wavelet_matrix.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "wavelet_tree",
+   "title": "Wavelet Tree（値の範囲を半分ずつ分ける木）",
+   "summary": "値の範囲を二分する木と prefix で、区間の k 番目と個数を求めます。",
+   "source": "static_query/wavelet_tree.hpp",
+   "doc": "docs/static_query/wavelet_tree.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "fast_set",
+   "title": "Fast Set（64 分木の整数集合）",
+   "summary": "語が空でないかを上の段の 1 bit で持ち、追加・削除・次・前を段をたどって求めます。",
+   "source": "static_query/fast_set.hpp",
+   "doc": "docs/static_query/fast_set.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "dynamic_bitset",
+   "title": "Dynamic Bitset（実行時の長さのビット列）",
+   "summary": "語ごとの AND・OR・XOR・シフトと、最後の語の trim、find_next を追います。",
+   "source": "static_query/dynamic_bitset.hpp",
+   "doc": "docs/static_query/dynamic_bitset.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "binary_trie",
+   "title": "Binary Trie（全体 XOR と k 番目）",
+   "summary": "上位ビットからたどる多重集合で、全体 XOR・k 番目・x 未満の個数を求めます。",
+   "source": "static_query/binary_trie.hpp",
+   "doc": "docs/static_query/binary_trie.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "persistent_binary_trie",
+   "title": "永続 Binary Trie（版を分岐できる多重集合）",
+   "summary": "経路だけコピーして新しい根を作り、元の版を残したまま追加・削除・k 番目を求めます。",
+   "source": "static_query/persistent_binary_trie.hpp",
+   "doc": "docs/static_query/persistent_binary_trie.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "priority_sum",
+   "title": "Priority Sum（上位 k 個の和）",
+   "summary": "先頭 k 個と残りの 2 つの multiset を balance し、選んだ側の和を保ちます。",
+   "source": "static_query/priority_sum.hpp",
+   "doc": "docs/static_query/priority_sum.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "static_range_mex",
+   "code": "D-03",
+   "title": "区間 mex（Static Range Mex）",
+   "summary": "値ごとの最後の位置を持つ永続セグメント木を降りて、区間に出ない最小の値を求めます。",
+   "source": "static_query/static_range_mex.hpp",
+   "doc": "docs/static_query/static_range_mex.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "range_majority",
+   "code": "D-04",
+   "title": "区間の過半数（Range Majority）",
+   "summary": "Boyer–Moore の投票をセグメント木で合わせ、候補の出現数を確かめます。",
+   "source": "static_query/range_majority.hpp",
+   "doc": "docs/static_query/range_majority.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "static_range_mode",
+   "code": "D-25",
+   "title": "区間の最頻値（Static Range Mode）",
+   "summary": "ブロック列の最頻値と両端のはみ出しだけを候補にして、区間の最頻値を求めます。",
+   "source": "static_query/static_range_mode.hpp",
+   "doc": "docs/static_query/static_range_mode.md"
+  },
+  {
+   "page": "static_query",
+   "mode": "static_range_lis",
+   "code": "D-26",
+   "title": "区間 LIS（Static Range LIS）",
+   "summary": "値を順位の順列に直し、区間の狭義増加部分列の最長の長さを求めます。",
+   "source": "static_query/static_range_lis.hpp",
+   "doc": "docs/static_query/static_range_lis.md"
   },
   {
    "page": "ordered_structure",
@@ -4362,20 +4412,6 @@
    "code": "D-23",
    "title": "RBST-based Segment Tree",
    "summary": "挿入・削除できる列について、区間のモノイド積を答えます。部分木の大きさの比で根を選ぶ RBST を使います。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "static_range_mode",
-   "code": "D-25",
-   "title": "Static Range Mode",
-   "summary": "静的な列の区間で最も多い値と出現数を答えます。ブロックごとの候補と、両端の値の出現位置で確かめます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "static_range_lis",
-   "code": "D-26",
-   "title": "Static Range LIS",
-   "summary": "静的な列の任意の区間について、狭義単調増加部分列の最大長を答えます。"
   },
   {
    "page": "data_structure_advanced",

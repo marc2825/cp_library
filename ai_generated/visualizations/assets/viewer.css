@@ -132,6 +132,7 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .swatch.pending { border: 2px dotted var(--now); }
 .swatch.outside { border: 1.5px dashed var(--line); background: var(--surface-2); }
 .swatch.root { border: 3.5px solid var(--line-strong); }
+.swatch.mark { border: 3.5px solid var(--line-strong); }
 .swatch.edge-now { height: 0; border: 0; border-top: 3px solid var(--now); border-radius: 0; vertical-align: middle; }
 .swatch.edge-dashed { height: 0; border: 0; border-top: 2px dashed var(--line-strong); border-radius: 0; vertical-align: middle; }
 .swatch.edge { height: 0; border: 0; border-top: 2px solid var(--line-strong); border-radius: 0; vertical-align: middle; }
@@ -207,6 +208,7 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .cell.pending { border: 2px dotted var(--now); }
 .cell.outside { border: 1.5px dashed var(--line); background: var(--surface-2); color: var(--muted); }
 .cell.outside .value { font-size: 13px; font-weight: 400; }
+.cell.mark { border: 3.5px solid var(--line-strong); }
 .cell.now { border: 2px solid var(--now); background: var(--now); color: var(--on-now); box-shadow: 0 0 0 4px var(--ring); }
 .cell.now .range, .cell.now .was, .cell.now .note { color: var(--on-now); }
 .cell.now .tag { background: var(--on-now); color: var(--now); }
