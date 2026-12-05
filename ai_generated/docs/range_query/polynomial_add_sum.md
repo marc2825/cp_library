@@ -57,4 +57,4 @@ leaf/op/mapping/compositionはO(D+1)、各S/Fの領域もO(D+1)。初期化O(n(D
 
 `python3 verify/run_foundation_structures.py` / `--sanitize`（`make verify-foundation-structures`）で単独／重複include、全カテゴリとの混在・複数翻訳単位、Debug/Release、使用例・差分比較を検証します。オンライン提出・ACは未確認です。
 
-[追加範囲と検証](../foundation_structures/README.md) / [参考資料](../foundation_structures/references.md) / [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/foundation_structures/index.html#polynomial_add_sum) / [図解の範囲](../../visualizations/foundation_structures/README.md)
+[追加範囲と検証](../foundation_structures/README.md) / [参考資料](../foundation_structures/references.md) / [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/range_query/index.html#polynomial_add_sum) / [図解の範囲](../../visualizations/foundation_structures/README.md)

@@ -52,12 +52,16 @@
     if(mode==='beats'){
       const a=array(p.a);emit('初期配列','区間は0始まりの半開区間です。',['i','値'],a.map((x,i)=>[i,x]),{values:a});
       for(const [kind,l,r,x] of ops(p.ops)){range(a.length,l,r);integer(x,-1000,1000);if(!['add','chmin','chmax'].includes(kind))throw Error('chmin/chmax/addを指定');
-        const visit=(lo,hi)=>{if(r<=lo||hi<=l)return;const vals=a.slice(lo,hi),sorted=[...new Set(vals)].sort((x,y)=>x-y),max=sorted.at(-1),second=sorted.at(-2),min=sorted[0],next=sorted[1];
-          if(kind==='chmin'&&max<=x||kind==='chmax'&&min>=x)return;
+        let pruned=0;const visit=(lo,hi)=>{if(r<=lo||hi<=l)return;const vals=a.slice(lo,hi),sorted=[...new Set(vals)].sort((x,y)=>x-y),max=sorted.at(-1),second=sorted.at(-2),min=sorted[0],next=sorted[1];
+          if(kind==='chmin'&&max<=x||kind==='chmax'&&min>=x){pruned++;return;}
           const fast=l<=lo&&hi<=r&&(kind==='add'||kind==='chmin'&&(second===undefined||second<x)||kind==='chmax'&&(next===undefined||x<next));
-          emit(`[${lo},${hi}) ${fast?'まとめて更新':'子へ降りる'}`,`${kind}(${l},${r},${x})。第2極値を越えると別の値も変わるので分割します。`,['最小','第2最小','最大','第2最大','最大個数'],[[min,next??'∞',max,second??'−∞',vals.filter(v=>v===max).length]],{values:a,active:[lo,hi]});
+          const covered=l<=lo&&hi<=r,why=!covered?`区間 [${l},${r}) と一部だけ重なるので、左右の子に分けます。`
+            :kind==='add'?`区間に完全に含まれるので、すべての値に ${x} を足します（C++ は加算の遅延を置きます）。`
+            :kind==='chmin'?(fast?(second===undefined?`値は ${max} だけなので、${x} に変えます。`:`第 2 最大 ${second} < x = ${x} < 最大 ${max} なので、最大値の ${vals.filter(v=>v===max).length} 個だけを ${x} に変えます。`):`x = ${x} ≤ 第 2 最大 ${second} なので、最大値以外も変わります。左右の子に分けます。`)
+            :(fast?(next===undefined?`値は ${min} だけなので、${x} に変えます。`:`最小 ${min} < x = ${x} < 第 2 最小 ${next} なので、最小値の ${vals.filter(v=>v===min).length} 個だけを ${x} に変えます。`):`x = ${x} ≥ 第 2 最小 ${next} なので、最小値以外も変わります。左右の子に分けます。`);
+          emit(`[${lo},${hi}) ${fast?'まとめて更新':'子へ降りる'}`,why,['最小','第2最小','最大','第2最大','最大個数'],[[min,next??'∞',max,second??'−∞',vals.filter(v=>v===max).length]],{values:a,active:[lo,hi]});
           if(fast){for(let i=lo;i<hi;i++)a[i]=kind==='add'?a[i]+x:kind==='chmin'?Math.min(a[i],x):Math.max(a[i],x);}else{const m=(lo+hi)>>1;visit(lo,m);visit(m,hi);}
-        };if(a.length)visit(0,a.length);emit('操作完了','図では遅延値を配列へ展開して表示します。',['i','値'],a.map((x,i)=>[i,x]),{values:a});
+        };if(a.length)visit(0,a.length);emit('操作完了',`${pruned?`${pruned} 個の節点は ${kind==='chmin'?'最大 ≤ x':'最小 ≥ x'} なので、何もせずに打ち切りました（図には出しません）。`:''}図では遅延を配列へ展開して表示します。`,['i','値'],a.map((x,i)=>[i,x]),{values:a});
       }result=a;emit('配列の集約',`sum=${a.reduce((x,y)=>x+y,0)}`,['i','値'],a.map((x,i)=>[i,x]),{values:a});
     }else if(mode==='wavelet'||mode==='persistent-kth'){
       const a=array(p.a);range(a.length,p.l,p.r);integer(p.k,-1,a.length);const sorted=[...new Set(a)].sort((x,y)=>x-y);let cur=a.map(x=>sorted.indexOf(x)),l=p.l,r=p.r,k=p.k,index=0;const levels=Math.ceil(Math.log2(Math.max(1,sorted.length)));

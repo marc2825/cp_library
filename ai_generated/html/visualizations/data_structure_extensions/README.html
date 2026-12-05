@@ -20,6 +20,9 @@
 <main id="content" class="markdown-body">
 <h1 id="d-02d-10-の操作できる解説">D-02〜D-10 の操作できる解説</h1>
 <p><a href="../../../visualizations/data_structure_extensions/index.html">図解を開く</a> / <a href="../../docs/data_structure_extensions/README.html">API・検証一覧</a> / <a href="../../../visualizations/index.html">すべての図解</a></p>
+<blockquote>
+<p>区間クエリの 3 件（<a href="../../../visualizations/range_query/index.html#point_set_range_frequency">point_set_range_frequency</a>・<a href="../../../visualizations/range_query/index.html#dynamic_segtree_merge_split">dynamic_segtree_merge_split</a>・<a href="../../../visualizations/range_query/index.html#segment_tree_cover">segment_tree_cover</a>）は、新しい UI の<a href="../../../visualizations/range_query/index.html">区間クエリの図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。</p>
+</blockquote>
 <p>9つのモードを選び、JSON の値・区間・操作列を変更できます。先頭/前/次/最後、再生、サンプルの復元に対応します。配列は32要素、操作は40個、時間軸は16時刻・16頂点まで。整数は原則 ±100万までの JavaScript の安全整数です。</p>
 <ul>
 <li>両端優先度キューは比較順の論理集合を表示します。std::multiset の赤黒木内部を描くものではありません。</li>
@@ -35,7 +38,7 @@
 <pre><code class="language-sh">node verify/visualizations/data_structure_extensions_model_test.js
 node verify/visualizations/data_structure_extensions_browser_test.mjs --browser /path/to/chromium --screenshot /tmp/data-structures.png
 </code></pre>
-<p>ブラウザ検証は9モード、5つの変更入力、移動・再生・エラー復帰、ローカルリンク、390px 幅を確認します。C++ の検証は <code>make verify-data-structure-extensions</code>。</p>
+<p>ブラウザ検証はこのページの6モード、4つの変更入力、移動・再生・エラー復帰、ローカルリンク、390px 幅を確認します。C++ の検証は <code>make verify-data-structure-extensions</code>。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../visualizations/data_structure_extensions/README.md">visualizations/data_structure_extensions/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

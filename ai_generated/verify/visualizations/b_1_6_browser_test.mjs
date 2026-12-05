@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
@@ -29,7 +33,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const unique=new Map();for(const e of JSON.parse(fs.readFileSync(path.join(root,'verify/b_1_6/manifest.json'),'utf8')).algorithms)if(!unique.has(e.mode))unique.set(e.mode,e);const entries=[...unique.values()];
+  const unique=new Map();for(const e of JSON.parse(fs.readFileSync(path.join(root,'verify/b_1_6/manifest.json'),'utf8')).algorithms)if(!unique.has(e.mode))unique.set(e.mode,e);const entries=[...unique.values()].filter(e=>moved.kept('b_1_6',e.mode));
   const algorithms=entries;
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   let revision=0;
@@ -53,7 +57,7 @@ try{
   await evaluate("document.getElementById('mode').value='range_set';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='連続区間集合の管理'");
   await evaluate("document.getElementById('input').value=JSON.stringify({ops:[['insert',-5,3],['erase',-2,-2]]})");await click('run');
   assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),[[-5,3]]);
-  assert.deepEqual(errors,[]);console.log('42 browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed');
+  assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

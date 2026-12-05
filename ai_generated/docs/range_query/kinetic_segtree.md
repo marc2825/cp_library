@@ -7,7 +7,7 @@ documentation_of: //range_query/kinetic_segtree.hpp
 
 各位置に線形関数 `a*t+b` を置き、単調に進む整数時刻で区間最小値を答えます。子の勝者が逆転する最初の整数時刻をcertificateとして保存し、失効した部分だけを再計算します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#kinetic_segtree)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/range_query/index.html#kinetic_segtree)
 
 ## API・使用条件
 

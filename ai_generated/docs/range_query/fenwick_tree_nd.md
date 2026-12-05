@@ -7,7 +7,7 @@ documentation_of: //range_query/fenwick_tree_nd.hpp
 
 更新する座標だけを事前登録する固定次元の疎なFenwick Treeです。各軸のFenwickノード内に次元を1つ減らした木を置き、1次元で既知のprefix集約へ帰着します。全座標の直積領域は確保しません。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#fenwick_tree_nd)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/range_query/index.html#fenwick_tree_nd)
 
 ## API・使用条件
 

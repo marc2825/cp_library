@@ -2,6 +2,8 @@
 
 [図解を開く](index.html) / [API・検証一覧](../../docs/data_structure_advanced/README.md) / [全図解](../index.html)。HTMLを直接開けます。通信・ビルドは不要です。
 
+> 区間クエリの 5 件（[kinetic_segtree](../range_query/index.html#kinetic_segtree)・[division_segment_tree_beats](../range_query/index.html#division_segment_tree_beats)・[dynamic_wavelet_matrix](../range_query/index.html#dynamic_wavelet_matrix)・[dynamic_nearest_neighbor](../range_query/index.html#dynamic_nearest_neighbor)・[fenwick_tree_nd](../range_query/index.html#fenwick_tree_nd)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
+
 モードを選び、JSONを変更して「実行」します。「次へ」「戻る」「再生」で制約の伝播、成分、線形値の交差、列と集約、区間の頻度、bit段の安定分割、retroactiveのbridge、boxと距離を追えます。範囲は0-based・半開区間です。ブラウザ用に列60要素・操作200件・安全な整数の範囲へ制限しています。
 
 - D-20は3要素の置換群を扱い、根からの積の順序を表示します。

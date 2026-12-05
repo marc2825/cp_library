@@ -17,10 +17,10 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#見本">見本</a></li><li class="toc-h2"><a href="#画面の構成">画面の構成</a></li><li class="toc-h3"><a href="#狭い画面">狭い画面</a></li><li class="toc-h2"><a href="#状態の表し方">状態の表し方</a></li><li class="toc-h2"><a href="#配色変数">配色変数</a></li><li class="toc-h2"><a href="#文字">文字</a></li><li class="toc-h2"><a href="#操作">操作</a></li><li class="toc-h2"><a href="#入力">入力</a></li><li class="toc-h2"><a href="#文言">文言</a></li><li class="toc-h2"><a href="#任意の部品">任意の部品</a></li><li class="toc-h2"><a href="#実装するときの注意">実装するときの注意</a></li><li class="toc-h2"><a href="#採用しなかった案">採用しなかった案</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#見本">見本</a></li><li class="toc-h2"><a href="#画面の構成">画面の構成</a></li><li class="toc-h3"><a href="#狭い画面">狭い画面</a></li><li class="toc-h2"><a href="#状態の表し方">状態の表し方</a></li><li class="toc-h2"><a href="#配色変数">配色変数</a></li><li class="toc-h2"><a href="#文字">文字</a></li><li class="toc-h2"><a href="#操作">操作</a></li><li class="toc-h2"><a href="#入力">入力</a></li><li class="toc-h2"><a href="#文言">文言</a></li><li class="toc-h2"><a href="#任意の部品">任意の部品</a></li><li class="toc-h2"><a href="#実装の構成">実装の構成</a></li><li class="toc-h3"><a href="#分野を移すとき">分野を移すとき</a></li><li class="toc-h2"><a href="#実装するときの注意">実装するときの注意</a></li><li class="toc-h2"><a href="#採用しなかった案">採用しなかった案</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="図解-ui-の設計メモ">図解 UI の設計メモ</h1>
 <p>図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は <a href="https://github.com/marc2825/cp_library/issues/20">issue #20</a> にあります。</p>
-<p>実装はまだ始まっていません。既存のページは古い UI のままです。</p>
+<p>共通の枠は <code>assets/</code> にあり、<a href="../../visualizations/range_query/index.html">区間クエリ</a>（28 件）が最初に移ったページです。ほかのページは分野ごとに順に移します（<a href="https://github.com/marc2825/cp_library/issues/22">issue #22</a>）。</p>
 <h2 id="見本">見本 <a class="heading-anchor" href="#見本" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../visualizations/design/mock.html">design/mock.html</a> をブラウザで開くと、Lazy Segtree の区間加算（手順 7 / 13）を例にした見本を確認できます。操作できない静止画です。色や寸法は下の配色変数を正とし、見本から写さないでください。</p>
 <p><img src="../../visualizations/design/mock.png" alt="新しい図解 UI の見本" /></p>
@@ -81,7 +81,7 @@
 </table></div>
 <p>1440×900 で、図・説明・再生バーがスクロールなしに同時に見えることを目安にします。</p>
 <h3 id="狭い画面">狭い画面 <a class="heading-anchor" href="#狭い画面" aria-label="この見出しへのリンク">#</a></h3>
-<p>幅 900px 未満では 1 列にし、<strong>図 → 説明 → 再生バー → 入力 → 状態</strong> の順に並べます。入力を図より先に置きません。図が横にはみ出す場合は図の領域だけを横スクロールにします。</p>
+<p>幅 900px 未満では 1 列にし、<strong>図 → 説明 → 再生バー → 入力 → 状態</strong> の順に並べます。入力を図より先に置きません。図が横にはみ出す場合は図の領域だけを横スクロールにします。幅 600px 未満では、ヘッダーの現在地を省き、検索ボタンをアイコンだけにして、ヘッダーを 2 行に収めます。</p>
 <h2 id="状態の表し方">状態の表し方 <a class="heading-anchor" href="#状態の表し方" aria-label="この見出しへのリンク">#</a></h2>
 <p>色だけで区別しません。線の種類、塗り、ラベルを併用します。</p>
 <div class="table-wrap"><table>
@@ -293,6 +293,50 @@
 <li><strong>補助の表示</strong>：図とは別の見方が理解を助けるときに置きます（遅延を反映した実質の配列、優先度付きキューの中身など）。</li>
 <li><strong>押さえること</strong>：その図解で持ち帰る要点を 2〜3 個。</li>
 </ul>
+<h2 id="実装の構成">実装の構成 <a class="heading-anchor" href="#実装の構成" aria-label="この見出しへのリンク">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../visualizations/assets/viewer.css">assets/viewer.css</a></td>
+<td>配色変数・部品・3 列の配置（1180px 以下で 2 列、899px 以下で 1 列）・図の状態の印</td>
+</tr>
+<tr>
+<td><a href="../../visualizations/assets/viewer.js">assets/viewer.js</a></td>
+<td>枠の組み立て、入力欄と操作列の編集、手順の再生、タイムライン、キー操作、URL、名前で開く、表示切替。<code>Viewer.start(page)</code> で始める</td>
+</tr>
+<tr>
+<td><a href="../../visualizations/assets/figures.js">assets/figures.js</a></td>
+<td>共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒）</td>
+</tr>
+<tr>
+<td><a href="../../visualizations/assets/adapters.js">assets/adapters.js</a></td>
+<td>旧ページの計算モデル（<code>build</code> / <code>trace</code>）を手順の列に変える。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める</td>
+</tr>
+<tr>
+<td><a href="../../visualizations/assets/moved.js">assets/moved.js</a></td>
+<td>新しいページへ移した図解の一覧。旧ページはそのモードを選択肢から外し、古い URL を転送する</td>
+</tr>
+<tr>
+<td><a href="../../visualizations/assets/entries.js">assets/entries.js</a></td>
+<td>「図解を名前で開く」の検索用データ。<code>tools/build_visualization_index.py</code> が <code>entries.json</code> から作る</td>
+</tr>
+</tbody>
+</table></div>
+<p>各ページの <code>app.js</code> は図解ごとの定義（入力欄、操作、例、押さえること、図で省略していること、図の描き方）だけを持ちます。定義の項目は <code>viewer.js</code> の先頭にまとめています。</p>
+<h3 id="分野を移すとき">分野を移すとき <a class="heading-anchor" href="#分野を移すとき" aria-label="この見出しへのリンク">#</a></h3>
+<ol>
+<li>新しいページの <code>app.js</code> に定義を書きます。旧ページのモデルを使うなら <code>Adapters.batch</code> / <code>Adapters.trace</code> で包みます。最初の例は旧ページの見本と同じ入力にし、C++ で確かめた期待値（<code>verify/*/visualization_expected.json</code>）をそのまま使えるようにします。</li>
+<li><code>assets/moved.js</code> に移したモードを足し、旧ページの <code>index.html</code> で <code>../assets/moved.js</code> を読みます。</li>
+<li><code>entries.json</code> の <code>page</code> を新しいページに直し、<code>docs/</code> からのリンクを <code>grep</code> で探して直します。</li>
+<li>新しいページの browser test を書き、旧ページの browser test は <code>moved.kept()</code> で移したモードを外します。</li>
+<li>図解ごとに、C++ の実装・解説と図を突き合わせ、違いを「図で省略していること」に書きます。</li>
+</ol>
 <h2 id="実装するときの注意">実装するときの注意 <a class="heading-anchor" href="#実装するときの注意" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li>共通の枠（ヘッダー、説明欄、再生バー、タイムライン、キー操作、表示切替）は 1 か所に実装し、各図解は「入力の定義」「手順の列」「図の描き方」だけを持つ形にします。</li>

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../range_query/division_segment_tree_beats.hpp"><code>range_query/division_segment_tree_beats.hpp</code></a></p><h1 id="floor-division-segment-tree-beatsd-24">Floor Division Segment Tree Beats（D-24）</h1>
 <p>要仕様化だったD-24を「非負整数列への区間floor除算・加算・代入」と定義しました。区間min/maxの商が同じなら代入へ、減少量が同じなら一様加算へまとめ、どちらも成立しない節だけ子へ降ります。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#division_segment_tree_beats">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/range_query/index.html#division_segment_tree_beats">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>DivisionSegmentTreeBeats(vector&lt;long long&gt;)</code>。<code>range_add(l,r,x)</code>, <code>range_assign(l,r,x)</code>, <code>range_divide(l,r,d)</code>, <code>range_sum/min/max(l,r)</code>, <code>get(p)</code>, <code>size()</code>。空区間の和・最大は0、最小はLLONG_MAX。</p>
 <p>初期値・代入・外部からの加算は非負、除数は1以上（assert）。区間和・遅延値を含む全中間値はlong longに収まる必要があります。負数のfloor除算には対応しません。</p>

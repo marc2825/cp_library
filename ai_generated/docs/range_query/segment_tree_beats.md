@@ -5,7 +5,7 @@ documentation_of: //range_query/segment_tree_beats.hpp
 
 # Segment Tree Beats
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#beats) / [実装](../../range_query/segment_tree_beats.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/range_query/index.html#beats) / [実装](../../range_query/segment_tree_beats.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

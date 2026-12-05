@@ -19,7 +19,10 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <h1 id="3136-b項目の図解">3.1〜3.6 B項目の図解</h1>
-<p><a href="../../../visualizations/b_1_6/index.html">図解を開く</a> / <a href="../../docs/b_1_6/README.html">公開API・検証一覧</a> / <a href="../../docs/b_1_6/references.html">一次資料</a>。43掲載箇所に対する42モードです。Range Treeは3.3／3.6の同じ実体・同じモードを共有します。</p>
+<p><a href="../../../visualizations/b_1_6/index.html">図解を開く</a> / <a href="../../docs/b_1_6/README.html">公開API・検証一覧</a> / <a href="../../docs/b_1_6/references.html">一次資料</a>。43掲載箇所に対する42モードのうち、35モードをこのページに置きます。Range Treeは3.3／3.6の同じ実体・同じモードを共有します。</p>
+<blockquote>
+<p>区間クエリの 7 件（<a href="../../../visualizations/range_query/index.html#sparse_dynamic_segtree">sparse_dynamic_segtree</a>・<a href="../../../visualizations/range_query/index.html#rollback_segtree">rollback_segtree</a>・<a href="../../../visualizations/range_query/index.html#persistent_lazy_segtree">persistent_lazy_segtree</a>・<a href="../../../visualizations/range_query/index.html#sortable_segtree">sortable_segtree</a>・<a href="../../../visualizations/range_query/index.html#range_tree">range_tree</a>・<a href="../../../visualizations/range_query/index.html#segtree_fractional_cascading">segtree_fractional_cascading</a>・<a href="../../../visualizations/range_query/index.html#dual_segtree_2d">dual_segtree_2d</a>）は、新しい UI の<a href="../../../visualizations/range_query/index.html">区間クエリの図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。</p>
+</blockquote>
 <p>入力はJSONです。アルゴリズムを選び、入力を反映してから「戻る」「次へ」「再生」で確認できます。各snapshotは説明・内部状態の表・配列または木の図を持ちます。入力を変更すると全履歴を作り直すため、処理途中の木に別の操作を適用することはありません。外部通信・CDN・npm導入は不要です。</p>
 <h2 id="表示する状態と簡略化">表示する状態と簡略化 <a class="heading-anchor" href="#表示する状態と簡略化" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
@@ -192,7 +195,7 @@
 <pre><code class="language-sh">node verify/visualizations/b_1_6_model_test.js
 node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium
 </code></pre>
-<p>モデル検証は全モードのsampleと、小配列・全候補・直接更新・set／sort・全点走査などの独立解を比較します。ブラウザでは全42モードの入力反映、前後・再生、エラー回復、説明リンク、390px表示を確認します。C++実装の検証は別の <code>python3 verify/run_b_1_6.py</code> です。図解の成功をC++のオンラインACとして扱いません。</p>
+<p>モデル検証は全モードのsampleと、小配列・全候補・直接更新・set／sort・全点走査などの独立解を比較します。ブラウザではこのページの全35モードの入力反映、前後・再生、エラー回復、説明リンク、390px表示を確認します。C++実装の検証は別の <code>python3 verify/run_b_1_6.py</code> です。図解の成功をC++のオンラインACとして扱いません。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../visualizations/b_1_6/README.md">visualizations/b_1_6/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

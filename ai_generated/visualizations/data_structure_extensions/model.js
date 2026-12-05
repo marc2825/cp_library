@@ -64,7 +64,9 @@
       for(const op of operations(input.operations)){
         list(op,4);
         if(op[0]==='set'){
-          const p=integer(op[1],0,a.length-1),x=integer(op[2]);a[p]=x;const rows=[];
+          const p=integer(op[1],0,a.length-1),x=integer(op[2]);
+          if(a[p]===x){add(`a[${p}] ← ${x}`,'いまと同じ値なので、C++ は頻度表を変えずに戻ります。',['位置','値'],[[p,x]],{変更位置:p});continue;}
+          a[p]=x;const rows=[];
           for(let k=base+p;k;k=Math.floor(k/2)){const [l,r]=interval(a.length,k),counts=new Map();for(const v of a.slice(l,r))counts.set(v,(counts.get(v)||0)+1);rows.push([k,`[${l},${r})`,JSON.stringify([...counts].sort((a,b)=>a[0]-b[0]))]);}
           add(`a[${p}] ← ${x}`,'根までの頻度表だけを更新します。0個のキーは削除します。',['ノード','区間','値と頻度'],rows,{変更位置:p});
         }else if(op[0]==='count'){

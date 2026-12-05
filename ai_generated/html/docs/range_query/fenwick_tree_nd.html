@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../range_query/fenwick_tree_nd.hpp"><code>range_query/fenwick_tree_nd.hpp</code></a></p><h1 id="sparse-multidimensional-fenwick-treed-35">Sparse Multidimensional Fenwick Tree（D-35）</h1>
 <p>更新する座標だけを事前登録する固定次元の疎なFenwick Treeです。各軸のFenwickノード内に次元を1つ減らした木を置き、1次元で既知のprefix集約へ帰着します。全座標の直積領域は確保しません。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#fenwick_tree_nd">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/range_query/index.html#fenwick_tree_nd">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>FenwickTreeND&lt;T,D,Coordinate=long long&gt;(points={})</code>、Pointはarray&lt;Coordinate,D&gt;。</p>
 <ul>

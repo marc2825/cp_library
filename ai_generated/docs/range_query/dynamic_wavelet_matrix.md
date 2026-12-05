@@ -7,7 +7,7 @@ documentation_of: //range_query/dynamic_wavelet_matrix.hpp
 
 uint64列への点代入・途中挿入・削除を行いながら、頻度・k番目・rank/selectを答えます。各bit段の列をDynamicBitVectorで保持し、安定分割先の位置を更新します。登録していない値への変更も可能です。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#dynamic_wavelet_matrix)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/range_query/index.html#dynamic_wavelet_matrix)
 
 ## API・使用条件
 

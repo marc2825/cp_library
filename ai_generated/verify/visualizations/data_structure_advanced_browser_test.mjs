@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
@@ -29,7 +33,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/data_structure_advanced/manifest.json'),'utf8')).algorithms;
+  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/data_structure_advanced/manifest.json'),'utf8')).algorithms.filter(e=>moved.kept('data_structure_advanced',e.mode));
   const expected=JSON.parse(fs.readFileSync(path.join(root,'verify/data_structure_advanced/visualization_expected.json'),'utf8'));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   for(const {mode} of entries){
@@ -45,7 +49,7 @@ try{
     await evaluate("document.getElementById('input').value='{' ");await click('run');
     await check("document.getElementById('input-error').textContent.length>0");await click('sample');
     await check("document.getElementById('input-error').textContent===''");
-    if(['dynamic_wavelet_matrix','partially_retroactive_priority_queue','fenwick_tree_nd'].includes(mode)){await click('first');for(let i=0;i<8&&!(await evaluate("document.getElementById('diagram').children.length>0"));i++)await click('next');await check("document.getElementById('diagram').children.length>0");await shot(mode);}
+    if(['partially_retroactive_priority_queue'].includes(mode)){await click('first');for(let i=0;i<8&&!(await evaluate("document.getElementById('diagram').children.length>0"));i++)await click('next');await check("document.getElementById('diagram').children.length>0");await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await check('document.documentElement.scrollWidth<=391');
     if(mode==='partially_retroactive_priority_queue'){await click('finish');await evaluate("document.querySelector('.viewer').scrollIntoView()");await shot(`${mode}-mobile`);}
@@ -54,7 +58,6 @@ try{
   const edited = [
     ['static_range_lis',{values:[2,2,1,3],queries:[[0,4],[0,0]]},['2','0']],
     ['static_range_mode',{values:[3,2,3,2],queries:[[0,4],[1,1]]},['2','2','empty']],
-    ['division_segment_tree_beats',{values:[7,8],ops:[['divide',0,2,3],['assign',1,2,9]]},['11','2','9']],
     ['persistent_lazy_rbst',{values:[4,5],apply:[0,2,2],reverse:[0,2],query:[0,1]},['9','13','7']],
     ['dynamic_bit_vector',{values:[0],ops:[['insert',1,1]],rank:[0,2],selects:[[1,0],[0,2]]},['1','1','-1']]
   ];
@@ -64,7 +67,7 @@ try{
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
   assert.deepEqual(errors,[]);
-  console.log('advanced data structure browser: 16 modes, 5 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
+  console.log(`advanced data structure browser: ${entries.length} modes, ${edited.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

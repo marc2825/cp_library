@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../range_query/dynamic_nearest_neighbor.hpp"><code>range_query/dynamic_nearest_neighbor.hpp</code></a></p><h1 id="dynamic-multidimensional-nearest-neighbord-34">Dynamic Multidimensional Nearest Neighbor（D-34）</h1>
 <p>要仕様化だったD-34を「1〜10次元の点追加・削除・移動と二乗Euclid最近傍」と定義しました。KD-treeの静的部分と更新bufferを平方分割で管理し、定期的に再構築します。移動前の座標は世代番号で無効化し、同距離なら小さいIDを返します。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#dynamic_nearest_neighbor">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/range_query/index.html#dynamic_nearest_neighbor">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>DynamicNearestNeighbor&lt;D&gt;()</code> / <code>(vector&lt;Point&gt;)</code>、Pointはarray&lt;long double,D&gt;。</p>
 <ul>

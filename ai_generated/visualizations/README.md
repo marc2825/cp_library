@@ -7,7 +7,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 一覧では分野別の目次、検索（日本語・英名・略称。ひらがな・全角も可）、A–Z 索引から各図解へ移動できます。`index.html?q=segtree` のように検索語を付けて開くこともできます。
 - 図解の「解説」「仕様・使い方」リンクは、Markdown を変換した [html/](../html/README.html) のページを開きます。元の `.md` は GitHub や VS Code で読むためのものです。
 - 一覧は [entries.json](entries.json) から生成します。図解を追加・変更したら `entries.json` を編集し、`make site` で一覧と `html/` を再生成、`make check-site` で最新か確認します。新しいページには `<script defer src="../assets/doc-links.js"></script>` を入れてください。
-- 図解 UI を作り直すときの共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。現状のページはまだ古い UI です。
+- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは[区間クエリ](range_query/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
 
 ## 更新メモ
 
@@ -17,7 +17,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[31モードの図解](polynomial_extensions/index.html)。`make verify-polynomial-extensions`。
 
-[D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。[9モードの図解](data_structure_extensions/index.html)。`make verify-data-structure-extensions`。
+[D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。[6モードの図解](data_structure_extensions/index.html)（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)へ移しました）。`make verify-data-structure-extensions`。
 
 [D-01：SWAG Deque](../docs/static_query/swag_deque.md)を追加しました。両端push/popと順序を保つ全体積。[半分ずつの再構築を追う図解](static_query/index.html#swag_deque)。`make verify-static-query`。
 
@@ -34,7 +34,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [F-11：多倍長整数の4モード](big_integer/index.html) / [図の範囲・検証](big_integer/README.md) / [API・使用例](../docs/basic_utility/big_integer.md)。桁の筆算、符号付きの商と余り、GCDを操作できます。
 
-[共通基盤 F-08〜F-10の5モード](foundation_structures/index.html) / [図の範囲・検証](foundation_structures/README.md) / [API・使用例](../docs/foundation_structures/README.md)。Hash Mapの探索・CSRの辺配置・Monoidと多項式作用を追えます。
+[共通基盤 F-08〜F-09の3モード](foundation_structures/index.html) / [図の範囲・検証](foundation_structures/README.md) / [API・使用例](../docs/foundation_structures/README.md)。Hash Mapの探索・CSRの辺配置を追えます。F-10 の Monoid と多項式作用は[区間クエリの図解](range_query/index.html#monoid_catalog)にあります。
 
 [共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
 
@@ -46,11 +46,11 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [すべての解説を開く](index.html)
 
-[3.1〜3.6 B：42モード](b_1_6/index.html) / [モデルの範囲と簡略化](b_1_6/README.md) / [公開API・使用例・検証](../docs/b_1_6/README.md)。整数・分数探索、DSU、永続／Rollback／Sortable、静的クエリ、平衡木・heap、二次元更新を入力から追えます。
+[3.1〜3.6 B：35モード](b_1_6/index.html) / [モデルの範囲と簡略化](b_1_6/README.md) / [公開API・使用例・検証](../docs/b_1_6/README.md)。整数・分数探索、DSU、静的クエリ、平衡木・heap、二次元更新を入力から追えます。セグメント木系の7件（Sparse・Rollback・Persistent Lazy・Sortable・Range Tree・Fractional Cascading・2D Dual）は[区間クエリの図解](range_query/index.html)へ移しました。
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
-[高度なアルゴリズムの追加：21モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Beats・Wavelet・Rollback・時間区間木・更新付きMo・永続木・Treap・Virtual Tree・DSU on Tree・動的木・Li Chao・Monge最適化・64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。
+[高度なアルゴリズムの追加：20モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Wavelet・Rollback・時間区間木・更新付きMo・永続木・Treap・Virtual Tree・DSU on Tree・動的木・Li Chao・Monge最適化・64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -64,18 +64,19 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 以降のカテゴリを追加するときは、`index.html` と該当する `docs/` の両方からリンクします。
 
-## 3.3 セグメント木・Fenwick Tree
+## 3.3 区間クエリ（セグメント木・Fenwick Tree など 28 件）
 
-- [Fenwick Tree・lower_bound](range_query/index.html#fenwick)
-- [Segtree](range_query/index.html#segtree)
-- [Lazy Segtree](range_query/index.html#lazy)
-- [Dual Segtree](range_query/index.html#dual)
-- [区間加算・区間和 BIT](range_query/index.html#range-bit)
-- [仕様・使用例・計算量・問題例](../docs/range_query/README.md)
+[区間クエリの図解](range_query/index.html) / [仕様・使用例・計算量・問題例](../docs/range_query/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の最初のページです。
 
-配列の初期化、任意の更新／問い合わせ、戻る／次へ／再生、おすすめの操作列に対応します。更新途中で新しい操作を実行した場合は、現在の操作を完了してから続けます。操作の開始・完了位置まで戻ると、その時点から履歴を作り直せます。
+- 基本：[Fenwick Tree・lower_bound](range_query/index.html#fenwick)、[Segtree](range_query/index.html#segtree)、[Lazy Segtree](range_query/index.html#lazy)、[Dual Segtree](range_query/index.html#dual)、[区間加算・区間和 BIT](range_query/index.html#range-bit)、[Segment Tree Cover](range_query/index.html#segment_tree_cover)
+- 動的・永続・巻き戻し：Dynamic Segtree、Dynamic Lazy Segtree、Sparse Dynamic Segtree、Rollback Segtree、Persistent Lazy Segtree、Dynamic Segtree merge/split
+- 作用とモノイド：Add/Assign/Affine、Segment Tree Beats、Monoid の集約、多項式加算と区間和、Kinetic Segment Tree、Floor Division Beats
+- 列の並べ替え・頻度：Sortable Segtree、Fractional Cascading、Point Set Range Frequency、Dynamic Wavelet Matrix
+- 二次元・多次元：二次元 Fenwick Tree・Segtree、2D Dual Segtree、Range Tree、動的最近傍、多次元 Fenwick Tree
 
-図は原理を見やすくするため再帰的な区間分解を用いる部分があり、C++ の反復実装の各命令との対応は意図していません。全モードの結果を素朴配列と比較します。
+左の欄で初期値と操作列を編集し（1 件ずつ追加・削除、またはテキストでまとめて編集）、中央の図・説明・再生バーで 1 手順ずつ追います。タイムラインの目盛りは操作ごとにまとまり、値が変わった手順に印が付きます。右の欄には、その手順で変わった値、問い合わせの答え、押さえること、図で省略していることが出ます。入力は URL（`#モード&input=…`）に残るので、リンクで共有できます。
+
+基本の 5 件は再帰的な区間分解で描き、C++ の反復実装の各命令との対応は意図していません。全モードの結果を素朴配列と比較します（`range_query_model_test.js`）。そのほかの 23 件は各ページのモデル（`b_1_6/model.js` など）をそのまま使い、旧ページの URL（例：`b_1_6/index.html#range_tree`）はこのページへ転送します。
 
 ## 3.4 静的クエリ・単調構造・SWAG
 
@@ -447,7 +448,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.1〜3.6 A項目の補完
 
-[32モードを操作](a_priority/index.html) / [図の範囲・実装との差](a_priority/README.md) / [API・検証](../docs/a_priority/README.md)。モデル検証は `node verify/visualizations/a_priority_model_test.js`、ブラウザ検証は `node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium`。
+[27モードを操作](a_priority/index.html)（Dynamic Segtree・Dynamic Lazy・Add/Assign/Affine・二次元 Fenwick／Segtree は[区間クエリの図解](range_query/index.html)へ移しました） / [図の範囲・実装との差](a_priority/README.md) / [API・検証](../docs/a_priority/README.md)。モデル検証は `node verify/visualizations/a_priority_model_test.js`、ブラウザ検証は `node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium`。
 
 ## 3.7〜3.11 A項目の補完
 
@@ -469,7 +470,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 [3.12〜3.15 B全30モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。
 
-- [D-20〜D-35の16モード](data_structure_advanced/index.html)：非可換DSU、動的連結、Kinetic、RBST/Beats、Mode/LIS/Inversions、動的Wavelet/bit列、Finger Tree、Retroactive PQ、永続lazy、多次元box/最近傍/Fenwick。
+- [D-20〜D-33の11モード](data_structure_advanced/index.html)：非可換DSU、動的連結、RBST、Mode/LIS/Inversions、動的bit列、Finger Tree、Retroactive PQ、永続lazy、多次元box。Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ移しました。
 
 ## 木の追加項目 T全7項目
 

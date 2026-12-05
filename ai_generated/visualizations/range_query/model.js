@@ -135,7 +135,8 @@
       const node = s.nodes[k];
       if (r <= node.l || node.r <= l || l === r) return 0;
       if (l <= node.l && node.r <= r) {
-        emit(`区間 [${node.l}, ${node.r}) を採用`, `格納している和 ${node.sum} を使います。完全に含まれる区間では子まで降りません。`, [k]);
+        emit(s.mode === "dual" ? `葉 a[${node.l}] を読む` : `区間 [${node.l}, ${node.r}) を採用`,
+          s.mode === "dual" ? `経路の保留は子へ渡し終えたので、葉の値 ${node.sum} がそのまま答えです。` : `格納している和 ${node.sum} を使います。完全に含まれる区間では子まで降りません。`, [k]);
         return node.sum;
       }
       push(k);
@@ -145,7 +146,7 @@
       const node = s.nodes[k];
       if (k >= s.base) {
         node.sum = x;
-        emit(`a[${p}] = ${x}`, "祖先の保留を反映してから葉を代入します。", [k]); return;
+        emit(`a[${p}] = ${x}`, s.mode === "segtree" ? "葉を代入します。このあと親を根まで再計算します。" : "根からの経路で保留を子へ渡し終えたので、葉を代入します。", [k]); return;
       }
       push(k);
       setPoint(p < s.nodes[k * 2].r ? k * 2 : k * 2 + 1, p, x);
@@ -162,7 +163,7 @@
         const next = p + step;
         if (next > s.n) { emit(`幅 ${step}: 配列外`, `候補 ${next} は n=${s.n} より大きいので飛ばします。`); continue; }
         const take = s.bit[next] < remaining;
-        emit(`幅 ${step}: 候補 ${next} を${take ? "採用" : "保留"}`, `残り目標 ${remaining} と BIT[${next}]=${s.bit[next]} を比較。${take ? "目標未満なのでこのブロックを飛ばします。" : "ここまで進むと目標以上なので、幅を半分にします。"}`, [next]);
+        emit(`幅 ${step}: 候補 ${next} を${take ? "採用" : "見送り"}`, `残り目標 ${remaining} と BIT[${next}]=${s.bit[next]} を比較。${take ? "目標未満なのでこのブロックを飛ばします。" : "ここまで進むと目標以上なので、幅を半分にします。"}`, [next]);
         if (take) { remaining = safe(remaining - s.bit[next]); p = next; }
       }
       result = p; label = `lower_bound(${op.w}) = ${p}`;
@@ -190,7 +191,11 @@
       result = query(1, l, r); label = op.type === "get" ? `get(${op.p}) = ${result}` : `prod(${l}, ${r}) = ${result}`;
     }
     values(s).forEach(safe);
-    if (op.type !== "lower") emit(label, result === null ? "更新を反映しました。続けて問い合わせると、保留がいつ伝播するか確認できます。" : "区間の分解と集約が完了しました。", [], result);
+    const lazyLike = s.mode === "lazy" || s.mode === "dual";
+    const done = result === null ? (lazyLike ? "更新を反映しました。続けて問い合わせると、保留がいつ子へ渡るか確かめられます。" : "更新を反映しました。")
+      : s.mode === "fenwick" ? "sum(r) − sum(l) で区間和を求めました。" : s.mode === "range-bit" ? "prefix(r) − prefix(l) で区間和を求めました。"
+      : op.type === "get" ? "葉の値を読みました。" : "区間の分解と集約が完了しました。";
+    if (op.type !== "lower") emit(label, done, [], result);
     frames[frames.length - 1].stable = true;
     return {state: s, frames, result};
   }

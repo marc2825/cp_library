@@ -74,7 +74,7 @@ offline_query/ の全ヘッダの単独 include・逆順 include・複数翻訳�
 | 長方形加算・長方形和 | [hpp](../../offline_query/rectangle_add_rectangle_sum.hpp) | [説明・usage](rectangle_add_rectangle_sum.md) | [操作](../../visualizations/b_1_6/index.html#rectangle_add_rectangle_sum) |
 | 長方形加算・点取得 | [hpp](../../offline_query/rectangle_add_point_get.hpp) | [説明・usage](rectangle_add_point_get.md) | [操作](../../visualizations/b_1_6/index.html#rectangle_add_point_get) |
 | Kd-Tree | [hpp](../../offline_query/kd_tree.hpp) | [説明・usage](kd_tree.md) | [操作](../../visualizations/b_1_6/index.html#kd_tree) |
-| Range Tree（共通入口） | [hpp](../../offline_query/range_tree.hpp) | [説明・usage](range_tree.md) | [操作](../../visualizations/b_1_6/index.html#range_tree) |
+| Range Tree（共通入口） | [hpp](../../offline_query/range_tree.hpp) | [説明・usage](range_tree.md) | [操作](../../visualizations/range_query/index.html#range_tree) |
 | Hilbert Order Mo | [hpp](../../offline_query/hilbert_order_mo.hpp) | [説明・usage](hilbert_order_mo.md) | [操作](../../visualizations/b_1_6/index.html#hilbert_order_mo) |
 | Static Range Count Distinct | [hpp](../../offline_query/static_range_count_distinct.hpp) | [説明・usage](static_range_count_distinct.md) | [操作](../../visualizations/b_1_6/index.html#static_range_count_distinct) |
 | Dynamic Rectangle Affine Sum | [hpp](../../offline_query/dynamic_rectangle_affine_sum.hpp) | [説明・usage](dynamic_rectangle_affine_sum.md) | [操作](../../visualizations/b_1_6/index.html#dynamic_rectangle_affine_sum) |

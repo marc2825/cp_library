@@ -39,7 +39,7 @@ node verify/visualizations/range_query_model_test.js
 
 ## 高度なアルゴリズムの追加
 
-- [Segment Tree Beats](segment_tree_beats.md) / [操作できる図解](../../visualizations/advanced/index.html#beats)
+- [Segment Tree Beats](segment_tree_beats.md) / [操作できる図解](../../visualizations/range_query/index.html#beats)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -47,11 +47,11 @@ node verify/visualizations/range_query_model_test.js
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
-| Dynamic Segtree | [hpp](../../range_query/dynamic_segtree.hpp) | [説明](dynamic_segtree.md) | [操作](../../visualizations/a_priority/index.html#dynamic_segtree) |
-| Dynamic Lazy Segtree | [hpp](../../range_query/dynamic_lazy_segtree.hpp) | [説明](dynamic_lazy_segtree.md) | [操作](../../visualizations/a_priority/index.html#dynamic_lazy_segtree) |
-| Add/Assign/Affineと区間和モノイド | [hpp](../../range_query/range_actions.hpp) | [説明](range_actions.md) | [操作](../../visualizations/a_priority/index.html#range_actions) |
-| 二次元Fenwick Tree | [hpp](../../range_query/fenwick_tree_2d.hpp) | [説明](fenwick_tree_2d.md) | [操作](../../visualizations/a_priority/index.html#fenwick_tree_2d) |
-| 二次元Segtree | [hpp](../../range_query/segtree_2d.hpp) | [説明](segtree_2d.md) | [操作](../../visualizations/a_priority/index.html#segtree_2d) |
+| Dynamic Segtree | [hpp](../../range_query/dynamic_segtree.hpp) | [説明](dynamic_segtree.md) | [操作](../../visualizations/range_query/index.html#dynamic_segtree) |
+| Dynamic Lazy Segtree | [hpp](../../range_query/dynamic_lazy_segtree.hpp) | [説明](dynamic_lazy_segtree.md) | [操作](../../visualizations/range_query/index.html#dynamic_lazy_segtree) |
+| Add/Assign/Affineと区間和モノイド | [hpp](../../range_query/range_actions.hpp) | [説明](range_actions.md) | [操作](../../visualizations/range_query/index.html#range_actions) |
+| 二次元Fenwick Tree | [hpp](../../range_query/fenwick_tree_2d.hpp) | [説明](fenwick_tree_2d.md) | [操作](../../visualizations/range_query/index.html#fenwick_tree_2d) |
+| 二次元Segtree | [hpp](../../range_query/segtree_2d.hpp) | [説明](segtree_2d.md) | [操作](../../visualizations/range_query/index.html#segtree_2d) |
 
 今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
@@ -59,25 +59,25 @@ node verify/visualizations/range_query_model_test.js
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|
-| Sparse Dynamic Segtree | [hpp](../../range_query/sparse_dynamic_segtree.hpp) | [説明・usage](sparse_dynamic_segtree.md) | [操作](../../visualizations/b_1_6/index.html#sparse_dynamic_segtree) |
-| Rollback Segtree | [hpp](../../range_query/rollback_segtree.hpp) | [説明・usage](rollback_segtree.md) | [操作](../../visualizations/b_1_6/index.html#rollback_segtree) |
-| Persistent Lazy Segtree | [hpp](../../range_query/persistent_lazy_segtree.hpp) | [説明・usage](persistent_lazy_segtree.md) | [操作](../../visualizations/b_1_6/index.html#persistent_lazy_segtree) |
-| Sortable Segtree | [hpp](../../range_query/sortable_segtree.hpp) | [説明・usage](sortable_segtree.md) | [操作](../../visualizations/b_1_6/index.html#sortable_segtree) |
-| Range Tree | [hpp](../../range_query/range_tree.hpp) | [説明・usage](range_tree.md) | [操作](../../visualizations/b_1_6/index.html#range_tree) |
-| Segtree with Fractional Cascading | [hpp](../../range_query/segtree_fractional_cascading.hpp) | [説明・usage](segtree_fractional_cascading.md) | [操作](../../visualizations/b_1_6/index.html#segtree_fractional_cascading) |
-| 2D Dual Segtree | [hpp](../../range_query/dual_segtree_2d.hpp) | [説明・usage](dual_segtree_2d.md) | [操作](../../visualizations/b_1_6/index.html#dual_segtree_2d) |
+| Sparse Dynamic Segtree | [hpp](../../range_query/sparse_dynamic_segtree.hpp) | [説明・usage](sparse_dynamic_segtree.md) | [操作](../../visualizations/range_query/index.html#sparse_dynamic_segtree) |
+| Rollback Segtree | [hpp](../../range_query/rollback_segtree.hpp) | [説明・usage](rollback_segtree.md) | [操作](../../visualizations/range_query/index.html#rollback_segtree) |
+| Persistent Lazy Segtree | [hpp](../../range_query/persistent_lazy_segtree.hpp) | [説明・usage](persistent_lazy_segtree.md) | [操作](../../visualizations/range_query/index.html#persistent_lazy_segtree) |
+| Sortable Segtree | [hpp](../../range_query/sortable_segtree.hpp) | [説明・usage](sortable_segtree.md) | [操作](../../visualizations/range_query/index.html#sortable_segtree) |
+| Range Tree | [hpp](../../range_query/range_tree.hpp) | [説明・usage](range_tree.md) | [操作](../../visualizations/range_query/index.html#range_tree) |
+| Segtree with Fractional Cascading | [hpp](../../range_query/segtree_fractional_cascading.hpp) | [説明・usage](segtree_fractional_cascading.md) | [操作](../../visualizations/range_query/index.html#segtree_fractional_cascading) |
+| 2D Dual Segtree | [hpp](../../range_query/dual_segtree_2d.hpp) | [説明・usage](dual_segtree_2d.md) | [操作](../../visualizations/range_query/index.html#dual_segtree_2d) |
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 
 ## 共通基盤 F-10（2026-10-19）
 
-[Monoid／ActedMonoidカタログ](monoid_catalog.md)は、min/max＋個数・最大部分配列・行列・関数・一次分数・hashを既存Segtreeへ接続します。[等差数列・多項式加算と区間和](polynomial_add_sum.md)は座標のmomentを保持してLazySegtreeへ接続します。[操作できる図解](../../visualizations/foundation_structures/index.html#monoid_catalog) / [追加分の検証](../foundation_structures/README.md)。`make verify-foundation-structures`。
+[Monoid／ActedMonoidカタログ](monoid_catalog.md)は、min/max＋個数・最大部分配列・行列・関数・一次分数・hashを既存Segtreeへ接続します。[等差数列・多項式加算と区間和](polynomial_add_sum.md)は座標のmomentを保持してLazySegtreeへ接続します。[操作できる図解](../../visualizations/range_query/index.html#monoid_catalog) / [追加分の検証](../foundation_structures/README.md)。`make verify-foundation-structures`。
 
 ## D項目の追加（2026-10-24）
 
-- [D-05：Point Set Range Frequency](point_set_range_frequency.md) / [図解](../../visualizations/data_structure_extensions/index.html#point_set_range_frequency)
-- [D-07：Dynamic Segtree merge/split](dynamic_segtree_merge_split.md) / [図解](../../visualizations/data_structure_extensions/index.html#dynamic_segtree_merge_split)
-- [D-08：Segment Tree Cover](segment_tree_cover.md) / [図解](../../visualizations/data_structure_extensions/index.html#segment_tree_cover)
+- [D-05：Point Set Range Frequency](point_set_range_frequency.md) / [図解](../../visualizations/range_query/index.html#point_set_range_frequency)
+- [D-07：Dynamic Segtree merge/split](dynamic_segtree_merge_split.md) / [図解](../../visualizations/range_query/index.html#dynamic_segtree_merge_split)
+- [D-08：Segment Tree Cover](segment_tree_cover.md) / [図解](../../visualizations/range_query/index.html#segment_tree_cover)
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
 

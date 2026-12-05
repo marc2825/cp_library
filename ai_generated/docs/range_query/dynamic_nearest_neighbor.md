@@ -7,7 +7,7 @@ documentation_of: //range_query/dynamic_nearest_neighbor.hpp
 
 要仕様化だったD-34を「1〜10次元の点追加・削除・移動と二乗Euclid最近傍」と定義しました。KD-treeの静的部分と更新bufferを平方分割で管理し、定期的に再構築します。移動前の座標は世代番号で無効化し、同距離なら小さいIDを返します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#dynamic_nearest_neighbor)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/range_query/index.html#dynamic_nearest_neighbor)
 
 ## API・使用条件
 
