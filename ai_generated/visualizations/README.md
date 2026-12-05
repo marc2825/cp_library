@@ -54,13 +54,19 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
-## 3.2 Union-Find
+## 3.2 Union-Find（素集合データ構造 17 件）
 
-- [通常版・成分サイズ／個数](union_find/index.html#ordinary)
-- [重み付き版・差分制約・矛盾判定](union_find/index.html#potential)
-- [仕様・使用例・計算量・問題例](../docs/union_find/README.md)
+[Union-Find の図解](union_find/index.html) / [仕様・使用例・計算量・問題例](../docs/union_find/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 2 番目のページです。
 
-モード切替、任意の併合／差分問い合わせ、経路圧縮の追跡、戻る／次へ／再生、サンプルシナリオに対応します。図の矢印は DSU 内部の親ポインタであり、入力グラフの辺そのものではありません。
+- 基本：[通常版・成分サイズと個数](union_find/index.html#ordinary)、[重み付き版・差分制約・矛盾判定](union_find/index.html#potential)
+- 値・制約を持つ：連結成分のモノイド集約、加算操作付き DSU、二部グラフ判定付き Union-Find、非可換群上の Potentialized DSU
+- 巻き戻し・永続：Rollback DSU、DSU callback と付随データの Rollback、部分永続 Union-Find、完全永続 Union-Find
+- 併合のしかた：区間 Union-Find、Parallel Union-Find、動的 Union-Find、マージ履歴木
+- 動的な連結性：Incremental Bridge Connectivity、Offline Dynamic Connectivity、Fully Dynamic Connectivity
+
+図の線は DSU 内部の親ポインタで、入力グラフの辺そのものではありません。Fully Dynamic Connectivity だけはグラフと全域森を、Incremental Bridge Connectivity は橋でつないだブロック（二重辺連結成分）の森を描きます。変化の欄は C++ のメンバー名（par・siz・parent_・offset_ など）で出します。
+
+基本の 2 件は `union_find_model.js`、派生の 15 件は `union_find/variants_model.js` で計算し、C++ と同じ併合の向き・経路圧縮の有無・返り値で動かします。`union_find_model_test.js` と `union_find_variants_model_test.js` が素朴な実装と比べます。派生の 15 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します。
 
 以降のカテゴリを追加するときは、`index.html` と該当する `docs/` の両方からリンクします。
 
@@ -349,7 +355,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 ```sh
 node verify/visualizations/union_find_model_test.js
-node verify/visualizations/browser_test.mjs --browser /path/to/chromium
+node verify/visualizations/union_find_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/range_query_model_test.js
 node verify/visualizations/range_query_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/static_query_model_test.js

@@ -63,4 +63,13 @@ for (const weighted of [false,true]) for (let trial=0; trial<60; ++trial) {
     state=result.state;
   }
 }
-console.log("visualization model: 300 random sequences, 30000 operations, every frame checked; same/size/potential: 120 sequences");
+// 範囲外の頂点・未知の kind・整数でない差分は例外（以前は範囲外の頂点で親をたどり続けて止まらなかった）
+for (const weighted of [false, true]) {
+  const state = model.initial(4, weighted);
+  for (const operation of [{kind: "leader", u: 4}, {kind: "same", u: 0, v: -1}, {kind: "merge", u: 0, v: 1.5, w: 0}, {kind: "size", u: "0"}, {kind: "unite", u: 0, v: 1}, null]) {
+    assert.throws(() => model.trace(state, operation), Error, JSON.stringify(operation));
+  }
+}
+assert.throws(() => model.trace(model.initial(3, true), {kind: "merge", u: 0, v: 1, w: 0.5}), Error);
+assert.equal(model.trace(model.initial(3, false), {kind: "merge", u: 0, v: 1}).result, "Merged");
+console.log("visualization model: 300 random sequences, 30000 operations, every frame checked; same/size/potential: 120 sequences; invalid input rejected");
