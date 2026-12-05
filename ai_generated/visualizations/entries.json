@@ -1283,11 +1283,143 @@
    "summary": "入力を変えて、区間・版・復元する状態を追います。"
   },
   {
-   "page": "data_structure_extensions",
+   "page": "union_find",
+   "mode": "ordinary",
+   "title": "Union-Find と連結成分",
+   "summary": "併合・経路圧縮・成分サイズと個数を、親ポインタの森で追います。",
+   "source": "union_find/disjoint_set_union.hpp",
+   "doc": "docs/union_find/disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "potential",
+   "title": "重み付き Union-Find",
+   "summary": "p[v] − p[u] = w の制約を足し、根の間の差分・向きの反転・矛盾の拒否を追います。",
+   "source": "union_find/potentialized_disjoint_set_union.hpp",
+   "doc": "docs/union_find/potentialized_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "aggregate_disjoint_set_union",
+   "title": "連結成分のモノイド集約",
+   "summary": "併合と同時に成分の値をまとめ、成分へ寄与を足して集約を問い合わせます。",
+   "source": "union_find/aggregate_disjoint_set_union.hpp",
+   "doc": "docs/union_find/aggregate_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "additive_disjoint_set_union",
+   "title": "加算操作付き DSU",
+   "summary": "成分全体への加算を tag で持ち、併合より前の加算を offset で打ち消します。",
+   "source": "union_find/additive_disjoint_set_union.hpp",
+   "doc": "docs/union_find/additive_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "bipartite_disjoint_set_union",
+   "title": "二部グラフ判定付き Union-Find",
+   "summary": "親との色の差を XOR で持ち、辺を足すたびに成分と全体の二部性を更新します。",
+   "source": "union_find/bipartite_disjoint_set_union.hpp",
+   "doc": "docs/union_find/bipartite_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "group_potentialized_disjoint_set_union",
+   "code": "D-20",
+   "title": "非可換群上の Potentialized DSU",
+   "summary": "群の値の差 inverse(P[u])·P[v] = w を制約にし、積の順序を保って経路を圧縮します。",
+   "source": "union_find/group_potentialized_disjoint_set_union.hpp",
+   "doc": "docs/union_find/group_potentialized_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "rollback",
+   "title": "Rollback DSU",
+   "summary": "経路圧縮をせずに併合し、変えた親とサイズを履歴から巻き戻します。",
+   "source": "union_find/rollback_disjoint_set_union.hpp",
+   "doc": "docs/union_find/rollback_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
    "mode": "rollback_disjoint_set_union_with_data",
    "code": "D-10",
-   "title": "DSU callback / Rollback data",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
+   "title": "DSU callback と付随データの Rollback",
+   "summary": "併合の callback で付随データを更新し、DSU と同じ保存点まで一緒に巻き戻します。",
+   "source": "union_find/rollback_disjoint_set_union_with_data.hpp",
+   "doc": "docs/union_find/rollback_disjoint_set_union_with_data.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "partially_persistent_disjoint_set_union",
+   "title": "部分永続 Union-Find",
+   "summary": "親が付いた時刻とサイズの履歴を持ち、過去の時刻の連結性とサイズを答えます。",
+   "source": "union_find/partially_persistent_disjoint_set_union.hpp",
+   "doc": "docs/union_find/partially_persistent_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "persistent_disjoint_set_union",
+   "title": "完全永続 Union-Find",
+   "summary": "任意の版から併合して新しい版を作り、古い版と配列を共有します。",
+   "source": "union_find/persistent_disjoint_set_union.hpp",
+   "doc": "docs/union_find/persistent_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "interval_disjoint_set_union",
+   "title": "区間 Union-Find",
+   "summary": "[l, r) の隣り合う頂点をすべて連結し、処理済みの境界を next で飛ばします。",
+   "source": "union_find/interval_disjoint_set_union.hpp",
+   "doc": "docs/union_find/interval_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "parallel_disjoint_set_union",
+   "title": "Parallel Union-Find（区間同士の併合）",
+   "summary": "同じ長さの 2 区間を位置ごとに併合し、長さ 2^k の層で処理済みの対を飛ばします。",
+   "source": "union_find/parallel_disjoint_set_union.hpp",
+   "doc": "docs/union_find/parallel_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "dynamic_disjoint_set_union",
+   "title": "動的 Union-Find（ラベルを後から追加）",
+   "summary": "未登録のラベルを使ったときに頂点を足し、辞書と配列の DSU を組み合わせます。",
+   "source": "union_find/dynamic_disjoint_set_union.hpp",
+   "doc": "docs/union_find/dynamic_disjoint_set_union.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "merge_tree",
+   "title": "マージ履歴木",
+   "summary": "成功した併合ごとに、2 つの旧根を子にした新しい頂点を作ります。",
+   "source": "union_find/merge_tree.hpp",
+   "doc": "docs/union_find/merge_tree.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "incremental_bridge_connectivity",
+   "title": "Incremental Bridge Connectivity",
+   "summary": "橋を辺とする縮約森を保ち、閉路を作る辺で経路上の橋を縮約します。",
+   "source": "union_find/incremental_bridge_connectivity.hpp",
+   "doc": "docs/union_find/incremental_bridge_connectivity.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "offline_dynamic_connectivity",
+   "title": "Offline Dynamic Connectivity",
+   "summary": "辺の有効期間を時間軸のセグメント木に置き、Rollback DSU で各時刻を復元します。",
+   "source": "union_find/offline_dynamic_connectivity.hpp",
+   "doc": "docs/union_find/offline_dynamic_connectivity.md"
+  },
+  {
+   "page": "union_find",
+   "mode": "fully_dynamic_connectivity",
+   "code": "D-21",
+   "title": "Fully Dynamic Connectivity",
+   "summary": "辺をオンラインで追加・削除し、木辺を消したら小さい側から代わりの辺を探します。",
+   "source": "union_find/fully_dynamic_connectivity.hpp",
+   "doc": "docs/union_find/fully_dynamic_connectivity.md"
   },
   {
    "page": "utility_search",
@@ -2354,36 +2486,6 @@
   },
   {
    "page": "b_1_6",
-   "mode": "offline_dynamic_connectivity",
-   "title": "Offline Dynamic Connectivity（共通入口）",
-   "summary": "3.6の実装を共有します。辺の有効期間を時間軸のセグメント木へ置き、Rollback DSUで各時刻の状態を復元します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "parallel_disjoint_set_union",
-   "title": "Parallel Union-Find",
-   "summary": "同じ長さの二つの区間を、対応するoffset同士でまとめて併合します。長さ2^kごとのDSUで既に処理した区間対を飛ばし、初めての併合だけを下位へ伝えます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "dynamic_disjoint_set_union",
-   "title": "動的Union-Find",
-   "summary": "頂点のラベルが事前に分からない場合に、検索・併合時に頂点を追加します。ラベル辞書と配列DSUを組み合わせます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "additive_disjoint_set_union",
-   "title": "加算操作付きDSU",
-   "summary": "成分の加算tagと、併合前の加算履歴を打ち消すoffsetを保持します。点固有の加算は別に管理し、代表頂点への加算が他の頂点へ波及しないようにします。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "incremental_bridge_connectivity",
-   "title": "Incremental Bridge Connectivity",
-   "summary": "橋を辺とする縮約森を維持します。異なる木を結ぶ辺は橋を一つ増やし、同じ木に閉路を作る辺は経路上の橋を縮約します。"
-  },
-  {
-   "page": "b_1_6",
    "mode": "weighted_wavelet_matrix",
    "title": "Wavelet Matrixの区間和拡張",
    "summary": "keyのbitごとにstable partitionを行い、並べ替えた重みの累積和も保持します。値域内の重み和と、keyが小さいk点の重み和を求めます。"
@@ -2865,42 +2967,6 @@
   },
   {
    "page": "a_priority",
-   "mode": "partially_persistent_disjoint_set_union",
-   "title": "部分永続Union-Find",
-   "summary": "最新版に併合し、過去時刻の連結性と成分サイズを照会。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "persistent_disjoint_set_union",
-   "title": "完全永続Union-Find",
-   "summary": "任意の版を親に新しい併合版を作る。永続セグ木の一点取得/更新を共有。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "aggregate_disjoint_set_union",
-   "title": "連結成分のモノイド集約",
-   "summary": "成分を併合するときに値もまとめ、成分へ新しい寄与を追加。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "bipartite_disjoint_set_union",
-   "title": "二部グラフ判定付きUnion-Find",
-   "summary": "無向辺追加のたびに成分ごと/全体の二部性を維持。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "interval_disjoint_set_union",
-   "title": "区間Union-Find",
-   "summary": "[l,r)のすべての隣接頂点を連結し、処理済みの境界を飛ばす。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "merge_tree",
-   "title": "マージ履歴木",
-   "summary": "成功した成分併合ごとに二つの旧根を子にした新頂点を作る。"
-  },
-  {
-   "page": "a_priority",
    "mode": "disjoint_sparse_table",
    "title": "Disjoint Sparse Table",
    "summary": "結合則だけで静的な区間積をO(1)照会。"
@@ -2987,12 +3053,6 @@
    "page": "advanced",
    "mode": "wavelet",
    "title": "Wavelet Matrix",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "rollback",
-   "title": "Rollback DSU",
    "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
@@ -3102,22 +3162,6 @@
    "mode": "eertree",
    "title": "Eertree（回文木）",
    "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "union_find",
-   "mode": "ordinary",
-   "title": "Union-Find と連結成分",
-   "summary": "併合・経路圧縮・成分サイズと個数を、親ポインタの図で確認します。",
-   "source": "union_find/disjoint_set_union.hpp",
-   "doc": "docs/union_find/disjoint_set_union.md"
-  },
-  {
-   "page": "union_find",
-   "mode": "potential",
-   "title": "重み付き Union-Find",
-   "summary": "根間の差分計算、接続方向の反転、整合・矛盾の判定を追います。",
-   "source": "union_find/potentialized_disjoint_set_union.hpp",
-   "doc": "docs/union_find/potentialized_disjoint_set_union.md"
   },
   {
    "page": "range_query",
@@ -4311,20 +4355,6 @@
    "mode": "local",
    "title": "局所探索",
    "summary": "最初の改善と最良改善を切り替え、局所最適まで進みます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "group_potentialized_disjoint_set_union",
-   "code": "D-20",
-   "title": "非可換群上のPotentialized DSU",
-   "summary": "頂点の群値の差（左からの逆元との積）を制約として併合します。経路圧縮でも積の順序を保ちます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "fully_dynamic_connectivity",
-   "code": "D-21",
-   "title": "Fully Dynamic Connectivity",
-   "summary": "辺の追加と削除をオンラインで行い、2 頂点が連結かを答えます。木辺を消したときは小さい側から代わりの辺を探します。"
   },
   {
    "page": "data_structure_advanced",

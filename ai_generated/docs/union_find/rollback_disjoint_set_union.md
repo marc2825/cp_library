@@ -5,7 +5,7 @@ documentation_of: //union_find/rollback_disjoint_set_union.hpp
 
 # Rollback DSU
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#rollback) / [実装](../../union_find/rollback_disjoint_set_union.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/union_find/index.html#rollback) / [実装](../../union_find/rollback_disjoint_set_union.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

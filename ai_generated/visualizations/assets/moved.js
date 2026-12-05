@@ -14,6 +14,13 @@
       foundation_structures: ["monoid_catalog", "polynomial_add_sum"],
       data_structure_advanced: ["kinetic_segtree", "division_segment_tree_beats", "dynamic_wavelet_matrix", "dynamic_nearest_neighbor", "fenwick_tree_nd"],
     },
+    union_find: {
+      b_1_6: ["offline_dynamic_connectivity", "parallel_disjoint_set_union", "dynamic_disjoint_set_union", "additive_disjoint_set_union", "incremental_bridge_connectivity"],
+      a_priority: ["partially_persistent_disjoint_set_union", "persistent_disjoint_set_union", "aggregate_disjoint_set_union", "bipartite_disjoint_set_union", "interval_disjoint_set_union", "merge_tree"],
+      advanced: ["rollback"],
+      data_structure_extensions: ["rollback_disjoint_set_union_with_data"],
+      data_structure_advanced: ["group_potentialized_disjoint_set_union", "fully_dynamic_connectivity"],
+    },
   };
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {

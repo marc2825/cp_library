@@ -47,13 +47,14 @@
 </tbody>
 </table></div>
 <p>必要なヘッダだけ include できます。一括利用は <code>union_find/all.hpp</code>。C++17 以降、外部依存なしです。</p>
+<p>このカテゴリの図解 17 件は <a href="../../../visualizations/union_find/index.html">Union-Find の図解</a> の 1 ページにまとめてあり、ページ上部のメニューで切り替えられます。</p>
 <p><a href="references.html">参考資料と設計</a> / <a href="../../../examples/union_find/connectivity.cpp">通常版の使用例</a> / <a href="../../../examples/union_find/potential_constraints.cpp">重み付き版の使用例</a></p>
 <pre><code class="language-sh">python3 verify/run_union_find.py
 python3 verify/run_union_find.py --sanitize
 </code></pre>
 <h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="rollback_disjoint_set_union.html">Rollback DSU</a> / <a href="../../../visualizations/advanced/index.html#rollback">操作できる図解</a></li>
+<li><a href="rollback_disjoint_set_union.html">Rollback DSU</a> / <a href="../../../visualizations/union_find/index.html#rollback">操作できる図解</a></li>
 </ul>
 <p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
 <h2 id="a項目の追加2026-10-17">A項目の追加（2026-10-17） <a class="heading-anchor" href="#a項目の追加2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
@@ -71,37 +72,37 @@ python3 verify/run_union_find.py --sanitize
 <td>部分永続Union-Find</td>
 <td><a href="../../../union_find/partially_persistent_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="partially_persistent_disjoint_set_union.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#partially_persistent_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#partially_persistent_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>完全永続Union-Find</td>
 <td><a href="../../../union_find/persistent_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="persistent_disjoint_set_union.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#persistent_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#persistent_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>連結成分のモノイド集約</td>
 <td><a href="../../../union_find/aggregate_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="aggregate_disjoint_set_union.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#aggregate_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#aggregate_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>二部グラフ判定付きUnion-Find</td>
 <td><a href="../../../union_find/bipartite_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="bipartite_disjoint_set_union.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#bipartite_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#bipartite_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>区間Union-Find</td>
 <td><a href="../../../union_find/interval_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="interval_disjoint_set_union.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#interval_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#interval_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>マージ履歴木</td>
 <td><a href="../../../union_find/merge_tree.hpp">hpp</a></td>
 <td><a href="merge_tree.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#merge_tree">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#merge_tree">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -121,43 +122,43 @@ python3 verify/run_union_find.py --sanitize
 <td>Offline Dynamic Connectivity（共通入口）</td>
 <td><a href="../../../union_find/offline_dynamic_connectivity.hpp">hpp</a></td>
 <td><a href="offline_dynamic_connectivity.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#offline_dynamic_connectivity">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#offline_dynamic_connectivity">操作</a></td>
 </tr>
 <tr>
 <td>Parallel Union-Find</td>
 <td><a href="../../../union_find/parallel_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="parallel_disjoint_set_union.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#parallel_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#parallel_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>動的Union-Find</td>
 <td><a href="../../../union_find/dynamic_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="dynamic_disjoint_set_union.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#dynamic_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#dynamic_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>加算操作付きDSU</td>
 <td><a href="../../../union_find/additive_disjoint_set_union.hpp">hpp</a></td>
 <td><a href="additive_disjoint_set_union.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#additive_disjoint_set_union">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#additive_disjoint_set_union">操作</a></td>
 </tr>
 <tr>
 <td>Incremental Bridge Connectivity</td>
 <td><a href="../../../union_find/incremental_bridge_connectivity.hpp">hpp</a></td>
 <td><a href="incremental_bridge_connectivity.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#incremental_bridge_connectivity">操作</a></td>
+<td><a href="../../../visualizations/union_find/index.html#incremental_bridge_connectivity">操作</a></td>
 </tr>
 </tbody>
 </table></div>
 <p>検証: <code>python3 verify/run_b_1_6.py</code> / <code>--sanitize</code> / <code>make verify-b-1-6</code>。<a href="../b_1_6/README.html">対応範囲・検証</a> / <a href="../b_1_6/references.html">一次資料</a>。</p>
 <h2 id="d項目の追加2026-10-24">D項目の追加（2026-10-24） <a class="heading-anchor" href="#d項目の追加2026-10-24" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="rollback_disjoint_set_union_with_data.html">D-10：DSU callback / Rollback data</a> / <a href="../../../visualizations/data_structure_extensions/index.html#rollback_disjoint_set_union_with_data">図解</a></li>
+<li><a href="rollback_disjoint_set_union_with_data.html">D-10：DSU callback / Rollback data</a> / <a href="../../../visualizations/union_find/index.html#rollback_disjoint_set_union_with_data">図解</a></li>
 </ul>
 <p><a href="../data_structure_extensions/README.html">共通の検証・共有設計</a>。<code>make verify-data-structure-extensions</code>。</p>
 <ul>
-<li><a href="group_potentialized_disjoint_set_union.html">非可換群上のPotentialized DSU</a>（D-20）</li>
-<li><a href="fully_dynamic_connectivity.html">Fully Dynamic Connectivity</a>（D-21）</li>
+<li><a href="group_potentialized_disjoint_set_union.html">非可換群上のPotentialized DSU</a>（D-20） / <a href="../../../visualizations/union_find/index.html#group_potentialized_disjoint_set_union">図解</a></li>
+<li><a href="fully_dynamic_connectivity.html">Fully Dynamic Connectivity</a>（D-21） / <a href="../../../visualizations/union_find/index.html#fully_dynamic_connectivity">図解</a></li>
 </ul>
 </main>
 </div>

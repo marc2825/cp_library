@@ -8,6 +8,7 @@
  *   ops?: {name: {label, args: [[key, label, type?]], query?, hint?}}, opsKey?,  // ops が無ければ一度に処理する図解
  *   addHint?, examples: [{name, input}], points: [...], omissions: [...],
  *   legend?: [[swatchClass, text]], stageNote?, resultLabels?: {key: label}, resultNames?: [配列の結果の各要素の名前],
+ *   answerHeads?: [操作の列名, 答えの列名]（既定は「問い合わせ」「答え」。query の操作の答えを表にする）,
  *   run(input) → {steps: [step], answers?: {opIndex: value}, result?},
  *   draw(element, step, previousStep, context), aux?(element, step, previousStep, context) → 見出し | null
  * }
@@ -542,7 +543,7 @@
     const parts = [];
     if (queries.length) {
       parts.push(h("table", {class: "kv", id: "answers"},
-        h("thead", {}, h("tr", {}, h("th", {scope: "col"}, "問い合わせ"), h("th", {scope: "col"}, "答え"))),
+        h("thead", {}, h("tr", {}, (mode.answerHeads || ["問い合わせ", "答え"]).map(text => h("th", {scope: "col"}, text)))),
         h("tbody", {}, queries.map(([op, i]) => {
           const own = segments.find(s => s.op === i), after = segments.find(s => s.op > i);
           const known = own ? own.end - 1 <= position : after ? position >= after.start : finished;

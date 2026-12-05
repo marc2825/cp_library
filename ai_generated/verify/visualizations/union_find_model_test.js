@@ -43,4 +43,33 @@ for (const weighted of [false,true]) for (let trial=0; trial<150; ++trial) {
     }
   }
 }
-console.log("visualization model: 300 random sequences, 30000 operations, every frame checked");
+// same・size・potential は C++ の same・size・potential と同じ値を返し、状態を壊さない。
+for (const weighted of [false,true]) for (let trial=0; trial<60; ++trial) {
+  const n=2+random(11), edges=Array.from({length:n},()=>[]);
+  let state=model.initial(n,weighted);
+  for (let step=0; step<60; ++step) {
+    const u=random(n), v=random(n), kind=["merge","same","size","potential"][random(4)];
+    const w=weighted ? random(41)-20 : 0, known=difference(edges,u,v);
+    const result=model.trace(state,{kind,u,v,w});
+    result.frames.forEach(frame=>invariant(frame.state));
+    if (kind==="merge" && known===null) { edges[u].push([v,w]); edges[v].push([u,-w]); }
+    if (kind==="same") assert.equal(result.result,known!==null);
+    if (kind==="size") assert.equal(result.result,edges.map((_,x)=>difference(edges,u,x)).filter(x=>x!==null).length);
+    if (kind==="potential") {
+      const root=model.inspect(result.state,u).root;
+      assert.equal(result.result,difference(edges,root,u));
+      assert.equal(result.state.parent[u]===-1 || result.state.parent[u]===root,true,"potential compresses the path");
+    }
+    state=result.state;
+  }
+}
+// 範囲外の頂点・未知の kind・整数でない差分は例外（以前は範囲外の頂点で親をたどり続けて止まらなかった）
+for (const weighted of [false, true]) {
+  const state = model.initial(4, weighted);
+  for (const operation of [{kind: "leader", u: 4}, {kind: "same", u: 0, v: -1}, {kind: "merge", u: 0, v: 1.5, w: 0}, {kind: "size", u: "0"}, {kind: "unite", u: 0, v: 1}, null]) {
+    assert.throws(() => model.trace(state, operation), Error, JSON.stringify(operation));
+  }
+}
+assert.throws(() => model.trace(model.initial(3, true), {kind: "merge", u: 0, v: 1, w: 0.5}), Error);
+assert.equal(model.trace(model.initial(3, false), {kind: "merge", u: 0, v: 1}).result, "Merged");
+console.log("visualization model: 300 random sequences, 30000 operations, every frame checked; same/size/potential: 120 sequences; invalid input rejected");

@@ -12,7 +12,7 @@
 | D-07 | [Dynamic Segtree merge/split](../range_query/dynamic_segtree_merge_split.md) | [hpp](../../range_query/dynamic_segtree.hpp) | [例](../../examples/range_query/dynamic_segtree_merge_split.cpp) | [操作](../../visualizations/range_query/index.html#dynamic_segtree_merge_split) |
 | D-08 | [Segment Tree Cover](../range_query/segment_tree_cover.md) | [hpp](../../range_query/segment_tree_cover.hpp) | [例](../../examples/range_query/segment_tree_cover.cpp) | [操作](../../visualizations/range_query/index.html#segment_tree_cover) |
 | D-09 | [Segment Tree over Time](../offline_query/segment_tree_over_time.md) | [hpp](../../offline_query/segment_tree_over_time.hpp) | [例](../../examples/offline_query/segment_tree_over_time.cpp) | [操作](../../visualizations/data_structure_extensions/index.html#segment_tree_over_time) |
-| D-10 | [DSU callback / Rollback data](../union_find/rollback_disjoint_set_union_with_data.md) | [hpp](../../union_find/rollback_disjoint_set_union_with_data.hpp) | [例](../../examples/union_find/rollback_disjoint_set_union_with_data.cpp) | [操作](../../visualizations/data_structure_extensions/index.html#rollback_disjoint_set_union_with_data) |
+| D-10 | [DSU callback / Rollback data](../union_find/rollback_disjoint_set_union_with_data.md) | [hpp](../../union_find/rollback_disjoint_set_union_with_data.hpp) | [例](../../examples/union_find/rollback_disjoint_set_union_with_data.cpp) | [操作](../../visualizations/union_find/index.html#rollback_disjoint_set_union_with_data) |
 
 既存 API を保ちながら、永続 heap を k_shortest_walks と共有し、時間軸セグ木を OfflineDynamicConnectivity と共有しました。動的セグ木は不変ノードによるコピー・merge/split、通常/rollback DSU は併合 callback を追加しています。Point Set Range Frequency はオンラインの値変更に対応する O(log² n) 版です。
 

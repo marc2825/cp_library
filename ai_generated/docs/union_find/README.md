@@ -7,6 +7,8 @@
 
 必要なヘッダだけ include できます。一括利用は `union_find/all.hpp`。C++17 以降、外部依存なしです。
 
+このカテゴリの図解 17 件は [Union-Find の図解](../../visualizations/union_find/index.html) の 1 ページにまとめてあり、ページ上部のメニューで切り替えられます。
+
 [参考資料と設計](references.md) / [通常版の使用例](../../examples/union_find/connectivity.cpp) / [重み付き版の使用例](../../examples/union_find/potential_constraints.cpp)
 
 ```sh
@@ -16,7 +18,7 @@ python3 verify/run_union_find.py --sanitize
 
 ## 高度なアルゴリズムの追加
 
-- [Rollback DSU](rollback_disjoint_set_union.md) / [操作できる図解](../../visualizations/advanced/index.html#rollback)
+- [Rollback DSU](rollback_disjoint_set_union.md) / [操作できる図解](../../visualizations/union_find/index.html#rollback)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -24,12 +26,12 @@ python3 verify/run_union_find.py --sanitize
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
-| 部分永続Union-Find | [hpp](../../union_find/partially_persistent_disjoint_set_union.hpp) | [説明](partially_persistent_disjoint_set_union.md) | [操作](../../visualizations/a_priority/index.html#partially_persistent_disjoint_set_union) |
-| 完全永続Union-Find | [hpp](../../union_find/persistent_disjoint_set_union.hpp) | [説明](persistent_disjoint_set_union.md) | [操作](../../visualizations/a_priority/index.html#persistent_disjoint_set_union) |
-| 連結成分のモノイド集約 | [hpp](../../union_find/aggregate_disjoint_set_union.hpp) | [説明](aggregate_disjoint_set_union.md) | [操作](../../visualizations/a_priority/index.html#aggregate_disjoint_set_union) |
-| 二部グラフ判定付きUnion-Find | [hpp](../../union_find/bipartite_disjoint_set_union.hpp) | [説明](bipartite_disjoint_set_union.md) | [操作](../../visualizations/a_priority/index.html#bipartite_disjoint_set_union) |
-| 区間Union-Find | [hpp](../../union_find/interval_disjoint_set_union.hpp) | [説明](interval_disjoint_set_union.md) | [操作](../../visualizations/a_priority/index.html#interval_disjoint_set_union) |
-| マージ履歴木 | [hpp](../../union_find/merge_tree.hpp) | [説明](merge_tree.md) | [操作](../../visualizations/a_priority/index.html#merge_tree) |
+| 部分永続Union-Find | [hpp](../../union_find/partially_persistent_disjoint_set_union.hpp) | [説明](partially_persistent_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#partially_persistent_disjoint_set_union) |
+| 完全永続Union-Find | [hpp](../../union_find/persistent_disjoint_set_union.hpp) | [説明](persistent_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#persistent_disjoint_set_union) |
+| 連結成分のモノイド集約 | [hpp](../../union_find/aggregate_disjoint_set_union.hpp) | [説明](aggregate_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#aggregate_disjoint_set_union) |
+| 二部グラフ判定付きUnion-Find | [hpp](../../union_find/bipartite_disjoint_set_union.hpp) | [説明](bipartite_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#bipartite_disjoint_set_union) |
+| 区間Union-Find | [hpp](../../union_find/interval_disjoint_set_union.hpp) | [説明](interval_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#interval_disjoint_set_union) |
+| マージ履歴木 | [hpp](../../union_find/merge_tree.hpp) | [説明](merge_tree.md) | [操作](../../visualizations/union_find/index.html#merge_tree) |
 
 今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
@@ -37,18 +39,18 @@ python3 verify/run_union_find.py --sanitize
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|
-| Offline Dynamic Connectivity（共通入口） | [hpp](../../union_find/offline_dynamic_connectivity.hpp) | [説明・usage](offline_dynamic_connectivity.md) | [操作](../../visualizations/b_1_6/index.html#offline_dynamic_connectivity) |
-| Parallel Union-Find | [hpp](../../union_find/parallel_disjoint_set_union.hpp) | [説明・usage](parallel_disjoint_set_union.md) | [操作](../../visualizations/b_1_6/index.html#parallel_disjoint_set_union) |
-| 動的Union-Find | [hpp](../../union_find/dynamic_disjoint_set_union.hpp) | [説明・usage](dynamic_disjoint_set_union.md) | [操作](../../visualizations/b_1_6/index.html#dynamic_disjoint_set_union) |
-| 加算操作付きDSU | [hpp](../../union_find/additive_disjoint_set_union.hpp) | [説明・usage](additive_disjoint_set_union.md) | [操作](../../visualizations/b_1_6/index.html#additive_disjoint_set_union) |
-| Incremental Bridge Connectivity | [hpp](../../union_find/incremental_bridge_connectivity.hpp) | [説明・usage](incremental_bridge_connectivity.md) | [操作](../../visualizations/b_1_6/index.html#incremental_bridge_connectivity) |
+| Offline Dynamic Connectivity（共通入口） | [hpp](../../union_find/offline_dynamic_connectivity.hpp) | [説明・usage](offline_dynamic_connectivity.md) | [操作](../../visualizations/union_find/index.html#offline_dynamic_connectivity) |
+| Parallel Union-Find | [hpp](../../union_find/parallel_disjoint_set_union.hpp) | [説明・usage](parallel_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#parallel_disjoint_set_union) |
+| 動的Union-Find | [hpp](../../union_find/dynamic_disjoint_set_union.hpp) | [説明・usage](dynamic_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#dynamic_disjoint_set_union) |
+| 加算操作付きDSU | [hpp](../../union_find/additive_disjoint_set_union.hpp) | [説明・usage](additive_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#additive_disjoint_set_union) |
+| Incremental Bridge Connectivity | [hpp](../../union_find/incremental_bridge_connectivity.hpp) | [説明・usage](incremental_bridge_connectivity.md) | [操作](../../visualizations/union_find/index.html#incremental_bridge_connectivity) |
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 
 ## D項目の追加（2026-10-24）
 
-- [D-10：DSU callback / Rollback data](rollback_disjoint_set_union_with_data.md) / [図解](../../visualizations/data_structure_extensions/index.html#rollback_disjoint_set_union_with_data)
+- [D-10：DSU callback / Rollback data](rollback_disjoint_set_union_with_data.md) / [図解](../../visualizations/union_find/index.html#rollback_disjoint_set_union_with_data)
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
-- [非可換群上のPotentialized DSU](./group_potentialized_disjoint_set_union.md)（D-20）
-- [Fully Dynamic Connectivity](./fully_dynamic_connectivity.md)（D-21）
+- [非可換群上のPotentialized DSU](./group_potentialized_disjoint_set_union.md)（D-20） / [図解](../../visualizations/union_find/index.html#group_potentialized_disjoint_set_union)
+- [Fully Dynamic Connectivity](./fully_dynamic_connectivity.md)（D-21） / [図解](../../visualizations/union_find/index.html#fully_dynamic_connectivity)

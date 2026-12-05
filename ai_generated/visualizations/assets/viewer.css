@@ -131,6 +131,10 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .swatch.later { border: 2px dashed var(--muted); }
 .swatch.pending { border: 2px dotted var(--now); }
 .swatch.outside { border: 1.5px dashed var(--line); background: var(--surface-2); }
+.swatch.root { border: 3.5px solid var(--line-strong); }
+.swatch.edge-now { height: 0; border: 0; border-top: 3px solid var(--now); border-radius: 0; vertical-align: middle; }
+.swatch.edge-dashed { height: 0; border: 0; border-top: 2px dashed var(--line-strong); border-radius: 0; vertical-align: middle; }
+.swatch.edge { height: 0; border: 0; border-top: 2px solid var(--line-strong); border-radius: 0; vertical-align: middle; }
 .caption { padding: 14px 22px; border-radius: var(--radius); background: var(--caption-bg); color: var(--caption-ink); min-height: 96px; }
 .caption h2 { font-size: 17px; }
 .caption p { margin: 4px 0 0; overflow-wrap: anywhere; }
@@ -185,6 +189,8 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .data td.changed { background: var(--changed-soft); box-shadow: inset 0 0 0 2px var(--changed); }
 .data td .was { color: var(--changed-ink); text-decoration: line-through; margin-right: 6px; font-size: 12px; }
 .data tr.added td { background: var(--changed-soft); }
+.data tr.now td, .kv tr.now-row th, .kv tr.now-row td { background: var(--now-soft); font-weight: 700; }
+.data tr.now td:first-child, .kv tr.now-row th { box-shadow: inset 3px 0 0 var(--now); }
 .table-title { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
 
 /* ---- 図の部品（figures.js） -------------------------------------------------- */
@@ -224,14 +230,18 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .graph svg { display: block; max-width: 100%; height: auto; }
 .graph .edge { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
 .graph .edge.dashed { stroke-dasharray: 5 4; }
-.graph .edge-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.graph .edge-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.graph .edge-label.now { fill: var(--now); font-weight: 700; }
 .graph .node .shape { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
 .graph .node text { fill: var(--ink); font-size: 12px; font-family: var(--mono); }
 .graph .node.changed .shape { fill: var(--changed-soft); stroke: var(--changed); stroke-width: 2; }
 .graph .node.now .shape { fill: var(--now); stroke: var(--now); stroke-width: 2; }
 .graph .node.now text { fill: var(--on-now); }
 .graph .node .sub { fill: var(--muted); font-size: 10px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
-.graph .node.now .sub { fill: var(--on-now); }
+.graph .node.now .sub { fill: var(--now); font-weight: 700; }
+.graph .edge.now { stroke: var(--now); stroke-width: 3; }
+.graph .node.root .shape { stroke-width: 3.5; }
+.graph .node.root.now .shape { stroke: var(--ink); }
 .graph marker path { fill: var(--line-strong); }
 .bars { display: flex; flex-direction: column; gap: 8px; }
 .bar-row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0; position: relative; }

@@ -7,7 +7,7 @@ documentation_of: //union_find/group_potentialized_disjoint_set_union.hpp
 
 頂点の群値を `P[v]` とし、`inverse(P[u]) * P[v] = w` という制約を追加します。親から子への差を保存し、経路圧縮時にも積の順序を保持します。加法専用の既存DSUと結果enumを共有します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#group_potentialized_disjoint_set_union)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/union_find/index.html#group_potentialized_disjoint_set_union)
 
 ## API・使用条件
 
