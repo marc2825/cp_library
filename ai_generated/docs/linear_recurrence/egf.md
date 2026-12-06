@@ -7,7 +7,7 @@ documentation_of: //linear_recurrence/egf.hpp
 
 EGFの配列をラベル付き個数a_nとして受け取り、階乗で通常係数へ変換して演算します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#egf) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#egf) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

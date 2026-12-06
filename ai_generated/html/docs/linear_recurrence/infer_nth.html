@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/infer_nth.hpp"><code>linear_recurrence/infer_nth.hpp</code></a></p><h1 id="線形漸化式の推定と第n項">線形漸化式の推定と第N項</h1>
 <p>既存のBMによる推定とKitamasaによる延長の公開APIを共有します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#infer_nth">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#infer_nth">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>linear_recurrence_from_prefix&lt;Mod&gt;(samples,uint64 n)</code>。Modは素数。係数順は直前の項から。</p>
 <p><a href="berlekamp_massey.html">既存BMの詳細</a>。観測範囲内は入力値を返し、空・全零は零列として延長。真の列が次数d以下の線形漸化式を持つ前提なら2d観測で復元可能。有限prefixだけで未知の将来は保証しません。</p>

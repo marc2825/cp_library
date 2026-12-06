@@ -15,7 +15,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。[12モードの図解](linear_algebra_extensions/index.html)。`make verify-linear-algebra-extensions`。
 
-[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ移しました）。`make verify-polynomial-extensions`。
+[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ、線形漸化式・母関数の 4 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#holonomic)へ移しました）。`make verify-polynomial-extensions`。
 
 [D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。図解はすべて分野ごとのページへ移しました（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)、Rollback 付随情報は [Union-Find の図解](union_find/index.html#rollback_disjoint_set_union_with_data)、区間MEX・過半数は[静的クエリの図解](static_query/index.html#static_range_mex)、両端優先度付きキュー・永続 Leftist Heap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html#double_ended_priority_queue)、時間軸の Segment Tree は[オフラインクエリの図解](offline_query/index.html#segment_tree_over_time)。[旧ページ](data_structure_extensions/index.html)は移動先の一覧を表示します）。`make verify-data-structure-extensions`。
 
@@ -40,7 +40,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。
 
-[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ移しました。
+[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ移しました。
 
 [移した先の一覧](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ、Static Top Tree・Link-Cut Tree・Euler Tour Tree・動的全方位木 DP・木の同型判定・距離分布・Contour Query・動的直径は[木の図解](tree/index.html)へ、マージ過程の木は [Union-Find の図解](union_find/index.html#merge_tree)へ移しました。
 
@@ -266,17 +266,16 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 基本の 12 件は `fps/model.js`、移してきた 21 件は `fps/polynomial_model.js`（GCD・終結式・因数分解・根・積木・部分分数・多項式行列・Composed など、多項式としての操作）と `series_model.js`（合成・合成逆関数・疎な FPS・オンライン FPS・Power Projection・高速合成・一次分数変換・多変数 FPS・微分方程式・部分和の数え上げ）で計算します。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。fps_max_size（法 17 なら 8、法 97 なら 16）を超える精度の例外、因数分解・根の列挙の乱択（C++ と同じ SplitMix64 の乱数）も同じです。
 
-12モードで係数、出力精度、指数、移動量、評価点を変更できます。Newton法の補正・確定精度、積木の各多項式と剰余、補間の重み、Bostan–Moriの偶奇抽出を追います。図の積は定義式、除算は筆算を使い、C++のNTTによる高速化は説明へ分けています。BigIntで計算し、先頭0・平方根なし・法で重複する点・uint64の最大値を試せます。
+## 3.18 線形漸化式・母関数（14 件）
 
-## 3.18 線形漸化式・母関数
+[線形漸化式・母関数の図解](linear_recurrence/index.html) / [API・usage・計算量・問題例](../docs/linear_recurrence/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 17 番目のページです。
 
-- [行列累乗による漸化式](linear_recurrence/index.html#matrix)
-- [Kitamasa](linear_recurrence/index.html#kitamasa)
-- [Berlekamp–Massey](linear_recurrence/index.html#berlekamp)
-- [線形漸化式と有理母関数](linear_recurrence/index.html#bostan)
-- [仕様・使用例・計算量・問題例](../docs/linear_recurrence/README.md)
+- 定数係数の漸化式の第 N 項：[行列累乗](linear_recurrence/index.html#matrix)、[Kitamasa 法](linear_recurrence/index.html#kitamasa)、[Bostan–Mori](linear_recurrence/index.html#bostan)、[連続する項](linear_recurrence/index.html#recurrence_slice)
+- 観測からの推定：[Berlekamp–Massey](linear_recurrence/index.html#berlekamp)、[漸化式の推定と第 N 項](linear_recurrence/index.html#infer_nth)、[Reeds–Sloane（合成数の法）](linear_recurrence/index.html#reeds_sloane)
+- 多項式係数の漸化式：[P-recursive 数列](linear_recurrence/index.html#p_recursive)、[Holonomic 数列](linear_recurrence/index.html#holonomic)
+- 母関数：[有理母関数](linear_recurrence/index.html#rational_generating_function)、[係数抽出](linear_recurrence/index.html#coefficient_extraction)、[多項式重みの等比和](linear_recurrence/index.html#polynomial_geometric_sum)、[指数型母関数](linear_recurrence/index.html#egf)、[SET・SEQ・CYC](linear_recurrence/index.html#combinatorial_composition)
 
-4モードで初期値・係数・法・項番号を変更できます。列ベクトルの状態と行列の二乗、Kitamasaの各還元と重み、BMの不一致と次数変更、母関数P/Qへの変換と偶奇抽出を表示します。小さい任意行列、合成数法・法1、有限観測の推定、先頭0・末尾0、uint64最大値に対応します。
+行列累乗・Kitamasa・Berlekamp–Massey・Bostan–Mori の 4 件は `linear_recurrence/model.js`、移してきた 10 件は `linear_recurrence/variants_model.js` で計算します（多項式の演算は[多項式・形式的冪級数の図解](fps/index.html)の `polynomial_model.js` を共有します）。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。fps_max_size（法 17 なら 8、法 97 なら 16）を超える長さの例外、holonomic_nth の予算（budget）と多項式行列の積の容量の検査、Reeds–Sloane の素数冪ごとの計算と中国剰余定理も C++ のとおりです。C++ が速さのために使う NTT の積や、holonomic_nth のブロックごとの多項式行列と多点評価は、図では定義どおりの和や 1 項ずつの計算に置き換えています。置き換えと入力の上限は、各図解の「図で省略していること」に書いています。
 
 ## 3.19 集合関数・Bitmask変換
 
@@ -413,6 +412,7 @@ node verify/visualizations/fps_model_test.js
 node verify/visualizations/fps_variants_model_test.js
 node verify/visualizations/fps_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/linear_recurrence_model_test.js
+node verify/visualizations/linear_recurrence_variants_model_test.js
 node verify/visualizations/linear_recurrence_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/set_function_model_test.js
 node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chromium

@@ -1,6 +1,6 @@
 # 3.18 線形漸化式・母関数
 
-[ライブラリ一覧](../../README.md) / [全図解](../../visualizations/index.html) / [一次資料・設計判断](references.md)
+[ライブラリ一覧](../../README.md) / [操作できる図解：14 件](../../visualizations/linear_recurrence/index.html) / [一次資料・設計判断](references.md)
 
 A項目の行列累乗、Kitamasa、Berlekamp–Massey、Bostan–Moriを `linear_recurrence/` にまとめています。[all.hpp](../../linear_recurrence/all.hpp)が入口です。Bostan–Moriは[3.17 FPS](../fps/README.md)の実装を再利用し、どちらの入口からも同じAPIを使えます。
 
@@ -37,23 +37,24 @@ A(x) = P(x)/Q(x)
 python3 verify/run_linear_recurrence.py
 python3 verify/run_linear_recurrence.py --sanitize
 node verify/visualizations/linear_recurrence_model_test.js
+node verify/visualizations/linear_recurrence_variants_model_test.js
 node verify/visualizations/linear_recurrence_browser_test.mjs --browser /path/to/chromium
 ```
 
-`--compiler clang++`で切り替えられます。6ヘッダ・4使用例・5ジャッジ形式・320ケース、Python任意精度3,504クエリ。BMの9,233列を連立方程式で、600漸化式と160任意行列を逐次計算で比較します。各Kitamasa重みは初期値を単位ベクトルにした独立の数列で照合します。大きな次数、uint64最大値、法1・合成数・非NTT素数、空・遅い不一致・末尾0・整数極値を含みます。オンラインACは未確認です。
+`--compiler clang++`で切り替えられます。6ヘッダ・4使用例・5ジャッジ形式・320ケース、Python任意精度3,504クエリ。BMの9,233列を連立方程式で、600漸化式と160任意行列を逐次計算で比較します。各Kitamasa重みは初期値を単位ベクトルにした独立の数列で照合します。大きな次数、uint64最大値、法1・合成数・非NTT素数、空・遅い不一致・末尾0・整数極値を含みます。旧matrixヘッダと3.17 APIの互換性も確認します。オンラインACは未確認です。
 
-図解は4モードで、同じ漸化式を切り替えて理解できます。初期値・係数・法・項番号の変更、任意の小行列、観測列、直接P/Qに対応。3,446入力・55,104スナップショット、15拒否条件を独立に検証します。旧matrixヘッダと3.17 APIの互換性も確認します。
+[図解](../../visualizations/linear_recurrence/index.html)は 14 件です。上の 4 手法に、下の B 項目 6 件と Q 項目 4 件を加えています。どれも C++ と同じ値・同じ例外の条件で動きます。上の 4 手法は 3,446 入力・55,104 スナップショット・15 の拒否条件を素朴な計算と比べ（`linear_recurrence_model_test.js`）、14 件すべてを C++ の出力・ページの全例・素朴な別実装と比べます（`linear_recurrence_variants_model_test.js`）。図で省略していることは、図解の「図で省略していること」に書いています。
 
 一般の長方形Matrix、行列積・累乗、Gauss–Jordan・XOR基底は[3.20 線形代数](../linear_algebra/README.md)を参照してください。3.18の既存APIはそのまま使用できます。
 
 ## 3.16〜3.20 B項目
 
-- [線形漸化式の推定と第N項](infer_nth.md) / [操作できる図解](../../visualizations/b_16_20/index.html#infer_nth)
-- [P-recursive数列](p_recursive.md) / [操作できる図解](../../visualizations/b_16_20/index.html#p_recursive)
-- [指数型母関数（EGF）の演算](egf.md) / [操作できる図解](../../visualizations/b_16_20/index.html#egf)
-- [母関数の係数抽出](coefficient_extraction.md) / [操作できる図解](../../visualizations/b_16_20/index.html#coefficient_extraction)
-- [有理型母関数](rational_generating_function.md) / [操作できる図解](../../visualizations/b_16_20/index.html#rational_generating_function)
-- [等比数列の多項式重み付き和](polynomial_geometric_sum.md) / [操作できる図解](../../visualizations/b_16_20/index.html#polynomial_geometric_sum)
+- [線形漸化式の推定と第N項](infer_nth.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#infer_nth)
+- [P-recursive数列](p_recursive.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#p_recursive)
+- [指数型母関数（EGF）の演算](egf.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#egf)
+- [母関数の係数抽出](coefficient_extraction.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#coefficient_extraction)
+- [有理型母関数](rational_generating_function.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#rational_generating_function)
+- [等比数列の多項式重み付き和](polynomial_geometric_sum.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#polynomial_geometric_sum)
 
 [全31項目のAPI・条件・比較検証](../b_16_20/README.md)。`python3 verify/run_b_16_20.py` / `--sanitize` / `make verify-b-16-20`。
 
@@ -61,7 +62,7 @@ node verify/visualizations/linear_recurrence_browser_test.mjs --browser /path/to
 
 [Q全31項目と検証](../polynomial_extensions/README.md)。既存APIを保持し、以下を追加しました。
 
-- Q-36 [Holonomic数列の推定と大きな添字](holonomic.md) / [図解](../../visualizations/polynomial_extensions/index.html#holonomic)
-- Q-37 [Reeds–Sloane](reeds_sloane.md) / [図解](../../visualizations/polynomial_extensions/index.html#reeds_sloane)
-- Q-38 [SET・SEQ・CYCの母関数合成](combinatorial_composition.md) / [図解](../../visualizations/polynomial_extensions/index.html#labelled)
-- Q-39 [線形漸化式の連続大量項](recurrence_slice.md) / [図解](../../visualizations/polynomial_extensions/index.html#recurrence_slice)
+- Q-36 [Holonomic数列の推定と大きな添字](holonomic.md) / [図解](../../visualizations/linear_recurrence/index.html#holonomic)
+- Q-37 [Reeds–Sloane](reeds_sloane.md) / [図解](../../visualizations/linear_recurrence/index.html#reeds_sloane)
+- Q-38 [SET・SEQ・CYCの母関数合成](combinatorial_composition.md) / [図解](../../visualizations/linear_recurrence/index.html#combinatorial_composition)
+- Q-39 [線形漸化式の連続大量項](recurrence_slice.md) / [図解](../../visualizations/linear_recurrence/index.html#recurrence_slice)

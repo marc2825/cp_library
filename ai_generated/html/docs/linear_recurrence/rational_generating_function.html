@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/rational_generating_function.hpp"><code>linear_recurrence/rational_generating_function.hpp</code></a></p><h1 id="有理型母関数">有理型母関数</h1>
 <p>x=0で正則な有理式を約分し、足し算・掛け算・prefix・遠い係数抽出を提供します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#rational_generating_function">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#rational_generating_function">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>RationalGeneratingFunction&lt;Mod,Root&gt;(P={},Q={1})</code>、<code>numerator()</code>、<code>denominator()</code>、<code>prefix(n)</code>、<code>coefficient(uint64 index)</code>、<code>operator+/*</code>。</p>
 <p>入力分母の定数項は非零が必要。零式は0/1、共通因子で約分して分母定数を1にします。演算の全中間多項式の長さが既存FPS容量内で必要。極を持つLaurent級数は対象外。</p>

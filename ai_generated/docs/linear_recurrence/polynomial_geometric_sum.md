@@ -7,7 +7,7 @@ documentation_of: //linear_recurrence/polynomial_geometric_sum.hpp
 
 Σ_(k=0..count-1) polynomial(k)*ratio^kを巨大なcountでも計算します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#polynomial_geometric_sum) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#polynomial_geometric_sum) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

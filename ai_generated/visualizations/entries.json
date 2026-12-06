@@ -534,32 +534,94 @@
    "summary": "入力を変えて、行列・係数と計算の途中を追います。"
   },
   {
-   "page": "polynomial_extensions",
-   "mode": "holonomic",
-   "code": "Q-36",
-   "title": "Holonomic数列の推定と大きな添字",
-   "summary": "係数表と途中計算を入力から追います。"
+   "page": "linear_recurrence",
+   "mode": "matrix",
+   "title": "行列累乗 linear_recurrence_matrix / matrix_power_apply",
+   "summary": "状態の列ベクトルに T^(2^bit) を掛けるかを n の bit ごとに決めます。合成数の法や一般の状態遷移にも使えます。",
+   "source": "linear_recurrence/matrix_recurrence.hpp",
+   "doc": "docs/linear_recurrence/matrix_recurrence.md"
   },
   {
-   "page": "polynomial_extensions",
-   "mode": "reeds_sloane",
-   "code": "Q-37",
-   "title": "Reeds–Sloane",
-   "summary": "係数表と途中計算を入力から追います。"
+   "page": "linear_recurrence",
+   "mode": "kitamasa",
+   "title": "Kitamasa 法 kitamasa / kitamasa_coefficients",
+   "summary": "X^n を特性多項式で割った余りを二分累乗で作り、その係数を初期項への重みにします。"
   },
   {
-   "page": "polynomial_extensions",
-   "mode": "labelled",
-   "code": "Q-38",
-   "title": "SET・SEQ・CYCの母関数合成",
-   "summary": "係数表と途中計算を入力から追います。"
+   "page": "linear_recurrence",
+   "mode": "bostan",
+   "title": "Bostan–Mori（漸化式の第 n 項）bostan_mori / linear_recurrence_nth",
+   "summary": "初期値と係数から P/Q を作り、分母を x² の式にして n の偶奇に合う係数を残し、n を半分にしていきます。",
+   "source": "linear_recurrence/bostan_mori.hpp",
+   "doc": "docs/linear_recurrence/bostan_mori.md"
   },
   {
-   "page": "polynomial_extensions",
+   "page": "linear_recurrence",
    "mode": "recurrence_slice",
-   "code": "Q-39",
-   "title": "線形漸化式の連続大量項",
-   "summary": "係数表と途中計算を入力から追います。"
+   "title": "連続する項 linear_recurrence_slice",
+   "summary": "Kitamasa で 1 回だけ跳び、重みをずらして d 項、残りを P/Q の展開で並べて a[start..start+count) を求めます。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "berlekamp",
+   "title": "Berlekamp–Massey berlekamp_massey",
+   "summary": "観測を 1 つずつ読み、不一致量が 0 でなければ前の失敗の式をずらして引き、最短の漸化式に直していきます。",
+   "source": "linear_recurrence/berlekamp_massey.hpp",
+   "doc": "docs/linear_recurrence/berlekamp_massey.md"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "infer_nth",
+   "title": "漸化式の推定と第 N 項 linear_recurrence_from_prefix",
+   "summary": "Berlekamp–Massey で推定した最短の漸化式を使い、Kitamasa の重みで第 n 項まで跳びます。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "reeds_sloane",
+   "title": "Reeds–Sloane（合成数の法）reeds_sloane",
+   "summary": "法を素数冪に分け、不一致量を p の冪と単元に分けて組を直し、中国剰余定理で最短の漸化式にまとめます。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "p_recursive",
+   "title": "P-recursive 数列 p_recursive_prefix",
+   "summary": "多項式係数の漸化式 Σ_j p_j(t)·a_(t+j) = 0 から、先頭の項を 1 つずつ割り出します。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "holonomic",
+   "title": "Holonomic 数列 infer_holonomic / holonomic_nth",
+   "summary": "観測から多項式係数の関係式を零空間として推定し、大きな添字は多項式行列の積で求めます。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "rational_generating_function",
+   "title": "有理母関数 RationalGeneratingFunction",
+   "summary": "P/Q を gcd で約分して分母の定数項を 1 にそろえ、係数・先頭の項・和・積を求めます。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "coefficient_extraction",
+   "title": "係数抽出 generating_function_coefficients / product_coefficient",
+   "summary": "P/Q の先頭 n 項と、多項式の積の 1 つの係数（隣どうしを掛けて切る二分木）を求めます。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "polynomial_geometric_sum",
+   "title": "多項式重みの等比和 polynomial_geometric_sum",
+   "summary": "Σ P(k)·r^k を有理母関数の 1 つの係数に直し、uint64 の項数まで Bostan–Mori で求めます。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "egf",
+   "title": "指数型母関数 egf_multiply / inv / log / exp",
+   "summary": "EGF の配列を k! で割って FPS として計算し、k! を掛けて戻します。積はラベルを 2 組に分ける数です。"
+  },
+  {
+   "page": "linear_recurrence",
+   "mode": "combinatorial_composition",
+   "title": "SET・SEQ・CYC labelled_generating_function_compose",
+   "summary": "成分の EGF から、集まり exp(f)・列 1/(1 − f)・巡回列 −log(1 − f) を作ります。"
   },
   {
    "page": "polynomial_extensions",
@@ -1152,42 +1214,6 @@
    "mode": "neighborhood_manager",
    "title": "焼きなましの近傍管理",
    "summary": "近傍ごとの重みを管理して選択し、採用数・最良改善数を記録します。SAへ直接接続する版も提供します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "infer_nth",
-   "title": "線形漸化式の推定と第N項",
-   "summary": "既存のBMによる推定とKitamasaによる延長の公開APIを共有します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "p_recursive",
-   "title": "P-recursive数列",
-   "summary": "多項式係数を持つ既知の線形漸化式からprefixを逐次生成します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "egf",
-   "title": "指数型母関数（EGF）の演算",
-   "summary": "EGFの配列をラベル付き個数a_nとして受け取り、階乗で通常係数へ変換して演算します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "coefficient_extraction",
-   "title": "母関数の係数抽出",
-   "summary": "有理式のprefixと、有限多項式の積の指定次数を抽出します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "rational_generating_function",
-   "title": "有理型母関数",
-   "summary": "x=0で正則な有理式を約分し、足し算・掛け算・prefix・遠い係数抽出を提供します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "polynomial_geometric_sum",
-   "title": "等比数列の多項式重み付き和",
-   "summary": "Σ_(k=0..count-1) polynomial(k)*ratio^kを巨大なcountでも計算します。"
   },
   {
    "page": "b_16_20",
@@ -4715,30 +4741,6 @@
    "summary": "根の冪和を Newton の恒等式で求め、和なら指数型の畳み込み、積なら各項の積を取って exp で多項式に戻します。",
    "source": "fps/composed_polynomial.hpp",
    "doc": "docs/fps/composed_polynomial.md"
-  },
-  {
-   "page": "linear_recurrence",
-   "mode": "matrix",
-   "title": "行列累乗による漸化式",
-   "summary": "列ベクトルの状態と、2冪回進める遷移行列を追います。"
-  },
-  {
-   "page": "linear_recurrence",
-   "mode": "kitamasa",
-   "title": "Kitamasa",
-   "summary": "特性多項式で高次を還元し、初期項への重みを作ります。"
-  },
-  {
-   "page": "linear_recurrence",
-   "mode": "berlekamp",
-   "title": "Berlekamp–Massey",
-   "summary": "観測の不一致を補正し、最短次数の接続式を求めます。"
-  },
-  {
-   "page": "linear_recurrence",
-   "mode": "bostan",
-   "title": "線形漸化式と有理母関数",
-   "summary": "初期項と係数からP/Qを作り、偶奇抽出で遠い項へ進みます。"
   },
   {
    "page": "set_function",

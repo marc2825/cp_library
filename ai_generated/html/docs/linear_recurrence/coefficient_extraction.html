@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/coefficient_extraction.hpp"><code>linear_recurrence/coefficient_extraction.hpp</code></a></p><h1 id="母関数の係数抽出">母関数の係数抽出</h1>
 <p>有理式のprefixと、有限多項式の積の指定次数を抽出します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#coefficient_extraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#coefficient_extraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>generating_function_coefficients&lt;Mod,Root&gt;(P,Q,n)</code>→P/Qの低次n項。<code>product_coefficient&lt;Mod,Root&gt;(factors,degree)</code>→積の指定係数。</p>
 <p>Q[0]≠0、n≤L、degree&lt;L。prefixのn=0は分母条件を検査せず空。積の空因子列は1、空多項式を含む積は0。各段で不要な高次を切り、積木状に乗算。遠い有理係数には既存Bostan–Moriを使います。</p>
