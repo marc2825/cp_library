@@ -19,6 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/convolution_ll.hpp"><code>convolution/convolution_ll.hpp</code></a></p><h1 id="正確な整数畳み込み">正確な整数畳み込み</h1>
+<p>3つのNTT素数とCRTで、64ビット整数の畳み込みを正確に求めます。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/convolution/index.html#integer">操作できる図解</a> / <a href="../../../convolution/convolution_ll.hpp">実装</a> / <a href="references.html">参考資料</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -29,6 +30,9 @@ int main() {
     for (auto x : cp::convolution_ll(a, b)) std::cout &lt;&lt; x &lt;&lt; ' ';
     std::cout &lt;&lt; '\n';
 }
+</code></pre>
+<p>出力:</p>
+<pre><code class="language-text">4000000000 4999999992 2 15
 </code></pre>
 <p><a href="../../../examples/convolution/convolution_ll.cpp">動く使用例</a>。ルートディレクトリをincludeパスへ通します。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
@@ -44,9 +48,7 @@ int main() {
 <p>切り上げ後の長さnに対してO(n log n)時間・O(n)補助領域。3回の畳み込みを行う定数倍があり、大きい長さでは十分なメモリも必要です。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://atcoder.jp/contests/atc001/tasks/fft_c">使用する問題</a>：高速フーリエ変換。整数の多項式の積を正確に求める用途にも使えます。</p>
-<p>7ヘッダの単独／逆順／混在includeと複数翻訳単位、5使用例、5ジャッジ形式・360ケースを検証します。14,641組の三値配列、8組の法／根、直接の有限体DFT・複素DFT、400ランダム整数積・300複素数積、Python任意精度858組・2,838出力と比較します。空・1要素・2冪境界・符号付き／符号なし極値・CRTの符号・保守的上限・NaN/Inf・非有限の途中値も含みます。</p>
-<p>2^20点NTT、10万×10万の整数／mod積、65,537×65,537の実数FFTも確認します。doubleの大きい実数例では全出力の絶対誤差を測定しますが、この試験の誤差を一般の保証値とはしません。</p>
-<p><a href="../../../verify/run_convolution.py">検証入口</a>：通常／ASan・UBSan、debug/release。オンラインACは未確認です。</p>
+<p>三値配列14,641組・ランダム積400組・Python任意精度858組と比較し、CRTの符号の境界、LLONG_MIN、十分条件ちょうど2^63、打ち消しで結果が収まっても拒否する例、10万項の積を確認します。共通の検証内容は<a href="README.html#%E6%A4%9C%E8%A8%BC">カテゴリ索引の検証</a>にあります。<a href="../../../verify/run_convolution.py">検証入口</a>：通常／ASan・UBSan、debug/release。オンラインACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/convolution/convolution_ll.md">docs/convolution/convolution_ll.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

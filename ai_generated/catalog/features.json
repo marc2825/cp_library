@@ -3038,7 +3038,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/all.hpp",
       "documentation": "ai_generated/docs/convolution/README.md",
-      "description": "C++17・namespace cp。all.hppでまとめて、個別ヘッダでも使えます。",
+      "description": "NTT・FFT（任意長のBluestein、素数長のRaderを含む）と、mod素数・任意mod・64ビット整数・mod 2^64・GF(2^64)・実数／複素数の畳み込み、巨大な長さ・オンライン・多次元・中間積・ビット演算の添字・GCD/LCM・Min-Plusの畳み込みをまとめます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3080,7 +3080,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/bluestein_fft.hpp",
       "documentation": "ai_generated/docs/convolution/bluestein_fft.md",
-      "description": "bluestein_fft(vector<complex<Real>>&,inverse=false)。",
+      "description": "任意長のDFTを、chirp列との畳み込みに帰着して求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3124,7 +3124,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/convolution.hpp",
       "documentation": "ai_generated/docs/convolution/convolution.md",
-      "description": "convolution<Mod=998244353,Root=3>(const vector<T>& a, const vector<U>& b) -> vector<int>",
+      "description": "NTTに適した素数を法として、2つの整数列の畳み込みを正確に求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3145,7 +3145,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/convolution_fft.hpp",
       "documentation": "ai_generated/docs/convolution/convolution_fft.md",
-      "description": "convolution_fft(const vector<Real>& a, const vector<Real>& b) -> vector<Real>",
+      "description": "FFTで、実数・複素数の列の畳み込みを近似値で求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3187,7 +3187,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/convolution_ll.hpp",
       "documentation": "ai_generated/docs/convolution/convolution_ll.md",
-      "description": "convolution_ll(const vector<long long>& a, const vector<long long>& b) -> vector<long long>",
+      "description": "3つのNTT素数とCRTで、64ビット整数の畳み込みを正確に求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3208,7 +3208,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/convolution_mod.hpp",
       "documentation": "ai_generated/docs/convolution/convolution_mod.md",
-      "description": "convolution_mod(vector<T> a,vector<U> b,int modulus)->vector<int>。法は1..2×10^9、合成数・法1可。不正法はinvalid_argument。bool以外の64bit以下の標準整数型、異種型・負数・UINT64_MAX可。係数は先に目的の法で正規化。片方が空なら空、非空の結果はn+m−1",
+      "description": "3つのNTT素数とCRTで、1〜2×10^9の任意の法の畳み込みを求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3229,13 +3229,13 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/convolution_nimber.hpp",
       "documentation": "ai_generated/docs/convolution/convolution_nimber.md",
-      "description": "convolution_nimber(vector<uint64_t> a,b) → vector<uint64_t>。",
+      "description": "係数をnimber（GF(2^64)）として、XORを和・nim積を積とする畳み込みを求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
       ],
       "public_api": [],
-      "api_summary": "convolution_nimber(vector<uint64_t> a,b) → vector<uint64_t>。",
+      "api_summary": "convolution_nimber(const vector<uint64_t>& a, const vector<uint64_t>& b) -> vector<uint64_t>。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "KaratsubaでO(N^log2(3))体演算、領域O(N)。nim_product自体のコストを含めた定数は大きい。",
@@ -3252,13 +3252,13 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/convolution_u64.hpp",
       "documentation": "ai_generated/docs/convolution/convolution_u64.md",
-      "description": "convolution_u64(vector<uint64_t> a,b) → vector<uint64_t>。",
+      "description": "係数をuint64_tとして、2^64を法とする畳み込みを正確に求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
       ],
       "public_api": [],
-      "api_summary": "convolution_u64(vector<uint64_t> a,b) → vector<uint64_t>。",
+      "api_summary": "convolution_u64(const vector<uint64_t>& a, const vector<uint64_t>& b) -> vector<uint64_t>。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(N log N)時間・O(N)領域。Nは結果長を覆う2冪。4 limb・2素数の変換を共有。",
@@ -3275,7 +3275,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/fast_middle_product.hpp",
       "documentation": "ai_generated/docs/convolution/fast_middle_product.md",
-      "description": "fast_middle_product<Mod,Root>(a,b) → c[k]=Σ_i a[k+i]b[i]。",
+      "description": "中間積c[k]=Σ_i a[k+i]b[i]を、全長の積より短い巡回積で求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3285,7 +3285,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(N log N)時間・O(N)領域、N=ceil_pow2(|a|)。全積のceil_pow2(|a|+|b|−1)を避ける。",
-      "constraints": "0<|b|≤|a|、|a|≤NTT容量。結果長|a|−|b|+1。既存middle_productを保持し、別入口で専用処理。"
+      "constraints": "0<|b|≤|a|、|a|≤NTT容量。結果長|a|−|b|+1。[middle_product](middle_product.md)と同じ値を、長さ|a|の切上げ2冪の巡回積で求めます。"
     },
     {
       "id": "ai_generated.convolution.fft",
@@ -3298,7 +3298,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/fft.hpp",
       "documentation": "ai_generated/docs/convolution/fft.md",
-      "description": "fft(vector<complex<Real>>& a, bool inverse=false)",
+      "description": "実数・複素数の列の離散フーリエ変換（DFT）と逆変換を、長さ2冪でその場で行います。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3346,7 +3346,7 @@
         "畳み込み"
       ],
       "public_api": [],
-      "api_summary": "`gcd_convolution(vector<T>,vector<T>)`、`lcm_convolution(...)`。添字0は未使用、同じ長さ。既存APIと同じ条件。",
+      "api_summary": "`gcd_convolution(const vector<T>& a, const vector<T>& b) -> vector<T>`、`lcm_convolution`も同じ形。添字0は使いません。出力長はmax(|a|,|b|)で、短い方を0で補います（一方が空なら他方と同じ長さの0列）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -3409,7 +3409,7 @@
         "畳み込み"
       ],
       "public_api": [],
-      "api_summary": "`min_plus_convolution_convex_convex(a,b)`、`_arbitrary_convex`、`_convex_arbitrary`、`_concave_concave`、`_arbitrary_concave`、`_concave_arbitrary`。",
+      "api_summary": "`min_plus_convolution_convex_convex(a,b)`、`_arbitrary_convex`、`_convex_arbitrary`、`_concave_concave`、`_arbitrary_concave`、`_concave_arbitrary`、Max-Plusの`max_plus_convolution_concave_concave(a,b)`（両列が凹でO(N+M)）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -3445,7 +3445,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/multidimensional_cyclic_convolution.hpp",
       "documentation": "ai_generated/docs/convolution/multidimensional_cyclic_convolution.md",
-      "description": "multidimensional_cyclic_convolution<Mod,Root>(a,b,shape)。",
+      "description": "各軸の添字をその軸の長さで割った余りで足す、多次元の巡回畳み込みを求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3468,7 +3468,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/multiplicative_convolution.hpp",
       "documentation": "ai_generated/docs/convolution/multiplicative_convolution.md",
-      "description": "multiplicative_convolution<Mod,Root>(a,b)。",
+      "description": "素数pについて、添字の積i·j mod pで集計する畳み込みを求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3478,7 +3478,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(p log p)時間・O(p)領域、原始根の探索を除く。",
-      "constraints": "添字法p=a.size()=b.size()は素数2〜2×10^9。係数法Modとは独立。合成数の添字法は対象外。"
+      "constraints": "添字法p=a.size()=b.size()は素数（pが素数でない・長さが違うときはinvalid_argument）。係数法Modとは独立です。内部で長さp−1同士の通常積を取るため2p−3がNTT容量（既定2^23、p≲4.19×10^6）以下である必要があり、超えるとlength_error。"
     },
     {
       "id": "ai_generated.convolution.ntt",
@@ -3491,7 +3491,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/ntt.hpp",
       "documentation": "ai_generated/docs/convolution/ntt.md",
-      "description": "ntt<Mod=998244353,Root=3>(vector<int>& a, bool inverse=false)",
+      "description": "有限体上で長さ2冪の数論変換（NTT）と逆変換を、自然順のままその場で行います。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3512,13 +3512,13 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/ntt64.hpp",
       "documentation": "ai_generated/docs/convolution/ntt64.md",
-      "description": "ntt64(vector<uint64_t>&,inverse=false)、convolution_ntt64(a,b)、ntt64_modulus。",
+      "description": "素数2^64−2^32+1（Goldilocks素数）を法とする64ビットのNTTと畳み込みです。",
       "keywords": [
         "convolution",
         "畳み込み"
       ],
       "public_api": [],
-      "api_summary": "ntt64(vector<uint64_t>&,inverse=false)、convolution_ntt64(a,b)、ntt64_modulus。",
+      "api_summary": "ntt64(vector<uint64_t>& a, bool inverse=false)、convolution_ntt64(vector<uint64_t> a, vector<uint64_t> b) -> vector<uint64_t>、定数ntt64_modulus。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(N log N)時間・O(N)領域。乗算の剰余は整数除算を使わず、2^64≡2^32−1で還元。",
@@ -3535,7 +3535,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/ntt_avx2.hpp",
       "documentation": "ai_generated/docs/convolution/ntt_avx2.md",
-      "description": "ntt_avx2<Mod,Root>(a,inverse=false,force_scalar=false)、ntt_avx2_available()。",
+      "description": "AVX2命令で8個ずつ計算するNTTです。AVX2を使えない環境では通常の計算に切り替えます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3558,7 +3558,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/ntt_doubling.hpp",
       "documentation": "ai_generated/docs/convolution/ntt_doubling.md",
-      "description": "ntt_doubling<Mod,Root>(vector<int>& transformed)。",
+      "description": "長さnのNTTの結果から、0埋めした長さ2nのNTTの結果を求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3581,7 +3581,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/rader_fft.hpp",
       "documentation": "ai_generated/docs/convolution/rader_fft.md",
-      "description": "rader_fft(vector<complex<Real>>&,inverse=false)。",
+      "description": "素数長のDFTを、長さn−1の巡回畳み込みに帰着して求めます。",
       "keywords": [
         "convolution",
         "畳み込み"
@@ -3625,7 +3625,7 @@
       "verification": "unknown",
       "source": "ai_generated/convolution/transposed_convolution.hpp",
       "documentation": "ai_generated/docs/convolution/transposed_convolution.md",
-      "description": "TransposedConvolutionPlan<Mod,Root>(kernel,input_size,output_size)、apply(x)、transpose(weights)、input_size()、output_size()。",
+      "description": "固定した核との畳み込みとその転置写像を、核の変換を共有して求めます。",
       "keywords": [
         "convolution",
         "畳み込み"

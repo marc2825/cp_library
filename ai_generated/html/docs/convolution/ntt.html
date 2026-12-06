@@ -19,6 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/ntt.hpp"><code>convolution/ntt.hpp</code></a></p><h1 id="ntt">NTT</h1>
+<p>有限体上で長さ2冪の数論変換（NTT）と逆変換を、自然順のままその場で行います。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/convolution/index.html#ntt">操作できる図解</a> / <a href="../../../convolution/ntt.hpp">実装</a> / <a href="references.html">参考資料</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -34,6 +35,10 @@ int main() {
     std::cout &lt;&lt; '\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">10 6 15 7
+1 2 3 4
+</code></pre>
 <p><a href="../../../examples/convolution/ntt.cpp">動く使用例</a>。ルートディレクトリをincludeパスへ通します。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>ntt&lt;Mod=998244353,Root=3&gt;(vector&lt;int&gt;&amp; a, bool inverse=false)</code></p>
@@ -46,9 +51,7 @@ int main() {
 <p>変換はO(n log n)時間、補助領域O(log Mod)（各法・根の共有キャッシュ）。最初の使用で単位根の表をO(log Mod)時間で作ります。パラメータのコンパイル時検査には素数判定とMod−1の試し割りを使います。呼び出しごとの動的配列は不要です。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/convolution_mod">使用する問題</a>：Convolution (Mod 998244353)。ラッパはNTTを直接呼び、0埋め・各点積・逆変換を行います。</p>
-<p>7ヘッダの単独／逆順／混在includeと複数翻訳単位、5使用例、5ジャッジ形式・360ケースを検証します。14,641組の三値配列、8組の法／根、直接の有限体DFT・複素DFT、400ランダム整数積・300複素数積、Python任意精度858組・2,838出力と比較します。空・1要素・2冪境界・符号付き／符号なし極値・CRTの符号・保守的上限・NaN/Inf・非有限の途中値も含みます。</p>
-<p>2^20点NTT、10万×10万の整数／mod積、65,537×65,537の実数FFTも確認します。doubleの大きい実数例では全出力の絶対誤差を測定しますが、この試験の誤差を一般の保証値とはしません。</p>
-<p><a href="../../../verify/run_convolution.py">検証入口</a>：通常／ASan・UBSan、debug/release。オンラインACは未確認です。</p>
+<p>8組の法／根で長さ64までを直接の有限体DFT・逆変換と比較し、2^20点の往復、非2冪・容量超過の拒否と配列が変わらないこと、不正な法／根4種のコンパイルエラーを確認します。共通の検証内容は<a href="README.html#%E6%A4%9C%E8%A8%BC">カテゴリ索引の検証</a>にあります。<a href="../../../verify/run_convolution.py">検証入口</a>：通常／ASan・UBSan、debug/release。オンラインACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/convolution/ntt.md">docs/convolution/ntt.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

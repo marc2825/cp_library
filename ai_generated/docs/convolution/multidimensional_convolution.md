@@ -7,7 +7,7 @@ documentation_of: //convolution/multidimensional_convolution.hpp
 
 各軸に沿って添字を加える通常の多次元積を、Kronecker置換で1回のNTT畳み込みへ変換します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#multidimensional_convolution) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [B項目の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#multidimensional_convolution) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 
@@ -45,3 +45,5 @@ int main() {
 2Dのパターン・分布の通常積、複数変数の多項式積。
 
 ランダム3次元tensorの全添字対、スカラー、形違反を独立比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+
+`python3 verify/run_convolution.py`でも、[素朴な別実装との乱択比較](../../verify/convolution/random_test.cpp)を debug/release・ASan/UBSan で実行します。

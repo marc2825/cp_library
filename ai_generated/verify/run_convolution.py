@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
-"""3.16 NTT, modular/exact integer convolution, real/complex FFT."""
+"""3.16 convolution and fast transforms: the 5 core APIs, the 27 doc examples, and the 22 extension headers against naive oracles."""
 import argparse
 import math
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = {
-    'ntt': '10 6 15 7 \n1 2 3 4 \n',
-    'convolution': '4 998244350 2 15 \n4 14 2 15 \n',
-    'convolution_ll': '4000000000 4999999992 2 15 \n',
-    'fft': '1.000 2.000 3.000 4.000 \n3.000,0.000 -1.000,2.000 \n',
-    'convolution_fft': '1.000 -0.500 -3.000 \n-1.000,1.000 0.000,2.000 \n',
-}
+
+
+def documented_examples():
+    """Each doc's single cpp block must be its example; return (example, the output shown in the doc)."""
+    pairs=[]
+    for doc in sorted((ROOT/'docs/convolution').glob('*.md')):
+        if doc.stem in ('README','references'):continue
+        text=doc.read_text(encoding='utf-8');blocks=re.findall(r'```cpp\n(.*?)```',text,re.S)
+        example=next(p for p in (ROOT/f'examples/convolution/{doc.stem}{s}.cpp' for s in ('','_b')) if p.exists())
+        assert len(blocks)==1 and blocks[0]==example.read_text(encoding='utf-8'),f'{doc.stem}: doc block differs from {example.name}'
+        outputs=re.findall(r'^出力:\n\n```text\n(.*?)```',text,re.S|re.M)
+        assert len(outputs)==1,f'{doc.stem}: the doc must show the example output once'
+        pairs.append((example,outputs[0]))
+    assert len(pairs)==27,len(pairs)
+    return pairs
+
 
 def run(command, **kwargs):
     result = subprocess.run(command, text=True, capture_output=True, **kwargs)
@@ -107,12 +117,16 @@ def main():
         (temp/'second.cpp').write_text(includes+'int first();int main(){return first();}\n')
         run(compiler+flags+runtime+[str(temp/'first.cpp'),str(temp/'second.cpp'),'-o',str(temp/'multi')]);run([str(temp/'multi')])
         print('reverse/mixed includes and multiple translation units passed',flush=True)
-        for name,want in EXAMPLES.items():
-            actual=run([str(compile(ROOT/f'examples/convolution/{name}.cpp'))]);assert actual==want,(name,actual,want)
+        examples=documented_examples()
+        for example,want in examples:
+            # Examples may end lines with a space; the docs show them without it.
+            actual=run([str(compile(example))]);assert [line.rstrip() for line in actual.splitlines()]==want.splitlines(),(example.name,actual,want)
+        print(f'{len(examples)} doc blocks equal their examples; {len(examples)} example outputs match the docs',flush=True)
         for source in sorted((ROOT/'verify/convolution').glob('*.test.cpp')):protocol(source.name.removesuffix('.test.cpp'),compile(source))
-        print('5 examples; 5 judge wrappers / 360 independent protocol cases passed',flush=True)
+        print('5 judge wrappers / 360 independent protocol cases passed',flush=True)
         for suffix,extra in [('_debug',[]),('_release',['-DNDEBUG'])]:
             cases,outputs=arbitrary_precision(compile(ROOT/'verify/convolution/query_driver.cpp',suffix,extra))
             print(f'{suffix[1:]}: {cases} integer pairs / {outputs} arbitrary-precision protocol outputs passed',flush=True)
             print(run([str(compile(ROOT/'verify/convolution/unit_test.cpp',suffix,extra))]),end='',flush=True)
+            print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/convolution/random_test.cpp',suffix,extra))]),end='',flush=True)
 if __name__=='__main__': main()

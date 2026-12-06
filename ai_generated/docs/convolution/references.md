@@ -14,4 +14,4 @@ ACLは[CC0](https://github.com/atcoder/ac-library/blob/master/LICENSE)、CP-Algo
 
 整数版は3法の積より小さい範囲で復元するだけでは、真の整数がその範囲にあると判定できません。そのため入力から計算する十分条件を要求します。これは「最終結果だけがlong long内なら可」というACLの契約とは異なります。FFTの誤差やCRTの多義性を成功扱いにする代替にはしていません。
 
-3.16〜3.20のA補完については[追加の一次資料・設計判断](../transform_a/references.md)を参照してください。
+3.16〜3.20のA補完（Karatsuba・FWHT・AND/OR/XOR）は[追加の一次資料・設計判断](../transform_a/references.md)、B項目（Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・Middle Product・Chirp-Z）は[B項目の一次資料](../b_16_20/references.md)、Q項目（mod 2^64・GF(2^64)・転置・NTT Doubling・Rader・Bluestein・64ビットNTT・AVX2・多変数巡回・乗法添字・高速中間積）は[Qの一次資料](../polynomial_extensions/references.md)、任意mod畳み込みは[高度なアルゴリズムの一次資料](../advanced/references.md)を参照してください。

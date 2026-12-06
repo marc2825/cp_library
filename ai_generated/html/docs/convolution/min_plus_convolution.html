@@ -20,9 +20,9 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/min_plus_convolution.hpp"><code>convolution/min_plus_convolution.hpp</code></a></p><h1 id="min-plus-convolution共通入口">Min-Plus Convolution（共通入口）</h1>
 <p>3.12の凸・凹形状を使うMin-Plus実装を共有します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/convolution/index.html#min_plus_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目の一覧</a> / <a href="../../../visualizations/convolution/index.html#min_plus_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>min_plus_convolution_convex_convex(a,b)</code>、<code>_arbitrary_convex</code>、<code>_convex_arbitrary</code>、<code>_concave_concave</code>、<code>_arbitrary_concave</code>、<code>_concave_arbitrary</code>。</p>
+<p><code>min_plus_convolution_convex_convex(a,b)</code>、<code>_arbitrary_convex</code>、<code>_convex_arbitrary</code>、<code>_concave_concave</code>、<code>_arbitrary_concave</code>、<code>_concave_arbitrary</code>、Max-Plusの<code>max_plus_convolution_concave_concave(a,b)</code>（両列が凹でO(N+M)）。</p>
 <p>凸は隣接差が非減少、凹は非増加。形状の検査は行いません。一般の無条件な高速Min-Plusではありません。<a href="../dp_optimization/min_plus_convolution_b.html">全APIと形状条件</a>を共有します。空を含むと空、整数の加算超過は例外。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -41,8 +41,9 @@ int main() {
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>凸×凸と凹×凹はO(N+M)、任意×凸はO((N+M)log(N+M))、任意×凹はO(N log(M+1)+M)。領域O(N+M)。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary">Min Plus Convolution (Convex and Arbitrary)</a>。</p>
-<p>既存3.12の全添字対比較と今回の共通入口を検証。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p><a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex">Min Plus Convolution (Convex and Convex)</a> / <a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary">Min Plus Convolution (Convex and Arbitrary)</a>。</p>
+<p>この共通入口は凸×凸の1例を確認します。素朴な全添字対との比較は<code>python3 verify/run_advanced.py</code>と<code>python3 verify/run_b_12_15.py</code>にあります。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p><code>python3 verify/run_convolution.py</code>でも、<a href="../../../verify/convolution/random_test.cpp">素朴な別実装との乱択比較</a>を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/convolution/min_plus_convolution.md">docs/convolution/min_plus_convolution.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

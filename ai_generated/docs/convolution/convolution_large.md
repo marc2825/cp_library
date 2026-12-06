@@ -7,7 +7,7 @@ documentation_of: //convolution/convolution_large.hpp
 
 配列を分割し、各ブロック対の積を足すことで単一NTTの容量より長い結果を扱います。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#convolution_large) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [B項目の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#convolution_large) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 
@@ -42,6 +42,8 @@ int main() {
 
 ## 使用する問題・検証範囲
 
-[Convolution](https://judge.yosupo.jp/problem/convolution)。
+[Convolution (Large)](https://judge.yosupo.jp/problem/convolution_mod_large)（N,M≤2^24、法998244353）。
 
 法17のNTT容量16を超える長さの積、ランダム列を直接二重和と比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+
+`python3 verify/run_convolution.py`でも、[素朴な別実装との乱択比較](../../verify/convolution/random_test.cpp)を debug/release・ASan/UBSan で実行します。

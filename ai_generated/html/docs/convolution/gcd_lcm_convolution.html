@@ -20,9 +20,9 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/gcd_lcm_convolution.hpp"><code>convolution/gcd_lcm_convolution.hpp</code></a></p><h1 id="gcd--lcm-convolution共通入口">GCD / LCM Convolution（共通入口）</h1>
 <p>約数・倍数の変換を使う3.14の実装を共有します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/convolution/index.html#gcd_lcm_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目の一覧</a> / <a href="../../../visualizations/convolution/index.html#gcd_lcm_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>gcd_convolution(vector&lt;T&gt;,vector&lt;T&gt;)</code>、<code>lcm_convolution(...)</code>。添字0は未使用、同じ長さ。既存APIと同じ条件。</p>
+<p><code>gcd_convolution(const vector&lt;T&gt;&amp; a, const vector&lt;T&gt;&amp; b) -&gt; vector&lt;T&gt;</code>、<code>lcm_convolution</code>も同じ形。添字0は使いません。出力長はmax(|a|,|b|)で、短い方を0で補います（一方が空なら他方と同じ長さの0列）。</p>
 <p><a href="../number_theory_convolution/gcd_convolution.html">GCDの既存説明</a>と<a href="../number_theory_convolution/lcm_convolution.html">LCMの既存説明</a>を参照。LCMは出力範囲外の組を捨てます。標準整数の途中超過は例外。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -39,10 +39,11 @@ int main() {
 </code></pre>
 <p><a href="../../../examples/convolution/gcd_lcm_convolution_b.cpp">コンパイルして動く例</a>。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>長さNでO(N log N)時間、O(N)領域。係数型の演算費用を掛けます。</p>
+<p>長さN=max(|a|,|b|)でO(N log log(N+2))時間（素数の篩を含む）、O(N)領域。係数型の演算費用を掛けます。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/gcd_convolution">Gcd Convolution</a>。</p>
-<p>全添字対のgcd/lcmと比較。既存3.14の検証も実行。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p><a href="https://judge.yosupo.jp/problem/gcd_convolution">Gcd Convolution</a> / <a href="https://judge.yosupo.jp/problem/lcm_convolution">Lcm Convolution</a>。</p>
+<p>5要素の例でgcd/lcmの全添字対と比較します。長さ違い・整数の極値・100万の上限などは3.14の<code>python3 verify/run_number_theory_convolution.py</code>で検証しています。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p><code>python3 verify/run_convolution.py</code>でも、<a href="../../../verify/convolution/random_test.cpp">素朴な別実装との乱択比較</a>を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/convolution/gcd_lcm_convolution.md">docs/convolution/gcd_lcm_convolution.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

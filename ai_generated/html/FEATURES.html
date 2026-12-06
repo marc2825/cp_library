@@ -1121,7 +1121,7 @@
 <tbody>
 <tr>
 <td>all / 畳み込み：all / convolution / 畳み込み</td>
-<td>C++17・namespace cp。all.hppでまとめて、個別ヘッダでも使えます。</td>
+<td>NTT・FFT（任意長のBluestein、素数長のRaderを含む）と、mod素数・任意mod・64ビット整数・mod 2^64・GF(2^64)・実数／複素数の畳み込み、巨大な長さ・オンライン・多次元・中間積・ビット演算の添字・GCD/LCM・Min-Plusの畳み込みをまとめます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/all.hpp">Source</a></td>
 <td><a href="docs/convolution/README.html">Docs</a></td>
@@ -1135,7 +1135,7 @@
 </tr>
 <tr>
 <td>bluestein fft / 畳み込み：Bluestein FFT / convolution / 畳み込み</td>
-<td>bluestein_fft(vector&lt;complex&lt;Real&gt;&gt;&amp;,inverse=false)。</td>
+<td>任意長のDFTを、chirp列との畳み込みに帰着して求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/bluestein_fft.hpp">Source</a></td>
 <td><a href="docs/convolution/bluestein_fft.html">Docs</a></td>
@@ -1149,14 +1149,14 @@
 </tr>
 <tr>
 <td>convolution / 通常の畳み込み（mod） / 畳み込み</td>
-<td>convolution&lt;Mod=998244353,Root=3&gt;(const vector&lt;T&gt;&amp; a, const vector&lt;U&gt;&amp; b) -&gt; vector&lt;int&gt;</td>
+<td>NTTに適した素数を法として、2つの整数列の畳み込みを正確に求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/convolution.hpp">Source</a></td>
 <td><a href="docs/convolution/convolution.html">Docs</a></td>
 </tr>
 <tr>
 <td>convolution fft / 実数・複素数の畳み込み / convolution / 畳み込み</td>
-<td>convolution_fft(const vector&lt;Real&gt;&amp; a, const vector&lt;Real&gt;&amp; b) -&gt; vector&lt;Real&gt;</td>
+<td>FFTで、実数・複素数の列の畳み込みを近似値で求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/convolution_fft.hpp">Source</a></td>
 <td><a href="docs/convolution/convolution_fft.html">Docs</a></td>
@@ -1170,42 +1170,42 @@
 </tr>
 <tr>
 <td>convolution ll / 正確な整数畳み込み / convolution / 畳み込み</td>
-<td>convolution_ll(const vector&lt;long long&gt;&amp; a, const vector&lt;long long&gt;&amp; b) -&gt; vector&lt;long long&gt;</td>
+<td>3つのNTT素数とCRTで、64ビット整数の畳み込みを正確に求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/convolution_ll.hpp">Source</a></td>
 <td><a href="docs/convolution/convolution_ll.html">Docs</a></td>
 </tr>
 <tr>
 <td>convolution mod / 任意mod畳み込み / convolution / 畳み込み</td>
-<td>convolution_mod(vector&lt;T&gt; a,vector&lt;U&gt; b,int modulus)-&gt;vector&lt;int&gt;。法は1..2×10^9、合成数・法1可。不正法はinvalid_argument。bool以外の64bit以下の標準整数型、異種型・負数・UINT64_MAX可。係数は先に目的の法で正規化。片方が空なら空、非空の結果はn+m−1</td>
+<td>3つのNTT素数とCRTで、1〜2×10^9の任意の法の畳み込みを求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/convolution_mod.hpp">Source</a></td>
 <td><a href="docs/convolution/convolution_mod.html">Docs</a></td>
 </tr>
 <tr>
 <td>convolution nimber / GF(2^64) 畳み込み / convolution / 畳み込み</td>
-<td>convolution_nimber(vector&lt;uint64_t&gt; a,b) → vector&lt;uint64_t&gt;。</td>
+<td>係数をnimber（GF(2^64)）として、XORを和・nim積を積とする畳み込みを求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/convolution_nimber.hpp">Source</a></td>
 <td><a href="docs/convolution/convolution_nimber.html">Docs</a></td>
 </tr>
 <tr>
 <td>convolution u64 / mod 2^64 畳み込み / convolution / 畳み込み</td>
-<td>convolution_u64(vector&lt;uint64_t&gt; a,b) → vector&lt;uint64_t&gt;。</td>
+<td>係数をuint64_tとして、2^64を法とする畳み込みを正確に求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/convolution_u64.hpp">Source</a></td>
 <td><a href="docs/convolution/convolution_u64.html">Docs</a></td>
 </tr>
 <tr>
 <td>fast middle product / 高速中間積 / convolution / 畳み込み</td>
-<td>fast_middle_product&lt;Mod,Root&gt;(a,b) → c[k]=Σ_i a[k+i]b[i]。</td>
+<td>中間積c[k]=Σ_i a[k+i]b[i]を、全長の積より短い巡回積で求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/fast_middle_product.hpp">Source</a></td>
 <td><a href="docs/convolution/fast_middle_product.html">Docs</a></td>
 </tr>
 <tr>
 <td>fft / FFT（実数・複素数） / convolution / 畳み込み</td>
-<td>fft(vector&lt;complex&lt;Real&gt;&gt;&amp; a, bool inverse=false)</td>
+<td>実数・複素数の列の離散フーリエ変換（DFT）と逆変換を、長さ2冪でその場で行います。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/fft.hpp">Source</a></td>
 <td><a href="docs/convolution/fft.html">Docs</a></td>
@@ -1254,49 +1254,49 @@
 </tr>
 <tr>
 <td>multidimensional cyclic convolution / 多変数巡回畳み込み / convolution / 畳み込み</td>
-<td>multidimensional_cyclic_convolution&lt;Mod,Root&gt;(a,b,shape)。</td>
+<td>各軸の添字をその軸の長さで割った余りで足す、多次元の巡回畳み込みを求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/multidimensional_cyclic_convolution.hpp">Source</a></td>
 <td><a href="docs/convolution/multidimensional_cyclic_convolution.html">Docs</a></td>
 </tr>
 <tr>
 <td>multiplicative convolution / 乗法剰余添字の畳み込み / convolution / 畳み込み</td>
-<td>multiplicative_convolution&lt;Mod,Root&gt;(a,b)。</td>
+<td>素数pについて、添字の積i·j mod pで集計する畳み込みを求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/multiplicative_convolution.hpp">Source</a></td>
 <td><a href="docs/convolution/multiplicative_convolution.html">Docs</a></td>
 </tr>
 <tr>
 <td>ntt / 畳み込み：NTT / convolution / 畳み込み</td>
-<td>ntt&lt;Mod=998244353,Root=3&gt;(vector&lt;int&gt;&amp; a, bool inverse=false)</td>
+<td>有限体上で長さ2冪の数論変換（NTT）と逆変換を、自然順のままその場で行います。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/ntt.hpp">Source</a></td>
 <td><a href="docs/convolution/ntt.html">Docs</a></td>
 </tr>
 <tr>
 <td>ntt64 / 畳み込み：Goldilocks 64bit NTT / convolution / 畳み込み</td>
-<td>ntt64(vector&lt;uint64_t&gt;&amp;,inverse=false)、convolution_ntt64(a,b)、ntt64_modulus。</td>
+<td>素数2^64−2^32+1（Goldilocks素数）を法とする64ビットのNTTと畳み込みです。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/ntt64.hpp">Source</a></td>
 <td><a href="docs/convolution/ntt64.html">Docs</a></td>
 </tr>
 <tr>
 <td>ntt avx2 / 畳み込み：AVX2 NTT / convolution / 畳み込み</td>
-<td>ntt_avx2&lt;Mod,Root&gt;(a,inverse=false,force_scalar=false)、ntt_avx2_available()。</td>
+<td>AVX2命令で8個ずつ計算するNTTです。AVX2を使えない環境では通常の計算に切り替えます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/ntt_avx2.hpp">Source</a></td>
 <td><a href="docs/convolution/ntt_avx2.html">Docs</a></td>
 </tr>
 <tr>
 <td>ntt doubling / 畳み込み：NTT Doubling / convolution / 畳み込み</td>
-<td>ntt_doubling&lt;Mod,Root&gt;(vector&lt;int&gt;&amp; transformed)。</td>
+<td>長さnのNTTの結果から、0埋めした長さ2nのNTTの結果を求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/ntt_doubling.hpp">Source</a></td>
 <td><a href="docs/convolution/ntt_doubling.html">Docs</a></td>
 </tr>
 <tr>
 <td>rader fft / 畳み込み：Rader FFT / convolution / 畳み込み</td>
-<td>rader_fft(vector&lt;complex&lt;Real&gt;&gt;&amp;,inverse=false)。</td>
+<td>素数長のDFTを、長さn−1の巡回畳み込みに帰着して求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/rader_fft.hpp">Source</a></td>
 <td><a href="docs/convolution/rader_fft.html">Docs</a></td>
@@ -1310,7 +1310,7 @@
 </tr>
 <tr>
 <td>transposed convolution / 転置原理・固定畳み込みの共有前計算 / convolution / 畳み込み</td>
-<td>TransposedConvolutionPlan&lt;Mod,Root&gt;(kernel,input_size,output_size)、apply(x)、transpose(weights)、input_size()、output_size()。</td>
+<td>固定した核との畳み込みとその転置写像を、核の変換を共有して求めます。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../convolution/transposed_convolution.hpp">Source</a></td>
 <td><a href="docs/convolution/transposed_convolution.html">Docs</a></td>

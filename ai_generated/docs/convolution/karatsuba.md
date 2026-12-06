@@ -48,3 +48,5 @@ N=max(|a|,|b|)としてO(N^log2(3))時間・O(N)追加領域。短い側が32以
 [Library Checker Convolution](https://judge.yosupo.jp/problem/convolution_mod)の通常の積。ジャッジ用は法付きの係数型を使います。
 
 `python3 verify/run_transform_a.py`（`--sanitize`対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は[補完一覧](../transform_a/README.md)へ。オンラインACは未確認です。
+
+`python3 verify/run_convolution.py`でも、[素朴な別実装との乱択比較](../../verify/convolution/random_test.cpp)を debug/release・ASan/UBSan で実行します。
