@@ -4,15 +4,16 @@ const MODES=['factorial','binomial','permutation','combination','catalan','multi
 const clone=x=>JSON.parse(JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v));
 function integer(value,label,lo,hi){if(typeof value==='number'&&!Number.isSafeInteger(value))throw new Error(`${label}は十進文字列で入力してください。`);const s=String(value??'').trim();if(!/^-?\d+$/.test(s))throw new Error(`${label}は整数にしてください。`);const x=BigInt(s);if(x<lo||x>hi)throw new Error(`${label}は${lo}〜${hi}の範囲にしてください。`);return x;}
 function normalize(input){const mode=input.mode||'factorial';if(!MODES.includes(mode))throw new Error('未対応のモードです。');
- const c={mode,modulus:String(integer(input.modulus??(mode==='inclusion'?0:1000000007),'法',mode==='inclusion'?0n:1n,(1n<<63n)-1n))};
+ const c={mode,modulus:String(integer(input.modulus??(mode==='inclusion'?0:1000000007),'法',mode==='inclusion'?0n:-(1n<<63n),(1n<<63n)-1n))};
+ if(mode!=='inclusion'&&BigInt(c.modulus)<=0n)throw new Error(`法 ${c.modulus} が正ではありません（C++ は invalid_argument を投げます）。`);
  if(mode==='inclusion'){
   c.universe=Number(integer(input.universe??8,'全体集合の要素数',0n,12n));c.target=input.target||'union';if(!['union','complement'].includes(c.target))throw new Error('包除の対象を選んでください。');
   let lines=Array.isArray(input.sets)?input.sets:String(input.sets??'').trim().split('\n').filter(s=>s.trim());if(lines.length>6)throw new Error('集合は6個以内にしてください。');
-  c.sets=lines.map(line=>{const values=Array.isArray(line)?line:String(line).trim()==='-'?[]:String(line).trim().split(/[\s,]+/).filter(Boolean);return [...new Set(values.map(x=>Number(integer(x,'集合の要素',0n,BigInt(c.universe-1)))))].sort((a,b)=>a-b);});
+  c.sets=lines.map(line=>{const values=(Array.isArray(line)?line.map(String):String(line).trim().split(/[\s,]+/)).filter(x=>x&&x!=='-');return [...new Set(values.map(x=>Number(integer(x,'集合の要素',0n,BigInt(c.universe-1)))))].sort((a,b)=>a-b);});
  }else{
-  c.n=Number(integer(input.n??5,'n',-1n,12n));c.k=Number(integer(input.k??2,'k',-1n,12n));c.bound=Number(integer(input.bound??6,'前計算の上限',0n,24n));
+  c.n=Number(integer(input.n??5,'n',-5n,60n));c.k=Number(integer(input.k??2,'k',-5n,60n));c.bound=Number(integer(input.bound??6,'前計算の上限',-5n,30n));if(c.bound<0)throw new Error(`前計算の上限 ${c.bound} が負です（C++ は invalid_argument を投げます）。`);
   c.backend=['factorial','permutation'].includes(mode)?'factorial':input.backend||'factorial';if(!['factorial','pascal'].includes(c.backend))throw new Error('計算法を選んでください。');
-  if(mode==='factorial'&&(c.n<0||c.n>c.bound))throw new Error('階乗のnは0〜前計算上限にしてください。');
+  if(mode==='factorial'&&(c.n<0||c.n>c.bound))throw new Error(`factorial(${c.n}) は 0〜${c.bound} の表の外です（C++ は out_of_range を投げます）。`);
  }
  return c;
 }
@@ -33,45 +34,45 @@ function run(input){const c=normalize(input),m=BigInt(c.modulus),reduce=x=>m?(x%
  const save=(title,description,more={})=>frames.push(clone({title,description,phase,stage,i,fact,invfact,pascal,terms,selection,expression,accumulator,result:'未確定',done:false,checkpoint:false,...more}));
  if(c.mode==='inclusion'){
   const weights=Array(c.universe).fill(0);let sum=0n;phase='包除';stage='inclusion';
-  save('共通部分を数える',c.target==='union'?'非空の部分集合を順に数えます。奇数個の集合は加算、偶数個は減算です。':'mask=0を全体集合として含めます。空集合の項から始めて交互に加減算します。',{weights,intersection:[],mask:null,sum,checkpoint:true});
+  save('共通部分を数える',c.target==='union'?'空でない集合の選び方（mask = 1, 2, …）を順に見ます。選んだ集合の共通部分の大きさを、奇数個なら足し、偶数個なら引きます。':'mask = 0（何も選ばない＝全体集合）から始め、偶数個なら足し、奇数個なら引きます。',{weights,intersection:[],mask:null,sum,checkpoint:true});
   for(let mask=c.target==='union'?1:0;mask<(1<<c.sets.length);++mask){let bitCount=0;for(let bits=mask;bits;bits&=bits-1)++bitCount;const sign=(bitCount%2===1)===(c.target==='union')?1:-1;
    const intersection=Array.from({length:c.universe},(_,x)=>x).filter(x=>c.sets.every((set,j)=>!(mask>>j&1)||set.includes(x)));
    for(const x of intersection)weights[x]+=sign;sum=reduce(sum+BigInt(sign*intersection.length));terms.push({mask,bitCount,sign,count:intersection.length,contribution:BigInt(sign*intersection.length),sum});
-   save(`mask=${mask}: ${sign>0?'加える':'引く'}`,`${bitCount}個の集合の共通部分は${intersection.length}要素。${sign>0?'+':'−'}${intersection.length}で累計は${sum}です。`,{mask,intersection,weights,sum,sign});
+   save(`mask = ${mask}：${sign>0?'足す':'引く'}`,`${bitCount} 個の集合の共通部分は ${intersection.length} 要素。${sign>0?'+':'−'}${intersection.length} で累計は ${sum} です。`,{mask,intersection,weights,sum,sign});
   }
-  phase='完了';stage='done';save('結果','各要素の係数が、求める集合に属すなら1、それ以外なら0になりました。',{done:true,checkpoint:true,result:String(sum),weights,sum,intersection:[],mask:null});return {config:c,frames};
+  phase='完了';stage='done';save('結果','各要素の係数（その要素を何回数えたか）が、求める範囲の要素なら 1、それ以外なら 0 になりました。',{done:true,checkpoint:true,result:String(sum),weights,sum,intersection:[],mask:null});return {config:c,frames};
  }
  const {bound,n,k}=c;
- save('前計算を用意する',`0〜${bound}までの表を作ります。法は${m}です。`,{checkpoint:true});
+ save('前計算を用意する',`0〜${bound} の表を作ります。法は ${m} です。`,{checkpoint:true});
  if(c.backend==='factorial'){
-  stage='factorial';phase='階乗';fact.push(1n%m);invfact.push(...Array(bound+1).fill(null));i=0;save('0! = 1','空の積は1です。法1では代表元0です。',{checkpoint:true});
+  stage='factorial';phase='階乗';fact.push(1n%m);invfact.push(...Array(bound+1).fill(null));i=0;save('0! = 1','空の積は 1 です（法 1 では 0）。',{checkpoint:true});
   for(i=1;i<=bound;++i){fact.push(fact[i-1]*BigInt(i)%m);save(`${i}! を作る`,`${fact[i-1]} × ${i} mod ${m} = ${fact[i]}`);}
   stage='inverse-anchor';phase='逆元';i=bound;const anchor=inverse(fact[bound],m);
-  if(anchor===null){if(c.mode!=='factorial')throw new Error(`${bound}!の逆元がありません。上限や法を変更するか、Pascalを選んでください。`);stage='done';phase='逆元なし';save('階乗だけを利用できます','factorials()は使えますが、FactorialTableの構築は逆元がないため拒否されます。',{done:true,checkpoint:true,result:String(fact[n]),inverseAvailable:false});return {config:c,frames};}
-  invfact[bound]=anchor;save('最後の階乗の逆元を1回求める',`${fact[bound]} × ${anchor} ≡ 1 (mod ${m})`,{checkpoint:true});stage='inverse-factorial';phase='逆階乗';
-  for(i=bound;i>0;--i){invfact[i-1]=invfact[i]*BigInt(i)%m;save(`逆階乗 ${i-1} を作る`,`${invfact[i]} × ${i} mod ${m} = ${invfact[i-1]}`);}
+  if(anchor===null){if(c.mode!=='factorial')throw new Error(`${bound}! = ${fact[bound]} は mod ${m} で逆元を持ちません。上限か法を変えるか、Pascal の三角形を選んでください（C++ は domain_error を投げます）。`);stage='done';phase='逆元なし';save('階乗だけは使えます',`factorials() は使えますが、${bound}! が mod ${m} で逆元を持たないので、FactorialTable の構築は domain_error で拒否されます。`,{done:true,checkpoint:true,result:String(fact[n]),inverseAvailable:false});return {config:c,frames};}
+  invfact[bound]=anchor;save('最後の階乗の逆元を 1 回だけ求める',`${fact[bound]} × ${anchor} ≡ 1 (mod ${m})`,{checkpoint:true});stage='inverse-factorial';phase='逆階乗';
+  for(i=bound;i>0;--i){invfact[i-1]=invfact[i]*BigInt(i)%m;save(`1/${i-1}! を作る`,`1/(${i-1})! = 1/${i}! × ${i} = ${invfact[i]} × ${i} mod ${m} = ${invfact[i-1]}`);}
  }else{
-  stage='pascal';phase='Pascal';for(i=0;i<=bound;++i){const row=Array(i+1).fill(1n%m);for(let j=1;j<i;++j)row[j]=(pascal[i-1][j-1]+pascal[i-1][j])%m;pascal.push(row);save(`Pascalの第${i}行`,'端は1。内側は左上と右上の和です。逆元を使いません。',{checkpoint:true});}
+  stage='pascal';phase='Pascal';for(i=0;i<=bound;++i){const row=Array(i+1).fill(1n%m);for(let j=1;j<i;++j)row[j]=(pascal[i-1][j-1]+pascal[i-1][j])%m;pascal.push(row);save(`Pascal の三角形の ${i} 行目`,'端は 1、内側は C(n−1, k−1) + C(n−1, k)。足し算だけなので、合成数の法でも使えます。',{checkpoint:true});}
  }
  i=null;stage='query';phase='問い合わせ';
- const choose=(top,r)=>{if(top<0||r<0||r>top)return 0n;if(top>bound)throw new Error('二項係数のnが前計算上限を超えています。');return c.backend==='pascal'?pascal[top][r]:fact[top]*invfact[r]%m*invfact[top-r]%m;};
+ const choose=(top,r)=>{if(top<0||r<0||r>top)return 0n;if(top>bound)throw new Error(`二項係数の n = ${top} が前計算の上限 ${bound} を超えています（C++ は out_of_range を投げます）。`);return c.backend==='pascal'?pascal[top][r]:fact[top]*invfact[r]%m*invfact[top-r]%m;};
  const finish=(value,description)=>{stage='done';phase='完了';save('結果',description,{done:true,checkpoint:true,result:String(value)});return {config:c,frames};};
- if(c.mode==='factorial'){selection=[n];return finish(fact[n],`${n}! = ${fact[n]}、逆階乗は ${invfact[n]} です。`);}
+ if(c.mode==='factorial'){selection=[n];return finish(fact[n],`${n}! ≡ ${fact[n]}、1/${n}! ≡ ${invfact[n]} (mod ${m}) です。`);}
  if(c.mode==='catalan'){
-  if(n<0)return finish(0n,'負のnは0です。');if(n>Math.floor(bound/2))throw new Error('Catalan数は2*nまで前計算してください。');
+  if(n<0)return finish(0n,'n < 0 は 0 です。');if(n>Math.floor(bound/2))throw new Error(`Catalan 数は 2n = ${2*n} まで前計算が必要です（C++ は out_of_range を投げます）。`);
   const all=choose(2*n,n),bad=choose(2*n,n+1);selection=[2*n,n];expression=`C(${2*n},${n}) − C(${2*n},${n+1})`;
-  terms.push({label:'全ての配置',value:all});save('全ての配置',`n組の開閉括弧の配置はC(2n,n)で数えます。mod ${m}で${all}です。`,{checkpoint:true});terms.push({label:'違反する配置',value:bad});save('違反する配置を対応させる','最初の違反までを反転すると、開き括弧がn+1個の配置と一対一に対応します。');accumulator=reduce(all-bad);return finish(accumulator,'二項係数の差を取ります。n+1の逆元は使いません。');
+  terms.push({label:`全ての並べ方 C(${2*n}, ${n})`,value:all});save('全ての並べ方',`${n} 組の括弧の並べ方は全部で C(${2*n}, ${n}) 通り。mod ${m} で ${all} です。`,{checkpoint:true});terms.push({label:`違反する並べ方 C(${2*n}, ${n+1})`,value:bad});save('違反する並べ方を数える',`閉じ括弧が先に多くなる並べ方は、最初に違反した所までの括弧を反転すると、開き括弧が ${n+1} 個の並べ方 C(${2*n}, ${n+1}) と一対一に対応します。mod ${m} で ${bad} です。`);accumulator=reduce(all-bad);return finish(accumulator,`C_n = C(2n, n) − C(2n, n+1)。n+1 の逆元は使いません。`);
  }
  let top=n,r=k;
  if(c.mode==='multiset'){
-  if(n<0||k<0)return finish(0n,'負の引数は0です。');if(!k)return finish(1n%m,'0個選ぶ方法は1通り。0種類でも同じです。');if(!n)return finish(0n,'0種類から正の個数は選べません。');top=n+k-1;
-  if(top>bound)throw new Error('重複組合せはn+k-1まで前計算してください。');selection=[top,k];expression=`H(${n},${k}) = C(${top},${k})`;save('星と仕切りを並べる',`${k}個の星と${n-1}本の仕切りから、星の位置を選びます。`,{checkpoint:true});
+  if(n<0||k<0)return finish(0n,'n < 0 か k < 0 は 0 です。');if(!k)return finish(1n%m,'0 個選ぶ方法は 1 通りです（0 種類でも同じ）。');if(!n)return finish(0n,'0 種類から 1 個以上は選べません。');top=n+k-1;
+  if(top>bound)throw new Error(`重複組合せは n + k − 1 = ${top} まで前計算が必要です（C++ は out_of_range を投げます）。`);selection=[top,k];expression=`H(${n},${k}) = C(${top},${k})`;save('星と仕切りを並べる',`${k} 個の星と ${n-1} 本の仕切りを並べる ${top} 箇所から、星の位置 ${k} 箇所を選びます。`,{checkpoint:true});
  }
- if(top<0||r<0||r>top)return finish(0n,'n<0、k<0、k>nのときは0です。');if(top>bound)throw new Error('nが前計算上限を超えています。');selection=[top,r];
+ if(top<0||r<0||r>top)return finish(0n,'n < 0、k < 0、k > n のときは 0 です。');if(top>bound)throw new Error(`n = ${top} が前計算の上限 ${bound} を超えています（C++ は out_of_range を投げます）。`);selection=[top,r];
  expression=c.mode==='permutation'?`P(${top},${r}) = ${top}! / ${top-r}!`:`C(${top},${r}) = ${top}! / (${r}! × ${top-r}!)`;
- if(c.backend==='pascal'){const value=choose(top,r);terms.push({label:`Pascal[${top}][${r}]`,value});save('表から取り出す','集合からk個を選ぶ方法を、Pascalの三角形の対応する場所から読みます。',{checkpoint:true});return finish(value,expression);}
+ if(c.backend==='pascal'){const value=choose(top,r);terms.push({label:`Pascal[${top}][${r}]`,value});save('表から読む',`Pascal の三角形の ${top} 行 ${r} 列目を読みます。`,{checkpoint:true});return finish(value,expression);}
  const factors=[{label:`${top}!`,value:fact[top]},...(c.mode==='permutation'?[]:[{label:`1/${r}!`,value:invfact[r]}]),{label:`1/${top-r}!`,value:invfact[top-r]}];accumulator=1n%m;
- for(const factor of factors){accumulator=accumulator*factor.value%m;terms.push(factor);save(`式へ代入: ${factor.label}`,`${factor.value}を掛けてmodを取ります。現在の積は${accumulator}です。`,{checkpoint:terms.length===1});}
+ for(const factor of factors){accumulator=accumulator*factor.value%m;terms.push(factor);save(`${factor.label} を掛ける`,`${factor.value} を掛けて mod ${m} をとります。いまの積は ${accumulator} です。`,{checkpoint:terms.length===1});}
  return finish(accumulator,expression);
 }
 const api={MODES,normalize,defaults,scenario,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.CombinatoricsModel=api;

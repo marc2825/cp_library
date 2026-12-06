@@ -230,18 +230,17 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 
 変換と畳み込みの 7 件は `number_theory_convolution/model.js`、移してきた 13 件と商の表の Dirichlet 逆元は `number_theory_convolution/summatory_model.js`（商の表・篩・Lucy DP・Min_25）・`factor_model.js`（Miller–Rabin・Pollard–Rho）で計算します。どれも C++ と同じ手順・同じ例外の条件で動かし、C++ の出力と比べています。法 0（long long）の変換・畳み込みは、C++ と同じく途中の値があふれた時点で overflow_error です。Pollard–Rho は C++ と同じ seed・SplitMix64・Brent の手順なので、見つかる因数の順まで一致します。
 
-## 3.15 組合せ論・数え上げ
+## 3.15 組合せ論（32 件）
 
-- [階乗・逆階乗](combinatorics/index.html#factorial) — 階乗を順に作り、最後の逆元から逆向きに表を埋めます。
-- [二項係数](combinatorics/index.html#binomial) — 高速な階乗方式と、任意法のPascalの三角形を比べます。
-- [順列](combinatorics/index.html#permutation) — 選んだ要素を並べる順序を区別して数えます。
-- [組合せ](combinatorics/index.html#combination) — 同じ集合のk!種類の並べ方をまとめて数えます。
-- [Catalan数](combinatorics/index.html#catalan) — 括弧列が最初に違反する部分を反転して対応を見ます。
-- [重複組合せ](combinatorics/index.html#multiset) — 星と仕切りで、種類ごとの個数を表します。
-- [包除原理](combinatorics/index.html#inclusion) — 共通部分を交互に加減算し、各要素の係数を追います。
-- [API・usage・計算量・問題例](../docs/combinatorics/README.md)。
+[組合せ論の図解](combinatorics/index.html) / [API・usage・計算量・問題例](../docs/combinatorics/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 14 番目のページです。
 
-7モードでn・k・前計算の上限・法・計算法、全体集合・各集合・和集合／補集合を変更できます。0・合成数法・法1・大きい法・逆元なし・前計算不足・全て重なる集合の例を用意しています。階乗と逆階乗、Pascalの各行、式へ代入する項、括弧列の反射、星と仕切り、包除の各項と要素ごとの係数を、前後・再生・次の段階で追います。上限24、n/kは12まで、包除は全体12要素・6集合です。図の選択や括弧列は一例であり、C++の高速式が実際に全列挙するものではありません。
+- 階乗・二項係数：[階乗・逆階乗](combinatorics/index.html#factorial)、[二項係数](combinatorics/index.html#binomial)、[順列](combinatorics/index.html#permutation)、[組合せ](combinatorics/index.html#combination)、[Catalan 数](combinatorics/index.html#catalan)、[重複組合せ](combinatorics/index.html#multiset)、[二項係数の累積和](combinatorics/index.html#binomial_prefix_sum)、[任意の法での二項係数](combinatorics/index.html#prime_power_binomial)、[大きな n の階乗](combinatorics/index.html#large_factorial)、[q 二項係数](combinatorics/index.html#q_binomial)
+- 包除・軌道の数え上げ：[包除原理](combinatorics/index.html#inclusion)、[Montmort 数](combinatorics/index.html#derangements)、[Burnside の補題](combinatorics/index.html#burnside)、[Pólya の数え上げ](combinatorics/index.html#polya)
+- 数の三角表と数列：[Stirling 数](combinatorics/index.html#stirling)、[Bell 数](combinatorics/index.html#bell)、[分割数](combinatorics/index.html#partition_numbers)、[Eulerian 数](combinatorics/index.html#eulerian_numbers)、[Bernoulli 数](combinatorics/index.html#bernoulli_numbers)、[Narayana 数](combinatorics/index.html#narayana)、[小さな素数を法とする Stirling 数](combinatorics/index.html#stirling_small_prime)、[ラベルなし木の数](combinatorics/index.html#unlabeled_trees)
+- 数列の変換：[Stirling 変換](combinatorics/index.html#stirling_transform)、[二項変換](combinatorics/index.html#binomial_transform)、[冪基底と階乗冪基底](combinatorics/index.html#factorial_basis)、[Lagrange 反転](combinatorics/index.html#lagrange_inversion)、[標本点のずらし](combinatorics/index.html#shift_sample_points)、[Lah・Euler 変換](combinatorics/index.html#combinatorial_transforms)
+- Young 図形・RSK・単調列：[標準盤の列挙](combinatorics/index.html#young_tableaux)、[フック長公式](combinatorics/index.html#hook_length)、[RSK 対応](combinatorics/index.html#rsk)、[境界つき単調列](combinatorics/index.html#bounded_monotone)
+
+階乗・二項係数・包除の 7 件は `combinatorics/model.js`、移してきた 25 件は `combinatorics/sequences_model.js`（三角表・数列・変換・包除と軌道）と `structure_model.js`（素冪・巨大な引数・Young 図形・RSK・単調列）で計算します。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。法 1・合成数の法・2^63 − 1 近くの法も C++ と同じ値になります。漸化式・表・挿入の手順は C++ のとおりにたどります。C++ が速さのために使う部分（大きな n の階乗の多点評価、境界つき単調列の NTT による分割統治、Lah・Euler 変換の exp・log、標本点のずらしの多点評価など）は、図では素朴な計算に置き換えています。置き換えと入力の上限は、各図解の「図で省略していること」に書いています。
 
 ## 3.16 畳み込み・高速変換
 
@@ -491,9 +490,9 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.12〜3.15 A項目の補完
 
-[6モードを操作する](math_a/index.html) / [図の範囲・数値・簡略化](math_a/README.md) / [実装・使用例・検証](../docs/math_a/README.md)
+[移した先の一覧](math_a/index.html) / [図の範囲・数値・簡略化](math_a/README.md) / [実装・使用例・検証](../docs/math_a/README.md)
 
-Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、φ/μ・CRT/Garner・floor_sum・原始根は[基本数論の図解](number_theory_basic/index.html)へ移しました。
+D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、φ/μ・CRT/Garner・floor_sum・原始根は[基本数論の図解](number_theory_basic/index.html)へ、Stirling/Bell/分割/Montmort・Burnside/Pólya は[組合せ論の図解](combinatorics/index.html#stirling)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 
 ## 3.16〜3.20 A項目
 
@@ -503,7 +502,7 @@ Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth
 
 [10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。SAM・Lyndon・LCS・2Dハッシュ、nim積・周期Grundy、Zobrist・Tabu・Beam重複除去・差分スコアを追います。
 
-[3.12〜3.15 Bの9モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ移、約数の個数の和・φ の総和・Mertens・素数の個数（Lucy DP）・乗法的関数の和・平方因子なしの個数は[高度な数論の図解](number_theory_convolution/index.html)へ移しました。
+[3.12〜3.15 B の移した先の一覧](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ、約数の個数の和・φ の総和・Mertens・素数の個数（Lucy DP）・乗法的関数の和・平方因子なしの個数は[高度な数論の図解](number_theory_convolution/index.html)へ、Eulerian・Bernoulli・Narayana・Lagrange 反転・Stirling 変換・二項変換・階乗冪基底・標本点シフト・二項係数の累積和は[組合せ論の図解](combinatorics/index.html#eulerian_numbers)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 
 - [D-20〜D-35](data_structure_advanced/index.html)：図解はすべて分野ごとのページへ移しました（旧ページは移動先の一覧を表示します）。Inversions・多次元 box は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html#static_range_inversions)へ、RBST セグ木・動的 bit 列・Finger Tree・Retroactive PQ・永続 lazy RBST は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ、非可換DSU・動的連結は [Union-Find の図解](union_find/index.html)へ、区間最頻値・区間 LIS は[静的クエリの図解](static_query/index.html#static_range_mode)へ移しました。
 
@@ -521,11 +520,11 @@ Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth
 
 [P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。図解はすべて[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました（[旧ページ](dp_extensions/index.html)は移した先の一覧を出します）。`make verify-dp-extensions`。
 
-[N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[2モードの図解](number_theory_extensions/index.html)（区間篩・位数・多項式Floor Sum・Batch Inversion・再利用BSGS・mod根・Gaussian整数・連分数・Pell・二平方数和・重み付きmod和・一次式modの最小値の 12 件は[基本数論の図解](number_theory_basic/index.html)へ、商prefixの積・Dirichlet逆元・素数和・Min_25・乗法的関数の総和の 5 件は[高度な数論の図解](number_theory_convolution/index.html)へ移しました）。`make verify-number-theory-extensions`。
+[N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。図解はすべて分野ごとのページへ移しました（[旧ページ](number_theory_extensions/index.html)は移した先の一覧を出します。区間篩・位数・多項式Floor Sum・Batch Inversion・再利用BSGS・mod根・Gaussian整数・連分数・Pell・二平方数和・重み付きmod和・一次式modの最小値の 12 件は[基本数論の図解](number_theory_basic/index.html)へ、商prefixの積・Dirichlet逆元・素数和・Min_25・乗法的関数の総和の 5 件は[高度な数論の図解](number_theory_convolution/index.html)へ、巨大二項係数・巨大階乗の 2 件は[組合せ論の図解](combinatorics/index.html#prime_power_binomial)へ）。`make verify-number-theory-extensions`。
 
 ## 組合せ C全8項目（2026-10-26）
 
-[C全8項目のAPI・検証](../docs/combinatorics_extensions/README.md)。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。[8モードの図解](combinatorics_extensions/index.html)。`make verify-combinatorics-extensions`。
+[C全8項目のAPI・検証](../docs/combinatorics_extensions/README.md)。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。図解 8 件はすべて[組合せ論の図解](combinatorics/index.html#q_binomial)へ移しました（[旧ページ](combinatorics_extensions/index.html)は移した先の一覧を出します）。`make verify-combinatorics-extensions`。
 
 [H全22項目の幾何図解](geometry_extensions/README.md)：矩形・円・平面グラフ・有理領域・Delaunay/Voronoi・動的凸包・3D。
 

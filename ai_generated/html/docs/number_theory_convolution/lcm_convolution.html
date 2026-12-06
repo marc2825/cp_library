@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量注意点">計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/lcm_convolution.hpp"><code>number_theory_convolution/lcm_convolution.hpp</code></a></p><h1 id="lcm-convolution">LCM Convolution</h1>
-<div class="math" role="math">c(k)=\sum_{\mathrm{lcm}(i,j)=k}a(i)b(j)</div>
+<div class="math"><math display="block"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo largeop="true" movablelimits="false">∑</mo><mrow><mi mathvariant="normal">lcm</mi><mo stretchy="false">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi></mrow></munder><mi>a</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mi>b</mi><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(k)=\sum_{\mathrm{lcm}(i,j)=k}a(i)b(j)</annotation></semantics></math></div>
 <p>約数ゼータ変換した2列を要素ごとに掛け、約数メビウス変換で戻します。変換後の積は「iもjもkの約数」、つまりLCMがkの約数である全ての組を集めています。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/number_theory_convolution/index.html#lcm">操作できる図解</a> / <a href="../../../number_theory_convolution/lcm_convolution.hpp">実装</a> / <a href="references.html">参考資料</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>

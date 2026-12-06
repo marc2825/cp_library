@@ -8,6 +8,10 @@
 
 > 高度な数論の 6 件（[divisor_count_sum](../number_theory_convolution/index.html#divisor_count_sum)・[summatory_totient](../number_theory_convolution/index.html#summatory_totient)・[mertens](../number_theory_convolution/index.html#mertens)・[prime_counting](../number_theory_convolution/index.html#prime_counting)・[multiplicative_function_sum](../number_theory_convolution/index.html#multiplicative_function_sum)・[square_free_counting](../number_theory_convolution/index.html#square_free_counting)）は、新しい UI の[高度な数論の図解](../number_theory_convolution/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 組合せ論の 9 件（[eulerian_numbers](../combinatorics/index.html#eulerian_numbers)・[bernoulli_numbers](../combinatorics/index.html#bernoulli_numbers)・[narayana](../combinatorics/index.html#narayana)・[lagrange_inversion](../combinatorics/index.html#lagrange_inversion)・[stirling_transform](../combinatorics/index.html#stirling_transform)・[binomial_transform](../combinatorics/index.html#binomial_transform)・[factorial_basis](../combinatorics/index.html#factorial_basis)・[shift_sample_points](../combinatorics/index.html#shift_sample_points)・[binomial_prefix_sum](../combinatorics/index.html#binomial_prefix_sum)）は、新しい UI の[組合せ論の図解](../combinatorics/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> これでこのページの図解はすべて分野ごとのページへ移りました。[このページ](index.html)は移した先の一覧を表示します。
+
 ## 入力と簡略化
 
 モデルは小入力の教材で、C++の性能・数値範囲の代用にはしません。一般の配列は20要素程度、Mongeは18頂点、行列は12×12、ナップサックは20品物、組合せの次数は20程度に制限します。基本の法は101で編集可能。モデル固有の上限違反はエラーへ表示します。

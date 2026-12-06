@@ -93,6 +93,13 @@
       b_12_15: ["divisor_count_sum", "summatory_totient", "mertens", "prime_counting", "multiplicative_function_sum", "square_free_counting"],
       advanced: ["primality", "rho"],
     },
+    combinatorics: {
+      combinatorics_extensions: ["q_binomial", "bounded_monotone", "stirling_small_prime", "unlabeled_trees", "rsk", "young_tableaux", "hook_length", "combinatorial_transforms"],
+      number_theory_extensions: ["prime_power_binomial", "large_factorial"],
+      b_12_15: ["eulerian_numbers", "bernoulli_numbers", "narayana", "lagrange_inversion", "stirling_transform", "binomial_transform", "factorial_basis",
+        "shift_sample_points", "binomial_prefix_sum"],
+      math_a: ["stirling", "bell", "partition_numbers", "derangements", "burnside", "polya"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -107,7 +114,7 @@
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
-    number_theory_basic: "基本数論", number_theory_convolution: "高度な数論"};
+    number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

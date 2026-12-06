@@ -5,7 +5,7 @@ documentation_of: //combinatorics/large_factorial.hpp
 
 # 巨大なnの階乗 mod p（N-07）
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#large_factorial)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#large_factorial)
 
 ## API・条件
 

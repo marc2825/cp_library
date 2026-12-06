@@ -50,16 +50,22 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='stirling')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  // 選択肢は移していないモードだけで、既定はその先頭
-  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/math_a/index.html')).href+'?case=kept'});
-  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
-  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
-  assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
-  await evaluate("document.getElementById('mode').value='derangements';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Montmort数 / Derangements'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({n:5,modulus:1000})");await click('run');
-  assert.equal(await evaluate("document.getElementById('result').textContent"),JSON.stringify([1,0,1,2,9,44]));
-  await evaluate("document.getElementById('input').value=JSON.stringify({n:5,modulus:0})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
-  assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, mode switch, kept options, local links and 390px layout passed`);
+  if(algorithms.length){
+    // 選択肢は移していないモードだけで、既定はその先頭
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/math_a/index.html')).href+'?case=kept'});
+    await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+    assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
+    assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
+  }else{
+    // すべて移したあとは、移した先の一覧を出す（リンクは移したモードの数だけ）
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/math_a/index.html')).href});
+    await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+    assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),Object.values(moved.MOVED).reduce((n,pages)=>n+(pages['math_a']||[]).length,0));
+    for(const href of await evaluate("[...document.querySelectorAll('#moved-list a')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await check('document.documentElement.scrollWidth<=391');await shot('moved');
+  }
+  assert.deepEqual(errors,[]);console.log(algorithms.length?`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, kept options, local links and 390px layout passed`:`math_a browser: every mode moved to the new pages; moved-notice list, its local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

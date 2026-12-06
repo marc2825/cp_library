@@ -42,7 +42,7 @@ int main() {
 <p>W=ceil(N/64)、ブロック幅bとしてO(MK+KN+ceil(K/b)(2^b+M)W)時間、出力を含めO(MN+KN+(M+K+2^b)W)領域。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>到達関係の合成やBoolean行列積。 <a href="../../../examples/dp_optimization/four_russians_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は M&lt;22・K&lt;23・N&lt;140 の乱数行列260組を block_bits=0,1,3,5 で三重ループの OR-AND 積と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は<a href="../../visualizations/b_12_15/README.html">図解の範囲</a>に明記しています。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は M&lt;22・K&lt;23・N&lt;140 の乱数行列260組を block_bits=0,1,3,5 で三重ループの OR-AND 積と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/dp_optimization/four_russians.md">docs/dp_optimization/four_russians.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

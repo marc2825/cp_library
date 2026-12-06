@@ -56,23 +56,26 @@ try{
     if(mode==='large_factorial'){await click('finish');await click('previous');await evaluate("document.querySelector('.viewer').scrollIntoView()");await shot(`${mode}-mobile`);}
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   }
-  // 選択肢は移していないモードだけで、既定はその先頭
-  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/number_theory_extensions/index.html')).href+'?case=kept'});
-  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0&&document.getElementById('step-title')?.textContent.length>0");
-  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
-  assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
   // 移したモードの変更入力は、区間篩・一次式 mod の最小値など 12 件を number_theory_basic_variants_model_test.js、
-  // Min_25 篩・素数和など 5 件を number_theory_convolution_variants_model_test.js で C++ と比べる
-  const edited = [
-    ['prime_power_binomial',{n:10,k:3,modulus:72},['48']]
-  ];
-  for(const [mode,input,want] of edited){
-    await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);
-    await click('run');await check("document.getElementById('input-error').textContent===''");
-    assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
+  // Min_25 篩・素数和など 5 件を number_theory_convolution_variants_model_test.js、任意の法の二項係数・大きな n の階乗を
+  // combinatorics_variants_model_test.js で C++ と比べる
+  if(algorithms.length){
+    // 選択肢は移していないモードだけで、既定はその先頭
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/number_theory_extensions/index.html')).href+'?case=kept'});
+    await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0&&document.getElementById('step-title')?.textContent.length>0");
+    assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
+    assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
+  }else{
+    // すべて移したあとは、移した先の一覧を出す（リンクは移したモードの数だけ）
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/number_theory_extensions/index.html')).href});
+    await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+    assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),Object.values(moved.MOVED).reduce((n,pages)=>n+(pages['number_theory_extensions']||[]).length,0));
+    for(const href of await evaluate("[...document.querySelectorAll('#moved-list a')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await check('document.documentElement.scrollWidth<=391');await shot('moved');
   }
   assert.deepEqual(errors,[]);
-  console.log(`number theory extensions browser: ${algorithms.length} modes (moved modes left out), kept options, ${edited.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
+  console.log(algorithms.length?`number theory extensions browser: ${algorithms.length} modes (moved modes left out), kept options, editable input, navigation, autoplay, errors, local links and 390px layout passed`:'number theory extensions browser: every mode moved to the new pages; moved-notice list, its local links and 390px layout passed');
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

@@ -5,7 +5,7 @@ documentation_of: //combinatorics/combinatorial_transforms.hpp
 
 # Lah・Euler変換と逆変換（C-23）
 
-[ヘッダ](../../combinatorics/combinatorial_transforms.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#combinatorial_transforms)
+[ヘッダ](../../combinatorics/combinatorial_transforms.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#combinatorial_transforms)
 
 ## 使用例
 

@@ -5,7 +5,7 @@ documentation_of: //combinatorics/unlabeled_trees.hpp
 
 # ラベルなし木の同型類数（C-04）
 
-[ヘッダ](../../combinatorics/unlabeled_trees.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#unlabeled_trees)
+[ヘッダ](../../combinatorics/unlabeled_trees.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#unlabeled_trees)
 
 ## 使用例
 

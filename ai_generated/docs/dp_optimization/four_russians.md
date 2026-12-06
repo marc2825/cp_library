@@ -44,4 +44,4 @@ W=ceil(N/64)、ブロック幅bとしてO(MK+KN+ceil(K/b)(2^b+M)W)時間、出�
 
 到達関係の合成やBoolean行列積。 [動く小問題](../../examples/dp_optimization/four_russians_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/dp_test.cpp)は M<22・K<23・N<140 の乱数行列260組を block_bits=0,1,3,5 で三重ループの OR-AND 積と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は[図解の範囲](../../visualizations/b_12_15/README.md)に明記しています。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/dp_test.cpp)は M<22・K<23・N<140 の乱数行列260組を block_bits=0,1,3,5 で三重ループの OR-AND 積と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

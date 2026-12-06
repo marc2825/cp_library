@@ -751,76 +751,6 @@
    "summary": "係数表と途中計算を入力から追います。"
   },
   {
-   "page": "combinatorics_extensions",
-   "mode": "q_binomial",
-   "code": "C-01",
-   "title": "q二項係数・q階乗",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "combinatorics_extensions",
-   "mode": "bounded_monotone",
-   "code": "C-02",
-   "title": "上下境界付き単調列・格子路",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "combinatorics_extensions",
-   "mode": "stirling_small_prime",
-   "code": "C-03",
-   "title": "小素数法・巨大引数のStirling数",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "combinatorics_extensions",
-   "mode": "unlabeled_trees",
-   "code": "C-04",
-   "title": "ラベルなし木の同型類数",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "combinatorics_extensions",
-   "mode": "rsk",
-   "code": "C-20",
-   "title": "RSK対応と逆対応",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "combinatorics_extensions",
-   "mode": "young_tableaux",
-   "code": "C-21",
-   "title": "Young図形と標準盤の列挙",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "combinatorics_extensions",
-   "mode": "hook_length",
-   "code": "C-22",
-   "title": "Hook-Length / Hook-Content",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "combinatorics_extensions",
-   "mode": "combinatorial_transforms",
-   "code": "C-23",
-   "title": "Lah・Euler変換と逆変換",
-   "summary": "入力を変えて、数え上げと盤の更新を追います。"
-  },
-  {
-   "page": "number_theory_extensions",
-   "mode": "prime_power_binomial",
-   "code": "N-06",
-   "title": "大引数・任意mod二項係数",
-   "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
-  },
-  {
-   "page": "number_theory_extensions",
-   "mode": "large_factorial",
-   "code": "N-07",
-   "title": "巨大なnの階乗 mod p",
-   "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
-  },
-  {
    "page": "union_find",
    "mode": "ordinary",
    "title": "Union-Find と連結成分",
@@ -1578,60 +1508,6 @@
    "summary": "既知の逆行列A^-1から、A+U V^Tの逆と行列式の比を小さい核行列で求めます。"
   },
   {
-   "page": "b_12_15",
-   "mode": "eulerian_numbers",
-   "title": "Eulerian数",
-   "summary": "順列の上昇箇所の個数を数えるEulerian三角表を作ります。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "bernoulli_numbers",
-   "title": "Bernoulli数",
-   "summary": "二項係数の恒等式からBernoulli数を順に計算します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "narayana",
-   "title": "Narayana数",
-   "summary": "Dyckパスのpeak数などを数えるNarayana数を、既存二項係数表から計算します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "lagrange_inversion",
-   "title": "Lagrange Inversion",
-   "summary": "g=xφ(g)で暗黙定義される形式的冪級数について、F(g)の指定係数を直接求めます。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "stirling_transform",
-   "title": "Stirling Transform",
-   "summary": "第2種Stirling数による三角変換と、符号付き第1種による逆変換を提供します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "binomial_transform",
-   "title": "二項変換",
-   "summary": "二項係数で畳み込む三角変換と、交代符号による逆変換です。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "factorial_basis",
-   "title": "階乗べきとの基底変換",
-   "summary": "通常の冪x^kと下降階乗(x)_k、上昇階乗x^(overline k)の係数列を相互変換します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "shift_sample_points",
-   "title": "標本点シフト",
-   "summary": "f(0),...,f(N−1)から補間し、連続する別の点での値を既存の多点評価で求めます。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "binomial_prefix_sum",
-   "title": "二項係数のPrefix Sum",
-   "summary": "Pascal表の各行を累積し、二項係数のprefixと添字区間和を求めます。"
-  },
-  {
    "page": "b_1_6",
    "mode": "fractional_cascading",
    "title": "Fractional Cascading",
@@ -1780,42 +1656,6 @@
    "mode": "charpoly",
    "title": "特性多項式",
    "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "math_a",
-   "mode": "stirling",
-   "title": "Stirling数（第1種・第2種）",
-   "summary": "順列のcycle数と集合分割のブロック数を数える三角表を構築します。"
-  },
-  {
-   "page": "math_a",
-   "mode": "bell",
-   "title": "Bell数",
-   "summary": "N要素の集合を、順序のない非空ブロックへ分ける方法を数えます。"
-  },
-  {
-   "page": "math_a",
-   "mode": "partition_numbers",
-   "title": "整数の分割数",
-   "summary": "正整数の和による整数分割を、和の順序を区別せずに数えます。"
-  },
-  {
-   "page": "math_a",
-   "mode": "derangements",
-   "title": "Montmort数 / Derangements",
-   "summary": "固定点が一つもない順列の個数を求めます。"
-  },
-  {
-   "page": "math_a",
-   "mode": "burnside",
-   "title": "Burnsideの補題",
-   "summary": "群作用で同一視される対象の数を、固定点数の平均から求めます。"
-  },
-  {
-   "page": "math_a",
-   "mode": "polya",
-   "title": "Pólya Enumeration / Cycle Index",
-   "summary": "群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。"
   },
   {
    "page": "a_priority",
@@ -4417,44 +4257,258 @@
   {
    "page": "combinatorics",
    "mode": "factorial",
-   "title": "階乗・逆階乗",
-   "summary": "階乗を順に作り、最後の逆元から逆向きに表を埋めます。"
+   "title": "階乗・逆階乗の表 FactorialTable",
+   "summary": "0! から i! を順に作り、最後の 1/max_n! だけを逆元で求めて逆階乗を逆向きに埋めます。",
+   "source": "combinatorics/factorials.hpp",
+   "doc": "docs/combinatorics/factorials.md"
   },
   {
    "page": "combinatorics",
    "mode": "binomial",
-   "title": "二項係数",
-   "summary": "高速な階乗方式と、任意法のPascalの三角形を比べます。"
+   "title": "二項係数 C(n, k)",
+   "summary": "階乗と逆階乗の表、または足し算だけの Pascal の三角形から C(n, k) を読みます。",
+   "source": "combinatorics/binomial.hpp",
+   "doc": "docs/combinatorics/binomial.md"
   },
   {
    "page": "combinatorics",
    "mode": "permutation",
-   "title": "順列",
-   "summary": "選んだ要素を並べる順序を区別して数えます。"
+   "title": "順列 P(n, k) = n! / (n−k)!",
+   "summary": "n! と逆階乗 1/(n−k)! を掛けて、k 個を順序つきで並べる数を求めます。",
+   "source": "combinatorics/permutation_combination.hpp",
+   "doc": "docs/combinatorics/permutation_combination.md"
   },
   {
    "page": "combinatorics",
    "mode": "combination",
-   "title": "組合せ",
-   "summary": "同じ集合のk!種類の並べ方をまとめて数えます。"
+   "title": "組合せ C(n, k)（順序を区別しない選び方）",
+   "summary": "順列を k! で割った、順序を区別しない選び方 C(n, k) を表から読みます。",
+   "source": "combinatorics/permutation_combination.hpp",
+   "doc": "docs/combinatorics/permutation_combination.md"
   },
   {
    "page": "combinatorics",
    "mode": "catalan",
-   "title": "Catalan数",
-   "summary": "括弧列が最初に違反する部分を反転して対応を見ます。"
+   "title": "Catalan 数 C_n = C(2n, n) − C(2n, n+1)",
+   "summary": "括弧の並べ方 C(2n, n) から、反射で対応づけた違反する並べ方 C(2n, n+1) を引きます。",
+   "source": "combinatorics/catalan.hpp",
+   "doc": "docs/combinatorics/catalan.md"
   },
   {
    "page": "combinatorics",
    "mode": "multiset",
-   "title": "重複組合せ",
-   "summary": "星と仕切りで、種類ごとの個数を表します。"
+   "title": "重複組合せ H(n, k) = C(n+k−1, k)",
+   "summary": "k 個の星と n−1 本の仕切りの並べ方として、重複組合せ C(n+k−1, k) を読みます。",
+   "source": "combinatorics/multiset_combination.hpp",
+   "doc": "docs/combinatorics/multiset_combination.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "binomial_prefix_sum",
+   "title": "二項係数の累積和 Σ_{j≤k} C(n, j)",
+   "summary": "Pascal の三角形の各行を累積和にし、Σ C(n, j) の範囲の和を表から O(1) で読みます。",
+   "source": "combinatorics/binomial_prefix_sum.hpp",
+   "doc": "docs/combinatorics/binomial_prefix_sum.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "prime_power_binomial",
+   "title": "任意の法での二項係数（素冪に分けて CRT）",
+   "summary": "法を素冪に分け、p を除いた階乗の積と p の指数から C(n, k) を求めて CRT で合わせます。",
+   "source": "combinatorics/prime_power_binomial.hpp",
+   "doc": "docs/combinatorics/prime_power_binomial.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "large_factorial",
+   "title": "大きな n の階乗 n! mod p",
+   "summary": "Wilson の定理で n を寄せ、幅 √n のブロックの積を掛けて n! mod p を求めます。",
+   "source": "combinatorics/large_factorial.hpp",
+   "doc": "docs/combinatorics/large_factorial.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "q_binomial",
+   "title": "q 二項係数・q 階乗 mod p",
+   "summary": "q の位数まで q 階乗の表を作り、q-Lucas の定理で巨大な n の q 二項係数を求めます。",
+   "source": "combinatorics/q_binomial.hpp",
+   "doc": "docs/combinatorics/q_binomial.md"
   },
   {
    "page": "combinatorics",
    "mode": "inclusion",
-   "title": "包除原理",
-   "summary": "共通部分を交互に加減算し、各要素の係数を追います。"
+   "title": "包除原理（和集合・補集合の大きさ）",
+   "summary": "選んだ集合の共通部分の大きさを、選んだ個数の偶奇で足し引きして和集合・補集合を数えます。",
+   "source": "combinatorics/inclusion_exclusion.hpp",
+   "doc": "docs/combinatorics/inclusion_exclusion.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "derangements",
+   "title": "Montmort 数（完全順列・攪乱順列）",
+   "summary": "D(n) = (n−1)(D(n−1) + D(n−2)) で、固定点のない順列の数を順に求めます。",
+   "source": "combinatorics/derangements.hpp",
+   "doc": "docs/combinatorics/derangements.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "burnside",
+   "title": "Burnside の補題（軌道の数 = 固定点の数の平均）",
+   "summary": "各群要素の固定点の数を足して群の位数で割り、軌道の数を求めます。",
+   "source": "combinatorics/burnside.hpp",
+   "doc": "docs/combinatorics/burnside.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "polya",
+   "title": "Pólya の数え上げ（巡回指数）",
+   "summary": "置換を巡回に分けて巡回指数を作り、色の数や重みを代入して軌道を数えます。",
+   "source": "combinatorics/polya.hpp",
+   "doc": "docs/combinatorics/polya.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "stirling",
+   "title": "Stirling 数（第 1 種・第 2 種）の三角表",
+   "summary": "第 1 種・第 2 種の Stirling 数の三角表を、前の行から漸化式で 1 行ずつ作ります。",
+   "source": "combinatorics/stirling.hpp",
+   "doc": "docs/combinatorics/stirling.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "bell",
+   "title": "Bell 数（集合の分け方の総数）",
+   "summary": "Bell 三角形を前の行の末尾から伸ばし、集合の分け方の総数 B(n) を求めます。",
+   "source": "combinatorics/bell.hpp",
+   "doc": "docs/combinatorics/bell.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "partition_numbers",
+   "title": "整数の分割数 p(n)（五角数定理）",
+   "summary": "五角数定理で、五角数だけ戻った値を +, +, −, − と足し引きして分割数を求めます。",
+   "source": "combinatorics/partition_numbers.hpp",
+   "doc": "docs/combinatorics/partition_numbers.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "eulerian_numbers",
+   "title": "Eulerian 数（上昇の個数で順列を数える）",
+   "summary": "最大値を入れる場所で上昇が増えるかどうかに分け、Eulerian 数の表を作ります。",
+   "source": "combinatorics/eulerian_numbers.hpp",
+   "doc": "docs/combinatorics/eulerian_numbers.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "bernoulli_numbers",
+   "title": "Bernoulli 数 B(0..n)",
+   "summary": "Σ C(i+1, k)·B(k) = 0 から Bernoulli 数を 1 つずつ決めます。",
+   "source": "combinatorics/bernoulli_numbers.hpp",
+   "doc": "docs/combinatorics/bernoulli_numbers.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "narayana",
+   "title": "Narayana 数 N(n, k)（山の数で括弧列を分ける）",
+   "summary": "C(n, k)·C(n, k−1)/n で、山の数ごとに括弧列を数える Narayana 数を求めます。",
+   "source": "combinatorics/narayana.hpp",
+   "doc": "docs/combinatorics/narayana.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "stirling_small_prime",
+   "title": "小さな素数を法とする巨大な n の Stirling 数",
+   "summary": "(x^p − x)^q の展開と周期性・Lucas の定理で、巨大な n の Stirling 数を mod p で求めます。",
+   "source": "combinatorics/stirling_small_prime.hpp",
+   "doc": "docs/combinatorics/stirling_small_prime.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "unlabeled_trees",
+   "title": "ラベルなし木の数（根付き・根なし）",
+   "summary": "Euler 変換の漸化式で根付き木を、Otter の式で根なし木を頂点数ごとに数えます。",
+   "source": "combinatorics/unlabeled_trees.hpp",
+   "doc": "docs/combinatorics/unlabeled_trees.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "stirling_transform",
+   "title": "Stirling 変換とその逆",
+   "summary": "Stirling 数の表の行と数列を掛けて足し、Stirling 変換とその逆を求めます。",
+   "source": "combinatorics/stirling_transform.hpp",
+   "doc": "docs/combinatorics/stirling_transform.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "binomial_transform",
+   "title": "二項変換とその逆",
+   "summary": "Pascal の三角形の行と数列を掛けて足し（逆は符号を交互に）、二項変換を求めます。",
+   "source": "combinatorics/binomial_transform.hpp",
+   "doc": "docs/combinatorics/binomial_transform.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "factorial_basis",
+   "title": "冪基底と階乗冪基底の変換",
+   "summary": "Stirling 数で係数を配り、冪の基底と下降・上昇階乗の基底を互いに変換します。",
+   "source": "combinatorics/factorial_basis.hpp",
+   "doc": "docs/combinatorics/factorial_basis.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "lagrange_inversion",
+   "title": "Lagrange 反転 [x^n] F(g)（g = x·φ(g)）",
+   "summary": "φ(t)^n の係数から [x^n] F(g) を求める Lagrange 反転の式を 1 項ずつ計算します。",
+   "source": "combinatorics/lagrange_inversion.hpp",
+   "doc": "docs/combinatorics/lagrange_inversion.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "shift_sample_points",
+   "title": "標本点のずらし f(0..n−1) → f(first..)",
+   "summary": "f(0..n−1) で決まる多項式の値を、x = first から count 個求めます。",
+   "source": "combinatorics/shift_sample_points.hpp",
+   "doc": "docs/combinatorics/shift_sample_points.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "combinatorial_transforms",
+   "title": "Lah 変換・Euler 変換とその逆",
+   "summary": "Lah 数での畳み込みと、Π(1 − x^k)^(−a[k]) の log・exp で Lah・Euler 変換を求めます。",
+   "source": "combinatorics/combinatorial_transforms.hpp",
+   "doc": "docs/combinatorics/combinatorial_transforms.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "young_tableaux",
+   "title": "Young 図形と標準盤の列挙",
+   "summary": "数を入れられる一番上の行へ入れる深さ優先探索で、Young 図形の標準盤を列挙します。",
+   "source": "combinatorics/young_tableaux.hpp",
+   "doc": "docs/combinatorics/young_tableaux.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "hook_length",
+   "title": "フック長公式・フック内容公式",
+   "summary": "各マスのフック長から、標準盤の数（フック長公式）と半標準盤の数を求めます。",
+   "source": "combinatorics/hook_length.hpp",
+   "doc": "docs/combinatorics/hook_length.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "rsk",
+   "title": "RSK 対応（語 → 2 つの盤）と逆対応",
+   "summary": "語の文字を行挿入して挿入盤と記録盤を作り、逆にはじき戻して語へ戻します。",
+   "source": "combinatorics/rsk.hpp",
+   "doc": "docs/combinatorics/rsk.md"
+  },
+  {
+   "page": "combinatorics",
+   "mode": "bounded_monotone",
+   "title": "上下の境界つき単調列の数（格子路）",
+   "summary": "境界を詰め、値ごとの通り数を累積和で次の項へ運んで単調列を数えます。",
+   "source": "combinatorics/bounded_monotone.hpp",
+   "doc": "docs/combinatorics/bounded_monotone.md"
   },
   {
    "page": "convolution",

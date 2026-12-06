@@ -40,7 +40,7 @@ int main() {
 <p>O(N)回のcost評価、O(N)時間・領域。Nは終点番号。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>二乗区間費用による任意個数の分割や、Monge辺費用の最短路。 <a href="../../../examples/dp_optimization/monge_shortest_path_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は <code>(x_j−x_i)²+row_i+col_j</code> 型の費用で N&lt;60 の700入力を O(N²) の素朴DPと比較し、<code>path_to(N)</code> の費用も確かめます。N=10万で費用の評価が100N回未満であることも検査します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は<a href="../../visualizations/b_12_15/README.html">図解の範囲</a>に明記しています。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は <code>(x_j−x_i)²+row_i+col_j</code> 型の費用で N&lt;60 の700入力を O(N²) の素朴DPと比較し、<code>path_to(N)</code> の費用も確かめます。N=10万で費用の評価が100N回未満であることも検査します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/dp_optimization/monge_shortest_path.md">docs/dp_optimization/monge_shortest_path.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

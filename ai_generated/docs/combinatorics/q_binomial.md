@@ -5,7 +5,7 @@ documentation_of: //combinatorics/q_binomial.hpp
 
 # q二項係数・q階乗（C-01）
 
-[ヘッダ](../../combinatorics/q_binomial.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#q_binomial)
+[ヘッダ](../../combinatorics/q_binomial.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#q_binomial)
 
 ## 使用例
 

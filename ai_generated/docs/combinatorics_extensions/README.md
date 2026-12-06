@@ -4,16 +4,16 @@ C-01〜C-04・C-20〜C-23の全8項目。C-05〜C-19の行はありません。C
 
 | ID | API・説明 | 図解 |
 |---|---|---|
-| C-01 | [q二項係数・q階乗](../combinatorics/q_binomial.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#q_binomial) |
-| C-02 | [上下境界付き単調列・格子路](../combinatorics/bounded_monotone.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#bounded_monotone) |
-| C-03 | [小素数法・巨大引数のStirling数](../combinatorics/stirling_small_prime.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#stirling_small_prime) |
-| C-04 | [ラベルなし木の同型類数](../combinatorics/unlabeled_trees.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#unlabeled_trees) |
-| C-20 | [RSK対応と逆対応](../combinatorics/rsk.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#rsk) |
-| C-21 | [Young図形と標準盤の列挙](../combinatorics/young_tableaux.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#young_tableaux) |
-| C-22 | [Hook-Length / Hook-Content](../combinatorics/hook_length.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#hook_length) |
-| C-23 | [Lah・Euler変換と逆変換](../combinatorics/combinatorial_transforms.md) | [入力と手順](../../visualizations/combinatorics_extensions/index.html#combinatorial_transforms) |
+| C-01 | [q二項係数・q階乗](../combinatorics/q_binomial.md) | [入力と手順](../../visualizations/combinatorics/index.html#q_binomial) |
+| C-02 | [上下境界付き単調列・格子路](../combinatorics/bounded_monotone.md) | [入力と手順](../../visualizations/combinatorics/index.html#bounded_monotone) |
+| C-03 | [小素数法・巨大引数のStirling数](../combinatorics/stirling_small_prime.md) | [入力と手順](../../visualizations/combinatorics/index.html#stirling_small_prime) |
+| C-04 | [ラベルなし木の同型類数](../combinatorics/unlabeled_trees.md) | [入力と手順](../../visualizations/combinatorics/index.html#unlabeled_trees) |
+| C-20 | [RSK対応と逆対応](../combinatorics/rsk.md) | [入力と手順](../../visualizations/combinatorics/index.html#rsk) |
+| C-21 | [Young図形と標準盤の列挙](../combinatorics/young_tableaux.md) | [入力と手順](../../visualizations/combinatorics/index.html#young_tableaux) |
+| C-22 | [Hook-Length / Hook-Content](../combinatorics/hook_length.md) | [入力と手順](../../visualizations/combinatorics/index.html#hook_length) |
+| C-23 | [Lah・Euler変換と逆変換](../combinatorics/combinatorial_transforms.md) | [入力と手順](../../visualizations/combinatorics/index.html#combinatorial_transforms) |
 
-[出典・設計判断](references.md) / [動く使用例](../../examples/combinatorics/) / [図解の対応範囲](../../visualizations/combinatorics_extensions/README.md)
+[出典・設計判断](references.md) / [動く使用例](../../examples/combinatorics/) / [組合せ論の図解](../../visualizations/combinatorics/index.html)
 
 ## 検証入口
 
