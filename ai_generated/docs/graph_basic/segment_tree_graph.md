@@ -7,7 +7,7 @@ documentation_of: //graph_basic/segment_tree_graph.hpp
 
 点→点・点→半開区間・区間→点・区間→区間を追加し、明示グラフへの展開を省きます。既存SegmentTreeCoverの標準ノード分解を共有します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#segment_tree_graph) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/segment_tree_graph.hpp)
+[操作できる図解](../../visualizations/graph_basic/index.html#segment_tree_graph) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/segment_tree_graph.hpp)
 
 ## usage
 

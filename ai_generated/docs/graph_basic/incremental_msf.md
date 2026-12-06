@@ -7,7 +7,7 @@ documentation_of: //graph_basic/incremental_msf.hpp
 
 辺を1本追加するたびに最小全域森を保ちます。成分をつなぐ辺なら採用し、閉路を作る辺なら既存Link-Cut Treeでパス上の最大辺を調べて交換します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#incremental_msf) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/incremental_msf.hpp)
+[操作できる図解](../../visualizations/graph_basic/index.html#incremental_msf) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/incremental_msf.hpp)
 
 ## usage
 

@@ -5,7 +5,7 @@ documentation_of: //graph_basic/shortest_nonzero_path.hpp
 
 # Shortest Nonzero Path
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#shortest_nonzero_path) / [実装](../../graph_basic/shortest_nonzero_path.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#shortest_nonzero_path) / [実装](../../graph_basic/shortest_nonzero_path.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 群ラベルの積が単位元でない、頂点を重複しない最短パスを全終点について求めます。単なる積グラフ上のwalk探索ではありません。
 

@@ -20,6 +20,9 @@
 <main id="content" class="markdown-body">
 <h1 id="37311-a項目の操作できる解説">3.7〜3.11 A項目の操作できる解説</h1>
 <p><a href="../../../visualizations/graph_a/index.html">index.html</a> を直接開き、JSON入力を変更して「入力を反映」します。14モードの履歴を前後移動・再生できます。<a href="../../docs/graph_a/README.html">実装と検証</a> / <a href="../../docs/graph_a/references.html">一次資料</a>。</p>
+<blockquote>
+<p>グラフの探索・最短路・全域木の 8 件（<a href="../../../visualizations/graph_basic/index.html#radix_heap_dijkstra">radix_heap_dijkstra</a>・<a href="../../../visualizations/graph_basic/index.html#dial_shortest_path">dial_shortest_path</a>・<a href="../../../visualizations/graph_basic/index.html#dag_shortest_path">dag_shortest_path</a>・<a href="../../../visualizations/graph_basic/index.html#johnson">johnson</a>・<a href="../../../visualizations/graph_basic/index.html#k_shortest_paths">k_shortest_paths</a>・<a href="../../../visualizations/graph_basic/index.html#k_shortest_walks">k_shortest_walks</a>・<a href="../../../visualizations/graph_basic/index.html#complement_bfs">complement_bfs</a>・<a href="../../../visualizations/graph_basic/index.html#functional_graph">functional_graph</a>）は、新しい UI の<a href="../../../visualizations/graph_basic/index.html">グラフの探索・最短路・全域木の図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
+</blockquote>
 <p>頂点は原則10個、辺24本、K-shortestは10個まで。番号は0始まりです。重みと費用は小さな整数を用い、C++の全整数型や最大規模は再現しません。グラフの矢印は向き、辺ラベルは重み/容量、色は選択した経路や処理対象です。</p>
 <ul>
 <li>Radixは現在キーとのXORによるバケット、Dialは循環バケット、DAGはトポロジカル順、Johnsonはpotentialとreweightを表示します。</li>

@@ -7,7 +7,7 @@ documentation_of: //graph_basic/boruvka.hpp
 
 各成分の最小外向き辺をまとめて採用するBorůvkaです。辺集合を持たずに最小辺を返すoracleも渡せます。XOR-MSTは64bit trieを使って成分外の最小XOR相手を探します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#boruvka) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/boruvka.hpp)
+[操作できる図解](../../visualizations/graph_basic/index.html#boruvka)（[XOR-MST](../../visualizations/graph_basic/index.html#xor_minimum_spanning_tree)） / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/boruvka.hpp)
 
 ## usage
 

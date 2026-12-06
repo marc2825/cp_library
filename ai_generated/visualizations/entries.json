@@ -1046,27 +1046,6 @@
   },
   {
    "page": "graph_advanced",
-   "mode": "few_weight_shortest_path",
-   "code": "G-20",
-   "title": "少種類重みの最短路",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "shortest_nonzero_path",
-   "code": "G-21",
-   "title": "Shortest Nonzero Path",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "minimum_diameter_spanning_tree",
-   "code": "G-22",
-   "title": "Minimum Diameter Spanning Tree",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
    "mode": "spqr_tree",
    "code": "G-23",
    "title": "SPQR Tree（分離対探索版）",
@@ -1144,13 +1123,6 @@
   },
   {
    "page": "graph_extensions",
-   "mode": "segment_tree_graph",
-   "code": "G-01",
-   "title": "区間辺グラフ",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
    "mode": "bipartite_vertex_cover",
    "code": "G-02",
    "title": "二部最小頂点被覆・最大独立集合",
@@ -1179,30 +1151,9 @@
   },
   {
    "page": "graph_extensions",
-   "mode": "minimum_mean_cycle",
-   "code": "G-06",
-   "title": "最小平均閉路 / Karp",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
    "mode": "degree_sequence",
    "code": "G-07",
    "title": "次数列の判定と構成",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "boruvka",
-   "code": "G-08",
-   "title": "Borůvka・暗黙MST・XOR-MST",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "incremental_msf",
-   "code": "G-09",
-   "title": "Incremental Minimum Spanning Forest",
    "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
   },
   {
@@ -1224,20 +1175,6 @@
    "mode": "vizing_edge_coloring",
    "code": "G-12",
    "title": "一般単純グラフのΔ+1辺彩色",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "difference_constraints",
-   "code": "G-13",
-   "title": "差分制約",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "negative_cycle",
-   "code": "G-14",
-   "title": "負閉路の抽出",
    "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
   },
   {
@@ -1600,13 +1537,6 @@
    "code": "F-08",
    "title": "Hash Mapの衝突と削除",
    "summary": "探索先・削除印・再構築をslotごとに追います。"
-  },
-  {
-   "page": "foundation_structures",
-   "mode": "csr_graph",
-   "code": "F-09",
-   "title": "CSR Graph",
-   "summary": "入力順の辺を連続領域へ配置し、逆向きarcを確認します。"
   },
   {
    "page": "foundation",
@@ -2193,42 +2123,6 @@
   },
   {
    "page": "b_7_11",
-   "mode": "directed_mst",
-   "title": "Directed MST（Chu–Liu/Edmonds）",
-   "summary": "各頂点の最小入辺を選び、できた有向閉路を縮約します。縮約段の対応を保存し、指定根から全頂点へ届く最小費用の有向木を元の辺IDへ戻します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "manhattan_mst",
-   "title": "Manhattan MST",
-   "summary": "平面上の点のL1距離について、4方向のsweepでO(V)本の候補辺を作り、Kruskalで全域木を構成します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "shortest_directed_cycle",
-   "title": "最短有向閉路",
-   "summary": "非負重みの最短閉路を求め、閉じた頂点列と辺ID列を復元します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "shortest_undirected_cycle",
-   "title": "最短無向閉路",
-   "summary": "非負重みの最短閉路を求め、閉じた頂点列と辺ID列を復元します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "mst_sensitivity",
-   "title": "最小全域木の感度解析",
-   "summary": "一つのKruskal木を基準に、各辺を必ず使う／禁止する場合の最小費用と交換辺を求めます。HLDのパス最大値とパスchminを共有します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "second_best_mst",
-   "title": "全域木の第二最小コスト",
-   "summary": "感度解析の交換証明を使い、基準の最小全域木とは辺集合が異なる最安の全域木を復元します。"
-  },
-  {
-   "page": "b_7_11",
    "mode": "dominator_tree",
    "title": "Dominator Tree",
    "summary": "指定始点から頂点vへ至る全経路が通る頂点を、即時支配頂点の木として求めます。Lengauer–Tarjanの半支配頂点とlink/evalを使います。"
@@ -2665,54 +2559,6 @@
    "mode": "polya",
    "title": "Pólya Enumeration / Cycle Index",
    "summary": "群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "radix_heap_dijkstra",
-   "title": "Radix Heap Dijkstra",
-   "summary": "非負整数重みの最短路を既存Radix Heapと組み合わせ、元の頂点列・辺ID列を復元。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "dial_shortest_path",
-   "title": "Dial's Algorithm",
-   "summary": "小さい非負整数重みの最短路を循環バケットで処理。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "dag_shortest_path",
-   "title": "DAG最短路",
-   "summary": "負辺を含むDAGの最短路と経路を一度の走査で取得。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "johnson",
-   "title": "Johnson's Algorithm",
-   "summary": "負辺を含む疎グラフで全点対最短路と復元情報を取得。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "k_shortest_paths",
-   "title": "K-th Shortest Path",
-   "summary": "頂点が重複しない経路を、コスト昇順で高々k個返す。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "k_shortest_walks",
-   "title": "K-th Shortest Walk",
-   "summary": "頂点・辺の繰り返しを許すwalkをコスト順に列挙し、必要なものだけ経路復元。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "complement_bfs",
-   "title": "補グラフBFS",
-   "summary": "補グラフを明示構築せず、最小辺数と頂点経路を取得。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "functional_graph",
-   "title": "Functional Graph",
-   "summary": "各頂点の遷移先が一つのグラフを、閉路と流入木に分解。"
   },
   {
    "page": "graph_a",
@@ -3632,20 +3478,56 @@
   {
    "page": "graph_basic",
    "mode": "bfs",
-   "title": "BFS",
-   "summary": "FIFO キューで辺数の少ない層から訪問し、親を保存します。"
+   "title": "BFS（幅優先探索）",
+   "summary": "FIFO キューで辺の本数が少ない順に頂点を訪れ、距離と親（parent・parent_edge）を記録する様子を追います。",
+   "source": "graph_basic/bfs.hpp",
+   "doc": "docs/graph_basic/bfs.md"
   },
   {
    "page": "graph_basic",
    "mode": "dfs",
-   "title": "DFS",
-   "summary": "全成分のスタック探索と、行きがけ順・帰りがけ順を追います。"
+   "title": "DFS（深さ優先探索・DFS 森）",
+   "summary": "全成分をスタックでたどる DFS 森を作り、行きがけ順・帰りがけ順と tin・tout を記録する様子を追います。",
+   "source": "graph_basic/dfs.hpp",
+   "doc": "docs/graph_basic/dfs.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "cycle",
+   "title": "閉路の検出・復元（find_cycle）",
+   "summary": "DFS で訪問中の頂点へ戻る辺を見つけ、閉路の頂点列と辺番号列を復元します。無向の多重辺・自己ループも閉路です。",
+   "source": "graph_basic/cycle.hpp",
+   "doc": "docs/graph_basic/cycle.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "topological",
+   "title": "トポロジカルソート（Kahn 法）",
+   "summary": "入次数 0 の頂点をキューから取り出して並べる Kahn 法で、DAG の順序と閉路の有無を求めます。",
+   "source": "graph_basic/topological_sort.hpp",
+   "doc": "docs/graph_basic/topological_sort.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "complement_bfs",
+   "title": "補グラフの BFS（未訪問リスト）",
+   "summary": "未訪問の頂点のリストを持ち、元のグラフで隣接しない頂点だけを次の層へ移して、補グラフの最短距離を求めます。",
+   "source": "graph_basic/complement_bfs.hpp",
+   "doc": "docs/graph_basic/complement_bfs.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "functional_graph",
+   "title": "Functional Graph（閉路と流入木の分解）",
+   "summary": "各頂点の行き先が 1 つのグラフを閉路と流入木に分け、k 回先の頂点（jump）と最小の移動回数（min_steps）に答えます。",
+   "source": "graph_basic/functional_graph.hpp",
+   "doc": "docs/graph_basic/functional_graph.md"
   },
   {
    "page": "graph_basic",
    "mode": "zero-one",
    "title": "0-1 BFS",
-   "summary": "重み 0 は先頭へ、1 は末尾へ。deque で最短路を求めます。",
+   "summary": "重み 0 の辺は deque の先頭、重み 1 の辺は末尾へ入れ、優先度付きキューを使わずに最短距離を求めます。",
    "source": "graph_basic/zero_one_bfs.hpp",
    "doc": "docs/graph_basic/zero_one_bfs.md"
   },
@@ -3653,57 +3535,233 @@
    "page": "graph_basic",
    "mode": "dijkstra",
    "title": "Dijkstra",
-   "summary": "仮距離の最小候補から緩和し、古い候補を破棄します。"
+   "summary": "仮距離が最小の頂点を優先度付きキューから取り出し、出る辺を緩和して非負重みの最短路を求めます。",
+   "source": "graph_basic/dijkstra.hpp",
+   "doc": "docs/graph_basic/dijkstra.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "radix_heap_dijkstra",
+   "title": "Radix Heap Dijkstra",
+   "summary": "仮距離を最後に取り出した値との上位ビットでバケツに分ける Radix Heap を使い、非負整数重みの Dijkstra を行います。",
+   "source": "graph_basic/radix_heap_dijkstra.hpp",
+   "doc": "docs/graph_basic/radix_heap_dijkstra.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "dial_shortest_path",
+   "title": "Dial's Algorithm（バケツの最短路）",
+   "summary": "重みが 0〜C の整数のとき、C + 1 個のバケツを循環させて仮距離の小さい順に頂点を確定します。",
+   "source": "graph_basic/dial_shortest_path.hpp",
+   "doc": "docs/graph_basic/dial_shortest_path.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "few_weight_shortest_path",
+   "title": "少種類重みの最短路（重みの種類ごとの deque）",
+   "summary": "重みの種類ごとに deque を持ち、各 deque の先頭の最小を次に確定して、重みの種類が少ないグラフの最短路を求めます。",
+   "source": "graph_basic/few_weight_shortest_path.hpp",
+   "doc": "docs/graph_basic/few_weight_shortest_path.md"
   },
   {
    "page": "graph_basic",
    "mode": "bellman",
    "title": "Bellman–Ford",
-   "summary": "届く負閉路とその先への影響を確認します。",
+   "summary": "全辺の緩和を繰り返し、n 回目でも縮む頂点から届く頂点を −∞（負閉路の影響）とします。",
    "source": "graph_basic/bellman_ford.hpp",
    "doc": "docs/graph_basic/bellman_ford.md"
   },
   {
    "page": "graph_basic",
+   "mode": "dag_shortest_path",
+   "title": "DAG の最短路（トポロジカル順に緩和）",
+   "summary": "トポロジカル順に辺を緩和し、負の辺を含む DAG の最短路を 1 回の走査で求めます。有向閉路があれば nullopt です。",
+   "source": "graph_basic/dag_shortest_path.hpp",
+   "doc": "docs/graph_basic/dag_shortest_path.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "path",
+   "title": "経路復元（vertex_path・edge_path）",
+   "summary": "最短路の結果の parent と parent_edge を終点からたどり、頂点列と辺番号列を復元します。多重辺は辺番号で区別します。",
+   "source": "graph_basic/shortest_path.hpp",
+   "doc": "docs/graph_basic/shortest_path.md"
+  },
+  {
+   "page": "graph_basic",
    "mode": "floyd",
-   "title": "Warshall–Floyd",
-   "summary": "中継頂点と距離行列を更新し、全点対の距離を求めます。",
+   "title": "Warshall–Floyd（全点対最短路）",
+   "summary": "中継に使う頂点を 1 つずつ増やして全点対の距離表を更新し、負閉路の影響を −∞ で表します。",
    "source": "graph_basic/floyd_warshall.hpp",
    "doc": "docs/graph_basic/floyd_warshall.md"
   },
   {
    "page": "graph_basic",
-   "mode": "topological",
-   "title": "トポロジカルソート",
-   "summary": "入次数が 0 の頂点から並べ、閉路がある場合も確認します。",
-   "source": "graph_basic/topological_sort.hpp",
-   "doc": "docs/graph_basic/topological_sort.md"
+   "mode": "johnson",
+   "title": "Johnson's Algorithm（potential と全始点 Dijkstra）",
+   "summary": "仮想の始点からの Bellman–Ford で potential を求めて辺の重みを非負に直し、全始点から Dijkstra を行います。",
+   "source": "graph_basic/johnson.hpp",
+   "doc": "docs/graph_basic/johnson.md"
   },
   {
    "page": "graph_basic",
-   "mode": "cycle",
-   "title": "閉路の検出・復元",
-   "summary": "探索中の祖先への辺から、自己ループ・多重辺も検出します。"
+   "mode": "negative_cycle",
+   "title": "負閉路の検出と復元（Bellman–Ford）",
+   "summary": "Bellman–Ford を n 回まわしても縮む頂点から親を n 回たどり、負閉路の頂点列・辺番号列・重みを取り出します。",
+   "source": "graph_basic/negative_cycle.hpp",
+   "doc": "docs/graph_basic/negative_cycle.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "difference_constraints",
+   "title": "差分制約（Bellman–Ford で解く）",
+   "summary": "x[to] − x[from] ≤ bound を重み bound の辺にして Bellman–Ford で解き、解けなければ矛盾する制約の閉路を返します。",
+   "source": "graph_basic/difference_constraints.hpp",
+   "doc": "docs/graph_basic/difference_constraints.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "minimum_mean_cycle",
+   "title": "最小平均閉路（Karp）",
+   "summary": "Karp の式で最小の平均を分数で求め、potential で締まった辺から平均が最小の閉路を復元します。",
+   "source": "graph_basic/minimum_mean_cycle.hpp",
+   "doc": "docs/graph_basic/minimum_mean_cycle.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "k_shortest_paths",
+   "title": "K-th Shortest Path（Yen 法。頂点を重ねない経路）",
+   "summary": "最短路から分岐点ごとに辺を禁じた迂回路の候補を作り、頂点を重ねない経路をコストの小さい順に k 本まで求めます。",
+   "source": "graph_basic/k_shortest_paths.hpp",
+   "doc": "docs/graph_basic/k_shortest_paths.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "k_shortest_walks",
+   "title": "K-th Shortest Walk（Eppstein 法。頂点・辺を重ねてよい）",
+   "summary": "終点からの最短路木と寄り道（sidetrack）の永続ヒープで、頂点・辺を重ねてよい歩道をコスト順に k 本列挙します。",
+   "source": "graph_basic/k_shortest_walks.hpp",
+   "doc": "docs/graph_basic/k_shortest_walks.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "shortest_directed_cycle",
+   "title": "最短有向閉路（全始点 Dijkstra）",
+   "summary": "各頂点から Dijkstra を行い、その頂点へ戻る辺で閉じる最短の有向閉路を求めます。",
+   "source": "graph_basic/shortest_directed_cycle.hpp",
+   "doc": "docs/graph_basic/shortest_directed_cycle.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "shortest_undirected_cycle",
+   "title": "最短無向閉路（辺を除いて Dijkstra）",
+   "summary": "辺を 1 本ずつ除いて端点どうしの最短路を Dijkstra で求め、その辺で閉じる最短の無向閉路を求めます。",
+   "source": "graph_basic/shortest_undirected_cycle.hpp",
+   "doc": "docs/graph_basic/shortest_undirected_cycle.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "shortest_nonzero_path",
+   "title": "Shortest Nonzero Path（群ラベル付きグラフ）",
+   "summary": "辺に群 Z/mZ のラベルを付けたグラフで、ラベルの和が 0 でない最短路を、ラベル付きの Dijkstra と縮約で求めます。",
+   "source": "graph_basic/shortest_nonzero_path.hpp",
+   "doc": "docs/graph_basic/shortest_nonzero_path.md"
   },
   {
    "page": "graph_basic",
    "mode": "kruskal",
-   "title": "Kruskal",
-   "summary": "軽い辺から別成分をつなぎ、最小全域森を作ります。"
+   "title": "Kruskal（最小全域森）",
+   "summary": "辺を重みの順に見て、Union-Find で別の成分を結ぶ辺だけを選び、最小全域森を作ります。",
+   "source": "graph_basic/kruskal.hpp",
+   "doc": "docs/graph_basic/kruskal.md"
   },
   {
    "page": "graph_basic",
    "mode": "prim",
-   "title": "Prim",
-   "summary": "木から外へ伸びる最小の辺を選び、非連結なら再開します。"
+   "title": "Prim（最小全域森）",
+   "summary": "未訪問の頂点から始め、選んだ頂点に隣接する最も軽い辺を優先度付きキューで選んで、最小全域森を作ります。",
+   "source": "graph_basic/prim.hpp",
+   "doc": "docs/graph_basic/prim.md"
   },
   {
    "page": "graph_basic",
-   "mode": "path",
-   "title": "経路復元",
-   "summary": "親の頂点と辺 ID を終点から逆に辿り、列を反転します。",
-   "source": "graph_basic/shortest_path.hpp",
-   "doc": "docs/graph_basic/shortest_path.md"
+   "mode": "boruvka",
+   "title": "Borůvka 法",
+   "summary": "各成分から外へ出る最も軽い辺を同時に選んで成分をまとめる段を繰り返し、最小全域森を作ります。",
+   "source": "graph_basic/boruvka.hpp",
+   "doc": "docs/graph_basic/boruvka.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "xor_minimum_spanning_tree",
+   "title": "XOR 最小全域木（Borůvka と 2 進 trie）",
+   "summary": "値の xor を重みとする完全グラフの最小全域木を、Borůvka の各段で 2 進 trie から xor が最小の相手を探して求めます。",
+   "source": "graph_basic/boruvka.hpp",
+   "doc": "docs/graph_basic/boruvka.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "incremental_msf",
+   "title": "Incremental MSF（辺を足しながら最小全域森）",
+   "summary": "辺を足すたびに森の上の経路で最も重い辺と比べて入れ替え、最小全域森を保ちます。",
+   "source": "graph_basic/incremental_msf.hpp",
+   "doc": "docs/graph_basic/incremental_msf.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "directed_mst",
+   "title": "最小有向全域木（Chu–Liu/Edmonds）",
+   "summary": "各頂点の最小の入辺を選び、できた閉路を縮約して繰り返す Chu–Liu/Edmonds 法で、根からの最小有向全域木を求めます。",
+   "source": "graph_basic/directed_mst.hpp",
+   "doc": "docs/graph_basic/directed_mst.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "manhattan_mst",
+   "title": "Manhattan MST（L1 距離の最小全域木）",
+   "summary": "4 方向のスイープで候補の辺を O(N) 本に絞り、Kruskal で L1 距離の最小全域木を作ります。",
+   "source": "graph_basic/manhattan_mst.hpp",
+   "doc": "docs/graph_basic/manhattan_mst.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "mst_sensitivity",
+   "title": "最小全域木の感度解析（辺を強制・禁止したときの重み）",
+   "summary": "最小全域木を HLD に載せ、各辺を必ず使う・使わないときの最小の重みと、入れ替える辺を求めます。",
+   "source": "graph_basic/mst_sensitivity.hpp",
+   "doc": "docs/graph_basic/mst_sensitivity.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "second_best_mst",
+   "title": "2 番目に軽い全域木",
+   "summary": "最小全域木の 1 辺を木の外の辺と入れ替える候補から、2 番目に軽い全域木（辺集合が違う木か、厳密に重い木）を求めます。",
+   "source": "graph_basic/second_best_mst.hpp",
+   "doc": "docs/graph_basic/second_best_mst.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "minimum_diameter_spanning_tree",
+   "title": "最小直径全域木（絶対中心からの最短路木）",
+   "summary": "全点対の距離から絶対中心（頂点か辺の途中）を求め、そこからの最短路木で直径が最小の全域木を作ります。",
+   "source": "graph_basic/minimum_diameter_spanning_tree.hpp",
+   "doc": "docs/graph_basic/minimum_diameter_spanning_tree.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "csr_graph",
+   "title": "CSR（Compressed Sparse Row）の隣接表",
+   "summary": "辺を始点ごとに数えて累積和で範囲を決め、1 本の配列に arc を詰める CSR の隣接表を作ります。無向の辺は rev で結びます。",
+   "source": "graph/csr_graph.hpp",
+   "doc": "docs/graph_basic/csr_graph.md"
+  },
+  {
+   "page": "graph_basic",
+   "mode": "segment_tree_graph",
+   "title": "Segment Tree Graph（区間に張る辺）",
+   "summary": "線分木の節点に「区間へ入る」「区間から出る」頂点を作り、区間から区間への辺を O(log n) 本で張って最短路を求めます。",
+   "source": "graph_basic/segment_tree_graph.hpp",
+   "doc": "docs/graph_basic/segment_tree_graph.md"
   },
   {
    "page": "graph_connectivity",

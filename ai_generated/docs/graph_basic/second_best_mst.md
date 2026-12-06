@@ -5,7 +5,7 @@ documentation_of: //graph_basic/second_best_mst.hpp
 
 # 全域木の第二最小コスト
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#second_best_mst) / [実装](../../graph_basic/second_best_mst.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#second_best_mst) / [実装](../../graph_basic/second_best_mst.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 感度解析の交換証明を使い、基準の最小全域木とは辺集合が異なる最安の全域木を復元します。
 

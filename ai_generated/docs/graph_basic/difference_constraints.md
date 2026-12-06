@@ -7,7 +7,7 @@ documentation_of: //graph_basic/difference_constraints.hpp
 
 x[to]−x[from]≤boundという不等式を蓄積し、全成分の実行可能性を判定します。全頂点へ重み0の仮想始点を置くBellman–Fordで、解か矛盾する負閉路を返します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#difference_constraints) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/difference_constraints.hpp)
+[操作できる図解](../../visualizations/graph_basic/index.html#difference_constraints) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/difference_constraints.hpp)
 
 ## usage
 

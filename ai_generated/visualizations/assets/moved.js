@@ -43,15 +43,25 @@
       data_structure_extensions: ["segment_tree_over_time"],
       data_structure_advanced: ["static_range_inversions", "orthogonal_range_query"],
     },
+    graph_basic: {
+      graph_a: ["radix_heap_dijkstra", "dial_shortest_path", "dag_shortest_path", "johnson", "k_shortest_paths", "k_shortest_walks", "complement_bfs", "functional_graph"],
+      graph_extensions: ["segment_tree_graph", "minimum_mean_cycle", "boruvka", "incremental_msf", "difference_constraints", "negative_cycle"],
+      graph_advanced: ["few_weight_shortest_path", "shortest_nonzero_path", "minimum_diameter_spanning_tree"],
+      b_7_11: ["directed_mst", "manhattan_mst", "shortest_directed_cycle", "shortest_undirected_cycle", "mst_sensitivity", "second_best_mst"],
+      foundation_structures: ["csr_graph"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
     advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap",
       mo: "mo_with_updates", connectivity: "offline_dynamic_connectivity"},
+    // graph_extensions#boruvka の例は値の xor を重みにした完全グラフ（xor_minimum_spanning_tree）だった
+    graph_extensions: {boruvka: "xor_minimum_spanning_tree"},
   };
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
-    ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造"};
+    ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
+    graph_basic: "グラフの探索・最短路・全域木"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

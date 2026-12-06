@@ -5,7 +5,7 @@ documentation_of: //graph_basic/manhattan_mst.hpp
 
 # Manhattan MST
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#manhattan_mst) / [実装](../../graph_basic/manhattan_mst.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#manhattan_mst) / [実装](../../graph_basic/manhattan_mst.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 平面上の点のL1距離について、4方向のsweepでO(V)本の候補辺を作り、Kruskalで全域木を構成します。
 

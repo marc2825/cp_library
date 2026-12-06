@@ -7,7 +7,7 @@ documentation_of: //graph_basic/minimum_mean_cycle.hpp
 
 閉路の重み和÷辺数を最小化します。Karpの長さkのwalk DPから厳密な最小比を求め、その比を引いた重みのtight辺に含まれる零閉路を復元します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#minimum_mean_cycle) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/minimum_mean_cycle.hpp)
+[操作できる図解](../../visualizations/graph_basic/index.html#minimum_mean_cycle) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/minimum_mean_cycle.hpp)
 
 ## usage
 

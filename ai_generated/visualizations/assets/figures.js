@@ -107,12 +107,14 @@
   }
 
   /** 頂点と辺。tree なら入次数 0 の頂点を根として段に並べ、undirected なら円周に並べて向きのない線で結ぶ。
-   *  labels[i] が前の手順と違う頂点に印を付ける。edges[k] = [u, v, 辺の文字?, class?]（class "hidden" の辺は描かない）。
+   *  circle なら有向グラフも円周に並べ、矢印で結ぶ（同じ 2 頂点の辺は左右へ膨らませて数は真ん中に重ねて書き、自己ループは円の外向きの輪）。
+   *  labels[i] が前の手順と違う頂点に印を付ける。edges[k] = [u, v, 辺の文字?, class?]（class "hidden" の辺は描かない。
+   *  "mark" は選んだ辺＝太い実線、"dashed" は点線）。
    *  activeEdges は強調する辺の番号、nodeClasses[i] は頂点に足す class（root・changed など）、topLabels[i] は頂点の上に出す短い文。 */
-  function graph(el, {n, edges, tree, undirected, labels, sublabels, topLabels, activeVertices, activeEdges, nodeClasses}, prev, {title, dashed = () => false} = {}) {
+  function graph(el, {n, edges, tree, undirected, circle, labels, sublabels, topLabels, activeVertices, activeEdges, nodeClasses}, prev, {title, dashed = () => false} = {}) {
     const label = i => text(labels && labels[i] !== undefined ? labels[i] : i);
     const widths = Array.from({length: n}, (_, i) => Math.max(44, label(i).length * 8 + 18));
-    let positions, width, height;
+    let positions, width, height, loopDirs = [];
     const top = topLabels && topLabels.some(t => t !== undefined && t !== null && t !== "") ? 18 : 0;
     // 頂点の下に文があるときは、木の辺をその下から始める（辺の文字と重ならない）
     const below = tree && sublabels && sublabels.some(t => t !== undefined && t !== null && t !== "") ? 18 : 0;
@@ -137,13 +139,19 @@
       // 頂点の上にも文があるときは段の間を広げ、辺はその文の上で止める
       height = levels * (68 + below + top) + 8;
       positions = Array.from({length: n}, (_, v) => ({x: 10 + (slot[v] + 0.5) * slotWidth, y: 26 + top + depth[v] * (68 + below + top)}));
-    } else if (undirected) {
+    } else if (undirected || circle) {
       const radius = n < 2 ? 0 : Math.max(80, n * 17), widest = Math.max(...widths, 44);
-      width = Math.max(320, 2 * radius + widest + 40); height = 2 * radius + 56 + top + (sublabels ? 16 : 0);
-      positions = Array.from({length: n}, (_, i) => {
-        const angle = -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, n);
-        return {x: width / 2 + radius * Math.cos(angle), y: 28 + top + radius + radius * Math.sin(angle)};
+      const angle = i => -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, n);
+      // 自己ループは円の外向きに描く（下半分の頂点では頂点の下の文と重ならないよう横向き）
+      loopDirs = Array.from({length: n}, (_, i) => {
+        let x = n < 2 ? 0 : Math.cos(angle(i)), y = n < 2 ? -1 : Math.sin(angle(i));
+        if (y > 0.3) { x = x >= 0 ? 1 : -1; y = 0; }
+        return {x, y};
       });
+      const loops = edges.filter(([u, v, , c]) => u === v && c !== "hidden" && loopDirs[u]).map(([u]) => loopDirs[u]);
+      const side = loops.some(o => Math.abs(o.x) > 0.5) ? 56 : 0, over = loops.some(o => o.y < -0.5) ? 40 : 0;
+      width = Math.max(320, 2 * radius + widest + 40 + 2 * side); height = 2 * radius + 56 + top + over + (sublabels ? 16 : 0);
+      positions = Array.from({length: n}, (_, i) => ({x: width / 2 + radius * Math.cos(angle(i)), y: 28 + top + over + radius + radius * Math.sin(angle(i))}));
     } else {
       const per = Math.min(6, Math.max(1, n));
       width = Math.max(560, per * 130); height = Math.ceil(n / per) * 100 + 20 + top;
@@ -152,25 +160,39 @@
     const box = svg("svg", {viewBox: `0 0 ${width} ${height}`, width, role: "img", "aria-label": title || "頂点と辺の図"});
     box.style.minWidth = `${Math.min(width, 640)}px`;
     const defs = svg("defs", {});
-    const marker = svg("marker", {id: "arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse"});
-    marker.append(svg("path", {d: "M 0 0 L 10 5 L 0 10 z"}));
-    defs.append(marker); box.append(defs);
+    // 矢印の色は辺の状態に合わせる（いまの辺・選んだ辺は別の marker）
+    for (const id of ["arrow", "arrow-now", "arrow-mark"]) {
+      const marker = svg("marker", {id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse"});
+      marker.append(svg("path", {d: "M 0 0 L 10 5 L 0 10 z"}));
+      defs.append(marker);
+    }
+    box.append(defs);
+    const arrowOf = (edgeClass, isHot) => (isHot ? "url(#arrow-now)" : String(edgeClass || "").split(" ").includes("mark") ? "url(#arrow-mark)" : "url(#arrow)");
     const hot = new Set(activeEdges || []);
-    const pairs = new Map();
+    const pairs = new Map(), multiplicity = new Map(), stacked = new Map(), labelLayer = [];
+    for (const [u, v, , edgeClass] of edges) {
+      if (u === v || edgeClass === "hidden") continue;
+      const key = `${Math.min(u, v)},${Math.max(u, v)}`;
+      multiplicity.set(key, (multiplicity.get(key) || 0) + 1);
+    }
     edges.forEach(([u, v, edgeLabel, edgeClass], id) => {
       const a = positions[u], b = positions[v];
       if (!a || !b || edgeClass === "hidden") return;
       const classes = `${edgeClass ? ` ${edgeClass}` : ""}${dashed(edgeLabel) ? " dashed" : ""}${hot.has(id) ? " now" : ""}`;
       const labelText = edgeLabel === undefined || edgeLabel === null || edgeLabel === "" ? null : edgeLabel;
-      if (undirected) {
+      if (undirected || circle) {
         // 同じ 2 頂点を結ぶ辺は左右へ膨らませて重ならないようにする。自己ループは頂点の上の輪
         const key = `${Math.min(u, v)},${Math.max(u, v)}`, k = pairs.get(key) || 0;
         pairs.set(key, k + 1);
-        let d, lx, ly;
+        let d, lx, ly, anchor = "middle";
         if (u === v) {
-          const r = 14 + 8 * k;
-          d = `M ${a.x - 8} ${a.y - 18} C ${a.x - 8 - r} ${a.y - 30 - 2 * r}, ${a.x + 8 + r} ${a.y - 30 - 2 * r}, ${a.x + 8} ${a.y - 18}`;
-          lx = a.x; ly = a.y - 24 - 1.5 * r;
+          // o：輪を出す向き。t：頂点の枠の端までの距離。輪の両端は o に垂直な向きへ ±8 ずらす
+          const r = 14 + 8 * k, o = loopDirs[u], hw = widths[u] / 2;
+          const t = Math.min(o.x ? hw / Math.abs(o.x) : Infinity, o.y ? 18 / Math.abs(o.y) : Infinity), far = t + 12 + 2 * r;
+          const at = (along, side) => `${a.x + o.x * along - o.y * side} ${a.y + o.y * along + o.x * side}`;
+          d = `M ${at(t, -8)} C ${at(far, -8 - r)}, ${at(far, 8 + r)}, ${at(t, 8)}`;
+          if (Math.abs(o.y) >= Math.abs(o.x)) { lx = a.x + o.x * (t + 6 + 1.5 * r); ly = a.y + o.y * (t + 6 + 1.5 * r); }
+          else { lx = a.x + o.x * (t + 14 + 1.5 * r); ly = a.y + 4; anchor = o.x > 0 ? "start" : "end"; }
         } else {
           const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, trim = 22;
           const ax = a.x + dx / len * trim, ay = a.y + dy / len * trim, bx = b.x - dx / len * trim, by = b.y - dy / len * trim;
@@ -178,19 +200,35 @@
           const cx = (a.x + b.x) / 2 - dy / len * bend, cy = (a.y + b.y) / 2 + dx / len * bend;
           d = `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`;
           lx = (ax + 2 * cx + bx) / 4; ly = (ay + 2 * cy + by) / 4 + 4;
+          if (multiplicity.get(key) > 1) {
+            // 同じ 2 頂点を結ぶ辺が何本もあるときは、数を 2 頂点の真ん中に 1 行ずつ重ねて書く（膨らみの横に書くと重なる）
+            if (labelText !== null) {
+              if (!stacked.has(key)) stacked.set(key, {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, lines: []});
+              stacked.get(key).lines.push({text: labelText, hot: hot.has(id)});
+            }
+            box.append(svg("path", {class: `edge${classes}`, d, "marker-end": undirected ? null : arrowOf(edgeClass, hot.has(id))}));
+            return;
+          }
         }
-        box.append(svg("path", {class: `edge${classes}`, d}));
-        if (labelText !== null) box.append(svg("text", {class: `edge-label${hot.has(id) ? " now" : ""}`, x: lx, y: ly, "text-anchor": "middle"}, labelText));
+        box.append(svg("path", {class: `edge${classes}`, d, "marker-end": undirected ? null : arrowOf(edgeClass, hot.has(id))}));
+        if (labelText !== null) labelLayer.push(svg("text", {class: `edge-label${hot.has(id) ? " now" : ""}`, x: lx, y: ly, "text-anchor": anchor}, labelText));
         return;
       }
       const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, end = b.y - 20 - (tree ? top : 0);
       const offset = tree ? 0 : (id % 3 - 1) * 14 + 15, cx = (a.x + b.x) / 2 - dy / len * offset, cy = (a.y + b.y) / 2 + dx / len * offset;
-      box.append(svg("path", {class: `edge${classes}`, d: `M ${a.x} ${a.y + 18 + below} Q ${cx} ${cy} ${b.x} ${end}`, "marker-end": tree ? null : "url(#arrow)"}));
+      box.append(svg("path", {class: `edge${classes}`, d: `M ${a.x} ${a.y + 18 + below} Q ${cx} ${cy} ${b.x} ${end}`, "marker-end": tree ? null : arrowOf(edgeClass, hot.has(id))}));
       if (labelText === null) return;
       // 木では親の下に辺が集まるので、数は子の側（6 割の位置）に置く
       const lx = tree ? a.x + (b.x - a.x) * 0.6 : cx, ly = tree ? a.y + 18 + below + (end - a.y - 18 - below) * 0.6 + 4 : cy - 4;
-      box.append(svg("text", {class: `edge-label${hot.has(id) ? " now" : ""}`, x: lx, y: ly, "text-anchor": "middle"}, labelText));
+      labelLayer.push(svg("text", {class: `edge-label${hot.has(id) ? " now" : ""}`, x: lx, y: ly, "text-anchor": "middle"}, labelText));
     });
+    for (const {x, y, lines} of stacked.values()) {
+      const block = svg("text", {class: "edge-label", x, y: y + 4 - (lines.length - 1) * 6, "text-anchor": "middle"});
+      lines.forEach(({text: line, hot: isHot}, i) => block.append(svg("tspan", {x, dy: i ? 12 : 0, class: isHot ? "now" : null}, line)));
+      labelLayer.push(block);
+    }
+    // 辺の数は全部の辺の後に書く（後から描いた辺が数の上を通らない）
+    box.append(...labelLayer);
     const active = new Set(activeVertices || []);
     for (let i = 0; i < n; i++) {
       const p = positions[i];
@@ -211,7 +249,7 @@
   }
 
   /** 区間 [l, r) を横棒で並べる。hot は強調する棒の番号、probe = [l, r] は調べている区間（破線の棒）。目盛りが 24 を超えると 5 の倍数だけ書く。 */
-  function bars(el, {intervals, title, hot = [], probe = null}) {
+  function bars(el, {intervals, title, hot = [], probe = null, plain = false}) {
     const all = probe ? [...intervals, probe] : intervals;
     if (!all.length) return;
     const lo = Math.min(...all.map(p => p[0])), hi = Math.max(...all.map(p => Math.max(p[0] + 1, p[1]))), cols = Math.max(1, hi - lo);
@@ -220,7 +258,7 @@
       h("div", {class: `bar${cls}`, style: `grid-column: ${l - lo + 1} / span ${Math.max(1, r - l)}`}, label));
     el.append(block(title, h("div", {class: "bars"},
       h("div", {class: "axis", style: `--cols: ${cols}`, "aria-hidden": "true"}, Array.from({length: cols}, (_, i) => h("span", {}, tick(lo + i)))),
-      intervals.map((p, k) => row(p, hot.includes(k) ? " now" : "", `[${p[0]}, ${p[1]})`)),
+      intervals.map((p, k) => row(p, hot.includes(k) ? " now" : plain ? " plain" : "", `[${p[0]}, ${p[1]})`)),
       probe && row(probe, " probe", `調べる [${probe[0]}, ${probe[1]})`))));
   }
 
@@ -228,8 +266,9 @@
    *  points[k] = {x, y, label, sub?, state?}（同じ位置の点は 1 つにまとめる）。
    *  rects[k] = {l, d, r, u, label?, state?, closed?}：半開区間 [l, r) × [d, u)。辺を目盛りの少し手前に引くので、右と上の辺の上の点は外に見える。
    *    辺が null ならその向きの端まで、closed なら r と u の目盛りも含む（x ≤ r・y ≤ u）。
-   *  lines[k] = {x} か {y}（と label）。state は now・changed・dashed。 */
-  function plane(el, {points = [], rects = [], lines = [], title, empty = "点がありません。"}) {
+   *  lines[k] = {x} か {y}（と label）。segments[k] = {x1, y1, x2, y2, state?}：2 点を結ぶ線分（state は now・mark・dashed）。
+   *  state は now・changed・dashed。 */
+  function plane(el, {points = [], rects = [], lines = [], segments = [], title, empty = "点がありません。"}) {
     const finite = v => typeof v === "number" && Number.isFinite(v);
     const axis = values => {
       const list = [...new Set(values.filter(finite))].sort((a, b) => a - b);
@@ -239,8 +278,8 @@
       const ticks = linear ? Array.from({length: hi - lo + 1}, (_, i) => lo + i) : list;
       return {ticks, linear, pos: v => (linear ? v - lo : list.indexOf(v))};
     };
-    const X = axis([...points.map(p => p.x), ...rects.flatMap(q => [q.l, q.r]), ...lines.map(q => q.x)]);
-    const Y = axis([...points.map(p => p.y), ...rects.flatMap(q => [q.d, q.u]), ...lines.map(q => q.y)]);
+    const X = axis([...points.map(p => p.x), ...rects.flatMap(q => [q.l, q.r]), ...lines.map(q => q.x), ...segments.flatMap(q => [q.x1, q.x2])]);
+    const Y = axis([...points.map(p => p.y), ...rects.flatMap(q => [q.d, q.u]), ...lines.map(q => q.y), ...segments.flatMap(q => [q.y1, q.y2])]);
     if (!points.length && !rects.length) { el.append(block(title, h("p", {class: "figure-empty"}, empty))); return; }
     const unit = 38, left = 44, top = 22, w = X.ticks.length * unit, hgt = Y.ticks.length * unit;
     const px = i => left + (i + 0.5) * unit, py = i => top + hgt - (i + 0.5) * unit;
@@ -272,6 +311,12 @@
         if (q.label) box.append(svg("text", {class: "cut-label", x: left + w + 8, y: y + 4}, q.label));
       }
     }
+    // 線分は太いもの（mark・now）を後に描いて上に出す
+    const segRank = {dashed: 0, "": 1, mark: 2, now: 3};
+    segments.map((q, k) => k).sort((a, b) => (segRank[segments[a].state || ""] ?? 1) - (segRank[segments[b].state || ""] ?? 1) || a - b).forEach(k => {
+      const q = segments[k];
+      box.append(svg("line", {class: `seg ${q.state || ""}`.trim(), x1: px(X.pos(q.x1)), y1: py(Y.pos(q.y1)), x2: px(X.pos(q.x2)), y2: py(Y.pos(q.y2))}));
+    });
     const groups = new Map();
     for (const p of points) {
       const key = `${p.x},${p.y}`, g = groups.get(key) || {x: p.x, y: p.y, labels: [], subs: [], states: []};

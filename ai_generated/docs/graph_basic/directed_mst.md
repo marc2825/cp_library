@@ -5,7 +5,7 @@ documentation_of: //graph_basic/directed_mst.hpp
 
 # Directed MST（Chu–Liu/Edmonds）
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#directed_mst) / [実装](../../graph_basic/directed_mst.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#directed_mst) / [実装](../../graph_basic/directed_mst.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 各頂点の最小入辺を選び、できた有向閉路を縮約します。縮約段の対応を保存し、指定根から全頂点へ届く最小費用の有向木を元の辺IDへ戻します。
 

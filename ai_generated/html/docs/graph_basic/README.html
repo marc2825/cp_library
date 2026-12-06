@@ -34,7 +34,7 @@
 <td>静的隣接リスト・辺ID・逆向きarc</td>
 <td><a href="csr_graph.html">CSR Graph</a></td>
 <td><a href="../../../graph/csr_graph.hpp">csr_graph.hpp</a></td>
-<td><a href="../../../visualizations/foundation_structures/index.html#csr_graph">辺の配置</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#csr_graph">辺の配置</a></td>
 </tr>
 <tr>
 <td>最小の辺数</td>
@@ -135,11 +135,12 @@ python3 verify/run_graph_basic.py --sanitize
 python3 verify/run_graph_tree.py --stress
 python3 verify/run_graph_tree.py --sanitize --stress
 node verify/visualizations/graph_basic_model_test.js
+node verify/visualizations/graph_basic_variants_model_test.js
 node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/tree と混在 include、逆順 include、複数翻訳単位で検証します。4 使用例と、10 ジャッジ形式・250 ケースを独立した Python 解で確認します。</p>
 <p>600 グラフでは辺数を制限した歩道 DP、負閉路からの伝播、復元経路の全辺と重み、再帰 DFS、順列による DAG 判定、全辺部分集合による最小全域森を照合します。20 万頂点の鎖、20 万孤立点を含む 1 辺の負閉路、多重辺・自己ループ・負辺・空グラフも含みます。debug/release 両方、ASan/UBSan で検査します。</p>
-<p>既存グラフ・木の検証でも 1,920 ランダムケース、旧 API、LowLink、LCA/HLD 等、20 万頂点の鎖を確認します。図解のモデルも独立オラクルと比較し、ブラウザでは全 11 モードと入力変更・再生・スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
+<p>既存グラフ・木の検証でも 1,920 ランダムケース、旧 API、LowLink、LCA/HLD 等、20 万頂点の鎖を確認します。図解は <a href="../../../visualizations/graph_basic/index.html">グラフの探索・最短路・全域木</a> の 1 ページに 36 件をまとめています。図解のモデルは作業中に C++ で出した値（126 件）・独立オラクルと比較し、ブラウザでは 36 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">解説一覧</a></p>
 <h2 id="a項目の補完">A項目の補完 <a class="heading-anchor" href="#a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
@@ -156,55 +157,55 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 <td>Radix Heap Dijkstra</td>
 <td><a href="../../../graph_basic/radix_heap_dijkstra.hpp">hpp</a></td>
 <td><a href="radix_heap_dijkstra.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#radix_heap_dijkstra">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#radix_heap_dijkstra">操作</a></td>
 </tr>
 <tr>
 <td>Dial's Algorithm</td>
 <td><a href="../../../graph_basic/dial_shortest_path.hpp">hpp</a></td>
 <td><a href="dial_shortest_path.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#dial_shortest_path">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#dial_shortest_path">操作</a></td>
 </tr>
 <tr>
 <td>DAG最短路</td>
 <td><a href="../../../graph_basic/dag_shortest_path.hpp">hpp</a></td>
 <td><a href="dag_shortest_path.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#dag_shortest_path">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#dag_shortest_path">操作</a></td>
 </tr>
 <tr>
 <td>Johnson's Algorithm</td>
 <td><a href="../../../graph_basic/johnson.hpp">hpp</a></td>
 <td><a href="johnson.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#johnson">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#johnson">操作</a></td>
 </tr>
 <tr>
 <td>重み付き経路の結果型</td>
 <td><a href="../../../graph_basic/weighted_path.hpp">hpp</a></td>
 <td><a href="weighted_path.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#k_shortest_paths">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#k_shortest_paths">操作</a></td>
 </tr>
 <tr>
 <td>K-th Shortest Path</td>
 <td><a href="../../../graph_basic/k_shortest_paths.hpp">hpp</a></td>
 <td><a href="k_shortest_paths.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#k_shortest_paths">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#k_shortest_paths">操作</a></td>
 </tr>
 <tr>
 <td>K-th Shortest Walk</td>
 <td><a href="../../../graph_basic/k_shortest_walks.hpp">hpp</a></td>
 <td><a href="k_shortest_walks.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#k_shortest_walks">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#k_shortest_walks">操作</a></td>
 </tr>
 <tr>
 <td>補グラフBFS</td>
 <td><a href="../../../graph_basic/complement_bfs.hpp">hpp</a></td>
 <td><a href="complement_bfs.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#complement_bfs">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#complement_bfs">操作</a></td>
 </tr>
 <tr>
 <td>Functional Graph</td>
 <td><a href="../../../graph_basic/functional_graph.hpp">hpp</a></td>
 <td><a href="functional_graph.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#functional_graph">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#functional_graph">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -223,32 +224,32 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 <tr>
 <td><a href="../../../graph_basic/directed_mst.hpp">directed_mst.hpp</a></td>
 <td><a href="directed_mst.html">Directed MST（Chu–Liu/Edmonds）</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#directed_mst">図解</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#directed_mst">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/manhattan_mst.hpp">manhattan_mst.hpp</a></td>
 <td><a href="manhattan_mst.html">Manhattan MST</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#manhattan_mst">図解</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#manhattan_mst">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/shortest_directed_cycle.hpp">shortest_directed_cycle.hpp</a></td>
 <td><a href="shortest_directed_cycle.html">最短有向閉路</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#shortest_directed_cycle">図解</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#shortest_directed_cycle">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/shortest_undirected_cycle.hpp">shortest_undirected_cycle.hpp</a></td>
 <td><a href="shortest_undirected_cycle.html">最短無向閉路</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#shortest_undirected_cycle">図解</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#shortest_undirected_cycle">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/mst_sensitivity.hpp">mst_sensitivity.hpp</a></td>
 <td><a href="mst_sensitivity.html">最小全域木の感度解析</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#mst_sensitivity">図解</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#mst_sensitivity">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/second_best_mst.hpp">second_best_mst.hpp</a></td>
 <td><a href="second_best_mst.html">全域木の第二最小コスト</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#second_best_mst">図解</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#second_best_mst">図解</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -266,32 +267,32 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 <tr>
 <td><a href="../../../graph_basic/segment_tree_graph.hpp">segment_tree_graph.hpp</a></td>
 <td><a href="segment_tree_graph.html">区間辺グラフ</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#segment_tree_graph">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#segment_tree_graph">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/minimum_mean_cycle.hpp">minimum_mean_cycle.hpp</a></td>
 <td><a href="minimum_mean_cycle.html">最小平均閉路 / Karp</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#minimum_mean_cycle">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#minimum_mean_cycle">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/boruvka.hpp">boruvka.hpp</a></td>
 <td><a href="boruvka.html">Borůvka・暗黙MST・XOR-MST</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#boruvka">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#boruvka">操作</a>・<a href="../../../visualizations/graph_basic/index.html#xor_minimum_spanning_tree">XOR-MST</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/incremental_msf.hpp">incremental_msf.hpp</a></td>
 <td><a href="incremental_msf.html">Incremental Minimum Spanning Forest</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#incremental_msf">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#incremental_msf">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/difference_constraints.hpp">difference_constraints.hpp</a></td>
 <td><a href="difference_constraints.html">差分制約</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#difference_constraints">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#difference_constraints">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/negative_cycle.hpp">negative_cycle.hpp</a></td>
 <td><a href="negative_cycle.html">負閉路の抽出</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#negative_cycle">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#negative_cycle">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -309,17 +310,17 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 <tr>
 <td><a href="../../../graph_basic/few_weight_shortest_path.hpp">few_weight_shortest_path.hpp</a></td>
 <td><a href="few_weight_shortest_path.html">少種類重みの最短路</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#few_weight_shortest_path">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#few_weight_shortest_path">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/shortest_nonzero_path.hpp">shortest_nonzero_path.hpp</a></td>
 <td><a href="shortest_nonzero_path.html">Shortest Nonzero Path</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#shortest_nonzero_path">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#shortest_nonzero_path">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_basic/minimum_diameter_spanning_tree.hpp">minimum_diameter_spanning_tree.hpp</a></td>
 <td><a href="minimum_diameter_spanning_tree.html">Minimum Diameter Spanning Tree</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#minimum_diameter_spanning_tree">操作</a></td>
+<td><a href="../../../visualizations/graph_basic/index.html#minimum_diameter_spanning_tree">操作</a></td>
 </tr>
 </tbody>
 </table></div>
