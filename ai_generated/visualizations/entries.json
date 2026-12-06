@@ -4608,7 +4608,7 @@
    "page": "fps",
    "mode": "fractional_linear_transform",
    "title": "一次分数変換 fps_fractional_linear_transform（f(x/(1 − cx))）",
-   "summary": "[x^k](x/(1 − cx))^j の表を 1 行ずつ更新しながら、f(x/(1 − cx)) の係数を割り算なしで求めます。",
+   "summary": "(x/(1 − cx))^j の x^k の係数の表を 1 行ずつ更新しながら、f(x/(1 − cx)) の係数を割り算なしで求めます。",
    "source": "fps/fractional_linear_transform.hpp",
    "doc": "docs/fps/fractional_linear_transform.md"
   },
