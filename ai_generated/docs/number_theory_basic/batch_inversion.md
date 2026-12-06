@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/batch_inversion.hpp
 
 # Batch Inversion
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#batch_inversion)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#batch_inversion)
 
 ## API・条件
 

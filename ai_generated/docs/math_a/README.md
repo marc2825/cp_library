@@ -52,4 +52,4 @@ node verify/visualizations/math_a_browser_test.mjs --browser /path/to/chromium
 
 既存の `run_dp_optimization.py`、`run_number_theory_basic.py`、`run_number_theory_convolution.py`、`run_combinatorics.py`、`run_advanced.py` を回帰検証します。オンラインACは未確認です。サニタイザとChromiumには環境のptrace/socket制限の外での実行が必要になる場合があります。
 
-図解は小入力の説明用モデルで、φ/μはSPFの教材用構築、Pólyaは輪の回転/反転を例にします。DP の 6 項目（分割統治DP・Knuth・CHT・Li Chao DP・Slope Trick・Aliens）の図解は[動的計画法・DP最適化のページ](../../visualizations/dp_optimization/index.html)へ移し、C++ と同じ手順で動かしています。C++と図解それぞれを独立した素朴解で検証し、[モデルとの差](../../visualizations/math_a/README.md)を明記しています。
+図解は小入力の説明用モデルで、Pólyaは輪の回転/反転を例にします。DP の 6 項目（分割統治DP・Knuth・CHT・Li Chao DP・Slope Trick・Aliens）の図解は[動的計画法・DP最適化のページ](../../visualizations/dp_optimization/index.html)へ、数論の 6 項目（φ・μ・CRT・Garner・Floor Sum・原始根）の図解は[基本数論のページ](../../visualizations/number_theory_basic/index.html)へ移し、C++ と同じ手順で動かしています。C++と図解それぞれを独立した素朴解で検証し、[モデルとの差](../../visualizations/math_a/README.md)を明記しています。

@@ -71,7 +71,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="../../../visualizations/number_theory_basic/index.html">操作できる図解：8モード</a> / <a href="../../../examples/number_theory_basic/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
+<p><a href="../../../visualizations/number_theory_basic/index.html">操作できる図解：34モード</a> / <a href="../../../examples/number_theory_basic/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
 <p>篩とSPFの上限は両端を含む <code>[0,N]</code> です。分解・約数列挙の0以下は例外で拒否します。1の素因数分解は空、約数は <code>{1}</code> です。GCDと拡張Euclidは <code>LLONG_MIN</code> の大きさも返すためGCDを符号なし型にします。GCD・拡張Euclidは <code>long long</code> 引数で、<code>LLONG_MAX</code> を超える符号なし入力は受け取りません。</p>
 <p>mod_pow・mod_multiply・mod_inverse・crt・linear_congruence・discrete_log は <code>long long</code> の正の法全域を受け取ります（discrete_log は √m の予算あり）。floor_sum（m&lt;2^32）、Lucas（int の素数・O(p) の表）、uint64 の法を取る API などは各ページの条件を確認してください。一般の大きな法の乗算には最大約63回の加算が必要ですが、法が2^32以下なら積を直接計算できます。試し割り・約数列挙はO(√n)なので、大きい素数が入力される用途では計算量を先に確認してください。</p>
 <p>旧 <code>number_theory/</code> の関数・ファイルは保持しています。新APIは名前空間、上限・例外条件、符号・戻り値を明示しており、旧関数の別名ではありません。旧Eratosthenesの0・1入力や、旧分解の0入力の動作を引き継ぐものではありません。</p>
@@ -92,7 +92,7 @@ node verify/visualizations/number_theory_basic_browser_test.mjs --browser /path/
 <li><a href="floor_sum.html">Floor Sum</a> — 負の係数にも対応し、一次式を割って床を取った総和を求めます。</li>
 <li><a href="primitive_root.html">Primitive Root</a> — 素数を法とした乗法群の最小の正の原始根を求めます。</li>
 </ul>
-<p><a href="../math_a/README.html">追加分の契約・検証範囲</a> / <a href="../../../visualizations/math_a/index.html">18モードの図解</a>。追加分は <code>python3 verify/run_math_a.py</code> / <code>--sanitize</code> で検証します。既存APIとカテゴリ検証は保持します。</p>
+<p><a href="../math_a/README.html">追加分の契約・検証範囲</a> / <a href="../../../visualizations/number_theory_basic/index.html">基本数論の図解</a>。追加分は <code>python3 verify/run_math_a.py</code> / <code>--sanitize</code> で検証します。既存APIとカテゴリ検証は保持します。</p>
 <h2 id="離散対数根素数計数">離散対数・根・素数計数 <a class="heading-anchor" href="#離散対数根素数計数" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../b_12_15/README.html">30項目の対応範囲・比較検証</a> / <a href="../b_12_15/references.html">一次資料と設計判断</a>。<code>make verify-b-12-15</code>でまとめて検証します。</p>
 <div class="table-wrap"><table>
@@ -107,47 +107,47 @@ node verify/visualizations/number_theory_basic_browser_test.mjs --browser /path/
 <tr>
 <td><a href="../../../number_theory_basic/discrete_log.hpp">discrete_log.hpp</a></td>
 <td><a href="discrete_log.html">Discrete Log（BSGS）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#discrete_log">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#discrete_log">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../number_theory_basic/mod_sqrt.hpp">mod_sqrt.hpp</a></td>
 <td><a href="mod_sqrt.html">mod平方根（Tonelli–Shanks）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#mod_sqrt">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#mod_sqrt">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../number_theory_basic/integer_kth_root.hpp">integer_kth_root.hpp</a></td>
 <td><a href="integer_kth_root.html">整数k乗根（数論入口）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#integer_kth_root">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#integer_kth_root">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../number_theory_basic/mod_tetration.hpp">mod_tetration.hpp</a></td>
 <td><a href="mod_tetration.html">modテトレーション</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#mod_tetration">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#mod_tetration">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../number_theory_basic/quotient_enumeration.hpp">quotient_enumeration.hpp</a></td>
 <td><a href="quotient_enumeration.html">商列挙（数論入口）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#quotient_enumeration">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#quotient_enumeration">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../number_theory_basic/linear_congruence.hpp">linear_congruence.hpp</a></td>
 <td><a href="linear_congruence.html">線形合同方程式</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#linear_congruence">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#linear_congruence">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../number_theory_basic/lucas.hpp">lucas.hpp</a></td>
 <td><a href="lucas.html">Lucasの定理</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#lucas">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#lucas">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../number_theory_basic/prime_count.hpp">prime_count.hpp</a></td>
 <td><a href="prime_count.html">素数カウント（共通入口）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#prime_count">図解</a></td>
+<td><a href="../../../visualizations/number_theory_basic/index.html#prime_count">図解</a></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="区間篩任意精度の数論">区間篩・任意精度の数論 <a class="heading-anchor" href="#区間篩任意精度の数論" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../number_theory_extensions/README.html">N全19項目の条件・検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html">19モードの図解</a>。<code>make verify-number-theory-extensions</code>。</p>
+<p><a href="../number_theory_extensions/README.html">N全19項目の条件・検証</a> / <a href="../../../visualizations/number_theory_basic/index.html">基本数論の図解</a>。<code>make verify-number-theory-extensions</code>。</p>
 <ul>
 <li><a href="segmented_sieve.html">区間篩</a>（N-01）</li>
 <li><a href="multiplicative_order.html">乗法位数・Carmichael関数</a>（N-02）</li>

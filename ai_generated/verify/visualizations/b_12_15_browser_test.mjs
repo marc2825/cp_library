@@ -55,9 +55,9 @@ try{
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
   assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
   assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
-  await evaluate("document.getElementById('mode').value='mod_sqrt';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='mod平方根（Tonelli–Shanks）'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({a:4,prime:7})");await click('run');assert.equal(JSON.parse(await evaluate("document.getElementById('result').textContent")),2);
-  await evaluate("document.getElementById('input').value=JSON.stringify({a:4,prime:15})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
+  await evaluate("document.getElementById('mode').value='mertens';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Mertens Function'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:10,precompute:3})");await click('run');assert.equal(JSON.parse(await evaluate("document.getElementById('result').textContent")),-1);
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:-1,precompute:3})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
   assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, mode switch, kept options, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}

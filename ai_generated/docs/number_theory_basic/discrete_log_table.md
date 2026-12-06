@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/discrete_log_table.hpp
 
 # 再利用可能な離散対数表
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#discrete_log_table)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#discrete_log_table)
 
 ## API・条件
 

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_basic/pell_equation.hpp"><code>number_theory_basic/pell_equation.hpp</code></a></p><h1 id="pell方程式">Pell方程式</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#pell_equation">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_basic/index.html#pell_equation">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>pell_fundamental(uint64 D,sign=1,max_iterations=1000000)</code> はx²−Dy²=signの最小正整数解 <code>optional&lt;PellSolution&gt;{x,y}</code>。Dは正の非平方数、signは±1。−1側が解なしならnullopt、探索予算超過はlength_error。解はBigInt。<code>pell_solution_power(D,solution,uint64 exponent)</code> は(x+y√D)^exponent、指数0は(1,0)。normが±1でない入力はinvalid_argument。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

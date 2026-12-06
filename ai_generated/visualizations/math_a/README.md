@@ -1,8 +1,10 @@
 # 3.12〜3.15 A項目の図解
 
-[index.html](index.html)をブラウザで開きます。外部通信・追加パッケージは不要です。18モードでJSON入力を変更し、最初/戻る/次へ/再生/最後を操作できます。
+[index.html](index.html)をブラウザで開きます。外部通信・追加パッケージは不要です。6モード（Stirling・Bell・分割数・Montmort・Burnside・Pólya）でJSON入力を変更し、最初/戻る/次へ/再生/最後を操作できます。
 
 > 動的計画法・DP最適化の 6 件（[divide_conquer_dp](../dp_optimization/index.html#divide_conquer_dp)・[knuth_optimization](../dp_optimization/index.html#knuth_optimization)・[convex_hull_trick_dp](../dp_optimization/index.html#convex_hull_trick_dp)・[li_chao_dp](../dp_optimization/index.html#li_chao_dp)・[slope_trick](../dp_optimization/index.html#slope_trick)・[aliens_trick](../dp_optimization/index.html#aliens_trick)）は、新しい UI の[動的計画法・DP最適化の図解](../dp_optimization/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> 基本数論の 6 件（[euler_phi](../number_theory_basic/index.html#euler_phi)・[mobius](../number_theory_basic/index.html#mobius)・[crt](../number_theory_basic/index.html#crt)・[garner](../number_theory_basic/index.html#garner)・[floor_sum](../number_theory_basic/index.html#floor_sum)・[primitive_root](../number_theory_basic/index.html#primitive_root)）は、新しい UI の[基本数論の図解](../number_theory_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 [実装・使用例](../../docs/math_a/README.md) / [一次資料](../../docs/math_a/references.md) / [共通一覧](../index.html)
 

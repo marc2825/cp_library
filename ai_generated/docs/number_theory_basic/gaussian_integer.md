@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/gaussian_integer.hpp
 
 # Gaussian Integer
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#gaussian_integer)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#gaussian_integer)
 
 ## API・条件
 

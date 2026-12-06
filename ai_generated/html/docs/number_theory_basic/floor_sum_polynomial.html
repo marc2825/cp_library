@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_basic/floor_sum_polynomial.hpp"><code>number_theory_basic/floor_sum_polynomial.hpp</code></a></p><h1 id="多項式floor-sum万能euclid">多項式Floor Sum・万能Euclid</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#floor_sum_polynomial">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_basic/index.html#floor_sum_polynomial">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>floor_sum_moments(n,m,a,b,D,max_degree=12)</code> は <code>[p][q]=Σ_{0≤i&lt;n} i^p floor((a*i+b)/m)^q</code>、p+q≤DのBigInt表を返します。範囲外のセルは0。0^0=1。n≥0,m&gt;0、a,bは符号付きBigInt。次数予算超過およびD&gt;64はlength_error。<code>floor_sum_big(n,m,a,b)</code> は通常和の任意精度版です。<code>floor_word_product(n,m,a,b,U,R,e,op)</code> は非負a,bと任意モノイドを受け、<code>U^floor(b/m) R</code> に続き i=1..n−1 の <code>U^(floor((ai+b)/m)−floor((a(i−1)+b)/m)) R</code> を連結します。n=0はe。非可換可、逆元不要、opは左から右です。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

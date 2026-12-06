@@ -1,8 +1,12 @@
 (function () {
   'use strict';
   const model=window.NumberTheoryExtensionsModel,$=id=>document.getElementById(id);
+  // 分野ごとの新しいページへ移したモードは選択肢から外し、古い URL は移した先へ転送する（../assets/moved.js）
+  const moved=window.MovedVisualizations;
+  if(moved.redirect('number_theory_extensions'))return;
+  const keptModes=model.modes.filter(mode=>moved.kept('number_theory_extensions',mode.id));
   let state=null,index=0,timer=null;
-  for(const mode of model.modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
+  for(const mode of keptModes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}
   function render(){
     if(!state)return;
@@ -56,6 +60,6 @@
     if(index===state.steps.length-1)index=0;render();$('play').textContent='停止';
     timer=setInterval(()=>{index=Math.min(index+1,state.steps.length-1);render();if(index===state.steps.length-1)stop();},650);
   });
-  function fromHash(){const id=location.hash.slice(1);$('mode').value=model.modes.some(x=>x.id===id)?id:model.modes[0].id;select();}
+  function fromHash(){if(moved.redirect('number_theory_extensions'))return;const id=location.hash.slice(1);$('mode').value=keptModes.some(x=>x.id===id)?id:keptModes[0].id;select();}
   window.addEventListener('hashchange',fromHash);fromHash();
 })();

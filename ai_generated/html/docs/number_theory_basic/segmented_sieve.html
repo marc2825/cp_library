@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_basic/segmented_sieve.hpp"><code>number_theory_basic/segmented_sieve.hpp</code></a></p><h1 id="区間篩">区間篩</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#segmented_sieve">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_basic/index.html#segmented_sieve">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SegmentedSieve(left,right,max_width=1000000,max_root=5000000)</code> はuint64の半開区間を保持します。<code>primes()</code> は昇順素数列、<code>factorization(x)</code> は昇順の <code>(prime,exponent)</code> 列をconst参照で返します。空区間可。0の分解はdomain_error、1は空、範囲外はout_of_range。右端UINT64_MAXは指定できますが、その値自身を区間に含めることはできません。幅と√(right−1)の予算超過はlength_error。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

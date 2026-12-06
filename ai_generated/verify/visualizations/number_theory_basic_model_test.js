@@ -14,7 +14,7 @@ function check(input,known){
  const {config:c,frames}=M.run(input);++batches;snapshots+=frames.length;assert.ok(frames.length>=2);const end=frames.at(-1);assert.equal(end.phase,'完了');
  if(['gcd','extended','inverse'].includes(c.mode)){
   const a=B(c.a),b=B(c.mode==='inverse'?c.modulus:c.b),g=known?.g??slowGcd(abs(a),abs(b));
-  for(const f of frames){assert.equal(a*B(f.x0)+b*B(f.y0),B(f.r0));assert.equal(a*B(f.x1)+b*B(f.y1),B(f.r1));assert.ok(B(f.r0)>=0n&&B(f.r1)>=0n);
+  for(const f of frames){assert.equal(a*B(f.x0)+b*B(f.y0),B(f.r0));if(f.x1!==null)assert.equal(a*B(f.x1)+b*B(f.y1),B(f.r1));else assert.equal(B(f.r1),0n);assert.ok(B(f.r0)>=0n&&B(f.r1)>=0n);
    for(const h of f.history){assert.equal(B(h.dividend),B(h.divisor)*B(h.q)+B(h.remainder));assert.ok(B(h.remainder)>=0n&&B(h.remainder)<B(h.divisor));}}
   assert.equal(B(end.r0),g);assert.equal(end.r1,'0');
   if(c.mode==='inverse'){
@@ -62,13 +62,13 @@ function check(input,known){
 for(const mode of ['gcd','extended'])for(let a=-20;a<=20;++a)for(let b=-20;b<=20;++b)check({mode,a,b});
 for(let a=-20;a<=20;++a)for(let m=1;m<=25;++m)check({mode:'inverse',a,modulus:m});
 for(let a=-7;a<=7;++a)for(let e=0;e<=15;++e)for(let m=1;m<=12;++m)check({mode:'pow',a,exponent:e,modulus:m});
-for(let n=0;n<=80;++n){check({mode:'sieve',limit:n});for(const query of new Set([0,n,Math.floor(n/2),Math.min(1,n)]))check({mode:'spf',limit:n,query});}
+for(let n=0;n<=100;++n){check({mode:'sieve',limit:n});for(const query of new Set([0,n,Math.floor(n/2),Math.min(1,n)]))check({mode:'spf',limit:n,query});}
 for(let n=1;n<=400;++n){check({mode:'factor',n});check({mode:'divisors',n});}
 for(const mode of M.MODES)for(const kind of ['basic','zero','negative','non-coprime','prime'])check(M.scenario(mode,kind));
 const MIN=-(1n<<63n),MAX=(1n<<63n)-1n;
 for(const mode of ['gcd','extended'])for(const [a,b,g]of [[MIN,MAX,1n],[MIN,MIN,-MIN],[MIN,0n,-MIN],[0n,MIN,-MIN],[MAX,2n,1n]])check({mode,a:String(a),b:String(b)},{g});
 check(M.scenario('inverse','boundary'),{g:1n,inverse:String(MAX-1n)});check(M.scenario('pow','boundary'),{power:MAX-1n});
 for(const mode of ['sieve','spf','factor','divisors'])check(M.scenario(mode,'boundary'));
-for(const input of [{mode:'pow',a:1,exponent:-1,modulus:5},{mode:'inverse',a:1,modulus:0},{mode:'gcd',a:'',b:1},{mode:'gcd',a:'9223372036854775808',b:1},{mode:'gcd',a:Number(MAX),b:1},{mode:'sieve',limit:81},{mode:'spf',limit:5,query:6},{mode:'factor',n:0},{mode:'divisors',n:10001},{mode:'?' }])assert.throws(()=>M.run(input));
+for(const input of [{mode:'pow',a:1,exponent:-1,modulus:5},{mode:'inverse',a:1,modulus:0},{mode:'gcd',a:'',b:1},{mode:'gcd',a:'9223372036854775808',b:1},{mode:'gcd',a:Number(MAX),b:1},{mode:'sieve',limit:101},{mode:'spf',limit:5,query:6},{mode:'factor',n:0},{mode:'divisors',n:10001},{mode:'?' }])assert.throws(()=>M.run(input));
 for(const mode of M.MODES){const batch=check(M.defaults(mode)),again=M.run(M.defaults(mode)),end=JSON.stringify(batch.frames.at(-1));batch.frames[0].description='mutated';for(const key of ['table','history','bits','factors','small'])if(Array.isArray(batch.frames[0][key]))batch.frames[0][key].push('mutated');assert.equal(JSON.stringify(batch.frames.at(-1)),end);assert.deepEqual(again,M.run(M.defaults(mode)));}
 console.log(`number theory models: ${batches} batches / ${snapshots} snapshots; independent divisors/primes/factors, modular cycles, Bezout identities, SPF uniqueness, 64-bit boundaries and snapshot independence passed`);
