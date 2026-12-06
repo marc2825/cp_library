@@ -538,6 +538,7 @@
     emit("入力", `f はラベルつきの成分の EGF を x^k の係数（数/k!）で持ったものです。${meaning}。成分は空でない（f[0] = 0）必要があります。`, {n},
       [poly("f", f.map(x => nm(x, F))), modVars(F)]);
     if (f.length && nm(f[0], F)) thrown("domain_error", "f[0] ≠ 0（空の成分がある）ので構成できません");
+    checkPrecision(n, F);  // C++ も f[0] の次に精度を確かめてから、先頭 n 項を取り出す
     let r;
     if (op === "set") r = fpsExp(f, n, F);
     else {
@@ -564,10 +565,10 @@
     emit("入力", "a[t] = Σ c[j]·a[t − 1 − j] の a[start], …, a[start + count − 1] を、Kitamasa で 1 回だけ跳んでから有理式の展開で並べて求めます。", {start: S(start), count},
       [poly("initial", initial.map(x => nm(x, F))), poly("c", c0.map(x => nm(x, F))), modVars(F)]);
     if (!initial.length || initial.length !== c0.length) thrown("invalid_argument", "initial と coefficients は同じ長さで空でない必要があります");
-    if (count && BigInt(count - 1) > U64_MAX - start) thrown("length_error", "start + count − 1 が uint64 を超えます");
+    if (!count) { emit("count = 0", "空の列を返します（容量の検査より先）。", {}, [poly("a[start..start+count)", [])]); return ok("", {values: "（空）"}, steps); }
+    if (BigInt(count - 1) > U64_MAX - start) thrown("length_error", "start + count − 1 が uint64 を超えます");
     const d = c0.length;
     checkPrecision(Math.max(count, d + 1), F, "max(count, d + 1)");
-    if (!count) { emit("count = 0", "空の列を返します。", {}, [poly("a[start..start+count)", [])]); return ok("", {values: "（空）"}, steps); }
     const c = c0.map(x => nm(x, F));
     let weights = kitamasaCoefficients(c, start, F, emit);
     const pre = [], rows = [];

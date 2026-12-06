@@ -11,9 +11,9 @@ documentation_of: //linear_recurrence/coefficient_extraction.hpp
 
 ## API・使用条件
 
-`generating_function_coefficients<Mod,Root>(P,Q,n)`→P/Qの低次n項。`product_coefficient<Mod,Root>(factors,degree)`→積の指定係数。
+`generating_function_coefficients<Mod,Root>(P,Q,n)` → P/Q の先頭 n 項。`product_coefficient<Mod,Root>(factors,degree)` → 多項式の積の [x^degree]。
 
-Q[0]≠0、n≤L、degree<L。prefixのn=0は分母条件を検査せず空。積の空因子列は1、空多項式を含む積は0。各段で不要な高次を切り、積木状に乗算。遠い有理係数には既存Bostan–Moriを使います。
+generating_function_coefficients は n > fps_max_size なら `length_error`、n = 0 なら空（Q は確かめません）、Q が空か Q[0] ≡ 0 なら `domain_error`。product_coefficient は degree ≥ fps_max_size なら `length_error`。空の因子列は 1 とみなし（degree = 0 なら 1、それ以外は 0）、空の多項式を含む積は 0 です。各段で degree + 1 項より上を切りながら 2 つずつ掛け合わせます。遠い係数は [bostan_mori](bostan_mori.md) を使います。
 
 ## usage
 
@@ -43,4 +43,4 @@ int main() {
 
 多項式の積による数え上げ、有理母関数の初期項生成。
 
-直接積、逆数の係数漸化式と比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+直接積、逆数の係数漸化式と比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。`python3 verify/run_linear_recurrence.py`でも、[素朴な別実装との乱択比較](../../verify/linear_recurrence/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。

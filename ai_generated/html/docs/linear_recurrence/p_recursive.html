@@ -22,8 +22,8 @@
 <p>多項式係数を持つ既知の線形漸化式からprefixを逐次生成します。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#p_recursive">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>p_recursive_prefix&lt;Mod&gt;(initial,p,count)</code>。<code>Σ_(j=0..r) p[j](t)*a[t+j]=0</code>。p[j]は昇冪係数、r≥1、initialはr項。</p>
-<p>各ステップで<code>p[r](t)</code>が非零で必要。零になればdomain_error（非一意や矛盾を自動で判定しません）。countが初期項数未満なら切り詰め。未知漸化式の推定や巨大N項の高速計算は扱いません。</p>
+<p><code>p_recursive_prefix&lt;Mod&gt;(initial,p,count)</code> → 先頭 count 項。式は <code>Σ_(j=0..r) p[j](t)·a[t+j] = 0</code>、p[j] は昇冪の係数、r = p.size() − 1 ≥ 1、initial は r 項です。</p>
+<p>Mod は 2〜2×10^9 の素数（static_assert）。p.size() &lt; 2 か initial.size() ≠ p.size() − 1 なら <code>invalid_argument</code>。t = 0, 1, … の各ステップで <code>p[r](t)</code> ≡ 0 になれば <code>domain_error</code> です（その先を割り出せません。非一意や矛盾は判定しません）。count が r 未満なら initial の先頭 count 項を返します。大きな添字は <a href="holonomic.html">holonomic_nth</a>、観測からの式の推定は <a href="holonomic.html">infer_holonomic</a> を使います。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;
@@ -42,7 +42,7 @@ int main() {
 <p>生成N項、各pの長さの和DとしてO(N(D+r+log Mod))時間、出力を含むO(N)追加領域。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p>階乗、Catalan数、超幾何型の係数漸化式。</p>
-<p>階乗と直接逐次計算、小さい法で先頭係数が消える条件を検証。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p>階乗と直接逐次計算、小さい法で先頭係数が消える条件を検証。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。<code>python3 verify/run_linear_recurrence.py</code>でも、<a href="../../../verify/linear_recurrence/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_recurrence/p_recursive.md">docs/linear_recurrence/p_recursive.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

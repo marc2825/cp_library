@@ -17,52 +17,150 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#母関数との対応">母関数との対応</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#316320-b項目">3.16〜3.20 B項目</a></li><li class="toc-h2"><a href="#q追加項目2026-10-26">Q追加項目（2026-10-26）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#一覧">一覧</a></li><li class="toc-h3"><a href="#定数係数の漸化式の第-n-項">定数係数の漸化式の第 N 項</a></li><li class="toc-h3"><a href="#観測からの推定">観測からの推定</a></li><li class="toc-h3"><a href="#多項式係数の漸化式">多項式係数の漸化式</a></li><li class="toc-h3"><a href="#母関数">母関数</a></li><li class="toc-h2"><a href="#共通仕様行列累乗kitamasaberlekampmasseybostanmori">共通仕様（行列累乗・Kitamasa・Berlekamp–Massey・Bostan–Mori）</a></li><li class="toc-h2"><a href="#母関数との対応">母関数との対応</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#bq-項目との対応">B・Q 項目との対応</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="318-線形漸化式母関数">3.18 線形漸化式・母関数</h1>
-<p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html">操作できる図解：14 件</a> / <a href="references.html">一次資料・設計判断</a></p>
-<p>A項目の行列累乗、Kitamasa、Berlekamp–Massey、Bostan–Moriを <code>linear_recurrence/</code> にまとめています。<a href="../../../linear_recurrence/all.hpp">all.hpp</a>が入口です。Bostan–Moriは<a href="../fps/README.html">3.17 FPS</a>の実装を再利用し、どちらの入口からも同じAPIを使えます。</p>
+<p>定数係数の線形漸化式の第 N 項（行列累乗・Kitamasa・Bostan–Mori・連続する項）、観測からの漸化式の推定（Berlekamp–Massey・合成数の法の Reeds–Sloane）、多項式係数の漸化式（P-recursive・Holonomic）、母関数の演算（有理母関数・係数抽出・多項式重みの等比和・EGF・SET/SEQ/CYC）を <code>linear_recurrence/</code> に 14 ページでまとめています。</p>
+<p>C++17・<code>namespace cp</code>。<a href="../../../linear_recurrence/all.hpp">all.hpp</a>でまとめて、個別ヘッダでも使えます。Bostan–Mori は <a href="../fps/README.html">3.17 FPS</a> の実装を共有し、どちらの入口からも同じ API を使えます。NTT を使う関数は 3.17 と同じ fps_max_size（NTT の容量の半分。法 998244353 では 2^22、法 97 では 16、法 17 では 8）を長さの上限にします。</p>
+<p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html">操作できる図解：14 件</a> / <a href="../../../examples/linear_recurrence/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
+<h2 id="一覧">一覧 <a class="heading-anchor" href="#一覧" aria-label="この見出しへのリンク">#</a></h2>
+<p>分け方は図解のメニューと同じです。d は漸化式の次数、M(n) は長さ n の NTT 多項式積の時間です。</p>
+<h3 id="定数係数の漸化式の第-n-項">定数係数の漸化式の第 N 項 <a class="heading-anchor" href="#定数係数の漸化式の第-n-項" aria-label="この見出しへのリンク">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>手法</th>
-<th>API・usage</th>
+<th>用途</th>
+<th>実装・説明</th>
 <th>時間</th>
-<th>条件</th>
-<th>図解</th>
+<th>条件・結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>行列累乗</td>
+<td>行列累乗・一般の状態遷移</td>
 <td><a href="matrix_recurrence.html">linear_recurrence_matrix / matrix_power_mod / matrix_power_apply</a></td>
-<td>O(d³ log(n+1)+d²)</td>
-<td>合成数法・法1も可、一般の状態遷移も可</td>
-<td><a href="../../../visualizations/linear_recurrence/index.html#matrix">行列と状態</a></td>
+<td>O(d³ log(n+1))</td>
+<td>法 1〜2×10^9（合成数・1 も可）</td>
 </tr>
 <tr>
-<td>Kitamasa</td>
+<td>X^n mod 特性多項式</td>
 <td><a href="kitamasa.html">kitamasa / kitamasa_coefficients</a></td>
-<td>O(d² log(n+1)+d)</td>
-<td>合成数法・法1も可</td>
-<td><a href="../../../visualizations/linear_recurrence/index.html#kitamasa">多項式の還元と初期項の重み</a></td>
+<td>O(d² log(n+1))</td>
+<td>法 1〜2×10^9（合成数・1 も可）</td>
 </tr>
 <tr>
-<td>Berlekamp–Massey</td>
-<td><a href="berlekamp_massey.html">berlekamp_massey / linear_recurrence_from_prefix</a></td>
-<td>O(S²+S log Mod)、延長費用は別</td>
-<td>素数法、有限観測の最短規則</td>
-<td><a href="../../../visualizations/linear_recurrence/index.html#berlekamp">不一致と次数の更新</a></td>
-</tr>
-<tr>
-<td>Bostan–Mori</td>
+<td>P/Q の遠い係数</td>
 <td><a href="bostan_mori.html">bostan_mori / linear_recurrence_nth</a></td>
-<td>O(M(d) log(n+1)+log Mod)</td>
-<td>NTT素数・原始根・作業容量</td>
-<td><a href="../../../visualizations/linear_recurrence/index.html#bostan">母関数と偶奇抽出</a></td>
+<td>O(M(d) log(n+1))</td>
+<td>NTT の素数。Q[0] ≠ 0</td>
+</tr>
+<tr>
+<td>a[start..start+count)</td>
+<td><a href="recurrence_slice.html">linear_recurrence_slice</a></td>
+<td>O(d² log(start+1) + M(d+count))</td>
+<td>max(count, d+1) ≤ fps_max_size。count = 0 は空</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="共通仕様">共通仕様 <a class="heading-anchor" href="#共通仕様" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="観測からの推定">観測からの推定 <a class="heading-anchor" href="#観測からの推定" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>時間</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最短の漸化式</td>
+<td><a href="berlekamp_massey.html">berlekamp_massey</a></td>
+<td>O(S² + S log Mod)</td>
+<td>素数の法。末尾 0 の係数も残す</td>
+</tr>
+<tr>
+<td>推定して第 N 項</td>
+<td><a href="infer_nth.html">linear_recurrence_from_prefix</a></td>
+<td>O(S² + d² log(n+1))</td>
+<td>素数の法。観測の範囲は観測そのもの</td>
+</tr>
+<tr>
+<td>合成数の法での最短の漸化式</td>
+<td><a href="reeds_sloane.html">reeds_sloane</a></td>
+<td>O(S²·Σe + √modulus)</td>
+<td>法は実行時の int 1〜2×10^9</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="多項式係数の漸化式">多項式係数の漸化式 <a class="heading-anchor" href="#多項式係数の漸化式" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>時間</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先頭 count 項</td>
+<td><a href="p_recursive.html">p_recursive_prefix</a></td>
+<td>O(count·(D + r + log Mod))</td>
+<td>素数の法。先頭の係数が 0 になると domain_error</td>
+</tr>
+<tr>
+<td>式の推定・大きな添字</td>
+<td><a href="holonomic.html">infer_holonomic / holonomic_nth</a></td>
+<td>掃き出し / O(r³·M(√(count·D))·log count)</td>
+<td>解がなければ nullopt。budget と容量を超えると length_error</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="母関数">母関数 <a class="heading-anchor" href="#母関数" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>時間</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P/Q の約分・和・積・係数</td>
+<td><a href="rational_generating_function.html">RationalGeneratingFunction</a></td>
+<td>約分は互除法</td>
+<td>Q[0] ≠ 0。分母の定数項を 1 にそろえる</td>
+</tr>
+<tr>
+<td>P/Q の先頭 n 項・積の 1 係数</td>
+<td><a href="coefficient_extraction.html">generating_function_coefficients / product_coefficient</a></td>
+<td>O(M(n))</td>
+<td>n ≤ fps_max_size、degree &lt; fps_max_size</td>
+</tr>
+<tr>
+<td>Σ P(k)·r^k</td>
+<td><a href="polynomial_geometric_sum.html">polynomial_geometric_sum</a></td>
+<td>O(d² + M(d) log(count+1))</td>
+<td>次数 + 3 ≤ fps_max_size。count は uint64</td>
+</tr>
+<tr>
+<td>指数型母関数の積・inv・log・exp</td>
+<td><a href="egf.html">egf_*</a></td>
+<td>O(M(n))</td>
+<td>inv・log・exp は定数項の条件</td>
+</tr>
+<tr>
+<td>SET・SEQ・CYC</td>
+<td><a href="combinatorial_composition.html">labelled_generating_function_compose</a></td>
+<td>O(M(n))</td>
+<td>f[0] = 0（空の成分なし）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="共通仕様行列累乗kitamasaberlekampmasseybostanmori">共通仕様（行列累乗・Kitamasa・Berlekamp–Massey・Bostan–Mori） <a class="heading-anchor" href="#共通仕様行列累乗kitamasaberlekampmasseybostanmori" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li>C++17、namespace cp、vector<int>、入力不変。既定法998244353。全入力を法で正規化し、係数の負数・INT_MIN/MAXを扱います。内部の乗算はlong longの範囲内、和はその都度剰余を取ります。</li>
 <li>既知の漸化式は <code>a[t]=Σ_(j=0..d−1)c[j]*a[t−1−j]</code> (t≥d)。initialはa[0]から昇順、c[0]は直前の項です。全手法で同じ順序です。既知の漸化式のinitialとcは同じ非空長が必要です。</li>
@@ -77,34 +175,25 @@
 A(x) = P(x)/Q(x)
 </code></pre>
 <p>同じ規則を状態遷移として扱うのが行列、X^n mod Fから初期項の重みを得るのがKitamasa、観測から最短の規則を求めるのがBM、P/Qから遠い係数を直接抽出するのがBostan–Moriです。BMから延長する補助APIはKitamasaを使うため、法1000000007でも使えます。</p>
-<h2 id="ローカル検証">ローカル検証 <a class="heading-anchor" href="#ローカル検証" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">python3 verify/run_linear_recurrence.py
 python3 verify/run_linear_recurrence.py --sanitize
 node verify/visualizations/linear_recurrence_model_test.js
 node verify/visualizations/linear_recurrence_variants_model_test.js
 node verify/visualizations/linear_recurrence_browser_test.mjs --browser /path/to/chromium
 </code></pre>
-<p><code>--compiler clang++</code>で切り替えられます。6ヘッダ・4使用例・5ジャッジ形式・320ケース、Python任意精度3,504クエリ。BMの9,233列を連立方程式で、600漸化式と160任意行列を逐次計算で比較します。各Kitamasa重みは初期値を単位ベクトルにした独立の数列で照合します。大きな次数、uint64最大値、法1・合成数・非NTT素数、空・遅い不一致・末尾0・整数極値を含みます。旧matrixヘッダと3.17 APIの互換性も確認します。オンラインACは未確認です。</p>
-<p><a href="../../../visualizations/linear_recurrence/index.html">図解</a>は 14 件です。上の 4 手法に、下の B 項目 6 件と Q 項目 4 件を加えています。どれも C++ と同じ値・同じ例外の条件で動きます。上の 4 手法は 3,446 入力・55,104 スナップショット・15 の拒否条件を素朴な計算と比べ（<code>linear_recurrence_model_test.js</code>）、14 件すべてを C++ の出力・ページの全例・素朴な別実装と比べます（<code>linear_recurrence_variants_model_test.js</code>）。図で省略していることは、図解の「図で省略していること」に書いています。</p>
-<p>一般の長方形Matrix、行列積・累乗、Gauss–Jordan・XOR基底は<a href="../linear_algebra/README.html">3.20 線形代数</a>を参照してください。3.18の既存APIはそのまま使用できます。</p>
-<h2 id="316320-b項目">3.16〜3.20 B項目 <a class="heading-anchor" href="#316320-b項目" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>--compiler clang++</code>で切り替えられます。<code>run_linear_recurrence.py</code> は次を確かめます。</p>
 <ul>
-<li><a href="infer_nth.html">線形漸化式の推定と第N項</a> / <a href="../../../visualizations/linear_recurrence/index.html#infer_nth">操作できる図解</a></li>
-<li><a href="p_recursive.html">P-recursive数列</a> / <a href="../../../visualizations/linear_recurrence/index.html#p_recursive">操作できる図解</a></li>
-<li><a href="egf.html">指数型母関数（EGF）の演算</a> / <a href="../../../visualizations/linear_recurrence/index.html#egf">操作できる図解</a></li>
-<li><a href="coefficient_extraction.html">母関数の係数抽出</a> / <a href="../../../visualizations/linear_recurrence/index.html#coefficient_extraction">操作できる図解</a></li>
-<li><a href="rational_generating_function.html">有理型母関数</a> / <a href="../../../visualizations/linear_recurrence/index.html#rational_generating_function">操作できる図解</a></li>
-<li><a href="polynomial_geometric_sum.html">等比数列の多項式重み付き和</a> / <a href="../../../visualizations/linear_recurrence/index.html#polynomial_geometric_sum">操作できる図解</a></li>
+<li>16 ヘッダの単独・重複 include（debug/release）と、使う標準ヘッダを各ヘッダが自分で include していること。不正な法 4 通りがコンパイル時に拒否されること</li>
+<li>14 ページのコードと出力が使用例とその出力に一致すること、ローカルのリンク</li>
+<li>5 ジャッジ形式・320 ケース、Python 任意精度 3,504 クエリ。BM の 9,233 列を連立方程式で、600 漸化式と 160 任意行列を逐次計算で比較し、各 Kitamasa の重みを初期値を単位ベクトルにした数列で照合します</li>
+<li>拡張 10 件の<a href="../../../verify/linear_recurrence/random_test.cpp">素朴な別実装との乱択比較</a>（約 14.6 万回）。法 17・97・998244353 で容量の境目と例外の種類まで比べ、体の演算だけの関数は法 2・3・5・7 でも比べます。Reeds–Sloane は全探索の最短の長さと比べます</li>
 </ul>
-<p><a href="../b_16_20/README.html">全31項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code> / <code>make verify-b-16-20</code>。</p>
-<h2 id="q追加項目2026-10-26">Q追加項目（2026-10-26） <a class="heading-anchor" href="#q追加項目2026-10-26" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../polynomial_extensions/README.html">Q全31項目と検証</a>。既存APIを保持し、以下を追加しました。</p>
-<ul>
-<li>Q-36 <a href="holonomic.html">Holonomic数列の推定と大きな添字</a> / <a href="../../../visualizations/linear_recurrence/index.html#holonomic">図解</a></li>
-<li>Q-37 <a href="reeds_sloane.html">Reeds–Sloane</a> / <a href="../../../visualizations/linear_recurrence/index.html#reeds_sloane">図解</a></li>
-<li>Q-38 <a href="combinatorial_composition.html">SET・SEQ・CYCの母関数合成</a> / <a href="../../../visualizations/linear_recurrence/index.html#combinatorial_composition">図解</a></li>
-<li>Q-39 <a href="recurrence_slice.html">線形漸化式の連続大量項</a> / <a href="../../../visualizations/linear_recurrence/index.html#recurrence_slice">図解</a></li>
-</ul>
+<p>大きな次数、uint64 の最大値、法 1・合成数・NTT でない素数、空・遅い不一致・末尾 0・整数の極値を含みます。旧 matrix ヘッダと 3.17 API の互換性も確かめます。オンラインの AC は未確認です。</p>
+<p><a href="../../../visualizations/linear_recurrence/index.html">図解</a>の 14 件は C++ と同じ値・同じ例外の条件で動きます。基本の 4 件は 3,446 入力・55,104 スナップショット・15 の拒否条件を素朴な計算と比べ（<code>linear_recurrence_model_test.js</code>）、14 件すべてを C++ の出力・ページの全例・素朴な別実装と比べます（<code>linear_recurrence_variants_model_test.js</code>）。</p>
+<p>一般の長方形 Matrix、行列積・累乗、Gauss–Jordan・XOR 基底は <a href="../linear_algebra/README.html">3.20 線形代数</a>を参照してください。</p>
+<h2 id="bq-項目との対応">B・Q 項目との対応 <a class="heading-anchor" href="#bq-項目との対応" aria-label="この見出しへのリンク">#</a></h2>
+<p>推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・等比和の 6 件は <a href="../b_16_20/README.html">3.16〜3.20 B 項目</a>（<code>python3 verify/run_b_16_20.py</code>）、Holonomic・Reeds–Sloane・SET/SEQ/CYC・連続する項の 4 件（Q-36〜Q-39）は <a href="../polynomial_extensions/README.html">Q 全31項目</a>（<code>python3 verify/run_polynomial_extensions.py</code>）でも一覧・検証しています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_recurrence/README.md">docs/linear_recurrence/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

@@ -21,13 +21,12 @@
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/combinatorial_composition.hpp"><code>linear_recurrence/combinatorial_composition.hpp</code></a></p><h1 id="setseqcycの母関数合成q-38">SET・SEQ・CYCの母関数合成（Q-38）</h1>
 <p><a href="README.html">カテゴリ</a> / <a href="../polynomial_extensions/README.html">Q全31項目</a> / <a href="../../../linear_recurrence/combinatorial_composition.hpp">実装</a> / <a href="../../../visualizations/linear_recurrence/index.html#combinatorial_composition">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>labelled_generating_function_compose&lt;Mod,Root&gt;(f,n,LabelledConstruction::{set,sequence,cycle})</code>。</p>
-<p>今回の具体化はラベル付き組合せクラス。fは既にk!で割ったEGF係数、f(0)=0。非ラベルSETのEuler積とは別。</p>
-<p>C++17、namespace <code>cp</code>。係数列は昇冪です。多項式を正規化するAPIでは末尾0を除き、ゼロ多項式を空配列で返します。FPS・畳み込み・変換の出力長は各APIの精度や入力長に従います。通常のmod係数は負数を正規化して返します。個別ヘッダと所属カテゴリの <code>all.hpp</code> から利用できます。NTTを共有するAPIの既定は <code>Mod=998244353, Root=3</code>、元のNTTの素数・原始根・容量条件を引き継ぎます。64bit/GF/複素数の係数型と規約は上記の専用APIに従います。</p>
-<p>入力形状の不一致は <code>invalid_argument</code>、代数的な前提違反は <code>domain_error</code>、長さ・明示的予算超過は <code>length_error</code> です。NTT容量検査が先に行われる場合は代数的前提の検査より先に <code>length_error</code> となります。メモリ割当失敗は標準例外に従います。</p>
+<p><code>labelled_generating_function_compose&lt;Mod,Root&gt;(f,n,LabelledConstruction::{set,sequence,cycle})</code> → 長さ n の FPS（x^k の係数。大きさ k の構造の数は k! を掛けた値です）。</p>
+<p>f はラベルつきの成分の EGF を x^k の係数（数/k!）で持ったもので、f[0] = 0（空の成分がない）が必要です。f[0] ≢ 0 なら <code>domain_error</code>（ほかの検査より先、n = 0 でも）。n &gt; fps_max_size なら <code>length_error</code> です（先頭 n 項を取り出す前に確かめます）。n = 0 なら空。set・sequence・cycle 以外の値は、n ≥ 1 のとき <code>invalid_argument</code>。ラベルなしの SET（Euler 変換）とは別物です。</p>
+<p>C++17、namespace <code>cp</code>。既定は <code>Mod=998244353, Root=3</code>（NTT の素数と原始根）。結果はちょうど n 項です。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>SET=exp(f)、SEQ=1/(1−f)、CYC=−log(1−f)。</p>
-<p>既存FPSのexp/inv/logを共有しO(M(n))時間・O(n)領域。 ここで <code>M(n)</code> はNTT多項式積の時間です。実用上の上限は計算量・パディング・領域から判断してください。</p>
+<p>SET = exp(f)、SEQ = 1/(1 − f)、CYC = −log(1 − f) を、3.17 の fps_exp・fps_inv・fps_log で計算します。</p>
+<p>O(M(n)) 時間・O(n) 領域。ここで M(n) は長さ n の NTT 多項式積の時間です。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../../examples/linear_recurrence/combinatorial_composition.cpp">コンパイルして動かすソース</a>。</p>
 <pre><code class="language-cpp">#include &quot;linear_recurrence/combinatorial_composition.hpp&quot;
@@ -45,7 +44,7 @@ int main() { print(cp::labelled_generating_function_compose({0, 1}, 5, cp::Label
 </code></pre>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p>集合・順序列・巡回列からなるラベル付き構造の計数。</p>
-<p><a href="../polynomial_extensions/README.html#%E6%A4%9C%E8%A8%BC">Qの比較検証</a>で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。</p>
+<p><a href="../polynomial_extensions/README.html#%E6%A4%9C%E8%A8%BC">Qの比較検証</a>で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。<code>python3 verify/run_linear_recurrence.py</code>でも、<a href="../../../verify/linear_recurrence/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。</p>
 <p><a href="../polynomial_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/linear_recurrence/index.html#combinatorial_composition">図解</a>は C++ と同じ値・同じ例外の条件で動きます。図で省略していることは、図解の「図で省略していること」に書いています。</p>
 </main>
 </div>

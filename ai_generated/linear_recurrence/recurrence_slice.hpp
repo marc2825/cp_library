@@ -1,7 +1,12 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <stdexcept>
+#include <vector>
 #include "../fps/inv.hpp"
 #include "kitamasa.hpp"
-#include <limits>
 namespace cp {
 // a[start..start+count), using one Kitamasa shift followed by a rational-series expansion.
 // O(d^2 log(start+1) + d^2 + M(d+count)), no assumption on nonzero trailing recurrence coefficient.
@@ -11,11 +16,11 @@ std::vector<int> linear_recurrence_slice(const std::vector<int> &initial,
                                          std::size_t count) {
     using F = fps_detail::Field<Mod>;
     linear_recurrence_detail::validate(initial, coefficients);
-    if (count && count - 1 > std::numeric_limits<std::uint64_t>::max() - start)
-        throw std::length_error("recurrence index overflow");
-    fps_detail::check_precision<Mod, Root>(std::max(count, initial.size() + 1));
     if (!count)
         return {};
+    if (count - 1 > std::numeric_limits<std::uint64_t>::max() - start)
+        throw std::length_error("recurrence index overflow");
+    fps_detail::check_precision<Mod, Root>(std::max(count, initial.size() + 1));
     auto c = linear_recurrence_detail::normalize<Mod>(coefficients);
     auto weights = kitamasa_coefficients<Mod>(c, start);
     const auto d = c.size();

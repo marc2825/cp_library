@@ -1,7 +1,8 @@
 #pragma once
 #include <algorithm>
-#include <cstdint>
+#include <cstddef>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 namespace cp {
 namespace reeds_sloane_detail {

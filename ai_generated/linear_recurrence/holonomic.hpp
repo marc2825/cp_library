@@ -1,9 +1,14 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <optional>
+#include <stdexcept>
+#include <vector>
 #include "../fps/polynomial_matrix.hpp"
 #include "../linear_algebra/gauss_jordan.hpp"
 #include "p_recursive.hpp"
-#include <limits>
-#include <optional>
 namespace cp {
 // Find a nonzero relation sum_j p[j](t)*a[t+j]=0, order<=order, degree<=degree.
 // Finite-sample candidate only; at least as many equations as unknowns-1 required.

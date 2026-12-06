@@ -21,6 +21,13 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+1 1
+55
+```
+
 [動く使用例](../../examples/linear_recurrence/berlekamp_massey.cpp)。ライブラリのルートをincludeパスに指定します。
 
 ## API・使用条件

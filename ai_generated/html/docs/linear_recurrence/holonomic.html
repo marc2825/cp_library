@@ -21,13 +21,14 @@
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/holonomic.hpp"><code>linear_recurrence/holonomic.hpp</code></a></p><h1 id="holonomic数列の推定と大きな添字q-36">Holonomic数列の推定と大きな添字（Q-36）</h1>
 <p><a href="README.html">カテゴリ</a> / <a href="../polynomial_extensions/README.html">Q全31項目</a> / <a href="../../../linear_recurrence/holonomic.hpp">実装</a> / <a href="../../../visualizations/linear_recurrence/index.html#holonomic">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>infer_holonomic&lt;Mod&gt;(samples,order,degree)</code> → ``optional&lt;多項式列&gt;<code>、holonomic_nth&lt;Mod,Root&gt;(initial,p,index,budget=65536)</code>。</p>
-<p>今回は次数・order上限付き推定と高速大引数を具体化。推定は有限サンプルへの適合候補で、無限列の証明ではない。式は <code>Σp[j](t)a[t+j]=0</code>。生成区間でp.back()が0ならdomain_error。</p>
-<p>C++17、namespace <code>cp</code>。係数列は昇冪です。多項式を正規化するAPIでは末尾0を除き、ゼロ多項式を空配列で返します。FPS・畳み込み・変換の出力長は各APIの精度や入力長に従います。通常のmod係数は負数を正規化して返します。個別ヘッダと所属カテゴリの <code>all.hpp</code> から利用できます。NTTを共有するAPIの既定は <code>Mod=998244353, Root=3</code>、元のNTTの素数・原始根・容量条件を引き継ぎます。64bit/GF/複素数の係数型と規約は上記の専用APIに従います。</p>
-<p>入力形状の不一致は <code>invalid_argument</code>、代数的な前提違反は <code>domain_error</code>、長さ・明示的予算超過は <code>length_error</code> です。NTT容量検査が先に行われる場合は代数的前提の検査より先に <code>length_error</code> となります。メモリ割当失敗は標準例外に従います。</p>
+<p><code>infer_holonomic&lt;Mod&gt;(samples,order,degree)</code> → <code>std::optional&lt;std::vector&lt;std::vector&lt;int&gt;&gt;&gt;</code>。<code>holonomic_nth&lt;Mod,Root&gt;(initial,p,index,budget=65536)</code> → a[index]。</p>
+<p>式は <code>Σ_(j=0..r) p[j](t)·a[t+j] = 0</code> です（p[j] は昇冪の係数）。</p>
+<p>infer_holonomic は、階数 order・次数 degree 以下でこの式を満たす p[0..order] を観測から探します。order = 0、samples.size() &lt; order、または式の数 samples.size() − order が未知数の数 (order+1)(degree+1) − 1 より少ないときは <code>invalid_argument</code>。p[order] ≠ 0 の解がなければ <code>nullopt</code> です。解が複数あるときは、掃き出しで得た零空間の基底のうち p[order] が 0 でない最初のものを返します（各 p[j] は末尾の 0 を除きます）。有限の観測に合う候補で、無限列で成り立つ証明ではありません。</p>
+<p>holonomic_nth は、r = initial.size() 項の初期値とこの式から a[index] を求めます。initial が空か p.size() ≠ r + 1 なら <code>invalid_argument</code>、index &lt; r なら initial[index] を返します。t = 0..index − r のどこかで <code>p[r](t)</code> ≡ 0 なら <code>domain_error</code> です（<a href="p_recursive.html">p_recursive_prefix</a> と同じ条件）。count = index − r + 1 個の行列の積は多項式行列の block 法で求め、block = max(1, ⌊√(count/D)⌋)（D は行列の要素の最大次数）について block &gt; budget/D、block·D ≥ Mod、block·D + 1 &gt; fps_max_size、count/block &gt; budget、count/block ≥ fps_max_size のどれかなら <code>length_error</code> です（分子の行列、分母 <code>Π p[r](t)</code> の順に確かめます。D = 0 なら検査せずに繰り返し二乗します）。既定の法・budget = 65536・D = 1 なら count ≤ 約 4.3×10^9 まで動きます。法 17・97 では fps_max_size が 8・16 なので、D = 1 でも count = 48・224 で <code>length_error</code> になります（それより小さい count では動きます）。</p>
+<p>C++17、namespace <code>cp</code>。Mod は 2〜2×10^9 の素数で、holonomic_nth の既定は <code>Mod=998244353, Root=3</code>（NTT の素数と原始根）です。入力は法で正規化します。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>線形方程式の零空間から係数を推定。大引数は分母を分離したcompanion行列とその積を使用。一般の閉包演算はこの具体化には含めない。</p>
-<p>推定はR×C行列のGaussian消去（C=(order+1)(degree+1)）、大引数は多項式行列prefixと同じblock法。逐次prefixは既存APIを共有。 ここで <code>M(n)</code> はNTT多項式積の時間です。実用上の上限は計算量・パディング・領域から判断してください。</p>
+<p>推定は、未知数 p[j][k]（(order+1)(degree+1) 個）の線形方程式の零空間を掃き出しで求めます。大きな添字は、状態 (a[t], …, a[t+r−1]) を進める r×r の多項式行列 M(t) と分母 <code>p[r](t)</code> に分け、Π M(t) を block 個ずつの多項式行列の積と多点評価で求めます。</p>
+<p>推定は R×C 行列の掃き出しで O(R·C·min(R, C)) 時間（R = samples.size() − order、C = (order+1)(degree+1)）。大きな添字はおおよそ O(r³·M(√(count·D))·log count) 時間です。ここで M(n) は長さ n の NTT 多項式積の時間です。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../../examples/linear_recurrence/holonomic.cpp">コンパイルして動かすソース</a>。</p>
 <pre><code class="language-cpp">#include &quot;linear_recurrence/holonomic.hpp&quot;
@@ -47,7 +48,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p>階乗・超幾何型・P-recursive数列。</p>
-<p><a href="../polynomial_extensions/README.html#%E6%A4%9C%E8%A8%BC">Qの比較検証</a>で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。</p>
+<p><a href="../polynomial_extensions/README.html#%E6%A4%9C%E8%A8%BC">Qの比較検証</a>で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。<code>python3 verify/run_linear_recurrence.py</code>でも、<a href="../../../verify/linear_recurrence/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。</p>
 <p><a href="../polynomial_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/linear_recurrence/index.html#holonomic">図解</a>は C++ と同じ値・同じ例外の条件で動きます。図で省略していることは、図解の「図で省略していること」に書いています。</p>
 </main>
 </div>

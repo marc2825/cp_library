@@ -22,8 +22,8 @@
 <p>Σ_(k=0..count-1) polynomial(k)*ratio^kを巨大なcountでも計算します。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#polynomial_geometric_sum">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>polynomial_geometric_sum&lt;Mod,Root&gt;(polynomial,ratio,uint64 count)</code>→int。有限多項式は昇冪順。</p>
-<p>重み列は(1-rx)^(d+1)で消去でき、さらに(1-x)で割るとprefix和になります。n=0、空・零多項式は0。r=0/1も可、countはuint64最大値まで。d+3≤Lが安全な容量条件。階乗除算を使わず小標数でも恒等式が成り立ちます。</p>
+<p><code>polynomial_geometric_sum&lt;Mod,Root&gt;(polynomial,ratio,uint64 count)</code> → Σ_(k=0..count−1) P(k)·ratio^k。P は昇冪の係数です。</p>
+<p>count = 0 か、P が空・零多項式なら 0（容量は確かめません）。P の次数を d（末尾 0 を除いた長さ − 1）として、d + 3 &gt; fps_max_size なら <code>length_error</code>（法 17 では d ≤ 5、法 97 では d ≤ 13 まで）。ratio は int で、法で正規化します。0^0 = 1 とするので、ratio = 0 なら P(0) です。count は uint64 の最大値まで使えます。重み列 P(k)·r^k は (1 − rx)^(d+1) を掛けると多項式になり、さらに (1 − x) で割ると和の列になります。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;
@@ -40,8 +40,8 @@ int main() {
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>次数dとしてO(d²+M(d+1)log(count+1))時間、O(d+1)領域。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
-<p>幾何級数・べき和・重み付き線形漸化式のprefix。</p>
-<p>直接有限和、ratio=0/1、uint64最大値、小さい法を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p>幾何級数・べき和・重み付き線形漸化式のprefix。<a href="https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial">Sum of Exponential Times Polynomial</a>（d が小さいとき。O(d²) なので、d = 10^7 の制約には遅すぎます）。</p>
+<p>直接有限和、ratio=0/1、uint64最大値、小さい法を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。<code>python3 verify/run_linear_recurrence.py</code>でも、<a href="../../../verify/linear_recurrence/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_recurrence/polynomial_geometric_sum.md">docs/linear_recurrence/polynomial_geometric_sum.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

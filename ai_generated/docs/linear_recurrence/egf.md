@@ -11,9 +11,9 @@ EGFの配列をラベル付き個数a_nとして受け取り、階乗で通常�
 
 ## API・使用条件
 
-`egf_to_ordinary<Mod>(a)`、`egf_from_ordinary<Mod>(a)`、`egf_multiply<Mod,Root>(a,b,n)`、`egf_inv/log/exp(a,n)`。配列aはΣa[k]x^k/k!。
+`egf_to_ordinary<Mod>(a)`、`egf_from_ordinary<Mod>(a)`、`egf_multiply<Mod,Root>(a,b,n)`、`egf_inv/log/exp<Mod,Root>(a,n)`。配列 a は Σ a[k]·x^k/k! を表します（a[k] はラベルつきで大きさ k の数）。
 
-使用する精度n≤Modかつn≤fps_max_size。積c_n=Σ binom(n,k)a_k b_(n-k)。inv/log/expの定数項条件はFPS版と共通。n=0は空。加減算は通常の係数ごとの加減算です。
+egf_multiply・inv・log・exp は n > fps_max_size なら `length_error` です（n ≤ fps_max_size < Mod なので k! はいつも逆元を持ちます）。a・b は先頭 n 項だけを使い、x^k の係数 a[k]/k! に直して 3.17 の FPS 演算をしてから k! を掛けて戻します。積は c[m] = Σ binom(m,k)·a[k]·b[m−k]。n ≥ 1 のとき、inv は a[0] ≡ 0（空を含む）で、log は a[0] ≢ 1 で、exp は a[0] ≢ 0 で `domain_error`。n = 0 なら空です。egf_to_ordinary・egf_from_ordinary は長さが Mod を超えると `domain_error`。和・差は通常の係数ごとの和・差です。
 
 ## usage
 
@@ -44,4 +44,4 @@ int main() {
 
 ラベル付き集合の積・集合構成、[Exp of FPS](https://judge.yosupo.jp/problem/exp_of_formal_power_series)の階乗スケール変換。
 
-Pascalの二項係数による直接積、階乗変換とexp/logの往復を比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+Pascalの二項係数による直接積、階乗変換とexp/logの往復を比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。`python3 verify/run_linear_recurrence.py`でも、[素朴な別実装との乱択比較](../../verify/linear_recurrence/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。

@@ -22,8 +22,8 @@
 <p>EGFの配列をラベル付き個数a_nとして受け取り、階乗で通常係数へ変換して演算します。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#egf">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>egf_to_ordinary&lt;Mod&gt;(a)</code>、<code>egf_from_ordinary&lt;Mod&gt;(a)</code>、<code>egf_multiply&lt;Mod,Root&gt;(a,b,n)</code>、<code>egf_inv/log/exp(a,n)</code>。配列aはΣa[k]x^k/k!。</p>
-<p>使用する精度n≤Modかつn≤fps_max_size。積c_n=Σ binom(n,k)a_k b_(n-k)。inv/log/expの定数項条件はFPS版と共通。n=0は空。加減算は通常の係数ごとの加減算です。</p>
+<p><code>egf_to_ordinary&lt;Mod&gt;(a)</code>、<code>egf_from_ordinary&lt;Mod&gt;(a)</code>、<code>egf_multiply&lt;Mod,Root&gt;(a,b,n)</code>、<code>egf_inv/log/exp&lt;Mod,Root&gt;(a,n)</code>。配列 a は Σ a[k]·x^k/k! を表します（a[k] はラベルつきで大きさ k の数）。</p>
+<p>egf_multiply・inv・log・exp は n &gt; fps_max_size なら <code>length_error</code> です（n ≤ fps_max_size &lt; Mod なので k! はいつも逆元を持ちます）。a・b は先頭 n 項だけを使い、x^k の係数 a[k]/k! に直して 3.17 の FPS 演算をしてから k! を掛けて戻します。積は c[m] = Σ binom(m,k)·a[k]·b[m−k]。n ≥ 1 のとき、inv は a[0] ≡ 0（空を含む）で、log は a[0] ≢ 1 で、exp は a[0] ≢ 0 で <code>domain_error</code>。n = 0 なら空です。egf_to_ordinary・egf_from_ordinary は長さが Mod を超えると <code>domain_error</code>。和・差は通常の係数ごとの和・差です。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;
@@ -42,7 +42,7 @@ int main() {
 <p>変換O(n+log Mod)、積・inv/log/expはO(M(n)+n+log Mod)時間、O(n)領域。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p>ラベル付き集合の積・集合構成、<a href="https://judge.yosupo.jp/problem/exp_of_formal_power_series">Exp of FPS</a>の階乗スケール変換。</p>
-<p>Pascalの二項係数による直接積、階乗変換とexp/logの往復を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p>Pascalの二項係数による直接積、階乗変換とexp/logの往復を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。<code>python3 verify/run_linear_recurrence.py</code>でも、<a href="../../../verify/linear_recurrence/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_recurrence/egf.md">docs/linear_recurrence/egf.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
