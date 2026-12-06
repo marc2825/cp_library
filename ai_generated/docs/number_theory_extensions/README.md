@@ -1,6 +1,6 @@
 # 数論 N全19項目
 
-[一次資料・設計判断](references.md) / [入力を操作できる図解](../../visualizations/number_theory_extensions/index.html)（7 モード。3.13 の 12 項目は[基本数論のページ](../../visualizations/number_theory_basic/index.html)）
+[一次資料・設計判断](references.md) / [入力を操作できる図解](../../visualizations/number_theory_extensions/index.html)（2 モード。3.13 の 12 項目は[基本数論のページ](../../visualizations/number_theory_basic/index.html)、商 prefix の積・Dirichlet 逆元・素数和・Min_25・乗法的関数の総和の 5 項目は[高度な数論のページ](../../visualizations/number_theory_convolution/index.html)）
 
 C++17、namespace cp。N-01〜N-10、N-20〜N-28を追加しました。N-11〜N-19の行はありません。N-06/07は既存の組合せカテゴリ、商prefixと大規模総和は3.14、ほかは3.13に置き、各all.hppへ登録しています。
 
@@ -14,16 +14,16 @@ C++17、namespace cp。N-01〜N-10、N-20〜N-28を追加しました。N-11〜N
 | N-06 | [大引数・任意mod二項係数](../combinatorics/prime_power_binomial.md) | [C++](../../examples/combinatorics/prime_power_binomial.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#prime_power_binomial) |
 | N-07 | [巨大なnの階乗 mod p](../combinatorics/large_factorial.md) | [C++](../../examples/combinatorics/large_factorial.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#large_factorial) |
 | N-08 | [再利用可能な離散対数表](../number_theory_basic/discrete_log_table.md) | [C++](../../examples/number_theory_basic/discrete_log_table.cpp) | [操作](../../visualizations/number_theory_basic/index.html#discrete_log_table) |
-| N-09 | [商prefix表のDirichlet積](../number_theory_convolution/dirichlet_prefix_product.md) | [C++](../../examples/number_theory_convolution/dirichlet_prefix_product.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#dirichlet_prefix_product) |
-| N-10 | [Dirichlet逆元](../number_theory_convolution/dirichlet_inverse.md) | [C++](../../examples/number_theory_convolution/dirichlet_inverse.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#dirichlet_inverse) |
+| N-09 | [商prefix表のDirichlet積](../number_theory_convolution/dirichlet_prefix_product.md) | [C++](../../examples/number_theory_convolution/dirichlet_prefix_product.cpp) | [操作](../../visualizations/number_theory_convolution/index.html#dirichlet_prefix_product) |
+| N-10 | [Dirichlet逆元](../number_theory_convolution/dirichlet_inverse.md) | [C++](../../examples/number_theory_convolution/dirichlet_inverse.cpp) | [操作](../../visualizations/number_theory_convolution/index.html#dirichlet_inverse) |
 | N-20 | [mod k乗根](../number_theory_basic/mod_kth_root.md) | [C++](../../examples/number_theory_basic/mod_kth_root.cpp) | [操作](../../visualizations/number_theory_basic/index.html#mod_kth_root) |
 | N-21 | [Gaussian Integer](../number_theory_basic/gaussian_integer.md) | [C++](../../examples/number_theory_basic/gaussian_integer.cpp) | [操作](../../visualizations/number_theory_basic/index.html#gaussian_integer) |
 | N-22 | [連分数・有理数近似](../number_theory_basic/continued_fraction.md) | [C++](../../examples/number_theory_basic/continued_fraction.cpp) | [操作](../../visualizations/number_theory_basic/index.html#continued_fraction) |
 | N-23 | [Pell方程式](../number_theory_basic/pell_equation.md) | [C++](../../examples/number_theory_basic/pell_equation.cpp) | [操作](../../visualizations/number_theory_basic/index.html#pell_equation) |
 | N-24 | [二平方数和の全表示](../number_theory_basic/sum_two_squares.md) | [C++](../../examples/number_theory_basic/sum_two_squares.cpp) | [操作](../../visualizations/number_theory_basic/index.html#sum_two_squares) |
-| N-25 | [高速素数和](../number_theory_convolution/prime_sum.md) | [C++](../../examples/number_theory_convolution/prime_sum.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#prime_sum) |
-| N-26 | [一般化Min_25 Sieve](../number_theory_convolution/min25_sieve.md) | [C++](../../examples/number_theory_convolution/min25_sieve.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#min25_sieve) |
-| N-27 | [任意乗法的関数の大規模総和](../number_theory_convolution/multiplicative_summatory.md) | [C++](../../examples/number_theory_convolution/multiplicative_summatory.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#multiplicative_summatory) |
+| N-25 | [高速素数和](../number_theory_convolution/prime_sum.md) | [C++](../../examples/number_theory_convolution/prime_sum.cpp) | [操作](../../visualizations/number_theory_convolution/index.html#prime_sum) |
+| N-26 | [一般化Min_25 Sieve](../number_theory_convolution/min25_sieve.md) | [C++](../../examples/number_theory_convolution/min25_sieve.cpp) | [操作](../../visualizations/number_theory_convolution/index.html#min25_sieve) |
+| N-27 | [任意乗法的関数の大規模総和](../number_theory_convolution/multiplicative_summatory.md) | [C++](../../examples/number_theory_convolution/multiplicative_summatory.cpp) | [操作](../../visualizations/number_theory_convolution/index.html#multiplicative_summatory) |
 | N-28 | [重み付き多項式mod和](../number_theory_basic/mod_sum_polynomial.md) | [C++](../../examples/number_theory_basic/mod_sum_polynomial.cpp) | [操作](../../visualizations/number_theory_basic/index.html#mod_sum_polynomial) |
 
 ## 対応範囲

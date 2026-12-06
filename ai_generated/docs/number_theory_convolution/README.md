@@ -12,7 +12,7 @@
 | GCD(i,j)=nに集計 | [GCD Convolution](gcd_convolution.md) | O(N log log N) |
 | LCM(i,j)=nに集計 | [LCM Convolution](lcm_convolution.md) | O(N log log N) |
 
-[操作できる図解：7モード](../../visualizations/number_theory_convolution/index.html) / [動く使用例](../../examples/number_theory_convolution/) / [一次資料・設計判断](references.md)
+[操作できる図解：21 モード](../../visualizations/number_theory_convolution/index.html) / [動く使用例](../../examples/number_theory_convolution/) / [一次資料・設計判断](references.md)
 
 正整数1〜Nに対して長さN+1の `vector<T>` を用意します。変換はin-placeで添字0を保持し、畳み込みは入力の添字0を無視して結果の0をゼロにします。空も扱えます。畳み込みの出力長は両入力の最大長、短い入力は0で補い、DirichletとLCMで上限を超えた組は捨てます。GCDは大きい入力の添字が小さい結果にも寄与するため、入力を先に切らないでください。
 
@@ -35,8 +35,8 @@ node verify/visualizations/number_theory_convolution_browser_test.mjs --browser 
 
 ## 高度なアルゴリズムの追加
 
-- [64bit Miller–Rabin](miller_rabin.md) / [操作できる図解](../../visualizations/advanced/index.html#primality)
-- [64bit Pollard’s Rho](pollard_rho.md) / [操作できる図解](../../visualizations/advanced/index.html#rho)
+- [64bit Miller–Rabin](miller_rabin.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#primality)
+- [64bit Pollard’s Rho](pollard_rho.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#rho)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -48,16 +48,16 @@ node verify/visualizations/number_theory_convolution_browser_test.mjs --browser 
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [divisor_count_sum.hpp](../../number_theory_convolution/divisor_count_sum.hpp) | [約数個数和](divisor_count_sum.md) | [図解](../../visualizations/b_12_15/index.html#divisor_count_sum) |
-| [summatory_totient.hpp](../../number_theory_convolution/summatory_totient.hpp) | [Euler φの総和](summatory_totient.md) | [図解](../../visualizations/b_12_15/index.html#summatory_totient) |
-| [mertens.hpp](../../number_theory_convolution/mertens.hpp) | [Mertens Function](mertens.md) | [図解](../../visualizations/b_12_15/index.html#mertens) |
-| [prime_counting.hpp](../../number_theory_convolution/prime_counting.hpp) | [素数個数計算（Lucy DP）](prime_counting.md) | [図解](../../visualizations/b_12_15/index.html#prime_counting) |
-| [multiplicative_function_sum.hpp](../../number_theory_convolution/multiplicative_function_sum.hpp) | [乗法的関数の総和](multiplicative_function_sum.md) | [図解](../../visualizations/b_12_15/index.html#multiplicative_function_sum) |
-| [square_free_counting.hpp](../../number_theory_convolution/square_free_counting.hpp) | [Square-Free Counting](square_free_counting.md) | [図解](../../visualizations/b_12_15/index.html#square_free_counting) |
+| [divisor_count_sum.hpp](../../number_theory_convolution/divisor_count_sum.hpp) | [約数個数和](divisor_count_sum.md) | [図解](../../visualizations/number_theory_convolution/index.html#divisor_count_sum) |
+| [summatory_totient.hpp](../../number_theory_convolution/summatory_totient.hpp) | [Euler φの総和](summatory_totient.md) | [図解](../../visualizations/number_theory_convolution/index.html#summatory_totient) |
+| [mertens.hpp](../../number_theory_convolution/mertens.hpp) | [Mertens Function](mertens.md) | [図解](../../visualizations/number_theory_convolution/index.html#mertens) |
+| [prime_counting.hpp](../../number_theory_convolution/prime_counting.hpp) | [素数個数計算（Lucy DP）](prime_counting.md) | [図解](../../visualizations/number_theory_convolution/index.html#prime_counting) |
+| [multiplicative_function_sum.hpp](../../number_theory_convolution/multiplicative_function_sum.hpp) | [乗法的関数の総和](multiplicative_function_sum.md) | [図解](../../visualizations/number_theory_convolution/index.html#multiplicative_function_sum) |
+| [square_free_counting.hpp](../../number_theory_convolution/square_free_counting.hpp) | [Square-Free Counting](square_free_counting.md) | [図解](../../visualizations/number_theory_convolution/index.html#square_free_counting) |
 
 ## N追加項目（2026-10-26）
 
-[N全19項目の条件・検証](../number_theory_extensions/README.md) / [19モードの図解](../../visualizations/number_theory_extensions/index.html)。`make verify-number-theory-extensions`。
+[N全19項目の条件・検証](../number_theory_extensions/README.md)。下の 5 項目の図解は[高度な数論のページ](../../visualizations/number_theory_convolution/index.html)にあります。`make verify-number-theory-extensions`。
 
 - [商prefix表のDirichlet積](dirichlet_prefix_product.md)（N-09）
 - [Dirichlet逆元](dirichlet_inverse.md)（N-10）

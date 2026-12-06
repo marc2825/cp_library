@@ -50,7 +50,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
-[高度なアルゴリズムの追加：6モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
+[高度なアルゴリズムの追加：4モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Subset Convolution・CRT・AC・回文木を操作できます。64bit の Miller–Rabin・Pollard–Rho は[高度な数論の図解](number_theory_convolution/index.html#primality)へ、Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -218,18 +218,17 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 
 8モードで負数・整数極値・指数・法・篩の上限・分解する数を変更できます。0・1・逆元なし・LCM超過・平方等の例、前後のステップ・再生・次の段階への移動に対応します。計算はBigIntで行い、Euclidの係数・累乗のビット・篩の除去・SPFの生成と分解経路・約数の2列を表示します。図解の上限は篩80・試し割り10,000です。余り0の係数もBigIntで表示しますが、C++はその不要な計算を省きます。mod乗算の各加算は再現しません。
 
-## 3.14 数論：乗法的関数・高度な整数問題
+## 3.14 高度な数論（21 件）
 
-- [約数ゼータ変換](number_theory_convolution/index.html#divisor-zeta) — 素数の冪に沿って、約数の値を小さい方から集めます。
-- [約数メビウス変換](number_theory_convolution/index.html#divisor-mobius) — 加えた順序を逆にたどり、約数和から元の値へ戻します。
-- [倍数ゼータ変換](number_theory_convolution/index.html#multiple-zeta) — 大きい添字から、倍数の値を小さい方へ伝えます。
-- [倍数メビウス変換](number_theory_convolution/index.html#multiple-mobius) — 倍数の集計から、ちょうどの値へ逆変換します。
-- [Dirichlet Convolution](number_theory_convolution/index.html#dirichlet) — 添字の積i*jへ係数の積を加え、約数ごとに集計します。
-- [GCD Convolution](number_theory_convolution/index.html#gcd) — 倍数ゼータ・要素積・逆変換で、GCDごとの和を作ります。
-- [LCM Convolution](number_theory_convolution/index.html#lcm) — 約数ゼータ・要素積・逆変換で、LCMごとの和を作ります。
-- [API・usage・計算量・問題例](../docs/number_theory_convolution/README.md)。
+[高度な数論の図解](number_theory_convolution/index.html) / [API・usage・計算量・問題例](../docs/number_theory_convolution/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 13 番目のページです。
 
-7モードで2列の係数・整数／mod12／998244353／1・添字0・注目する添字を変更できます。素数の冪、負の値、出力の切り捨てと0拡張、64ビット境界、正の範囲が空の例を用意しています。各更新、素数の区切り、GCD/LCMの3段階を戻る／次へ／再生で追えます。元の入力から定義通りに集計した項と、作業中の値・履歴を併記します。BigIntで計算し、C++標準整数の超過例外は再現しません。配列は正の添字12個までです。
+- 約数・倍数のゼータ／メビウス変換：[約数ゼータ変換](number_theory_convolution/index.html#divisor-zeta)、[約数メビウス変換](number_theory_convolution/index.html#divisor-mobius)、[倍数ゼータ変換](number_theory_convolution/index.html#multiple-zeta)、[倍数メビウス変換](number_theory_convolution/index.html#multiple-mobius)
+- Dirichlet・GCD・LCM 畳み込みと逆元：[Dirichlet 畳み込み](number_theory_convolution/index.html#dirichlet)、[GCD 畳み込み](number_theory_convolution/index.html#gcd)、[LCM 畳み込み](number_theory_convolution/index.html#lcm)、[Dirichlet 逆元（配列）](number_theory_convolution/index.html#dirichlet_inverse)、[乗法的関数の表と累積和](number_theory_convolution/index.html#multiplicative_function_sum)
+- 商 floor(N/i) の表で数える：[約数の個数の和](number_theory_convolution/index.html#divisor_count_sum)、[φ の総和](number_theory_convolution/index.html#summatory_totient)、[Mertens 関数](number_theory_convolution/index.html#mertens)、[平方因子を持たない数の個数](number_theory_convolution/index.html#square_free_counting)、[商の表の Dirichlet 積](number_theory_convolution/index.html#dirichlet_prefix_product)、[商の表の Dirichlet 逆元](number_theory_convolution/index.html#dirichlet_prefix_inverse)
+- 素数の個数・和と乗法的関数の総和：[素数の個数（Lucy DP）](number_theory_convolution/index.html#prime_counting)、[素数の和](number_theory_convolution/index.html#prime_sum)、[Min_25 篩](number_theory_convolution/index.html#min25_sieve)、[素数での和からの総和](number_theory_convolution/index.html#multiplicative_summatory)
+- 64 ビットの素数判定・素因数分解：[Miller–Rabin](number_theory_convolution/index.html#primality)、[Pollard–Rho](number_theory_convolution/index.html#rho)
+
+変換と畳み込みの 7 件は `number_theory_convolution/model.js`、移してきた 13 件と商の表の Dirichlet 逆元は `number_theory_convolution/summatory_model.js`（商の表・篩・Lucy DP・Min_25）・`factor_model.js`（Miller–Rabin・Pollard–Rho）で計算します。どれも C++ と同じ手順・同じ例外の条件で動かし、C++ の出力と比べています。法 0（long long）の変換・畳み込みは、C++ と同じく途中の値があふれた時点で overflow_error です。Pollard–Rho は C++ と同じ seed・SplitMix64・Brent の手順なので、見つかる因数の順まで一致します。
 
 ## 3.15 組合せ論・数え上げ
 
@@ -504,7 +503,7 @@ Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth
 
 [10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。SAM・Lyndon・LCS・2Dハッシュ、nim積・周期Grundy、Zobrist・Tabu・Beam重複除去・差分スコアを追います。
 
-[3.12〜3.15 Bの15モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ移しました。
+[3.12〜3.15 Bの9モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ移、約数の個数の和・φ の総和・Mertens・素数の個数（Lucy DP）・乗法的関数の和・平方因子なしの個数は[高度な数論の図解](number_theory_convolution/index.html)へ移しました。
 
 - [D-20〜D-35](data_structure_advanced/index.html)：図解はすべて分野ごとのページへ移しました（旧ページは移動先の一覧を表示します）。Inversions・多次元 box は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html#static_range_inversions)へ、RBST セグ木・動的 bit 列・Finger Tree・Retroactive PQ・永続 lazy RBST は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ、非可換DSU・動的連結は [Union-Find の図解](union_find/index.html)へ、区間最頻値・区間 LIS は[静的クエリの図解](static_query/index.html#static_range_mode)へ移しました。
 
@@ -522,7 +521,7 @@ Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth
 
 [P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。図解はすべて[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました（[旧ページ](dp_extensions/index.html)は移した先の一覧を出します）。`make verify-dp-extensions`。
 
-[N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[7モードの図解](number_theory_extensions/index.html)（区間篩・位数・多項式Floor Sum・Batch Inversion・再利用BSGS・mod根・Gaussian整数・連分数・Pell・二平方数和・重み付きmod和・一次式modの最小値の 12 件は[基本数論の図解](number_theory_basic/index.html)へ移しました）。`make verify-number-theory-extensions`。
+[N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[2モードの図解](number_theory_extensions/index.html)（区間篩・位数・多項式Floor Sum・Batch Inversion・再利用BSGS・mod根・Gaussian整数・連分数・Pell・二平方数和・重み付きmod和・一次式modの最小値の 12 件は[基本数論の図解](number_theory_basic/index.html)へ、商prefixの積・Dirichlet逆元・素数和・Min_25・乗法的関数の総和の 5 件は[高度な数論の図解](number_theory_convolution/index.html)へ移しました）。`make verify-number-theory-extensions`。
 
 ## 組合せ C全8項目（2026-10-26）
 

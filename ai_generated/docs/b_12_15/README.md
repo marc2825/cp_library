@@ -1,6 +1,6 @@
 # 3.12〜3.15 B項目
 
-対象全30掲載箇所を整備しました。[図解](../../visualizations/b_12_15/index.html)（15 モード。DP 最適化の 7 項目は[動的計画法・DP最適化のページ](../../visualizations/dp_optimization/index.html)、数論の 8 項目は[基本数論のページ](../../visualizations/number_theory_basic/index.html)） / [一次資料と設計判断](references.md)。既存Min-Plusを拡張し、29公開ヘッダを追加。30個別説明・30使用例・独立した比較検証を用意しています。整数根・商列挙・素数カウントは既存実体や共通実装を共有します。
+対象全30掲載箇所を整備しました。[図解](../../visualizations/b_12_15/index.html)（9 モード。DP 最適化の 7 項目は[動的計画法・DP最適化のページ](../../visualizations/dp_optimization/index.html)、数論の 8 項目は[基本数論のページ](../../visualizations/number_theory_basic/index.html)、商の表で数える 6 項目は[高度な数論のページ](../../visualizations/number_theory_convolution/index.html)） / [一次資料と設計判断](references.md)。既存Min-Plusを拡張し、29公開ヘッダを追加。30個別説明・30使用例・独立した比較検証を用意しています。整数根・商列挙・素数カウントは既存実体や共通実装を共有します。
 
 ## 対応範囲
 

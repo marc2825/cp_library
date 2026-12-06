@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/dirichlet_prefix_product.hpp"><code>number_theory_convolution/dirichlet_prefix_product.hpp</code></a></p><h1 id="商prefix表のdirichlet積n-09">商prefix表のDirichlet積（N-09）</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#dirichlet_prefix_product">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_convolution/index.html#dirichlet_prefix_product">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>QuotientPrefix&lt;T&gt;(N,prefix,max_root=5000000)</code> は各x=⌊N/j⌋でF(x)=Σ_{i≤x}f(i)を保存します。<code>sum(0)=0</code>、<code>sum(x)</code> は登録された商以外ならinvalid_argument。<code>total(),limit(),root(),quotients(),set(x,value)</code> を提供し、商は降順です。N=0は空表。<code>dirichlet_prefix_product(f,g)</code> は同じNの2表からΣ_{ij≤x}f(i)g(j)を返します。Tは可換環で0,1、加減乗算を持つ型。組込み整数の演算overflowは例外です。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

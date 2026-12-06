@@ -50,10 +50,10 @@ try{
     await evaluate("document.getElementById('input').value='{' ");await click('run');
     await check("document.getElementById('input-error').textContent.length>0");await click('sample');
     await check("document.getElementById('input-error').textContent===''");
-    if(mode==='min25_sieve'){await click('first');for(let i=0;i<8&&!(await evaluate("document.getElementById('diagram').children.length>0"));i++)await click('next');await check("document.getElementById('diagram').children.length>0");await shot(mode);}
+    if(mode==='large_factorial'){await click('first');for(let i=0;i<8&&!(await evaluate("document.getElementById('diagram').children.length>0"));i++)await click('next');await check("document.getElementById('diagram').children.length>0");await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await check('document.documentElement.scrollWidth<=391');
-    if(mode==='min25_sieve'){await click('finish');await click('previous');await evaluate("document.querySelector('.viewer').scrollIntoView()");await shot(`${mode}-mobile`);}
+    if(mode==='large_factorial'){await click('finish');await click('previous');await evaluate("document.querySelector('.viewer').scrollIntoView()");await shot(`${mode}-mobile`);}
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   }
   // 選択肢は移していないモードだけで、既定はその先頭
@@ -61,10 +61,10 @@ try{
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0&&document.getElementById('step-title')?.textContent.length>0");
   assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
   assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
-  // 移したモード（区間篩・一次式 mod の最小値など 12 件）の変更入力は number_theory_basic_variants_model_test.js で C++ と比べる
+  // 移したモードの変更入力は、区間篩・一次式 mod の最小値など 12 件を number_theory_basic_variants_model_test.js、
+  // Min_25 篩・素数和など 5 件を number_theory_convolution_variants_model_test.js で C++ と比べる
   const edited = [
-    ['prime_power_binomial',{n:10,k:3,modulus:72},['48']],
-    ['min25_sieve',{n:10,kind:'divisors'},['27']]
+    ['prime_power_binomial',{n:10,k:3,modulus:72},['48']]
   ];
   for(const [mode,input,want] of edited){
     await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);

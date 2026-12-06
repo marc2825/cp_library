@@ -821,41 +821,6 @@
    "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
   },
   {
-   "page": "number_theory_extensions",
-   "mode": "dirichlet_prefix_product",
-   "code": "N-09",
-   "title": "商prefix表のDirichlet積",
-   "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
-  },
-  {
-   "page": "number_theory_extensions",
-   "mode": "dirichlet_inverse",
-   "code": "N-10",
-   "title": "Dirichlet逆元",
-   "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
-  },
-  {
-   "page": "number_theory_extensions",
-   "mode": "prime_sum",
-   "code": "N-25",
-   "title": "高速素数和",
-   "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
-  },
-  {
-   "page": "number_theory_extensions",
-   "mode": "min25_sieve",
-   "code": "N-26",
-   "title": "一般化Min_25 Sieve",
-   "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
-  },
-  {
-   "page": "number_theory_extensions",
-   "mode": "multiplicative_summatory",
-   "code": "N-27",
-   "title": "任意乗法的関数の大規模総和",
-   "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
-  },
-  {
    "page": "union_find",
    "mode": "ordinary",
    "title": "Union-Find と連結成分",
@@ -1614,42 +1579,6 @@
   },
   {
    "page": "b_12_15",
-   "mode": "divisor_count_sum",
-   "title": "約数個数和",
-   "summary": "Σ_{k=1}^N τ(k)=Σ_{i=1}^N floor(N/i)を商の等しい区間ごとに集計します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "summatory_totient",
-   "title": "Euler φの総和",
-   "summary": "小さいprefixを篩で持ち、大きいNは畳み込み恒等式と商区間のmemoから計算するDu Jiao方式です。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "mertens",
-   "title": "Mertens Function",
-   "summary": "M(N)=Σ_{i<=N}μ(i)を、篩prefixと商区間のmemo再帰で計算します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "prime_counting",
-   "title": "素数個数計算（Lucy DP）",
-   "summary": "Nの商だけを状態に持ち、素数pの倍数をまとめて除くLucy DPです。各商以下の素数個数も取得できます。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "multiplicative_function_sum",
-   "title": "乗法的関数の総和",
-   "summary": "素数冪での値をコールバックで指定し、乗法的関数の値と全prefixを線形篩で構築します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "square_free_counting",
-   "title": "Square-Free Counting",
-   "summary": "Möbius関数を使い、平方因子を持たない正整数の個数を数えます。"
-  },
-  {
-   "page": "b_12_15",
    "mode": "eulerian_numbers",
    "title": "Eulerian数",
    "summary": "順列の上昇箇所の個数を数えるEulerian三角表を作ります。"
@@ -1929,18 +1858,6 @@
    "mode": "permutation_rank",
    "title": "順列のランク・アンランク",
    "summary": "0..n-1の順列を辞書順の0始まり順位と相互変換。"
-  },
-  {
-   "page": "advanced",
-   "mode": "primality",
-   "title": "64bit Miller–Rabin",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "rho",
-   "title": "64bit Pollard’s Rho",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
    "page": "advanced",
@@ -4332,44 +4249,170 @@
   {
    "page": "number_theory_convolution",
    "mode": "divisor-zeta",
-   "title": "約数ゼータ変換",
-   "summary": "素数の冪に沿って、約数の値を小さい方から集めます。"
+   "title": "約数ゼータ変換 F[n] = Σ_{d|n} f[d]",
+   "summary": "素数 p ごとに f[k·p] += f[k] を小さい k から行い、約数全体の和を作ります。",
+   "source": "number_theory_convolution/divisor_zeta_transform.hpp",
+   "doc": "docs/number_theory_convolution/divisor_zeta_transform.md"
   },
   {
    "page": "number_theory_convolution",
    "mode": "divisor-mobius",
-   "title": "約数メビウス変換",
-   "summary": "加えた順序を逆にたどり、約数和から元の値へ戻します。"
+   "title": "約数メビウス変換（約数ゼータ変換の逆）",
+   "summary": "約数ゼータ変換の更新を逆の順に引いて、約数の和から元の値へ戻します。",
+   "source": "number_theory_convolution/divisor_mobius_transform.hpp",
+   "doc": "docs/number_theory_convolution/divisor_mobius_transform.md"
   },
   {
    "page": "number_theory_convolution",
    "mode": "multiple-zeta",
-   "title": "倍数ゼータ変換",
-   "summary": "大きい添字から、倍数の値を小さい方へ伝えます。"
+   "title": "倍数ゼータ変換 F[n] = Σ_{n|m} f[m]",
+   "summary": "素数 p ごとに f[k] += f[k·p] を大きい k から行い、N 以下の倍数全体の和を作ります。",
+   "source": "number_theory_convolution/multiple_zeta_transform.hpp",
+   "doc": "docs/number_theory_convolution/multiple_zeta_transform.md"
   },
   {
    "page": "number_theory_convolution",
    "mode": "multiple-mobius",
-   "title": "倍数メビウス変換",
-   "summary": "倍数の集計から、ちょうどの値へ逆変換します。"
+   "title": "倍数メビウス変換（倍数ゼータ変換の逆）",
+   "summary": "倍数ゼータ変換の更新を逆の順に引いて、倍数の集計からちょうどの値へ戻します。",
+   "source": "number_theory_convolution/multiple_mobius_transform.hpp",
+   "doc": "docs/number_theory_convolution/multiple_mobius_transform.md"
   },
   {
    "page": "number_theory_convolution",
    "mode": "dirichlet",
-   "title": "Dirichlet Convolution",
-   "summary": "添字の積i*jへ係数の積を加え、約数ごとに集計します。"
+   "title": "Dirichlet 畳み込み c[n] = Σ_{ij=n} a[i]·b[j]",
+   "summary": "i·j ≤ N のすべての組で、添字の積 i·j へ a[i]·b[j] を加えます。",
+   "source": "number_theory_convolution/dirichlet_convolution.hpp",
+   "doc": "docs/number_theory_convolution/dirichlet_convolution.md"
   },
   {
    "page": "number_theory_convolution",
    "mode": "gcd",
-   "title": "GCD Convolution",
-   "summary": "倍数ゼータ・要素積・逆変換で、GCDごとの和を作ります。"
+   "title": "GCD 畳み込み c[k] = Σ_{gcd(i,j)=k} a[i]·b[j]",
+   "summary": "倍数ゼータ変換・要素積・倍数メビウス変換の 3 段で、GCD ごとの和を作ります。",
+   "source": "number_theory_convolution/gcd_convolution.hpp",
+   "doc": "docs/number_theory_convolution/gcd_convolution.md"
   },
   {
    "page": "number_theory_convolution",
    "mode": "lcm",
-   "title": "LCM Convolution",
-   "summary": "約数ゼータ・要素積・逆変換で、LCMごとの和を作ります。"
+   "title": "LCM 畳み込み c[k] = Σ_{lcm(i,j)=k} a[i]·b[j]",
+   "summary": "約数ゼータ変換・要素積・約数メビウス変換の 3 段で、LCM ごとの和を作ります。",
+   "source": "number_theory_convolution/lcm_convolution.hpp",
+   "doc": "docs/number_theory_convolution/lcm_convolution.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "dirichlet_inverse",
+   "title": "Dirichlet 逆元（配列）",
+   "summary": "f(1) の逆元を使い、f * g = ε となる g を小さい添字から 1 つずつ決めます。",
+   "source": "number_theory_convolution/dirichlet_inverse.hpp",
+   "doc": "docs/number_theory_convolution/dirichlet_inverse.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "multiplicative_function_sum",
+   "title": "乗法的関数の表と累積和（SPF から）",
+   "summary": "最小素因数の表で n = p^e·m に分け、乗法的関数の値と累積和を作ります。",
+   "source": "number_theory_convolution/multiplicative_function_sum.hpp",
+   "doc": "docs/number_theory_convolution/multiplicative_function_sum.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "divisor_count_sum",
+   "title": "約数の個数の和 Σ τ(k) = Σ floor(n/i)",
+   "summary": "Σ τ(k) を Σ floor(n/i) に直し、商が同じ i の区間ごとにまとめて足します。",
+   "source": "number_theory_convolution/divisor_count_sum.hpp",
+   "doc": "docs/number_theory_convolution/divisor_count_sum.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "summatory_totient",
+   "title": "φ の総和 Φ(n)（メモつき再帰）",
+   "summary": "Σ_{d≤n} Φ(floor(n/d)) = n(n+1)/2 から Φ(n) を、商の区間ごとのメモつき再帰で求めます。",
+   "source": "number_theory_convolution/summatory_totient.hpp",
+   "doc": "docs/number_theory_convolution/summatory_totient.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "mertens",
+   "title": "Mertens 関数 M(n) = Σ μ(i)（メモつき再帰）",
+   "summary": "Σ_{d≤n} M(floor(n/d)) = 1 から M(n) を、篩の表と商の区間ごとのメモつき再帰で求めます。",
+   "source": "number_theory_convolution/mertens.hpp",
+   "doc": "docs/number_theory_convolution/mertens.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "square_free_counting",
+   "title": "平方因子を持たない数の個数",
+   "summary": "√n 以下の d について μ(d)·floor(n/d²) を足し、平方因子のない数を数えます。",
+   "source": "number_theory_convolution/square_free_counting.hpp",
+   "doc": "docs/number_theory_convolution/square_free_counting.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "dirichlet_prefix_product",
+   "title": "商の表の Dirichlet 積（双曲線法）",
+   "summary": "商 floor(N/i) ごとの累積和の表どうしの Dirichlet 積を、双曲線法で求めます。",
+   "source": "number_theory_convolution/dirichlet_prefix_product.hpp",
+   "doc": "docs/number_theory_convolution/dirichlet_prefix_product.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "dirichlet_prefix_inverse",
+   "title": "商の表の Dirichlet 逆元",
+   "summary": "商ごとの累積和の表で、f * g = ε となる g の累積和を小さい商から求めます。",
+   "source": "number_theory_convolution/dirichlet_inverse.hpp",
+   "doc": "docs/number_theory_convolution/dirichlet_inverse.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "prime_counting",
+   "title": "素数の個数 π(N)（Lucy DP）",
+   "summary": "商 floor(N/i) ごとに S(x) = x − 1 から始め、√N 以下の素数で合成数を消す Lucy DP です。",
+   "source": "number_theory_convolution/prime_counting.hpp",
+   "doc": "docs/number_theory_convolution/prime_counting.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "prime_sum",
+   "title": "素数の和（prime_sum_sieve）",
+   "summary": "Lucy DP と同じ表の更新で、素数 p の h(p)（1・p・p²）の和を商ごとに求めます。",
+   "source": "number_theory_convolution/prime_sum.hpp",
+   "doc": "docs/number_theory_convolution/prime_sum.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "min25_sieve",
+   "title": "Min_25 篩（乗法的関数の総和）",
+   "summary": "素数での和の表を作り、最小素因数で分けた再帰で乗法的関数の総和を求めます。",
+   "source": "number_theory_convolution/min25_sieve.hpp",
+   "doc": "docs/number_theory_convolution/min25_sieve.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "multiplicative_summatory",
+   "title": "乗法的関数の総和（素数での和から）",
+   "summary": "商ごとの素数での和を受け取り、素数冪の値から乗法的関数の総和を組み立てます。",
+   "source": "number_theory_convolution/multiplicative_summatory.hpp",
+   "doc": "docs/number_theory_convolution/multiplicative_summatory.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "primality",
+   "title": "64 ビットの Miller–Rabin 素数判定",
+   "summary": "2〜37 で試し割りし、7 個の底で Miller–Rabin を行う 64 ビットの決定的な素数判定です。",
+   "source": "number_theory_convolution/miller_rabin.hpp",
+   "doc": "docs/number_theory_convolution/miller_rabin.md"
+  },
+  {
+   "page": "number_theory_convolution",
+   "mode": "rho",
+   "title": "64 ビットの Pollard–Rho 素因数分解",
+   "summary": "seed からの SplitMix64 と Brent の循環検出で因数を探し、素数になるまで分けていきます。",
+   "source": "number_theory_convolution/pollard_rho.hpp",
+   "doc": "docs/number_theory_convolution/pollard_rho.md"
   },
   {
    "page": "combinatorics",
