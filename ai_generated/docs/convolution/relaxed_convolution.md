@@ -7,7 +7,7 @@ documentation_of: //convolution/relaxed_convolution.hpp
 
 両列の係数を1項ずつ受け取り、その時点の積の係数を返します。前の出力を次の入力に使えるため、自己依存する級数にも使えます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#relaxed_convolution) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#relaxed_convolution) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

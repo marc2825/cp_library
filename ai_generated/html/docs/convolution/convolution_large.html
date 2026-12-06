@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/convolution_large.hpp"><code>convolution/convolution_large.hpp</code></a></p><h1 id="巨大配列の畳み込み">巨大配列の畳み込み</h1>
 <p>配列を分割し、各ブロック対の積を足すことで単一NTTの容量より長い結果を扱います。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#convolution_large">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/convolution/index.html#convolution_large">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>convolution_large&lt;Mod,Root&gt;(a,b,block_size=fps_max_size&lt;Mod,Root&gt;())</code>→vector<int>。block_sizeは正の2冪かつNTT容量の半分以下（容量1では1）。</p>
 <p>結果を全てメモリに保持します。外部記憶方式ではありません。空を含むと空。不正ブロックinvalid_argument、結果長の超過length_error。変換結果のブロック間キャッシュはせず、同じ入力ブロックを繰り返し変換します。</p>

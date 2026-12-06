@@ -556,34 +556,6 @@
   },
   {
    "page": "polynomial_extensions",
-   "mode": "wrap_convolution",
-   "code": "Q-04",
-   "title": "mod 2^64 畳み込み",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "nimber_convolution",
-   "code": "Q-05",
-   "title": "GF(2^64) 畳み込み",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "transpose",
-   "code": "Q-06",
-   "title": "転置原理・固定畳み込みの共有前計算",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "doubling",
-   "code": "Q-07",
-   "title": "NTT Doubling",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
    "mode": "subset_sum",
    "code": "Q-08",
    "title": "Sharp P Subset Sum",
@@ -594,48 +566,6 @@
    "mode": "prefix_sum",
    "code": "Q-09",
    "title": "多項式の不定和分",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "rader",
-   "code": "Q-20",
-   "title": "Rader FFT",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "bluestein",
-   "code": "Q-21",
-   "title": "Bluestein FFT",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "ntt64",
-   "code": "Q-22",
-   "title": "Goldilocks 64bit NTT",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "avx2",
-   "code": "Q-23",
-   "title": "AVX2 NTT",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "cyclic_tensor",
-   "code": "Q-25",
-   "title": "多変数巡回畳み込み",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "multiplicative",
-   "code": "Q-26",
-   "title": "乗法剰余添字の畳み込み",
    "summary": "係数表と途中計算を入力から追います。"
   },
   {
@@ -692,13 +622,6 @@
    "mode": "composed",
    "code": "Q-34",
    "title": "Composed Sum / Product",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "middle",
-   "code": "Q-35",
-   "title": "高速中間積",
    "summary": "係数表と途中計算を入力から追います。"
   },
   {
@@ -1323,48 +1246,6 @@
   },
   {
    "page": "b_16_20",
-   "mode": "relaxed_convolution",
-   "title": "Relaxed / Online Convolution",
-   "summary": "両列の係数を1項ずつ受け取り、その時点の積の係数を返します。前の出力を次の入力に使えるため、自己依存する級数にも使えます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "gcd_lcm_convolution",
-   "title": "GCD / LCM Convolution（共通入口）",
-   "summary": "約数・倍数の変換を使う3.14の実装を共有します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "min_plus_convolution",
-   "title": "Min-Plus Convolution（共通入口）",
-   "summary": "3.12の凸・凹形状を使うMin-Plus実装を共有します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "multidimensional_convolution",
-   "title": "多次元畳み込み",
-   "summary": "各軸に沿って添字を加える通常の多次元積を、Kronecker置換で1回のNTT畳み込みへ変換します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "convolution_large",
-   "title": "巨大配列の畳み込み",
-   "summary": "配列を分割し、各ブロック対の積を足すことで単一NTTの容量より長い結果を扱います。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "middle_product",
-   "title": "Middle Product",
-   "summary": "連続する窓と短い列の内積をまとめて求めます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "chirp_z",
-   "title": "Chirp-Z Transform",
-   "summary": "多項式を等比数列の点start*ratio^kで評価します。"
-  },
-  {
-   "page": "b_16_20",
    "mode": "composition",
    "title": "FPS合成",
    "summary": "有限多項式fをgへ代入した低次項を求めます。"
@@ -1611,24 +1492,6 @@
   },
   {
    "page": "transform_a",
-   "mode": "karatsuba",
-   "title": "Karatsuba畳み込み",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "transform_a",
-   "mode": "fwht",
-   "title": "FWHT / Walsh–Hadamard変換",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "transform_a",
-   "mode": "bitwise",
-   "title": "AND / OR / XOR Convolution",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "transform_a",
    "mode": "ranked",
    "title": "Ranked Zeta Transform",
    "summary": "係数列・変換・行操作の内部状態を入力から追います。"
@@ -1703,12 +1566,6 @@
    "page": "advanced",
    "mode": "subset",
    "title": "Subset Convolution",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "crt",
-   "title": "任意mod畳み込み",
    "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
@@ -4513,38 +4370,226 @@
   {
    "page": "convolution",
    "mode": "ntt",
-   "title": "NTT",
-   "summary": "有限体の単位根、ビット反転、バタフライを追います。"
+   "title": "数論変換 NTT（mod p の FFT）",
+   "summary": "ビット反転の並べ替えと、長さを倍にしていくバタフライで、mod p の 1 の冪根での値を求めます。",
+   "source": "convolution/ntt.hpp",
+   "doc": "docs/convolution/ntt.md"
   },
   {
    "page": "convolution",
    "mode": "convolution",
-   "title": "通常のmod畳み込み",
-   "summary": "0埋め・変換・各点積・逆変換で多項式を掛けます。"
+   "title": "mod p の畳み込み convolution<Mod>",
+   "summary": "0 埋めして両方を NTT し、各点積を逆変換して多項式の積を求めます。短い方が 32 以下なら素朴な積です。",
+   "source": "convolution/convolution.hpp",
+   "doc": "docs/convolution/convolution.md"
   },
   {
    "page": "convolution",
    "mode": "integer",
-   "title": "整数畳み込み・CRT",
-   "summary": "3法の剰余から、負の値も正確に復元します。"
+   "title": "整数の畳み込み convolution_ll（3 素数の CRT）",
+   "summary": "3 つの NTT 素数での積を CRT で合わせ、負の値も含む long long の係数を正確に復元します。",
+   "source": "convolution/convolution_ll.hpp",
+   "doc": "docs/convolution/convolution_ll.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "convolution_mod",
+   "title": "任意の法の畳み込み convolution_mod（3 素数の CRT）",
+   "summary": "3 つの NTT 素数で畳み込み、Garner 法で正確な値を復元してから目的の法で割ります。",
+   "source": "convolution/convolution_mod.hpp",
+   "doc": "docs/convolution/convolution_mod.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "convolution_u64",
+   "title": "mod 2^64 の畳み込み convolution_u64",
+   "summary": "係数を 16 ビットずつ 4 桁に分け、桁の和ごとに 2 素数の NTT と CRT で求めてずらして足します。",
+   "source": "convolution/convolution_u64.hpp",
+   "doc": "docs/convolution/convolution_u64.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "ntt64",
+   "title": "64 ビットの NTT ntt64（Goldilocks 素数）",
+   "summary": "法 2^64 − 2^32 + 1、原始根 7 の NTT と、その法での畳み込みを段ごとに追います。",
+   "source": "convolution/ntt64.hpp",
+   "doc": "docs/convolution/ntt64.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "ntt_avx2",
+   "title": "AVX2 の NTT ntt_avx2",
+   "summary": "値を Montgomery 形にし、半分の長さが 8 以上の段は 8 組のバタフライをまとめて計算します。",
+   "source": "convolution/ntt_avx2.hpp",
+   "doc": "docs/convolution/ntt_avx2.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "ntt_doubling",
+   "title": "NTT の長さの倍化 ntt_doubling",
+   "summary": "長さ n の変換から係数を戻して ζ^i を掛け、奇数番目の値を足して長さ 2n の変換を作ります。",
+   "source": "convolution/ntt_doubling.hpp",
+   "doc": "docs/convolution/ntt_doubling.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "convolution_large",
+   "title": "NTT の上限を超える畳み込み convolution_large",
+   "summary": "列をブロックに分け、ブロック対の積を結果の位置へ足して、NTT の容量より長い積を求めます。",
+   "source": "convolution/convolution_large.hpp",
+   "doc": "docs/convolution/convolution_large.md"
   },
   {
    "page": "convolution",
    "mode": "fft-real",
-   "title": "実数FFT",
-   "summary": "実数列の全スペクトルと共役対称性を見ます。"
+   "title": "実数の FFT fft_real",
+   "summary": "実数列を double の FFT で変換し、全スペクトルと共役対称性を追います。",
+   "source": "convolution/fft.hpp",
+   "doc": "docs/convolution/fft.md"
   },
   {
    "page": "convolution",
    "mode": "fft-complex",
-   "title": "複素FFT",
-   "summary": "複素平面の単位根と、逆変換の正規化を追います。"
+   "title": "複素数の FFT fft（順・逆）",
+   "summary": "複素平面の 1 の冪根でのバタフライと、逆変換の 1/n の正規化を追います。",
+   "source": "convolution/fft.hpp",
+   "doc": "docs/convolution/fft.md"
   },
   {
    "page": "convolution",
    "mode": "convolution-fft",
-   "title": "FFT畳み込み",
-   "summary": "実数・複素数の積を求め、定義式との差を見ます。"
+   "title": "FFT による畳み込み convolution_fft（実数・複素数）",
+   "summary": "実数・複素数の列を FFT で掛け、定義どおりの積との差を確かめます。",
+   "source": "convolution/convolution_fft.hpp",
+   "doc": "docs/convolution/convolution_fft.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "rader_fft",
+   "title": "素数の長さの FFT（Rader 法）rader_fft",
+   "summary": "原始根で添字を並べ替え、長さ p − 1 の巡回畳み込みで素数の長さの DFT を求めます。",
+   "source": "convolution/rader_fft.hpp",
+   "doc": "docs/convolution/rader_fft.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "bluestein_fft",
+   "title": "任意の長さの FFT（Bluestein 法）bluestein_fft",
+   "summary": "jk = (j² + k² − (k − j)²)/2 で DFT を畳み込みに直し、2 冪の長さの FFT で求めます。",
+   "source": "convolution/bluestein_fft.hpp",
+   "doc": "docs/convolution/bluestein_fft.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "middle_product",
+   "title": "中間積 middle_product",
+   "summary": "b を反転して a と掛け、全長の積の中央から h[k] = Σ a[k + i]·b[i] を取り出します。",
+   "source": "convolution/middle_product.hpp",
+   "doc": "docs/convolution/middle_product.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "fast_middle_product",
+   "title": "長さ |a| の巡回積で求める中間積 fast_middle_product",
+   "summary": "反転した b との長さ |a| の巡回積で、回り込みが届かない中央の区間だけを使います。",
+   "source": "convolution/fast_middle_product.hpp",
+   "doc": "docs/convolution/fast_middle_product.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "transposed_convolution",
+   "title": "転置原理：固定した核の畳み込みとその転置 TransposedConvolutionPlan",
+   "summary": "核のスペクトルを前計算し、apply（M·x）と transpose（M^T·w）を同じ変換で計算します。",
+   "source": "convolution/transposed_convolution.hpp",
+   "doc": "docs/convolution/transposed_convolution.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "relaxed_convolution",
+   "title": "オンライン（Relaxed）畳み込み RelaxedConvolution",
+   "summary": "a_t, b_t を 1 項ずつ受け取り、ブロックの積を後の出力へ予約しながら c_t を返します。",
+   "source": "convolution/relaxed_convolution.hpp",
+   "doc": "docs/convolution/relaxed_convolution.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "chirp_z",
+   "title": "Chirp-Z 変換（等比数列の点での多点評価）chirp_z",
+   "summary": "ik = C(i + k, 2) − C(i, 2) − C(k, 2) で等比数列の点での値を 1 回の畳み込みにします。",
+   "source": "convolution/chirp_z.hpp",
+   "doc": "docs/convolution/chirp_z.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "karatsuba",
+   "title": "Karatsuba 法の畳み込み convolution_karatsuba",
+   "summary": "半分に分けた 3 回の積と中央の差で、long long の係数の積を再帰的に求めます。",
+   "source": "convolution/karatsuba.hpp",
+   "doc": "docs/convolution/karatsuba.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "convolution_nimber",
+   "title": "nimber（GF(2^64)）の畳み込み convolution_nimber",
+   "summary": "係数の和を xor、積を nim 積とする畳み込みを、Karatsuba 法の再帰で求めます。",
+   "source": "convolution/convolution_nimber.hpp",
+   "doc": "docs/convolution/convolution_nimber.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "multiplicative_convolution",
+   "title": "添字の積の畳み込み multiplicative_convolution",
+   "summary": "添字 1〜p − 1 を原始根の指数に並べ替え、i·j mod p を指数の和の畳み込みにします。",
+   "source": "convolution/multiplicative_convolution.hpp",
+   "doc": "docs/convolution/multiplicative_convolution.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "multidimensional_convolution",
+   "title": "多次元の畳み込み multidimensional_convolution",
+   "summary": "結果の形の行優先の歩幅で各要素を 1 次元へ置き、1 回の畳み込みで多次元の積を求めます。",
+   "source": "convolution/multidimensional_convolution.hpp",
+   "doc": "docs/convolution/multidimensional_convolution.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "multidimensional_cyclic_convolution",
+   "title": "多次元の巡回畳み込み multidimensional_cyclic_convolution",
+   "summary": "各軸の長さで回り込む巡回の積を、通常の多次元の積を各軸の余りの位置へ足して求めます。",
+   "source": "convolution/multidimensional_cyclic_convolution.hpp",
+   "doc": "docs/convolution/multidimensional_cyclic_convolution.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "gcd_lcm_convolution",
+   "title": "GCD・LCM 畳み込み（共通の入口）",
+   "summary": "倍数・約数のゼータ変換、各点積、メビウス変換の 3 段で、GCD・LCM ごとの和を求めます。",
+   "source": "convolution/gcd_lcm_convolution.hpp",
+   "doc": "docs/convolution/gcd_lcm_convolution.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "min_plus_convolution",
+   "title": "Min-Plus 畳み込み（共通の入口）",
+   "summary": "凸・凹の組み合わせに応じて、差分の併合や単調性による分割統治で min-plus 畳み込みを求めます。",
+   "source": "convolution/min_plus_convolution.hpp",
+   "doc": "docs/convolution/min_plus_convolution.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "fwht",
+   "title": "Walsh–Hadamard 変換 fwht",
+   "summary": "ビットごとに (u + v, u − v) を作る変換と、2 で割って戻す逆変換を追います。",
+   "source": "convolution/fwht.hpp",
+   "doc": "docs/convolution/fwht.md"
+  },
+  {
+   "page": "convolution",
+   "mode": "bitwise_convolution",
+   "title": "AND・OR・XOR の畳み込み",
+   "summary": "ゼータ・メビウス変換（AND・OR）か Walsh–Hadamard 変換（XOR）で、添字のビット演算ごとの和を求めます。",
+   "source": "convolution/bitwise_convolution.hpp",
+   "doc": "docs/convolution/bitwise_convolution.md"
   },
   {
    "page": "fps",

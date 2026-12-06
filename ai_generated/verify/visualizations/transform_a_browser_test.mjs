@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
@@ -30,7 +34,7 @@ try{
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
   const entries=[...new Map(JSON.parse(fs.readFileSync(path.join(root,'verify/transform_a/manifest.json'),'utf8')).algorithms.map(e=>[e.mode,e])).values()];
-  const algorithms=entries;
+  const algorithms=entries.filter(e=>moved.kept('transform_a',e.mode));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   let revision=0;
   for(const {mode,title}of algorithms){
@@ -46,11 +50,16 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='gf2')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
+  // 選択肢は移していないモードだけで、既定はその先頭
+  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/transform_a/index.html')).href+'?case=kept'});
+  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
+  assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
   await evaluate("document.getElementById('mode').value='inverse';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='逆行列'");
   await evaluate("document.getElementById('input').value=JSON.stringify({a:[[1,2],[2,4]],modulus:17})");await click('run');
   assert.equal(await evaluate("document.getElementById('result').textContent"),'null');
   await evaluate("document.getElementById('input').value=JSON.stringify({a:[[1]],modulus:12})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
-  assert.deepEqual(errors,[]);console.log('8 browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed');
+  assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, kept options, mode switch, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

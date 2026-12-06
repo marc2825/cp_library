@@ -100,21 +100,34 @@
         "shift_sample_points", "binomial_prefix_sum"],
       math_a: ["stirling", "bell", "partition_numbers", "derangements", "burnside", "polya"],
     },
+    convolution: {
+      polynomial_extensions: ["wrap_convolution", "nimber_convolution", "transpose", "doubling", "rader", "bluestein", "ntt64", "avx2",
+        "cyclic_tensor", "multiplicative", "middle"],
+      b_16_20: ["relaxed_convolution", "gcd_lcm_convolution", "min_plus_convolution", "multidimensional_convolution", "convolution_large",
+        "middle_product", "chirp_z"],
+      transform_a: ["karatsuba", "fwht", "bitwise"],
+      advanced: ["crt"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
     advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap",
       mo: "mo_with_updates", connectivity: "offline_dynamic_connectivity", virtual: "virtual_tree", sack: "dsu_on_tree", lct: "link_cut_tree",
-      lichao: "li_chao_tree", monotone: "monotone_minima", minplus: "min_plus_convolution"},
+      lichao: "li_chao_tree", monotone: "monotone_minima", minplus: "min_plus_convolution", crt: "convolution_mod"},
     // graph_extensions#boruvka の例は値の xor を重みにした完全グラフ（xor_minimum_spanning_tree）だった
     graph_extensions: {boruvka: "xor_minimum_spanning_tree"},
+    // polynomial_extensions#middle は convolution/fast_middle_product.hpp（NTT の中間積）の図解
+    polynomial_extensions: {wrap_convolution: "convolution_u64", nimber_convolution: "convolution_nimber", transpose: "transposed_convolution",
+      doubling: "ntt_doubling", rader: "rader_fft", bluestein: "bluestein_fft", avx2: "ntt_avx2", cyclic_tensor: "multidimensional_cyclic_convolution",
+      multiplicative: "multiplicative_convolution", middle: "fast_middle_product"},
+    transform_a: {bitwise: "bitwise_convolution"},
   };
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
-    number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論"};
+    number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

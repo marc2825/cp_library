@@ -46,7 +46,7 @@ try{
     await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');await check("document.getElementById('input-error').textContent===''");
     if(['subset','aho','eertree'].includes(mode)){await click('next');await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await check('document.documentElement.scrollWidth<=391');if(mode==='crt')await shot('mobile');
+    await check('document.documentElement.scrollWidth<=391');if(mode==='subset')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
   // 空の入力でも 1 手順だけ出して再生ボタンを止める（Mo with Updates・凸 Min-Plus Convolution は新しいページへ移したので Aho–Corasick で確かめる）。

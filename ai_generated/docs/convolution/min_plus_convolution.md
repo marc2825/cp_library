@@ -7,7 +7,7 @@ documentation_of: //convolution/min_plus_convolution.hpp
 
 3.12の凸・凹形状を使うMin-Plus実装を共有します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#min_plus_convolution) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#min_plus_convolution) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

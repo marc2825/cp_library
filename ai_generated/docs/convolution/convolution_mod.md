@@ -5,7 +5,7 @@ documentation_of: //convolution/convolution_mod.hpp
 
 # 任意mod畳み込み
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#crt) / [実装](../../convolution/convolution_mod.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/convolution/index.html#convolution_mod) / [実装](../../convolution/convolution_mod.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -37,4 +37,4 @@ int main() {
 
 [追加分の検証入口](../../verify/run_advanced.py)で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+[図解](../../visualizations/convolution/index.html#convolution_mod)は C++ と同じ値・同じ例外の条件で動きます。図で省略していること（3 回の畳み込みの値を定義どおりの和で求める）は、図解の「図で省略していること」に書いています。

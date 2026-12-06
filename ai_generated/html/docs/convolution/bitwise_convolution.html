@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/bitwise_convolution.hpp"><code>convolution/bitwise_convolution.hpp</code></a></p><h1 id="and--or--xor-convolution">AND / OR / XOR Convolution</h1>
 <p>添字のAND・OR・XORで係数を集計します。3.16と3.19は同じ公開関数を共有します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/transform_a/index.html#bitwise">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/convolution/index.html#bitwise_convolution">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>bitwise_and_convolution&lt;T&gt;(a,b)</code> / <code>bitwise_or_convolution&lt;T&gt;(a,b)</code> / <code>bitwise_xor_convolution&lt;T&gt;(a,b)</code> はvector<T>を受け取りvector<T>を返します。両入力は同じ正の2冪長N。空・非2冪・長さ不一致はinvalid_argument。自動paddingは行わず、入力を変更しません。c[k]=Σ_(i op j=k)a[i]*b[j]です。</p>
 <p>AND/ORはT(0)、+=、-=、積を持つ環で可。合成数法・除算なしの型も使え、積の順はa[i]*b[j]を保持します。XORはさらにFWHTの2で割れる条件が必要です。標準整数の途中の加減乗算超過はoverflow_error。XORの逆で割り切れなければdomain_error。符号なしは変換途中の負数でも拒否します。boolは未対応。</p>

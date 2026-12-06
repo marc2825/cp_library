@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/relaxed_convolution.hpp"><code>convolution/relaxed_convolution.hpp</code></a></p><h1 id="relaxed--online-convolution">Relaxed / Online Convolution</h1>
 <p>両列の係数を1項ずつ受け取り、その時点の積の係数を返します。前の出力を次の入力に使えるため、自己依存する級数にも使えます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#relaxed_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/convolution/index.html#relaxed_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>RelaxedConvolution&lt;Mod=998244353,Root=3&gt;(terms)</code>、<code>append(int a_t,int b_t)-&gt;int</code>、<code>size()</code>、<code>capacity()</code>。容量は出力項数、0も可。素数Modと原始根Root、terms≤fps_max_sizeが必要。</p>
 <p>入力は正規化し出力は[0,Mod)。満杯はlength_error。各組(i,j)をmin(i,j)の最高位bitごとに分け、完成したブロックと先頭側の帯の積を将来の係数へ予約します。0番目を含む項は即時計算します。例外発生時のオブジェクトの再利用は保証しません。</p>

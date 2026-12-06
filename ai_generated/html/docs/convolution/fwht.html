@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/fwht.hpp"><code>convolution/fwht.hpp</code></a></p><h1 id="fwht--walshhadamard変換">FWHT / Walsh–Hadamard変換</h1>
 <p>ビット集合のXORに対応する高速変換です。3.16のヘッダは3.19の共通実装をincludeします。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/transform_a/index.html#fwht">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/convolution/index.html#fwht">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>fwht&lt;T&gt;(vector&lt;T&gt;&amp; f, bool inverse=false)</code>。正の2冪長Nのみ。空・非2冪は変更前にinvalid_argument。添字は自然順（Hadamard順）で、F[s]=Σ_t (-1)^popcount(s&amp;t)f[t]、順変換は正規化なし。長さ1はそのままです。</p>
 <p>逆変換はビット段を逆順に進め、各butterflyで2で割ります。Tは可換な加法群とT(2)による除算が必要。独自mod型は2が可逆な場合に使います（N&gt;1の標数2は不可）。整数では各除算が割り切れることを検査し、不成立はdomain_error。標準整数の途中の加減算超過はoverflow_error、符号なしの負数も拒否。途中の例外では既に処理した値が残ります。独自型の算術・浮動小数点誤差は利用者が管理します。</p>

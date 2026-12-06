@@ -32,13 +32,13 @@ function parse(raw){
    const parts=token.split(',');if(parts.length>(complex?2:1)||parts.some(x=>!x.trim()||!Number.isFinite(Number(x))||Math.abs(Number(x))>1e6))throw Error(complex?'係数は実部,虚部で、各成分を±1000000以内にしてください。':'実数係数を±1000000以内で入力してください。');return [Number(parts[0]),Number(parts[1]||0)];});
  }
  c.a=row(c.a);c.b=single?[]:row(c.b);c.single=single;c.integer=integer;c.complex=complex;
- if(single&&c.a.length&&(c.a.length&(c.a.length-1)))throw Error('変換の長さは2冪にしてください。畳み込みは自動0埋めします。');
+ if(single&&c.a.length&&(c.a.length&(c.a.length-1)))throw Error('変換の長さは2冪にしてください（C++ は invalid_argument を投げます）。畳み込みは自動0埋めします。');
  if(!Object.hasOwn(primes,String(c.modulus)))throw Error('法は17、97、998244353から選んでください。');c.modulus=String(c.modulus);
  c.focus=Number(c.focus);if(!Number.isInteger(c.focus)||c.focus<0||c.focus>15)throw Error('注目する係数は0〜15にしてください。');
  c.size=single?c.a.length:c.a.length&&c.b.length?c.a.length+c.b.length-1:0;c.padded=c.size?1:0;while(c.padded<c.size)c.padded*=2;
  if(c.mode==='integer'&&c.size){
   const abs=x=>x<0n?-x:x,stats=a=>a.map(BigInt).map(abs).reduce((r,x)=>[r[0]+x,r[1]>x?r[1]:x],[0n,0n]);const a=stats(c.a),b=stats(c.b);c.bound=String(a[0]*b[1]<b[0]*a[1]?a[0]*b[1]:b[0]*a[1]);
-  if(BigInt(c.bound)>1n<<63n)throw Error('整数版の絶対値上限が2^63を超えます。打ち消しがあっても拒否します。');
+  if(BigInt(c.bound)>1n<<63n)throw Error('整数版の絶対値上限 min(Σ|a|·max|b|, Σ|b|·max|a|) が 2^63 を超えます（C++ は overflow_error を投げます）。打ち消しがあっても拒否します。');
  }
  return c;
 }
@@ -67,12 +67,15 @@ function run(raw){const c=parse(raw),frames=[],arrays={},state={stage:'initial',
  }
  if(!c.size){state.stage='done';state.phase='完了';state.result=[];emit('空の結果','空の変換、または空を含む畳み込みは空です。',true);return {config:c,frames};}
  if(c.single){state.result=trace(c.a,'A',c.mode!=='fft-real'&&c.direction==='inverse',c.mode==='ntt'?BigInt(c.modulus):null,primes[c.modulus]);}
+ else if(c.mode==='integer'&&(c.a.every(x=>BigInt(x)===0n)||c.b.every(x=>BigInt(x)===0n))){
+  state.result=Array(c.size).fill(0n);arrays.C=[...state.result];state.bank='C';state.phase='完了';emit('どちらかが全部 0','convolution_ll は片方の係数がすべて 0 なら、NTT をせずに 0 の列を返します。',true);
+ }
  else if(c.mode==='integer'){
   const ps=[167772161n,469762049n,1224736769n],rows=[];state.phase='CRT';
   for(const p of ps){const row=convolve(p);rows.push([...row]);state.residues.push({modulus:p,values:[...row]});emit(`mod ${p} の結果を保存`,'3つの異なる素数で同じ畳み込みを計算します。',true);}
   const [p0,p1,p2]=ps,P=p0*p1*p2;state.result=[];state.bank='C';arrays.C=[];state.modulus=null;state.stage='crt';state.phase='CRT復元';state.pair=[];state.twiddle=null;
   for(let i=0;i<c.size;++i){const r0=rows[0][i],t1=mod((rows[1][i]-r0)*power(p0,p1-2n,p1),p1),low=r0+p0*t1,t2=mod((rows[2][i]-low)*power(p0*p1%p2,p2-2n,p2),p2),residue=low+p0*p1*t2,value=residue>P/2n?residue-P:residue;
-   if(value<-(1n<<63n)||value>=(1n<<63n))throw Error('復元した係数がlong longの範囲を超えます。');state.result.push(value);arrays.C.push(value);state.crt.push({i,r0,t1,t2,residue,value});state.j=i;emit(`係数${i}をCRTで復元`,'混合基数の桁を求め、P/2より大きければPを引いて負の値へ戻します。',true);}
+   if(value<-(1n<<63n)||value>=(1n<<63n))throw Error('復元した係数がlong longの範囲を超えます（C++ は overflow_error を投げます）。');state.result.push(value);arrays.C.push(value);state.crt.push({i,r0,t1,t2,residue,value});state.j=i;emit(`係数${i}をCRTで復元`,'混合基数の桁を求め、P/2より大きければPを引いて負の値へ戻します。',true);}
  }else {
   const result=convolve(c.mode==='convolution'?BigInt(c.modulus):null,primes[c.modulus]);
   state.result=c.mode==='convolution-fft'&&c.kind==='real'?result.map(x=>x[0]):result;
