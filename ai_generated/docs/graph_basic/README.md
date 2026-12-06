@@ -9,7 +9,7 @@ documentation_of: //graph_basic/all.hpp
 
 | やりたいこと | 説明・usage | ヘッダ | 図解 |
 |---|---|---|---|
-| 静的隣接リスト・辺ID・逆向きarc | [CSR Graph](csr_graph.md) | [csr_graph.hpp](../../graph/csr_graph.hpp) | [辺の配置](../../visualizations/foundation_structures/index.html#csr_graph) |
+| 静的隣接リスト・辺ID・逆向きarc | [CSR Graph](csr_graph.md) | [csr_graph.hpp](../../graph/csr_graph.hpp) | [辺の配置](../../visualizations/graph_basic/index.html#csr_graph) |
 | 最小の辺数 | [BFS](bfs.md) | [bfs.hpp](../../graph_basic/bfs.hpp) | [FIFO](../../visualizations/graph_basic/index.html#bfs) |
 | 到達探索・行きがけ順・帰りがけ順 | [DFS](dfs.md) | [dfs.hpp](../../graph_basic/dfs.hpp) | [スタック](../../visualizations/graph_basic/index.html#dfs) |
 | 重み 0/1 の最短路 | [0-1 BFS](zero_one_bfs.md) | [zero_one_bfs.hpp](../../graph_basic/zero_one_bfs.hpp) | [deque](../../visualizations/graph_basic/index.html#zero-one) |
@@ -63,6 +63,7 @@ python3 verify/run_graph_basic.py --sanitize
 python3 verify/run_graph_tree.py --stress
 python3 verify/run_graph_tree.py --sanitize --stress
 node verify/visualizations/graph_basic_model_test.js
+node verify/visualizations/graph_basic_variants_model_test.js
 node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chromium
 ```
 
@@ -70,7 +71,7 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 
 600 グラフでは辺数を制限した歩道 DP、負閉路からの伝播、復元経路の全辺と重み、再帰 DFS、順列による DAG 判定、全辺部分集合による最小全域森を照合します。20 万頂点の鎖、20 万孤立点を含む 1 辺の負閉路、多重辺・自己ループ・負辺・空グラフも含みます。debug/release 両方、ASan/UBSan で検査します。
 
-既存グラフ・木の検証でも 1,920 ランダムケース、旧 API、LowLink、LCA/HLD 等、20 万頂点の鎖を確認します。図解のモデルも独立オラクルと比較し、ブラウザでは全 11 モードと入力変更・再生・スマホ幅を検証します。**オンライン提出・AC を実施したという意味ではありません。**
+既存グラフ・木の検証でも 1,920 ランダムケース、旧 API、LowLink、LCA/HLD 等、20 万頂点の鎖を確認します。図解は [グラフの探索・最短路・全域木](../../visualizations/graph_basic/index.html) の 1 ページに 36 件をまとめています。図解のモデルは作業中に C++ で出した値（126 件）・独立オラクルと比較し、ブラウザでは 36 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。**オンライン提出・AC を実施したという意味ではありません。**
 
 [参考資料・設計判断](references.md) / [解説一覧](../../visualizations/index.html)
 
@@ -78,15 +79,15 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
-| Radix Heap Dijkstra | [hpp](../../graph_basic/radix_heap_dijkstra.hpp) | [説明](radix_heap_dijkstra.md) | [操作](../../visualizations/graph_a/index.html#radix_heap_dijkstra) |
-| Dial's Algorithm | [hpp](../../graph_basic/dial_shortest_path.hpp) | [説明](dial_shortest_path.md) | [操作](../../visualizations/graph_a/index.html#dial_shortest_path) |
-| DAG最短路 | [hpp](../../graph_basic/dag_shortest_path.hpp) | [説明](dag_shortest_path.md) | [操作](../../visualizations/graph_a/index.html#dag_shortest_path) |
-| Johnson's Algorithm | [hpp](../../graph_basic/johnson.hpp) | [説明](johnson.md) | [操作](../../visualizations/graph_a/index.html#johnson) |
-| 重み付き経路の結果型 | [hpp](../../graph_basic/weighted_path.hpp) | [説明](weighted_path.md) | [操作](../../visualizations/graph_a/index.html#k_shortest_paths) |
-| K-th Shortest Path | [hpp](../../graph_basic/k_shortest_paths.hpp) | [説明](k_shortest_paths.md) | [操作](../../visualizations/graph_a/index.html#k_shortest_paths) |
-| K-th Shortest Walk | [hpp](../../graph_basic/k_shortest_walks.hpp) | [説明](k_shortest_walks.md) | [操作](../../visualizations/graph_a/index.html#k_shortest_walks) |
-| 補グラフBFS | [hpp](../../graph_basic/complement_bfs.hpp) | [説明](complement_bfs.md) | [操作](../../visualizations/graph_a/index.html#complement_bfs) |
-| Functional Graph | [hpp](../../graph_basic/functional_graph.hpp) | [説明](functional_graph.md) | [操作](../../visualizations/graph_a/index.html#functional_graph) |
+| Radix Heap Dijkstra | [hpp](../../graph_basic/radix_heap_dijkstra.hpp) | [説明](radix_heap_dijkstra.md) | [操作](../../visualizations/graph_basic/index.html#radix_heap_dijkstra) |
+| Dial's Algorithm | [hpp](../../graph_basic/dial_shortest_path.hpp) | [説明](dial_shortest_path.md) | [操作](../../visualizations/graph_basic/index.html#dial_shortest_path) |
+| DAG最短路 | [hpp](../../graph_basic/dag_shortest_path.hpp) | [説明](dag_shortest_path.md) | [操作](../../visualizations/graph_basic/index.html#dag_shortest_path) |
+| Johnson's Algorithm | [hpp](../../graph_basic/johnson.hpp) | [説明](johnson.md) | [操作](../../visualizations/graph_basic/index.html#johnson) |
+| 重み付き経路の結果型 | [hpp](../../graph_basic/weighted_path.hpp) | [説明](weighted_path.md) | [操作](../../visualizations/graph_basic/index.html#k_shortest_paths) |
+| K-th Shortest Path | [hpp](../../graph_basic/k_shortest_paths.hpp) | [説明](k_shortest_paths.md) | [操作](../../visualizations/graph_basic/index.html#k_shortest_paths) |
+| K-th Shortest Walk | [hpp](../../graph_basic/k_shortest_walks.hpp) | [説明](k_shortest_walks.md) | [操作](../../visualizations/graph_basic/index.html#k_shortest_walks) |
+| 補グラフBFS | [hpp](../../graph_basic/complement_bfs.hpp) | [説明](complement_bfs.md) | [操作](../../visualizations/graph_basic/index.html#complement_bfs) |
+| Functional Graph | [hpp](../../graph_basic/functional_graph.hpp) | [説明](functional_graph.md) | [操作](../../visualizations/graph_basic/index.html#functional_graph) |
 
 今回の追加/共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
@@ -96,12 +97,12 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [directed_mst.hpp](../../graph_basic/directed_mst.hpp) | [Directed MST（Chu–Liu/Edmonds）](directed_mst.md) | [図解](../../visualizations/b_7_11/index.html#directed_mst) |
-| [manhattan_mst.hpp](../../graph_basic/manhattan_mst.hpp) | [Manhattan MST](manhattan_mst.md) | [図解](../../visualizations/b_7_11/index.html#manhattan_mst) |
-| [shortest_directed_cycle.hpp](../../graph_basic/shortest_directed_cycle.hpp) | [最短有向閉路](shortest_directed_cycle.md) | [図解](../../visualizations/b_7_11/index.html#shortest_directed_cycle) |
-| [shortest_undirected_cycle.hpp](../../graph_basic/shortest_undirected_cycle.hpp) | [最短無向閉路](shortest_undirected_cycle.md) | [図解](../../visualizations/b_7_11/index.html#shortest_undirected_cycle) |
-| [mst_sensitivity.hpp](../../graph_basic/mst_sensitivity.hpp) | [最小全域木の感度解析](mst_sensitivity.md) | [図解](../../visualizations/b_7_11/index.html#mst_sensitivity) |
-| [second_best_mst.hpp](../../graph_basic/second_best_mst.hpp) | [全域木の第二最小コスト](second_best_mst.md) | [図解](../../visualizations/b_7_11/index.html#second_best_mst) |
+| [directed_mst.hpp](../../graph_basic/directed_mst.hpp) | [Directed MST（Chu–Liu/Edmonds）](directed_mst.md) | [図解](../../visualizations/graph_basic/index.html#directed_mst) |
+| [manhattan_mst.hpp](../../graph_basic/manhattan_mst.hpp) | [Manhattan MST](manhattan_mst.md) | [図解](../../visualizations/graph_basic/index.html#manhattan_mst) |
+| [shortest_directed_cycle.hpp](../../graph_basic/shortest_directed_cycle.hpp) | [最短有向閉路](shortest_directed_cycle.md) | [図解](../../visualizations/graph_basic/index.html#shortest_directed_cycle) |
+| [shortest_undirected_cycle.hpp](../../graph_basic/shortest_undirected_cycle.hpp) | [最短無向閉路](shortest_undirected_cycle.md) | [図解](../../visualizations/graph_basic/index.html#shortest_undirected_cycle) |
+| [mst_sensitivity.hpp](../../graph_basic/mst_sensitivity.hpp) | [最小全域木の感度解析](mst_sensitivity.md) | [図解](../../visualizations/graph_basic/index.html#mst_sensitivity) |
+| [second_best_mst.hpp](../../graph_basic/second_best_mst.hpp) | [全域木の第二最小コスト](second_best_mst.md) | [図解](../../visualizations/graph_basic/index.html#second_best_mst) |
 
 ## G-01〜G-15の追加
 
@@ -109,12 +110,12 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [segment_tree_graph.hpp](../../graph_basic/segment_tree_graph.hpp) | [区間辺グラフ](segment_tree_graph.md) | [操作](../../visualizations/graph_extensions/index.html#segment_tree_graph) |
-| [minimum_mean_cycle.hpp](../../graph_basic/minimum_mean_cycle.hpp) | [最小平均閉路 / Karp](minimum_mean_cycle.md) | [操作](../../visualizations/graph_extensions/index.html#minimum_mean_cycle) |
-| [boruvka.hpp](../../graph_basic/boruvka.hpp) | [Borůvka・暗黙MST・XOR-MST](boruvka.md) | [操作](../../visualizations/graph_extensions/index.html#boruvka) |
-| [incremental_msf.hpp](../../graph_basic/incremental_msf.hpp) | [Incremental Minimum Spanning Forest](incremental_msf.md) | [操作](../../visualizations/graph_extensions/index.html#incremental_msf) |
-| [difference_constraints.hpp](../../graph_basic/difference_constraints.hpp) | [差分制約](difference_constraints.md) | [操作](../../visualizations/graph_extensions/index.html#difference_constraints) |
-| [negative_cycle.hpp](../../graph_basic/negative_cycle.hpp) | [負閉路の抽出](negative_cycle.md) | [操作](../../visualizations/graph_extensions/index.html#negative_cycle) |
+| [segment_tree_graph.hpp](../../graph_basic/segment_tree_graph.hpp) | [区間辺グラフ](segment_tree_graph.md) | [操作](../../visualizations/graph_basic/index.html#segment_tree_graph) |
+| [minimum_mean_cycle.hpp](../../graph_basic/minimum_mean_cycle.hpp) | [最小平均閉路 / Karp](minimum_mean_cycle.md) | [操作](../../visualizations/graph_basic/index.html#minimum_mean_cycle) |
+| [boruvka.hpp](../../graph_basic/boruvka.hpp) | [Borůvka・暗黙MST・XOR-MST](boruvka.md) | [操作](../../visualizations/graph_basic/index.html#boruvka)・[XOR-MST](../../visualizations/graph_basic/index.html#xor_minimum_spanning_tree) |
+| [incremental_msf.hpp](../../graph_basic/incremental_msf.hpp) | [Incremental Minimum Spanning Forest](incremental_msf.md) | [操作](../../visualizations/graph_basic/index.html#incremental_msf) |
+| [difference_constraints.hpp](../../graph_basic/difference_constraints.hpp) | [差分制約](difference_constraints.md) | [操作](../../visualizations/graph_basic/index.html#difference_constraints) |
+| [negative_cycle.hpp](../../graph_basic/negative_cycle.hpp) | [負閉路の抽出](negative_cycle.md) | [操作](../../visualizations/graph_basic/index.html#negative_cycle) |
 
 ## G-16・G-20〜G-33の追加
 
@@ -122,6 +123,6 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [few_weight_shortest_path.hpp](../../graph_basic/few_weight_shortest_path.hpp) | [少種類重みの最短路](few_weight_shortest_path.md) | [操作](../../visualizations/graph_advanced/index.html#few_weight_shortest_path) |
-| [shortest_nonzero_path.hpp](../../graph_basic/shortest_nonzero_path.hpp) | [Shortest Nonzero Path](shortest_nonzero_path.md) | [操作](../../visualizations/graph_advanced/index.html#shortest_nonzero_path) |
-| [minimum_diameter_spanning_tree.hpp](../../graph_basic/minimum_diameter_spanning_tree.hpp) | [Minimum Diameter Spanning Tree](minimum_diameter_spanning_tree.md) | [操作](../../visualizations/graph_advanced/index.html#minimum_diameter_spanning_tree) |
+| [few_weight_shortest_path.hpp](../../graph_basic/few_weight_shortest_path.hpp) | [少種類重みの最短路](few_weight_shortest_path.md) | [操作](../../visualizations/graph_basic/index.html#few_weight_shortest_path) |
+| [shortest_nonzero_path.hpp](../../graph_basic/shortest_nonzero_path.hpp) | [Shortest Nonzero Path](shortest_nonzero_path.md) | [操作](../../visualizations/graph_basic/index.html#shortest_nonzero_path) |
+| [minimum_diameter_spanning_tree.hpp](../../graph_basic/minimum_diameter_spanning_tree.hpp) | [Minimum Diameter Spanning Tree](minimum_diameter_spanning_tree.md) | [操作](../../visualizations/graph_basic/index.html#minimum_diameter_spanning_tree) |

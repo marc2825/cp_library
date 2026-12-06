@@ -5,7 +5,7 @@ documentation_of: //graph_basic/shortest_directed_cycle.hpp
 
 # 最短有向閉路
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#shortest_directed_cycle) / [実装](../../graph_basic/shortest_directed_cycle.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#shortest_directed_cycle) / [実装](../../graph_basic/shortest_directed_cycle.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 非負重みの最短閉路を求め、閉じた頂点列と辺ID列を復元します。
 

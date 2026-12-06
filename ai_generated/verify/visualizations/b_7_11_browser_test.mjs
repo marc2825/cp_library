@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -8,6 +9,8 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cp-b-7-11-browser-'));
 const browser=spawn(process.argv[browserIndex+1],['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--disable-breakpad','--remote-debugging-port=0',`--user-data-dir=${temporary}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
 let socket,closeBrowser;
@@ -29,7 +32,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const unique=new Map();for(const e of JSON.parse(fs.readFileSync(path.join(root,'verify/b_7_11/manifest.json'),'utf8')).algorithms)if(!unique.has(e.mode))unique.set(e.mode,e);const entries=[...unique.values()];
+  const unique=new Map();for(const e of JSON.parse(fs.readFileSync(path.join(root,'verify/b_7_11/manifest.json'),'utf8')).algorithms)if(!unique.has(e.mode))unique.set(e.mode,e);const entries=[...unique.values()].filter(e=>moved.kept('b_7_11',e.mode));
   const algorithms=entries;
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   let revision=0;
@@ -41,7 +44,7 @@ try{
     for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),`broken link ${href}`);
     await click('first');await check("document.getElementById('previous').disabled");await click('next');await click('previous');await click('play');await new Promise(resolve=>setTimeout(resolve,500));await click('play');
     await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');await check("document.getElementById('input-error').textContent===''");
-    if(['directed_mst','static_top_tree','push_relabel','euler_tour_tree'].includes(mode)){await click('finish');await click('previous');await shot(mode);}
+    if(['dominator_tree','static_top_tree','push_relabel','euler_tour_tree'].includes(mode)){await click('finish');await click('previous');await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await check('document.documentElement.scrollWidth<=391');if(mode==='static_top_tree')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
@@ -50,7 +53,11 @@ try{
   await evaluate("document.getElementById('input').value=JSON.stringify({n:2,edges:[[0,1]],queries:[[0,1],[1,0]]})");await click('run');
   assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),[true,false]);
   await evaluate("document.getElementById('input').value=JSON.stringify({n:2,edges:[[0,1],[1,0]],queries:[]})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
-  assert.deepEqual(errors,[]);console.log('36 browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed');
+  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/b_7_11/index.html')).href+'?case=kept'});
+  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
+  assert.equal(await evaluate("document.getElementById('mode').value"),algorithms.map(e=>e.mode)[0]);
+  assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, mode switch, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

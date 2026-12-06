@@ -5,9 +5,9 @@
 | ID | API・説明 | 操作できる図解 |
 |---|---|---|
 | G-16 | [Cost Scaling Min-Cost b-Flow](../graph_flow/cost_scaling_b_flow.md) | [操作](../../visualizations/graph_advanced/index.html#cost_scaling_b_flow) |
-| G-20 | [少種類重みの最短路](../graph_basic/few_weight_shortest_path.md) | [操作](../../visualizations/graph_advanced/index.html#few_weight_shortest_path) |
-| G-21 | [Shortest Nonzero Path](../graph_basic/shortest_nonzero_path.md) | [操作](../../visualizations/graph_advanced/index.html#shortest_nonzero_path) |
-| G-22 | [Minimum Diameter Spanning Tree](../graph_basic/minimum_diameter_spanning_tree.md) | [操作](../../visualizations/graph_advanced/index.html#minimum_diameter_spanning_tree) |
+| G-20 | [少種類重みの最短路](../graph_basic/few_weight_shortest_path.md) | [操作](../../visualizations/graph_basic/index.html#few_weight_shortest_path) |
+| G-21 | [Shortest Nonzero Path](../graph_basic/shortest_nonzero_path.md) | [操作](../../visualizations/graph_basic/index.html#shortest_nonzero_path) |
+| G-22 | [Minimum Diameter Spanning Tree](../graph_basic/minimum_diameter_spanning_tree.md) | [操作](../../visualizations/graph_basic/index.html#minimum_diameter_spanning_tree) |
 | G-23 | [SPQR Tree（分離対探索版）](../graph_connectivity/spqr_tree.md) | [操作](../../visualizations/graph_advanced/index.html#spqr_tree) |
 | G-24 | [一般グラフの木幅分解](../graph_connectivity/tree_decomposition.md) | [操作](../../visualizations/graph_advanced/index.html#tree_decomposition) |
 | G-25 | [Cographの標準形](../graph_connectivity/cograph_canonical_form.md) | [操作](../../visualizations/graph_advanced/index.html#cograph_canonical_form) |

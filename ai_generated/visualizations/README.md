@@ -7,7 +7,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 一覧では分野別の目次、検索（日本語・英名・略称。ひらがな・全角も可）、A–Z 索引から各図解へ移動できます。`index.html?q=segtree` のように検索語を付けて開くこともできます。
 - 図解の「解説」「仕様・使い方」リンクは、Markdown を変換した [html/](../html/README.html) のページを開きます。元の `.md` は GitHub や VS Code で読むためのものです。
 - 一覧は [entries.json](entries.json) から生成します。図解を追加・変更したら `entries.json` を編集し、`make site` で一覧と `html/` を再生成、`make check-site` で最新か確認します。新しいページには `<script defer src="../assets/doc-links.js"></script>` を入れてください。
-- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは [Union-Find](union_find/index.html)・[区間クエリ](range_query/index.html)・[静的クエリ](static_query/index.html)・[平衡二分探索木・永続データ構造](ordered_structure/index.html)・[オフラインクエリ・二次元データ構造](offline_query/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
+- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは [Union-Find](union_find/index.html)・[区間クエリ](range_query/index.html)・[静的クエリ](static_query/index.html)・[平衡二分探索木・永続データ構造](ordered_structure/index.html)・[オフラインクエリ・二次元データ構造](offline_query/index.html)・[グラフの探索・最短路・全域木](graph_basic/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
 
 ## 更新メモ
 
@@ -34,7 +34,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [F-11：多倍長整数の4モード](big_integer/index.html) / [図の範囲・検証](big_integer/README.md) / [API・使用例](../docs/basic_utility/big_integer.md)。桁の筆算、符号付きの商と余り、GCDを操作できます。
 
-[共通基盤 F-08〜F-09の3モード](foundation_structures/index.html) / [図の範囲・検証](foundation_structures/README.md) / [API・使用例](../docs/foundation_structures/README.md)。Hash Mapの探索・CSRの辺配置を追えます。F-10 の Monoid と多項式作用は[区間クエリの図解](range_query/index.html#monoid_catalog)にあります。
+[共通基盤 F-08〜F-09の2モード](foundation_structures/index.html) / [図の範囲・検証](foundation_structures/README.md) / [API・使用例](../docs/foundation_structures/README.md)。Hash Mapの探索を追えます。CSR の辺配置は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#csr_graph)にあります。F-10 の Monoid と多項式作用は[区間クエリの図解](range_query/index.html#monoid_catalog)にあります。
 
 [共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
 
@@ -42,7 +42,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.16〜3.20 B全31モード](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。
 
-[3.7〜3.11 B全36モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。
+[3.7〜3.11 B：30モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。
 
 [すべての解説を開く](index.html)
 
@@ -120,15 +120,18 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 Mo・並列二分探索・Sweep Line・CDQ の 4 件は `offline_query/model.js`、残りの 15 件は `offline_query/variants_model.js` で計算します。Kd 木の形は libstdc++ の `std::nth_element`（introselect）と同じ手順で作るので、同じ座標の点があっても C++ と節点ごとに一致します。点と長方形は共通の平面の図（`F.plane`）に描き、長方形は半開区間なので辺を目盛りの少し手前に引きます（右と上の辺の上の点は外に見える）。`offline_query_model_test.js` と `offline_query_variants_model_test.js` が素朴な実装と比べ、時間軸のセグメント木・静的転倒数・多次元直交範囲は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。15 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します（advanced の `#mo` は `#mo_with_updates` へ。advanced の `#connectivity` は [Union-Find のページ](union_find/index.html#offline_dynamic_connectivity) へ）。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
 
-## 3.7 グラフ：基本探索・最短路・MST
+## 3.7 グラフの探索・最短路・全域木（36 件）
 
-- [BFS](graph_basic/index.html#bfs) / [DFS](graph_basic/index.html#dfs) — FIFO とスタック、行きがけ順・帰りがけ順。
-- [0-1 BFS](graph_basic/index.html#zero-one) / [Dijkstra](graph_basic/index.html#dijkstra) — deque と優先候補、緩和・古い候補。
-- [Bellman–Ford](graph_basic/index.html#bellman) / [Warshall–Floyd](graph_basic/index.html#floyd) — 負辺・負閉路の影響、全点対の行列。
-- [トポロジカルソート](graph_basic/index.html#topological) / [閉路検出](graph_basic/index.html#cycle) — 入次数、3 色 DFS、自己ループ・多重辺。
-- [Kruskal](graph_basic/index.html#kruskal) / [Prim](graph_basic/index.html#prim) — 採用辺、成分、非連結な最小全域森。
-- [経路復元](graph_basic/index.html#path) — 親の頂点と辺 ID の逆走査。
-- [API・usage・計算量・問題例](../docs/graph_basic/README.md)。
+[グラフの探索・最短路・全域木の図解](graph_basic/index.html) / [API・usage・計算量・問題例](../docs/graph_basic/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 6 番目のページです。
+
+- 探索：[BFS](graph_basic/index.html#bfs)、[DFS](graph_basic/index.html#dfs)、[閉路の検出・復元](graph_basic/index.html#cycle)、[トポロジカルソート](graph_basic/index.html#topological)、[補グラフの BFS](graph_basic/index.html#complement_bfs)、[Functional Graph](graph_basic/index.html#functional_graph)
+- 単一始点の最短路：[0-1 BFS](graph_basic/index.html#zero-one)、[Dijkstra](graph_basic/index.html#dijkstra)、[Radix Heap Dijkstra](graph_basic/index.html#radix_heap_dijkstra)、[Dial](graph_basic/index.html#dial_shortest_path)、[少種類重みの最短路](graph_basic/index.html#few_weight_shortest_path)、[Bellman–Ford](graph_basic/index.html#bellman)、[DAG の最短路](graph_basic/index.html#dag_shortest_path)、[経路復元](graph_basic/index.html#path)
+- 全点対の最短路・負閉路：[Warshall–Floyd](graph_basic/index.html#floyd)、[Johnson](graph_basic/index.html#johnson)、[負閉路の復元](graph_basic/index.html#negative_cycle)、[差分制約](graph_basic/index.html#difference_constraints)、[最小平均閉路（Karp）](graph_basic/index.html#minimum_mean_cycle)
+- 経路・閉路を数え上げる：[K-th Shortest Path（Yen）](graph_basic/index.html#k_shortest_paths)、[K-th Shortest Walk（Eppstein）](graph_basic/index.html#k_shortest_walks)、[最短有向閉路](graph_basic/index.html#shortest_directed_cycle)、[最短無向閉路](graph_basic/index.html#shortest_undirected_cycle)、[Shortest Nonzero Path](graph_basic/index.html#shortest_nonzero_path)
+- 全域木：[Kruskal](graph_basic/index.html#kruskal)、[Prim](graph_basic/index.html#prim)、[Borůvka](graph_basic/index.html#boruvka)、[XOR 最小全域木](graph_basic/index.html#xor_minimum_spanning_tree)、[Incremental MSF](graph_basic/index.html#incremental_msf)、[最小有向全域木（Chu–Liu/Edmonds）](graph_basic/index.html#directed_mst)、[Manhattan MST](graph_basic/index.html#manhattan_mst)、[MST の感度解析](graph_basic/index.html#mst_sensitivity)、[2 番目に軽い全域木](graph_basic/index.html#second_best_mst)、[最小直径全域木](graph_basic/index.html#minimum_diameter_spanning_tree)
+- グラフの表現：[CSR](graph_basic/index.html#csr_graph)、[Segment Tree Graph](graph_basic/index.html#segment_tree_graph)
+
+BFS〜経路復元の 11 件は `graph_basic/model.js`、残りの 25 件は `graph_basic/variants_model.js` で計算します。25 件は C++ の手順（Bellman–Ford の緩和の順、Karp の分数の比較、Eppstein の永続 leftist heap、Chu–Liu の縮約、Manhattan の 4 方向スイープ、HLD のパス分割、線分木の節点の作り方など）をそのままたどるので、同じ入力なら返す閉路・経路・選ぶ辺まで C++ と一致します。`graph_basic_variants_model_test.js` は作業中に C++ で出した 126 件の出力と比べ、Bellman–Ford・単純路と閉路の全列挙・全域木の全列挙・Kruskal・区間の辺を展開したグラフの最短路とも乱択で比べます。グラフの図は頂点を円周に並べ、自己ループは頂点の外側に輪を描き、同じ 2 頂点を結ぶ辺の重みは真ん中に 1 行ずつ重ねて書きます。Manhattan MST は平面の図に候補の辺を線分で描きます。25 件のうち 24 件は旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11・foundation_structures）から移したもので、旧ページの URL はこのページへ転送します（graph_extensions の `#boruvka` の例は値の xor を重みにした完全グラフだったので `#xor_minimum_spanning_tree` へ）。Borůvka 法そのものの図解（`#boruvka`）は新しく足しました。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
 
 頂点数・向き・辺・重み・始点・終点を変更できます。基本／非連結／負閉路／多重辺等の例を選び、入力から履歴を再生成します。全 11 モードで戻る／次へ／再生が可能です。最短路モードは「経路復元へ」で親の逆走査へ移動できます。DFS は全成分の dfs_forest、優先度付きキューは取り出し順の候補列で示します。C++ の各命令や内部ヒープ形状との一致は意図していません。
 
@@ -372,6 +375,7 @@ node verify/visualizations/offline_query_model_test.js
 node verify/visualizations/offline_query_variants_model_test.js
 node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/graph_basic_model_test.js
+node verify/visualizations/graph_basic_variants_model_test.js
 node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/graph_connectivity_model_test.js
 node verify/visualizations/graph_connectivity_browser_test.mjs --browser /path/to/chromium
@@ -421,7 +425,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 3.6 のモデルは 647 バッチ・53,519 スナップショットを配列・BFS・時刻付き点列の素朴解と比較します。頻度、探索範囲、BIT 全ブロック、過去／未来の関係、巻き戻し後の 0 を確認します。
 
-3.7 のモデルは 1,042 バッチ・11,140 スナップショットを独立した歩道 DP・DFS・到達探索・辺部分集合と比較します。負閉路の影響する組、全成分の訪問順、閉路の辺番号と向き、多重辺、復元経路を確認します。
+3.7 のモデルは 1,042 バッチ・11,022 スナップショットを独立した歩道 DP・DFS・到達探索・辺部分集合と比較します。負閉路の影響する組、全成分の訪問順、閉路の辺番号と向き、多重辺、復元経路を確認します。
 
 3.8 のモデルは 1,559 ケース・37,101 スナップショットを相互到達性・辺／頂点削除・全彩色の素朴解と比較します。縮約辺の重複と元辺対応、根の特例、仮削除後の成分数も確認します。
 
@@ -465,7 +469,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.7〜3.11 A項目の補完
 
-[14モードを操作](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
+[6モードを操作](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
 
 ## 3.12〜3.15 A項目の補完
 
@@ -491,11 +495,11 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 ## グラフの追加項目 G-01〜G-15
 
-[15モードを操作する](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。
+[9モードを操作する](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。
 
 ## グラフの残り G-16・G-20〜G-33
 
-[15モードを操作](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。入力を変えて最適化・分解・同型・数え上げの証拠を比較できます。
+[12モードを操作](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。入力を変えて最適化・分解・同型・数え上げの証拠を比較できます。
 
 [P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。[14モードの図解](dp_extensions/index.html)。`make verify-dp-extensions`。
 

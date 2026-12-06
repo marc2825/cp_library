@@ -5,7 +5,7 @@ documentation_of: //graph_basic/minimum_diameter_spanning_tree.hpp
 
 # Minimum Diameter Spanning Tree
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#minimum_diameter_spanning_tree) / [実装](../../graph_basic/minimum_diameter_spanning_tree.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#minimum_diameter_spanning_tree) / [実装](../../graph_basic/minimum_diameter_spanning_tree.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 辺重み付きグラフから、木の直径が最小になる全域木を復元します。
 

@@ -2,6 +2,8 @@
 
 [index.html](index.html)を直接開けます。外部通信・依存なし。JSONの入力を編集し、先頭・戻る・再生・次へ・最後で内部状態を追います。青い頂点と太線は現在の対象、辺彩色では線の色が割当色です。表で辺ID・距離・親・残次数・fanを確認できます。
 
+> グラフの探索・最短路・全域木の 6 件（[segment_tree_graph](../graph_basic/index.html#segment_tree_graph)・[minimum_mean_cycle](../graph_basic/index.html#minimum_mean_cycle)・[boruvka → xor_minimum_spanning_tree](../graph_basic/index.html#xor_minimum_spanning_tree)・[incremental_msf](../graph_basic/index.html#incremental_msf)・[difference_constraints](../graph_basic/index.html#difference_constraints)・[negative_cycle](../graph_basic/index.html#negative_cycle)）は、新しい UI の[グラフの探索・最短路・全域木の図解](../graph_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 図解は小規模整数入力の説明用モデルです。通常n=1..10、18辺以下、費用−100..100。二部は各側0..6、次数列とXORは空列も許可。XORの値は0..65535。区間辺のopsは`[l,r,a,b,cost]`という区間→区間形式で、長さ1の区間が点を表します。最小費用素パスは12辺・k≤3で辺素/内部頂点素を両方計算します。C++の入力範囲は各APIの説明に従います。
 
 | モード | 表示する手順・C++との違い |

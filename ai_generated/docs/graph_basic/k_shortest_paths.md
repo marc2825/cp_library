@@ -38,4 +38,4 @@ Yen法。最後に採用した経路の各位置で分岐し、接頭辞の頂�
 
 [一次資料・対象ごとの問題例](../graph_a/references.md)。`python3 verify/run_graph_a.py` / `--sanitize` で単独/重複include、複数翻訳単位、使用例、独立した全探索/素朴解と比較します。[検証範囲](../graph_a/README.md)。オンラインACは未確認です。
 
-[操作できる図解](../../visualizations/graph_a/index.html#k_shortest_paths) / [図の範囲](../../visualizations/graph_a/README.md) / [動く例](../../examples/graph_basic/k_shortest_paths.cpp) / [カテゴリ索引](README.md)
+[操作できる図解](../../visualizations/graph_basic/index.html#k_shortest_paths) / [図の範囲](../../visualizations/graph_a/README.md) / [動く例](../../examples/graph_basic/k_shortest_paths.cpp) / [カテゴリ索引](README.md)

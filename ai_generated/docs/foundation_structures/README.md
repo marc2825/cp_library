@@ -6,7 +6,7 @@
 |---|---|---|---|
 | F-08 | [seed付き複合キーハッシュ](../basic_utility/seeded_hash.md) | [hpp](../../basic_utility/seeded_hash.hpp) | [図解](../../visualizations/foundation_structures/index.html#seeded_hash) |
 | F-08 | [Open Addressing Hash Map](../basic_utility/hash_map.md) | [hpp](../../basic_utility/hash_map.hpp) | [図解](../../visualizations/foundation_structures/index.html#hash_map) |
-| F-09 | [CSR Graph・静的隣接リスト](../graph_basic/csr_graph.md) | [hpp](../../graph/csr_graph.hpp) | [図解](../../visualizations/foundation_structures/index.html#csr_graph) |
+| F-09 | [CSR Graph・静的隣接リスト](../graph_basic/csr_graph.md) | [hpp](../../graph/csr_graph.hpp) | [図解](../../visualizations/graph_basic/index.html#csr_graph) |
 | F-10 | [Monoid／ActedMonoidカタログ](../range_query/monoid_catalog.md) | [hpp](../../range_query/monoid_catalog.hpp) | [図解](../../visualizations/range_query/index.html#monoid_catalog) |
 | F-10 | [等差数列・多項式加算と区間和](../range_query/polynomial_add_sum.md) | [hpp](../../range_query/polynomial_add_sum.hpp) | [図解](../../visualizations/range_query/index.html#polynomial_add_sum) |
 

@@ -54,7 +54,7 @@ CATEGORY_NAMES = {
     "basic_utility": "基本ユーティリティ", "union_find": "素集合データ構造（Union-Find）",
     "range_query": "区間クエリ・セグメント木・Fenwick木", "static_query": "静的クエリ・集合管理",
     "ordered_structure": "平衡木・永続データ構造", "offline_query": "オフラインクエリ・二次元",
-    "graph_basic": "グラフ探索・最短路",
+    "graph_basic": "グラフ探索・最短路・全域木",
     "graph_connectivity": "グラフ連結性・分解", "graph_flow": "フロー・マッチング",
     "graph_combinatorics": "グラフ組合せ・数え上げ", "tree": "木アルゴリズム",
     "dp_optimization": "動的計画法・DP最適化", "number_theory_basic": "基本数論",

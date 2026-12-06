@@ -5,7 +5,7 @@ documentation_of: //graph_basic/mst_sensitivity.hpp
 
 # 最小全域木の感度解析
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#mst_sensitivity) / [実装](../../graph_basic/mst_sensitivity.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#mst_sensitivity) / [実装](../../graph_basic/mst_sensitivity.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 一つのKruskal木を基準に、各辺を必ず使う／禁止する場合の最小費用と交換辺を求めます。HLDのパス最大値とパスchminを共有します。
 

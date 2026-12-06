@@ -7,7 +7,7 @@ documentation_of: //graph_basic/negative_cycle.hpp
 
 Bellman–FordのV回目の緩和から親をV回辿り、負閉路の内部へ入って頂点列と元辺IDを取り出します。影響範囲を返す既存Bellman–Fordと併用できます。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#negative_cycle) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/negative_cycle.hpp)
+[操作できる図解](../../visualizations/graph_basic/index.html#negative_cycle) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_basic/negative_cycle.hpp)
 
 ## usage
 

@@ -68,7 +68,7 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
-| Functional Graph分解の共通入口 | [hpp](../../graph_connectivity/functional_graph.hpp) | [説明](functional_graph.md) | [操作](../../visualizations/graph_a/index.html#functional_graph) |
+| Functional Graph分解の共通入口 | [hpp](../../graph_connectivity/functional_graph.hpp) | [説明](functional_graph.md) | [操作](../../visualizations/graph_basic/index.html#functional_graph) |
 | Block-Cut Tree | [hpp](../../graph_connectivity/block_cut_tree.hpp) | [説明](block_cut_tree.md) | [操作](../../visualizations/graph_a/index.html#block_cut_tree) |
 | 2-SAT | [hpp](../../graph_connectivity/two_sat.hpp) | [説明](two_sat.md) | [操作](../../visualizations/graph_a/index.html#two_sat) |
 | Eulerian Trail | [hpp](../../graph_connectivity/eulerian_trail.hpp) | [説明](eulerian_trail.md) | [操作](../../visualizations/graph_a/index.html#eulerian_trail) |

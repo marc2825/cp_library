@@ -5,7 +5,7 @@ documentation_of: //graph_basic/few_weight_shortest_path.hpp
 
 # 少種類重みの最短路
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#few_weight_shortest_path) / [実装](../../graph_basic/few_weight_shortest_path.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#few_weight_shortest_path) / [実装](../../graph_basic/few_weight_shortest_path.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 非負重みがk種類しかない場合、重みごとのFIFOを使って最短路を計算します。重みの最大値には依存しません。
 

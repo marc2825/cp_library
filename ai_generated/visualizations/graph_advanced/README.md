@@ -2,6 +2,8 @@
 
 [操作画面](index.html) / [API・検証](../../docs/graph_advanced/README.md) / [一次資料](../../docs/graph_advanced/references.md)。JSON編集、再生、前後移動、SVG対象表示と状態表を備えます。外部通信・ビルド不要です。
 
+> グラフの探索・最短路・全域木の 3 件（[few_weight_shortest_path](../graph_basic/index.html#few_weight_shortest_path)・[shortest_nonzero_path](../graph_basic/index.html#shortest_nonzero_path)・[minimum_diameter_spanning_tree](../graph_basic/index.html#minimum_diameter_spanning_tree)）は、新しい UI の[グラフの探索・最短路・全域木の図解](../graph_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 全般にn<=8、辺数<=16、整数値−100〜100の教材入力。rankは左右<=5/14辺、Eulerは10辺、b-flowは容量−3〜4/組合せ10万以下、数え上げはn<=12、動的操作は30個以下。空グラフは数え上げのみ表示対象とし、C++の空入力対応とは異なります。
 
 | モード | 教材モデル |

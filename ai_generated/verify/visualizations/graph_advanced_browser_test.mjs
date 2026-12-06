@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -8,6 +9,8 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cp-graph-advanced-browser-'));
 const browser=spawn(process.argv[browserIndex+1],['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--disable-breakpad','--remote-debugging-port=0',`--user-data-dir=${temporary}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
 let socket,closeBrowser;
@@ -29,7 +32,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/graph_advanced/manifest.json'),'utf8')).algorithms;
+  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/graph_advanced/manifest.json'),'utf8')).algorithms.filter(e=>moved.kept('graph_advanced',e.mode));
   const expected=JSON.parse(fs.readFileSync(path.join(root,'verify/graph_advanced/visualization_expected.json'),'utf8'));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   for(const {mode} of entries){
@@ -59,13 +62,18 @@ try{
     ['dynamic_unit_flow',{n:2,source:0,sink:1,operations:[['add',0,1],['query'],['set',0,false],['query']]},['1','0']],
     ['strongly_connected_graph_count',{n:0},['0']]
   ];
-  for(const [mode,input,want] of edited){
+  const kept=edited.filter(([mode])=>moved.kept('graph_advanced',mode));
+  for(const [mode,input,want] of kept){
     await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
+  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/graph_advanced/index.html')).href+'?case=kept'});
+  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),entries.map(e=>e.mode));
+  assert.equal(await evaluate("document.getElementById('mode').value"),entries.map(e=>e.mode)[0]);
   assert.deepEqual(errors,[]);
-  console.log('graph advanced browser: 15 modes, 6 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
+  console.log(`graph advanced browser: ${entries.length} modes (moved modes left out), ${kept.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

@@ -2,6 +2,8 @@
 
 [index.html](index.html)をブラウザで直接開きます。[36項目のAPIと検証](../../docs/b_7_11/README.md) / [一次資料](../../docs/b_7_11/references.md)。入力JSONを変更し、入力を反映・最初・前後・再生/停止・最後・サンプル復帰を操作できます。
 
+> グラフの探索・最短路・全域木の 6 件（[directed_mst](../graph_basic/index.html#directed_mst)・[manhattan_mst](../graph_basic/index.html#manhattan_mst)・[shortest_directed_cycle](../graph_basic/index.html#shortest_directed_cycle)・[shortest_undirected_cycle](../graph_basic/index.html#shortest_undirected_cycle)・[mst_sensitivity](../graph_basic/index.html#mst_sensitivity)・[second_best_mst](../graph_basic/index.html#second_best_mst)）は、新しい UI の[グラフの探索・最短路・全域木の図解](../graph_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 グラフは原則7頂点・12辺以下、整数の重み−20〜20。二部版は左右各6頂点以下、b-flow/循環流は6頂点・8辺以下、流量範囲−2〜3、費用−10〜10。森の操作列は40操作以下、素パスのモデルは単純パス候補20個以下に制限します。C++の64/128bit精度・大入力性能はこの図からは検証できません。C++の比較テストは別に実施します。
 
 ## 図に表示する状態と簡略化

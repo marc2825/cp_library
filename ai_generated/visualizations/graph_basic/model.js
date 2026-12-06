@@ -87,21 +87,36 @@
         if(!changed){frame("更新がないため早期終了","到達可能な負閉路があれば更新が止まらないため、この時点では影響頂点もありません。");break;}
       }
       const queue=[];
-      for(let v=0;v<s.n;++v)if(s.dist[v]!==null)for(const e of adj[v])if(s.dist[v]+e.w<s.dist[e.to]&&!s.negative[e.to]){s.negative[e.to]=true;queue.push(e.to);s.work=queue.map(String);frame(`さらに改善する辺 #${e.id}`,"負閉路の影響がある頂点を見つけました。距離を最短距離として使わず、フラグを付けます。",{activeVertex:e.to,activeEdge:e.id});}
+      // C++ と同じく辺番号の順に（無向なら from→to、to→from の順に）調べる
+      const seed=(from,to,w,id)=>{if(s.dist[from]!==null&&(s.dist[to]===null||s.dist[from]+w<s.dist[to])&&!s.negative[to]){s.negative[to]=true;queue.push(to);s.work=queue.map(String);frame(`さらに改善する辺 #${id}`,"V−1 周のあとでも短くなる頂点は、負閉路の影響を受けています。距離を最短距離として使わず、フラグを付けます。",{activeVertex:to,activeEdge:id});}};
+      s.edges.forEach(([u,v,w],id)=>{seed(u,v,w,id);if(!s.directed)seed(v,u,w,id);});
       for(let p=0;p<queue.length;++p){const v=queue[p];s.work=queue.slice(p+1).map(String);for(const e of adj[v])if(!s.negative[e.to]){s.negative[e.to]=true;queue.push(e.to);s.work=queue.slice(p+1).map(String);frame(`影響を ${e.to} へ伝播`,"負閉路から先へ進める頂点も、距離をいくらでも小さくできます。",{activeVertex:e.to,activeEdge:e.id});}}
       s.work=[];frame("負閉路の影響範囲を確定","始点から届かない負閉路は、この始点の結果には影響しません。",{activeEdge:-1,activeVertex:-1});restore();
     }else if(mode==="floyd"){
-      s.matrix=Array.from({length:s.n},(_,i)=>Array.from({length:s.n},(_,j)=>i===j?0:null));
-      const parent=Array.from({length:s.n},()=>Array(s.n).fill(-1)),parentEdge=clone(parent);
-      for(let u=0;u<s.n;++u)for(const e of adj[u])if(s.matrix[u][e.to]===null||e.w<s.matrix[u][e.to]){s.matrix[u][e.to]=e.w;parent[u][e.to]=u;parentEdge[u][e.to]=e.id;}
-      const update=()=>{if(s.n){s.dist=s.matrix[s.source];s.parent=parent[s.source];s.parentEdge=parentEdge[s.source];}};update();
-      frame("対角を 0、直接の辺を最小重みで初期化","多重辺は最小重みだけを初期値に使い、負の自己ループも残します。");
-      for(let k=0;k<s.n;++k){s.k=k;s.work=Array.from({length:k+1},(_,i)=>String(i));frame(`中継頂点 k=${k} を許可`,"k は最も外側のループです。dist[i][k]+dist[k][j] と現在値を比べます。",{activeVertex:k,activeEdge:-1});
-        for(let i=0;i<s.n;++i)if(s.matrix[i][k]!==null)for(let j=0;j<s.n;++j)if(s.matrix[k][j]!==null){const next=s.matrix[i][k]+s.matrix[k][j];if(s.matrix[i][j]===null||next<s.matrix[i][j]){s.matrix[i][j]=next;parent[i][j]=parent[k][j];parentEdge[i][j]=parentEdge[k][j];s.cell=[i,j];update();frame(`dist[${i}][${j}] を ${next} へ更新`,`頂点 ${k} 経由が短いため、最後の辺の親情報も引き継ぎます。`);}}}
-      s.negativeMatrix=Array.from({length:s.n},()=>Array(s.n).fill(false));
-      for(let k=0;k<s.n;++k)if(s.matrix[k][k]<0)for(let i=0;i<s.n;++i)if(s.matrix[i][k]!==null)for(let j=0;j<s.n;++j)if(s.matrix[k][j]!==null)s.negativeMatrix[i][j]=true;
-      if(s.n)s.negative=s.negativeMatrix[s.source];s.cell=null;
-      frame("全点対の距離と負閉路の影響を確定","i→負閉路→j と進める組だけが −∞ になります。表示する始点の行からも経路を復元できます。",{activeVertex:-1});if(s.n)restore();
+      // C++ の floyd_warshall と同じ手順。null は ∞（到達不能）、negativeMatrix は −∞（負閉路を経由できる組）。
+      const n=s.n;s.matrix=Array.from({length:n},()=>Array(n).fill(null));s.negativeMatrix=Array.from({length:n},()=>Array(n).fill(false));
+      const parent=Array.from({length:n},()=>Array(n).fill(-1)),parentEdge=clone(parent);
+      for(let i=0;i<n;++i){s.matrix[i][i]=0;for(const e of adj[i]){if(s.matrix[i][e.to]!==null&&e.w>=s.matrix[i][e.to])continue;s.matrix[i][e.to]=e.w;parent[i][e.to]=i;parentEdge[i][e.to]=e.id;}}
+      const update=()=>{if(n){s.dist=s.matrix[s.source].slice();s.parent=parent[s.source].slice();s.parentEdge=parentEdge[s.source].slice();s.negative=s.negativeMatrix[s.source].slice();}};update();
+      const reach=(i,j)=>s.matrix[i][j]!==null||s.negativeMatrix[i][j];
+      frame("対角を 0、直接の辺を最小重みで初期化","多重辺は最小の重みだけを使います。負の自己ループなら対角が負になります。",{activeVertex:-1,activeEdge:-1});
+      for(let k=0;k<n;++k){
+        const through=s.negativeMatrix[k][k]||(s.matrix[k][k]!==null&&s.matrix[k][k]<0);s.k=k;s.cell=null;
+        frame(`中継頂点 k=${k} を許可`,through?`dist[${k}][${k}] < 0：${k} を通る負の閉路があります。${k} を経由できる組はすべて −∞ にします。`:"k は最も外側のループです。dist[i][k] + dist[k][j] と現在値を比べます。",{activeVertex:k,activeEdge:-1});
+        for(let i=0;i<n;++i){
+          if(!reach(i,k))continue;const left=through||s.negativeMatrix[i][k];
+          for(let j=0;j<n;++j){
+            if(!reach(k,j)||s.negativeMatrix[i][j])continue;
+            if(left||s.negativeMatrix[k][j]){s.negativeMatrix[i][j]=true;s.matrix[i][j]=null;parent[i][j]=parentEdge[i][j]=-1;s.cell=[i,j];update();
+              frame(`dist[${i}][${j}] = −∞`,`${i} → ${k} → ${j} の途中で負の閉路を何周でもできます。値を足さずに −∞ とし、親を消します。`);continue;}
+            const next=s.matrix[i][k]+s.matrix[k][j];if(s.matrix[i][j]!==null&&next>=s.matrix[i][j])continue;
+            s.matrix[i][j]=next;parent[i][j]=parent[k][j];parentEdge[i][j]=parentEdge[k][j];s.cell=[i,j];update();
+            frame(`dist[${i}][${j}] を ${next} へ更新`,`頂点 ${k} 経由が短いため、最後の辺の親情報（行 ${k} の parent）を引き継ぎます。`);
+          }
+        }
+      }
+      s.cell=null;update();
+      frame("全点対の距離と負閉路の影響を確定","−∞ の組は経路を復元できません。表示する始点の行から経路を復元します。",{activeVertex:-1});if(n)restore();
     }else if(mode==="topological"){
       s.indegree=Array(s.n).fill(0);for(const[,v]of s.edges)++s.indegree[v];
       const queue=Array.from({length:s.n},(_,i)=>i).filter(v=>s.indegree[v]===0);s.work=queue.map(String);
@@ -111,11 +126,12 @@
       s.acyclic=s.order.length===s.n;frame(s.acyclic?"トポロジカル順序が完成":"閉路があるため nullopt",s.acyclic?`順序: ${s.order.join(" → ")||"空列"}`:"残った頂点には、閉路の先で待たされている頂点も含まれます。残りすべてが閉路上とは限りません。",{activeVertex:-1,activeEdge:-1});
     }else if(mode==="kruskal"||mode==="prim"){
       if(mode==="kruskal"){
-        s.dsu=Array.from({length:s.n},(_,i)=>i);s.componentCount=s.n;
-        const root=x=>{while(s.dsu[x]!==x)x=s.dsu[x];return x;};
+        // union_find/disjoint_set_union.hpp と同じ：par は根で −1、併合は大きさの大きい方を根に（同じなら from 側）、leader で経路圧縮
+        s.par=Array(s.n).fill(-1);s.siz=Array(s.n).fill(1);s.componentCount=s.n;
+        const root=x=>{let r=x;while(s.par[r]!==-1)r=s.par[r];while(x!==r){const next=s.par[x];s.par[x]=r;x=next;}return r;};
         const order=s.edges.map((_,i)=>i).sort((a,b)=>s.edges[a][2]-s.edges[b][2]||a-b);s.work=order.map(i=>`#${i}:${s.edges[i][2]}`);
         frame("辺を重み順にソート","同じ重みなら辺番号順。Union-Find で、端点が別成分かを判定します。");
-        for(const id of order){const[u,v,w]=s.edges[id],a=root(u),b=root(v);s.work.shift();if(a!==b){s.dsu[a]=b;s.selected.push(id);s.cost+=w;--s.componentCount;}
+        for(const id of order){const[u,v,w]=s.edges[id],a=root(u),b=root(v);s.work.shift();if(a!==b){let x=a,y=b;if(s.siz[x]<s.siz[y])[x,y]=[y,x];s.par[y]=x;s.siz[x]+=s.siz[y];s.selected.push(id);s.cost+=w;--s.componentCount;}
           frame(`辺 #${id} を${a!==b?"採用":"除外"}`,a!==b?`別成分を接続。総コスト ${s.cost}、残る成分数 ${s.componentCount}。`:"端点が同じ成分なので、加えると閉路になります。自己ループも除外します。",{activeEdge:id,activeVertex:-1});}
       }else{
         const used=Array(s.n).fill(false),queue=[];
