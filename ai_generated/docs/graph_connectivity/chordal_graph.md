@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/chordal_graph.hpp
 
 # Chordal Graph判定
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#chordal_graph) / [実装](../../graph_connectivity/chordal_graph.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#chordal_graph) / [実装](../../graph_connectivity/chordal_graph.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 Maximum Cardinality Searchの逆順が完全消去順序かを検証します。chordalなら最適彩色と最大クリークも返します。
 

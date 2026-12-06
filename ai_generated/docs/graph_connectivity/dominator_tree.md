@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/dominator_tree.hpp
 
 # Dominator Tree
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#dominator_tree) / [実装](../../graph_connectivity/dominator_tree.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#dominator_tree) / [実装](../../graph_connectivity/dominator_tree.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 指定始点から頂点vへ至る全経路が通る頂点を、即時支配頂点の木として求めます。Lengauer–Tarjanの半支配頂点とlink/evalを使います。
 

@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/cograph_canonical_form.hpp
 
 # Cographの標準形
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#cograph_canonical_form) / [実装](../../graph_connectivity/cograph_canonical_form.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#cograph_canonical_form) / [実装](../../graph_connectivity/cograph_canonical_form.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 特殊グラフをcograph（誘導P4を持たない単純無向グラフ）と定め、認識・cotree・衝突のない標準形を返します。
 

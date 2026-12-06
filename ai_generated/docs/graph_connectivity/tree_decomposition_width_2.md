@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/tree_decomposition_width_2.hpp
 
 # Tree Decomposition（幅2）
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#tree_decomposition_width_2) / [実装](../../graph_connectivity/tree_decomposition_width_2.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#tree_decomposition_width_2) / [実装](../../graph_connectivity/tree_decomposition_width_2.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 次数2以下の頂点を消し、残る隣接頂点間へfill辺を加えます。幅2以下ならサイズ3以下のbagからなる木分解を作ります。
 

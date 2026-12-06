@@ -50,6 +50,12 @@
       b_7_11: ["directed_mst", "manhattan_mst", "shortest_directed_cycle", "shortest_undirected_cycle", "mst_sensitivity", "second_best_mst"],
       foundation_structures: ["csr_graph"],
     },
+    graph_connectivity: {
+      graph_a: ["block_cut_tree", "two_sat", "eulerian_trail"],
+      graph_extensions: ["st_numbering", "unicyclic_decomposition"],
+      graph_advanced: ["spqr_tree", "tree_decomposition", "cograph_canonical_form"],
+      b_7_11: ["dominator_tree", "three_edge_connected_components", "cactus_decomposition", "chordal_graph", "tree_decomposition_width_2", "incremental_scc", "dag_reachability"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -61,7 +67,7 @@
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
-    graph_basic: "グラフの探索・最短路・全域木"};
+    graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

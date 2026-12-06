@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/three_edge_connected_components.hpp
 
 # 三重辺連結成分
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#three_edge_connected_components) / [実装](../../graph_connectivity/three_edge_connected_components.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#three_edge_connected_components) / [実装](../../graph_connectivity/three_edge_connected_components.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 どの2本の辺を削除しても同じ連結成分に残る頂点をまとめます。橋を除いてDFSのpath absorptionを行います。
 

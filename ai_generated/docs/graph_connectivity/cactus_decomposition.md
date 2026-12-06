@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/cactus_decomposition.hpp
 
 # Cactus Graph分解
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#cactus_decomposition) / [実装](../../graph_connectivity/cactus_decomposition.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#cactus_decomposition) / [実装](../../graph_connectivity/cactus_decomposition.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 各辺が高々一つの単純閉路に属するかを、頂点二重連結blockごとに調べます。橋・閉路・孤立頂点をblockとして返します。
 

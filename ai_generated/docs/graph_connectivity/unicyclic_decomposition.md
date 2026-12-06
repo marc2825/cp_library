@@ -7,7 +7,7 @@ documentation_of: //graph_connectivity/unicyclic_decomposition.hpp
 
 連結で閉路がちょうど1個の無向グラフを、その閉路と各閉路頂点を根とする木に分けます。既存Cactus分解を共有します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#unicyclic_decomposition) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_connectivity/unicyclic_decomposition.hpp)
+[操作できる図解](../../visualizations/graph_connectivity/index.html#unicyclic_decomposition) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_connectivity/unicyclic_decomposition.hpp)
 
 ## usage
 

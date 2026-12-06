@@ -49,6 +49,7 @@ python3 verify/run_graph_connectivity.py --sanitize
 python3 verify/run_graph_tree.py --stress
 python3 verify/run_graph_tree.py --sanitize --stress
 node verify/visualizations/graph_connectivity_model_test.js
+node verify/visualizations/graph_connectivity_variants_model_test.js
 node verify/visualizations/graph_connectivity_browser_test.mjs --browser /path/to/chromium
 ```
 
@@ -60,7 +61,7 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 - 20 万頂点の鎖・大きな SCC・縮約 DAG・Lowlink・彩色。演算を定義しない重み型でも検証。
 - ASan/UBSan、旧 API と木・二重連結分解の回帰検証。**オンライン AC を主張するものではありません。**
 
-7 モードの図解は 1,559 ケース・37,101 スナップショットを独立オラクルと照合します。仮削除は図解の機能で、入力を書き換えずに原理を確かめるものです。ブラウザでは編集・再生・逆グラフ・削除・スマホ幅を確認します。
+図解は [グラフの連結性・分解](../../visualizations/graph_connectivity/index.html) の 1 ページに 22 件をまとめています。図解のモデルは作業中に C++ で出した値（141 件）・独立オラクル（1,559 ケース・37,101 スナップショットと、単純閉路・カット・順列・支配・誘導部分グラフの全探索）と比較し、ブラウザでは 22 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。仮削除は図解の機能で、入力を書き換えずに原理を確かめるものです。**オンライン提出・AC を実施したという意味ではありません。**
 
 [参考資料・設計判断](references.md) / [解説一覧](../../visualizations/index.html)
 
@@ -69,9 +70,9 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
 | Functional Graph分解の共通入口 | [hpp](../../graph_connectivity/functional_graph.hpp) | [説明](functional_graph.md) | [操作](../../visualizations/graph_basic/index.html#functional_graph) |
-| Block-Cut Tree | [hpp](../../graph_connectivity/block_cut_tree.hpp) | [説明](block_cut_tree.md) | [操作](../../visualizations/graph_a/index.html#block_cut_tree) |
-| 2-SAT | [hpp](../../graph_connectivity/two_sat.hpp) | [説明](two_sat.md) | [操作](../../visualizations/graph_a/index.html#two_sat) |
-| Eulerian Trail | [hpp](../../graph_connectivity/eulerian_trail.hpp) | [説明](eulerian_trail.md) | [操作](../../visualizations/graph_a/index.html#eulerian_trail) |
+| Block-Cut Tree | [hpp](../../graph_connectivity/block_cut_tree.hpp) | [説明](block_cut_tree.md) | [操作](../../visualizations/graph_connectivity/index.html#block_cut_tree) |
+| 2-SAT | [hpp](../../graph_connectivity/two_sat.hpp) | [説明](two_sat.md) | [操作](../../visualizations/graph_connectivity/index.html#two_sat) |
+| Eulerian Trail | [hpp](../../graph_connectivity/eulerian_trail.hpp) | [説明](eulerian_trail.md) | [操作](../../visualizations/graph_connectivity/index.html#eulerian_trail) |
 
 今回の追加/共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
@@ -81,13 +82,13 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [dominator_tree.hpp](../../graph_connectivity/dominator_tree.hpp) | [Dominator Tree](dominator_tree.md) | [図解](../../visualizations/b_7_11/index.html#dominator_tree) |
-| [three_edge_connected_components.hpp](../../graph_connectivity/three_edge_connected_components.hpp) | [三重辺連結成分](three_edge_connected_components.md) | [図解](../../visualizations/b_7_11/index.html#three_edge_connected_components) |
-| [cactus_decomposition.hpp](../../graph_connectivity/cactus_decomposition.hpp) | [Cactus Graph分解](cactus_decomposition.md) | [図解](../../visualizations/b_7_11/index.html#cactus_decomposition) |
-| [chordal_graph.hpp](../../graph_connectivity/chordal_graph.hpp) | [Chordal Graph判定](chordal_graph.md) | [図解](../../visualizations/b_7_11/index.html#chordal_graph) |
-| [tree_decomposition_width_2.hpp](../../graph_connectivity/tree_decomposition_width_2.hpp) | [Tree Decomposition（幅2）](tree_decomposition_width_2.md) | [図解](../../visualizations/b_7_11/index.html#tree_decomposition_width_2) |
-| [incremental_scc.hpp](../../graph_connectivity/incremental_scc.hpp) | [Incremental SCC](incremental_scc.md) | [図解](../../visualizations/b_7_11/index.html#incremental_scc) |
-| [dag_reachability.hpp](../../graph_connectivity/dag_reachability.hpp) | [DAG Reachability](dag_reachability.md) | [図解](../../visualizations/b_7_11/index.html#dag_reachability) |
+| [dominator_tree.hpp](../../graph_connectivity/dominator_tree.hpp) | [Dominator Tree](dominator_tree.md) | [図解](../../visualizations/graph_connectivity/index.html#dominator_tree) |
+| [three_edge_connected_components.hpp](../../graph_connectivity/three_edge_connected_components.hpp) | [三重辺連結成分](three_edge_connected_components.md) | [図解](../../visualizations/graph_connectivity/index.html#three_edge_connected_components) |
+| [cactus_decomposition.hpp](../../graph_connectivity/cactus_decomposition.hpp) | [Cactus Graph分解](cactus_decomposition.md) | [図解](../../visualizations/graph_connectivity/index.html#cactus_decomposition) |
+| [chordal_graph.hpp](../../graph_connectivity/chordal_graph.hpp) | [Chordal Graph判定](chordal_graph.md) | [図解](../../visualizations/graph_connectivity/index.html#chordal_graph) |
+| [tree_decomposition_width_2.hpp](../../graph_connectivity/tree_decomposition_width_2.hpp) | [Tree Decomposition（幅2）](tree_decomposition_width_2.md) | [図解](../../visualizations/graph_connectivity/index.html#tree_decomposition_width_2) |
+| [incremental_scc.hpp](../../graph_connectivity/incremental_scc.hpp) | [Incremental SCC](incremental_scc.md) | [図解](../../visualizations/graph_connectivity/index.html#incremental_scc) |
+| [dag_reachability.hpp](../../graph_connectivity/dag_reachability.hpp) | [DAG Reachability](dag_reachability.md) | [図解](../../visualizations/graph_connectivity/index.html#dag_reachability) |
 
 ## G-01〜G-15の追加
 
@@ -95,8 +96,8 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [st_numbering.hpp](../../graph_connectivity/st_numbering.hpp) | [st-Numbering・Bipolar Orientation](st_numbering.md) | [操作](../../visualizations/graph_extensions/index.html#st_numbering) |
-| [unicyclic_decomposition.hpp](../../graph_connectivity/unicyclic_decomposition.hpp) | [無向なもり分解](unicyclic_decomposition.md) | [操作](../../visualizations/graph_extensions/index.html#unicyclic_decomposition) |
+| [st_numbering.hpp](../../graph_connectivity/st_numbering.hpp) | [st-Numbering・Bipolar Orientation](st_numbering.md) | [操作](../../visualizations/graph_connectivity/index.html#st_numbering) |
+| [unicyclic_decomposition.hpp](../../graph_connectivity/unicyclic_decomposition.hpp) | [無向なもり分解](unicyclic_decomposition.md) | [操作](../../visualizations/graph_connectivity/index.html#unicyclic_decomposition) |
 
 ## G-16・G-20〜G-33の追加
 
@@ -104,6 +105,6 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [spqr_tree.hpp](../../graph_connectivity/spqr_tree.hpp) | [SPQR Tree（分離対探索版）](spqr_tree.md) | [操作](../../visualizations/graph_advanced/index.html#spqr_tree) |
-| [tree_decomposition.hpp](../../graph_connectivity/tree_decomposition.hpp) | [一般グラフの木幅分解](tree_decomposition.md) | [操作](../../visualizations/graph_advanced/index.html#tree_decomposition) |
-| [cograph_canonical_form.hpp](../../graph_connectivity/cograph_canonical_form.hpp) | [Cographの標準形](cograph_canonical_form.md) | [操作](../../visualizations/graph_advanced/index.html#cograph_canonical_form) |
+| [spqr_tree.hpp](../../graph_connectivity/spqr_tree.hpp) | [SPQR Tree（分離対探索版）](spqr_tree.md) | [操作](../../visualizations/graph_connectivity/index.html#spqr_tree) |
+| [tree_decomposition.hpp](../../graph_connectivity/tree_decomposition.hpp) | [一般グラフの木幅分解](tree_decomposition.md) | [操作](../../visualizations/graph_connectivity/index.html#tree_decomposition) |
+| [cograph_canonical_form.hpp](../../graph_connectivity/cograph_canonical_form.hpp) | [Cographの標準形](cograph_canonical_form.md) | [操作](../../visualizations/graph_connectivity/index.html#cograph_canonical_form) |

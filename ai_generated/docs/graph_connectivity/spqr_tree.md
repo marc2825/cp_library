@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/spqr_tree.hpp
 
 # SPQR Tree（分離対探索版）
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#spqr_tree) / [実装](../../graph_connectivity/spqr_tree.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#spqr_tree) / [実装](../../graph_connectivity/spqr_tree.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 二重頂点連結グラフをS（cycle）・P（parallel）・R（三重頂点連結）スケルトンへ分解します。線形時間版ではなく、分離対を列挙する実装です。
 

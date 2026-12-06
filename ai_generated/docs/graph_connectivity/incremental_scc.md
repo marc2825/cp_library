@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/incremental_scc.hpp
 
 # Incremental SCC
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#incremental_scc) / [実装](../../graph_connectivity/incremental_scc.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#incremental_scc) / [実装](../../graph_connectivity/incremental_scc.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 有向辺を一つずつ追加し、縮約DAGで新たにできる閉路上の成分だけを併合します。
 
