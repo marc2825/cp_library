@@ -4,7 +4,7 @@ documentation_of: //dp_optimization/sat_solver.hpp
 
 # 汎用CNF SAT Solver（DPLL）
 
-[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_extensions/index.html#sat_solver) / [ヘッダ](../../dp_optimization/sat_solver.hpp)
+[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#sat_solver) / [ヘッダ](../../dp_optimization/sat_solver.hpp)
 
 `SatSolver(n)`、`add_clause(literals)`、`solve(assumptions={})` を公開します。literalはDIMACSと同じ **±(変数番号+1)**、0は拒否。結果はn個のboolの代入、UNSATならnulloptです。空節は矛盾、重複literalは除去、x∨¬xを含む節は恒真として省きます。n=0の空CNFは空代入でSATです。
 

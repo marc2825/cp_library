@@ -7,7 +7,7 @@ documentation_of: //dp_optimization/slope_trick.hpp
 
 整数傾きの凸区分線形関数へhinge・絶対値を加え、最小値DPを更新します。
 
-[実装](../../dp_optimization/slope_trick.hpp) / [操作できる図解](../../visualizations/math_a/index.html#slope_trick) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
+[実装](../../dp_optimization/slope_trick.hpp) / [操作できる図解](../../visualizations/dp_optimization/index.html#slope_trick) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
 
 ## API・使用条件
 

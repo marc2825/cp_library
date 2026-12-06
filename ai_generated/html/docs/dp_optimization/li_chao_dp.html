@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理と計算量">原理と計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#問題例検証範囲参考資料">問題例・検証範囲・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../dp_optimization/li_chao_tree.hpp"><code>dp_optimization/li_chao_tree.hpp</code></a></p><h1 id="li-chao-tree-dp">Li Chao Tree DP</h1>
 <p>二乗距離のDPを直線の追加・最小値問い合わせへ変形します。</p>
-<p><a href="../../../dp_optimization/li_chao_tree.hpp">実装</a> / <a href="../../../visualizations/math_a/index.html#li_chao_dp">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
+<p><a href="../../../dp_optimization/li_chao_tree.hpp">実装</a> / <a href="../../../visualizations/dp_optimization/index.html#li_chao_dp">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>cp::LiChaoTree&lt;&gt;</code>へ全ての問い合わせ座標を登録し、<code>add_line(a,b)</code>と<code>query(x)</code>を使用します。空の直線集合へのqueryはnullopt。 新しいCHT/木を複製せず、以下の使用例でDPへ組み込みます。</p>
 <p>Li Chaoの係数・座標・評価の積と和はlong long。評価の超過はoverflow_error。未登録座標へのqueryはout_of_range。 DP側の平方・和も利用者が型内に収めます。例は非空列、dp[0]=0です。</p>

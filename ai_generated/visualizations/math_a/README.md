@@ -2,6 +2,8 @@
 
 [index.html](index.html)をブラウザで開きます。外部通信・追加パッケージは不要です。18モードでJSON入力を変更し、最初/戻る/次へ/再生/最後を操作できます。
 
+> 動的計画法・DP最適化の 6 件（[divide_conquer_dp](../dp_optimization/index.html#divide_conquer_dp)・[knuth_optimization](../dp_optimization/index.html#knuth_optimization)・[convex_hull_trick_dp](../dp_optimization/index.html#convex_hull_trick_dp)・[li_chao_dp](../dp_optimization/index.html#li_chao_dp)・[slope_trick](../dp_optimization/index.html#slope_trick)・[aliens_trick](../dp_optimization/index.html#aliens_trick)）は、新しい UI の[動的計画法・DP最適化の図解](../dp_optimization/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 [実装・使用例](../../docs/math_a/README.md) / [一次資料](../../docs/math_a/references.md) / [共通一覧](../index.html)
 
 D&Cの候補範囲、Knuthのopt、直線に変形したDP、Li Chaoのノード、Slope Trickの折れ点と関数、WQSの罰則/区間数、φ/μのSPF、CRTのlcm、Garnerの係数、floor_sumのEuclid、原始根の位数、Stirling/Bell三角形、五角数、Montmort、Burnsideの固定点、Pólyaのcycleを追います。

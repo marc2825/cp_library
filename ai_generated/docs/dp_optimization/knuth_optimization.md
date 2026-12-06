@@ -7,7 +7,7 @@ documentation_of: //dp_optimization/knuth_optimization.hpp
 
 分割点の二方向の単調性を使い、区間DPを二乗時間にします。
 
-[実装](../../dp_optimization/knuth_optimization.hpp) / [操作できる図解](../../visualizations/math_a/index.html#knuth_optimization) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
+[実装](../../dp_optimization/knuth_optimization.hpp) / [操作できる図解](../../visualizations/dp_optimization/index.html#knuth_optimization) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
 
 ## API・使用条件
 

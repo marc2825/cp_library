@@ -75,11 +75,19 @@
       advanced: ["virtual", "sack", "lct"],
       b_7_11: ["static_top_tree", "link_cut_tree", "euler_tour_tree", "dynamic_rerooting", "tree_isomorphism", "tree_distance_distribution", "contour_query", "dynamic_tree_diameter"],
     },
+    dp_optimization: {
+      dp_extensions: ["frontier_dp", "bit_parallel_lcs", "myers_edit_distance", "exact_cover", "a_star", "ida_star", "bidirectional_search", "sat_solver",
+        "knapsack_reconstruction", "optimal_solution_count", "monge_matrix_product", "weighted_slope_trick", "dynamic_finite_state_dp", "small_weight_knapsack"],
+      b_12_15: ["min_plus_convolution", "monge_shortest_path", "monge_shortest_path_k_edges", "larsch", "online_offline_dp", "branch_bound_knapsack", "four_russians"],
+      math_a: ["divide_conquer_dp", "knuth_optimization", "convex_hull_trick_dp", "li_chao_dp", "slope_trick", "aliens_trick"],
+      advanced: ["lichao", "monotone", "smawk", "minplus"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
     advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap",
-      mo: "mo_with_updates", connectivity: "offline_dynamic_connectivity", virtual: "virtual_tree", sack: "dsu_on_tree", lct: "link_cut_tree"},
+      mo: "mo_with_updates", connectivity: "offline_dynamic_connectivity", virtual: "virtual_tree", sack: "dsu_on_tree", lct: "link_cut_tree",
+      lichao: "li_chao_tree", monotone: "monotone_minima", minplus: "min_plus_convolution"},
     // graph_extensions#boruvka の例は値の xor を重みにした完全グラフ（xor_minimum_spanning_tree）だった
     graph_extensions: {boruvka: "xor_minimum_spanning_tree"},
   };
@@ -87,7 +95,7 @@
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
-    graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木"};
+    graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

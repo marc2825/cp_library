@@ -19,7 +19,7 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../dp_optimization/sat_solver.hpp"><code>dp_optimization/sat_solver.hpp</code></a></p><h1 id="汎用cnf-sat-solverdpll">汎用CNF SAT Solver（DPLL）</h1>
-<p><a href="../dp_extensions/README.html">対応表・検証</a> / <a href="../../../visualizations/dp_extensions/index.html#sat_solver">操作できる図解</a> / <a href="../../../dp_optimization/sat_solver.hpp">ヘッダ</a></p>
+<p><a href="../dp_extensions/README.html">対応表・検証</a> / <a href="../../../visualizations/dp_optimization/index.html#sat_solver">操作できる図解</a> / <a href="../../../dp_optimization/sat_solver.hpp">ヘッダ</a></p>
 <p><code>SatSolver(n)</code>、<code>add_clause(literals)</code>、<code>solve(assumptions={})</code> を公開します。literalはDIMACSと同じ <strong>±(変数番号+1)</strong>、0は拒否。結果はn個のboolの代入、UNSATならnulloptです。空節は矛盾、重複literalは除去、x∨¬xを含む節は恒真として省きます。n=0の空CNFは空代入でSATです。</p>
 <p>2個のwatched literalを使う単位伝播と、出現数の多い未代入変数からのDPLL分岐です。明示decision stackで反対の値へバックトラックします。監視位置はバックトラックで戻す必要がなく、巻き戻した変数の値だけを未代入へ戻します。</p>
 <p>solveはCNFの作業コピーを使い、assumptionsはその呼び出し限りです。solve後の節追加・再solveを許容しますが、学習節や前回探索木は再利用しません。CDCL、非年代順backjump、UNSAT証明/unsat coreは提供しません。n&lt;=INT_MAX/2、literalの範囲を実行時検査します。</p>

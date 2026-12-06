@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/monotone_minima.hpp
 
 # Monotone Minima
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#monotone) / [実装](../../dp_optimization/monotone_minima.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/dp_optimization/index.html#monotone_minima) / [実装](../../dp_optimization/monotone_minima.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -37,4 +37,4 @@ O(rows+cols log(rows+1))回の値評価、O(rows+log(rows+1))追加領域。get�
 
 [追加分の検証入口](../../verify/run_advanced.py)で、`(r−c)²+offsets[c]+row[r]` 型の Monge 行列700個（70×60未満）を素朴な最左 argmin と比較します（`verify/advanced/algebra_test.cpp`）。満たさない行列でも範囲内の列を返しますが、最小とは限りません。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は C++ と同じ手順を小さい入力で 1 手順ずつ追えます。入力の上限などは図解の「図で省略していること」にあります。

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量原理">計算量・原理</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../dp_optimization/smawk.hpp"><code>dp_optimization/smawk.hpp</code></a></p><h1 id="smawk">SMAWK</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/advanced/index.html#smawk">図解</a> / <a href="../../../dp_optimization/smawk.hpp">実装</a> / <a href="../advanced/references.html">一次資料・設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/dp_optimization/index.html#smawk">図解</a> / <a href="../../../dp_optimization/smawk.hpp">実装</a> / <a href="../advanced/references.html">一次資料・設計判断</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &quot;dp_optimization/smawk.hpp&quot;
@@ -38,7 +38,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary">関連問題</a>。帯状 Monge 行列 <code>a[i]+b[k−i]</code> の行最小として解けますが、帯の外の扱いを含む完成版は<a href="min_plus_convolution.html">min_plus_convolution_arbitrary_convex</a>です。</p>
 <p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>で、<code>(r−c)²+offsets[c]+row[r]</code> 型の Monge 行列700個（70×60未満）を素朴な最左 argmin と比較し、評価回数が20(rows+cols)以下であること、50×50までの全要素が同値の行列で最左の0を返すこと、負の次元の<code>invalid_argument</code>も確かめます（<code>verify/advanced/algebra_test.cpp</code>）。満たさない行列でも範囲内の列を返しますが、最小とは限りません。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
-<p>図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。<a href="../../visualizations/advanced/README.html">簡略化の範囲</a>を参照してください。</p>
+<p>図解は C++ と同じ手順を小さい入力で 1 手順ずつ追えます。入力の上限などは図解の「図で省略していること」にあります。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/dp_optimization/smawk.md">docs/dp_optimization/smawk.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

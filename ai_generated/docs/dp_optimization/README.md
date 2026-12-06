@@ -46,14 +46,14 @@ node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/c
 - 空・0・負値・整数極値／超過・0重さ・巨大個数・64ビット境界・最上位ビット。
 - 20万要素／容量、10万桁、18頂点TSP、160要素区間DP、長さ2,000の文字列。
 
-図解は12モード。部分集合DPでは4種類の処理を切替できます。1,784入力・19,679スナップショットを独立オラクルと比較し、走査途中のDP、単調キュー、十進接頭辞、集合状態、64ビット境界も検査します。ブラウザでは操作・再生・入力エラー・リンク・390px表示を確認します。
+図解は[1 ページに 42 件](../../visualizations/dp_optimization/index.html)（この節の 12 件と、下の節の 30 件）。部分集合DPでは4種類の処理を切替できます。42 件すべてを C++ の出力 204 件と比べ、下の節の 30 件は素朴解 1,440 回とも比べています。基本の 12 件は1,784入力・19,679スナップショットを独立オラクルと比較し、走査途中のDP、単調キュー、十進接頭辞、集合状態、64ビット境界も検査します。ブラウザでは操作・再生・入力エラー・リンク・390px表示を確認します。
 
 ## Li Chao Tree・行列の最小値探索・Min-Plus 畳み込み
 
-- [Li Chao Tree](li_chao_tree.md) / [操作できる図解](../../visualizations/advanced/index.html#lichao)
-- [Monotone Minima](monotone_minima.md) / [操作できる図解](../../visualizations/advanced/index.html#monotone)
-- [SMAWK](smawk.md) / [操作できる図解](../../visualizations/advanced/index.html#smawk)
-- [凸 Min-Plus Convolution](min_plus_convolution.md) / [操作できる図解](../../visualizations/advanced/index.html#minplus)
+- [Li Chao Tree](li_chao_tree.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#li_chao_tree)
+- [Monotone Minima](monotone_minima.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#monotone_minima)
+- [SMAWK](smawk.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#smawk)
+- [凸 Min-Plus Convolution](min_plus_convolution.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#min_plus_convolution)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -66,7 +66,7 @@ node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/c
 - [Slope Trick](slope_trick.md) — 整数傾きの凸区分線形関数へhinge・絶対値を加え、最小値DPを更新します。
 - [Aliens Trick / WQS Binary Search](aliens_trick.md) — 個数への罰則付き最適化から、ちょうどK個を使う離散凸DPの値を求めます。
 
-[追加分の契約・検証範囲](../math_a/README.md) / [18モードの図解](../../visualizations/math_a/index.html)。追加分は `python3 verify/run_math_a.py` / `--sanitize` で検証します。
+[追加分の契約・検証範囲](../math_a/README.md) / [図解](../../visualizations/dp_optimization/index.html#divide_conquer_dp)。追加分は `python3 verify/run_math_a.py` / `--sanitize` で検証します。
 
 ## Monge 最短路・LARSCH・オンライン DP・分枝限定・Four Russians
 
@@ -74,17 +74,17 @@ node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/c
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [min_plus_convolution.hpp](../../dp_optimization/min_plus_convolution.hpp) | [Min-Plus Convolution（凸・凹）](min_plus_convolution_b.md) | [図解](../../visualizations/b_12_15/index.html#min_plus_convolution) |
-| [monge_shortest_path.hpp](../../dp_optimization/monge_shortest_path.hpp) | [Monge Shortest Path](monge_shortest_path.md) | [図解](../../visualizations/b_12_15/index.html#monge_shortest_path) |
-| [monge_shortest_path_k_edges.hpp](../../dp_optimization/monge_shortest_path_k_edges.hpp) | [Mongeの辺数制約付き最短路](monge_shortest_path_k_edges.md) | [図解](../../visualizations/b_12_15/index.html#monge_shortest_path_k_edges) |
-| [larsch.hpp](../../dp_optimization/larsch.hpp) | [LARSCH](larsch.md) | [図解](../../visualizations/b_12_15/index.html#larsch) |
-| [online_offline_dp.hpp](../../dp_optimization/online_offline_dp.hpp) | [オンライン・オフライン変換（CDQ）](online_offline_dp.md) | [図解](../../visualizations/b_12_15/index.html#online_offline_dp) |
-| [branch_bound_knapsack.hpp](../../dp_optimization/branch_bound_knapsack.hpp) | [分枝限定ナップサック](branch_bound_knapsack.md) | [図解](../../visualizations/b_12_15/index.html#branch_bound_knapsack) |
-| [four_russians.hpp](../../dp_optimization/four_russians.hpp) | [Four Russians法（Boolean行列積）](four_russians.md) | [図解](../../visualizations/b_12_15/index.html#four_russians) |
+| [min_plus_convolution.hpp](../../dp_optimization/min_plus_convolution.hpp) | [Min-Plus Convolution（凸・凹）](min_plus_convolution_b.md) | [図解](../../visualizations/dp_optimization/index.html#min_plus_convolution) |
+| [monge_shortest_path.hpp](../../dp_optimization/monge_shortest_path.hpp) | [Monge Shortest Path](monge_shortest_path.md) | [図解](../../visualizations/dp_optimization/index.html#monge_shortest_path) |
+| [monge_shortest_path_k_edges.hpp](../../dp_optimization/monge_shortest_path_k_edges.hpp) | [Mongeの辺数制約付き最短路](monge_shortest_path_k_edges.md) | [図解](../../visualizations/dp_optimization/index.html#monge_shortest_path_k_edges) |
+| [larsch.hpp](../../dp_optimization/larsch.hpp) | [LARSCH](larsch.md) | [図解](../../visualizations/dp_optimization/index.html#larsch) |
+| [online_offline_dp.hpp](../../dp_optimization/online_offline_dp.hpp) | [オンライン・オフライン変換（CDQ）](online_offline_dp.md) | [図解](../../visualizations/dp_optimization/index.html#online_offline_dp) |
+| [branch_bound_knapsack.hpp](../../dp_optimization/branch_bound_knapsack.hpp) | [分枝限定ナップサック](branch_bound_knapsack.md) | [図解](../../visualizations/dp_optimization/index.html#branch_bound_knapsack) |
+| [four_russians.hpp](../../dp_optimization/four_russians.hpp) | [Four Russians法（Boolean行列積）](four_russians.md) | [図解](../../visualizations/dp_optimization/index.html#four_russians) |
 
 ## 列DP・ナップサックの拡張と探索・制約充足
 
-[全14項目の仕様と検証](../dp_extensions/README.md) / [図解](../../visualizations/dp_extensions/index.html)。
+[全14項目の仕様と検証](../dp_extensions/README.md) / [図解](../../visualizations/dp_optimization/index.html#frontier_dp)。
 
 | ID | API・説明 |
 |---|---|

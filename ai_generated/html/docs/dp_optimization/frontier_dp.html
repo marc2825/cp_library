@@ -19,7 +19,7 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../dp_optimization/frontier_dp.hpp"><code>dp_optimization/frontier_dp.hpp</code></a></p><h1 id="frontier-dp連結性の境界状態">Frontier DP・連結性の境界状態</h1>
-<p><a href="../dp_extensions/README.html">対応表・検証</a> / <a href="../../../visualizations/dp_extensions/index.html#frontier_dp">操作できる図解</a> / <a href="../../../dp_optimization/frontier_dp.hpp">ヘッダ</a></p>
+<p><a href="../dp_extensions/README.html">対応表・検証</a> / <a href="../../../visualizations/dp_optimization/index.html#frontier_dp">操作できる図解</a> / <a href="../../../dp_optimization/frontier_dp.hpp">ヘッダ</a></p>
 <p><code>frontier_connected_degree_count&lt;Count&gt;(n, edges, degree)</code> は、各頂点の次数が指定値0〜2に一致し、使用頂点が連結な無向辺部分集合を数えます。既定CountはBigInt、modintも使用可能。多重辺は辺IDで区別し、自己ループは拒否します。次数0の頂点は連結条件から除外し、全て0なら空部分集合を1個とします。</p>
 <p><code>frontier_hamiltonian_path_count(n,edges,s,t)</code> は全頂点を通るs-tパス、<code>frontier_hamiltonian_cycle_count(n,edges)</code> は全頂点を通る閉路です。無向の向き・閉路の開始点は重複計数しません。平行2辺による2頂点閉路は1個。空グラフの閉路は0、n=1かつs=tのパスは空経路1個、それ以外のs=tは0。</p>
 <p>各辺の採用/不採用を試し、最後の接続辺を処理した頂点を境界から除きます。次数不一致、途中で消える別成分、完成した成分への追加を除外します。<code>FrontierConnectivityState</code> は <code>degree</code>、<code>component</code>（未使用は-1）、<code>finished</code> を持ち、<code>normalize()</code> が成分ラベルを初出順0,1,…へ揃えます。同じ正規化状態の個数をmapで合算します。</p>

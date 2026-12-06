@@ -2,6 +2,8 @@
 
 [index.html](index.html)をブラウザで直接開きます。[30項目の実装と検証](../../docs/b_12_15/README.md) / [一次資料](../../docs/b_12_15/references.md)。JSON入力、最初・前後・再生/停止・最後・サンプル復帰で状態を比較できます。
 
+> 動的計画法・DP最適化の 7 件（[min_plus_convolution](../dp_optimization/index.html#min_plus_convolution)・[monge_shortest_path](../dp_optimization/index.html#monge_shortest_path)・[monge_shortest_path_k_edges](../dp_optimization/index.html#monge_shortest_path_k_edges)・[larsch](../dp_optimization/index.html#larsch)・[online_offline_dp](../dp_optimization/index.html#online_offline_dp)・[branch_bound_knapsack](../dp_optimization/index.html#branch_bound_knapsack)・[four_russians](../dp_optimization/index.html#four_russians)）は、新しい UI の[動的計画法・DP最適化の図解](../dp_optimization/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 ## 入力と簡略化
 
 モデルは小入力の教材で、C++の性能・数値範囲の代用にはしません。一般の配列は20要素程度、Mongeは18頂点、行列は12×12、ナップサックは20品物、組合せの次数は20程度に制限します。基本の法は101で編集可能。モデル固有の上限違反はエラーへ表示します。

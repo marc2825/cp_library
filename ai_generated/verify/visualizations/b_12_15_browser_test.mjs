@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
@@ -30,7 +34,7 @@ try{
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
   const unique=new Map();for(const e of JSON.parse(fs.readFileSync(path.join(root,'verify/b_12_15/manifest.json'),'utf8')).algorithms)if(!unique.has(e.mode))unique.set(e.mode,e);const entries=[...unique.values()];
-  const algorithms=entries;
+  const algorithms=entries.filter(e=>moved.kept('b_12_15',e.mode));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   let revision=0;
   for(const {mode,title}of algorithms){
@@ -41,15 +45,20 @@ try{
     for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),`broken link ${href}`);
     await click('first');await check("document.getElementById('previous').disabled");await click('next');await click('previous');await click('play');await new Promise(resolve=>setTimeout(resolve,500));await click('play');
     await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');await check("document.getElementById('input-error').textContent===''");
-    if(['monge_shortest_path','prime_counting','four_russians','factorial_basis'].includes(mode)){await click('finish');await click('previous');await shot(mode);}
+    if(['prime_counting','lagrange_inversion','factorial_basis'].includes(mode)){await click('finish');await click('previous');await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await check('document.documentElement.scrollWidth<=391');if(mode==='four_russians')await shot('mobile');
+    await check('document.documentElement.scrollWidth<=391');if(mode==='lagrange_inversion')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
+  // 選択肢は移していないモードだけで、既定はその先頭
+  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/b_12_15/index.html')).href+'?case=kept'});
+  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
+  assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
   await evaluate("document.getElementById('mode').value='mod_sqrt';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='mod平方根（Tonelli–Shanks）'");
   await evaluate("document.getElementById('input').value=JSON.stringify({a:4,prime:7})");await click('run');assert.equal(JSON.parse(await evaluate("document.getElementById('result').textContent")),2);
   await evaluate("document.getElementById('input').value=JSON.stringify({a:4,prime:15})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
-  assert.deepEqual(errors,[]);console.log('30 browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed');
+  assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, mode switch, kept options, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

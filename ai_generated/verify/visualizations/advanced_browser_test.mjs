@@ -44,14 +44,14 @@ try{
     for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),`broken link ${href}`);
     await click('first');await check("document.getElementById('previous').disabled");await click('next');await click('previous');await click('play');await new Promise(resolve=>setTimeout(resolve,500));await click('play');
     await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');await check("document.getElementById('input-error').textContent===''");
-    if(['connectivity','persistent','smawk','eertree'].includes(mode)){await click('next');await shot(mode);}
+    if(['subset','aho','eertree'].includes(mode)){await click('next');await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await check('document.documentElement.scrollWidth<=391');if(mode==='wavelet')await shot('mobile');
+    await check('document.documentElement.scrollWidth<=391');if(mode==='crt')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  // 空の入力でも 1 手順だけ出して再生ボタンを止める（Mo with Updates は offline_query へ移したので凸 Min-Plus Convolution で確かめる）。
-  await evaluate("document.getElementById('mode').value='minplus';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='凸 Min-Plus Convolution'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({a:[],b:[]})");await click('run');await check("document.getElementById('play').disabled && document.getElementById('next').disabled");
+  // 空の入力でも 1 手順だけ出して再生ボタンを止める（Mo with Updates・凸 Min-Plus Convolution は新しいページへ移したので Aho–Corasick で確かめる）。
+  await evaluate("document.getElementById('mode').value='aho';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Aho–Corasick'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({text:'',patterns:[]})");await click('run');await check("document.getElementById('play').disabled && document.getElementById('next').disabled");
   assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}

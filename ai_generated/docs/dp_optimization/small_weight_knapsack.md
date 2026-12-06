@@ -4,7 +4,7 @@ documentation_of: //dp_optimization/small_weight_knapsack.hpp
 
 # 重さの種類が少ない高速ナップサック
 
-[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_extensions/index.html#small_weight_knapsack) / [ヘッダ](../../dp_optimization/small_weight_knapsack.hpp)
+[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#small_weight_knapsack) / [ヘッダ](../../dp_optimization/small_weight_knapsack.hpp)
 
 `small_weight_knapsack(capacity, items)` は0-1ナップサックの既存`KnapsackResult`を返します。各品物IDは高々1回、重さは非負int、価値はlong long（負も可）。`dp[w]`は重さちょうどの最大価値、未到達nullopt、`best_value()`は容量以下の最大価値です。品物の復元は[knapsack_reconstruction](knapsack_reconstruction.md)を使います。
 

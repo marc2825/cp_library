@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/online_offline_dp.hpp
 
 # オンライン・オフライン変換（CDQ）
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#online_offline_dp) / [実装](../../dp_optimization/online_offline_dp.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#online_offline_dp) / [実装](../../dp_optimization/online_offline_dp.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 左半分を確定した後、その寄与を右半分へ一括転送してから右を確定するCDQテンプレートです。畳み込みDPの具体版も用意します。
 
