@@ -7,7 +7,7 @@ documentation_of: //data_structure/ConvexHullTrick.hpp
 
 二乗距離のDPを直線の追加・最小値問い合わせへ変形します。
 
-[実装](../../data_structure/ConvexHullTrick.hpp) / [操作できる図解](../../visualizations/math_a/index.html#convex_hull_trick_dp) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
+[実装](../../data_structure/ConvexHullTrick.hpp) / [操作できる図解](../../visualizations/dp_optimization/index.html#convex_hull_trick_dp) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
 
 ## API・使用条件
 

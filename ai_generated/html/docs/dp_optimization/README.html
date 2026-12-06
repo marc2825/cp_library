@@ -107,13 +107,13 @@ node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/c
 <li>空・0・負値・整数極値／超過・0重さ・巨大個数・64ビット境界・最上位ビット。</li>
 <li>20万要素／容量、10万桁、18頂点TSP、160要素区間DP、長さ2,000の文字列。</li>
 </ul>
-<p>図解は12モード。部分集合DPでは4種類の処理を切替できます。1,784入力・19,679スナップショットを独立オラクルと比較し、走査途中のDP、単調キュー、十進接頭辞、集合状態、64ビット境界も検査します。ブラウザでは操作・再生・入力エラー・リンク・390px表示を確認します。</p>
+<p>図解は<a href="../../../visualizations/dp_optimization/index.html">1 ページに 42 件</a>（この節の 12 件と、下の節の 30 件）。部分集合DPでは4種類の処理を切替できます。42 件すべてを C++ の出力 204 件と比べ、下の節の 30 件は素朴解 1,440 回とも比べています。基本の 12 件は1,784入力・19,679スナップショットを独立オラクルと比較し、走査途中のDP、単調キュー、十進接頭辞、集合状態、64ビット境界も検査します。ブラウザでは操作・再生・入力エラー・リンク・390px表示を確認します。</p>
 <h2 id="li-chao-tree行列の最小値探索min-plus-畳み込み">Li Chao Tree・行列の最小値探索・Min-Plus 畳み込み <a class="heading-anchor" href="#li-chao-tree行列の最小値探索min-plus-畳み込み" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="li_chao_tree.html">Li Chao Tree</a> / <a href="../../../visualizations/advanced/index.html#lichao">操作できる図解</a></li>
-<li><a href="monotone_minima.html">Monotone Minima</a> / <a href="../../../visualizations/advanced/index.html#monotone">操作できる図解</a></li>
-<li><a href="smawk.html">SMAWK</a> / <a href="../../../visualizations/advanced/index.html#smawk">操作できる図解</a></li>
-<li><a href="min_plus_convolution.html">凸 Min-Plus Convolution</a> / <a href="../../../visualizations/advanced/index.html#minplus">操作できる図解</a></li>
+<li><a href="li_chao_tree.html">Li Chao Tree</a> / <a href="../../../visualizations/dp_optimization/index.html#li_chao_tree">操作できる図解</a></li>
+<li><a href="monotone_minima.html">Monotone Minima</a> / <a href="../../../visualizations/dp_optimization/index.html#monotone_minima">操作できる図解</a></li>
+<li><a href="smawk.html">SMAWK</a> / <a href="../../../visualizations/dp_optimization/index.html#smawk">操作できる図解</a></li>
+<li><a href="min_plus_convolution.html">凸 Min-Plus Convolution</a> / <a href="../../../visualizations/dp_optimization/index.html#min_plus_convolution">操作できる図解</a></li>
 </ul>
 <p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
 <h2 id="分割統治dpknuthchtslope-trickaliens">分割統治DP・Knuth・CHT・Slope Trick・Aliens <a class="heading-anchor" href="#分割統治dpknuthchtslope-trickaliens" aria-label="この見出しへのリンク">#</a></h2>
@@ -125,7 +125,7 @@ node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/c
 <li><a href="slope_trick.html">Slope Trick</a> — 整数傾きの凸区分線形関数へhinge・絶対値を加え、最小値DPを更新します。</li>
 <li><a href="aliens_trick.html">Aliens Trick / WQS Binary Search</a> — 個数への罰則付き最適化から、ちょうどK個を使う離散凸DPの値を求めます。</li>
 </ul>
-<p><a href="../math_a/README.html">追加分の契約・検証範囲</a> / <a href="../../../visualizations/math_a/index.html">18モードの図解</a>。追加分は <code>python3 verify/run_math_a.py</code> / <code>--sanitize</code> で検証します。</p>
+<p><a href="../math_a/README.html">追加分の契約・検証範囲</a> / <a href="../../../visualizations/dp_optimization/index.html#divide_conquer_dp">図解</a>。追加分は <code>python3 verify/run_math_a.py</code> / <code>--sanitize</code> で検証します。</p>
 <h2 id="monge-最短路larschオンライン-dp分枝限定four-russians">Monge 最短路・LARSCH・オンライン DP・分枝限定・Four Russians <a class="heading-anchor" href="#monge-最短路larschオンライン-dp分枝限定four-russians" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../b_12_15/README.html">30項目の対応範囲・比較検証</a> / <a href="../b_12_15/references.html">一次資料と設計判断</a>。<code>make verify-b-12-15</code>でまとめて検証します。</p>
 <div class="table-wrap"><table>
@@ -140,42 +140,42 @@ node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/c
 <tr>
 <td><a href="../../../dp_optimization/min_plus_convolution.hpp">min_plus_convolution.hpp</a></td>
 <td><a href="min_plus_convolution_b.html">Min-Plus Convolution（凸・凹）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#min_plus_convolution">図解</a></td>
+<td><a href="../../../visualizations/dp_optimization/index.html#min_plus_convolution">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../dp_optimization/monge_shortest_path.hpp">monge_shortest_path.hpp</a></td>
 <td><a href="monge_shortest_path.html">Monge Shortest Path</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#monge_shortest_path">図解</a></td>
+<td><a href="../../../visualizations/dp_optimization/index.html#monge_shortest_path">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../dp_optimization/monge_shortest_path_k_edges.hpp">monge_shortest_path_k_edges.hpp</a></td>
 <td><a href="monge_shortest_path_k_edges.html">Mongeの辺数制約付き最短路</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#monge_shortest_path_k_edges">図解</a></td>
+<td><a href="../../../visualizations/dp_optimization/index.html#monge_shortest_path_k_edges">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../dp_optimization/larsch.hpp">larsch.hpp</a></td>
 <td><a href="larsch.html">LARSCH</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#larsch">図解</a></td>
+<td><a href="../../../visualizations/dp_optimization/index.html#larsch">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../dp_optimization/online_offline_dp.hpp">online_offline_dp.hpp</a></td>
 <td><a href="online_offline_dp.html">オンライン・オフライン変換（CDQ）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#online_offline_dp">図解</a></td>
+<td><a href="../../../visualizations/dp_optimization/index.html#online_offline_dp">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../dp_optimization/branch_bound_knapsack.hpp">branch_bound_knapsack.hpp</a></td>
 <td><a href="branch_bound_knapsack.html">分枝限定ナップサック</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#branch_bound_knapsack">図解</a></td>
+<td><a href="../../../visualizations/dp_optimization/index.html#branch_bound_knapsack">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../dp_optimization/four_russians.hpp">four_russians.hpp</a></td>
 <td><a href="four_russians.html">Four Russians法（Boolean行列積）</a></td>
-<td><a href="../../../visualizations/b_12_15/index.html#four_russians">図解</a></td>
+<td><a href="../../../visualizations/dp_optimization/index.html#four_russians">図解</a></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="列dpナップサックの拡張と探索制約充足">列DP・ナップサックの拡張と探索・制約充足 <a class="heading-anchor" href="#列dpナップサックの拡張と探索制約充足" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../dp_extensions/README.html">全14項目の仕様と検証</a> / <a href="../../../visualizations/dp_extensions/index.html">図解</a>。</p>
+<p><a href="../dp_extensions/README.html">全14項目の仕様と検証</a> / <a href="../../../visualizations/dp_optimization/index.html#frontier_dp">図解</a>。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

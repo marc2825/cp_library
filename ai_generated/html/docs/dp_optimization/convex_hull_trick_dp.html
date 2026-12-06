@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理と計算量">原理と計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#問題例検証範囲参考資料">問題例・検証範囲・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../data_structure/ConvexHullTrick.hpp"><code>data_structure/ConvexHullTrick.hpp</code></a></p><h1 id="convex-hull-trick-dp">Convex Hull Trick DP</h1>
 <p>二乗距離のDPを直線の追加・最小値問い合わせへ変形します。</p>
-<p><a href="../../../data_structure/ConvexHullTrick.hpp">実装</a> / <a href="../../../visualizations/math_a/index.html#convex_hull_trick_dp">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
+<p><a href="../../../data_structure/ConvexHullTrick.hpp">実装</a> / <a href="../../../visualizations/dp_optimization/index.html#convex_hull_trick_dp">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>旧APIの<code>CHT_min&lt;long long&gt;::add(a,b)</code>と<code>query(x)</code>をそのまま使用します。 新しいCHT/木を複製せず、以下の使用例でDPへ組み込みます。</p>
 <p>旧CHTはnamespace cp外です。任意順の傾きと問い合わせに対応します。係数の符号反転、差、交点の整数除算、全評価の積と和がlong longに収まることが必要です。LLONG_MINの否定も不可。旧実装の数値契約を拡張していません。 DP側の平方・和も利用者が型内に収めます。例は非空列、dp[0]=0です。</p>

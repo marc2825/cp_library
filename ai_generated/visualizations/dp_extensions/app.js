@@ -2,7 +2,25 @@
   'use strict';
   const model=window.DPExtensionsModel,$=id=>document.getElementById(id);
   let state=null,index=0,timer=null;
-  for(const mode of model.modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
+  const moved=window.MovedVisualizations,kept=model.modes.filter(mode=>moved.kept('dp_extensions',mode.id));
+  if(moved.redirect('dp_extensions'))return;
+  // すべての図解を分野ごとの新しいページへ移した。移した先の一覧だけを出す
+  if(!kept.length){
+    const list=document.createElement('ul');list.id='moved-list';
+    for(const mode of model.modes){
+      const target=moved.target('dp_extensions',mode.id);if(!target)continue;
+      const item=document.createElement('li'),link=document.createElement('a');
+      link.href=`../${target}/index.html#${encodeURIComponent(moved.renamed('dp_extensions',mode.id))}`;link.textContent=mode.title;
+      item.append(link,` → ${moved.NAMES[target]||target}`);list.append(item);
+    }
+    const notice=document.createElement('section');notice.className='controls';notice.id='moved-notice';
+    const heading=document.createElement('h2');heading.textContent='図解を移した先';
+    notice.append(heading,list);
+    document.querySelector('.intro').textContent=`このページの図解 ${model.modes.length} 件は、分野ごとの新しい図解ページへ移しました。下の一覧から開けます。`;
+    document.querySelector('.layout').replaceWith(notice);
+    return;
+  }
+  for(const mode of kept){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}
   function render(){
     if(!state)return;
@@ -86,6 +104,6 @@
     if(index===state.steps.length-1)index=0;render();$('play').textContent='停止';
     timer=setInterval(()=>{index=Math.min(index+1,state.steps.length-1);render();if(index===state.steps.length-1)stop();},650);
   });
-  function fromHash(){const id=location.hash.slice(1);$('mode').value=model.modes.some(x=>x.id===id)?id:model.modes[0].id;select();}
+  function fromHash(){if(moved.redirect('dp_extensions'))return;const id=location.hash.slice(1);$('mode').value=kept.some(x=>x.id===id)?id:kept[0].id;select();}
   window.addEventListener('hashchange',fromHash);fromHash();
 })();

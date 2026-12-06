@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/li_chao_tree.hpp
 
 # Li Chao Tree
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#lichao) / [実装](../../dp_optimization/li_chao_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/dp_optimization/index.html#li_chao_tree) / [実装](../../dp_optimization/li_chao_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -39,6 +39,6 @@ int main() {
 
 [追加分の検証入口](../../verify/run_advanced.py)で、座標−50〜50の最小・最大の木へ直線／線分を300回追加する100系列を全直線の走査と比較し、空の包絡の nullopt・未登録座標の`out_of_range`・評価超過の`overflow_error`を確かめます（`verify/advanced/algebra_test.cpp`）。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は C++ と同じ手順を小さい入力で 1 手順ずつ追えます。入力の上限などは図解の「図で省略していること」にあります。
 
 [二乗距離DPへの組込みと素朴解との比較](li_chao_dp.md)も用意しています。

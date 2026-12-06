@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理と計算量">原理と計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#問題例検証範囲参考資料">問題例・検証範囲・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../dp_optimization/knuth_optimization.hpp"><code>dp_optimization/knuth_optimization.hpp</code></a></p><h1 id="knuth-optimization">Knuth Optimization</h1>
 <p>分割点の二方向の単調性を使い、区間DPを二乗時間にします。</p>
-<p><a href="../../../dp_optimization/knuth_optimization.hpp">実装</a> / <a href="../../../visualizations/math_a/index.html#knuth_optimization">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
+<p><a href="../../../dp_optimization/knuth_optimization.hpp">実装</a> / <a href="../../../visualizations/dp_optimization/index.html#knuth_optimization">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>knuth_optimization(n,cost)</code> → 既存の<code>IntervalDPResult</code>。<code>dp[l][r]=min_{l&lt;k&lt;r}(dp[l][k]+dp[k][r])+cost(l,r)</code>。長さ0/1は0。<code>split</code>は最左の分割点、<code>value()</code>は全体の費用、<code>merge_order()</code>は子から親への<code>{l,k,r}</code>列です。</p>
 <p>最左optが<code>opt[l][r-1]&lt;=opt[l][r]&lt;=opt[l+1][r]</code>を満たすこと。costが区間包含について単調かつ四辺形不等式を満たすことが十分条件です。costはkに依存しません。非負のSlimesの区間和が典型例。負の次元はinvalid_argument、DP加算の超過はoverflow_error。前提は自動検査せず、満たさない場合も例外にはならず、有効だが最適とは限らない分割を返します。</p>

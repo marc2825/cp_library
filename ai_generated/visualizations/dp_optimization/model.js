@@ -116,12 +116,12 @@ function run(input){
   save('小さい境界まで幅を伸ばす',mode==='grid'?'0が使えるマス、1が障害物です。行ごとに上向きに続く0の高さを作ります。':'高さの小さい順に候補を保ちます。自分より低い棒が来たときに右端が確定します。');
   const scan=(height,row)=>{const stack=[];state.stack=stack;state.heights=height.slice();state.row=row;state.position=-1;save(row<0?'ヒストグラムを走査':`行 ${row} の高さを作る`,'同じ高さもまとめて、左端を引き継ぎます。',{phase:row<0?'走査開始':'行の開始'});
    for(let i=0;i<=height.length;++i){const current=i===height.length?0:height[i];let left=i;state.position=i;
-    while(stack.length&&stack.at(-1).height>=current){const entry=stack.pop(),area=entry.height*(i-entry.left);left=entry.left;const candidate={area,left:entry.left,right:i,height:entry.height,top:row<0?0:row+1-entry.height,bottom:row<0?0:row+1};if(area>global.area){global=candidate;state.best=global;}save('右端が確定した候補を精算',`高さ ${entry.height}、区間 [${entry.left},${i})、面積 ${area}。`,{phase:'候補の精算',candidate,focus:[entry.index,i],rule:`${entry.height} × (${i} − ${entry.left}) = ${area}`});}
+    while(stack.length&&stack.at(-1).height>=current){const entry=stack.pop(),area=entry.height*(i-entry.left);left=entry.left;let key=entry.index;for(let j=entry.left;j<i;++j)if(height[j]===entry.height){key=j;break;}const candidate={area,left:entry.left,right:i,height:entry.height,top:row<0?0:row+1-entry.height,bottom:row<0?0:row+1,row,key};if(area>global.area||(area>0&&area===global.area&&global.row===row&&key<global.key)){global=candidate;state.best=global;}save('右端が確定した候補を精算',`高さ ${entry.height}、区間 [${entry.left},${i})、面積 ${area}。`,{phase:'候補の精算',candidate,focus:[entry.index,i],rule:`${entry.height} × (${i} − ${entry.left}) = ${area}`});}
     if(i<height.length){stack.push({height:current,left,index:i});save(`棒 ${i} を追加`,'候補は高さが狭義単調増加。各棒は高々1回追加・削除されます。',{phase:'候補の追加',focus:[i]});}
    }
   };
   if(grid){let height=Array(grid[0]?.length??0).fill(0);for(let row=0;row<grid.length;++row){height=height.map((h,j)=>grid[row][j]?0:h+1);scan(height,row);}}else scan(config.a,-1);
-  save('最大長方形を確定','同点解の辞書順は保証しません。面積0は空の長方形を返します。',{phase:'完了',result:global.area,extra:mode==='grid'?`[${global.top},${global.bottom}) × [${global.left},${global.right})`:`[${global.left},${global.right}) / height ${global.height}`});
+  save('最大長方形を確定',mode==='grid'?'同じ面積なら、上の行で見つけた長方形を残します（各行の中ではヒストグラムと同じ規則）。面積0は空の長方形を返します。':'同じ面積なら、C++ と同じく「その高さを持つ最初の棒」の添字が小さい長方形を返します。面積0は空の長方形を返します。',{phase:'完了',result:global.area,extra:mode==='grid'?`[${global.top},${global.bottom}) × [${global.left},${global.right})`:`[${global.left},${global.right}) / height ${global.height}`});
  }
  return {config,frames};
 }

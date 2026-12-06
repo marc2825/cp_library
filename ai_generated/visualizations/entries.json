@@ -940,104 +940,6 @@
    "summary": "入力を変えて因子・剰余・総和の更新を確認します。"
   },
   {
-   "page": "dp_extensions",
-   "mode": "frontier_dp",
-   "code": "P-01",
-   "title": "Frontier DP・連結性の境界状態",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "bit_parallel_lcs",
-   "code": "P-02",
-   "title": "Bit-parallel LCS",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "myers_edit_distance",
-   "code": "P-03",
-   "title": "Myers Bit-parallel Edit Distance",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "exact_cover",
-   "code": "P-04",
-   "title": "Exact Cover・Algorithm X・Dancing Links",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "a_star",
-   "code": "P-05",
-   "title": "A* 状態空間探索",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "ida_star",
-   "code": "P-06",
-   "title": "IDA* 反復閾値探索",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "bidirectional_search",
-   "code": "P-07",
-   "title": "双方向状態空間BFS",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "sat_solver",
-   "code": "P-08",
-   "title": "汎用CNF SAT Solver（DPLL）",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "knapsack_reconstruction",
-   "code": "P-09",
-   "title": "ナップサック・Bitset部分和の復元",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "optimal_solution_count",
-   "code": "P-10",
-   "title": "最適解の個数を返すDP",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "monge_matrix_product",
-   "code": "P-20",
-   "title": "長方形Monge行列のmin-plus積",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "weighted_slope_trick",
-   "code": "P-21",
-   "title": "重み付きSlope Trick",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "dynamic_finite_state_dp",
-   "code": "P-22",
-   "title": "遷移を更新できる有限状態DP",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
-   "page": "dp_extensions",
-   "mode": "small_weight_knapsack",
-   "code": "P-23",
-   "title": "重さの種類が少ない高速ナップサック",
-   "summary": "入力を変えて状態の更新と復元結果を確認します。"
-  },
-  {
    "page": "union_find",
    "mode": "ordinary",
    "title": "Union-Find と連結成分",
@@ -1796,48 +1698,6 @@
   },
   {
    "page": "b_12_15",
-   "mode": "min_plus_convolution",
-   "title": "Min-Plus Convolution（凸・凹）",
-   "summary": "既存の凸列版に加え、凹列同士と任意列×凹列のMin-Plus、および凹列同士のMax-Plusを提供します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "monge_shortest_path",
-   "title": "Monge Shortest Path",
-   "summary": "前向き完全DAGのDPを、オンライン最小位置探索のLARSCHで解きます。距離と直前頂点、経路を復元します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "monge_shortest_path_k_edges",
-   "title": "Mongeの辺数制約付き最短路",
-   "summary": "ちょうどK辺のDP各段をSMAWKで計算し、K本の辺からなるパスを復元します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "larsch",
-   "title": "LARSCH",
-   "summary": "下三角の全単調行列から最左の行最小位置を、行番号順にオンラインで取得します。行縮約と列縮約を再帰的に交互適用します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "online_offline_dp",
-   "title": "オンライン・オフライン変換（CDQ）",
-   "summary": "左半分を確定した後、その寄与を右半分へ一括転送してから右を確定するCDQテンプレートです。畳み込みDPの具体版も用意します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "branch_bound_knapsack",
-   "title": "分枝限定ナップサック",
-   "summary": "価値密度順の分数ナップサック上界を使い、0-1選択の探索を枝刈りします。浮動小数点を使わず上界を評価します。"
-  },
-  {
-   "page": "b_12_15",
-   "mode": "four_russians",
-   "title": "Four Russians法（Boolean行列積）",
-   "summary": "内側の次元を小さいbitブロックに分け、Bの行のOR組合せを表引きするM4RMを実装します。"
-  },
-  {
-   "page": "b_12_15",
    "mode": "discrete_log",
    "title": "Discrete Log（BSGS）",
    "summary": "gcdで非互いに素な部分を除き、baby-stepと逆方向giant-stepを照合して最小の非負指数を返します。"
@@ -2126,43 +1986,6 @@
   },
   {
    "page": "math_a",
-   "mode": "divide_conquer_dp",
-   "title": "Divide and Conquer DP Optimization",
-   "summary": "連続区間への分割DPを段ごとに更新し、選んだ区間を復元します。"
-  },
-  {
-   "page": "math_a",
-   "mode": "knuth_optimization",
-   "title": "Knuth Optimization",
-   "summary": "分割点の二方向の単調性を使い、区間DPを二乗時間にします。"
-  },
-  {
-   "page": "math_a",
-   "mode": "convex_hull_trick_dp",
-   "title": "Convex Hull Trick DP",
-   "summary": "二乗距離のDPを直線の追加・最小値問い合わせへ変形します。",
-   "category": "dp_optimization"
-  },
-  {
-   "page": "math_a",
-   "mode": "li_chao_dp",
-   "title": "Li Chao Tree DP",
-   "summary": "二乗距離のDPを直線の追加・最小値問い合わせへ変形します。"
-  },
-  {
-   "page": "math_a",
-   "mode": "slope_trick",
-   "title": "Slope Trick",
-   "summary": "整数傾きの凸区分線形関数へhinge・絶対値を加え、最小値DPを更新します。"
-  },
-  {
-   "page": "math_a",
-   "mode": "aliens_trick",
-   "title": "Aliens Trick / WQS Binary Search",
-   "summary": "個数への罰則付き最適化から、ちょうどK個を使う離散凸DPの値を求めます。"
-  },
-  {
-   "page": "math_a",
    "mode": "euler_phi",
    "title": "Euler φ",
    "summary": "単一の64bit整数と、上限までの全整数についてEulerのφ関数を求めます。"
@@ -2274,30 +2097,6 @@
    "mode": "permutation_rank",
    "title": "順列のランク・アンランク",
    "summary": "0..n-1の順列を辞書順の0始まり順位と相互変換。"
-  },
-  {
-   "page": "advanced",
-   "mode": "lichao",
-   "title": "Li Chao Tree",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "monotone",
-   "title": "Monotone Minima",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "smawk",
-   "title": "SMAWK",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "minplus",
-   "title": "凸 Min-Plus Convolution",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
    "page": "advanced",
@@ -4089,84 +3888,136 @@
   {
    "page": "dp_optimization",
    "mode": "lis",
-   "title": "LIS・最長増加部分列",
-   "summary": "末尾の二分探索と、元の添字をたどる復元を確かめます。"
+   "title": "最長増加部分列（LIS）",
+   "summary": "長さごとの末尾の最小 tails に二分探索で入れ、ひとつ前の添字をたどって部分列を復元します。",
+   "source": "dp_optimization/lis.hpp",
+   "doc": "docs/dp_optimization/lis.md"
   },
   {
    "page": "dp_optimization",
    "mode": "lcs",
-   "title": "LCS・最長共通部分列",
-   "summary": "二つの接頭辞の表を埋め、一致する添字を復元します。"
+   "title": "最長共通部分列（LCS）",
+   "summary": "接頭辞どうしの LCS の表を埋め、右下から一致したマスをたどって共通部分列を復元します。",
+   "source": "dp_optimization/lcs.hpp",
+   "doc": "docs/dp_optimization/lcs.md"
   },
   {
    "page": "dp_optimization",
    "mode": "edit",
-   "title": "編集距離",
-   "summary": "挿入・削除・置換・保持の費用と、最適な編集経路を追います。",
+   "title": "編集距離（Levenshtein）と編集の復元",
+   "summary": "挿入・削除・置換の費用の表を埋め、右下から最適な編集の手順を復元します。",
    "source": "dp_optimization/edit_distance.hpp",
    "doc": "docs/dp_optimization/edit_distance.md"
   },
   {
    "page": "dp_optimization",
+   "mode": "bit_parallel_lcs",
+   "title": "ビット並列 LCS（長さだけ）",
+   "summary": "LCS の表の 1 行をビット列で持ち、足し算と OR で 1 文字ぶんをまとめて更新します。",
+   "source": "dp_optimization/bit_parallel_lcs.hpp",
+   "doc": "docs/dp_optimization/bit_parallel_lcs.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "myers_edit_distance",
+   "title": "Myers のビット並列編集距離",
+   "summary": "編集距離の表の縦の差分を 2 つのビット列で持ち、1 文字ぶんをまとめて更新します。",
+   "source": "dp_optimization/myers_edit_distance.hpp",
+   "doc": "docs/dp_optimization/myers_edit_distance.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "optimal_solution_count",
+   "title": "最適解の個数（LIS・LCS・0-1 ナップサック）",
+   "summary": "LIS・LCS・0-1 ナップサックの最適値に、その値になる選び方の数を添えて数えます。",
+   "source": "dp_optimization/optimal_solution_count.hpp",
+   "doc": "docs/dp_optimization/optimal_solution_count.md"
+  },
+  {
+   "page": "dp_optimization",
    "mode": "zero-one",
-   "title": "0-1ナップサック",
-   "summary": "大きい重さから更新し、各品物を1回だけ使います。",
+   "title": "0-1 ナップサック",
+   "summary": "重さの大きい方から更新し、各品物を 1 回だけ使う様子を追います。",
    "source": "dp_optimization/zero_one_knapsack.hpp",
    "doc": "docs/dp_optimization/zero_one_knapsack.md"
   },
   {
    "page": "dp_optimization",
    "mode": "unbounded",
-   "title": "完全ナップサック",
-   "summary": "小さい重さから更新し、同じ品物を繰り返し使います。",
+   "title": "個数制限なしナップサック",
+   "summary": "重さの小さい方から更新し、同じ品物を何度でも使う様子を追います。",
    "source": "dp_optimization/unbounded_knapsack.hpp",
    "doc": "docs/dp_optimization/unbounded_knapsack.md"
   },
   {
    "page": "dp_optimization",
    "mode": "bounded",
-   "title": "個数制限ナップサック",
-   "summary": "剰余類ごとの候補キュー、期限切れ、劣る候補の除去を見ます。",
+   "title": "個数制限ナップサック（剰余類の単調キュー）",
+   "summary": "重さで割った余りごとに候補キューを持ち、期限切れと劣る候補を除きながら更新します。",
    "source": "dp_optimization/bounded_knapsack.hpp",
    "doc": "docs/dp_optimization/bounded_knapsack.md"
   },
   {
    "page": "dp_optimization",
    "mode": "bitset",
-   "title": "Bitset Knapsack",
-   "summary": "追加前・シフト・ORを並べ、64ビットの境界を試します。",
+   "title": "Bitset による部分和",
+   "summary": "作れる和のビット列をシフトして OR し、64 ビットの語の境界をまたぐ様子を追います。",
    "source": "dp_optimization/bitset_knapsack.hpp",
    "doc": "docs/dp_optimization/bitset_knapsack.md"
   },
   {
    "page": "dp_optimization",
+   "mode": "knapsack_reconstruction",
+   "title": "ナップサックの復元（0-1・個数制限なし・個数制限・部分和）",
+   "summary": "品物ごとに何個使ったかを残し、最良の重さから逆にたどって選び方を復元します。",
+   "source": "dp_optimization/knapsack_reconstruction.hpp",
+   "doc": "docs/dp_optimization/knapsack_reconstruction.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "small_weight_knapsack",
+   "title": "重さの種類が少ないナップサック",
+   "summary": "同じ重さの品物を価値の順に並べ、剰余類ごとの max-plus の積で重さの種類ごとに合成します。",
+   "source": "dp_optimization/small_weight_knapsack.hpp",
+   "doc": "docs/dp_optimization/small_weight_knapsack.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "branch_bound_knapsack",
+   "title": "分枝限定法のナップサック",
+   "summary": "価値密度の順に取る・取らないを決め、分数ナップサックの上界で枝を刈ります。",
+   "source": "dp_optimization/branch_bound_knapsack.hpp",
+   "doc": "docs/dp_optimization/branch_bound_knapsack.md"
+  },
+  {
+   "page": "dp_optimization",
    "mode": "interval",
-   "title": "区間DP",
-   "summary": "短い区間から分割点を比較し、隣接結合の順序を復元します。",
+   "title": "区間 DP（隣り合う塊をまとめる）",
+   "summary": "短い区間から分け目を比べて表を埋め、まとめる順序を復元します。",
    "source": "dp_optimization/interval_dp.hpp",
    "doc": "docs/dp_optimization/interval_dp.md"
   },
   {
    "page": "dp_optimization",
    "mode": "digit",
-   "title": "桁DP",
-   "summary": "上限一致・開始済み・桁和の余りを分けて集計します。",
+   "title": "桁 DP（上限以下の整数を数える）",
+   "summary": "上限と一致しているか・始まったか・桁和の余りを状態にして、桁ごとに数えます。",
    "source": "dp_optimization/digit_dp.hpp",
    "doc": "docs/dp_optimization/digit_dp.md"
   },
   {
    "page": "dp_optimization",
    "mode": "subset",
-   "title": "部分集合DP",
-   "summary": "巡回路・部分集合列挙・ゼータ変換・逆変換を切り替えます。",
+   "title": "部分集合 DP（巡回セールスマン・ゼータ変換・部分集合の列挙）",
+   "summary": "巡回路の bit DP・部分集合の列挙・ゼータ変換・メビウス変換を切り替えて追います。",
    "source": "dp_optimization/subset_dp.hpp",
    "doc": "docs/dp_optimization/subset_dp.md"
   },
   {
    "page": "dp_optimization",
    "mode": "rectangle",
-   "title": "Largest Rectangle",
-   "summary": "小さい棒で右端が確定する、単調スタックの精算を追います。",
+   "title": "ヒストグラムの最大長方形",
+   "summary": "高さが狭義に増える棒をスタックに残し、低い棒が来たら右端が決まった長方形を精算します。",
    "source": "dp_optimization/largest_rectangle.hpp",
    "doc": "docs/dp_optimization/largest_rectangle.md"
   },
@@ -4174,9 +4025,202 @@
    "page": "dp_optimization",
    "mode": "grid",
    "title": "二値グリッドの最大長方形",
-   "summary": "使用可能なマスの高さを更新し、ヒストグラムへ帰着します。",
+   "summary": "行ごとに上へ続く空きマスの高さを更新し、ヒストグラムの最大長方形に帰着します。",
    "source": "dp_optimization/largest_rectangle.hpp",
    "doc": "docs/dp_optimization/largest_rectangle.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "knuth_optimization",
+   "title": "Knuth 最適化（区間 DP を O(N²) に）",
+   "summary": "最良の分け目の単調性で調べる範囲を狭め、区間 DP を O(N²) で埋めます。",
+   "source": "dp_optimization/knuth_optimization.hpp",
+   "doc": "docs/dp_optimization/knuth_optimization.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "divide_conquer_dp",
+   "title": "分割統治 DP（連続区間への分割）",
+   "summary": "段ごとに、真ん中の位置の最良の分け目で左右の探索範囲を分ける分割統治で更新します。",
+   "source": "dp_optimization/divide_conquer_dp.hpp",
+   "doc": "docs/dp_optimization/divide_conquer_dp.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "monotone_minima",
+   "title": "Monotone Minima（行最小の位置が単調な行列）",
+   "summary": "行ごとの最小の位置が単調な行列で、真ん中の行の最小で探索範囲を分けます。",
+   "source": "dp_optimization/monotone_minima.hpp",
+   "doc": "docs/dp_optimization/monotone_minima.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "smawk",
+   "title": "SMAWK（totally monotone 行列の行最小）",
+   "summary": "全単調な行列の行ごとの最小を、列の削減と奇数行の再帰で線形時間に求めます。",
+   "source": "dp_optimization/smawk.hpp",
+   "doc": "docs/dp_optimization/smawk.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "larsch",
+   "title": "LARSCH（下三角 totally monotone 行列のオンライン行最小）",
+   "summary": "下三角の全単調行列の行ごとの最小を、行の順にオンラインで求めます。",
+   "source": "dp_optimization/larsch.hpp",
+   "doc": "docs/dp_optimization/larsch.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "monge_shortest_path",
+   "title": "Monge な重みの最短路（LARSCH）",
+   "summary": "Monge な辺の重みの完全 DAG の最短路を、オンラインの最小位置探索で求めて復元します。",
+   "source": "dp_optimization/monge_shortest_path.hpp",
+   "doc": "docs/dp_optimization/monge_shortest_path.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "monge_shortest_path_k_edges",
+   "title": "Monge な重みのちょうど k 辺の最短路",
+   "summary": "ちょうど k 本の辺を使う Monge 最短路を、段ごとに SMAWK で更新して復元します。",
+   "source": "dp_optimization/monge_shortest_path_k_edges.hpp",
+   "doc": "docs/dp_optimization/monge_shortest_path_k_edges.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "monge_matrix_product",
+   "title": "Monge 行列の min-plus 積",
+   "summary": "Monge 行列どうしの min-plus 積を、最良の位置の単調性を使って求めます。",
+   "source": "dp_optimization/monge_matrix_product.hpp",
+   "doc": "docs/dp_optimization/monge_matrix_product.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "min_plus_convolution",
+   "title": "Min-Plus 畳み込み（凸・凹の組み合わせ）",
+   "summary": "凸・凹の列の min-plus 畳み込みを、差分の併合や単調性による分割統治で求めます。",
+   "source": "dp_optimization/min_plus_convolution.hpp",
+   "doc": "docs/dp_optimization/min_plus_convolution.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "aliens_trick",
+   "title": "Aliens Trick（WQS 二分探索）",
+   "summary": "個数への罰則を二分探索し、罰則つきの問題からちょうど k 個使う最適値を求めます。",
+   "source": "dp_optimization/aliens_trick.hpp",
+   "doc": "docs/dp_optimization/aliens_trick.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "convex_hull_trick_dp",
+   "title": "Convex Hull Trick で DP を速く（CHT_min）",
+   "summary": "二乗の距離の DP を直線の追加と最小値の問い合わせに直し、下側の包絡を保ちます。",
+   "source": "data_structure/ConvexHullTrick.hpp",
+   "doc": "docs/dp_optimization/convex_hull_trick_dp.md",
+   "category": "dp_optimization"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "li_chao_tree",
+   "title": "Li Chao 木（直線・線分の追加と最小値）",
+   "summary": "座標のセグメント木の各節に真ん中で勝つ直線を置き、直線・線分の追加と最小値を追います。",
+   "source": "dp_optimization/li_chao_tree.hpp",
+   "doc": "docs/dp_optimization/li_chao_tree.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "li_chao_dp",
+   "title": "Li Chao 木で DP を速く",
+   "summary": "二乗の距離の DP を、Li Chao 木への直線の追加と最小値の問い合わせで解きます。",
+   "source": "dp_optimization/li_chao_tree.hpp",
+   "doc": "docs/dp_optimization/li_chao_dp.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "slope_trick",
+   "title": "Slope Trick（区分線形の凸関数）",
+   "summary": "区分線形の凸関数を折れ点の 2 つのヒープで持ち、絶対値の追加・累積 min・平行移動を追います。",
+   "source": "dp_optimization/slope_trick.hpp",
+   "doc": "docs/dp_optimization/slope_trick.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "weighted_slope_trick",
+   "title": "重み付き Slope Trick（折れ点を重みで束ねる）",
+   "summary": "同じ座標の折れ点を重みで束ね、重み付きの追加・平行移動・反転を追います。",
+   "source": "dp_optimization/weighted_slope_trick.hpp",
+   "doc": "docs/dp_optimization/weighted_slope_trick.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "dynamic_finite_state_dp",
+   "title": "動的な有限状態 DP（min-plus 行列のセグメント木）",
+   "summary": "位置ごとの遷移行列の min-plus 積をセグメント木に持ち、更新・区間の積・経路の復元を追います。",
+   "source": "dp_optimization/dynamic_finite_state_dp.hpp",
+   "doc": "docs/dp_optimization/dynamic_finite_state_dp.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "online_offline_dp",
+   "title": "オンライン畳み込み DP（CDQ 分割統治）",
+   "summary": "左半分を確定させてから右半分への寄与を畳み込みでまとめて足す、CDQ 分割統治を追います。",
+   "source": "dp_optimization/online_offline_dp.hpp",
+   "doc": "docs/dp_optimization/online_offline_dp.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "four_russians",
+   "title": "Four Russians の Boolean 行列積",
+   "summary": "内側の次元を塊に分け、B の行の OR を全通り表にして A の各行が表を引く様子を追います。",
+   "source": "dp_optimization/four_russians.hpp",
+   "doc": "docs/dp_optimization/four_russians.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "frontier_dp",
+   "title": "フロンティア法（Hamiltonian path・cycle・次数指定の数え上げ）",
+   "summary": "辺を 1 本ずつ使う・使わないで分け、境界の頂点の次数と成分だけを状態に数え上げます。",
+   "source": "dp_optimization/frontier_dp.hpp",
+   "doc": "docs/dp_optimization/frontier_dp.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "exact_cover",
+   "title": "Exact Cover（Dancing Links）",
+   "summary": "候補の行が最も少ない列を選んで行を試し、Dancing Links で外して戻す探索を追います。",
+   "source": "dp_optimization/exact_cover.hpp",
+   "doc": "docs/dp_optimization/exact_cover.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "sat_solver",
+   "title": "SAT ソルバー（DPLL・2 つの見張りリテラル）",
+   "summary": "2 つの見張りリテラルで単位伝播し、決定と反転による後戻りで充足する割り当てを探します。",
+   "source": "dp_optimization/sat_solver.hpp",
+   "doc": "docs/dp_optimization/sat_solver.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "a_star",
+   "title": "A* 探索",
+   "summary": "f = g + h の小さい順に取り出し、状態ごとの最良の g を更新しながら goal を探します。",
+   "source": "dp_optimization/a_star.hpp",
+   "doc": "docs/dp_optimization/a_star.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "ida_star",
+   "title": "IDA*（反復深化 A*）",
+   "summary": "f の上限 bound 以下を深さ優先でたどり、見つからなければ bound を上げてやり直します。",
+   "source": "dp_optimization/ida_star.hpp",
+   "doc": "docs/dp_optimization/ida_star.md"
+  },
+  {
+   "page": "dp_optimization",
+   "mode": "bidirectional_search",
+   "title": "双方向 BFS",
+   "summary": "start と target の両側から 1 層ずつ広げ、出会った状態で最短の道をつなぎます。",
+   "source": "dp_optimization/bidirectional_search.hpp",
+   "doc": "docs/dp_optimization/bidirectional_search.md"
   },
   {
    "page": "number_theory_basic",

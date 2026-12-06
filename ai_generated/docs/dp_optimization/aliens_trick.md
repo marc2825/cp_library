@@ -7,7 +7,7 @@ documentation_of: //dp_optimization/aliens_trick.hpp
 
 個数への罰則付き最適化から、ちょうどK個を使う離散凸DPの値を求めます。
 
-[実装](../../dp_optimization/aliens_trick.hpp) / [操作できる図解](../../visualizations/math_a/index.html#aliens_trick) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
+[実装](../../dp_optimization/aliens_trick.hpp) / [操作できる図解](../../visualizations/dp_optimization/index.html#aliens_trick) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
 
 ## API・使用条件
 
@@ -54,7 +54,7 @@ int main() {
 
 ## 問題例・検証範囲・参考資料
 
-問題例: [IOI 2016 Aliens（公式タスク保管庫）](https://ioinformatics.org/page/ioi-2016/42)。図解は非負列の分割DPを罰則で最適化します。
+問題例: [IOI 2016 Aliens（公式タスク保管庫）](https://ioinformatics.org/page/ioi-2016/42)。図解は F(k) の表を oracle にして、罰則の二分探索を追います。
 
 `python3 verify/run_math_a.py` と `--sanitize` で、使用例・単独/重複include・複数翻訳単位・素朴解との比較を実行します。[独立した検証](../../verify/math_a/dp_test.cpp)は乱数の凸列250個で全ての K と範囲外 K=n+1 の nullopt を確かめ、罰則付き分割DPを oracle にした150入力を `divide_conquer_dp` の exact-K の値と比較し、LLONG_MIN〜LLONG_MAX の探索範囲も確認します。オンラインACは未確認です。図解は小さい入力向けの教材で、数値範囲と簡略化は[図の仕様](../../visualizations/math_a/README.md)を参照してください。
 

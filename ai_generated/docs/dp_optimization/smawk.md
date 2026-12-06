@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/smawk.hpp
 
 # SMAWK
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#smawk) / [実装](../../dp_optimization/smawk.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/dp_optimization/index.html#smawk) / [実装](../../dp_optimization/smawk.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -37,4 +37,4 @@ O(rows+cols)回の値評価・比較、O(rows+cols)補助領域。getの費用�
 
 [追加分の検証入口](../../verify/run_advanced.py)で、`(r−c)²+offsets[c]+row[r]` 型の Monge 行列700個（70×60未満）を素朴な最左 argmin と比較し、評価回数が20(rows+cols)以下であること、50×50までの全要素が同値の行列で最左の0を返すこと、負の次元の`invalid_argument`も確かめます（`verify/advanced/algebra_test.cpp`）。満たさない行列でも範囲内の列を返しますが、最小とは限りません。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は C++ と同じ手順を小さい入力で 1 手順ずつ追えます。入力の上限などは図解の「図で省略していること」にあります。

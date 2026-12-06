@@ -42,7 +42,7 @@ int main() {
 <p>ヒストグラムはO(N)時間・空間。既存の<a href="../static_query/monotonic_stack.html">単調スタック</a>で左右の<strong>厳密に小さい</strong>棒を探し、その間の最大幅×高さを比較します。同値の棒は境界にしません。</p>
 <p>グリッドは各行まで上向きに続く使用可能マスの高さを更新し、ヒストグラムへ帰着。O(HW)時間・O(W)空間です。</p>
 <p>0列の場合は行の形を確認するO(H)時間を使います。空も含む表記ではO(H(W+1)+1)時間・O(W+1)空間です。</p>
-<p><a href="../../../visualizations/dp_optimization/index.html#grid">グリッドの図解</a>もあります。図解の1回のスタック走査とC++の左右境界の方式は同じ最大幅を求めますが、内部命令の一致は意図していません。旧実装はリポジトリ直下の <code>depricated/misc/Largest_Rectangle.hpp</code> に保存しています。障害物の意味も同じです。</p>
+<p><a href="../../../visualizations/dp_optimization/index.html#grid">グリッドの図解</a>もあります。図解は 1 回のスタック走査で、C++ は左右の狭義に小さい位置（<a href="../../../static_query/monotonic_stack.hpp">monotonic_stack.hpp</a>）から幅を求めますが、面積・同点のときに選ぶ長方形（最初の棒・上の行）は同じです。旧実装はリポジトリ直下の <code>depricated/misc/Largest_Rectangle.hpp</code> に保存しています。障害物の意味も同じです。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DPL_3_C">AOJ DPL_3_C: Histogram</a>、<a href="https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DPL_3_B">DPL_3_B: Grid</a>。</p>
 <p>三値高さ9,841配列と5,058二値グリッドを全長方形と比較。座標・高さ・面積・使用可能マスも検査。空・0列・同値・面積の極値／超過・20万本の棒。</p>

@@ -4,7 +4,7 @@ documentation_of: //dp_optimization/optimal_solution_count.hpp
 
 # 最適解の個数を返すDP
 
-[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_extensions/index.html#optimal_solution_count) / [ヘッダ](../../dp_optimization/optimal_solution_count.hpp)
+[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#optimal_solution_count) / [ヘッダ](../../dp_optimization/optimal_solution_count.hpp)
 
 このヘッダの個数は**LISの添字列、LCSの一致添字pair列、0-1ナップサックの品物ID部分集合**を区別する個数です。値列が同じでも添字が違えば別解です。空解は1個。Countの既定はBigIntで、modintや整数型を明示可能です。整数型の個数加算は超過を例外化します。
 

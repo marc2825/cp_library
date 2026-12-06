@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/branch_bound_knapsack.hpp
 
 # 分枝限定ナップサック
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#branch_bound_knapsack) / [実装](../../dp_optimization/branch_bound_knapsack.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#branch_bound_knapsack) / [実装](../../dp_optimization/branch_bound_knapsack.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 価値密度順の分数ナップサック上界を使い、0-1選択の探索を枝刈りします。浮動小数点を使わず上界を評価します。
 

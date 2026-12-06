@@ -50,7 +50,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
-[高度なアルゴリズムの追加：10モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Li Chao・Monge最適化・64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
+[高度なアルゴリズムの追加：6モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -190,16 +190,19 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 
 木は根から下へ、子を行きがけ順に左から並べて描きます。Link-Cut Tree・Euler Tour Tree・Top Tree は「表している森」と「中の二分木（splay・treap）」を並べ、path-parent や light の辺を点線で描きます。
 
-## 3.12 DP・最適化
+## 3.12 DP・最適化（42 件）
 
-- [LIS](dp_optimization/index.html#lis) / [LCS](dp_optimization/index.html#lcs) / [編集距離](dp_optimization/index.html#edit) — 二分探索、接頭辞の表、解の復元。
-- [0-1](dp_optimization/index.html#zero-one) / [完全](dp_optimization/index.html#unbounded) / [個数制限](dp_optimization/index.html#bounded) — 更新の向き、剰余類の単調キュー。
-- [Bitset Knapsack](dp_optimization/index.html#bitset) — シフトとOR、64ビット語、最終語の余白。
-- [区間DP](dp_optimization/index.html#interval) / [桁DP](dp_optimization/index.html#digit) / [部分集合DP](dp_optimization/index.html#subset) — 分割、tight/started、巡回路・部分集合列挙・集合変換。
-- [Largest Rectangle](dp_optimization/index.html#rectangle) / [二値グリッド](dp_optimization/index.html#grid) — 左端を引き継ぐ単調スタックと行ごとの高さ。
-- [API・usage・計算量・問題例](../docs/dp_optimization/README.md)。
+[動的計画法・DP最適化の図解](dp_optimization/index.html) / [API・usage・計算量・問題例](../docs/dp_optimization/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 11 番目のページです。
 
-12モードで入力・狭義／広義・昇降順、容量・価値・個数、桁和の法・0を含むか、欠辺と始点、障害物を編集できます。部分集合では4種類の操作を選べます。空・同値・負値・重さ0・64ビット境界等の例、前後のステップ・再生・次の段階への移動に対応します。図解の区間DPは隣接結合、桁DPは桁和の例です。C++の任意のコールバックは実行しません。BitsetはBigIntで同じ集合演算を行い、C++の各機械語命令は再現しません。
+- 列の DP：[LIS](dp_optimization/index.html#lis)、[LCS](dp_optimization/index.html#lcs)、[編集距離](dp_optimization/index.html#edit)、[ビット並列 LCS](dp_optimization/index.html#bit_parallel_lcs)、[Myers の編集距離](dp_optimization/index.html#myers_edit_distance)、[最適解の個数](dp_optimization/index.html#optimal_solution_count)
+- ナップサック：[0-1](dp_optimization/index.html#zero-one)、[個数制限なし](dp_optimization/index.html#unbounded)、[個数制限](dp_optimization/index.html#bounded)、[Bitset](dp_optimization/index.html#bitset)、[復元](dp_optimization/index.html#knapsack_reconstruction)、[重さの種類が少ない](dp_optimization/index.html#small_weight_knapsack)、[分枝限定法](dp_optimization/index.html#branch_bound_knapsack)
+- 区間・桁・部分集合・長方形：[区間 DP](dp_optimization/index.html#interval)、[桁 DP](dp_optimization/index.html#digit)、[部分集合 DP](dp_optimization/index.html#subset)、[最大長方形](dp_optimization/index.html#rectangle)、[二値グリッドの最大長方形](dp_optimization/index.html#grid)、[Knuth 最適化](dp_optimization/index.html#knuth_optimization)
+- Monge・単調性による高速化：[分割統治 DP](dp_optimization/index.html#divide_conquer_dp)、[Monotone Minima](dp_optimization/index.html#monotone_minima)、[SMAWK](dp_optimization/index.html#smawk)、[LARSCH](dp_optimization/index.html#larsch)、[Monge 最短路](dp_optimization/index.html#monge_shortest_path)、[辺の数を指定した Monge 最短路](dp_optimization/index.html#monge_shortest_path_k_edges)、[Monge 行列の min-plus 積](dp_optimization/index.html#monge_matrix_product)、[Min-Plus 畳み込み](dp_optimization/index.html#min_plus_convolution)、[Aliens Trick](dp_optimization/index.html#aliens_trick)
+- 直線・凸関数：[CHT で DP](dp_optimization/index.html#convex_hull_trick_dp)、[Li Chao 木](dp_optimization/index.html#li_chao_tree)、[Li Chao 木で DP](dp_optimization/index.html#li_chao_dp)、[Slope Trick](dp_optimization/index.html#slope_trick)、[重み付き Slope Trick](dp_optimization/index.html#weighted_slope_trick)
+- 行列・畳み込みの DP：[動的な有限状態 DP](dp_optimization/index.html#dynamic_finite_state_dp)、[オンライン畳み込み DP](dp_optimization/index.html#online_offline_dp)、[Four Russians](dp_optimization/index.html#four_russians)
+- 状態空間の探索：[フロンティア法](dp_optimization/index.html#frontier_dp)、[Exact Cover](dp_optimization/index.html#exact_cover)、[SAT](dp_optimization/index.html#sat_solver)、[A*](dp_optimization/index.html#a_star)、[IDA*](dp_optimization/index.html#ida_star)、[双方向 BFS](dp_optimization/index.html#bidirectional_search)
+
+基本の 12 件（LIS・LCS・編集距離・ナップサック 4 種・区間・桁・部分集合・最大長方形 2 種）は `dp_optimization/model.js`、移してきた 30 件は `dp_optimization/variants_model.js`・`convex_model.js`（CHT・Li Chao・Slope Trick）・`search_model.js`（探索）で計算します。どれも C++ と同じ手順・同じ同点の扱い（最大長方形は最初の棒・上の行、Monge の最小は最も左など）で動かし、204 件の C++ の出力・素朴解と比べています。探索のグラフは start からの距離で列に並べます。
 
 ## 3.13 数論：基本整数演算
 
@@ -401,6 +404,7 @@ node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/
 node verify/visualizations/tree_model_test.js
 node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/dp_optimization_model_test.js
+node verify/visualizations/dp_optimization_variants_model_test.js
 node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/number_theory_basic_model_test.js
 node verify/visualizations/number_theory_basic_browser_test.mjs --browser /path/to/chromium
@@ -488,9 +492,9 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.12〜3.15 A項目の補完
 
-[18モードを操作する](math_a/index.html) / [図の範囲・数値・簡略化](math_a/README.md) / [実装・使用例・検証](../docs/math_a/README.md)
+[12モードを操作する](math_a/index.html) / [図の範囲・数値・簡略化](math_a/README.md) / [実装・使用例・検証](../docs/math_a/README.md)
 
-D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・原始根・Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。
+φ/μ・CRT/Garner/floor_sum・原始根・Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました。
 
 ## 3.16〜3.20 A項目
 
@@ -500,7 +504,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 [10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。SAM・Lyndon・LCS・2Dハッシュ、nim積・周期Grundy、Zobrist・Tabu・Beam重複除去・差分スコアを追います。
 
-[3.12〜3.15 B全30モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。
+[3.12〜3.15 Bの23モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました。
 
 - [D-20〜D-35](data_structure_advanced/index.html)：図解はすべて分野ごとのページへ移しました（旧ページは移動先の一覧を表示します）。Inversions・多次元 box は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html#static_range_inversions)へ、RBST セグ木・動的 bit 列・Finger Tree・Retroactive PQ・永続 lazy RBST は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ、非可換DSU・動的連結は [Union-Find の図解](union_find/index.html)へ、区間最頻値・区間 LIS は[静的クエリの図解](static_query/index.html#static_range_mode)へ移しました。
 
@@ -516,7 +520,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 [移した先の一覧](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、SPQR Tree・木分解・Cograph の標準形は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Rank-Maximal マッチング・コストスケーリング・DynamicUnitFlow・一般グラフの最大重みマッチングは[フロー・マッチングの図解](graph_flow/index.html)へ、連結グラフ・強連結グラフの数・Euler 閉路の数・厳密な同型判定・二端子直並列グラフの分解は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 
-[P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。[14モードの図解](dp_extensions/index.html)。`make verify-dp-extensions`。
+[P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。図解はすべて[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました（[旧ページ](dp_extensions/index.html)は移した先の一覧を出します）。`make verify-dp-extensions`。
 
 [N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[19モードの図解](number_theory_extensions/index.html)。`make verify-number-theory-extensions`。
 

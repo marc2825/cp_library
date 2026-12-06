@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/larsch.hpp
 
 # LARSCH
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#larsch) / [実装](../../dp_optimization/larsch.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#larsch) / [実装](../../dp_optimization/larsch.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 下三角の全単調行列から最左の行最小位置を、行番号順にオンラインで取得します。行縮約と列縮約を再帰的に交互適用します。
 

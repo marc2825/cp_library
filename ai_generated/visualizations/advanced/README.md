@@ -14,6 +14,8 @@
 
 > 木の 3 件（[virtual → virtual_tree](../tree/index.html#virtual_tree)・[sack → dsu_on_tree](../tree/index.html#dsu_on_tree)・[lct → link_cut_tree](../tree/index.html#link_cut_tree)）は、新しい UI の[木の図解](../tree/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 動的計画法・DP最適化の 4 件（[lichao → li_chao_tree](../dp_optimization/index.html#li_chao_tree)・[monotone → monotone_minima](../dp_optimization/index.html#monotone_minima)・[smawk](../dp_optimization/index.html#smawk)・[minplus → min_plus_convolution](../dp_optimization/index.html#min_plus_convolution)）は、新しい UI の[動的計画法・DP最適化の図解](../dp_optimization/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 20モード。アルゴリズムを選び、JSON入力を変更して「入力を反映」で履歴を再構築します。最初・前後・最後・再生に対応し、各段階の候補・集約・親・履歴・rankを表と配列／グラフの図で表示します。入力変更は常に新しいバッチとして扱い、更新途中の状態から別操作を始めません。外部通信・追加パッケージは不要です。
 
 学習のため次の範囲に簡略化しています。

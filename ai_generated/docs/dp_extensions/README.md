@@ -4,20 +4,20 @@ P-01〜P-10・P-20〜P-23を整備しました。P-11〜P-19の行はありま�
 
 | ID | API・説明 | 入力を操作できる図解 |
 |---|---|---|
-| P-01 | [Frontier DP・連結性の境界状態](../dp_optimization/frontier_dp.md) | [操作](../../visualizations/dp_extensions/index.html#frontier_dp) |
-| P-02 | [Bit-parallel LCS](../dp_optimization/bit_parallel_lcs.md) | [操作](../../visualizations/dp_extensions/index.html#bit_parallel_lcs) |
-| P-03 | [Myers Bit-parallel Edit Distance](../dp_optimization/myers_edit_distance.md) | [操作](../../visualizations/dp_extensions/index.html#myers_edit_distance) |
-| P-04 | [Exact Cover・Algorithm X・Dancing Links](../dp_optimization/exact_cover.md) | [操作](../../visualizations/dp_extensions/index.html#exact_cover) |
-| P-05 | [A* 状態空間探索](../dp_optimization/a_star.md) | [操作](../../visualizations/dp_extensions/index.html#a_star) |
-| P-06 | [IDA* 反復閾値探索](../dp_optimization/ida_star.md) | [操作](../../visualizations/dp_extensions/index.html#ida_star) |
-| P-07 | [双方向状態空間BFS](../dp_optimization/bidirectional_search.md) | [操作](../../visualizations/dp_extensions/index.html#bidirectional_search) |
-| P-08 | [汎用CNF SAT Solver（DPLL）](../dp_optimization/sat_solver.md) | [操作](../../visualizations/dp_extensions/index.html#sat_solver) |
-| P-09 | [ナップサック・Bitset部分和の復元](../dp_optimization/knapsack_reconstruction.md) | [操作](../../visualizations/dp_extensions/index.html#knapsack_reconstruction) |
-| P-10 | [最適解の個数を返すDP](../dp_optimization/optimal_solution_count.md) | [操作](../../visualizations/dp_extensions/index.html#optimal_solution_count) |
-| P-20 | [長方形Monge行列のmin-plus積](../dp_optimization/monge_matrix_product.md) | [操作](../../visualizations/dp_extensions/index.html#monge_matrix_product) |
-| P-21 | [重み付きSlope Trick](../dp_optimization/weighted_slope_trick.md) | [操作](../../visualizations/dp_extensions/index.html#weighted_slope_trick) |
-| P-22 | [遷移を更新できる有限状態DP](../dp_optimization/dynamic_finite_state_dp.md) | [操作](../../visualizations/dp_extensions/index.html#dynamic_finite_state_dp) |
-| P-23 | [重さの種類が少ない高速ナップサック](../dp_optimization/small_weight_knapsack.md) | [操作](../../visualizations/dp_extensions/index.html#small_weight_knapsack) |
+| P-01 | [Frontier DP・連結性の境界状態](../dp_optimization/frontier_dp.md) | [操作](../../visualizations/dp_optimization/index.html#frontier_dp) |
+| P-02 | [Bit-parallel LCS](../dp_optimization/bit_parallel_lcs.md) | [操作](../../visualizations/dp_optimization/index.html#bit_parallel_lcs) |
+| P-03 | [Myers Bit-parallel Edit Distance](../dp_optimization/myers_edit_distance.md) | [操作](../../visualizations/dp_optimization/index.html#myers_edit_distance) |
+| P-04 | [Exact Cover・Algorithm X・Dancing Links](../dp_optimization/exact_cover.md) | [操作](../../visualizations/dp_optimization/index.html#exact_cover) |
+| P-05 | [A* 状態空間探索](../dp_optimization/a_star.md) | [操作](../../visualizations/dp_optimization/index.html#a_star) |
+| P-06 | [IDA* 反復閾値探索](../dp_optimization/ida_star.md) | [操作](../../visualizations/dp_optimization/index.html#ida_star) |
+| P-07 | [双方向状態空間BFS](../dp_optimization/bidirectional_search.md) | [操作](../../visualizations/dp_optimization/index.html#bidirectional_search) |
+| P-08 | [汎用CNF SAT Solver（DPLL）](../dp_optimization/sat_solver.md) | [操作](../../visualizations/dp_optimization/index.html#sat_solver) |
+| P-09 | [ナップサック・Bitset部分和の復元](../dp_optimization/knapsack_reconstruction.md) | [操作](../../visualizations/dp_optimization/index.html#knapsack_reconstruction) |
+| P-10 | [最適解の個数を返すDP](../dp_optimization/optimal_solution_count.md) | [操作](../../visualizations/dp_optimization/index.html#optimal_solution_count) |
+| P-20 | [長方形Monge行列のmin-plus積](../dp_optimization/monge_matrix_product.md) | [操作](../../visualizations/dp_optimization/index.html#monge_matrix_product) |
+| P-21 | [重み付きSlope Trick](../dp_optimization/weighted_slope_trick.md) | [操作](../../visualizations/dp_optimization/index.html#weighted_slope_trick) |
+| P-22 | [遷移を更新できる有限状態DP](../dp_optimization/dynamic_finite_state_dp.md) | [操作](../../visualizations/dp_optimization/index.html#dynamic_finite_state_dp) |
+| P-23 | [重さの種類が少ない高速ナップサック](../dp_optimization/small_weight_knapsack.md) | [操作](../../visualizations/dp_optimization/index.html#small_weight_knapsack) |
 
 ## 仕様と共通基盤
 
@@ -46,4 +46,4 @@ node verify/visualizations/dp_extensions_browser_test.mjs --browser /path/to/chr
 - Monge600長方形積を三重ループと比較し、最左argminと評価回数を確認。重み付きSlope Trick4800段階を単位版と整数点走査で比較、10^30の重み・符号極値・自己merge。
 - 動的DP6000更新/区間問い合わせを逐次DPと比較。状態列復元、空区間、負費用、更新overflow時の元状態保持。
 
-[図解のモデル範囲](../../visualizations/dp_extensions/README.md) / 。オンラインACとGitHub Actionsでの実行は未確認です。
+[図解](../../visualizations/dp_optimization/index.html)は動的計画法・DP最適化のページへ移しました（入力の上限は各図解の「図で省略していること」にあります）。オンラインACとGitHub Actionsでの実行は未確認です。

@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/four_russians.hpp
 
 # Four Russians法（Boolean行列積）
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#four_russians) / [実装](../../dp_optimization/four_russians.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#four_russians) / [実装](../../dp_optimization/four_russians.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 内側の次元を小さいbitブロックに分け、Bの行のOR組合せを表引きするM4RMを実装します。
 

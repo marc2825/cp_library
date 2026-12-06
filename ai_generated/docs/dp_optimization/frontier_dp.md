@@ -4,7 +4,7 @@ documentation_of: //dp_optimization/frontier_dp.hpp
 
 # Frontier DP・連結性の境界状態
 
-[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_extensions/index.html#frontier_dp) / [ヘッダ](../../dp_optimization/frontier_dp.hpp)
+[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#frontier_dp) / [ヘッダ](../../dp_optimization/frontier_dp.hpp)
 
 `frontier_connected_degree_count<Count>(n, edges, degree)` は、各頂点の次数が指定値0〜2に一致し、使用頂点が連結な無向辺部分集合を数えます。既定CountはBigInt、modintも使用可能。多重辺は辺IDで区別し、自己ループは拒否します。次数0の頂点は連結条件から除外し、全て0なら空部分集合を1個とします。
 

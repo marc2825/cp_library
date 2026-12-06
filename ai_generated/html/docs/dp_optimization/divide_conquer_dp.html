@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理と計算量">原理と計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#問題例検証範囲参考資料">問題例・検証範囲・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../dp_optimization/divide_conquer_dp.hpp"><code>dp_optimization/divide_conquer_dp.hpp</code></a></p><h1 id="divide-and-conquer-dp-optimization">Divide and Conquer DP Optimization</h1>
 <p>連続区間への分割DPを段ごとに更新し、選んだ区間を復元します。</p>
-<p><a href="../../../dp_optimization/divide_conquer_dp.hpp">実装</a> / <a href="../../../visualizations/math_a/index.html#divide_conquer_dp">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
+<p><a href="../../../dp_optimization/divide_conquer_dp.hpp">実装</a> / <a href="../../../visualizations/dp_optimization/index.html#divide_conquer_dp">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>divide_conquer_dp_stage(previous,cost)</code> は <code>DPStageResult {values,parent}</code>。<code>previous</code>は長さN+1の<code>vector&lt;optional&lt;long long&gt;&gt;</code>で、到達不能をnulloptにします。<code>next[r]=min_{l&lt;r}(previous[l]+cost(l,r))</code>、next[0]は到達不能です。</p>
 <p><code>divide_conquer_dp(n,groups,cost)</code> は0個の区間で空列だけ費用0から開始し、<code>dp[k][r]</code>・<code>parent[k][r]</code>を保持します。<code>partitions(k,r)</code>は半開区間の列、到達不能ならnulloptです。</p>

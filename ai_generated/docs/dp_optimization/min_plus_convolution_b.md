@@ -5,7 +5,7 @@ documentation_of: //dp_optimization/min_plus_convolution.hpp
 
 # Min-Plus Convolution（凸・凹）
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#min_plus_convolution) / [実装](../../dp_optimization/min_plus_convolution.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#min_plus_convolution) / [実装](../../dp_optimization/min_plus_convolution.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 既存の凸列版に加え、凹列同士と任意列×凹列のMin-Plus、および凹列同士のMax-Plusを提供します。
 

@@ -4,7 +4,7 @@ documentation_of: //dp_optimization/weighted_slope_trick.hpp
 
 # 重み付きSlope Trick
 
-[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_extensions/index.html#weighted_slope_trick) / [ヘッダ](../../dp_optimization/weighted_slope_trick.hpp)
+[対応表・検証](../dp_extensions/README.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#weighted_slope_trick) / [ヘッダ](../../dp_optimization/weighted_slope_trick.hpp)
 
 `WeightedSlopeTrick` は初期関数f=0から、BigIntの座標・非負整数重みを持つ凸区分線形関数を更新します。`add_a_minus_x(a,w)`はw max(a-x,0)、`add_x_minus_a(a,w)`はw max(x-a,0)、`add_abs(a,w)`はw|x-a|を加えます。wの既定は1、負値は拒否します。`add_constant(c)`は任意符号の定数加算。
 
