@@ -22,8 +22,8 @@
 <p>N要素の集合を、順序のない非空ブロックへ分ける方法を数えます。</p>
 <p><a href="../../../combinatorics/bell.hpp">実装</a> / <a href="../../../visualizations/combinatorics/index.html#bell">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>bell_numbers(max_n,mod=998244353)</code> → vector<long long>、添字0..N。B(0)=1。</p>
-<p>N&gt;=0、mod&gt;0。法1・合成数・LLONG_MAXも可。不正入力はinvalid_argument。</p>
+<p><code>bell_numbers(max_n,modulus=998244353)</code> → vector<long long>、添字0..N。B(0)=1。</p>
+<p>N&gt;=0、modulus&gt;0。法1・合成数・LLONG_MAXも可。不正入力はinvalid_argument。</p>
 <h2 id="原理と計算量">原理と計算量 <a class="heading-anchor" href="#原理と計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>Bell三角形の次の行の先頭を前の行の末尾にし、左隣と左上の和で行を作ります。各行の先頭がBell数です。集合分割の全列挙と比較します。</p>
 <p>O(N^2)加算/O(N)領域。階乗・逆元を使いません。</p>

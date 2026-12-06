@@ -22,8 +22,8 @@
 <p>正整数の和による整数分割を、和の順序を区別せずに数えます。</p>
 <p><a href="../../../combinatorics/partition_numbers.hpp">実装</a> / <a href="../../../visualizations/combinatorics/index.html#partition_numbers">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>partition_numbers(max_n,mod=998244353)</code> → vector<long long>、p(0)=1、添字0..N。</p>
-<p>N&gt;=0、mod&gt;0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。</p>
+<p><code>partition_numbers(max_n,modulus=998244353)</code> → vector<long long>、p(0)=1、添字0..N。</p>
+<p>N&gt;=0、modulus&gt;0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。</p>
 <h2 id="原理と計算量">原理と計算量 <a class="heading-anchor" href="#原理と計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>Eulerの五角数定理より、一般化五角数k(3k±1)/2だけ前の値を符号+,+,-,-,...で足します。制限付きの集合分割とは異なる整数分割です。</p>
 <p>O(N sqrt N)加減算/O(N)領域。</p>

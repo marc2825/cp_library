@@ -22,9 +22,9 @@
 <p>群作用で同一視される対象の数を、固定点数の平均から求めます。</p>
 <p><a href="../../../combinatorics/burnside.hpp">実装</a> / <a href="../../../visualizations/combinatorics/index.html#burnside">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>burnside_orbits(group_order,fixed,mod=998244353)</code>は群要素i=0..G-1のfixed(i)を平均します。fixedは非負のlong longの固定点数または剰余。<code>burnside_average(sum,G,mod)</code>は計算済みの総和を平均する入口です。</p>
+<p><code>burnside_orbits(group_order,fixed,modulus=998244353)</code>は群要素i=0..G-1のfixed(i)を平均します。fixedは非負のlong longの固定点数または剰余。<code>burnside_average(sum,G,modulus)</code>は計算済みの総和を平均する入口です。</p>
 <p><code>burnside_orbits_exact(vector&lt;uint64_t&gt; fixed_counts)</code>は整数で平均し、mod逆元を使いません。</p>
-<p>G&gt;0・mod&gt;0。mod版はgcd(G,mod)=1が必要、非可逆ならdomain_error。mod=1は0。exact版は総和がuint64内、割り切れなければdomain_error、総和超過はoverflow_error。群作用と固定点数が正しいことは呼出側の責任で、可除性だけで群作用の妥当性を証明するものではありません。</p>
+<p>G&gt;0・modulus&gt;0で、違反や負のfixed(i)はinvalid_argument。mod版はgcd(G,modulus)=1が必要、非可逆ならdomain_error。modulus=1は0。exact版は総和がuint64内、割り切れなければdomain_error、総和超過はoverflow_error。群作用と固定点数が正しいことは呼出側の責任で、可除性だけで群作用の妥当性を証明するものではありません。</p>
 <h2 id="原理と計算量">原理と計算量 <a class="heading-anchor" href="#原理と計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>対象とそれを固定する群要素の組を二通りに数えると、各軌道は群の位数だけ寄与します。固定点総和を群の位数で割ると軌道数です。</p>
 <p>G回の固定点評価＋O(G)加算＋逆元とmod乗算。exact版O(G)時間/O(1)追加領域。</p>

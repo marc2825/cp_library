@@ -36,11 +36,11 @@ int main() {
 </code></pre>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>Wilsonの定理で短い側へ移し、長さB=⌊√r⌋の積多項式を構築、Bの倍数で多点評価してブロック積を得ます。積・剰余木と既存convolution_modの3本NTTを共有。M(B)=O(B log B)としてO(M(B) log B+√r)時間、O(B log B)領域。r≤1は定数時間です。</p>
-<p>BigInt / BigRationalを使用するヘッダにはBoostのヘッダが必要です。記載した任意精度演算回数とビット計算量は区別してください。</p>
+<p>このヘッダは <code>number_theory_basic/detail/advanced_arithmetic.hpp</code> 経由でBigInt（Boost.Multiprecision）をincludeするため、Boostのヘッダが必要です。</p>
 <h2 id="使用する問題">使用する問題 <a class="heading-anchor" href="#使用する問題" aria-label="この見出しへのリンク">#</a></h2>
 <p>線形階乗表を確保できない引数の階乗、Library Checker Factorial Mod型の問い合わせ。</p>
 <h2 id="検証参考資料">検証・参考資料 <a class="heading-anchor" href="#検証参考資料" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>make verify-number-theory-extensions</code> のDebug/Release、libstdc++ debug mode、ASan/UBSan/LeakSanitizerを対象にしています。小入力の独立な全探索・素朴式、空/不正入力・予算境界、大引数を確認します。対象別の比較方法と実行結果は<a href="../number_theory_extensions/README.html#%E6%A4%9C%E8%A8%BC">検証一覧</a>を参照。オンライン提出ACは未確認です。</p>
+<p><code>make verify-number-theory-extensions</code>（<code>python3 verify/run_number_theory_extensions.py</code>）が <code>-O2</code> のDebug/Release（<code>-DNDEBUG</code>）を、<code>--sanitize</code> がASan/UBSanを、<code>python3 -m tools.cp_tools.suite --stdlib-debug --runners number_theory_extensions</code> がlibstdc++ debug modeを確認します。小入力の独立な全探索・素朴式、空/不正入力・予算境界、大引数を確認します。対象別の比較方法と実行結果は<a href="../number_theory_extensions/README.html#%E6%A4%9C%E8%A8%BC">検証一覧</a>を参照。オンライン提出ACは未確認です。</p>
 <p><a href="../number_theory_extensions/references.html">一次資料・共有部品・設計判断</a>。外部ソースコードの転載はせず、既存の共通部品と数学的恒等式から実装しています。</p>
 </main>
 </div>

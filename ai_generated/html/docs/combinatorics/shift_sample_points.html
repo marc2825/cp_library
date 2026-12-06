@@ -33,14 +33,14 @@ int main() {
 <pre><code class="language-text">9 16 25
 </code></pre>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>shift_sample_points&lt;Mod,Root&gt;(samples,long long first,size_t count)</code>→vector<int>。deg f&lt;N、N&lt;=Mod、Nとcountはfps_max_size()未満（ProductTreeの上限）。firstは負数や法の周回も可。空samplesは零多項式として扱う。</p>
+<p><code>shift_sample_points&lt;Mod,Root&gt;(samples,long long first,size_t count)</code>→vector<int>。deg f&lt;N、N&lt;=Mod（超えると<code>domain_error</code>）、Nとcountはfps_max_size()未満（ProductTreeの上限、超えると<code>length_error</code>）。firstは負数や法の周回も可。空samplesは零多項式として扱う。</p>
 <h2 id="仕組み境界条件">仕組み・境界条件 <a class="heading-anchor" href="#仕組み境界条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>既存polynomial_interpolationとmultipoint_evaluationを共有し、専用O(N log N)の連続点用畳み込みは実装しません。入力点は法で相異なる必要があり、出力点の重複は許します。count=0は空を返します。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>O((N+M) log²(N+M+1))時間、ProductTreeの領域O((N+M) log(N+M+1))。 標準整数の演算をO(1)として数えています。64bitの汎用mod乗算は最大O(log m)の加算を使うため、それを使う処理は別途その係数が掛かります。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial">Shift of Sampling Points of Polynomial</a>。 <a href="../../../examples/combinatorics/shift_sample_points_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../b_12_15/README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">独立した比較方法</a>に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../b_12_15/README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">独立した比較方法</a>に従い、全列挙・定義からの直接計算と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/combinatorics/shift_sample_points.md">docs/combinatorics/shift_sample_points.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
