@@ -240,7 +240,7 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 - 数列の変換：[Stirling 変換](combinatorics/index.html#stirling_transform)、[二項変換](combinatorics/index.html#binomial_transform)、[冪基底と階乗冪基底](combinatorics/index.html#factorial_basis)、[Lagrange 反転](combinatorics/index.html#lagrange_inversion)、[標本点のずらし](combinatorics/index.html#shift_sample_points)、[Lah・Euler 変換](combinatorics/index.html#combinatorial_transforms)
 - Young 図形・RSK・単調列：[標準盤の列挙](combinatorics/index.html#young_tableaux)、[フック長公式](combinatorics/index.html#hook_length)、[RSK 対応](combinatorics/index.html#rsk)、[境界つき単調列](combinatorics/index.html#bounded_monotone)
 
-階乗・二項係数・包除の 7 件は `combinatorics/model.js`、移してきた 25 件は `combinatorics/sequences_model.js`（三角表・数列・変換・包除と軌道）と `structure_model.js`（素冪・巨大な引数・Young 図形・RSK・単調列）で計算します。どれも C++ と同じ手順・同じ例外の条件で動かし、C++ の出力と比べています。法 1・合成数の法・2^63 − 1 近くの法も C++ と同じ値になります。巨大な n を扱うモード（任意の法の二項係数・大きな n の階乗・q 二項係数・小さな素数の Stirling 数）は、図にする表の大きさに上限があり、それを超える入力は理由を出して止めます。
+階乗・二項係数・包除の 7 件は `combinatorics/model.js`、移してきた 25 件は `combinatorics/sequences_model.js`（三角表・数列・変換・包除と軌道）と `structure_model.js`（素冪・巨大な引数・Young 図形・RSK・単調列）で計算します。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。法 1・合成数の法・2^63 − 1 近くの法も C++ と同じ値になります。漸化式・表・挿入の手順は C++ のとおりにたどります。C++ が速さのために使う部分（大きな n の階乗の多点評価、境界つき単調列の NTT による分割統治、Lah・Euler 変換の exp・log、標本点のずらしの多点評価など）は、図では素朴な計算に置き換えています。置き換えと入力の上限は、各図解の「図で省略していること」に書いています。
 
 ## 3.16 畳み込み・高速変換
 
