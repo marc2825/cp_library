@@ -29,7 +29,8 @@ template <int Mod = 998244353> int polynomial_resultant(std::vector<int> a, std:
     }
     return F::mul(result, F::power(b[0], a.size() - 1));
 }
-// Zero -> 0, nonzero constant/linear -> 1; valid in characteristic 2 as well.
+// Zero -> 0, nonzero constant/linear -> 1. (-1)^(n(n-1)/2)/lc * Res(a, a') with a' of formal degree n-1,
+// so it equals lc^(2n-2) * prod (r_i - r_j)^2 in every characteristic, including p | n.
 template <int Mod = 998244353> int polynomial_discriminant(const std::vector<int> &polynomial) {
     using A = finite_polynomial_detail::Algebra<Mod>;
     using F = typename A::F;
@@ -39,7 +40,12 @@ template <int Mod = 998244353> int polynomial_discriminant(const std::vector<int
     if (a.size() <= 2)
         return 1;
     auto n = a.size() - 1;
-    int r = F::mul(polynomial_resultant<Mod>(a, polynomial_derivative<Mod>(a)), F::inv(a.back()));
+    auto derivative = A::trim(polynomial_derivative<Mod>(a));
+    if (derivative.empty())
+        return 0;
+    // When p | n the derivative loses degree; Res with the formal degree n-1 has lc^(n-1-deg a') more.
+    int r = F::mul(polynomial_resultant<Mod>(a, derivative), F::power(a.back(), n - derivative.size()));
+    r = F::mul(r, F::inv(a.back()));
     return (n % 4 == 2 || n % 4 == 3) ? F::sub(0, r) : r;
 }
 } // namespace cp

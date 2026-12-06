@@ -20,10 +20,10 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/partial_fraction.hpp"><code>fps/partial_fraction.hpp</code></a></p><h1 id="partial-fraction-decomposition">Partial Fraction Decomposition</h1>
 <p>分母の全根と重複度が既知の有理式を、多項式部と各極の主部へ分解します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#partial_fraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目の一覧</a> / <a href="../../../visualizations/fps/index.html#partial_fraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>partial_fraction_decomposition&lt;Mod,Root&gt;(numerator,roots,multiplicities)</code>→<code>{polynomial_part,coefficients}</code>。coefficients[i][j-1]は1/(x-roots[i])^jの係数。</p>
-<p>根は法で相異なる、重複度は正、D+1≤L、D≤Mod、有効分子長≤L。Q=Π(x-root)^mはmonic。各極でR(x+root)/(Q/(x-root)^m)(x+root)の低次m項を逆順に主部へ配置します。極が空ならQ=1、多項式部のみ。</p>
+<p>根は法で相異なり重複度は正（違反と、rootsとmultiplicitiesの長さ違いは<code>invalid_argument</code>）。D=Σ重複度&lt;L、有効分子長≤L（超えると<code>length_error</code>）。D≤ModはD&lt;L&lt;Modで自動的に満たされます。Q=Π(x-root)^mはmonic。各極でR(x+root)/(Q/(x-root)^m)(x+root)の低次m項を逆順に主部へ配置します。極が空ならQ=1、多項式部のみ。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;
@@ -43,6 +43,7 @@ int main() {
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p>有理母関数の極ごとの分解、重根から生じる多項式重み付き等比列。</p>
 <p>複数の重根と多項式部を持つ式を共通分母へ戻し、元の分子と比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p><code>python3 verify/run_fps.py</code>でも、<a href="../../../verify/fps/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類）を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/fps/partial_fraction.md">docs/fps/partial_fraction.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

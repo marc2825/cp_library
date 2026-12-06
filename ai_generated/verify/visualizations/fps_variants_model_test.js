@@ -366,7 +366,7 @@ const EXAMPLE_CPP = {
   polynomial_gcd: ["998244352 1","1","9 1",""],
   polynomial_extended_gcd: ["998244352 1 |  | 1","0 998244352","NONE","1 | 1 1 | 0 4"],
   polynomial_mod_pow: ["3 5","308322809 23849548",""],
-  polynomial_resultant: ["2","1","0","0"],
+  polynomial_resultant: ["2","1","0","0","1"],
   polynomial_factorization: ["2 | 2 1 ^4","1 | 1 1 ^1 ; 2 1 ^1 ; 3 1 ^1 ; 4 1 ^1","1 | 1 1 ^2 ; 1 0 1 ^1","1 | 1 1 ^3","1 | 1 0 1 ^1"],
   polynomial_roots: ["1 2","","2 5"],
   composed_polynomial: ["20 998244344 1","18 998244344 1","1 0 998244343 0 1","1"],
@@ -480,14 +480,16 @@ const sylvester = (a, b, p) => { // Res(a, b) = det（Sylvester 行列）。0 �
   const row = (c, shift) => range(N).map(j => (j - shift >= 0 && j - shift < c.length ? c[c.length - 1 - (j - shift)] : 0n));
   return det([...range(n).map(i => row(a, i)), ...range(m).map(i => row(b, i))], p);
 };
-for (let t = 0; t < 40; t++) { // 終結式は Sylvester 行列の行列式。判別式は (−1)^(n(n−1)/2)·Res(f, f′)/lc(f)（次数 < 法のとき）
+for (let t = 0; t < 80; t++) { // 終結式は Sylvester 行列の行列式。判別式は (−1)^(n(n−1)/2)·Res(f, f′)/lc(f)（f′ は形式的に n − 1 次。標数が n を割っても）
   const m = pick(ANY), p = BigInt(m), a = vec(0, 6), b = vec(0, 6), A = trim(norm(a, p)), B = trim(norm(b, p));
   ok(raw("polynomial_resultant", {mod: m, op: "resultant", a, b}) === S(sylvester(A, B, p)), `res ${m} ${a} ${b}`);
-  if (A.length >= 3 && BigInt(A.length) <= p) {
-    const n = A.length - 1, s = sylvester(A, trim(deriv(A, p)), p) * inv(A[n], p) % p;
+  if (A.length >= 3) {
+    const n = A.length - 1, s = sylvester(A, deriv(A, p), p) * inv(A[n], p) % p;
     ok(raw("polynomial_resultant", {mod: m, op: "discriminant", a}) === S((n * (n - 1) / 2) % 2 ? nmod(-s, p) : s), `disc ${m} ${a}`);
   }
 }
+// 2x⁵ + x³ + 1 の判別式は整数で 50216。法 5 では f′ = 3x² と次数が下がるが、値は 50216 mod 5 = 1
+ok(raw("polynomial_resultant", {mod: "5", op: "discriminant", a: ["1", "0", "0", "1", "0", "2"]}) === "1", "disc 2x^5 + x^3 + 1 mod 5");
 for (let t = 0; t < 30; t++) { // 不定和分：S(k) = f(0) + … + f(k − 1)
   const m = pick(["5", "7", ...NTT]), p = BigInt(m), a = vec(0, Number(p) > 7 ? 6 : 3), s = ints(raw("polynomial_prefix_sum", {mod: m, a})), A = norm(a, p);
   let acc = 0n; for (let k = 0; k < 9; k++) { ok(at(s, BigInt(k), p) === acc, `psum ${m} ${a} at ${k}`); acc = (acc + at(A, BigInt(k), p)) % p; }

@@ -35,6 +35,9 @@ int main() {
     else std::cout &lt;&lt; &quot;no square root\n&quot;;
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">0 2 1 0 0 0
+</code></pre>
 <p><a href="../../../examples/fps/sqrt.cpp">動く使用例</a>。ルートをincludeパスに追加します。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>fps_sqrt&lt;Mod,Root&gt;(a,size_t n) -&gt; optional&lt;vector&lt;int&gt;&gt;</code></p>
@@ -47,7 +50,7 @@ int main() {
 <p>ここでM(N)=O(N log(N+1))はNTTによる積の費用です。法の乗算をO(1)として数えます。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/sqrt_of_formal_power_series">Library Checker: sqrt_of_formal_power_series</a>。<a href="../../../verify/fps/sqrt.test.cpp">ジャッジ形式のプログラム</a>を用意しています。</p>
-<p><a href="../../../verify/run_fps.py">検証入口</a>は14ヘッダの単独／逆順／混在includeと複数翻訳単位、11使用例、10ジャッジ形式・480ケースを確認します。1,093三値級数を9種類の出力精度で、240ランダム多項式、300漸化式、Python任意精度4,352クエリを独立の定義式・係数漸化式・Horner・特性多項式の剰余と比較します。空、精度0、先頭と末尾0、平方根なし、重複点、除数0、int/long long/uint64の極値、法2/3/17/97/998244353/1224736769を含みます。</p>
+<p><a href="../../../verify/run_fps.py">検証入口</a>はfps/以下の全36ヘッダの単独／逆順／混在includeと複数翻訳単位、32ページの使用例と出力の一致、10ジャッジ形式・480ケースを確認します。1,093三値級数を9種類の出力精度で、240ランダム多項式、300漸化式、Python任意精度4,352クエリを独立の定義式・係数漸化式・Horner・特性多項式の剰余と比較します。空、精度0、先頭と末尾0、平方根なし、重複点、除数0、int/long long/uint64の極値、法2/3/17/97/998244353/1224736769を含みます。</p>
 <p>65,536項のNewton法・Taylor Shift・高速除算、8,192点の評価／補間、4,096次の漸化式とuint64の巨大項も確認します。通常とASan/UBSan、debug/releaseで実行します。図解モデルとブラウザ操作にも独立検証を用意しています。オンラインACは未確認です。</p>
 </main>
 </div>

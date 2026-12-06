@@ -2154,7 +2154,7 @@
 <tbody>
 <tr>
 <td>all / 形式的冪級数・多項式：all / fps / 形式的冪級数・多項式</td>
-<td>S・A項目を fps/ にまとめています。全体の入口は all.hpp。3.16のNTTを明示的に再利用し、外部ライブラリ・modintの実行依存はありません。C++17の標準ライブラリだけで使えます。</td>
+<td>多項式の四則演算・微積分、FPS の inv・log・exp・pow・sqrt と疎な FPS・オンライン FPS・多変数 FPS・微分方程式、合成と逆関数、Bostan–Mori・Power Projection、多点評価・補間・部分分数、有限体の多項式（GCD・終結式・因数分解・根）を fps/ に 32 ページでまとめています。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../fps/all.hpp">Source</a></td>
 <td><a href="docs/fps/README.html">Docs</a></td>
@@ -2168,7 +2168,7 @@
 </tr>
 <tr>
 <td>composed polynomial / 形式的冪級数・多項式：Composed Sum / Product / fps / 形式的冪級数・多項式</td>
-<td>polynomial_composed_sum(a,b)、polynomial_composed_product(a,b)。</td>
+<td>polynomial_composed_sum&lt;Mod,Root&gt;(a,b)、polynomial_composed_product&lt;Mod,Root&gt;(a,b)。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../fps/composed_polynomial.hpp">Source</a></td>
 <td><a href="docs/fps/composed_polynomial.html">Docs</a></td>
@@ -2189,7 +2189,7 @@
 </tr>
 <tr>
 <td>differential equation / FPSの微分方程式 / fps / 形式的冪級数・多項式</td>
-<td>fps_solve_linear_ode(a,b,initial,n)、fps_solve_polynomial_ode(coefficients,initial,n)。後者は y'=Σcoefficientsjy^j。</td>
+<td>fps_solve_linear_ode&lt;Mod,Root&gt;(a,b,int initial,size_t n) はy′=a(x)y+b(x)、fps_solve_polynomial_ode&lt;Mod,Root&gt;(coefficients,int initial,size_t n) はy′=Σcoefficientsjy^j を、y(0)=initialでm</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../fps/differential_equation.hpp">Source</a></td>
 <td><a href="docs/fps/differential_equation.html">Docs</a></td>

@@ -1,4 +1,5 @@
 ---
+title: 多変数FPS（Q-31）
 documentation_of: //fps/multivariate_fps.hpp
 ---
 
@@ -10,17 +11,15 @@ documentation_of: //fps/multivariate_fps.hpp
 
 `MultivariateFPS<Mod,Root>(shape)`、multiply、inverse、logarithm、exponential、power、`shape()`、`size()`。
 
-矩形商環F[x_i]/(x_i^s_i)。最後の軸が最速。inv定数非零、log定数1、exp定数0。log/expは最大総次数D=Σ(s_i−1)<Mod。
+矩形商環F[x_i]/(x_i^s_i)。最後の軸が最速。inv定数非零、log定数1、exp定数0。log/expは最大総次数D=Σ(s_i−1)<Mod。積にはV=∏(2s_i−1)≤ntt_max_sizeが必要で、超えると`length_error`（法17ではshape {2,2}は可、{3,3}・{2,2,2}は不可）。軸の長さ0と配列の長さ違いは`invalid_argument`、定数項の条件違反とD≥Modは`domain_error`。
 
-C++17、namespace `cp`。係数列は昇冪です。多項式を正規化するAPIでは末尾0を除き、ゼロ多項式を空配列で返します。FPS・畳み込み・変換の出力長は各APIの精度や入力長に従います。通常のmod係数は負数を正規化して返します。個別ヘッダと所属カテゴリの `all.hpp` から利用できます。NTTを共有するAPIの既定は `Mod=998244353, Root=3`、元のNTTの素数・原始根・容量条件を引き継ぎます。64bit/GF/複素数の係数型と規約は上記の専用APIに従います。
-
-入力形状の不一致は `invalid_argument`、代数的な前提違反は `domain_error`、長さ・明示的予算超過は `length_error` です。NTT容量検査が先に行われる場合は代数的前提の検査より先に `length_error` となります。メモリ割当失敗は標準例外に従います。
+C++17、namespace `cp`。既定は `Mod=998244353, Root=3`（NTTの素数と原始根）。要素は長さsize()の配列で、係数を[0,Mod)に直して返します。
 
 ## 原理・計算量
 
 Euler微分Σx_i∂_iと次数による積分、nilpotent ideal上のNewton倍増。通常tensor積から矩形領域を抽出。
 
-V=∏(2s_i−1)、C=O(V log V)とすると積C、inv O(C log(D+1))、logも同程度、exp O(C log²(D+1))、整数冪O(C log exponent)。領域O(V+入力体積)。 ここで `M(n)` はNTT多項式積の時間です。実用上の上限は計算量・パディング・領域から判断してください。
+V=∏(2s_i−1)、C=O(V log V)とすると積C、inv O(C log(D+1))、logも同程度、exp O(C log²(D+1))、整数冪O(C log exponent)。領域O(V+入力体積)。
 
 ## 使用例
 
@@ -51,6 +50,6 @@ int main() {
 
 二変数以上の母関数、各変数の次数を独立に制限する計数。
 
-[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。
+[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。`python3 verify/run_fps.py`でも、[素朴な別実装との乱択比較](../../verify/fps/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類）を debug/release・ASan/UBSan で実行します。
 
 [一次資料と設計判断](../polynomial_extensions/references.md)。[図解](../../visualizations/fps/index.html#multivariate_fps)は C++ と同じ値・同じ例外の条件で動きます。図で省略していることは、図解の「図で省略していること」に書いています。
