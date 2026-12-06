@@ -11,9 +11,11 @@ documentation_of: //set_function/fast_subset_convolution.hpp
 
 ## API・使用条件
 
-既存`subset_convolution<T>(a,b)`、追加`subset_convolution_mod<Mod>(vector<int>,vector<int>)`。長さは同じ正の2冪。
+`subset_convolution_mod<Mod>(const vector<int>& a, const vector<int>& b) -> vector<int>`。h[S] = Σ_(T⊆S) a[T]·b[S∖T] mod Mod。型を選べる版は [subset_convolution](subset_convolution.md) です。
 
-既存のgeneric実装を内部の素数体型で呼び出します。標準intの積・和として処理しないため、mod型を別途用意せず使えます。入力は正規化。SPSの演算でも同じ実体を使用。
+a と b は同じ長さ N = 2^n（正の 2 冪）。a の長さが 2 冪でなければ、次に b の長さが a と違えば invalid_argument。入力は法で正規化します（負の値も可）。Mod は素数です。合成数はコンパイルエラーになります（内部の素数体の型が static_assert で止めます）。NTT は使わないので、998244353 以外の素数でも使えます。
+
+subset_convolution を素数体の型で呼ぶ入口です。int のまま掛けて桁あふれすることはありません。SPS の演算もこの関数を使います。
 
 ## usage
 
@@ -44,4 +46,4 @@ N=2^nとしてO(n²N)時間、O(nN)領域。素朴な全submaskのO(3^n)より�
 
 [Subset Convolution](https://judge.yosupo.jp/problem/subset_convolution)。
 
-全submaskの直接積と各素数法で比較。既存変換の検証も実行。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+全submaskの直接積と各素数法で比較。既存変換の検証も実行。 `python3 verify/run_b_16_20.py` / `--sanitize`。`python3 verify/run_set_function.py`（`--sanitize` 対応）でも、[素朴な別実装との乱択比較](../../verify/set_function/random_test.cpp)（法2・3・5・7・17・97・998244353・10^9+7、例外の種類も）を debug/release で実行します。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。

@@ -11,9 +11,11 @@ documentation_of: //set_function/set_power_series.hpp
 
 ## API・使用条件
 
-`sps_inv<Mod>(f)`、`sps_exp<Mod>(f)`、`sps_log<Mod>(f)`→vector<int>。正の2冪長N=2^n、素数Mod。
+`sps_inv<Mod>(f)`、`sps_exp<Mod>(f)`、`sps_log<Mod>(f)` → vector<int>。積は部分集合畳み込み（互いに素な集合の積）です。
 
-invはf[0]≠0、expはf[0]=0、logはf[0]=1。f=f0+x_last*f1と分け、expの上半分はexp(f0)*f1、logはf1/f0、invは−f1/f0²。expは集合分割の重み和、logはその逆の整数多項式として定義し、標数≤nでも動きます。Σf^k/k!の表示は階乗が可逆な範囲でのみ使います。
+f の長さは N = 2^n（正の 2 冪）で、違えば invalid_argument（次の条件より先に調べます）。inv は f[∅] ≠ 0、exp は f[∅] = 0、log は f[∅] = 1 が要り、違えば domain_error（法で割った余りで判定）。Mod は素数です（合成数はコンパイルエラー）。入力は法で正規化します。
+
+f = f0 + x_last·f1 と最後の要素で分け、exp の上半分は exp(f0)·f1、log は f1/f0、inv は −f1/f0² です。exp は集合分割の重みの和、log はその逆として定義し、整数での除算を使わないので、標数 ≤ n の小さい素数でも動きます。Σf^k/k! の式は、階乗が可逆な範囲でだけ成り立ちます。
 
 ## usage
 
@@ -44,4 +46,4 @@ O(n² 2^n)時間、O(n 2^n)作業領域。inv/logでは定数回の部分集合�
 
 [Exp of Set Power Series](https://judge.yosupo.jp/problem/exp_of_set_power_series)。
 
-ラベルなし集合分割の全列挙、独立した部分集合積による逆、法2/3と通常法を比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+ラベルなし集合分割の全列挙、独立した部分集合積による逆、法2/3と通常法を比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。`python3 verify/run_set_function.py`（`--sanitize` 対応）でも、[素朴な別実装との乱択比較](../../verify/set_function/random_test.cpp)（法2・3・5・7・17・97・998244353・10^9+7、例外の種類も）を debug/release で実行します。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。

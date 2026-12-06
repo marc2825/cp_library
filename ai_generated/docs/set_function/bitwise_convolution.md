@@ -53,4 +53,4 @@ ANDは上位集合zeta、ORは部分集合zeta、XORはFWHTで両入力を変換
 
 [Bitwise AND](https://judge.yosupo.jp/problem/bitwise_and_convolution) / [Bitwise XOR](https://judge.yosupo.jp/problem/bitwise_xor_convolution)。ORも補集合でAND問題へ接続します。
 
-`python3 verify/run_transform_a.py`（`--sanitize`対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は[補完一覧](../transform_a/README.md)へ。オンラインACは未確認です。
+`python3 verify/run_transform_a.py`（`--sanitize`対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は[補完一覧](../transform_a/README.md)へ。オンラインACは未確認です。`python3 verify/run_set_function.py`（`--sanitize` 対応）でも、[素朴な別実装との乱択比較](../../verify/set_function/random_test.cpp)（long long・unsigned long long・素数体の型・法 12 の型。長さの誤りと途中の超過の例外も）を debug/release で実行します。

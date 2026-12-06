@@ -1,23 +1,74 @@
 #!/usr/bin/env python3
-"""3.19 sub/supermask enumeration, SOS DP and Boolean-lattice transforms."""
+"""3.19 set functions: enumeration, SOS DP, the four Boolean-lattice transforms and the 11 extension headers."""
 import argparse
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLES = {
-    'submask_enumeration': '10 8 2 0 \n10 8 2 \n',
-    'supermask_enumeration': '2 3 6 7 10 11 14 15 \n',
-    'sos_dp': '3 4 7 10 \n3 3 4 4 \n',
-    'subset_zeta_transform': '1 3 4 10 \n',
-    'subset_mobius_transform': '1 2 3 4 \n',
-    'superset_zeta_transform': '10 6 7 4 \n',
-    'superset_mobius_transform': '1 2 3 4 \n',
+# Standard headers a set_function header must include itself when it names these (no reliance on transitive includes).
+STANDARD = {
+    'algorithm': r'std::(min|max|copy_n|copy|fill|reverse|sort)\b',
+    'cstddef': r'std::(size_t|ptrdiff_t)\b',
+    'cstdint': r'std::u?int(8|16|32|64)_t\b',
+    'limits': r'std::numeric_limits\b',
+    'memory': r'std::(unique_ptr|make_unique)\b',
+    'stdexcept': r'std::(invalid_argument|domain_error|length_error|overflow_error|logic_error)\b',
+    'type_traits': r'std::(is_same_v|is_integral_v|is_signed_v)\b',
+    'utility': r'std::(move|pair|swap)\b',
+    'vector': r'std::vector\b',
 }
+# APIs that need a prime modulus (PrimeField or Arithmetic::inverse): a composite one must not compile.
+PRIME_ONLY = [
+    'cp::subset_convolution_mod<12>({1},{1});', 'cp::sps_inv<12>({1});', 'cp::sps_exp<12>({0});', 'cp::sps_log<12>({1});',
+    'cp::sps_compose<12>({1},{1});', 'cp::set_partition_sum<12>({1});', 'cp::sps_power_projection<12>({1},{1},1);',
+    'cp::OnlineSubsetConvolution<12>(0).push(1,1);',
+]
+
+
+def check_includes(headers):
+    """Each header includes the standard headers for the std:: names it uses."""
+    for header in headers:
+        text = (ROOT/header).read_text(encoding='utf-8')
+        code = re.sub(r'//[^\n]*', '', text)
+        for name, pattern in STANDARD.items():
+            if re.search(pattern, code):
+                assert f'#include <{name}>' in text, f'{header}: uses {pattern} without #include <{name}>'
+
+
+def documented_examples():
+    """Each doc's single cpp block must be its example; return (example, the output shown in the doc)."""
+    pairs = []
+    for doc in sorted((ROOT/'docs/set_function').glob('*.md')):
+        if doc.stem in ('README', 'references'):
+            continue
+        text = doc.read_text(encoding='utf-8')
+        blocks = re.findall(r'```cpp\n(.*?)```', text, re.S)
+        example = next(p for p in (ROOT/f'examples/set_function/{doc.stem}{s}.cpp' for s in ('', '_b')) if p.exists())
+        assert len(blocks) == 1 and blocks[0] == example.read_text(encoding='utf-8'), f'{doc.stem}: doc block differs from {example.name}'
+        outputs = re.findall(r'^出力:\n\n```text\n(.*?)```', text, re.S | re.M)
+        assert len(outputs) == 1, f'{doc.stem}: the doc must show the example output once'
+        pairs.append((example, outputs[0]))
+    return pairs
+
+
+def check_links():
+    """Local links in the set_function docs (outside code) must point at existing files."""
+    count = 0
+    for doc in sorted((ROOT/'docs/set_function').glob('*.md')):
+        prose = re.sub(r'`[^`\n]*`', '', re.sub(r'```.*?```', '', doc.read_text(encoding='utf-8'), flags=re.S))
+        for target in re.findall(r'\]\(([^)\s]+)\)', prose):
+            target = target.split('#')[0]
+            if not target or re.match(r'[a-z]+:', target):
+                continue
+            assert (doc.parent/unquote(target)).exists(), (doc.name, target)
+            count += 1
+    return count
 
 
 def run(command, **kwargs):
@@ -142,7 +193,12 @@ def main():
     for header in headers:
         for extra in [[], ['-DNDEBUG']]:
             run(compiler+flags+extra+['-fsyntax-only', '-x', 'c++', '-'], input=f'#include "{header}"\n#include "{header}"\nint main(){{}}\n')
-    print(f'{len(headers)} standalone headers (debug/release) passed', flush=True)
+    for declaration in PRIME_ONLY:
+        result = subprocess.run(compiler+flags+['-fsyntax-only', '-x', 'c++', '-'], input='#include "set_function/all.hpp"\nint main(){'+declaration+'}\n', text=True, capture_output=True)
+        assert result.returncode and 'static assertion failed' in result.stderr, declaration
+    check_includes(headers)
+    print(f'{len(headers)} standalone headers (debug/release) with their own standard includes; '
+          f'{len(PRIME_ONLY)} prime-only calls with modulus 12 rejected at compile time', flush=True)
     with tempfile.TemporaryDirectory(prefix='cp-set-function-') as directory:
         temp = Path(directory)
         def compile(source, suffix='', extra=()):
@@ -153,15 +209,22 @@ def main():
         (temp/'first.cpp').write_text(includes+'int first(){std::vector<int>f{1,2};cp::subset_zeta_transform(f);return f[1]-3;}\n')
         (temp/'second.cpp').write_text('#include "dp_optimization/subset_dp.hpp"\n'+includes+'int first();int main(){return first();}\n')
         run(compiler+flags+runtime+[str(temp/'first.cpp'), str(temp/'second.cpp'), '-o', str(temp/'multi')]); run([str(temp/'multi')])
-        for name, want in EXAMPLES.items():
-            got = run([str(compile(ROOT/f'examples/set_function/{name}.cpp'))]); assert got == want, (name, got, want)
+        print('mixed includes, old DP API and multiple TUs passed', flush=True)
+        print(f'{check_links()} local document links passed', flush=True)
+        examples = documented_examples()
+        for example, want in examples:
+            # Examples may end lines with a space; the docs show them without it.
+            actual = run([str(compile(example))])
+            assert [line.rstrip() for line in actual.splitlines()] == want.splitlines(), (example.name, actual, want)
+        print(f'{len(examples)} doc blocks equal their examples; {len(examples)} example outputs match the docs', flush=True)
         for source in sorted((ROOT/'verify/set_function').glob('*.test.cpp')):
             protocol(source.name.removesuffix('.test.cpp'), compile(source))
-        print('mixed includes, old DP API, multiple TUs, 7 examples, 4 judge wrappers / 256 cases passed', flush=True)
+        print('4 judge wrappers / 256 cases passed', flush=True)
         for suffix, extra in [('_debug', []), ('_release', ['-DNDEBUG'])]:
             count = arbitrary_precision(compile(ROOT/'verify/set_function/query_driver.cpp', suffix, extra))
             print(f'{suffix[1:]}: {count} Python arbitrary-precision protocol cases passed', flush=True)
             print(run([str(compile(ROOT/'verify/set_function/unit_test.cpp', suffix, extra))]), end='', flush=True)
+            print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/set_function/random_test.cpp', suffix, extra))]), end='', flush=True)
 
 
 if __name__ == '__main__': main()

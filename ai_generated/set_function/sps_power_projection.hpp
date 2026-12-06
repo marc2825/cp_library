@@ -1,4 +1,10 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
+#include "../linear_recurrence/detail/common.hpp"
+#include "detail/transform.hpp"
 #include "fast_subset_convolution.hpp"
 namespace cp {
 // result[k]=sum_S weights[S]*(f^{*k})[S], disjoint subset product.

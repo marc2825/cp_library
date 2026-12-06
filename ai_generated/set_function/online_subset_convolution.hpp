@@ -1,7 +1,12 @@
 #pragma once
-#include "fast_subset_convolution.hpp"
+#include <cstddef>
 #include <limits>
 #include <memory>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+#include "../linear_recurrence/detail/common.hpp"
+#include "fast_subset_convolution.hpp"
 namespace cp {
 namespace online_subset_detail {
 template <int Mod> class Fixed {

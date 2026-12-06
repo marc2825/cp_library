@@ -51,4 +51,4 @@ O(N log N)時間・O(1)追加領域。 型の加減乗除をO(1)として数え�
 
 [Library Checker Bitwise XOR Convolution](https://judge.yosupo.jp/problem/bitwise_xor_convolution)。
 
-`python3 verify/run_transform_a.py`（`--sanitize`対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は[補完一覧](../transform_a/README.md)へ。オンラインACは未確認です。
+`python3 verify/run_transform_a.py`（`--sanitize`対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は[補完一覧](../transform_a/README.md)へ。オンラインACは未確認です。`python3 verify/run_set_function.py`（`--sanitize` 対応）でも、[素朴な別実装との乱択比較](../../verify/set_function/random_test.cpp)（long long・素数体の型・double。整数の逆変換が割り切れないときの domain_error、途中の超過と符号なしの負数の overflow_error も）を debug/release で実行します。

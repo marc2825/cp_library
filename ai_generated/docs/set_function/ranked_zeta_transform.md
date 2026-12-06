@@ -49,4 +49,4 @@ O(n²2^n)時間、O(n2^n)領域。逆変換の追加領域O(1)。 型の加減�
 
 [Library Checker Subset Convolution](https://judge.yosupo.jp/problem/subset_convolution)。
 
-`python3 verify/run_transform_a.py`（`--sanitize`対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は[補完一覧](../transform_a/README.md)へ。オンラインACは未確認です。
+`python3 verify/run_transform_a.py`（`--sanitize`対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は[補完一覧](../transform_a/README.md)へ。オンラインACは未確認です。`python3 verify/run_set_function.py`（`--sanitize` 対応）でも、[素朴な別実装との乱択比較](../../verify/set_function/random_test.cpp)（long long。逆変換で元に戻ること、形の誤りでは書き換えずに invalid_argument になること、途中の超過も）を debug/release で実行します。

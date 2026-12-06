@@ -22,8 +22,9 @@
 <p>既存のranked-zetaによる高速な部分集合畳み込みを共有し、intの素数mod配列向けの入口を加えます。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/set_function/index.html#fast_subset_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p>既存<code>subset_convolution&lt;T&gt;(a,b)</code>、追加<code>subset_convolution_mod&lt;Mod&gt;(vector&lt;int&gt;,vector&lt;int&gt;)</code>。長さは同じ正の2冪。</p>
-<p>既存のgeneric実装を内部の素数体型で呼び出します。標準intの積・和として処理しないため、mod型を別途用意せず使えます。入力は正規化。SPSの演算でも同じ実体を使用。</p>
+<p><code>subset_convolution_mod&lt;Mod&gt;(const vector&lt;int&gt;&amp; a, const vector&lt;int&gt;&amp; b) -&gt; vector&lt;int&gt;</code>。h[S] = Σ_(T⊆S) a[T]·b[S∖T] mod Mod。型を選べる版は <a href="subset_convolution.html">subset_convolution</a> です。</p>
+<p>a と b は同じ長さ N = 2^n（正の 2 冪）。a の長さが 2 冪でなければ、次に b の長さが a と違えば invalid_argument。入力は法で正規化します（負の値も可）。Mod は素数です。合成数はコンパイルエラーになります（内部の素数体の型が static_assert で止めます）。NTT は使わないので、998244353 以外の素数でも使えます。</p>
+<p>subset_convolution を素数体の型で呼ぶ入口です。int のまま掛けて桁あふれすることはありません。SPS の演算もこの関数を使います。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;
@@ -42,7 +43,7 @@ int main() {
 <p>N=2^nとしてO(n²N)時間、O(nN)領域。素朴な全submaskのO(3^n)より速いranked-zeta方式。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/subset_convolution">Subset Convolution</a>。</p>
-<p>全submaskの直接積と各素数法で比較。既存変換の検証も実行。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p>全submaskの直接積と各素数法で比較。既存変換の検証も実行。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。<code>python3 verify/run_set_function.py</code>（<code>--sanitize</code> 対応）でも、<a href="../../../verify/set_function/random_test.cpp">素朴な別実装との乱択比較</a>（法2・3・5・7・17・97・998244353・10^9+7、例外の種類も）を debug/release で実行します。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/set_function/fast_subset_convolution.md">docs/set_function/fast_subset_convolution.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

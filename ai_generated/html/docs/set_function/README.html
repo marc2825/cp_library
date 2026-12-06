@@ -17,65 +17,163 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#計算量と選び方">計算量と選び方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#316320-a項目の補完">3.16〜3.20 A項目の補完</a></li><li class="toc-h2"><a href="#316320-b項目">3.16〜3.20 B項目</a></li><li class="toc-h2"><a href="#q追加項目2026-10-26">Q追加項目（2026-10-26）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#一覧">一覧</a></li><li class="toc-h3"><a href="#部分集合上位集合の列挙">部分集合・上位集合の列挙</a></li><li class="toc-h3"><a href="#ゼータメビウス変換">ゼータ・メビウス変換</a></li><li class="toc-h3"><a href="#部分集合畳み込み">部分集合畳み込み</a></li><li class="toc-h3"><a href="#集合冪級数sps">集合冪級数（SPS）</a></li><li class="toc-h2"><a href="#共通仕様列挙sos4-変換">共通仕様（列挙・SOS・4 変換）</a></li><li class="toc-h2"><a href="#計算量と選び方">計算量と選び方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#追加の経緯">追加の経緯</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="319-集合関数bitmask変換">3.19 集合関数・Bitmask変換</h1>
-<p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
-<p>S項目を <code>set_function/</code> にまとめています。<a href="../../../set_function/all.hpp">all.hpp</a>が全体の入口です。添字をビット集合とみなす変換であり、<a href="../number_theory_convolution/README.html">3.14の約数／倍数変換</a>とは添字の関係が異なります。</p>
+<p>部分集合・上位集合の列挙、SOS DP とゼータ・メビウス変換（部分集合・上位集合・要素数別・Hadamard）、AND/OR/XOR 畳み込み、部分集合畳み込み（素数 mod 版・交差の大きさ別・オンライン）、集合冪級数（inv・exp・log・合成・集合分割・Power Projection）を <code>set_function/</code> に 18 ページでまとめています。</p>
+<p>C++17・<code>namespace cp</code>。<a href="../../../set_function/all.hpp">all.hpp</a>でまとめて、個別ヘッダでも使えます。長さ N = 2^n の配列の添字 S を、ビット i が 1 なら要素 i を含む集合とみなします（添字 0 が空集合、N − 1 が全体集合）。<a href="../number_theory_convolution/README.html">3.14 の約数／倍数変換</a>とは添字の関係が異なります。</p>
+<p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/set_function/index.html">操作できる図解：16 件</a> / <a href="../../../examples/set_function/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
+<h2 id="一覧">一覧 <a class="heading-anchor" href="#一覧" aria-label="この見出しへのリンク">#</a></h2>
+<p>分け方は図解のメニューと同じです。FWHT と AND/OR/XOR 畳み込みの図解は<a href="../../../visualizations/convolution/index.html#fwht">畳み込みの図解</a>にあります。</p>
+<h3 id="部分集合上位集合の列挙">部分集合・上位集合の列挙 <a class="heading-anchor" href="#部分集合上位集合の列挙" aria-label="この見出しへのリンク">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>S項目</th>
-<th>API・usage</th>
-<th>意味・向き</th>
-<th>図解</th>
+<th>用途</th>
+<th>実装・説明</th>
+<th>時間</th>
+<th>条件・結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Submask列挙</td>
+<td>mask の部分集合</td>
 <td><a href="submask_enumeration.html">for_each_submask</a></td>
-<td>T⊆S、数値降順、既定で空集合も含む</td>
-<td><a href="../../../visualizations/set_function/index.html#submask">操作</a></td>
+<td>O(2^popcount(mask))</td>
+<td>数値の降順。既定で空集合も含む</td>
 </tr>
 <tr>
-<td>Supermask列挙</td>
+<td>mask を含む集合</td>
 <td><a href="supermask_enumeration.html">for_each_supermask</a></td>
-<td>T⊇S、指定した全体集合内で数値昇順</td>
-<td><a href="../../../visualizations/set_function/index.html#supermask">操作</a></td>
-</tr>
-<tr>
-<td>SOS DP</td>
-<td><a href="sos_dp.html">sos_dp</a></td>
-<td>全部分集合の和、または可換・結合的merge</td>
-<td><a href="../../../visualizations/set_function/index.html#sos">操作</a></td>
-</tr>
-<tr>
-<td>部分集合ゼータ</td>
-<td><a href="subset_zeta_transform.html">subset_zeta_transform</a></td>
-<td>F[S]=Σ_(T⊆S)f[T]、ビット0→1</td>
-<td><a href="../../../visualizations/set_function/index.html#subset-zeta">操作</a></td>
-</tr>
-<tr>
-<td>部分集合メビウス</td>
-<td><a href="subset_mobius_transform.html">subset_mobius_transform</a></td>
-<td>上の逆、交互和で復元</td>
-<td><a href="../../../visualizations/set_function/index.html#subset-mobius">操作</a></td>
-</tr>
-<tr>
-<td>上位集合ゼータ</td>
-<td><a href="superset_zeta_transform.html">superset_zeta_transform</a></td>
-<td>F[S]=Σ_(T⊇S)f[T]、ビット1→0</td>
-<td><a href="../../../visualizations/set_function/index.html#superset-zeta">操作</a></td>
-</tr>
-<tr>
-<td>上位集合メビウス</td>
-<td><a href="superset_mobius_transform.html">superset_mobius_transform</a></td>
-<td>上の逆、交互和で復元</td>
-<td><a href="../../../visualizations/set_function/index.html#superset-mobius">操作</a></td>
+<td>O(2^(bits−popcount(mask)))</td>
+<td>下位 bits ビット（0〜64）の全体集合の中で昇順</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="共通仕様">共通仕様 <a class="heading-anchor" href="#共通仕様" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="ゼータメビウス変換">ゼータ・メビウス変換 <a class="heading-anchor" href="#ゼータメビウス変換" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>時間</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部分集合の和・集約</td>
+<td><a href="sos_dp.html">sos_dp</a></td>
+<td>O(nN)</td>
+<td>和、または可換・結合的な merge（min・max・OR など）</td>
+</tr>
+<tr>
+<td>F[S] = Σ_(T⊆S) f[T] とその逆</td>
+<td><a href="subset_zeta_transform.html">subset_zeta_transform</a> / <a href="subset_mobius_transform.html">subset_mobius_transform</a></td>
+<td>O(nN)</td>
+<td>加法群の型ならどれでも。整数は途中の超過を検査</td>
+</tr>
+<tr>
+<td>F[S] = Σ_(T⊇S) f[T] とその逆</td>
+<td><a href="superset_zeta_transform.html">superset_zeta_transform</a> / <a href="superset_mobius_transform.html">superset_mobius_transform</a></td>
+<td>O(nN)</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>要素数ごとの部分集合の和</td>
+<td><a href="ranked_zeta_transform.html">ranked_zeta_transform / ranked_mobius_transform</a></td>
+<td>O(n²N)</td>
+<td>結果は [n+1][N]</td>
+</tr>
+<tr>
+<td>Hadamard 変換（XOR）</td>
+<td><a href="fwht.html">fwht</a></td>
+<td>O(nN)</td>
+<td>逆は各段で 2 で割る。整数は割り切れを検査</td>
+</tr>
+<tr>
+<td>AND・OR・XOR 畳み込み</td>
+<td><a href="bitwise_convolution.html">bitwise_and/or/xor_convolution</a></td>
+<td>O(nN)</td>
+<td>同じ長さ。XOR は 2 で割れる係数</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="部分集合畳み込み">部分集合畳み込み <a class="heading-anchor" href="#部分集合畳み込み" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>時間</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h[S] = Σ_(T⊆S) a[T]·b[S∖T]</td>
+<td><a href="subset_convolution.html">subset_convolution</a></td>
+<td>O(n²N)</td>
+<td>環の型ならどれでも。整数は途中の超過を検査</td>
+</tr>
+<tr>
+<td>同じ（素数 mod の int 配列）</td>
+<td><a href="fast_subset_convolution.html">subset_convolution_mod</a></td>
+<td>O(n²N)</td>
+<td>素数の法</td>
+</tr>
+<tr>
+<td>交差の大きさ別</td>
+<td><a href="intersection_convolution.html">intersection_size_convolution</a></td>
+<td>O(n²N)</td>
+<td>法 1〜2·10^9（合成数・1 も可）。結果は [n+1][N]</td>
+</tr>
+<tr>
+<td>1 項ずつ入れる</td>
+<td><a href="online_subset_convolution.html">OnlineSubsetConvolution</a></td>
+<td>全体で O(n³N)</td>
+<td>素数の法、n ≤ 24。次の入力が前の答えに依存してよい</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="集合冪級数sps">集合冪級数（SPS） <a class="heading-anchor" href="#集合冪級数sps" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>時間</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inv・exp・log</td>
+<td><a href="set_power_series.html">sps_inv / sps_exp / sps_log</a></td>
+<td>O(n²N)</td>
+<td>素数の法。f[∅] が ≠ 0・= 0・= 1</td>
+</tr>
+<tr>
+<td>多項式との合成</td>
+<td><a href="sps_composition.html">sps_compose</a></td>
+<td>O(d·n + n³N)</td>
+<td>素数の法。inner[∅] ≠ 0 も可</td>
+</tr>
+<tr>
+<td>集合分割</td>
+<td><a href="set_partition.html">set_partition_sum / set_partition_by_blocks</a></td>
+<td>O(n²N) / O(n·3^n)</td>
+<td>和は素数の法、ブロック数別は法 1〜2·10^9</td>
+</tr>
+<tr>
+<td>Σ_S w[S]·(f^k)[S]</td>
+<td><a href="sps_power_projection.html">sps_power_projection</a></td>
+<td>O(n³N + n·count)</td>
+<td>素数の法。f[∅] ≠ 0 も可</td>
+</tr>
+</tbody>
+</table></div>
+<p>素数の法が要る関数に合成数の法を渡すと、コンパイルエラー（static_assert）になります。長さが 2 冪でない・長さがそろわないときは invalid_argument、SPS の f[∅] の条件を外すと domain_error、OnlineSubsetConvolution の容量は length_error です。</p>
+<h2 id="共通仕様列挙sos4-変換">共通仕様（列挙・SOS・4 変換） <a class="heading-anchor" href="#共通仕様列挙sos4-変換" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li>C++17、namespace cp。マスクの列挙はuint64_t、変換の配列はvector<T>でin-placeです。添字0は空集合、長さN=2^nならN−1が全体集合。</li>
 <li>列挙APIは結果をcallbackへ逐次渡し、内部に蓄積しません。Submaskは0も既定で含み、Supermaskは指定された下位bitsビットの全体集合だけを扱います。0〜64ビットと終端を検査し、1&lt;&lt;64や終端からの折り返しを避けます。callbackの戻り値による打切りはありません。</li>
@@ -100,34 +198,22 @@ node verify/visualizations/set_function_model_test.js
 node verify/visualizations/set_function_variants_model_test.js
 node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chromium
 </code></pre>
-<p><code>--compiler clang++</code>で変更できます。9ヘッダ、7使用例、4ジャッジ形式・256ケース、Python任意精度2,428クエリ。2,047基準mask・177,146組、6,654三値表・180ランダム表、全int8加減算、mod12・複素数・単位元不要の型、2^20項の全出力と演算回数を検証します。旧DPカテゴリも通常・サニタイザのdebug/releaseで回帰確認します。オンラインACは未確認です。</p>
-<p><a href="../../../visualizations/set_function/index.html">図解</a>は、下の拡張 9 件も含めて 16 モードです。ビット列、列挙の次のmask、各ビット段階の配列、読み取り元と更新先、注目する集合への途中の寄与を表示します。表は4ビット、列挙は64ビット・自由ビット8個まで。基本 7 件は2,853入力・50,838スナップショットを、処理済みビットを制限した集合の定義から独立に照合します。拡張 9 件は C++ の出力と 2 万件の乱択入力で比べ、値と例外の種類が一致することを確かめています。</p>
-<h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>--compiler clang++</code>で変更できます。<code>run_set_function.py</code> は次を確かめます。</p>
 <ul>
-<li><a href="subset_convolution.html">Subset Convolution</a> / <a href="../../../visualizations/set_function/index.html#subset_convolution">操作できる図解</a></li>
+<li>20 ヘッダの単独・重複・逆順・混在 include（debug/release）と複数翻訳単位、使う標準ヘッダを各ヘッダが自分で include していること。素数の法が要る 8 通りの呼び出しが法 12 でコンパイルエラーになること</li>
+<li>18 ページのコードと出力が使用例とその出力に一致すること、ローカルのリンク</li>
+<li>基本 7 件：4 ジャッジ形式・256 ケース、Python 任意精度 2,428 クエリ。2,047 基準 mask・177,146 組、6,654 三値表・180 ランダム表、全 int8 加減算、mod12・複素数・単位元不要の型、2^20 項の全出力と演算回数</li>
+<li>拡張 11 件：<a href="../../../verify/set_function/random_test.cpp">素朴な別実装との乱択比較</a>（約 15 万回）。素数の法 8 通り、合成数の法と法 1、long long・unsigned long long・素数体の型・法 12 の型・double で、定義どおりの和・集合分割の列挙・exp と log の式などと比べ、例外の種類と、例外のとき入力を書き換えないことも確かめます</li>
 </ul>
-<p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
-<h2 id="316320-a項目の補完">3.16〜3.20 A項目の補完 <a class="heading-anchor" href="#316320-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
+<p>旧 DP カテゴリも通常・サニタイザの debug/release で回帰確認します。オンライン AC は未確認です。</p>
+<p><a href="../../../visualizations/set_function/index.html">図解</a>は、拡張 9 件も含めて 16 モードです。ビット列、列挙の次のmask、各ビット段階の配列、読み取り元と更新先、注目する集合への途中の寄与を表示します。表は4ビット、列挙は64ビット・自由ビット8個まで。基本 7 件は2,853入力・50,838スナップショットを、処理済みビットを制限した集合の定義から独立に照合します。拡張 9 件は C++ の出力と 2 万件の乱択入力で比べ、値と例外の種類が一致することを確かめています。</p>
+<h2 id="追加の経緯">追加の経緯 <a class="heading-anchor" href="#追加の経緯" aria-label="この見出しへのリンク">#</a></h2>
+<p>基本 7 件のほかは、次の作業で追加し、ここへまとめました。それぞれの一覧と検証も残っています。</p>
 <ul>
-<li><a href="fwht.html">FWHT / Walsh–Hadamard変換</a> / <a href="../../../visualizations/convolution/index.html#fwht">操作できる図解</a></li>
-<li><a href="bitwise_convolution.html">AND / OR / XOR Convolution</a> / <a href="../../../visualizations/convolution/index.html#bitwise_convolution">操作できる図解</a></li>
-<li><a href="ranked_zeta_transform.html">Ranked Zeta Transform</a> / <a href="../../../visualizations/set_function/index.html#ranked_zeta_transform">操作できる図解</a></li>
-</ul>
-<p><a href="../transform_a/README.html">追加分のAPI条件・使用例・検証範囲</a>。<code>python3 verify/run_transform_a.py</code> / <code>--sanitize</code> / <code>make verify-transform-a</code>。</p>
-<h2 id="316320-b項目">3.16〜3.20 B項目 <a class="heading-anchor" href="#316320-b項目" aria-label="この見出しへのリンク">#</a></h2>
-<ul>
-<li><a href="set_power_series.html">SPSのexp / log / inv</a> / <a href="../../../visualizations/set_function/index.html#set_power_series">操作できる図解</a></li>
-<li><a href="sps_composition.html">SPSの合成</a> / <a href="../../../visualizations/set_function/index.html#sps_composition">操作できる図解</a></li>
-<li><a href="set_partition.html">集合分割DP</a> / <a href="../../../visualizations/set_function/index.html#set_partition">操作できる図解</a></li>
-<li><a href="fast_subset_convolution.html">高速な部分集合畳み込み</a> / <a href="../../../visualizations/set_function/index.html#fast_subset_convolution">操作できる図解</a></li>
-</ul>
-<p><a href="../b_16_20/README.html">全31項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code> / <code>make verify-b-16-20</code>。</p>
-<h2 id="q追加項目2026-10-26">Q追加項目（2026-10-26） <a class="heading-anchor" href="#q追加項目2026-10-26" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../polynomial_extensions/README.html">Q全31項目と検証</a>。既存APIを保持し、以下を追加しました。</p>
-<ul>
-<li>Q-40 <a href="sps_power_projection.html">SPS Power Projection</a> / <a href="../../../visualizations/set_function/index.html#sps_power_projection">図解</a></li>
-<li>Q-41 <a href="online_subset_convolution.html">オンライン集合関数畳み込み</a> / <a href="../../../visualizations/set_function/index.html#online_subset_convolution">図解</a></li>
-<li>Q-42 <a href="intersection_convolution.html">交差サイズ別の集合畳み込み</a> / <a href="../../../visualizations/set_function/index.html#intersection_convolution">図解</a></li>
+<li>高度なアルゴリズムの追加：Subset Convolution（<a href="../advanced/README.html">対応表</a>、<code>python3 verify/run_advanced.py</code>）</li>
+<li>3.16〜3.20 A 項目の補完：FWHT・AND/OR/XOR 畳み込み・Ranked Zeta（<a href="../transform_a/README.html">補完一覧</a>、<code>python3 verify/run_transform_a.py</code>）</li>
+<li>3.16〜3.20 B 項目：SPS の inv/exp/log・合成・集合分割・素数 mod の部分集合畳み込み（<a href="../b_16_20/README.html">全 31 項目</a>、<code>python3 verify/run_b_16_20.py</code>）</li>
+<li>Q 追加項目：Q-40 SPS Power Projection・Q-41 オンライン集合関数畳み込み・Q-42 交差サイズ別の集合畳み込み（<a href="../polynomial_extensions/README.html">Q 全 31 項目</a>、<code>python3 verify/run_polynomial_extensions.py</code>）</li>
 </ul>
 </main>
 </div>

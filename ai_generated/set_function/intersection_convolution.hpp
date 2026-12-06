@@ -1,5 +1,10 @@
 #pragma once
-#include "fast_subset_convolution.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
+#include "../linear_recurrence/detail/common.hpp"
+#include "detail/transform.hpp"
 namespace cp {
 // result[k][S] = sum_{A union B=S, |A intersection B|=k} f[A]g[B].
 // Ranked zeta, rank-polynomial product, Mobius: O(b^2 2^b) time/space O(b 2^b).

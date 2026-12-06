@@ -5561,7 +5561,7 @@
 <tbody>
 <tr>
 <td>all / 集合関数：all / set_function / 集合関数</td>
-<td>S項目を set_function/ にまとめています。all.hppが全体の入口です。添字をビット集合とみなす変換であり、3.14の約数／倍数変換とは添字の関係が異なります。</td>
+<td>部分集合・上位集合の列挙、SOS DP とゼータ・メビウス変換（部分集合・上位集合・要素数別・Hadamard）、AND/OR/XOR 畳み込み、部分集合畳み込み（素数 mod 版・交差の大きさ別・オンライン）、集合冪級数（inv・exp・log・合成・集合分割・Power Projection）を set_function/ に 18 ページでまとめていま</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../set_function/all.hpp">Source</a></td>
 <td><a href="docs/set_function/README.html">Docs</a></td>
@@ -5589,14 +5589,14 @@
 </tr>
 <tr>
 <td>intersection convolution / 交差サイズ別の集合畳み込み / set_function / 集合関数</td>
-<td>intersection_size_convolution&lt;Mod&gt;(f,g) → [intersection_size][union_mask]。</td>
+<td>intersection_size_convolution&lt;Mod&gt;(f, g) → result[k][S] = Σ_(A∪B=S, |A∩B|=k) f[A]·g[B]（k = 0, …, b の b + 1 行）。k = 0 の行は部分集合畳み込みと同じです。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../set_function/intersection_convolution.hpp">Source</a></td>
 <td><a href="docs/set_function/intersection_convolution.html">Docs</a></td>
 </tr>
 <tr>
 <td>online subset convolution / オンライン集合関数畳み込み / set_function / 集合関数</td>
-<td>OnlineSubsetConvolution&lt;Mod&gt;(bits)、push(a_mask,b_mask) → 当該maskのsubset convolution、size()、max_size()。</td>
+<td>OnlineSubsetConvolution&lt;Mod&gt;(bits) を作り、mask = 0, 1, 2, … の順に push(a[mask], b[mask]) を呼ぶと、h[mask] = Σ_(T⊆mask) a[T]·b[mask∖T] を返します。いま push した a[mask]・b[mask] もその場で使います（mask ≠ ∅ なら、</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../set_function/online_subset_convolution.hpp">Source</a></td>
 <td><a href="docs/set_function/online_subset_convolution.html">Docs</a></td>
@@ -5638,7 +5638,7 @@
 </tr>
 <tr>
 <td>sps power projection / 集合関数：SPS Power Projection / set_function / 集合関数</td>
-<td>sps_power_projection&lt;Mod&gt;(weights,f,count)。</td>
+<td>sps_power_projection&lt;Mod&gt;(weights, f, count) → result[k] = Σ_S weights[S]·(f^k)[S]（k = 0, …, count − 1）。f^k は部分集合畳み込み（互いに素な集合の積）での k 乗で、f^0 は空集合だけが 1 の表です。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../set_function/sps_power_projection.hpp">Source</a></td>
 <td><a href="docs/set_function/sps_power_projection.html">Docs</a></td>
@@ -5652,7 +5652,7 @@
 </tr>
 <tr>
 <td>subset convolution / 集合関数：Subset Convolution / set_function / 集合関数</td>
-<td>subset_convolution(vector&lt;T&gt; a,vector&lt;T&gt; b)-&gt;vector&lt;T&gt;。同じ正の2冪長2^kを要求、空・非2冪・長さ不一致はinvalid_argument。h[S]=Σ(T⊆S) a[T]<em>b[S\T]。入力不変。係数は環（T(0),+=,−=,</em>）、bool不可。標準整数の途中の加減乗算を検査し、超過はoverflo</td>
+<td>subset_convolution&lt;T&gt;(const vector&lt;T&gt;&amp; a, const vector&lt;T&gt;&amp; b) -&gt; vector&lt;T&gt;。h[S] = Σ_(T⊆S) a[T]·b[S∖T]（互いに素な T と S∖T の積の和）。a と b は同じ長さ 2^k（正の 2 冪）。a の長さが 2 冪でなければ、次に b の長さが a と違えば i</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../set_function/subset_convolution.hpp">Source</a></td>
 <td><a href="docs/set_function/subset_convolution.html">Docs</a></td>

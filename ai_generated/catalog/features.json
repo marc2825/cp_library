@@ -13696,7 +13696,7 @@
       "verification": "unknown",
       "source": "ai_generated/set_function/all.hpp",
       "documentation": "ai_generated/docs/set_function/README.md",
-      "description": "S項目を set_function/ にまとめています。all.hppが全体の入口です。添字をビット集合とみなす変換であり、3.14の約数／倍数変換とは添字の関係が異なります。",
+      "description": "部分集合・上位集合の列挙、SOS DP とゼータ・メビウス変換（部分集合・上位集合・要素数別・Hadamard）、AND/OR/XOR 畳み込み、部分集合畳み込み（素数 mod 版・交差の大きさ別・オンライン）、集合冪級数（inv・exp・log・合成・集合分割・Power Projection）を set_function/ に 18 ページでまとめていま",
       "keywords": [
         "set_function",
         "集合関数"
@@ -13744,7 +13744,7 @@
         "集合関数"
       ],
       "public_api": [],
-      "api_summary": "既存`subset_convolution<T>(a,b)`、追加`subset_convolution_mod<Mod>(vector<int>,vector<int>)`。長さは同じ正の2冪。",
+      "api_summary": "`subset_convolution_mod<Mod>(a,b)` → vector<int>。型を選べる版は`subset_convolution<T>(a,b)`。aの長さが正の2冪でなければ、次にbの長さが違えば`invalid_argument`。Modは素数（合成数はコンパイルエラー。NTTは使わないので998244353以外の素数でも可）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -13780,17 +13780,17 @@
       "verification": "unknown",
       "source": "ai_generated/set_function/intersection_convolution.hpp",
       "documentation": "ai_generated/docs/set_function/intersection_convolution.md",
-      "description": "intersection_size_convolution<Mod>(f,g) → [intersection_size][union_mask]。",
+      "description": "intersection_size_convolution<Mod>(f, g) → result[k][S] = Σ_(A∪B=S, |A∩B|=k) f[A]·g[B]（k = 0, …, b の b + 1 行）。k = 0 の行は部分集合畳み込みと同じです。",
       "keywords": [
         "set_function",
         "集合関数"
       ],
       "public_api": [],
-      "api_summary": "intersection_size_convolution<Mod>(f,g) → [intersection_size][union_mask]。",
+      "api_summary": "`intersection_size_convolution<Mod>(f,g)` → result[k][S]=Σ_(A∪B=S,|A∩B|=k) f[A]·g[B]（k=0..b）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(b²2^b)時間・O(b2^b)領域。",
-      "constraints": "長さは同じ正の2冪。今回の具体化はA∪B=S、|A∩B|=kの係数集約。小標数も可。"
+      "constraints": "fとgは同じ長さ2^b。fの長さが2冪でなければ、次にgの長さが違えば`invalid_argument`。加減乗だけなので法は1〜2·10^9のどれでも（合成数・法1も可）。"
     },
     {
       "id": "ai_generated.set_function.online_subset_convolution",
@@ -13803,17 +13803,17 @@
       "verification": "unknown",
       "source": "ai_generated/set_function/online_subset_convolution.hpp",
       "documentation": "ai_generated/docs/set_function/online_subset_convolution.md",
-      "description": "OnlineSubsetConvolution<Mod>(bits)、push(a_mask,b_mask) → 当該maskのsubset convolution、size()、max_size()。",
+      "description": "OnlineSubsetConvolution<Mod>(bits) を作り、mask = 0, 1, 2, … の順に push(a[mask], b[mask]) を呼ぶと、h[mask] = Σ_(T⊆mask) a[T]·b[mask∖T] を返します。いま push した a[mask]・b[mask] もその場で使います（mask ≠ ∅ なら、",
       "keywords": [
         "set_function",
         "集合関数"
       ],
       "public_api": [],
-      "api_summary": "OnlineSubsetConvolution<Mod>(bits)、push(a_mask,b_mask) → 当該maskのsubset convolution、size()、max_size()。",
+      "api_summary": "`OnlineSubsetConvolution<Mod>(bits)`、`push(a[mask],b[mask])` → h[mask]=Σ_(T⊆mask) a[T]·b[mask∖T]、`size()`、`max_size()`=2^bits。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
-      "complexity": "全入力O(b³2^b)時間、O(b2^b)作業領域。最悪単一pushはblock確定のoffline畳み込みを伴う。",
-      "constraints": "maskの数値順に両列を入力。次入力が以前の出力に依存してよい。bits≤24、実メモリ制約も適用。満杯後pushはlength_error。コピー不可・move可。"
+      "complexity": "全2^b個のpushでO(b³2^b)時間、O(b2^b)作業領域。前半がそろったpushでは部分集合畳み込みを1回行うので、1回のpushの最悪はO(b²2^b)。",
+      "constraints": "maskの数値順に両列を入れます。いまpushした値もその場で使い、次の入力は前の答えに依存してよい。bits≤24（25以上はコンストラクタが`length_error`）。満杯後のpushは`length_error`で状態は不変。Modは素数（合成数はコンパイルエラー）。コピー不可・move可。"
     },
     {
       "id": "ai_generated.set_function.ranked_zeta_transform",
@@ -13853,7 +13853,7 @@
         "集合関数"
       ],
       "public_api": [],
-      "api_summary": "`set_partition_sum<Mod>(weights)`→各集合の総和。`set_partition_by_blocks<Mod>(weights)`→[ブロック数][集合]。weights[0]は無視。",
+      "api_summary": "`set_partition_sum<Mod>(weights)` → 各集合の分割の重みの積の和。`set_partition_by_blocks<Mod>(weights)` → [ブロック数][集合]（n+1行）。weights[∅]は使いません。長さが正の2冪でなければ`invalid_argument`。和はModが素数、ブロック数別は法1〜2·10^9（合成数・法1も可）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -13874,7 +13874,7 @@
         "集合関数"
       ],
       "public_api": [],
-      "api_summary": "`sps_inv<Mod>(f)`、`sps_exp<Mod>(f)`、`sps_log<Mod>(f)`→vector<int>。正の2冪長N=2^n、素数Mod。",
+      "api_summary": "`sps_inv<Mod>(f)`、`sps_exp<Mod>(f)`、`sps_log<Mod>(f)` → vector<int>。積は部分集合畳み込み。fの長さは正の2冪（違えば`invalid_argument`、f[∅]の条件より先）。Modは素数（合成数はコンパイルエラー）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -13916,7 +13916,7 @@
         "集合関数"
       ],
       "public_api": [],
-      "api_summary": "`sps_compose<Mod>(outer,inner)`。outerは昇冪係数、innerは正の2冪長。素数法。",
+      "api_summary": "`sps_compose<Mod>(outer,inner)` → Σ_k outer[k]·inner^k。outerは昇冪係数（空なら0の表）、innerの長さは正の2冪（違えば`invalid_argument`）。Modは素数（合成数はコンパイルエラー）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -13931,17 +13931,17 @@
       "verification": "unknown",
       "source": "ai_generated/set_function/sps_power_projection.hpp",
       "documentation": "ai_generated/docs/set_function/sps_power_projection.md",
-      "description": "sps_power_projection<Mod>(weights,f,count)。",
+      "description": "sps_power_projection<Mod>(weights, f, count) → result[k] = Σ_S weights[S]·(f^k)[S]（k = 0, …, count − 1）。f^k は部分集合畳み込み（互いに素な集合の積）での k 乗で、f^0 は空集合だけが 1 の表です。",
       "keywords": [
         "set_function",
         "集合関数"
       ],
       "public_api": [],
-      "api_summary": "sps_power_projection<Mod>(weights,f,count)。",
+      "api_summary": "`sps_power_projection<Mod>(weights,f,count)` → result[k]=Σ_S weights[S]·(f^k)[S]（k<count、f^kは部分集合畳み込みでのk乗）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(b³2^b+b count)時間、O(b2^b+count)領域。",
-      "constraints": "長さは同じ正の2冪、b変数。fの空集合係数は非零でも可。小標数でも除算しない。"
+      "constraints": "weightsとfは同じ長さ2^b。fの長さが2冪でなければ、次にweightsの長さが違えば`invalid_argument`。count=0は空。f[∅]≠0でも可。除算を使わないので小さい素数の法でも動きます。Modは素数（合成数はコンパイルエラー）。"
     },
     {
       "id": "ai_generated.set_function.submask_enumeration",
@@ -13975,7 +13975,7 @@
       "verification": "unknown",
       "source": "ai_generated/set_function/subset_convolution.hpp",
       "documentation": "ai_generated/docs/set_function/subset_convolution.md",
-      "description": "subset_convolution(vector<T> a,vector<T> b)->vector<T>。同じ正の2冪長2^kを要求、空・非2冪・長さ不一致はinvalid_argument。h[S]=Σ(T⊆S) a[T]*b[S\\T]。入力不変。係数は環（T(0),+=,−=,*）、bool不可。標準整数の途中の加減乗算を検査し、超過はoverflo",
+      "description": "subset_convolution<T>(const vector<T>& a, const vector<T>& b) -> vector<T>。h[S] = Σ_(T⊆S) a[T]·b[S∖T]（互いに素な T と S∖T の積の和）。a と b は同じ長さ 2^k（正の 2 冪）。a の長さが 2 冪でなければ、次に b の長さが a と違えば i",
       "keywords": [
         "set_function",
         "集合関数"

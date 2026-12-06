@@ -347,7 +347,7 @@
       return {steps, answers: {}, result: {values: join(out)}, raw: join(out)};
     }
     const dp = range(0, bits + 1).map(() => Array(n).fill(0n));
-    dp[0][0] = 1n; // C++ は result[0][0] = 1（法 1 でも正規化しない）
+    dp[0][0] = F.norm(1n); // 空集合の分割は 0 ブロックの 1 通り（法 1 では 0）
     for (let mask = 1; mask < n; ++mask) {
       const bit = mask & -mask, rest = mask ^ bit, rows = [];
       for (let sub = rest; ; sub = (sub - 1) & rest) {
