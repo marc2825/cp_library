@@ -5,7 +5,7 @@ documentation_of: //tree/dsu_on_tree.hpp
 
 # DSU on Tree
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#sack) / [実装](../../tree/dsu_on_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/tree/index.html#dsu_on_tree) / [実装](../../tree/dsu_on_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -41,4 +41,4 @@ int main() {
 
 [追加分の検証入口](../../verify/run_advanced.py)で、同じ180個の森について各部分木の異なる色数を直接の列挙と照合し、終了時に集計が空へ戻ることを確認します。20万頂点のパスで再帰なしに部分木サイズも確認します（`verify/advanced/tree_test.cpp`）。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。入力の上限など図で省略していることは、図解のページに書いています。

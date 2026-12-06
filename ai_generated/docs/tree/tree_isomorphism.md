@@ -5,7 +5,7 @@ documentation_of: //tree/tree_isomorphism.hpp
 
 # 木の同型判定
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#tree_isomorphism) / [実装](../../tree/tree_isomorphism.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/tree/index.html#tree_isomorphism) / [実装](../../tree/tree_isomorphism.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 重心を根とする木の子コード列を辞書で完全一致させるAHU型の判定です。対応する頂点の写像を復元します。
 
@@ -46,4 +46,4 @@ int main() {
 
 検証では、0〜7頂点の木の対170組で全順列の全探索と照合し、同型なら mapping が a の各辺を b の辺へ写すことを確認します。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

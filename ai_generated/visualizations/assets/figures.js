@@ -123,7 +123,9 @@
       // 葉を深さ優先の順に並べ、親を子の真ん中に置く（辺が交差しない）
       const indegree = Array(n).fill(0), children = Array.from({length: n}, () => []), depth = Array(n).fill(-1), slot = Array(n);
       for (const [u, v] of edges) { if (v < n && u < n && u !== v) { indegree[v]++; children[u].push(v); } }
-      const slotWidth = Math.max(...widths, 44) + 14;
+      // 辺の数は子の側（6 割の位置）に書くので、隣り合う兄弟の辺の数（11px の等幅と白い縁）が重ならない幅にする
+      const edgeChars = Math.max(0, ...edges.map(e => (e[2] === undefined || e[2] === null ? 0 : text(e[2]).length)));
+      const slotWidth = Math.max(...widths, 44, edgeChars ? Math.ceil((edgeChars * 6.7 + 13) / 0.6) - 14 : 0) + 14;
       let leaves = 0;
       const place = (v, d) => {
         if (depth[v] >= 0) return;

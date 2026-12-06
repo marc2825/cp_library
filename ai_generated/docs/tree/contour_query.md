@@ -5,7 +5,7 @@ documentation_of: //tree/contour_query.hpp
 
 # Contour Query
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#contour_query) / [実装](../../tree/contour_query.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/tree/index.html#contour_query) / [実装](../../tree/contour_query.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 重心祖先ごとの距離BITと枝別BITを持ち、指定頂点から距離帯に入る頂点だけの寄与を包除で集計します。
 
@@ -47,4 +47,4 @@ int main() {
 
 検証では、150個の森で、点加算後の sum(u,l,r) と距離帯加算後の get を、l,r∈[−4,n+4) について全点対 BFS と照合し、`LLONG_MIN`/`LLONG_MAX` の区間でも成分和と一致することを確認します。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

@@ -10,6 +10,10 @@
 
 > グラフの組合せ構造・数え上げの 7 件（[chromatic_polynomial](../graph_combinatorics/index.html#chromatic_polynomial)・[count_four_cycles](../graph_combinatorics/index.html#count_four_cycles)・[maximal_clique_enumeration](../graph_combinatorics/index.html#maximal_clique_enumeration)・[steiner_tree](../graph_combinatorics/index.html#steiner_tree)・[dag_minimum_path_cover](../graph_combinatorics/index.html#dag_minimum_path_cover)・[disjoint_paths](../graph_combinatorics/index.html#disjoint_paths)・[graph_isomorphism_filter](../graph_combinatorics/index.html#graph_isomorphism_filter)）は、新しい UI の[グラフの組合せ構造・数え上げの図解](../graph_combinatorics/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 木の 8 件（[static_top_tree](../tree/index.html#static_top_tree)・[link_cut_tree](../tree/index.html#link_cut_tree)・[euler_tour_tree](../tree/index.html#euler_tour_tree)・[dynamic_rerooting](../tree/index.html#dynamic_rerooting)・[tree_isomorphism](../tree/index.html#tree_isomorphism)・[tree_distance_distribution](../tree/index.html#tree_distance_distribution)・[contour_query](../tree/index.html#contour_query)・[dynamic_tree_diameter](../tree/index.html#dynamic_tree_diameter)）は、新しい UI の[木の図解](../tree/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> Union-Find の 1 件（[merge_tree](../union_find/index.html#merge_tree)）は、新しい UI の[Union-Find の図解](../union_find/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 グラフは原則7頂点・12辺以下、整数の重み−20〜20。二部版は左右各6頂点以下、b-flow/循環流は6頂点・8辺以下、流量範囲−2〜3、費用−10〜10。森の操作列は40操作以下、素パスのモデルは単純パス候補20個以下に制限します。C++の64/128bit精度・大入力性能はこの図からは検証できません。C++の比較テストは別に実施します。
 
 ## 図に表示する状態と簡略化

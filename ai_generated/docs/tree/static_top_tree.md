@@ -5,7 +5,7 @@ documentation_of: //tree/static_top_tree.hpp
 
 # Static Top Tree
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#static_top_tree) / [実装](../../tree/static_top_tree.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/tree/index.html#static_top_tree) / [実装](../../tree/static_top_tree.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 固定された森をheavy pathのcompressとlight枝のrakeに分け、それぞれを平衡二分木として保持します。頂点・辺の更新で式の祖先だけを計算し直します。
 
@@ -70,4 +70,4 @@ int main() {
 
 検証では、1〜45頂点の森150個×55回の更新で、NonlinearSpec（dp=∏dp[子]+value mod 998244353）の component_prod を独立な postorder DP と照合し、4万頂点のパス・星型で式の高さが300未満であることを確認します。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

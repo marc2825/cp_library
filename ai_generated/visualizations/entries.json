@@ -1975,60 +1975,6 @@
    "summary": "Pascal表の各行を累積し、二項係数のprefixと添字区間和を求めます。"
   },
   {
-   "page": "b_7_11",
-   "mode": "static_top_tree",
-   "title": "Static Top Tree",
-   "summary": "固定された森をheavy pathのcompressとlight枝のrakeに分け、それぞれを平衡二分木として保持します。頂点・辺の更新で式の祖先だけを計算し直します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "link_cut_tree",
-   "title": "Link-Cut Tree（B項目）",
-   "summary": "既存Link-Cut Treeを共有し、動的な森上のlink/cut・頂点更新・方向付きパス積を扱います。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "euler_tour_tree",
-   "title": "Euler Tour Tree",
-   "summary": "森の各木を巡回Euler列としてimplicit treapに載せ、列の回転・連結・切断からlink/cutを処理します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "dynamic_rerooting",
-   "title": "動的木DP（Rerooting対応）",
-   "summary": "Static Top Tree上の更新と、式の外側Contextの伝播を組み合わせ、更新後の任意根DPを求めます。距離和のSpecも同梱しています。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "tree_isomorphism",
-   "title": "木の同型判定",
-   "summary": "重心を根とする木の子コード列を辞書で完全一致させるAHU型の判定です。対応する頂点の写像を復元します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "tree_distance_distribution",
-   "title": "木の距離分布",
-   "summary": "重心ごとの深さ頻度列の自己畳み込みから、同じ枝内の自己畳み込みを引いて全頂点対の距離を数えます。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "contour_query",
-   "title": "Contour Query",
-   "summary": "重心祖先ごとの距離BITと枝別BITを持ち、指定頂点から距離帯に入る頂点だけの寄与を包除で集計します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "dynamic_tree_diameter",
-   "title": "動的木直径",
-   "summary": "Static Top Treeのクラスタに両端からの最遠頂点と内部直径を持たせ、辺重み更新後の直径を計算します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "merge_tree",
-   "title": "木上のマージ過程",
-   "summary": "既存MergeTreeを木カテゴリから共有し、成功した成分併合ごとに二分木の内部頂点を作って履歴を保存します。"
-  },
-  {
    "page": "b_1_6",
    "mode": "fractional_cascading",
    "title": "Fractional Cascading",
@@ -2288,12 +2234,6 @@
    "summary": "群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。"
   },
   {
-   "page": "graph_a",
-   "mode": "tree_hash",
-   "title": "木のハッシュ",
-   "summary": "子の順序・頂点番号・辺重みに依存しない、根付き部分木と非根付き木の二重ハッシュ。"
-  },
-  {
    "page": "a_priority",
    "mode": "cyclic_sequence",
    "title": "循環列の操作",
@@ -2334,24 +2274,6 @@
    "mode": "permutation_rank",
    "title": "順列のランク・アンランク",
    "summary": "0..n-1の順列を辞書順の0始まり順位と相互変換。"
-  },
-  {
-   "page": "advanced",
-   "mode": "virtual",
-   "title": "Virtual Tree",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "sack",
-   "title": "DSU on Tree",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "lct",
-   "title": "Link-Cut Tree",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
    "page": "advanced",
@@ -3967,54 +3889,202 @@
   {
    "page": "tree",
    "mode": "rooted",
-   "title": "部分木サイズ・深さ",
-   "summary": "行きがけ／帰りがけと、部分木が連続区間になる理由を追います。",
+   "title": "根付き木（親・深さ・部分木の区間）",
+   "summary": "根から明示的なスタックで DFS し、親・深さ・tin・tout を決めて、部分木が行きがけ順の連続区間になる様子を追います。",
    "source": "tree/rooted_tree.hpp",
    "doc": "docs/tree/rooted_tree.md"
   },
   {
    "page": "tree",
-   "mode": "lca",
-   "title": "LCA・木上の移動",
-   "summary": "深さを揃え、2のべき乗で祖先をたどり、パスを復元します。",
-   "source": "tree/doubling_lca.hpp",
-   "doc": "docs/tree/doubling_lca.md"
-  },
-  {
-   "page": "tree",
    "mode": "euler",
-   "title": "Euler Tour",
-   "summary": "各頂点1回の列と往復列、辺の入退位置の違いを見ます。",
+   "title": "オイラーツアー（walk・edge_walk）",
+   "summary": "DFS で入るたび・戻るたびに頂点を書く walk と、辺を往復で 2 回書く edge_walk を作り、first・last・edge_in・edge_out を確かめます。",
    "source": "tree/euler_tour.hpp",
    "doc": "docs/tree/euler_tour.md"
   },
   {
    "page": "tree",
-   "mode": "diameter",
-   "title": "木の直径",
-   "summary": "最遠点からもう一度走査し、端点と直径のパスを復元します。"
-  },
-  {
-   "page": "tree",
-   "mode": "rerooting",
-   "title": "全方位木DP",
-   "summary": "prefix／suffixで子を一つ除き、親側の情報を返します。"
+   "mode": "lca",
+   "title": "LCA（ダブリング）",
+   "summary": "2^b 個上の祖先の表を作り、深さをそろえてから祖先が違う段だけ一緒に上げて、LCA・距離・パス上の k 番目を求めます。",
+   "source": "tree/doubling_lca.hpp",
+   "doc": "docs/tree/doubling_lca.md"
   },
   {
    "page": "tree",
    "mode": "lifting",
-   "title": "Binary Lifting",
-   "summary": "閉路・終端を含む遷移で、64ビットの回数を2進数に分けます。",
+   "title": "ダブリング（k 回先の遷移）",
+   "summary": "2^b 回先の表を作り、k を 2 進数に分けて、閉路や行き止まりを含む遷移を k 回たどった先を求めます。",
    "source": "tree/binary_lifting.hpp",
    "doc": "docs/tree/binary_lifting.md"
   },
   {
    "page": "tree",
+   "mode": "virtual_tree",
+   "title": "仮想木（指定した頂点と LCA だけの木）",
+   "summary": "指定した頂点を tin の順に並べて隣どうしの LCA を足し、祖先のスタックで最も近い祖先につないだ小さな木を作ります。",
+   "source": "tree/virtual_tree.hpp",
+   "doc": "docs/tree/virtual_tree.md"
+  },
+  {
+   "page": "tree",
    "mode": "dp",
-   "title": "Tree DP",
-   "summary": "独立集合の白／黒の状態を、子から親へ順に集めます。",
+   "title": "木 DP（独立集合の数）",
+   "summary": "帰りがけ順に、子の値を lift して merge し、add_vertex で頂点の値にする木 DP で、独立集合の数を数えます。",
    "source": "tree/tree_dp.hpp",
    "doc": "docs/tree/tree_dp.md"
+  },
+  {
+   "page": "tree",
+   "mode": "rerooting",
+   "title": "全方位木 DP（距離の和）",
+   "summary": "下向きの木 DP のあと、prefix・suffix で「その子以外の寄与」を作って子へ渡し、すべての頂点を根にした距離の和を求めます。",
+   "source": "tree/rerooting.hpp",
+   "doc": "docs/tree/rerooting.md"
+  },
+  {
+   "page": "tree",
+   "mode": "dsu_on_tree",
+   "title": "DSU on Tree（部分木ごとの色の種類数）",
+   "summary": "軽い子を処理して袋を空にし、重い子の袋を残したまま軽い子と自分を足して、部分木ごとの色の種類数を数えます。",
+   "source": "tree/dsu_on_tree.hpp",
+   "doc": "docs/tree/dsu_on_tree.md"
+  },
+  {
+   "page": "tree",
+   "mode": "rerooted_subtree",
+   "title": "根を変えたときの部分木（HLD の区間）",
+   "summary": "固定した HLD の pos のまま、根を変えたときの部分木を高々 2 つの区間に直します。",
+   "source": "tree/rerooted_subtree.hpp",
+   "doc": "docs/tree/rerooted_subtree.md"
+  },
+  {
+   "page": "tree",
+   "mode": "contour_query",
+   "title": "Contour Query（距離帯の和・距離帯への加算）",
+   "summary": "重心分解の記録と、重心・枝ごとの BIT で、頂点からの距離が l 以上 r 未満の頂点の和や、その範囲への加算を扱います。",
+   "source": "tree/contour_query.hpp",
+   "doc": "docs/tree/contour_query.md"
+  },
+  {
+   "page": "tree",
+   "mode": "tree_distance_distribution",
+   "title": "木の距離分布（重心分解と畳み込み）",
+   "summary": "重心ごとに深さの頻度列を自己畳み込みし、同じ枝どうしの分を引いて、距離ごとの頂点対の数を求めます。",
+   "source": "tree/tree_distance_distribution.hpp",
+   "doc": "docs/tree/tree_distance_distribution.md"
+  },
+  {
+   "page": "tree",
+   "mode": "diameter",
+   "title": "木の直径（2 回の DFS）",
+   "summary": "頂点 0 から最も遠い頂点 s を求め、s から最も遠い頂点 t までのパスとして直径を復元します。",
+   "source": "tree/diameter.hpp",
+   "doc": "docs/tree/diameter.md"
+  },
+  {
+   "page": "tree",
+   "mode": "tree_center",
+   "title": "木の中心（離心度が最小の頂点）",
+   "summary": "直径の両端からの距離で各頂点の離心度を求め、中心の頂点と、重み付きでは直径の中点の位置を求めます。",
+   "source": "tree/tree_center.hpp",
+   "doc": "docs/tree/tree_center.md"
+  },
+  {
+   "page": "tree",
+   "mode": "tree_hash",
+   "title": "木のハッシュ（根付き・根なし）",
+   "summary": "高さごとの乱数 salt と子の値の積で、子の順や番号に依らない根付き・根なしの木のハッシュを作ります。",
+   "source": "tree/tree_hash.hpp",
+   "doc": "docs/tree/tree_hash.md"
+  },
+  {
+   "page": "tree",
+   "mode": "tree_isomorphism",
+   "title": "木の同型判定（AHU）と対応の復元",
+   "summary": "重心を根にして子のコード列に番号を振る AHU 法で同型を判定し、頂点の対応を復元します。",
+   "source": "tree/tree_isomorphism.hpp",
+   "doc": "docs/tree/tree_isomorphism.md"
+  },
+  {
+   "page": "tree",
+   "mode": "prufer_code",
+   "title": "Prüfer Code（木と列の変換）",
+   "summary": "最小の葉を取り除いて隣を書き出す手順で、ラベル付きの木と長さ n − 2 の列を相互に変換します。",
+   "source": "tree/prufer_code.hpp",
+   "doc": "docs/tree/prufer_code.md"
+  },
+  {
+   "page": "tree",
+   "mode": "static_top_tree",
+   "title": "Static Top Tree（頂点の値の更新と成分の和）",
+   "summary": "heavy path を compress、軽い子を rake で平衡な二分木にまとめ、頂点の値の更新を葉から根までの再計算で済ませます。",
+   "source": "tree/static_top_tree.hpp",
+   "doc": "docs/tree/static_top_tree.md"
+  },
+  {
+   "page": "tree",
+   "mode": "dynamic_rerooting",
+   "title": "動的な全方位木 DP（距離の重み付き和）",
+   "summary": "Static Top Tree の上で外側の寄与（文脈）を積み上げ、更新のあとの任意の頂点からの距離の重み付き和を答えます。",
+   "source": "tree/dynamic_rerooting.hpp",
+   "doc": "docs/tree/dynamic_rerooting.md"
+  },
+  {
+   "page": "tree",
+   "mode": "dynamic_tree_diameter",
+   "title": "動的な木の直径（辺の重みの更新）",
+   "summary": "Static Top Tree の節点に最遠点と中の直径を持たせ、辺の重みを変えたあとの直径と端点を答えます。",
+   "source": "tree/dynamic_tree_diameter.hpp",
+   "doc": "docs/tree/dynamic_tree_diameter.md"
+  },
+  {
+   "page": "tree",
+   "mode": "link_cut_tree",
+   "title": "Link-Cut Tree（パスの積）",
+   "summary": "パスごとの splay 木と path-parent で森を持ち、access・make_root で link・cut とパスの積（非可換でもよい）を扱います。",
+   "source": "tree/link_cut_tree.hpp",
+   "doc": "docs/tree/link_cut_tree.md"
+  },
+  {
+   "page": "tree",
+   "mode": "euler_tour_tree",
+   "title": "Euler Tour Tree（成分の和）",
+   "summary": "オイラーツアーの列を treap に持ち、列の切り貼りで link・cut・根の付け替えをして、成分の和と頂点数を答えます。",
+   "source": "tree/euler_tour_tree.hpp",
+   "doc": "docs/tree/euler_tour_tree.md"
+  },
+  {
+   "page": "tree",
+   "mode": "dynamic_top_tree",
+   "title": "Dynamic Top Tree（距離の重み付き和）",
+   "summary": "heavy path の splay に軽い子の rake の splay を加え、link・cut をしながらパス・部分木・成分の距離の重み付き和を答えます。",
+   "source": "tree/dynamic_top_tree.hpp",
+   "doc": "docs/tree/dynamic_top_tree.md"
+  },
+  {
+   "page": "tree",
+   "mode": "lazy_top_tree",
+   "title": "Lazy Top Tree（パス・部分木への作用）",
+   "summary": "Top Tree の節点にパス用と部分木用の遅延作用を溜め、パス・部分木・成分への作用と和を扱います。",
+   "source": "tree/lazy_top_tree.hpp",
+   "doc": "docs/tree/lazy_top_tree.md"
+  },
+  {
+   "page": "tree",
+   "mode": "dynamic_subtree_aggregate",
+   "title": "動的な部分木の集約（加算と和）",
+   "summary": "Lazy Top Tree で、根を指定した部分木・パス・成分への加算と和を、link・cut をしながら扱います。",
+   "source": "tree/dynamic_subtree_aggregate.hpp",
+   "doc": "docs/tree/dynamic_subtree_aggregate.md"
+  },
+  {
+   "page": "tree",
+   "mode": "fully_dynamic_tree_dp",
+   "title": "完全動的木 DP（重み付き独立集合）",
+   "summary": "Path を 2 × 2 行列にした Top Tree で、link・cut・重みの変更をしながら重み付き独立集合の数を答えます。",
+   "source": "tree/fully_dynamic_tree_dp.hpp",
+   "doc": "docs/tree/fully_dynamic_tree_dp.md"
   },
   {
    "page": "dp_optimization",
@@ -4661,55 +4731,6 @@
    "mode": "local",
    "title": "局所探索",
    "summary": "最初の改善と最良改善を切り替え、局所最適まで進みます。"
-  },
-  {
-   "page": "tree_extensions",
-   "mode": "tree_center",
-   "code": "T-01",
-   "title": "木の中心",
-   "summary": "最も遠い頂点までの距離が最小の頂点を求めます。直径の両端からの距離を使います。"
-  },
-  {
-   "page": "tree_extensions",
-   "mode": "prufer_code",
-   "code": "T-02",
-   "title": "Prüfer Code",
-   "summary": "ラベル付きの木と長さ n − 2 の列を相互に変換します。最小ラベルの葉を順に取り除きます。"
-  },
-  {
-   "page": "tree_extensions",
-   "mode": "rerooted_subtree",
-   "code": "T-03",
-   "title": "根変更時の部分木",
-   "summary": "固定根で作った HLD のまま、根を変えたときの部分木を高々 2 つの区間で表します。"
-  },
-  {
-   "page": "tree_extensions",
-   "mode": "dynamic_top_tree",
-   "code": "T-20",
-   "title": "Dynamic Top Tree",
-   "summary": "辺の link・cut と頂点の値の変更をしながら、パスや部分木の集約を答えます。"
-  },
-  {
-   "page": "tree_extensions",
-   "mode": "lazy_top_tree",
-   "code": "T-21",
-   "title": "Lazy Top Tree",
-   "summary": "link・cut に加えて、パス・部分木・成分全体へ遅延作用を行います。"
-  },
-  {
-   "page": "tree_extensions",
-   "mode": "dynamic_subtree_aggregate",
-   "code": "T-22",
-   "title": "動的部分木集約",
-   "summary": "link・cut をしながら、指定した根での部分木の集約と部分木への作用を扱います。"
-  },
-  {
-   "page": "tree_extensions",
-   "mode": "fully_dynamic_tree_dp",
-   "code": "T-23",
-   "title": "Fully Dynamic Tree DP",
-   "summary": "link・cut と頂点の値の変更をしながら、根付き木 DP の結果を木全体を計算し直さずに答えます。"
   }
  ]
 }

@@ -48,4 +48,4 @@ int main() {
 1 7 7
 ```
 
-[操作できる図解](../../visualizations/tree_extensions/index.html#tree_center) / [検証範囲・コマンド](../tree_extensions/README.md) / [一次資料と設計判断](../tree_extensions/references.md) / [木カテゴリ](README.md)
+[操作できる図解](../../visualizations/tree/index.html#tree_center) / [検証範囲・コマンド](../tree_extensions/README.md) / [一次資料と設計判断](../tree_extensions/references.md) / [木カテゴリ](README.md)

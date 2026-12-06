@@ -7,7 +7,7 @@
 - [3.9 フロー・最適化](../graph_flow/README.md)
 - [3.10 組合せグラフ](../graph_combinatorics/README.md)
 - [3.11 木](../tree/README.md)
-- [14モードの操作できる図解](../../visualizations/graph_a/index.html) / [一次資料・問題例](references.md)
+- [図解](../../visualizations/graph_a/index.html)（14 モードとも分野ごとの新しいページへ移しました。旧ページは移した先の一覧を出します） / [一次資料・問題例](references.md)
 
 ```sh
 python3 verify/run_graph_a.py

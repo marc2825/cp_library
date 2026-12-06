@@ -8,6 +8,8 @@
 
 > フロー・マッチングの 2 件（[lower_bound_flow](../graph_flow/index.html#lower_bound_flow)・[project_selection](../graph_flow/index.html#project_selection)）は、新しい UI の[フロー・マッチングの図解](../graph_flow/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 木の 1 件（[tree_hash](../tree/index.html#tree_hash)）は、新しい UI の[木の図解](../tree/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 頂点は原則10個、辺24本、K-shortestは10個まで。番号は0始まりです。重みと費用は小さな整数を用い、C++の全整数型や最大規模は再現しません。グラフの矢印は向き、辺ラベルは重み/容量、色は選択した経路や処理対象です。
 
 - Radixは現在キーとのXORによるバケット、Dialは循環バケット、DAGはトポロジカル順、Johnsonはpotentialとreweightを表示します。
