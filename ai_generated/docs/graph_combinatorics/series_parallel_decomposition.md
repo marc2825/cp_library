@@ -5,7 +5,7 @@ documentation_of: //graph_combinatorics/series_parallel_decomposition.hpp
 
 # 二端子直並列グラフ分解
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#series_parallel_decomposition) / [実装](../../graph_combinatorics/series_parallel_decomposition.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_combinatorics/index.html#series_parallel_decomposition) / [実装](../../graph_combinatorics/series_parallel_decomposition.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 特殊な分解の対象を有向二端子直並列グラフと定め、series/parallel合成の式木を復元します。
 
@@ -48,4 +48,4 @@ O((n+m)log(n+m+1))時間、O(n+m)領域。成功時、m>=1の式木ノード数�
 
 250小グラフの辺部分集合からseries/parallel式を構成する独立DPと比較。葉の辺ID一意性と端子合成を検査。 [実行できる使用例](../../examples/graph_combinatorics/series_parallel_decomposition.cpp)も文書とコードの一致を検査します。
 
-`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは[図解の説明](../../visualizations/graph_advanced/README.md)に記載しています。
+`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

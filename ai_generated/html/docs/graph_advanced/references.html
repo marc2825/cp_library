@@ -66,7 +66,7 @@
 <p>G-26だけ外部C++ coreを取り込み、その他はアルゴリズムの定義と既存部品に基づく独立実装です。</p>
 <p><code>graph_flow/detail/weighted_blossom.hpp</code> はBoost Graph commit <code>54a94911e68dccf5812b32d018566566700499f3</code>（boost-1.89.0）の <code>maximum_weighted_matching_context</code> を保持し、公開wrapper・brute-force・入力検査ヘルパーを除いてnamespaceを <code>cp::weighted_blossom_detail</code> に隔離しています。上流の著作権表示（Yi Ji / Joris van Rantwijk）と<a href="../../../verification/licenses/Boost-1.0.txt">Boost Software License 1.0本文</a>を保存。<a href="../../../verification/provenance.json">出典台帳</a>に元ファイルhash、固定版、変更点とローカルhashがあります。NDEBUG時の警告対策としてassert専用ループ変数にmaybe_unusedを付け、coreのアルゴリズムは変更していません。</p>
 <p>環境のBoost 1.74の旧matchingは試験でblossomの循環所有によるLSanリークを検出したため採用せず、所有権を整理した固定版へ置き換えました。基本グラフ型はシステムBoost 1.74と組み合わせて検証します。BigIntは既存のBoost.Multiprecision依存を共有します。追加のリンクライブラリは不要です。</p>
-<p>少種類重みのFIFO、消去集合の木幅DP、cographのunion/join文字列、単位容量フロー修復、連結成分の数え上げ、同型の個別化と精緻化、二端子SP縮約は、各ページに証明の要点と計算量を記載しています。図解は独立の教材モデルで、C++の高速coreの実行トレースではありません。</p>
+<p>少種類重みのFIFO、消去集合の木幅DP、cographのunion/join文字列、単位容量フロー修復、連結成分の数え上げ、同型の個別化と精緻化、二端子SP縮約は、各ページに証明の要点と計算量を記載しています。図解は 15 件とも分野ごとの新しいページへ移し、C++ と同じ手順で動くモデルに書き直しました。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/graph_advanced/references.md">docs/graph_advanced/references.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

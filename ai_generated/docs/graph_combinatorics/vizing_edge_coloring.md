@@ -7,7 +7,7 @@ documentation_of: //graph_combinatorics/vizing_edge_coloring.hpp
 
 同じ頂点に接する辺が同色にならないよう、最大次数Δ+1色以内で辺を彩色します。Misra–Griesのfan回転と2色の交互路反転を使います。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#vizing_edge_coloring) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/vizing_edge_coloring.hpp)
+[操作できる図解](../../visualizations/graph_combinatorics/index.html#vizing_edge_coloring) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/vizing_edge_coloring.hpp)
 
 ## usage
 

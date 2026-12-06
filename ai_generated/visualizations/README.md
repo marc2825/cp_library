@@ -42,7 +42,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.16〜3.20 B全31モード](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。
 
-[3.7〜3.11 B：16モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ移しました。
+[3.7〜3.11 B：9モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ移しました。
 
 [すべての解説を開く](index.html)
 
@@ -161,16 +161,19 @@ Dinic・最小カット・二部最大マッチングの 3 件は `graph_flow/mo
 
 Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごとに頂点を列に並べ、二部グラフは左右 2 列に並べます。Dinic は流量の上限 limit を指定でき、残余辺で終点に届く間は最小カットを未確定と表示します。最小カットは常に流し切ります。Project Selection と DynamicUnitFlow は操作列で、条件や辺を足しながら答えの変化を追えます。
 
-## 3.10 グラフ：組合せ構造・数え上げ
+## 3.10 グラフの組合せ構造・数え上げ（23 件）
 
-- [三角形列挙](graph_combinatorics/index.html#triangles) — 次数による向き・マーク・一意な列挙。
-- [クリーク列挙](graph_combinatorics/index.html#cliques) — 全て／極大のみ、P/X/pivot、空集合・打切り。
-- [最大クリーク](graph_combinatorics/index.html#maximum) / [最大独立集合](graph_combinatorics/index.html#independent) — 候補の交差・貪欲彩色の上界・枝刈り・補グラフ。
-- [彩色数](graph_combinatorics/index.html#coloring) — 独立集合による厳密 DP・最小彩色の復元。
-- [行列木定理](graph_combinatorics/index.html#trees) — ラプラシアン・余因子・素数体上の行交換と消去。
-- [API・usage・計算量・問題例](../docs/graph_combinatorics/README.md)。
+[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html) / [API・usage・計算量・問題例](../docs/graph_combinatorics/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 9 番目のページです。
 
-6 モードで頂点数0〜8、辺を最大16本まで編集できます。列挙件数の上限、極大のみ、空集合を含むか、元グラフ／補グラフ、辺重み・素数mod・除く行列の頂点を変更できます。前後のステップ・再生・注目する状態への移動に対応します。DP は改善と確定を表示し、失敗した全ての候補は表示しません。消去後の行は元の頂点と一対一には対応せず、余因子内の行番号を使います。元のラプラシアンも別に表示します。剰余演算の乗算には BigInt を用います。
+- 部分構造の列挙：[三角形の列挙](graph_combinatorics/index.html#triangles)、[長さ 4 の閉路 C4 を数える](graph_combinatorics/index.html#count_four_cycles)、[クリークの列挙](graph_combinatorics/index.html#cliques)、[極大クリークの列挙（Bron–Kerbosch）](graph_combinatorics/index.html#maximal_clique_enumeration)
+- クリーク・独立集合・彩色：[最大クリーク](graph_combinatorics/index.html#maximum)、[最大独立集合](graph_combinatorics/index.html#independent)、[彩色数・最小彩色](graph_combinatorics/index.html#coloring)、[彩色多項式](graph_combinatorics/index.html#chromatic_polynomial)、[辺彩色（Vizing の Δ + 1 色）](graph_combinatorics/index.html#vizing_edge_coloring)
+- 数え上げ：[全域木の数（行列木定理）](graph_combinatorics/index.html#trees)、[有向 Euler 閉路の数（BEST 定理）](graph_combinatorics/index.html#euler_circuit_count)、[ラベル付き連結グラフの数](graph_combinatorics/index.html#connected_graph_count)、[強連結な有向グラフの数](graph_combinatorics/index.html#strongly_connected_graph_count)
+- パス・被覆・木：[辺素・頂点素なパス](graph_combinatorics/index.html#disjoint_paths)、[費用最小の辺素・頂点素なパス](graph_combinatorics/index.html#min_cost_disjoint_paths)、[最小 Steiner 木（Dreyfus–Wagner）](graph_combinatorics/index.html#steiner_tree)、[DAG の最小パス被覆](graph_combinatorics/index.html#dag_minimum_path_cover)、[DAG の最大反鎖（Dilworth）](graph_combinatorics/index.html#dag_maximum_antichain)、[最小辺被覆](graph_combinatorics/index.html#minimum_edge_cover)
+- 同型・構造・次数列：[グラフ同型の簡易判定（1-WL）](graph_combinatorics/index.html#graph_isomorphism_filter)、[グラフの厳密な同型判定](graph_combinatorics/index.html#graph_isomorphism)、[二端子直並列グラフの分解](graph_combinatorics/index.html#series_parallel_decomposition)、[次数列の判定と構成（Erdős–Gallai・Havel–Hakimi）](graph_combinatorics/index.html#degree_sequence)
+
+三角形・クリーク・極大クリーク・最大クリーク・最大独立集合・彩色数・行列木定理の 7 件は `graph_combinatorics/model.js`、残りの 16 件は `graph_combinatorics/variants_model.js` で計算します。辺素・頂点素なパス（Dinic）と、最小パス被覆・最大反鎖・二部グラフの最小辺被覆（Hopcroft–Karp）は、フロー・マッチングのページの `graph_flow/variants_model.js` を使います。どちらも C++ の手順（(次数, 番号) の向き、Bron–Kerbosch の pivot、部分集合 DP、素数 mod の行列式、Dreyfus–Wagner の併合と Dijkstra、Edmonds の花、KACTL の fan と交互路、ポテンシャル付きの最小費用流、1-WL の色の辞書、直並列の縮約のキューなど）をたどるので、同じ入力なら列挙の順・辺番号・色・分解木の節の番号まで C++ と一致します。`graph_combinatorics_variants_model_test.js` は作業中に C++ で出した 138 件の出力と比べ、彩色・閉路・辺部分集合・パスの組・頂点置換・グラフの全列挙とも乱択で比べます。移した 17 件は旧ページ（graph_extensions・graph_advanced・b_7_11）から移したもので、旧ページの URL はこのページへ転送します。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+
+二部グラフ（最小パス被覆・最大反鎖の左右、二部グラフの最小辺被覆）は左右 2 列に、頂点を入口・出口に分けた網（素なパスの 2 件）は頂点ごとの列に、ほかのグラフは円に並べます。行列式を使う 2 件（行列木定理・BEST 定理）は消去の各段の行列を、数え上げの 2 件は漸化式の表を、Steiner 木は terminal の部分集合ごとの dp の表を出します。
 
 ## 3.11 木アルゴリズム
 
@@ -391,6 +394,7 @@ node verify/visualizations/graph_flow_model_test.js
 node verify/visualizations/graph_flow_variants_model_test.js
 node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/graph_combinatorics_model_test.js
+node verify/visualizations/graph_combinatorics_variants_model_test.js
 node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/tree_model_test.js
 node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
@@ -440,7 +444,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 3.9 のモデルは 1,479 バッチ・20,355 スナップショットを全カット列挙・右部分集合 DP と比較します。各フレームの容量制約・流量保存・左右の一意性、残余到達性、上限停止、カット元辺 ID、逆向きの増加路と長い交互路も検証します。移した 15 件は 2,320 回・14,914 手順を全探索の素朴解と比べ、C++ の出力 131 件と一致することも確かめます。
 
-3.10 のモデルは 1,809 バッチ・34,537 スナップショットを全頂点部分集合・色割当の直接探索・全辺部分集合と比較します。枝刈りの上界、極大性、全ての DP 状態、行消去の各操作、多重辺・負の重み・行交換・連結でも0 mod pになるケースも確認します。
+3.10 のモデルは 1,809 バッチ・34,537 スナップショットを全頂点部分集合・色割当の直接探索・全辺部分集合と比較します。枝刈りの上界、極大性、全ての DP 状態、行消去の各操作、多重辺・負の重み・行交換・連結でも0 mod pになるケースも確認します。移した 17 件のうち `variants_model.js` の 16 件は 5,372 回・34,353 手順を全探索の素朴解と比べ、23 件とも C++ の出力 138 件と一致することも確かめます。
 
 3.11のモデルは1720バッチ・34238スナップショットをBFS距離・再帰DFS・全頂点部分集合・独立した閉路走査と比較します。全方位の各メッセージとprefix/suffix、根変更、森・空、負辺と0重み、uint64の境界、スナップショットの独立性を確認します。
 
@@ -504,11 +508,11 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 ## グラフの追加項目 G-01〜G-15
 
-[5モードを操作する](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、st-numbering・単閉路グラフの分解は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Gomory–Hu 木・二部グラフの最小頂点被覆は[フロー・マッチングの図解](graph_flow/index.html)へ移しました。
+[移した先の一覧](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、st-numbering・単閉路グラフの分解は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Gomory–Hu 木・二部グラフの最小頂点被覆は[フロー・マッチングの図解](graph_flow/index.html)へ、最小辺被覆・次数列・DAG の最大反鎖・Vizing の辺彩色・最小費用の素なパスは[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 
 ## グラフの残り G-16・G-20〜G-33
 
-[5モードを操作](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、SPQR Tree・木分解・Cograph の標準形は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Rank-Maximal マッチング・コストスケーリング・DynamicUnitFlow・一般グラフの最大重みマッチングは[フロー・マッチングの図解](graph_flow/index.html)へ移しました。入力を変えて最適化・分解・同型・数え上げの証拠を比較できます。
+[移した先の一覧](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、SPQR Tree・木分解・Cograph の標準形は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Rank-Maximal マッチング・コストスケーリング・DynamicUnitFlow・一般グラフの最大重みマッチングは[フロー・マッチングの図解](graph_flow/index.html)へ、連結グラフ・強連結グラフの数・Euler 閉路の数・厳密な同型判定・二端子直並列グラフの分解は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 
 [P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。[14モードの図解](dp_extensions/index.html)。`make verify-dp-extensions`。
 

@@ -8,6 +8,8 @@
 
 > フロー・マッチングの 4 件（[rank_maximal_matching](../graph_flow/index.html#rank_maximal_matching)・[cost_scaling_b_flow](../graph_flow/index.html#cost_scaling_b_flow)・[dynamic_unit_flow](../graph_flow/index.html#dynamic_unit_flow)・[general_weighted_matching](../graph_flow/index.html#general_weighted_matching)）は、新しい UI の[フロー・マッチングの図解](../graph_flow/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> グラフの組合せ構造・数え上げの 5 件（[connected_graph_count](../graph_combinatorics/index.html#connected_graph_count)・[strongly_connected_graph_count](../graph_combinatorics/index.html#strongly_connected_graph_count)・[euler_circuit_count](../graph_combinatorics/index.html#euler_circuit_count)・[graph_isomorphism](../graph_combinatorics/index.html#graph_isomorphism)・[series_parallel_decomposition](../graph_combinatorics/index.html#series_parallel_decomposition)）は、新しい UI の[グラフの組合せ構造・数え上げの図解](../graph_combinatorics/index.html)へ移しました。このページの図解はすべて移したので、古い URL で開くと移動先へ転送し、モードを指定しないときは移した先の一覧を出します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 全般にn<=8、辺数<=16、整数値−100〜100の教材入力。rankは左右<=5/14辺、Eulerは10辺、b-flowは容量−3〜4/組合せ10万以下、数え上げはn<=12、動的操作は30個以下。空グラフは数え上げのみ表示対象とし、C++の空入力対応とは異なります。
 
 | モード | 教材モデル |

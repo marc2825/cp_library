@@ -7,7 +7,7 @@ documentation_of: //graph_combinatorics/minimum_edge_cover.hpp
 
 全頂点が少なくとも1本の選択辺に接するよう、辺数を最小化します。最大matchingの辺を採用し、残る未対応頂点に任意の接続辺を補います。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#minimum_edge_cover) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/minimum_edge_cover.hpp)
+[操作できる図解](../../visualizations/graph_combinatorics/index.html#minimum_edge_cover) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/minimum_edge_cover.hpp)
 
 ## usage
 

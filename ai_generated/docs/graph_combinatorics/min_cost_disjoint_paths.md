@@ -7,7 +7,7 @@ documentation_of: //graph_combinatorics/min_cost_disjoint_paths.hpp
 
 ちょうどk本のs-t単純パスを選び、総費用を最小化します。既存最小費用流の残余逆辺による経路の組み替えを共有し、得た流れを元辺ID付きパスへ分解します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#min_cost_disjoint_paths) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/min_cost_disjoint_paths.hpp)
+[操作できる図解](../../visualizations/graph_combinatorics/index.html#min_cost_disjoint_paths) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/min_cost_disjoint_paths.hpp)
 
 ## usage
 

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#仕組み">仕組み</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../graph_combinatorics/strongly_connected_graph_count.hpp"><code>graph_combinatorics/strongly_connected_graph_count.hpp</code></a></p><h1 id="強連結有向グラフ数">強連結有向グラフ数</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../graph_advanced/README.html">G残り15項目</a> / <a href="../../../visualizations/graph_advanced/index.html#strongly_connected_graph_count">操作できる図解</a> / <a href="../../../graph_combinatorics/strongly_connected_graph_count.hpp">実装</a> / <a href="../graph_advanced/references.html">一次資料・設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../graph_advanced/README.html">G残り15項目</a> / <a href="../../../visualizations/graph_combinatorics/index.html#strongly_connected_graph_count">操作できる図解</a> / <a href="../../../graph_combinatorics/strongly_connected_graph_count.hpp">実装</a> / <a href="../graph_advanced/references.html">一次資料・設計判断</a></p>
 <p>ループのないラベル付き単純有向グラフのうち、強連結なものを数えます。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -43,7 +43,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>相互到達可能なラベル付きネットワークの数、ランダム有向グラフの強連結確率。</p>
 <p>有向n&lt;=4の全グラフ、n=5の565080、合成数法12とBigIntの一致を検査。 <a href="../../../examples/graph_combinatorics/strongly_connected_graph_count.cpp">実行できる使用例</a>も文書とコードの一致を検査します。</p>
-<p><code>make verify-graph-advanced</code> / <code>python3 verify/run_graph_advanced.py --sanitize</code> / <code>python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced</code>。<a href="../../../verify/graph_advanced/">検証コード</a>と<a href="../graph_advanced/README.html#%E6%A4%9C%E8%A8%BC">検証範囲</a>を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは<a href="../../visualizations/graph_advanced/README.html">図解の説明</a>に記載しています。</p>
+<p><code>make verify-graph-advanced</code> / <code>python3 verify/run_graph_advanced.py --sanitize</code> / <code>python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced</code>。<a href="../../../verify/graph_advanced/">検証コード</a>と<a href="../graph_advanced/README.html#%E6%A4%9C%E8%A8%BC">検証範囲</a>を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/graph_combinatorics/strongly_connected_graph_count.md">docs/graph_combinatorics/strongly_connected_graph_count.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

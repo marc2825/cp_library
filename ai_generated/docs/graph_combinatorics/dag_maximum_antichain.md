@@ -7,7 +7,7 @@ documentation_of: //graph_combinatorics/dag_maximum_antichain.hpp
 
 到達可能性を順序関係とするDAGで、互いに到達しない頂点の最大集合を返します。厳密な推移閉包に二部matchingを適用し、Dilworthの定理から最小鎖分割も復元します。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#dag_maximum_antichain) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/dag_maximum_antichain.hpp)
+[操作できる図解](../../visualizations/graph_combinatorics/index.html#dag_maximum_antichain) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/dag_maximum_antichain.hpp)
 
 ## usage
 

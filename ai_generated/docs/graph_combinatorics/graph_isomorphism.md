@@ -5,7 +5,7 @@ documentation_of: //graph_combinatorics/graph_isomorphism.hpp
 
 # 一般グラフの厳密同型判定
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#graph_isomorphism) / [実装](../../graph_combinatorics/graph_isomorphism.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_combinatorics/index.html#graph_isomorphism) / [実装](../../graph_combinatorics/graph_isomorphism.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 未確定を返す1-WL filterを補い、一般グラフの同型を厳密に判定して対応を復元します。
 
@@ -49,4 +49,4 @@ int main() {
 
 350例の全頂点置換と比較。有向、ループ、多重辺、置換同型、色の不一致を含む。 [実行できる使用例](../../examples/graph_combinatorics/graph_isomorphism.cpp)も文書とコードの一致を検査します。
 
-`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは[図解の説明](../../visualizations/graph_advanced/README.md)に記載しています。
+`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

@@ -62,6 +62,11 @@
       graph_advanced: ["rank_maximal_matching", "cost_scaling_b_flow", "dynamic_unit_flow", "general_weighted_matching"],
       b_7_11: ["push_relabel", "stoer_wagner", "dulmage_mendelsohn", "bipartite_edge_coloring", "maximum_weight_bipartite_matching", "min_cost_b_flow", "min_cost_circulation"],
     },
+    graph_combinatorics: {
+      graph_extensions: ["minimum_edge_cover", "degree_sequence", "dag_maximum_antichain", "vizing_edge_coloring", "min_cost_disjoint_paths"],
+      graph_advanced: ["connected_graph_count", "strongly_connected_graph_count", "euler_circuit_count", "graph_isomorphism", "series_parallel_decomposition"],
+      b_7_11: ["chromatic_polynomial", "count_four_cycles", "maximal_clique_enumeration", "steiner_tree", "dag_minimum_path_cover", "disjoint_paths", "graph_isomorphism_filter"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -73,7 +78,8 @@
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
-    graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング"};
+    graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
+    graph_combinatorics: "グラフの組合せ構造・数え上げ"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;
