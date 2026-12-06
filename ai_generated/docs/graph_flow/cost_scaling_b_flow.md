@@ -5,7 +5,7 @@ documentation_of: //graph_flow/cost_scaling_b_flow.hpp
 
 # Cost Scaling Min-Cost b-Flow
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#cost_scaling_b_flow) / [実装](../../graph_flow/cost_scaling_b_flow.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_flow/index.html#cost_scaling_b_flow) / [実装](../../graph_flow/cost_scaling_b_flow.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 上下限・負費用・頂点の供給需要を含む最小費用流を、整数epsilon cost scalingで解きます。既存SSPと別の方式です。
 
@@ -49,4 +49,4 @@ O(n²m log(nC+2))時間、O(n+m)領域。Cは最大絶対費用。実行可能�
 
 n≤5・m≤7 の1,000例（7例に1例は balance の総和≠0）を全ての流量割当の列挙と比較し、最小費用・上下限・保存則・被約費用の符号・解き直しの一致を確かめます。n=30・m=250・容量約10^12・balance 0 の40例では MinCostBFlow と費用を比較し、両方の証明（上下限・保存則・被約費用）を確かめます。20万頂点の鎖も確認します。 [実行できる使用例](../../examples/graph_flow/cost_scaling_b_flow.cpp)も文書とコードの一致を検査します。
 
-`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは[図解の説明](../../visualizations/graph_advanced/README.md)に記載しています。
+`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

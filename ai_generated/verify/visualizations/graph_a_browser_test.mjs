@@ -49,9 +49,10 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='eulerian_trail')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  await evaluate("document.getElementById('mode').value='project_selection';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Project Selection Problem'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({costs:[[0,-7],[0,2]],implications:[[0,1]]})");await click('run');
-  assert.equal(await evaluate("document.getElementById('result').textContent"),JSON.stringify({cost:-5,selected:[true,true]}));
+  // 選択肢の切り替え：残っている最後のモードへ切り替え、入力の誤りと例の読み直しを確かめる（図解を新しいページへ移しても変えずに済むよう、モード名を書かない）
+  const other=algorithms[algorithms.length-1];
+  await evaluate(`document.getElementById('mode').value=${JSON.stringify(other.mode)};document.getElementById('mode').dispatchEvent(new Event('change'))`);await wait(`document.getElementById('mode').value===${JSON.stringify(other.mode)}&&document.getElementById('title').textContent===${JSON.stringify(other.title)}`);
+  await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');await check("document.getElementById('input-error').textContent===''");
   await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/graph_a/index.html')).href+'?case=kept'});
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
   assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),[...new Set(algorithms.map(e=>e.mode))]);

@@ -48,4 +48,4 @@ int main() {
 
 5頂点以下の全単純グラフと250多重グラフ。各Rの二点除去連結性、S/P形状、仮想辺対、実辺一意性、分解木と実辺集合の分離を検査。 [実行できる使用例](../../examples/graph_connectivity/spqr_tree.cpp)も文書とコードの一致を検査します。
 
-`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは[図解の説明](../../visualizations/graph_advanced/README.md)に記載しています。
+`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

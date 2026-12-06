@@ -5,7 +5,7 @@ documentation_of: //graph_flow/general_weighted_matching.hpp
 
 # 一般グラフ最大重みMatching
 
-[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_advanced/index.html#general_weighted_matching) / [実装](../../graph_flow/general_weighted_matching.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
+[カテゴリ索引](README.md) / [G残り15項目](../graph_advanced/README.md) / [操作できる図解](../../visualizations/graph_flow/index.html#general_weighted_matching) / [実装](../../graph_flow/general_weighted_matching.hpp) / [一次資料・設計判断](../graph_advanced/references.md)
 
 一般無向グラフの重み付きBlossomで、辺重み総和を最大化するmatchingを返します。
 
@@ -48,4 +48,4 @@ O(n³+m log(m+1))時間、O(n+m)領域。辺集約のmapを含む。
 
 2,500例をbitmask DPと比較。奇閉路・多重辺・負/0費用・64bit極値と復元を検査。LSanも有効にして所有権を確認。 [実行できる使用例](../../examples/graph_flow/general_weighted_matching.cpp)も文書とコードの一致を検査します。
 
-`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは[図解の説明](../../visualizations/graph_advanced/README.md)に記載しています。
+`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

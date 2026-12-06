@@ -6,6 +6,8 @@
 
 > グラフの連結性・分解の 2 件（[st_numbering](../graph_connectivity/index.html#st_numbering)・[unicyclic_decomposition](../graph_connectivity/index.html#unicyclic_decomposition)）は、新しい UI の[グラフの連結性・分解の図解](../graph_connectivity/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> フロー・マッチングの 2 件（[gomory_hu_tree](../graph_flow/index.html#gomory_hu_tree)・[bipartite_vertex_cover](../graph_flow/index.html#bipartite_vertex_cover)）は、新しい UI の[フロー・マッチングの図解](../graph_flow/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 図解は小規模整数入力の説明用モデルです。通常n=1..10、18辺以下、費用−100..100。二部は各側0..6、次数列とXORは空列も許可。XORの値は0..65535。区間辺のopsは`[l,r,a,b,cost]`という区間→区間形式で、長さ1の区間が点を表します。最小費用素パスは12辺・k≤3で辺素/内部頂点素を両方計算します。C++の入力範囲は各APIの説明に従います。
 
 | モード | 表示する手順・C++との違い |

@@ -47,4 +47,4 @@ cographの同型判定、系列並列な結合操作で作られたグラフの�
 
 5頂点以下全グラフで誘導P4の列挙と認識を比較し、頂点置換後のcode一致と色を検査。 [実行できる使用例](../../examples/graph_connectivity/cograph_canonical_form.cpp)も文書とコードの一致を検査します。
 
-`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは[図解の説明](../../visualizations/graph_advanced/README.md)に記載しています。
+`make verify-graph-advanced` / `python3 verify/run_graph_advanced.py --sanitize` / `python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced`。[検証コード](../../verify/graph_advanced/)と[検証範囲](../graph_advanced/README.md#検証)を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

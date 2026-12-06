@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#仕組み">仕組み</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../graph_flow/cost_scaling_b_flow.hpp"><code>graph_flow/cost_scaling_b_flow.hpp</code></a></p><h1 id="cost-scaling-min-cost-b-flow">Cost Scaling Min-Cost b-Flow</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../graph_advanced/README.html">G残り15項目</a> / <a href="../../../visualizations/graph_advanced/index.html#cost_scaling_b_flow">操作できる図解</a> / <a href="../../../graph_flow/cost_scaling_b_flow.hpp">実装</a> / <a href="../graph_advanced/references.html">一次資料・設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../graph_advanced/README.html">G残り15項目</a> / <a href="../../../visualizations/graph_flow/index.html#cost_scaling_b_flow">操作できる図解</a> / <a href="../../../graph_flow/cost_scaling_b_flow.hpp">実装</a> / <a href="../graph_advanced/references.html">一次資料・設計判断</a></p>
 <p>上下限・負費用・頂点の供給需要を含む最小費用流を、整数epsilon cost scalingで解きます。既存SSPと別の方式です。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -45,7 +45,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>容量が大きく、負費用循環も含む輸送・割当。 <a href="https://judge.yosupo.jp/problem/min_cost_b_flow">Minimum Cost b-flow</a> の形式に接続できます。</p>
 <p>n≤5・m≤7 の1,000例（7例に1例は balance の総和≠0）を全ての流量割当の列挙と比較し、最小費用・上下限・保存則・被約費用の符号・解き直しの一致を確かめます。n=30・m=250・容量約10^12・balance 0 の40例では MinCostBFlow と費用を比較し、両方の証明（上下限・保存則・被約費用）を確かめます。20万頂点の鎖も確認します。 <a href="../../../examples/graph_flow/cost_scaling_b_flow.cpp">実行できる使用例</a>も文書とコードの一致を検査します。</p>
-<p><code>make verify-graph-advanced</code> / <code>python3 verify/run_graph_advanced.py --sanitize</code> / <code>python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced</code>。<a href="../../../verify/graph_advanced/">検証コード</a>と<a href="../graph_advanced/README.html#%E6%A4%9C%E8%A8%BC">検証範囲</a>を参照。オンライン提出ACは未確認です。図解の教材モデルとC++の違いは<a href="../../visualizations/graph_advanced/README.html">図解の説明</a>に記載しています。</p>
+<p><code>make verify-graph-advanced</code> / <code>python3 verify/run_graph_advanced.py --sanitize</code> / <code>python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_advanced</code>。<a href="../../../verify/graph_advanced/">検証コード</a>と<a href="../graph_advanced/README.html#%E6%A4%9C%E8%A8%BC">検証範囲</a>を参照。オンライン提出ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/graph_flow/cost_scaling_b_flow.md">docs/graph_flow/cost_scaling_b_flow.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

@@ -6,6 +6,8 @@
 
 > グラフの連結性・分解の 7 件（[dominator_tree](../graph_connectivity/index.html#dominator_tree)・[three_edge_connected_components](../graph_connectivity/index.html#three_edge_connected_components)・[cactus_decomposition](../graph_connectivity/index.html#cactus_decomposition)・[chordal_graph](../graph_connectivity/index.html#chordal_graph)・[tree_decomposition_width_2](../graph_connectivity/index.html#tree_decomposition_width_2)・[incremental_scc](../graph_connectivity/index.html#incremental_scc)・[dag_reachability](../graph_connectivity/index.html#dag_reachability)）は、新しい UI の[グラフの連結性・分解の図解](../graph_connectivity/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> フロー・マッチングの 7 件（[push_relabel](../graph_flow/index.html#push_relabel)・[stoer_wagner](../graph_flow/index.html#stoer_wagner)・[dulmage_mendelsohn](../graph_flow/index.html#dulmage_mendelsohn)・[bipartite_edge_coloring](../graph_flow/index.html#bipartite_edge_coloring)・[maximum_weight_bipartite_matching](../graph_flow/index.html#maximum_weight_bipartite_matching)・[min_cost_b_flow](../graph_flow/index.html#min_cost_b_flow)・[min_cost_circulation](../graph_flow/index.html#min_cost_circulation)）は、新しい UI の[フロー・マッチングの図解](../graph_flow/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 グラフは原則7頂点・12辺以下、整数の重み−20〜20。二部版は左右各6頂点以下、b-flow/循環流は6頂点・8辺以下、流量範囲−2〜3、費用−10〜10。森の操作列は40操作以下、素パスのモデルは単純パス候補20個以下に制限します。C++の64/128bit精度・大入力性能はこの図からは検証できません。C++の比較テストは別に実施します。
 
 ## 図に表示する状態と簡略化

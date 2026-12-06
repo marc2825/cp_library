@@ -51,10 +51,13 @@ V は頂点数、E は登録した元辺数です。マッチングでは V=L+R 
 python3 verify/run_graph_flow.py
 python3 verify/run_graph_flow.py --sanitize
 node verify/visualizations/graph_flow_model_test.js
+node verify/visualizations/graph_flow_variants_model_test.js
 node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromium
 ```
 
 graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単独 include（debug/release）、逆順 include、他カテゴリとの混在、複数翻訳単位、3 使用例、3 ジャッジ形式・192 ケースを確認します。C++ は 738 容量割当と 689 二部グラフの全探索、700 組のランダムケースを独立した全カット列挙・部分集合 DP と比較します。流量保存則、残余到達性、各辺の上限、上限停止／再開、リセット、容量型の極値も検証します。20 万頂点のフロー経路と 20 万左頂点の長い交互路を含みます。**オンライン AC 済みという意味ではありません。**
+
+図解は [フロー・マッチング](../../visualizations/graph_flow/index.html) の 1 ページに 18 件をまとめています。図解のモデルは作業中に C++ で出した値（131 件。作業中は 18 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（2,320 回・14,914 手順と、カット・マッチング・流れ・選び方の全探索）と比較し、ブラウザでは 18 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。**オンライン提出・AC を実施したという意味ではありません。**
 
 [参考資料・設計判断](references.md) / [図解一覧](../../visualizations/index.html)
 
@@ -62,8 +65,8 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
-| 下限制約付きフロー | [hpp](../../graph_flow/lower_bound_flow.hpp) | [説明](lower_bound_flow.md) | [操作](../../visualizations/graph_a/index.html#lower_bound_flow) |
-| Project Selection Problem | [hpp](../../graph_flow/project_selection.hpp) | [説明](project_selection.md) | [操作](../../visualizations/graph_a/index.html#project_selection) |
+| 下限制約付きフロー | [hpp](../../graph_flow/lower_bound_flow.hpp) | [説明](lower_bound_flow.md) | [操作](../../visualizations/graph_flow/index.html#lower_bound_flow) |
+| Project Selection Problem | [hpp](../../graph_flow/project_selection.hpp) | [説明](project_selection.md) | [操作](../../visualizations/graph_flow/index.html#project_selection) |
 
 今回の追加/共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
@@ -73,13 +76,13 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [min_cost_b_flow.hpp](../../graph_flow/min_cost_b_flow.hpp) | [Min-Cost b-Flow](min_cost_b_flow.md) | [図解](../../visualizations/b_7_11/index.html#min_cost_b_flow) |
-| [stoer_wagner.hpp](../../graph_flow/stoer_wagner.hpp) | [一般グラフの最小カット（Stoer–Wagner）](stoer_wagner.md) | [図解](../../visualizations/b_7_11/index.html#stoer_wagner) |
-| [push_relabel.hpp](../../graph_flow/push_relabel.hpp) | [Push-Relabel](push_relabel.md) | [図解](../../visualizations/b_7_11/index.html#push_relabel) |
-| [min_cost_circulation.hpp](../../graph_flow/min_cost_circulation.hpp) | [最小費用循環流](min_cost_circulation.md) | [図解](../../visualizations/b_7_11/index.html#min_cost_circulation) |
-| [dulmage_mendelsohn.hpp](../../graph_flow/dulmage_mendelsohn.hpp) | [DM分解](dulmage_mendelsohn.md) | [図解](../../visualizations/b_7_11/index.html#dulmage_mendelsohn) |
-| [bipartite_edge_coloring.hpp](../../graph_flow/bipartite_edge_coloring.hpp) | [二部グラフ辺彩色](bipartite_edge_coloring.md) | [図解](../../visualizations/b_7_11/index.html#bipartite_edge_coloring) |
-| [maximum_weight_bipartite_matching.hpp](../../graph_flow/maximum_weight_bipartite_matching.hpp) | [最大重み二部マッチング](maximum_weight_bipartite_matching.md) | [図解](../../visualizations/b_7_11/index.html#maximum_weight_bipartite_matching) |
+| [min_cost_b_flow.hpp](../../graph_flow/min_cost_b_flow.hpp) | [Min-Cost b-Flow](min_cost_b_flow.md) | [図解](../../visualizations/graph_flow/index.html#min_cost_b_flow) |
+| [stoer_wagner.hpp](../../graph_flow/stoer_wagner.hpp) | [一般グラフの最小カット（Stoer–Wagner）](stoer_wagner.md) | [図解](../../visualizations/graph_flow/index.html#stoer_wagner) |
+| [push_relabel.hpp](../../graph_flow/push_relabel.hpp) | [Push-Relabel](push_relabel.md) | [図解](../../visualizations/graph_flow/index.html#push_relabel) |
+| [min_cost_circulation.hpp](../../graph_flow/min_cost_circulation.hpp) | [最小費用循環流](min_cost_circulation.md) | [図解](../../visualizations/graph_flow/index.html#min_cost_circulation) |
+| [dulmage_mendelsohn.hpp](../../graph_flow/dulmage_mendelsohn.hpp) | [DM分解](dulmage_mendelsohn.md) | [図解](../../visualizations/graph_flow/index.html#dulmage_mendelsohn) |
+| [bipartite_edge_coloring.hpp](../../graph_flow/bipartite_edge_coloring.hpp) | [二部グラフ辺彩色](bipartite_edge_coloring.md) | [図解](../../visualizations/graph_flow/index.html#bipartite_edge_coloring) |
+| [maximum_weight_bipartite_matching.hpp](../../graph_flow/maximum_weight_bipartite_matching.hpp) | [最大重み二部マッチング](maximum_weight_bipartite_matching.md) | [図解](../../visualizations/graph_flow/index.html#maximum_weight_bipartite_matching) |
 
 ## G-01〜G-15の追加
 
@@ -87,8 +90,8 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [bipartite_vertex_cover.hpp](../../graph_flow/bipartite_vertex_cover.hpp) | [二部最小頂点被覆・最大独立集合](bipartite_vertex_cover.md) | [操作](../../visualizations/graph_extensions/index.html#bipartite_vertex_cover) |
-| [gomory_hu_tree.hpp](../../graph_flow/gomory_hu_tree.hpp) | [Gomory–Hu Tree](gomory_hu_tree.md) | [操作](../../visualizations/graph_extensions/index.html#gomory_hu_tree) |
+| [bipartite_vertex_cover.hpp](../../graph_flow/bipartite_vertex_cover.hpp) | [二部最小頂点被覆・最大独立集合](bipartite_vertex_cover.md) | [操作](../../visualizations/graph_flow/index.html#bipartite_vertex_cover) |
+| [gomory_hu_tree.hpp](../../graph_flow/gomory_hu_tree.hpp) | [Gomory–Hu Tree](gomory_hu_tree.md) | [操作](../../visualizations/graph_flow/index.html#gomory_hu_tree) |
 
 ## G-16・G-20〜G-33の追加
 
@@ -96,7 +99,7 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [cost_scaling_b_flow.hpp](../../graph_flow/cost_scaling_b_flow.hpp) | [Cost Scaling Min-Cost b-Flow](cost_scaling_b_flow.md) | [操作](../../visualizations/graph_advanced/index.html#cost_scaling_b_flow) |
-| [general_weighted_matching.hpp](../../graph_flow/general_weighted_matching.hpp) | [一般グラフ最大重みMatching](general_weighted_matching.md) | [操作](../../visualizations/graph_advanced/index.html#general_weighted_matching) |
-| [rank_maximal_matching.hpp](../../graph_flow/rank_maximal_matching.hpp) | [Rank-Maximal Matching](rank_maximal_matching.md) | [操作](../../visualizations/graph_advanced/index.html#rank_maximal_matching) |
-| [dynamic_unit_flow.hpp](../../graph_flow/dynamic_unit_flow.hpp) | [動的単位容量Max Flow](dynamic_unit_flow.md) | [操作](../../visualizations/graph_advanced/index.html#dynamic_unit_flow) |
+| [cost_scaling_b_flow.hpp](../../graph_flow/cost_scaling_b_flow.hpp) | [Cost Scaling Min-Cost b-Flow](cost_scaling_b_flow.md) | [操作](../../visualizations/graph_flow/index.html#cost_scaling_b_flow) |
+| [general_weighted_matching.hpp](../../graph_flow/general_weighted_matching.hpp) | [一般グラフ最大重みMatching](general_weighted_matching.md) | [操作](../../visualizations/graph_flow/index.html#general_weighted_matching) |
+| [rank_maximal_matching.hpp](../../graph_flow/rank_maximal_matching.hpp) | [Rank-Maximal Matching](rank_maximal_matching.md) | [操作](../../visualizations/graph_flow/index.html#rank_maximal_matching) |
+| [dynamic_unit_flow.hpp](../../graph_flow/dynamic_unit_flow.hpp) | [動的単位容量Max Flow](dynamic_unit_flow.md) | [操作](../../visualizations/graph_flow/index.html#dynamic_unit_flow) |

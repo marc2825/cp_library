@@ -5,7 +5,7 @@ documentation_of: //graph_flow/bipartite_edge_coloring.hpp
 
 # 二部グラフ辺彩色
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#bipartite_edge_coloring) / [実装](../../graph_flow/bipartite_edge_coloring.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_flow/index.html#bipartite_edge_coloring) / [実装](../../graph_flow/bipartite_edge_coloring.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 最大次数Δ色で、端点を共有する辺が異なる色になるよう塗ります。追加辺の両端の空き色を、2色の交互路で揃えます。
 
@@ -48,4 +48,4 @@ int main() {
 
 検証では、左右4頂点以下・辺9本以下（多重辺あり）の1,200例で、色数が最大次数 Δ に一致し、全ての色が [0,Δ) にあり、端点を共有する辺が異なる色であることを確かめます。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/flow_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/flow_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

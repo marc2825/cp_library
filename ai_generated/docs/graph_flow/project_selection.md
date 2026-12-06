@@ -38,4 +38,4 @@ int main() {
 
 [一次資料・対象ごとの問題例](../graph_a/references.md)。`python3 verify/run_graph_a.py` / `--sanitize`。検証では、頂点1〜7の700例で、単項費用・submodular な二変数費用10個・含意3個・強制（矛盾を含む）を全 2^n 通りの割当と比較し、最小費用と、返す `selected` の費用・制約の充足を確かめます。非 submodular の`invalid_argument`、矛盾する強制の nullopt、`LLONG_MIN` 費用、n=0、20万頂点の含意の鎖も確認します。[検証範囲](../graph_a/README.md)。オンラインACは未確認です。
 
-[操作できる図解](../../visualizations/graph_a/index.html#project_selection) / [図の範囲](../../visualizations/graph_a/README.md) / [動く例](../../examples/graph_flow/project_selection.cpp) / [カテゴリ索引](README.md)
+[操作できる図解](../../visualizations/graph_flow/index.html#project_selection) / [図の範囲](../../visualizations/graph_a/README.md) / [動く例](../../examples/graph_flow/project_selection.cpp) / [カテゴリ索引](README.md)

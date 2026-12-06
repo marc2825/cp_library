@@ -6,6 +6,8 @@
 
 > グラフの連結性・分解の 3 件（[spqr_tree](../graph_connectivity/index.html#spqr_tree)・[tree_decomposition](../graph_connectivity/index.html#tree_decomposition)・[cograph_canonical_form](../graph_connectivity/index.html#cograph_canonical_form)）は、新しい UI の[グラフの連結性・分解の図解](../graph_connectivity/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> フロー・マッチングの 4 件（[rank_maximal_matching](../graph_flow/index.html#rank_maximal_matching)・[cost_scaling_b_flow](../graph_flow/index.html#cost_scaling_b_flow)・[dynamic_unit_flow](../graph_flow/index.html#dynamic_unit_flow)・[general_weighted_matching](../graph_flow/index.html#general_weighted_matching)）は、新しい UI の[フロー・マッチングの図解](../graph_flow/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 全般にn<=8、辺数<=16、整数値−100〜100の教材入力。rankは左右<=5/14辺、Eulerは10辺、b-flowは容量−3〜4/組合せ10万以下、数え上げはn<=12、動的操作は30個以下。空グラフは数え上げのみ表示対象とし、C++の空入力対応とは異なります。
 
 | モード | 教材モデル |
