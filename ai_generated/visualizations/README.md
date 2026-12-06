@@ -42,7 +42,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.16〜3.20 B全31モード](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。
 
-[3.7〜3.11 B：23モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。
+[3.7〜3.11 B：16モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ移しました。
 
 [すべての解説を開く](index.html)
 
@@ -148,14 +148,18 @@ BFS〜経路復元の 11 件は `graph_basic/model.js`、残りの 25 件は `gr
 
 SCC は逆グラフでの 2 回目の探索まで追え、縮約では重複辺をまとめるか残すかを選べます。Lowlink／橋／関節点では辺 ID または頂点を仮に削除して成分数の増減を確認できます。そのとき ord/low は元のグラフの値、色分けと成分一覧は削除後です。二部グラフの衝突辺は説明用で、奇閉路全体の復元ではありません。
 
-## 3.9 グラフ：フロー・マッチング・最適化
+## 3.9 フロー・マッチング（18 件）
 
-- [Dinic 最大流](graph_flow/index.html#dinic) — 残余容量・BFS の層・current arc・増加路と逆辺。
-- [最小カット復元](graph_flow/index.html#cut) — 最大流後の到達範囲・頂点側・元辺 ID・容量の一致。
-- [二部最大マッチング](graph_flow/index.html#matching) — Hopcroft–Karp、左右の相手、最短の交互路と組み替え。
-- [API・usage・計算量・問題例](../docs/graph_flow/README.md)。
+[フロー・マッチングの図解](graph_flow/index.html) / [API・usage・計算量・問題例](../docs/graph_flow/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 8 番目のページです。
 
-頂点数・左右の大きさ・有向辺・容量・始点／終点を編集し、入力から履歴を再生成します。前後のステップ・再生・次の増加路／交互路への移動、逆辺表示の切替に対応します。Dinic は流量上限を指定でき、残余辺で終点に届く間は最小カットを未確定と表示します。最小カットモードは常に流し切ります。マッチングの経路の橙／青は、反転前の追加／削除を表します。全てのスナップショットで流量保存とマッチングの妥当性を確認します。
+- 最大流：[Dinic 最大流](graph_flow/index.html#dinic)、[Push-Relabel（FIFO）](graph_flow/index.html#push_relabel)、[辺を足し・消せる単位容量の最大流](graph_flow/index.html#dynamic_unit_flow)
+- カット：[最小カットの復元](graph_flow/index.html#cut)、[全域最小カット（Stoer–Wagner）](graph_flow/index.html#stoer_wagner)、[Gomory–Hu 木](graph_flow/index.html#gomory_hu_tree)、[Project Selection（燃やす埋める）](graph_flow/index.html#project_selection)
+- マッチング・被覆：[二部最大マッチング（Hopcroft–Karp）](graph_flow/index.html#matching)、[最小頂点被覆・最大独立集合](graph_flow/index.html#bipartite_vertex_cover)、[Dulmage–Mendelsohn 分解](graph_flow/index.html#dulmage_mendelsohn)、[二部グラフの辺彩色](graph_flow/index.html#bipartite_edge_coloring)、[最大重み二部マッチング](graph_flow/index.html#maximum_weight_bipartite_matching)、[Rank-Maximal マッチング](graph_flow/index.html#rank_maximal_matching)、[一般グラフの最大重みマッチング（重み付き Blossom）](graph_flow/index.html#general_weighted_matching)
+- 費用・下限つきの流れ：[最小費用 b-フロー（逐次最短路）](graph_flow/index.html#min_cost_b_flow)、[最小費用循環流](graph_flow/index.html#min_cost_circulation)、[最小費用 b-フロー（コストスケーリング）](graph_flow/index.html#cost_scaling_b_flow)、[下限つきの流れ](graph_flow/index.html#lower_bound_flow)
+
+Dinic・最小カット・二部最大マッチングの 3 件は `graph_flow/model.js`、残りの 15 件は `graph_flow/variants_model.js` で計算します。どちらも C++ の手順（Dinic の層と current arc、FIFO の push・relabel、Gusfield 法の親の付け替え、Hopcroft–Karp の最短交互路、ハンガリアン法のポテンシャル、Boost の重み付き Blossom の双対の更新、ε を半分ずつ下げるコストスケーリングなど）をたどるので、同じ入力なら流量・辺番号・ポテンシャル・組の並びまで C++ と一致します。`graph_flow_variants_model_test.js` は作業中に C++ で出した 131 件の出力と比べ、カット・マッチング・流れ・選び方の全探索とも乱択で比べます。最小費用の 3 件は被約費用の相補性も確かめます。15 件はすべて旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11）から移したもので、旧ページの URL はこのページへ転送します。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+
+Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごとに頂点を列に並べ、二部グラフは左右 2 列に並べます。Dinic は流量の上限 limit を指定でき、残余辺で終点に届く間は最小カットを未確定と表示します。最小カットは常に流し切ります。Project Selection と DynamicUnitFlow は操作列で、条件や辺を足しながら答えの変化を追えます。
 
 ## 3.10 グラフ：組合せ構造・数え上げ
 
@@ -384,6 +388,7 @@ node verify/visualizations/graph_connectivity_model_test.js
 node verify/visualizations/graph_connectivity_variants_model_test.js
 node verify/visualizations/graph_connectivity_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/graph_flow_model_test.js
+node verify/visualizations/graph_flow_variants_model_test.js
 node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/graph_combinatorics_model_test.js
 node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/to/chromium
@@ -433,7 +438,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 3.8 のモデルは 1,559 ケース・37,101 スナップショットを相互到達性・辺／頂点削除・全彩色の素朴解と比較します。縮約辺の重複と元辺対応、根の特例、仮削除後の成分数も確認します。移した 15 件は 2,530 回・22,350 手順を全探索の素朴解と比べ、C++ の出力 141 件と一致することも確かめます。
 
-3.9 のモデルは 1,479 バッチ・20,355 スナップショットを全カット列挙・右部分集合 DP と比較します。各フレームの容量制約・流量保存・左右の一意性、残余到達性、上限停止、カット元辺 ID、逆向きの増加路と長い交互路も検証します。
+3.9 のモデルは 1,479 バッチ・20,355 スナップショットを全カット列挙・右部分集合 DP と比較します。各フレームの容量制約・流量保存・左右の一意性、残余到達性、上限停止、カット元辺 ID、逆向きの増加路と長い交互路も検証します。移した 15 件は 2,320 回・14,914 手順を全探索の素朴解と比べ、C++ の出力 131 件と一致することも確かめます。
 
 3.10 のモデルは 1,809 バッチ・34,537 スナップショットを全頂点部分集合・色割当の直接探索・全辺部分集合と比較します。枝刈りの上界、極大性、全ての DP 状態、行消去の各操作、多重辺・負の重み・行交換・連結でも0 mod pになるケースも確認します。
 
@@ -473,7 +478,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.7〜3.11 A項目の補完
 
-[3モードを操作](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、Block-Cut Tree・2-SAT・Euler 路は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
+[1モードを操作](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、Block-Cut Tree・2-SAT・Euler 路は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、下限つきの流れ・Project Selection は[フロー・マッチングの図解](graph_flow/index.html)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
 
 ## 3.12〜3.15 A項目の補完
 
@@ -499,11 +504,11 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 ## グラフの追加項目 G-01〜G-15
 
-[7モードを操作する](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、st-numbering・単閉路グラフの分解は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。
+[5モードを操作する](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、st-numbering・単閉路グラフの分解は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Gomory–Hu 木・二部グラフの最小頂点被覆は[フロー・マッチングの図解](graph_flow/index.html)へ移しました。
 
 ## グラフの残り G-16・G-20〜G-33
 
-[9モードを操作](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、SPQR Tree・木分解・Cograph の標準形は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。入力を変えて最適化・分解・同型・数え上げの証拠を比較できます。
+[5モードを操作](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、SPQR Tree・木分解・Cograph の標準形は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Rank-Maximal マッチング・コストスケーリング・DynamicUnitFlow・一般グラフの最大重みマッチングは[フロー・マッチングの図解](graph_flow/index.html)へ移しました。入力を変えて最適化・分解・同型・数え上げの証拠を比較できます。
 
 [P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。[14モードの図解](dp_extensions/index.html)。`make verify-dp-extensions`。
 

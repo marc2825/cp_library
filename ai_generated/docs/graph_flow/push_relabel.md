@@ -5,7 +5,7 @@ documentation_of: //graph_flow/push_relabel.hpp
 
 # Push-Relabel
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#push_relabel) / [実装](../../graph_flow/push_relabel.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_flow/index.html#push_relabel) / [実装](../../graph_flow/push_relabel.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 FIFOのactive頂点を処理し、超過流と高さを使って最大流を求めます。各論理辺の流量と最小cutも返します。
 
@@ -46,4 +46,4 @@ int main() {
 
 検証では、頂点2〜9・辺34本以下・容量0〜8 の800例で値を Dinic と比較し、流量の範囲・保存則・`source_side` のカット容量が値に等しいことを確かめます。`unsigned long long` の最大容量の平行辺も確認します。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/flow_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/flow_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

@@ -2,7 +2,7 @@
 
 図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は [issue #20](https://github.com/marc2825/cp_library/issues/20) にあります。
 
-共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）・[オフラインクエリ・二次元データ構造](offline_query/index.html)（19 件）・[グラフの探索・最短路・全域木](graph_basic/index.html)（36 件）・[グラフの連結性・分解](graph_connectivity/index.html)（22 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
+共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）・[オフラインクエリ・二次元データ構造](offline_query/index.html)（19 件）・[グラフの探索・最短路・全域木](graph_basic/index.html)（36 件）・[グラフの連結性・分解](graph_connectivity/index.html)（22 件）・[フロー・マッチング](graph_flow/index.html)（18 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
 
 ## 見本
 
@@ -61,6 +61,7 @@
 | 区間の横棒の色を付けない（`F.bars` の plain） | 線分木の節点のように並べて見せるだけの帯は `--line-strong` の枠で、地は塗らない（値が変わった帯の色を使わない） |
 | 平面の線分（`F.plane` の segments） | 辺の候補などを線で描く。ふつうは `--line-strong` の細線、`dashed` は破線、`mark`（選んだ辺）は `--ink` の太い実線、`now` は `--now` の太線。mark と now は上に重ねる |
 | グラフの自己ループ・多重辺（`F.graph`） | 自己ループは頂点の外側（円周の外向き。下半分の頂点は横向き）に輪を描く。同じ 2 頂点を結ぶ辺は左右へ膨らませ、重みは 2 頂点の真ん中に 1 行ずつ重ねて書く。辺の文字はすべての辺の上に描き、太い縁取りで下の線を隠す |
+| グラフの列の並べ方（`F.graph` の columns） | 二部グラフの左右やフローの層のように頂点の並びに意味があるときは、`columns` に列ごとの頂点を渡して左から右へ並べる（載っていない頂点は最後の列）。同じ列どうしの辺は横へ膨らませ、列をまたぐ辺の文字は真ん中に集まらないよう始点から 3 割の位置に書く |
 
 グラフの辺、木の枝、配列のセルにも同じ決まりを当てます。図解に固有の状態を足すときは、凡例に載せ、色以外の手がかりを必ず付けます。
 

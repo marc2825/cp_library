@@ -1039,34 +1039,6 @@
   },
   {
    "page": "graph_advanced",
-   "mode": "cost_scaling_b_flow",
-   "code": "G-16",
-   "title": "Cost Scaling Min-Cost b-Flow",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "general_weighted_matching",
-   "code": "G-26",
-   "title": "一般グラフ最大重みMatching",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "rank_maximal_matching",
-   "code": "G-27",
-   "title": "Rank-Maximal Matching",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "dynamic_unit_flow",
-   "code": "G-28",
-   "title": "動的単位容量Max Flow",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
    "mode": "connected_graph_count",
    "code": "G-29",
    "title": "ラベル付き連結グラフ数",
@@ -1102,23 +1074,9 @@
   },
   {
    "page": "graph_extensions",
-   "mode": "bipartite_vertex_cover",
-   "code": "G-02",
-   "title": "二部最小頂点被覆・最大独立集合",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
    "mode": "minimum_edge_cover",
    "code": "G-03",
    "title": "最小辺被覆",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "gomory_hu_tree",
-   "code": "G-04",
-   "title": "Gomory–Hu Tree",
    "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
   },
   {
@@ -2088,48 +2046,6 @@
   },
   {
    "page": "b_7_11",
-   "mode": "min_cost_b_flow",
-   "title": "Min-Cost b-Flow",
-   "summary": "各頂点の流出−流入を指定し、辺の下限・上限を満たす最小費用流を求めます。負費用辺を上限まで流してから、残余網で不均衡を解消します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "stoer_wagner",
-   "title": "一般グラフの最小カット（Stoer–Wagner）",
-   "summary": "最大隣接度探索のphaseごとに最後の頂点が作るcutを取り出し、最後の2頂点を縮約します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "push_relabel",
-   "title": "Push-Relabel",
-   "summary": "FIFOのactive頂点を処理し、超過流と高さを使って最大流を求めます。各論理辺の流量と最小cutも返します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "min_cost_circulation",
-   "title": "最小費用循環流",
-   "summary": "全頂点で流出=流入となる最小費用の循環流を求めます。Min-Cost b-Flowのbalance=0版を共有します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "dulmage_mendelsohn",
-   "title": "DM分解",
-   "summary": "最大二部マッチングから交互有向グラフを作り、左右の余剰領域と均衡したSCCを分解します。各辺が何らかの最大マッチングで使用可能かも返します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "bipartite_edge_coloring",
-   "title": "二部グラフ辺彩色",
-   "summary": "最大次数Δ色で、端点を共有する辺が異なる色になるよう塗ります。追加辺の両端の空き色を、2色の交互路で揃えます。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "maximum_weight_bipartite_matching",
-   "title": "最大重み二部マッチング",
-   "summary": "未マッチの頂点を許し、辺重みの総和を最大にします。左頂点ごとの0費用dummy列を加えたAssignment Problemを共有します。"
-  },
-  {
-   "page": "b_7_11",
    "mode": "chromatic_polynomial",
    "title": "彩色多項式",
    "summary": "独立集合による頂点集合の分割数をsubset DPで数え、下降階乗(x)_kの基底から通常の係数へ変換します。"
@@ -2482,18 +2398,6 @@
    "mode": "polya",
    "title": "Pólya Enumeration / Cycle Index",
    "summary": "群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "lower_bound_flow",
-   "title": "下限制約付きフロー",
-   "summary": "各辺に下限/上限を設け、実行可能な循環/符号付きs-t流と最大流を求める。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "project_selection",
-   "title": "Project Selection Problem",
-   "summary": "選ぶ/選ばないの費用、含意、罰金、submodularな二変数費用を最小カットで最小化。"
   },
   {
    "page": "graph_a",
@@ -3848,23 +3752,145 @@
    "page": "graph_flow",
    "mode": "dinic",
    "title": "Dinic 最大流",
-   "summary": "層と増加路を追い、逆辺で流れを戻す場面や流量上限も確かめます。"
+   "summary": "残余辺の BFS で層を付け、層が 1 つ増える辺だけで増加路を流す様子を、逆辺での付け替えや流量の上限 limit も含めて追います。",
+   "source": "graph_flow/dinic.hpp",
+   "doc": "docs/graph_flow/dinic.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "push_relabel",
+   "title": "Push-Relabel 最大流（FIFO）",
+   "summary": "始点から出る辺を飽和させ、超過のある頂点を FIFO で取り出して低い隣へ押し出し、押し出せなければ高さを上げる様子を追います。",
+   "source": "graph_flow/push_relabel.hpp",
+   "doc": "docs/graph_flow/push_relabel.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "dynamic_unit_flow",
+   "title": "辺を足し・消せる単位容量の最大流（DynamicUnitFlow）",
+   "summary": "容量 1 の辺を足したり有効・無効を切り替えたりしながら、増加路 1 本の探索と流れの付け替えで最大流を保つ様子を追います。",
+   "source": "graph_flow/dynamic_unit_flow.hpp",
+   "doc": "docs/graph_flow/dynamic_unit_flow.md"
   },
   {
    "page": "graph_flow",
    "mode": "cut",
-   "title": "最小カット復元",
-   "summary": "残余辺で届く始点側を塗り、S→T の元辺と容量を復元します。",
+   "title": "最小カットの復元（minimum_cut）",
+   "summary": "流し切ったあと、残余辺で始点から届く頂点を S にし、S → T の元辺とその容量の和（= 最大流）を復元します。",
    "source": "graph_flow/min_cut.hpp",
    "doc": "docs/graph_flow/min_cut.md"
   },
   {
    "page": "graph_flow",
+   "mode": "stoer_wagner",
+   "title": "全域最小カット（Stoer–Wagner）",
+   "summary": "結びつきの強い順に頂点を加え、最後の頂点を切り離すカットを記録して最後の 2 頂点をまとめる、を繰り返して全域最小カットを求めます。",
+   "source": "graph_flow/stoer_wagner.hpp",
+   "doc": "docs/graph_flow/stoer_wagner.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "gomory_hu_tree",
+   "title": "Gomory–Hu 木（Gusfield 法）",
+   "summary": "s = 1, 2, … の順に s と親の最小カットを Dinic で求め、s 側の頂点の親を付け替えて、全点対の最小カットを表す木を作ります。",
+   "source": "graph_flow/gomory_hu_tree.hpp",
+   "doc": "docs/graph_flow/gomory_hu_tree.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "project_selection",
+   "title": "Project Selection（燃やす埋める）",
+   "summary": "0/1 変数の費用・利益・罰金・必ず守る条件を S*・T* と変数を結ぶ辺にし、最小カットで費用最小の選び方を求めます。",
+   "source": "graph_flow/project_selection.hpp",
+   "doc": "docs/graph_flow/project_selection.md"
+  },
+  {
+   "page": "graph_flow",
    "mode": "matching",
-   "title": "二部最大マッチング",
-   "summary": "最短の交互路を反転し、既存の組を組み替えて組数を増やします。",
+   "title": "二部最大マッチング（Hopcroft–Karp）",
+   "summary": "未マッチの左頂点から BFS で層を付け、最短の交互路を見つけては反転して、既存の組を組み替えながら組数を増やします。",
    "source": "graph_flow/bipartite_matching.hpp",
    "doc": "docs/graph_flow/bipartite_matching.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "bipartite_vertex_cover",
+   "title": "最小頂点被覆・最大独立集合（König の定理）",
+   "summary": "最大マッチングから未マッチの左頂点を出発点に交互路をたどり、届かない左と届く右で最小頂点被覆（König の定理）を作ります。",
+   "source": "graph_flow/bipartite_vertex_cover.hpp",
+   "doc": "docs/graph_flow/bipartite_vertex_cover.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "dulmage_mendelsohn",
+   "title": "Dulmage–Mendelsohn 分解",
+   "summary": "最大マッチングの交互グラフで、未マッチの頂点から届く余剰と強連結成分の塊に分け、どの最大マッチングに使える辺かを求めます。",
+   "source": "graph_flow/dulmage_mendelsohn.hpp",
+   "doc": "docs/graph_flow/dulmage_mendelsohn.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "bipartite_edge_coloring",
+   "title": "二部グラフの辺彩色（König の辺彩色定理）",
+   "summary": "辺を順に塗り、両端で空いている色が違えば 2 色の交互路を入れ替えて、最大次数と同じ数の色で辺を塗り分けます。",
+   "source": "graph_flow/bipartite_edge_coloring.hpp",
+   "doc": "docs/graph_flow/bipartite_edge_coloring.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "maximum_weight_bipartite_matching",
+   "title": "最大重み二部マッチング（ハンガリアン法）",
+   "summary": "ダミー列を足した割り当て問題として、ポテンシャルを動かしながら左頂点を 1 つずつ割り当て、重みの和が最大の組を求めます。",
+   "source": "graph_flow/maximum_weight_bipartite_matching.hpp",
+   "doc": "docs/graph_flow/maximum_weight_bipartite_matching.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "rank_maximal_matching",
+   "title": "Rank-Maximal マッチング",
+   "summary": "rank が小さい辺ほど圧倒的に大きい重みにして割り当て問題を解き、第 1 希望をできるだけ多く使う組を求めます。",
+   "source": "graph_flow/rank_maximal_matching.hpp",
+   "doc": "docs/graph_flow/rank_maximal_matching.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "general_weighted_matching",
+   "title": "一般グラフの最大重みマッチング（重み付き Blossom）",
+   "summary": "双対変数で余裕 0 の辺だけを使い、交互木を伸ばし、奇閉路を花に縮め、木どうしがつながれば増加する重み付き Blossom を追います。",
+   "source": "graph_flow/general_weighted_matching.hpp",
+   "doc": "docs/graph_flow/general_weighted_matching.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "min_cost_b_flow",
+   "title": "最小費用 b-フロー（逐次最短路）",
+   "summary": "下限と負の費用の辺を先に流し、残った過不足をポテンシャル付きの Dijkstra で求めた最短路で 1 本ずつ埋めます。",
+   "source": "graph_flow/min_cost_b_flow.hpp",
+   "doc": "docs/graph_flow/min_cost_b_flow.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "min_cost_circulation",
+   "title": "最小費用循環流",
+   "summary": "b がすべて 0 の最小費用 b-フローとして、負の費用の閉路に流す循環流を求めます。下限を満たせなければ nullopt です。",
+   "source": "graph_flow/min_cost_circulation.hpp",
+   "doc": "docs/graph_flow/min_cost_circulation.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "cost_scaling_b_flow",
+   "title": "最小費用 b-フロー（コストスケーリング）",
+   "summary": "実行可能な流れを作ってから、ε を半分ずつ下げ、被約費用が負の残余辺を飽和させて超過を押し出す、を繰り返します。",
+   "source": "graph_flow/cost_scaling_b_flow.hpp",
+   "doc": "docs/graph_flow/cost_scaling_b_flow.md"
+  },
+  {
+   "page": "graph_flow",
+   "mode": "lower_bound_flow",
+   "title": "下限つきの流れ（LowerBoundFlow）",
+   "summary": "下限を流したことにして生じた過不足を足した始点・終点の最大流で埋め、実行可能な流れ・循環・最大流を求めます。",
+   "source": "graph_flow/lower_bound_flow.hpp",
+   "doc": "docs/graph_flow/lower_bound_flow.md"
   },
   {
    "page": "graph_combinatorics",

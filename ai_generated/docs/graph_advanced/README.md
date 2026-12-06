@@ -4,16 +4,16 @@
 
 | ID | API・説明 | 操作できる図解 |
 |---|---|---|
-| G-16 | [Cost Scaling Min-Cost b-Flow](../graph_flow/cost_scaling_b_flow.md) | [操作](../../visualizations/graph_advanced/index.html#cost_scaling_b_flow) |
+| G-16 | [Cost Scaling Min-Cost b-Flow](../graph_flow/cost_scaling_b_flow.md) | [操作](../../visualizations/graph_flow/index.html#cost_scaling_b_flow) |
 | G-20 | [少種類重みの最短路](../graph_basic/few_weight_shortest_path.md) | [操作](../../visualizations/graph_basic/index.html#few_weight_shortest_path) |
 | G-21 | [Shortest Nonzero Path](../graph_basic/shortest_nonzero_path.md) | [操作](../../visualizations/graph_basic/index.html#shortest_nonzero_path) |
 | G-22 | [Minimum Diameter Spanning Tree](../graph_basic/minimum_diameter_spanning_tree.md) | [操作](../../visualizations/graph_basic/index.html#minimum_diameter_spanning_tree) |
 | G-23 | [SPQR Tree（分離対探索版）](../graph_connectivity/spqr_tree.md) | [操作](../../visualizations/graph_connectivity/index.html#spqr_tree) |
 | G-24 | [一般グラフの木幅分解](../graph_connectivity/tree_decomposition.md) | [操作](../../visualizations/graph_connectivity/index.html#tree_decomposition) |
 | G-25 | [Cographの標準形](../graph_connectivity/cograph_canonical_form.md) | [操作](../../visualizations/graph_connectivity/index.html#cograph_canonical_form) |
-| G-26 | [一般グラフ最大重みMatching](../graph_flow/general_weighted_matching.md) | [操作](../../visualizations/graph_advanced/index.html#general_weighted_matching) |
-| G-27 | [Rank-Maximal Matching](../graph_flow/rank_maximal_matching.md) | [操作](../../visualizations/graph_advanced/index.html#rank_maximal_matching) |
-| G-28 | [動的単位容量Max Flow](../graph_flow/dynamic_unit_flow.md) | [操作](../../visualizations/graph_advanced/index.html#dynamic_unit_flow) |
+| G-26 | [一般グラフ最大重みMatching](../graph_flow/general_weighted_matching.md) | [操作](../../visualizations/graph_flow/index.html#general_weighted_matching) |
+| G-27 | [Rank-Maximal Matching](../graph_flow/rank_maximal_matching.md) | [操作](../../visualizations/graph_flow/index.html#rank_maximal_matching) |
+| G-28 | [動的単位容量Max Flow](../graph_flow/dynamic_unit_flow.md) | [操作](../../visualizations/graph_flow/index.html#dynamic_unit_flow) |
 | G-29 | [ラベル付き連結グラフ数](../graph_combinatorics/connected_graph_count.md) | [操作](../../visualizations/graph_advanced/index.html#connected_graph_count) |
 | G-30 | [強連結有向グラフ数](../graph_combinatorics/strongly_connected_graph_count.md) | [操作](../../visualizations/graph_advanced/index.html#strongly_connected_graph_count) |
 | G-31 | [Euler閉路数（BEST定理）](../graph_combinatorics/euler_circuit_count.md) | [操作](../../visualizations/graph_advanced/index.html#euler_circuit_count) |

@@ -5,9 +5,9 @@
 | ID | API・説明 | 操作できる図解 |
 |---|---|---|
 | G-01 | [区間辺グラフ](../graph_basic/segment_tree_graph.md) | [操作](../../visualizations/graph_basic/index.html#segment_tree_graph) |
-| G-02 | [二部最小頂点被覆・最大独立集合](../graph_flow/bipartite_vertex_cover.md) | [操作](../../visualizations/graph_extensions/index.html#bipartite_vertex_cover) |
+| G-02 | [二部最小頂点被覆・最大独立集合](../graph_flow/bipartite_vertex_cover.md) | [操作](../../visualizations/graph_flow/index.html#bipartite_vertex_cover) |
 | G-03 | [最小辺被覆](../graph_combinatorics/minimum_edge_cover.md) | [操作](../../visualizations/graph_extensions/index.html#minimum_edge_cover) |
-| G-04 | [Gomory–Hu Tree](../graph_flow/gomory_hu_tree.md) | [操作](../../visualizations/graph_extensions/index.html#gomory_hu_tree) |
+| G-04 | [Gomory–Hu Tree](../graph_flow/gomory_hu_tree.md) | [操作](../../visualizations/graph_flow/index.html#gomory_hu_tree) |
 | G-05 | [st-Numbering・Bipolar Orientation](../graph_connectivity/st_numbering.md) | [操作](../../visualizations/graph_connectivity/index.html#st_numbering) |
 | G-06 | [最小平均閉路 / Karp](../graph_basic/minimum_mean_cycle.md) | [操作](../../visualizations/graph_basic/index.html#minimum_mean_cycle) |
 | G-07 | [次数列の判定と構成](../graph_combinatorics/degree_sequence.md) | [操作](../../visualizations/graph_extensions/index.html#degree_sequence) |

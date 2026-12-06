@@ -110,8 +110,9 @@
    *  circle なら有向グラフも円周に並べ、矢印で結ぶ（同じ 2 頂点の辺は左右へ膨らませて数は真ん中に重ねて書き、自己ループは円の外向きの輪）。
    *  labels[i] が前の手順と違う頂点に印を付ける。edges[k] = [u, v, 辺の文字?, class?]（class "hidden" の辺は描かない。
    *  "mark" は選んだ辺＝太い実線、"dashed" は点線）。
-   *  activeEdges は強調する辺の番号、nodeClasses[i] は頂点に足す class（root・changed など）、topLabels[i] は頂点の上に出す短い文。 */
-  function graph(el, {n, edges, tree, undirected, circle, labels, sublabels, topLabels, activeVertices, activeEdges, nodeClasses}, prev, {title, dashed = () => false} = {}) {
+   *  activeEdges は強調する辺の番号、nodeClasses[i] は頂点に足す class（root・changed など）、topLabels[i] は頂点の上に出す短い文。
+   *  columns = [[頂点...], ...] なら頂点を列ごとに縦に並べる（二部グラフの左右、フローの始点から終点への層など。載っていない頂点は最後の列）。 */
+  function graph(el, {n, edges, tree, undirected, circle, columns, labels, sublabels, topLabels, activeVertices, activeEdges, nodeClasses}, prev, {title, dashed = () => false} = {}) {
     const label = i => text(labels && labels[i] !== undefined ? labels[i] : i);
     const widths = Array.from({length: n}, (_, i) => Math.max(44, label(i).length * 8 + 18));
     let positions, width, height, loopDirs = [];
@@ -139,6 +140,15 @@
       // 頂点の上にも文があるときは段の間を広げ、辺はその文の上で止める
       height = levels * (68 + below + top) + 8;
       positions = Array.from({length: n}, (_, v) => ({x: 10 + (slot[v] + 0.5) * slotWidth, y: 26 + top + depth[v] * (68 + below + top)}));
+    } else if (columns) {
+      // 列ごとに上から並べる。列の高さがそろわないときは縦の真ん中に寄せる
+      const listed = new Set(columns.flat()), rest = Array.from({length: n}, (_, i) => i).filter(i => !listed.has(i));
+      const cols = [...columns, ...(rest.length ? [rest] : [])].filter(c => c.length), rows = Math.max(1, ...cols.map(c => c.length));
+      const widest = Math.max(...widths, 44), gap = Math.max(130, widest + 70), step = 64 + (sublabels ? 12 : 0);
+      width = Math.max(320, (cols.length - 1) * gap + widest + 60); height = rows * step + 16 + top;
+      positions = Array(n);
+      cols.forEach((col, c) => col.forEach((v, k) => { positions[v] = {x: 30 + widest / 2 + c * gap, y: 28 + top + (k + (rows - col.length) / 2) * step}; }));
+      loopDirs = Array.from({length: n}, () => ({x: 0, y: -1}));
     } else if (undirected || circle) {
       const radius = n < 2 ? 0 : Math.max(80, n * 17), widest = Math.max(...widths, 44);
       const angle = i => -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, n);
@@ -180,7 +190,7 @@
       if (!a || !b || edgeClass === "hidden") return;
       const classes = `${edgeClass ? ` ${edgeClass}` : ""}${dashed(edgeLabel) ? " dashed" : ""}${hot.has(id) ? " now" : ""}`;
       const labelText = edgeLabel === undefined || edgeLabel === null || edgeLabel === "" ? null : edgeLabel;
-      if (undirected || circle) {
+      if (undirected || circle || columns) {
         // 同じ 2 頂点を結ぶ辺は左右へ膨らませて重ならないようにする。自己ループは頂点の上の輪
         const key = `${Math.min(u, v)},${Math.max(u, v)}`, k = pairs.get(key) || 0;
         pairs.set(key, k + 1);
@@ -196,10 +206,13 @@
         } else {
           const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, trim = 22;
           const ax = a.x + dx / len * trim, ay = a.y + dy / len * trim, bx = b.x - dx / len * trim, by = b.y - dy / len * trim;
-          const bend = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 22 * (u < v ? 1 : -1);
+          const same = columns && Math.abs(dx) < 1 ? 40 : 0;
+          const bend = (k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 22 * (u < v ? 1 : -1)) + same;
           const cx = (a.x + b.x) / 2 - dy / len * bend, cy = (a.y + b.y) / 2 + dx / len * bend;
           d = `M ${ax} ${ay} Q ${cx} ${cy} ${bx} ${by}`;
-          lx = (ax + 2 * cx + bx) / 4; ly = (ay + 2 * cy + by) / 4 + 4;
+          // 列に並べたときは、列の間で交差する辺の文字が真ん中に集まらないよう、始点から 3 割の位置に書く
+          const t = columns && !same ? 0.3 : 0.5;
+          lx = (1 - t) * (1 - t) * ax + 2 * (1 - t) * t * cx + t * t * bx; ly = (1 - t) * (1 - t) * ay + 2 * (1 - t) * t * cy + t * t * by + 4;
           if (multiplicity.get(key) > 1) {
             // 同じ 2 頂点を結ぶ辺が何本もあるときは、数を 2 頂点の真ん中に 1 行ずつ重ねて書く（膨らみの横に書くと重なる）
             if (labelText !== null) {

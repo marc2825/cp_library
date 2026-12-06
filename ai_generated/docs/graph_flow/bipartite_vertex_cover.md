@@ -7,7 +7,7 @@ documentation_of: //graph_flow/bipartite_vertex_cover.hpp
 
 最大マッチングから未対応の左頂点を始点とする交互到達集合Zを求め、(L−Z)∪(R∩Z)を返します。補集合が最大独立集合です。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#bipartite_vertex_cover) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_flow/bipartite_vertex_cover.hpp)
+[操作できる図解](../../visualizations/graph_flow/index.html#bipartite_vertex_cover) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_flow/bipartite_vertex_cover.hpp)
 
 ## usage
 

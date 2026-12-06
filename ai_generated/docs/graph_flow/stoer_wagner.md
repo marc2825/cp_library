@@ -5,7 +5,7 @@ documentation_of: //graph_flow/stoer_wagner.hpp
 
 # 一般グラフの最小カット（Stoer–Wagner）
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#stoer_wagner) / [実装](../../graph_flow/stoer_wagner.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_flow/index.html#stoer_wagner) / [実装](../../graph_flow/stoer_wagner.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 最大隣接度探索のphaseごとに最後の頂点が作るcutを取り出し、最後の2頂点を縮約します。
 
@@ -46,4 +46,4 @@ sideとその補集合は両方非空。非連結なら費用0のcutも返しま
 
 検証では、push-relabel と同じ800例（ループ・多重辺あり）で全ての 2^V−2 通りの分割の最小値と一致し、`side` の両側が空でなく同じカット値を持つことを確かめます。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/flow_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/flow_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

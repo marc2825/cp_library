@@ -106,9 +106,11 @@
 <pre><code class="language-sh">python3 verify/run_graph_flow.py
 python3 verify/run_graph_flow.py --sanitize
 node verify/visualizations/graph_flow_model_test.js
+node verify/visualizations/graph_flow_variants_model_test.js
 node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単独 include（debug/release）、逆順 include、他カテゴリとの混在、複数翻訳単位、3 使用例、3 ジャッジ形式・192 ケースを確認します。C++ は 738 容量割当と 689 二部グラフの全探索、700 組のランダムケースを独立した全カット列挙・部分集合 DP と比較します。流量保存則、残余到達性、各辺の上限、上限停止／再開、リセット、容量型の極値も検証します。20 万頂点のフロー経路と 20 万左頂点の長い交互路を含みます。<strong>オンライン AC 済みという意味ではありません。</strong></p>
+<p>図解は <a href="../../../visualizations/graph_flow/index.html">フロー・マッチング</a> の 1 ページに 18 件をまとめています。図解のモデルは作業中に C++ で出した値（131 件。作業中は 18 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（2,320 回・14,914 手順と、カット・マッチング・流れ・選び方の全探索）と比較し、ブラウザでは 18 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">図解一覧</a></p>
 <h2 id="a項目の補完">A項目の補完 <a class="heading-anchor" href="#a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
@@ -125,13 +127,13 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 <td>下限制約付きフロー</td>
 <td><a href="../../../graph_flow/lower_bound_flow.hpp">hpp</a></td>
 <td><a href="lower_bound_flow.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#lower_bound_flow">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#lower_bound_flow">操作</a></td>
 </tr>
 <tr>
 <td>Project Selection Problem</td>
 <td><a href="../../../graph_flow/project_selection.hpp">hpp</a></td>
 <td><a href="project_selection.html">説明</a></td>
-<td><a href="../../../visualizations/graph_a/index.html#project_selection">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#project_selection">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -150,37 +152,37 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 <tr>
 <td><a href="../../../graph_flow/min_cost_b_flow.hpp">min_cost_b_flow.hpp</a></td>
 <td><a href="min_cost_b_flow.html">Min-Cost b-Flow</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#min_cost_b_flow">図解</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#min_cost_b_flow">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/stoer_wagner.hpp">stoer_wagner.hpp</a></td>
 <td><a href="stoer_wagner.html">一般グラフの最小カット（Stoer–Wagner）</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#stoer_wagner">図解</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#stoer_wagner">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/push_relabel.hpp">push_relabel.hpp</a></td>
 <td><a href="push_relabel.html">Push-Relabel</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#push_relabel">図解</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#push_relabel">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/min_cost_circulation.hpp">min_cost_circulation.hpp</a></td>
 <td><a href="min_cost_circulation.html">最小費用循環流</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#min_cost_circulation">図解</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#min_cost_circulation">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/dulmage_mendelsohn.hpp">dulmage_mendelsohn.hpp</a></td>
 <td><a href="dulmage_mendelsohn.html">DM分解</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#dulmage_mendelsohn">図解</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#dulmage_mendelsohn">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/bipartite_edge_coloring.hpp">bipartite_edge_coloring.hpp</a></td>
 <td><a href="bipartite_edge_coloring.html">二部グラフ辺彩色</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#bipartite_edge_coloring">図解</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#bipartite_edge_coloring">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/maximum_weight_bipartite_matching.hpp">maximum_weight_bipartite_matching.hpp</a></td>
 <td><a href="maximum_weight_bipartite_matching.html">最大重み二部マッチング</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#maximum_weight_bipartite_matching">図解</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#maximum_weight_bipartite_matching">図解</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -198,12 +200,12 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 <tr>
 <td><a href="../../../graph_flow/bipartite_vertex_cover.hpp">bipartite_vertex_cover.hpp</a></td>
 <td><a href="bipartite_vertex_cover.html">二部最小頂点被覆・最大独立集合</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#bipartite_vertex_cover">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#bipartite_vertex_cover">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/gomory_hu_tree.hpp">gomory_hu_tree.hpp</a></td>
 <td><a href="gomory_hu_tree.html">Gomory–Hu Tree</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#gomory_hu_tree">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#gomory_hu_tree">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -221,22 +223,22 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 <tr>
 <td><a href="../../../graph_flow/cost_scaling_b_flow.hpp">cost_scaling_b_flow.hpp</a></td>
 <td><a href="cost_scaling_b_flow.html">Cost Scaling Min-Cost b-Flow</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#cost_scaling_b_flow">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#cost_scaling_b_flow">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/general_weighted_matching.hpp">general_weighted_matching.hpp</a></td>
 <td><a href="general_weighted_matching.html">一般グラフ最大重みMatching</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#general_weighted_matching">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#general_weighted_matching">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/rank_maximal_matching.hpp">rank_maximal_matching.hpp</a></td>
 <td><a href="rank_maximal_matching.html">Rank-Maximal Matching</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#rank_maximal_matching">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#rank_maximal_matching">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_flow/dynamic_unit_flow.hpp">dynamic_unit_flow.hpp</a></td>
 <td><a href="dynamic_unit_flow.html">動的単位容量Max Flow</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#dynamic_unit_flow">操作</a></td>
+<td><a href="../../../visualizations/graph_flow/index.html#dynamic_unit_flow">操作</a></td>
 </tr>
 </tbody>
 </table></div>

@@ -7,7 +7,7 @@ documentation_of: //graph_flow/gomory_hu_tree.hpp
 
 無向容量グラフの全点対最小カット値をn−1本の木辺に圧縮します。u,v間の木パス上の最小重みが、元グラフのu-v最小カット値です。さらに木辺を一本外した2成分は、その辺の両端の最小カットになっています（Gusfield法の切断木）。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#gomory_hu_tree) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_flow/gomory_hu_tree.hpp)
+[操作できる図解](../../visualizations/graph_flow/index.html#gomory_hu_tree) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_flow/gomory_hu_tree.hpp)
 
 ## usage
 
