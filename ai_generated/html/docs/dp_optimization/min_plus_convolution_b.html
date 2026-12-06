@@ -40,7 +40,7 @@ int main() {
 <p>凸×凸・凹×凹はO(N+M)、任意×凸はO((N+M)log(N+M))、任意×凹はO(N log(M+1)+M)。出力を含む領域O(N+M)。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary">Min Plus Convolution (Convex and Arbitrary)</a>、<a href="https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary">凹と任意</a>。 <a href="../../../examples/dp_optimization/min_plus_convolution_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は長さ30未満の凸・凹・任意列800組で、凸×凸・任意×凸・凹×凹・任意×凹の Min-Plus と凹×凹の Max-Plus を定義どおりの O(NM) 計算と比較し、<a href="../../../verify/b_12_15/min_plus.test.cpp">ジャッジ形式</a>は凹×任意の24入力（長さ100未満）を Python の全添字対と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は<a href="../../visualizations/b_12_15/README.html">図解の範囲</a>に明記しています。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は長さ30未満の凸・凹・任意列800組で、凸×凸・任意×凸・凹×凹・任意×凹の Min-Plus と凹×凹の Max-Plus を定義どおりの O(NM) 計算と比較し、<a href="../../../verify/b_12_15/min_plus.test.cpp">ジャッジ形式</a>は凹×任意の24入力（長さ100未満）を Python の全添字対と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/dp_optimization/min_plus_convolution_b.md">docs/dp_optimization/min_plus_convolution_b.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

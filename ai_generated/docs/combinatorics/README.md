@@ -11,7 +11,7 @@ C++17・`namespace cp`。[all.hpp](../../combinatorics/all.hpp)でまとめて�
 | 重複組合せ | [multiset_combination](multiset_combination.md) | n種類からk個。H(0,0)=1、H(0,k>0)=0 |
 | 包除原理 | [union / complement](inclusion_exclusion.md) | 選んだ集合の共通部分を返すコールバック |
 
-[操作できる図解：7モード](../../visualizations/combinatorics/index.html) / [動く使用例](../../examples/combinatorics/) / [一次資料・設計判断](references.md)
+[操作できる図解：32モード](../../visualizations/combinatorics/index.html) / [動く使用例](../../examples/combinatorics/) / [一次資料・設計判断](references.md)
 
 通常は `FactorialTable(max_n,modulus)` を1回作り、`binomial(table,n,k)` 等を繰り返し問い合わせます。既定の法は998244353。素数法でも上限が法以上になると階乗の逆元が存在しなくなります。構築時に検出し、`domain_error`で拒否します。小さい上限で任意の正の法を使う場合は `PascalBinomial`。階乗だけなら `factorials` 関数は逆元を要求しません。
 
@@ -27,6 +27,7 @@ C++17・`namespace cp`。[all.hpp](../../combinatorics/all.hpp)でまとめて�
 python3 verify/run_combinatorics.py
 python3 verify/run_combinatorics.py --sanitize
 node verify/visualizations/combinatorics_model_test.js
+node verify/visualizations/combinatorics_variants_model_test.js
 node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chromium
 ```
 
@@ -43,7 +44,7 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 - [Burnsideの補題](burnside.md) — 群作用で同一視される対象の数を、固定点数の平均から求めます。
 - [Pólya Enumeration / Cycle Index](polya.md) — 群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。
 
-[追加分の契約・検証範囲](../math_a/README.md) / [18モードの図解](../../visualizations/math_a/index.html)。追加分は `python3 verify/run_math_a.py` / `--sanitize` で検証します。既存APIとカテゴリ検証は保持します。
+[追加分の契約・検証範囲](../math_a/README.md) / [図解](../../visualizations/combinatorics/index.html#stirling)。追加分は `python3 verify/run_math_a.py` / `--sanitize` で検証します。既存APIとカテゴリ検証は保持します。
 
 ## B項目（2026-10-18）
 
@@ -51,26 +52,26 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [eulerian_numbers.hpp](../../combinatorics/eulerian_numbers.hpp) | [Eulerian数](eulerian_numbers.md) | [図解](../../visualizations/b_12_15/index.html#eulerian_numbers) |
-| [bernoulli_numbers.hpp](../../combinatorics/bernoulli_numbers.hpp) | [Bernoulli数](bernoulli_numbers.md) | [図解](../../visualizations/b_12_15/index.html#bernoulli_numbers) |
-| [narayana.hpp](../../combinatorics/narayana.hpp) | [Narayana数](narayana.md) | [図解](../../visualizations/b_12_15/index.html#narayana) |
-| [lagrange_inversion.hpp](../../combinatorics/lagrange_inversion.hpp) | [Lagrange Inversion](lagrange_inversion.md) | [図解](../../visualizations/b_12_15/index.html#lagrange_inversion) |
-| [stirling_transform.hpp](../../combinatorics/stirling_transform.hpp) | [Stirling Transform](stirling_transform.md) | [図解](../../visualizations/b_12_15/index.html#stirling_transform) |
-| [binomial_transform.hpp](../../combinatorics/binomial_transform.hpp) | [二項変換](binomial_transform.md) | [図解](../../visualizations/b_12_15/index.html#binomial_transform) |
-| [factorial_basis.hpp](../../combinatorics/factorial_basis.hpp) | [階乗べきとの基底変換](factorial_basis.md) | [図解](../../visualizations/b_12_15/index.html#factorial_basis) |
-| [shift_sample_points.hpp](../../combinatorics/shift_sample_points.hpp) | [標本点シフト](shift_sample_points.md) | [図解](../../visualizations/b_12_15/index.html#shift_sample_points) |
-| [binomial_prefix_sum.hpp](../../combinatorics/binomial_prefix_sum.hpp) | [二項係数のPrefix Sum](binomial_prefix_sum.md) | [図解](../../visualizations/b_12_15/index.html#binomial_prefix_sum) |
+| [eulerian_numbers.hpp](../../combinatorics/eulerian_numbers.hpp) | [Eulerian数](eulerian_numbers.md) | [図解](../../visualizations/combinatorics/index.html#eulerian_numbers) |
+| [bernoulli_numbers.hpp](../../combinatorics/bernoulli_numbers.hpp) | [Bernoulli数](bernoulli_numbers.md) | [図解](../../visualizations/combinatorics/index.html#bernoulli_numbers) |
+| [narayana.hpp](../../combinatorics/narayana.hpp) | [Narayana数](narayana.md) | [図解](../../visualizations/combinatorics/index.html#narayana) |
+| [lagrange_inversion.hpp](../../combinatorics/lagrange_inversion.hpp) | [Lagrange Inversion](lagrange_inversion.md) | [図解](../../visualizations/combinatorics/index.html#lagrange_inversion) |
+| [stirling_transform.hpp](../../combinatorics/stirling_transform.hpp) | [Stirling Transform](stirling_transform.md) | [図解](../../visualizations/combinatorics/index.html#stirling_transform) |
+| [binomial_transform.hpp](../../combinatorics/binomial_transform.hpp) | [二項変換](binomial_transform.md) | [図解](../../visualizations/combinatorics/index.html#binomial_transform) |
+| [factorial_basis.hpp](../../combinatorics/factorial_basis.hpp) | [階乗べきとの基底変換](factorial_basis.md) | [図解](../../visualizations/combinatorics/index.html#factorial_basis) |
+| [shift_sample_points.hpp](../../combinatorics/shift_sample_points.hpp) | [標本点シフト](shift_sample_points.md) | [図解](../../visualizations/combinatorics/index.html#shift_sample_points) |
+| [binomial_prefix_sum.hpp](../../combinatorics/binomial_prefix_sum.hpp) | [二項係数のPrefix Sum](binomial_prefix_sum.md) | [図解](../../visualizations/combinatorics/index.html#binomial_prefix_sum) |
 
 ## N追加項目（2026-10-26）
 
-[N全19項目の条件・検証](../number_theory_extensions/README.md) / [図解](../../visualizations/number_theory_extensions/index.html)（下の 2 項目）。`make verify-number-theory-extensions`。
+[N全19項目の条件・検証](../number_theory_extensions/README.md) / [図解](../../visualizations/combinatorics/index.html#prime_power_binomial)（下の 2 項目）。`make verify-number-theory-extensions`。
 
 - [大引数・任意mod二項係数](prime_power_binomial.md)（N-06）
 - [巨大なnの階乗 mod p](large_factorial.md)（N-07）
 
 ## C追加項目（2026-10-26）
 
-[8項目の契約・検証](../combinatorics_extensions/README.md) / [図解](../../visualizations/combinatorics_extensions/index.html)。
+[8項目の契約・検証](../combinatorics_extensions/README.md) / [図解](../../visualizations/combinatorics/index.html#q_binomial)。
 
 - C-01 [q二項係数・q階乗](q_binomial.md)
 - C-02 [上下境界付き単調列・格子路](bounded_monotone.md)

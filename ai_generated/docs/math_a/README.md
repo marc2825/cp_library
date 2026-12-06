@@ -2,7 +2,7 @@
 
 3.12〜3.15の不足19掲載箇所を補完する追加です。CRTと一般化CRTは同じ公開APIを使います。16の新しい公開ヘッダと18の個別説明・使用例を用意し、既存CHT/Li ChaoはDPへの組合せと比較検証を追加しました。3.14の全5項目、既存Monotone Minima・SMAWK・SOS・補間・二項係数は共有します。
 
-[操作できる18モード](../../visualizations/math_a/index.html) / [一次資料](references.md)
+[一次資料](references.md)。図解 18 件は分野ごとのページへ移しました：[動的計画法・DP最適化](../../visualizations/dp_optimization/index.html)・[基本数論](../../visualizations/number_theory_basic/index.html)・[組合せ論](../../visualizations/combinatorics/index.html#stirling)に 6 件ずつ。
 
 ## 追加したAPIと使用例
 
@@ -52,4 +52,4 @@ node verify/visualizations/math_a_browser_test.mjs --browser /path/to/chromium
 
 既存の `run_dp_optimization.py`、`run_number_theory_basic.py`、`run_number_theory_convolution.py`、`run_combinatorics.py`、`run_advanced.py` を回帰検証します。オンラインACは未確認です。サニタイザとChromiumには環境のptrace/socket制限の外での実行が必要になる場合があります。
 
-図解は小入力の説明用モデルで、Pólyaは輪の回転/反転を例にします。DP の 6 項目（分割統治DP・Knuth・CHT・Li Chao DP・Slope Trick・Aliens）の図解は[動的計画法・DP最適化のページ](../../visualizations/dp_optimization/index.html)へ、数論の 6 項目（φ・μ・CRT・Garner・Floor Sum・原始根）の図解は[基本数論のページ](../../visualizations/number_theory_basic/index.html)へ移し、C++ と同じ手順で動かしています。C++と図解それぞれを独立した素朴解で検証し、[モデルとの差](../../visualizations/math_a/README.md)を明記しています。
+図解は分野ごとのページで C++ と同じ手順で動かしています。DP の 6 項目（分割統治DP・Knuth・CHT・Li Chao DP・Slope Trick・Aliens）は[動的計画法・DP最適化のページ](../../visualizations/dp_optimization/index.html)、数論の 6 項目（φ・μ・CRT・Garner・Floor Sum・原始根）は[基本数論のページ](../../visualizations/number_theory_basic/index.html)、組合せの 6 項目（Stirling・Bell・分割数・Montmort・Burnside・Pólya）は[組合せ論のページ](../../visualizations/combinatorics/index.html#stirling)にあります。C++と図解それぞれを独立した素朴解で検証しています。

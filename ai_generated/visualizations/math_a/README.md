@@ -6,6 +6,10 @@
 
 > 基本数論の 6 件（[euler_phi](../number_theory_basic/index.html#euler_phi)・[mobius](../number_theory_basic/index.html#mobius)・[crt](../number_theory_basic/index.html#crt)・[garner](../number_theory_basic/index.html#garner)・[floor_sum](../number_theory_basic/index.html#floor_sum)・[primitive_root](../number_theory_basic/index.html#primitive_root)）は、新しい UI の[基本数論の図解](../number_theory_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 組合せ論の 6 件（[stirling](../combinatorics/index.html#stirling)・[bell](../combinatorics/index.html#bell)・[partition_numbers](../combinatorics/index.html#partition_numbers)・[derangements](../combinatorics/index.html#derangements)・[burnside](../combinatorics/index.html#burnside)・[polya](../combinatorics/index.html#polya)）は、新しい UI の[組合せ論の図解](../combinatorics/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> これでこのページの図解はすべて分野ごとのページへ移りました。[このページ](index.html)は移した先の一覧を表示します。
+
 [実装・使用例](../../docs/math_a/README.md) / [一次資料](../../docs/math_a/references.md) / [共通一覧](../index.html)
 
 D&Cの候補範囲、Knuthのopt、直線に変形したDP、Li Chaoのノード、Slope Trickの折れ点と関数、WQSの罰則/区間数、φ/μのSPF、CRTのlcm、Garnerの係数、floor_sumのEuclid、原始根の位数、Stirling/Bell三角形、五角数、Montmort、Burnsideの固定点、Pólyaのcycleを追います。

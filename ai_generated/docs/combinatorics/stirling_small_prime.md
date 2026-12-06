@@ -5,7 +5,7 @@ documentation_of: //combinatorics/stirling_small_prime.hpp
 
 # 小素数法・巨大引数のStirling数（C-03）
 
-[ヘッダ](../../combinatorics/stirling_small_prime.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#stirling_small_prime)
+[ヘッダ](../../combinatorics/stirling_small_prime.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#stirling_small_prime)
 
 ## 使用例
 

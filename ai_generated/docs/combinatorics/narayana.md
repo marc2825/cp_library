@@ -5,7 +5,7 @@ documentation_of: //combinatorics/narayana.hpp
 
 # Narayana数
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#narayana) / [実装](../../combinatorics/narayana.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#narayana) / [実装](../../combinatorics/narayana.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 Dyckパスのpeak数などを数えるNarayana数を、既存二項係数表から計算します。
 
@@ -41,4 +41,4 @@ N(n,k)=C(n,k)C(n,k−1)/n。FactorialTableのunit条件により1..nも可逆で
 
 peakがちょうどk個の括弧列／Dyckパスの数。 [動く小問題](../../examples/combinatorics/narayana_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は[図解の範囲](../../visualizations/b_12_15/README.md)に明記しています。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

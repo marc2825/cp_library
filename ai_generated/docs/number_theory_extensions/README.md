@@ -1,6 +1,6 @@
 # 数論 N全19項目
 
-[一次資料・設計判断](references.md) / [入力を操作できる図解](../../visualizations/number_theory_extensions/index.html)（2 モード。3.13 の 12 項目は[基本数論のページ](../../visualizations/number_theory_basic/index.html)、商 prefix の積・Dirichlet 逆元・素数和・Min_25・乗法的関数の総和の 5 項目は[高度な数論のページ](../../visualizations/number_theory_convolution/index.html)）
+[一次資料・設計判断](references.md) / 入力を操作できる図解は分野ごとのページにあります（3.13 の 12 項目は[基本数論のページ](../../visualizations/number_theory_basic/index.html)、商 prefix の積・Dirichlet 逆元・素数和・Min_25・乗法的関数の総和の 5 項目は[高度な数論のページ](../../visualizations/number_theory_convolution/index.html)、N-06・N-07 は[組合せ論のページ](../../visualizations/combinatorics/index.html#prime_power_binomial)）
 
 C++17、namespace cp。N-01〜N-10、N-20〜N-28を追加しました。N-11〜N-19の行はありません。N-06/07は既存の組合せカテゴリ、商prefixと大規模総和は3.14、ほかは3.13に置き、各all.hppへ登録しています。
 
@@ -11,8 +11,8 @@ C++17、namespace cp。N-01〜N-10、N-20〜N-28を追加しました。N-11〜N
 | N-03 | [一次式modの最小値](../number_theory_basic/min_mod_linear.md) | [C++](../../examples/number_theory_basic/min_mod_linear.cpp) | [操作](../../visualizations/number_theory_basic/index.html#min_mod_linear) |
 | N-04 | [多項式Floor Sum・万能Euclid](../number_theory_basic/floor_sum_polynomial.md) | [C++](../../examples/number_theory_basic/floor_sum_polynomial.cpp) | [操作](../../visualizations/number_theory_basic/index.html#floor_sum_polynomial) |
 | N-05 | [Batch Inversion](../number_theory_basic/batch_inversion.md) | [C++](../../examples/number_theory_basic/batch_inversion.cpp) | [操作](../../visualizations/number_theory_basic/index.html#batch_inversion) |
-| N-06 | [大引数・任意mod二項係数](../combinatorics/prime_power_binomial.md) | [C++](../../examples/combinatorics/prime_power_binomial.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#prime_power_binomial) |
-| N-07 | [巨大なnの階乗 mod p](../combinatorics/large_factorial.md) | [C++](../../examples/combinatorics/large_factorial.cpp) | [操作](../../visualizations/number_theory_extensions/index.html#large_factorial) |
+| N-06 | [大引数・任意mod二項係数](../combinatorics/prime_power_binomial.md) | [C++](../../examples/combinatorics/prime_power_binomial.cpp) | [操作](../../visualizations/combinatorics/index.html#prime_power_binomial) |
+| N-07 | [巨大なnの階乗 mod p](../combinatorics/large_factorial.md) | [C++](../../examples/combinatorics/large_factorial.cpp) | [操作](../../visualizations/combinatorics/index.html#large_factorial) |
 | N-08 | [再利用可能な離散対数表](../number_theory_basic/discrete_log_table.md) | [C++](../../examples/number_theory_basic/discrete_log_table.cpp) | [操作](../../visualizations/number_theory_basic/index.html#discrete_log_table) |
 | N-09 | [商prefix表のDirichlet積](../number_theory_convolution/dirichlet_prefix_product.md) | [C++](../../examples/number_theory_convolution/dirichlet_prefix_product.cpp) | [操作](../../visualizations/number_theory_convolution/index.html#dirichlet_prefix_product) |
 | N-10 | [Dirichlet逆元](../number_theory_convolution/dirichlet_inverse.md) | [C++](../../examples/number_theory_convolution/dirichlet_inverse.cpp) | [操作](../../visualizations/number_theory_convolution/index.html#dirichlet_inverse) |

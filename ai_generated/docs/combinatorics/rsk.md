@@ -5,7 +5,7 @@ documentation_of: //combinatorics/rsk.hpp
 
 # RSK対応と逆対応（C-20）
 
-[ヘッダ](../../combinatorics/rsk.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#rsk)
+[ヘッダ](../../combinatorics/rsk.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#rsk)
 
 ## 使用例
 

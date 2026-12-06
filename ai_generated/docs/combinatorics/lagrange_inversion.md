@@ -5,7 +5,7 @@ documentation_of: //combinatorics/lagrange_inversion.hpp
 
 # Lagrange Inversion
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#lagrange_inversion) / [実装](../../combinatorics/lagrange_inversion.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#lagrange_inversion) / [実装](../../combinatorics/lagrange_inversion.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 g=xφ(g)で暗黙定義される形式的冪級数について、F(g)の指定係数を直接求めます。
 
@@ -41,4 +41,4 @@ O(N log N)時間、O(N)領域（既存FPS冪）。入力のnより先の係数�
 
 暗黙母関数、根付き木・Catalan型の係数抽出。 [動く小問題](../../examples/combinatorics/lagrange_inversion_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は[図解の範囲](../../visualizations/b_12_15/README.md)に明記しています。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

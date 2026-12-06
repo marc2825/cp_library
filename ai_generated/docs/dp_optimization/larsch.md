@@ -44,4 +44,4 @@ noshi91のCC0版を移植し、0行・reset・行数超過のout_of_rangeを追�
 
 先に確定したdp[j]を含むMonge DP。 [動く小問題](../../examples/dp_optimization/larsch_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/dp_test.cpp)は同じ700入力でオンラインに `next_argmin` を呼び、f(i,j) が確定済みの列 j 以下でしか評価されないこと、reset して2周とも素朴DPと一致すること、N行後の`out_of_range`を確かめます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は[図解の範囲](../../visualizations/b_12_15/README.md)に明記しています。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/dp_test.cpp)は同じ700入力でオンラインに `next_argmin` を呼び、f(i,j) が確定済みの列 j 以下でしか評価されないこと、reset して2周とも素朴DPと一致すること、N行後の`out_of_range`を確かめます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

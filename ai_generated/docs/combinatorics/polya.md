@@ -7,7 +7,7 @@ documentation_of: //combinatorics/polya.hpp
 
 群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。
 
-[実装](../../combinatorics/polya.hpp) / [操作できる図解](../../visualizations/math_a/index.html#polya) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
+[実装](../../combinatorics/polya.hpp) / [操作できる図解](../../visualizations/combinatorics/index.html#polya) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
 
 ## API・使用条件
 
@@ -48,6 +48,6 @@ int main() {
 
 使用問題: 回転/反転する輪の彩色と重み付きnecklace。図解で置換ごとのcycleと寄与を追えます。
 
-`python3 verify/run_math_a.py` と `--sanitize` で、使用例・単独/重複include・複数翻訳単位・素朴解との比較を実行します。[独立した検証](../../verify/math_a/)では空入力、同値、法1、使用条件内の境界も扱います。オンラインACは未確認です。図解は小さい入力向けの教材で、数値範囲と簡略化は[図の仕様](../../visualizations/math_a/README.md)を参照してください。
+`python3 verify/run_math_a.py` と `--sanitize` で、使用例・単独/重複include・複数翻訳単位・素朴解との比較を実行します。[独立した検証](../../verify/math_a/)では空入力、同値、法1、使用条件内の境界も扱います。オンラインACは未確認です。
 
 参考: [CMU K. Sutner 群作用・Pólyaの講義](https://www.cs.cmu.edu/~cdm/resources.html)。全体の設計判断は[一次資料一覧](../math_a/references.md)に記載しています。

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorics/large_factorial.hpp"><code>combinatorics/large_factorial.hpp</code></a></p><h1 id="巨大なnの階乗-mod-pn-07">巨大なnの階乗 mod p（N-07）</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#large_factorial">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/combinatorics/index.html#large_factorial">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>large_factorial_mod(uint64 n,int prime,max_block=1000000)</code>。primeは2..2×10^9の素数、合成数はinvalid_argument。n≥primeなら0。r=min(n,prime−1−n)の√rがmax_blockを超えるとlength_error。n=0は1。固定NTT素数だけでなく実行時の任意の素数を受けます。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

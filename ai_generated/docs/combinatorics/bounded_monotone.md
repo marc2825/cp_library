@@ -5,7 +5,7 @@ documentation_of: //combinatorics/bounded_monotone.hpp
 
 # 上下境界付き単調列・格子路（C-02）
 
-[ヘッダ](../../combinatorics/bounded_monotone.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#bounded_monotone)
+[ヘッダ](../../combinatorics/bounded_monotone.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#bounded_monotone)
 
 ## 使用例
 

@@ -7,7 +7,7 @@ documentation_of: //combinatorics/burnside.hpp
 
 群作用で同一視される対象の数を、固定点数の平均から求めます。
 
-[実装](../../combinatorics/burnside.hpp) / [操作できる図解](../../visualizations/math_a/index.html#burnside) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
+[実装](../../combinatorics/burnside.hpp) / [操作できる図解](../../visualizations/combinatorics/index.html#burnside) / [カテゴリ一覧](README.md) / [補完項目・検証](../math_a/README.md)
 
 ## API・使用条件
 
@@ -47,6 +47,6 @@ int main() {
 
 使用問題: 3頂点の輪を2色で塗り、回転を同一視する彩色。一般化は[Pólya](polya.md)。
 
-`python3 verify/run_math_a.py` と `--sanitize` で、使用例・単独/重複include・複数翻訳単位・素朴解との比較を実行します。[独立した検証](../../verify/math_a/)では空入力、同値、法1、使用条件内の境界も扱います。オンラインACは未確認です。図解は小さい入力向けの教材で、数値範囲と簡略化は[図の仕様](../../visualizations/math_a/README.md)を参照してください。
+`python3 verify/run_math_a.py` と `--sanitize` で、使用例・単独/重複include・複数翻訳単位・素朴解との比較を実行します。[独立した検証](../../verify/math_a/)では空入力、同値、法1、使用条件内の境界も扱います。オンラインACは未確認です。
 
 参考: [CMU K. Sutner 群作用・Pólyaの講義](https://www.cs.cmu.edu/~cdm/resources.html)。全体の設計判断は[一次資料一覧](../math_a/references.md)に記載しています。

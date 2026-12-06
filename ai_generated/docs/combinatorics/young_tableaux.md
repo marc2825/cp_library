@@ -5,7 +5,7 @@ documentation_of: //combinatorics/young_tableaux.hpp
 
 # Young図形と標準盤の列挙（C-21）
 
-[ヘッダ](../../combinatorics/young_tableaux.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#young_tableaux)
+[ヘッダ](../../combinatorics/young_tableaux.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#young_tableaux)
 
 ## 使用例
 

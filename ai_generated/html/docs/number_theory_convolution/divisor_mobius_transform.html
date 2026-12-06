@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量注意点">計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/divisor_mobius_transform.hpp"><code>number_theory_convolution/divisor_mobius_transform.hpp</code></a></p><h1 id="約数メビウス変換">約数メビウス変換</h1>
-<div class="math" role="math">f(n)=\sum_{d\mid n}\mu(n/d)F(d)</div>
+<div class="math"><math display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>d</mi><mo>∣</mo><mi>n</mi></mrow></munder><mi>μ</mi><mo stretchy="false">(</mo><mi>n</mi><mo>/</mo><mi>d</mi><mo stretchy="false">)</mo><mi>F</mi><mo stretchy="false">(</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(n)=\sum_{d\mid n}\mu(n/d)F(d)</annotation></semantics></math></div>
 <p>約数ゼータ変換の各更新を、素数もkも逆順で減算して戻します。μ(n)の表を明示的に構築する必要はありません。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/number_theory_convolution/index.html#divisor-mobius">操作できる図解</a> / <a href="../../../number_theory_convolution/divisor_mobius_transform.hpp">実装</a> / <a href="references.html">参考資料</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>

@@ -70,8 +70,138 @@ def split_front_matter(text: str) -> tuple[dict[str, str], str]:
     return meta, body[1:] if body.startswith("\n") else body
 
 
+# ---- 数式：$$ … $$ の TeX をビルド時に MathML へ変換する（外部の script を読まない）---------
+# 解説で使う範囲の TeX だけを扱います。知らない命令があればビルドを止めるので、
+# 新しい記号を使うときはここの表に足してください。
+TEX_IDENTIFIERS = {"mu": "μ", "phi": "φ", "varphi": "φ", "pi": "π", "sigma": "σ", "lambda": "λ",
+                   "alpha": "α", "beta": "β", "emptyset": "∅", "infty": "∞",
+                   "gcd": "gcd", "lcm": "lcm", "min": "min", "max": "max", "log": "log", "deg": "deg"}
+TEX_OPERATORS = {"mid": "∣", "ne": "≠", "neq": "≠", "in": "∈", "notin": "∉", "ge": "≥", "geq": "≥",
+                 "le": "≤", "leq": "≤", "cdot": "⋅", "times": "×", "equiv": "≡", "to": "→",
+                 "ldots": "…", "cdots": "⋯", "dots": "…", "pm": "±", "setminus": "∖", "subseteq": "⊆"}
+TEX_LARGE = {"sum": "∑", "prod": "∏", "bigcup": "⋃", "bigcap": "⋂"}
+TEX_SPACES = {",": "0.1667em", ";": "0.2778em", "quad": "1em", "qquad": "2em", " ": "0.25em"}
+TEX_TOKEN = re.compile(r"\\([A-Za-z]+|.)|(\d+(?:\.\d+)?)|(\s+)|(.)", re.S)
+
+
+class TexError(ValueError):
+    pass
+
+
+def tex_to_mathml(tex: str) -> str:
+    """TeX の数式 1 つを <math display="block"> に変換する。元の TeX は annotation に残す。"""
+    tokens = [(m.group(1), m.group(2), m.group(4)) for m in TEX_TOKEN.finditer(tex) if not m.group(3)]
+    position = 0
+
+    def take():
+        nonlocal position
+        if position >= len(tokens):
+            raise TexError("式が途中で終わっています")
+        position += 1
+        return tokens[position - 1]
+
+    def group() -> str:
+        """{ … } か 1 文字分の引数を読む。"""
+        command, number, char = take()
+        if char == "{":
+            return row("}")
+        if command is not None or number is not None:
+            nonlocal position
+            position -= 1
+            return atom()
+        return element(char)
+
+    def element(char: str) -> str:
+        if char.isalpha():
+            return f"<mi>{html.escape(char)}</mi>"
+        if char == "|":
+            return '<mo stretchy="false" lspace="0" rspace="0">|</mo>'
+        if char in "()[]":
+            return f'<mo stretchy="false">{html.escape(char)}</mo>'
+        return f"<mo>{html.escape('−' if char == '-' else char)}</mo>"
+
+    def atom() -> str:
+        command, number, char = take()
+        if number is not None:
+            return f"<mn>{number}</mn>"
+        if char is not None:
+            if char == "{":
+                return f"<mrow>{row('}')}</mrow>"
+            if char in "^_}":
+                raise TexError(f"{char} の前に式がありません")
+            return element(char)
+        if command in TEX_SPACES:
+            return f'<mspace width="{TEX_SPACES[command]}"/>'
+        if command in "{}|":
+            return f'<mo stretchy="false">{html.escape(command)}</mo>'
+        if command in TEX_IDENTIFIERS:
+            return f"<mi>{TEX_IDENTIFIERS[command]}</mi>"
+        if command in TEX_OPERATORS:
+            return f"<mo>{TEX_OPERATORS[command]}</mo>"
+        if command in TEX_LARGE:
+            return f'<mo largeop="true" movablelimits="false">{TEX_LARGE[command]}</mo>'
+        if command == "bmod":
+            return '<mo lspace="0.5em" rspace="0.5em">mod</mo>'
+        if command in ("mathrm", "operatorname", "text"):
+            words = re.sub(r"<[^>]+>", "", group())
+            return f'<mi mathvariant="normal">{words}</mi>' if command != "text" else f"<mtext>{words}</mtext>"
+        if command == "frac":
+            return f"<mfrac><mrow>{group()}</mrow><mrow>{group()}</mrow></mfrac>"
+        if command == "binom":
+            return (f'<mrow><mo>(</mo><mfrac linethickness="0"><mrow>{group()}</mrow>'
+                    f"<mrow>{group()}</mrow></mfrac><mo>)</mo></mrow>")
+        raise TexError(f"\\{command} には対応していません")
+
+    def row(end: str | None) -> str:
+        nonlocal position
+        parts, prescript = [], None
+        while position < len(tokens):
+            if tokens[position][2] == end and end is not None:
+                position += 1
+                return "".join(parts)
+            base = atom()
+            below = above = None
+            while position < len(tokens) and tokens[position][2] in ("_", "^"):
+                mark = take()[2]
+                if (below if mark == "_" else above) is not None:
+                    raise TexError(f"{mark} が重なっています")
+                if mark == "_":
+                    below = group()
+                else:
+                    above = group()
+            if base == "<mrow></mrow>" and (below, above) != (None, None) and prescript is None:
+                prescript = (below, above)  # {}_n P_k の n のような左下・左上の添字
+                continue
+            if prescript is not None:
+                script = lambda value: "<none/>" if value is None else f"<mrow>{value}</mrow>"
+                parts.append(f"<mmultiscripts>{base}{script(below)}{script(above)}<mprescripts/>"
+                             f"{script(prescript[0])}{script(prescript[1])}</mmultiscripts>")
+                prescript = None
+                continue
+            large = 'largeop="true"' in base
+            if below is not None and above is not None:
+                tag = "munderover" if large else "msubsup"
+                base = f"<{tag}>{base}<mrow>{below}</mrow><mrow>{above}</mrow></{tag}>"
+            elif below is not None:
+                tag = "munder" if large else "msub"
+                base = f"<{tag}>{base}<mrow>{below}</mrow></{tag}>"
+            elif above is not None:
+                tag = "mover" if large else "msup"
+                base = f"<{tag}>{base}<mrow>{above}</mrow></{tag}>"
+            parts.append(base)
+        if end is not None:
+            raise TexError("{ が閉じていません")
+        if prescript is not None:
+            raise TexError("左の添字のあとに式がありません")
+        return "".join(parts)
+
+    body = row(None)
+    return (f'<math display="block"><semantics><mrow>{body}</mrow>'
+            f'<annotation encoding="application/x-tex">{html.escape(tex)}</annotation></semantics></math>')
+
+
 def math_block(state, start_line, end_line, silent):
-    """$$ だけの行で囲まれた数式を、TeX のまま表示するブロックにする。"""
+    """$$ だけの行で囲まれた数式を、MathML で表示するブロックにする。"""
     if state.sCount[start_line] - state.blkIndent >= 4:
         return False
     first = state.src[state.bMarks[start_line] + state.tShift[start_line]:state.eMarks[start_line]].strip()
@@ -104,7 +234,12 @@ def math_block(state, start_line, end_line, silent):
 
 
 def render_math(self, tokens, index, options, env):
-    return f'<div class="math" role="math">{html.escape(tokens[index].content)}</div>\n'
+    tex = tokens[index].content
+    try:
+        return f'<div class="math">{tex_to_mathml(tex)}</div>\n'
+    except TexError as error:
+        line = tokens[index].map[0] + 1 if tokens[index].map else "?"
+        raise SystemExit(f"{env.get('source', '?')}:{line}: 数式を MathML にできません（{error}）: {tex}")
 
 
 def make_parser() -> MarkdownIt:
@@ -188,7 +323,7 @@ class Converter:
             self.rewrite_token(token, source)
             for child in token.children or []:
                 self.rewrite_token(child, source)
-        content = self.parser.renderer.render(tokens, self.parser.options, {})
+        content = self.parser.renderer.render(tokens, self.parser.options, {"source": source})
         content = content.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
         title = meta.get("title") or first_h1 or posixpath.basename(source)[:-3]
         return self.page(source, title, meta, headings, content)

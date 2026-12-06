@@ -5,7 +5,7 @@ documentation_of: //combinatorics/stirling_transform.hpp
 
 # Stirling Transform
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#stirling_transform) / [実装](../../combinatorics/stirling_transform.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#stirling_transform) / [実装](../../combinatorics/stirling_transform.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 第2種Stirling数による三角変換と、符号付き第1種による逆変換を提供します。
 
@@ -41,4 +41,4 @@ O(N²)時間・領域。 標準整数の演算をO(1)として数えています
 
 集合分割で各block数kに重みa[k]を付けた個数。 [動く小問題](../../examples/combinatorics/stirling_transform_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は[図解の範囲](../../visualizations/b_12_15/README.md)に明記しています。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

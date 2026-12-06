@@ -42,4 +42,4 @@ O(N)回のcost評価、O(N)時間・領域。Nは終点番号。
 
 二乗区間費用による任意個数の分割や、Monge辺費用の最短路。 [動く小問題](../../examples/dp_optimization/monge_shortest_path_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/dp_test.cpp)は `(x_j−x_i)²+row_i+col_j` 型の費用で N<60 の700入力を O(N²) の素朴DPと比較し、`path_to(N)` の費用も確かめます。N=10万で費用の評価が100N回未満であることも検査します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は[図解の範囲](../../visualizations/b_12_15/README.md)に明記しています。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/dp_test.cpp)は `(x_j−x_i)²+row_i+col_j` 型の費用で N<60 の700入力を O(N²) の素朴DPと比較し、`path_to(N)` の費用も確かめます。N=10万で費用の評価が100N回未満であることも検査します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

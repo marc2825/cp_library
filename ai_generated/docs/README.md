@@ -92,9 +92,9 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 既存ドキュメントは順次この構成へ揃えます。
 
-[3.12〜3.15 A項目の補完・検証](math_a/README.md) / [追加の18モード図解](../visualizations/math_a/index.html)
+[3.12〜3.15 A項目の補完・検証](math_a/README.md)。図解 18 件は分野ごとのページへ移しました：[動的計画法・DP最適化](../visualizations/dp_optimization/index.html)・[基本数論](../visualizations/number_theory_basic/index.html)・[組合せ論](../visualizations/combinatorics/index.html#stirling)に 6 件ずつ。
 
-[3.12〜3.15 B全30掲載箇所の整備・検証](b_12_15/README.md) / [30モードの図解](../visualizations/b_12_15/index.html)。`make verify-b-12-15`。
+[3.12〜3.15 B全30掲載箇所の整備・検証](b_12_15/README.md)。図解 30 件は分野ごとのページへ移しました：[動的計画法・DP最適化](../visualizations/dp_optimization/index.html)に 7 件、[基本数論](../visualizations/number_theory_basic/index.html)に 8 件、[高度な数論](../visualizations/number_theory_convolution/index.html)に 6 件、[組合せ論](../visualizations/combinatorics/index.html#eulerian_numbers)に 9 件。`make verify-b-12-15`。
 
 - [D-20〜D-35: 動的・永続・多次元データ構造16項目](data_structure_advanced/README.md)（使用例・比較検証・操作できる図解）。
 
@@ -108,8 +108,8 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 [P全14項目のAPI・検証](dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。[図解](../visualizations/dp_optimization/index.html#frontier_dp)。`make verify-dp-extensions`。
 
-[N全19項目のAPI・検証](number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[2モードの図解](../visualizations/number_theory_extensions/index.html)（12 件は[基本数論の図解](../visualizations/number_theory_basic/index.html)、商prefix・素数和・Min_25 など 5 件は[高度な数論の図解](../visualizations/number_theory_convolution/index.html)へ移しました）。`make verify-number-theory-extensions`。
+[N全19項目のAPI・検証](number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。図解は分野ごとのページへ移しました（12 件は[基本数論の図解](../visualizations/number_theory_basic/index.html)、商prefix・素数和・Min_25 など 5 件は[高度な数論の図解](../visualizations/number_theory_convolution/index.html)、巨大二項係数・巨大階乗の 2 件は[組合せ論の図解](../visualizations/combinatorics/index.html#prime_power_binomial)）。`make verify-number-theory-extensions`。
 
 ## 組合せ C全8項目
 
-[C全8項目のAPI・検証](combinatorics_extensions/README.md)。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。[8モードの図解](../visualizations/combinatorics_extensions/index.html)。`make verify-combinatorics-extensions`。
+[C全8項目のAPI・検証](combinatorics_extensions/README.md)。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。図解 8 件は[組合せ論の図解](../visualizations/combinatorics/index.html#q_binomial)へ移しました。`make verify-combinatorics-extensions`。

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量注意点">計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/multiple_zeta_transform.hpp"><code>number_theory_convolution/multiple_zeta_transform.hpp</code></a></p><h1 id="倍数ゼータ変換">倍数ゼータ変換</h1>
-<div class="math" role="math">F(n)=\sum_{k\ge1,\,kn\le N}f(kn)</div>
+<div class="math"><math display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo largeop="true" movablelimits="false">∑</mo><mrow><mi>k</mi><mo>≥</mo><mn>1</mn><mo>,</mo><mspace width="0.1667em"/><mi>k</mi><mi>n</mi><mo>≤</mo><mi>N</mi></mrow></munder><mi>f</mi><mo stretchy="false">(</mo><mi>k</mi><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(n)=\sum_{k\ge1,\,kn\le N}f(kn)</annotation></semantics></math></div>
 <p>素数pごとに <code>f[k]+=f[k*p]</code> をkの大きい順で行います。pの高い冪から低い冪へ値を渡すことで、上限以下の倍数を一度ずつ集めます。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/number_theory_convolution/index.html#multiple-zeta">操作できる図解</a> / <a href="../../../number_theory_convolution/multiple_zeta_transform.hpp">実装</a> / <a href="references.html">参考資料</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>

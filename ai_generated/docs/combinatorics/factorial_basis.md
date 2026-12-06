@@ -5,7 +5,7 @@ documentation_of: //combinatorics/factorial_basis.hpp
 
 # 階乗べきとの基底変換
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#factorial_basis) / [実装](../../combinatorics/factorial_basis.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#factorial_basis) / [実装](../../combinatorics/factorial_basis.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 通常の冪x^kと下降階乗(x)_k、上昇階乗x^(overline k)の係数列を相互変換します。
 
@@ -42,4 +42,4 @@ O(N²)時間・領域。 標準整数の演算をO(1)として数えています
 
 多項式の有限差分、階乗べきの係数、通常の冪への戻し。 [動く小問題](../../examples/combinatorics/factorial_basis_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は[図解の範囲](../../visualizations/b_12_15/README.md)に明記しています。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

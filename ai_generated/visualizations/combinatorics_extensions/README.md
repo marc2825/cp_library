@@ -1,6 +1,10 @@
 # 組合せ C追加項目の図解
 
-[8モードを開く](index.html) / [C++ API・検証](../../docs/combinatorics_extensions/README.md) / [図解一覧](../README.md)
+[図解を開く](index.html) / [C++ API・検証](../../docs/combinatorics_extensions/README.md) / [図解一覧](../README.md)
+
+> 組合せ論の 8 件（[q_binomial](../combinatorics/index.html#q_binomial)・[bounded_monotone](../combinatorics/index.html#bounded_monotone)・[stirling_small_prime](../combinatorics/index.html#stirling_small_prime)・[unlabeled_trees](../combinatorics/index.html#unlabeled_trees)・[rsk](../combinatorics/index.html#rsk)・[young_tableaux](../combinatorics/index.html#young_tableaux)・[hook_length](../combinatorics/index.html#hook_length)・[combinatorial_transforms](../combinatorics/index.html#combinatorial_transforms)）は、新しい UI の[組合せ論の図解](../combinatorics/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> これでこのページの図解はすべて分野ごとのページへ移りました。[このページ](index.html)は移した先の一覧を表示します。
 
 JSON入力の編集、先頭/前/次/最後、再生、エラー表示に対応します。390px幅ではパネルを縦に配置し、表は横スクロールできます。Young盤と格子路はSVGでセルを表示し、現在の位置を強調します。入力を変えて実行し、サンプルボタンで戻せます。
 

@@ -5,7 +5,7 @@ documentation_of: //combinatorics/hook_length.hpp
 
 # Hook-Length / Hook-Content（C-22）
 
-[ヘッダ](../../combinatorics/hook_length.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics_extensions/index.html#hook_length)
+[ヘッダ](../../combinatorics/hook_length.hpp) / [8項目の索引・検証](../combinatorics_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#hook_length)
 
 ## 使用例
 

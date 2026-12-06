@@ -42,7 +42,7 @@ int main() {
 <p>全N行でO(N)回のf評価、時間・領域O(N)。縮約の深さO(log N)。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>先に確定したdp[j]を含むMonge DP。 <a href="../../../examples/dp_optimization/larsch_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は同じ700入力でオンラインに <code>next_argmin</code> を呼び、f(i,j) が確定済みの列 j 以下でしか評価されないこと、reset して2周とも素朴DPと一致すること、N行後の<code>out_of_range</code>を確かめます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は<a href="../../visualizations/b_12_15/README.html">図解の範囲</a>に明記しています。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/dp_test.cpp">検証</a>は同じ700入力でオンラインに <code>next_argmin</code> を呼び、f(i,j) が確定済みの列 j 以下でしか評価されないこと、reset して2周とも素朴DPと一致すること、N行後の<code>out_of_range</code>を確かめます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/dp_optimization/larsch.md">docs/dp_optimization/larsch.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

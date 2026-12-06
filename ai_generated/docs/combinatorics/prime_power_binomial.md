@@ -5,7 +5,7 @@ documentation_of: //combinatorics/prime_power_binomial.hpp
 
 # 大引数・任意mod二項係数（N-06）
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#prime_power_binomial)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#prime_power_binomial)
 
 ## API・条件
 

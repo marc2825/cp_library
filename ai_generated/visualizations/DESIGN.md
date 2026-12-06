@@ -2,7 +2,7 @@
 
 図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は [issue #20](https://github.com/marc2825/cp_library/issues/20) にあります。
 
-共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）・[オフラインクエリ・二次元データ構造](offline_query/index.html)（19 件）・[グラフの探索・最短路・全域木](graph_basic/index.html)（36 件）・[グラフの連結性・分解](graph_connectivity/index.html)（22 件）・[フロー・マッチング](graph_flow/index.html)（18 件）・[グラフの組合せ構造・数え上げ](graph_combinatorics/index.html)（23 件）・[木](tree/index.html)（25 件）・[動的計画法・DP最適化](dp_optimization/index.html)（42 件）・[基本数論](number_theory_basic/index.html)（34 件）・[高度な数論](number_theory_convolution/index.html)（21 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
+共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）・[オフラインクエリ・二次元データ構造](offline_query/index.html)（19 件）・[グラフの探索・最短路・全域木](graph_basic/index.html)（36 件）・[グラフの連結性・分解](graph_connectivity/index.html)（22 件）・[フロー・マッチング](graph_flow/index.html)（18 件）・[グラフの組合せ構造・数え上げ](graph_combinatorics/index.html)（23 件）・[木](tree/index.html)（25 件）・[動的計画法・DP最適化](dp_optimization/index.html)（42 件）・[基本数論](number_theory_basic/index.html)（34 件）・[高度な数論](number_theory_convolution/index.html)（21 件）・[組合せ論](combinatorics/index.html)（32 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
 
 ## 見本
 
