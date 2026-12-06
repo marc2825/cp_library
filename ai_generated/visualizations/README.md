@@ -15,7 +15,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。[12モードの図解](linear_algebra_extensions/index.html)。`make verify-linear-algebra-extensions`。
 
-[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ移しました）。`make verify-polynomial-extensions`。
+[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ移しました）。`make verify-polynomial-extensions`。
 
 [D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。図解はすべて分野ごとのページへ移しました（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)、Rollback 付随情報は [Union-Find の図解](union_find/index.html#rollback_disjoint_set_union_with_data)、区間MEX・過半数は[静的クエリの図解](static_query/index.html#static_range_mex)、両端優先度付きキュー・永続 Leftist Heap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html#double_ended_priority_queue)、時間軸の Segment Tree は[オフラインクエリの図解](offline_query/index.html#segment_tree_over_time)。[旧ページ](data_structure_extensions/index.html)は移動先の一覧を表示します）。`make verify-data-structure-extensions`。
 
@@ -40,7 +40,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。
 
-[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ移しました。
+[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ移しました。
 
 [移した先の一覧](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ、Static Top Tree・Link-Cut Tree・Euler Tour Tree・動的全方位木 DP・木の同型判定・距離分布・Contour Query・動的直径は[木の図解](tree/index.html)へ、マージ過程の木は [Union-Find の図解](union_find/index.html#merge_tree)へ移しました。
 
@@ -254,21 +254,17 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 
 NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`、移してきた 20 件は `convolution/product_model.js`（係数の環・中間積・転置・オンライン・多次元・等比点）と `transform_model.js`（64 ビット・AVX2・倍化の NTT、Rader・Bluestein の FFT、FWHT・ビット演算の畳み込み）で計算します。GCD・LCM 畳み込みは[高度な数論の図解](number_theory_convolution/index.html#gcd)、Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html#min_plus_convolution)と同じモデルを使います。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています（浮動小数点の FFT は 10^-6 の桁まで）。NTT の容量（法 17 なら 16、法 97 なら 32）を超える長さの例外、素朴な積と NTT・Karatsuba の切り替え（短い方が 32 以下か）、long long の範囲の確認も C++ のとおりです。巡回積・桁の畳み込み・ブロックの積など、内側で使う畳み込みの値は定義どおりの和で求め、NTT の各段は NTT の図解で追えるようにしています。置き換えと入力の上限は、各図解の「図で省略していること」に書いています。
 
-## 3.17 多項式・形式的冪級数（FPS）
+## 3.17 多項式・形式的冪級数（33 件）
 
-- [多項式の加減乗](fps/index.html#polynomial)
-- [微積分・係数切り詰め](fps/index.html#calculus)
-- [FPS逆数 inv](fps/index.html#inv)
-- [FPS対数 log](fps/index.html#log)
-- [FPS指数 exp](fps/index.html#exp)
-- [FPS累乗 pow](fps/index.html#pow)
-- [FPS平方根 sqrt](fps/index.html#sqrt)
-- [多項式除算・剰余](fps/index.html#division)
-- [多点評価](fps/index.html#multipoint)
-- [多項式補間](fps/index.html#interpolation)
-- [Taylor Shift](fps/index.html#taylor)
-- [Bostan–Mori](fps/index.html#bostan)
-- [仕様・使用例・計算量・問題例](../docs/fps/README.md)
+[多項式・形式的冪級数の図解](fps/index.html) / [API・usage・計算量・問題例](../docs/fps/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 16 番目のページです。
+
+- 多項式の基本演算：[加減乗](fps/index.html#polynomial)、[微分・積分・切り詰め](fps/index.html#calculus)、[除算](fps/index.html#division)、[Taylor Shift](fps/index.html#taylor)、[不定和分](fps/index.html#polynomial_prefix_sum)
+- FPS の Newton 法・係数の漸化式：[逆数](fps/index.html#inv)、[対数](fps/index.html#log)、[指数](fps/index.html#exp)、[累乗](fps/index.html#pow)、[平方根](fps/index.html#sqrt)、[疎な FPS](fps/index.html#sparse_fps)、[オンライン FPS](fps/index.html#online_fps)、[合成逆関数](fps/index.html#compositional_inverse)、[微分方程式](fps/index.html#differential_equation)、[多変数 FPS](fps/index.html#multivariate_fps)
+- 係数の取り出し・合成・変数変換：[Bostan–Mori](fps/index.html#bostan)、[Power Projection](fps/index.html#power_projection)、[合成](fps/index.html#composition)、[高速合成](fps/index.html#fast_composition)、[一次分数変換](fps/index.html#fractional_linear_transform)、[部分和の数え上げ](fps/index.html#sharp_p_subset_sum)
+- 多点評価・補間・部分分数：[多点評価](fps/index.html#multipoint)、[補間](fps/index.html#interpolation)、[積木](fps/index.html#subproduct_tree)、[部分分数分解](fps/index.html#partial_fraction)、[多項式行列](fps/index.html#polynomial_matrix)
+- 有限体の多項式：[GCD](fps/index.html#polynomial_gcd)、[拡張互除法・剰余の逆元](fps/index.html#polynomial_extended_gcd)、[剰余つき累乗](fps/index.html#polynomial_mod_pow)、[終結式・判別式](fps/index.html#polynomial_resultant)、[因数分解](fps/index.html#polynomial_factorization)、[根の列挙](fps/index.html#polynomial_roots)、[Composed Sum / Product](fps/index.html#composed_polynomial)
+
+基本の 12 件は `fps/model.js`、移してきた 21 件は `fps/polynomial_model.js`（GCD・終結式・因数分解・根・積木・部分分数・多項式行列・Composed など、多項式としての操作）と `series_model.js`（合成・合成逆関数・疎な FPS・オンライン FPS・Power Projection・高速合成・一次分数変換・多変数 FPS・微分方程式・部分和の数え上げ）で計算します。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。fps_max_size（法 17 なら 8、法 97 なら 16）を超える精度の例外、因数分解・根の列挙の乱択（C++ と同じ SplitMix64 の乱数）も同じです。
 
 12モードで係数、出力精度、指数、移動量、評価点を変更できます。Newton法の補正・確定精度、積木の各多項式と剰余、補間の重み、Bostan–Moriの偶奇抽出を追います。図の積は定義式、除算は筆算を使い、C++のNTTによる高速化は説明へ分けています。BigIntで計算し、先頭0・平方根なし・法で重複する点・uint64の最大値を試せます。
 
@@ -414,6 +410,7 @@ node verify/visualizations/convolution_model_test.js
 node verify/visualizations/convolution_variants_model_test.js
 node verify/visualizations/convolution_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/fps_model_test.js
+node verify/visualizations/fps_variants_model_test.js
 node verify/visualizations/fps_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/linear_recurrence_model_test.js
 node verify/visualizations/linear_recurrence_browser_test.mjs --browser /path/to/chromium

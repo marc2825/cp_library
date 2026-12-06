@@ -7,7 +7,7 @@ documentation_of: //fps/composition.hpp
 
 有限多項式fをgへ代入した低次項を求めます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#composition) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/fps/index.html#composition) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

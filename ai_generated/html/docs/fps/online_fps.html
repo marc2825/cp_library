@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/online_fps.hpp"><code>fps/online_fps.hpp</code></a></p><h1 id="online-fps">Online FPS</h1>
 <p>入力が順に確定する状況で、逆数またはexpの同次数係数を返します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#online_fps">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#online_fps">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>OnlineFPSInverse&lt;Mod,Root&gt;(terms)</code>、<code>OnlineFPSExp&lt;Mod,Root&gt;(terms)</code>、<code>append(int)-&gt;int</code>、<code>size()</code>。terms≤fps_max_size、expはterms≤Mod。</p>
 <p>逆数はa0≠0、expはa0=0。最初のappendで検査し、拒否された先頭入力は訂正できます。以降はRelaxedConvolutionで既知部分の和を転送します。満杯はlength_error。途中のメモリ等の例外後の再利用は保証しません。</p>

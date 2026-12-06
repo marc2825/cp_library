@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/polynomial_gcd.hpp"><code>fps/polynomial_gcd.hpp</code></a></p><h1 id="polynomial-gcd">Polynomial GCD</h1>
 <p>2多項式のmonicな最大公約多項式をEuclid法で求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#polynomial_gcd">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#polynomial_gcd">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>polynomial_gcd&lt;Mod,Root&gt;(a,b)</code>→vector<int>。gcd(0,0)は空。入力の有効長≤fps_max_size。</p>
 <p>零多項式は空に正規化。非零結果の最高次係数は1。片方が0なら他方をmonic化。根の共通部分だけでなく重複度も扱います。</p>

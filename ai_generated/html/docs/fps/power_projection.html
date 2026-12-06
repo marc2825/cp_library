@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/power_projection.hpp"><code>fps/power_projection.hpp</code></a></p><h1 id="power-projectionq-27">Power Projection（Q-27）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../polynomial_extensions/README.html">Q全31項目</a> / <a href="../../../fps/power_projection.hpp">実装</a> / <a href="../../../visualizations/polynomial_extensions/index.html#projection">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../polynomial_extensions/README.html">Q全31項目</a> / <a href="../../../fps/power_projection.hpp">実装</a> / <a href="../../../visualizations/fps/index.html#power_projection">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>power_projection&lt;Mod,Root&gt;(weights,g,count)</code> → count項、結果k=Σ weights[i][x^i]g^k。</p>
 <p>weights長が打切り精度。gの定数は非零でも可。空weightsは全0、count=0は空。内部二変数積がNTT容量を超えるとlength_error。</p>
@@ -46,7 +46,7 @@ int main() { print(cp::power_projection({1, 2, 3, 4}, {0, 1, 1}, 4)); }
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p>通常FPSの双対合成、冪の係数に対する重み付き集約に使用します。</p>
 <p><a href="../polynomial_extensions/README.html#%E6%A4%9C%E8%A8%BC">Qの比較検証</a>で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。</p>
-<p><a href="../polynomial_extensions/references.html">一次資料と設計判断</a>。図解は小規模入力用の説明モデルで、高速実装と異なる手順を使う箇所は各ステップと<a href="../../visualizations/polynomial_extensions/README.html">対応範囲</a>に記載しています。</p>
+<p><a href="../polynomial_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/fps/index.html#power_projection">図解</a>は C++ と同じ値・同じ例外の条件で動きます。図で省略していることは、図解の「図で省略していること」に書いています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/fps/power_projection.md">docs/fps/power_projection.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

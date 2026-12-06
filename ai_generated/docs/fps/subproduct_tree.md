@@ -7,7 +7,7 @@ documentation_of: //fps/subproduct_tree.hpp
 
 点集合の積木を保存し、同じ点での評価・補間を繰り返せます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#subproduct_tree) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/fps/index.html#subproduct_tree) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

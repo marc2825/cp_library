@@ -62,14 +62,14 @@ node verify/visualizations/fps_browser_test.mjs --browser /path/to/chromium
 
 ## 3.16〜3.20 B項目
 
-- [FPS合成](composition.md) / [操作できる図解](../../visualizations/b_16_20/index.html#composition)
-- [FPS合成逆関数](compositional_inverse.md) / [操作できる図解](../../visualizations/b_16_20/index.html#compositional_inverse)
-- [Sparse FPS](sparse_fps.md) / [操作できる図解](../../visualizations/b_16_20/index.html#sparse_fps)
-- [Online FPS](online_fps.md) / [操作できる図解](../../visualizations/b_16_20/index.html#online_fps)
-- [Polynomial GCD](polynomial_gcd.md) / [操作できる図解](../../visualizations/b_16_20/index.html#polynomial_gcd)
-- [Polynomial Mod Pow](polynomial_mod_pow.md) / [操作できる図解](../../visualizations/b_16_20/index.html#polynomial_mod_pow)
-- [Subproduct Tree](subproduct_tree.md) / [操作できる図解](../../visualizations/b_16_20/index.html#subproduct_tree)
-- [Partial Fraction Decomposition](partial_fraction.md) / [操作できる図解](../../visualizations/b_16_20/index.html#partial_fraction)
+- [FPS合成](composition.md) / [操作できる図解](../../visualizations/fps/index.html#composition)
+- [FPS合成逆関数](compositional_inverse.md) / [操作できる図解](../../visualizations/fps/index.html#compositional_inverse)
+- [Sparse FPS](sparse_fps.md) / [操作できる図解](../../visualizations/fps/index.html#sparse_fps)
+- [Online FPS](online_fps.md) / [操作できる図解](../../visualizations/fps/index.html#online_fps)
+- [Polynomial GCD](polynomial_gcd.md) / [操作できる図解](../../visualizations/fps/index.html#polynomial_gcd)
+- [Polynomial Mod Pow](polynomial_mod_pow.md) / [操作できる図解](../../visualizations/fps/index.html#polynomial_mod_pow)
+- [Subproduct Tree](subproduct_tree.md) / [操作できる図解](../../visualizations/fps/index.html#subproduct_tree)
+- [Partial Fraction Decomposition](partial_fraction.md) / [操作できる図解](../../visualizations/fps/index.html#partial_fraction)
 
 [全31項目のAPI・条件・比較検証](../b_16_20/README.md)。`python3 verify/run_b_16_20.py` / `--sanitize` / `make verify-b-16-20`。
 
@@ -77,16 +77,16 @@ node verify/visualizations/fps_browser_test.mjs --browser /path/to/chromium
 
 [Q全31項目と検証](../polynomial_extensions/README.md)。既存APIを保持し、以下を追加しました。
 
-- Q-01 [多項式拡張GCD・剰余逆元](polynomial_extended_gcd.md) / [図解](../../visualizations/polynomial_extensions/index.html#extended_gcd)
-- Q-02 [終結式・判別式](polynomial_resultant.md) / [図解](../../visualizations/polynomial_extensions/index.html#resultant)
-- Q-03 [有限体上の多項式因数分解](polynomial_factorization.md) / [図解](../../visualizations/polynomial_extensions/index.html#factorization)
-- Q-08 [Sharp P Subset Sum](sharp_p_subset_sum.md) / [図解](../../visualizations/polynomial_extensions/index.html#subset_sum)
-- Q-09 [多項式の不定和分](polynomial_prefix_sum.md) / [図解](../../visualizations/polynomial_extensions/index.html#prefix_sum)
-- Q-27 [Power Projection](power_projection.md) / [図解](../../visualizations/polynomial_extensions/index.html#projection)
-- Q-28 [有限体の根の列挙](polynomial_roots.md) / [図解](../../visualizations/polynomial_extensions/index.html#roots)
-- Q-29 [高速FPS合成](fast_composition.md) / [図解](../../visualizations/polynomial_extensions/index.html#composition)
-- Q-30 [FPSの一次分数変数変換](fractional_linear_transform.md) / [図解](../../visualizations/polynomial_extensions/index.html#fractional)
-- Q-31 [多変数FPS](multivariate_fps.md) / [図解](../../visualizations/polynomial_extensions/index.html#multivariate)
-- Q-33 [FPSの微分方程式](differential_equation.md) / [図解](../../visualizations/polynomial_extensions/index.html#ode)
-- Q-24 [多項式行列式・評価行列Prefix Product](polynomial_matrix.md) / [図解](../../visualizations/polynomial_extensions/index.html#polynomial_matrix)
-- Q-34 [Composed Sum / Product](composed_polynomial.md) / [図解](../../visualizations/polynomial_extensions/index.html#composed)
+- Q-01 [多項式拡張GCD・剰余逆元](polynomial_extended_gcd.md) / [図解](../../visualizations/fps/index.html#polynomial_extended_gcd)
+- Q-02 [終結式・判別式](polynomial_resultant.md) / [図解](../../visualizations/fps/index.html#polynomial_resultant)
+- Q-03 [有限体上の多項式因数分解](polynomial_factorization.md) / [図解](../../visualizations/fps/index.html#polynomial_factorization)
+- Q-08 [Sharp P Subset Sum](sharp_p_subset_sum.md) / [図解](../../visualizations/fps/index.html#sharp_p_subset_sum)
+- Q-09 [多項式の不定和分](polynomial_prefix_sum.md) / [図解](../../visualizations/fps/index.html#polynomial_prefix_sum)
+- Q-27 [Power Projection](power_projection.md) / [図解](../../visualizations/fps/index.html#power_projection)
+- Q-28 [有限体の根の列挙](polynomial_roots.md) / [図解](../../visualizations/fps/index.html#polynomial_roots)
+- Q-29 [高速FPS合成](fast_composition.md) / [図解](../../visualizations/fps/index.html#fast_composition)
+- Q-30 [FPSの一次分数変数変換](fractional_linear_transform.md) / [図解](../../visualizations/fps/index.html#fractional_linear_transform)
+- Q-31 [多変数FPS](multivariate_fps.md) / [図解](../../visualizations/fps/index.html#multivariate_fps)
+- Q-33 [FPSの微分方程式](differential_equation.md) / [図解](../../visualizations/fps/index.html#differential_equation)
+- Q-24 [多項式行列式・評価行列Prefix Product](polynomial_matrix.md) / [図解](../../visualizations/fps/index.html#polynomial_matrix)
+- Q-34 [Composed Sum / Product](composed_polynomial.md) / [図解](../../visualizations/fps/index.html#composed_polynomial)

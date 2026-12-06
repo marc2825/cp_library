@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/sparse_fps.hpp"><code>fps/sparse_fps.hpp</code></a></p><h1 id="sparse-fps">Sparse FPS</h1>
 <p>非零項が少ない入力から、逆数・log・exp・非負整数冪のdenseな低次項を生成します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#sparse_fps">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#sparse_fps">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SparseFPS=vector&lt;pair&lt;size_t,int&gt;&gt;</code>。<code>sparse_fps_inv&lt;Mod&gt;(terms,n)</code>、<code>_log</code>、<code>_exp</code>、<code>_pow(terms,uint64 exponent,n)</code>。次数の重複・順序は任意。</p>
 <p>n次以上は無視し重複は加算。invはa0≠0、logはa0=1、expはa0=0。log/expはn≤Mod、powは先頭次数を移動した残りの精度≤Modが必要。invは次数の除算なし。powは0^0=1、先頭次数×指数の超過を避けます。n=0は空。</p>

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/subproduct_tree.hpp"><code>fps/subproduct_tree.hpp</code></a></p><h1 id="subproduct-tree">Subproduct Tree</h1>
 <p>点集合の積木を保存し、同じ点での評価・補間を繰り返せます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#subproduct_tree">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#subproduct_tree">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SubproductTree&lt;Mod,Root&gt;(points)</code>、<code>size()</code>、<code>product()</code>（const参照）、<code>evaluate(f)</code>、<code>interpolate(values)</code>。点数&lt;L、評価多項式の有効長≤L、L=fps_max_size。</p>
 <p>積はΠ(x-points[i])。評価は重複点可、補間は法で相異なる点が必要。空の積は{1}、空の補間・評価は空。既存polynomial_interpolationもこの公開型を使うよう統合しました。</p>
