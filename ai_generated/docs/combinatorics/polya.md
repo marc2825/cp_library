@@ -11,9 +11,9 @@ documentation_of: //combinatorics/polya.hpp
 
 ## API・使用条件
 
-`CycleIndex(group)`のgroupはvector<vector<int>>で、各行は0..N-1の置換。`degree()`、`group_order()`、`terms()`（cycle個数ベクトル→重複数）を取得できます。`colorings(colors,mod)`は等価な彩色の個数。`evaluate(weights,mod)`は長さiのcycleへweights[i]を代入します。weightsは長さN+1、0番は未使用。
+`CycleIndex(group)`のgroupはvector<vector<int>>で、各行は0..N-1の置換。`degree()`、`group_order()`、`terms()`（cycle個数ベクトル→重複数）を取得できます。`colorings(colors,modulus)`は等価な彩色の個数。`evaluate(weights,modulus)`は長さiのcycleへweights[i]を代入します。weightsは長さN+1、0番は未使用。
 
-群は空でなく全要素を列挙すること。置換の長さ・範囲・全単射性を検査しますが、群の閉性と列挙の正しさは検査しません。群作用が非忠実なら同じ置換になる群要素も含めます。colors>=0、mod>0で群の位数がmodに対し可逆であること。非可逆はdomain_error、不正入力はinvalid_argument。N=0の空配置は1、colors=0かつN>0は0。
+群は空でなく全要素を列挙すること。置換の長さ・範囲・全単射性を検査しますが、群の閉性と列挙の正しさは検査しません。群作用が非忠実なら同じ置換になる群要素も含めます。colors>=0、modulus>0で群の位数がmodulusに対し可逆であること。非可逆はdomain_error、不正入力はinvalid_argument。N=0の空配置は1、colors=0かつN>0は0。
 
 色cの重みをw_cとするとweights[i]=sum_c w_c^iを渡します。これは重み付き軌道の和で、各色の使用個数を指定する多変数係数抽出APIは含みません。
 

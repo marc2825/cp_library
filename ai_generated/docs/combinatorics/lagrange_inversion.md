@@ -27,7 +27,7 @@ int main() {
 
 ## API・使用条件
 
-`lagrange_inversion_coefficient<Mod,Root>(phi,function,n)`→int。係数は昇冪vector<int>、素数Mod、0<=n<Mod。n=0はF(0)。φ(0)=0も可。既存FPSの精度上限に従う。
+`lagrange_inversion_coefficient<Mod,Root>(phi,function,n)`→int。係数は昇冪vector<int>、素数Mod、0<=n<Mod（n>=Modは`domain_error`）。n=0はF(0)。φ(0)=0も可。既存FPSの精度上限に従う。
 
 ## 仕組み・境界条件
 
@@ -41,4 +41,4 @@ O(N log N)時間、O(N)領域（既存FPS冪）。入力のnより先の係数�
 
 暗黙母関数、根付き木・Catalan型の係数抽出。 [動く小問題](../../examples/combinatorics/lagrange_inversion_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

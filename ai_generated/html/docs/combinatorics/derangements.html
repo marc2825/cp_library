@@ -22,8 +22,8 @@
 <p>固定点が一つもない順列の個数を求めます。</p>
 <p><a href="../../../combinatorics/derangements.hpp">実装</a> / <a href="../../../visualizations/combinatorics/index.html#derangements">操作できる図解</a> / <a href="README.html">カテゴリ一覧</a> / <a href="../math_a/README.html">補完項目・検証</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>derangements(max_n,mod=998244353)</code> → vector<long long>、D(0)=1、D(1)=0。</p>
-<p>N&gt;=0、mod&gt;0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。</p>
+<p><code>derangements(max_n,modulus=998244353)</code> → vector<long long>、D(0)=1、D(1)=0。</p>
+<p>N&gt;=0、modulus&gt;0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。</p>
 <h2 id="原理と計算量">原理と計算量 <a class="heading-anchor" href="#原理と計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>要素nの行き先をn-1通りから選び、その相手と2-cycleにする場合と長いcycleへ挿入する場合へ分けてD(n)=(n-1)(D(n-1)+D(n-2))です。</p>
 <p>O(N)回の安全なmod演算/O(N)領域。大きな法の乗算にはO(log mod)かかる場合があります。</p>

@@ -39,7 +39,7 @@ int main() {
 <p><code>RSKPair&lt;Upper,Lower&gt;</code> は <code>insertion</code>（Lower型のP）と <code>recording</code>（Upper型のQ）を保持します。<code>rsk_word(vector&lt;T&gt;,less)</code> はQに1始まりのsize_t添字を記録。<code>inverse_rsk_word(pair,less)</code> で元の列へ戻します。</p>
 <p><code>rsk_biword(vector&lt;pair&lt;U,L&gt;&gt;,upper_less,lower_less)</code> は上段、同値なら下段の辞書順に整列した二行配列を受け、<code>inverse_rsk_biword</code> はその順序で復元。比較関数はstrict weak orderで、両方向に同じものを渡します。値はコピー可能、交換可能であることが必要です。</p>
 <p><code>rsk_matrix(vector&lt;vector&lt;uint64_t&gt;&gt;,max_entries=1000000)</code> は矩形非負整数行列を(行+1,列+1)の多重集合へ展開。<code>inverse_rsk_matrix(pair,rows,columns,max_cells=1000000)</code> は末尾0行/列を含む明示サイズへ復元します。0行では列数はvectorに保持されません。</p>
-<p>未整列biword、不正な盤、shape不一致、word版Qが1..Nの標準盤でない場合は <code>invalid_argument</code>。行列の展開数/出力セル数予算超過は <code>length_error</code>、復元ラベルが指定行列の外なら <code>out_of_range</code>。逆操作は盤を値渡しでコピーし、呼出し元は保持します。</p>
+<p>未整列biword、長方形でない <code>rsk_matrix</code> の行列、不正な盤、shape不一致、word版Qが1..Nの標準盤でない場合は <code>invalid_argument</code>。行列の展開数/出力セル数予算超過は <code>length_error</code>、復元ラベルが指定行列の外なら <code>out_of_range</code>。逆操作は盤を値渡しでコピーし、呼出し元は保持します。</p>
 <h2 id="仕組み">仕組み <a class="heading-anchor" href="#仕組み" aria-label="この見出しへのリンク">#</a></h2>
 <p>行の最初の「挿入値より大きい」セルを置換し、追い出した値を次の行へ送ります。追い出すセルがなければ行末へ追加して、その位置に時刻/上段値を記録。行は弱増加、列は狭義増加になります。</p>
 <p>逆操作はQの最大値のうち最も右のセルから取り除き、上の行の「取り出した値より小さい最も右のセル」と交換して戻ります。wordのPの第1行長は最長非減少部分列の長さ。比較方向を変える場合も同じ規則です。</p>

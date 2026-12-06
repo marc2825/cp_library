@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
@@ -122,6 +123,8 @@ def main():
         run(compiler+flags+runtime+[str(temp/'first.cpp'),str(temp/'second.cpp'),'-o',str(temp/'multi')]);run([str(temp/'multi')])
         print('reverse includes / existing categories / multiple translation units: passed',flush=True)
         for name,expected in EXAMPLES.items():
+            doc=re.search(r'```cpp\n(.*?)```',(ROOT/f'docs/combinatorics/{name}.md').read_text(encoding='utf-8'),re.S)
+            assert doc and doc.group(1)==(ROOT/f'examples/combinatorics/{name}.cpp').read_text(encoding='utf-8'),f'{name}: doc block differs from example'
             actual=run([str(compile(ROOT/f'examples/combinatorics/{name}.cpp'))]);assert actual==expected,(name,actual,expected)
         for source in sorted((ROOT/'verify/combinatorics').glob('*.test.cpp')):protocol(source.name.removesuffix('.test.cpp'),compile(source))
         print('6 examples; 6 judge wrappers / 384 independent protocol cases passed',flush=True)

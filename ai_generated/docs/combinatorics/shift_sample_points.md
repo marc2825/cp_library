@@ -28,7 +28,7 @@ int main() {
 
 ## API・使用条件
 
-`shift_sample_points<Mod,Root>(samples,long long first,size_t count)`→vector<int>。deg f<N、N<=Mod、Nとcountはfps_max_size()未満（ProductTreeの上限）。firstは負数や法の周回も可。空samplesは零多項式として扱う。
+`shift_sample_points<Mod,Root>(samples,long long first,size_t count)`→vector<int>。deg f<N、N<=Mod（超えると`domain_error`）、Nとcountはfps_max_size()未満（ProductTreeの上限、超えると`length_error`）。firstは負数や法の周回も可。空samplesは零多項式として扱う。
 
 ## 仕組み・境界条件
 
@@ -42,4 +42,4 @@ O((N+M) log²(N+M+1))時間、ProductTreeの領域O((N+M) log(N+M+1))。 標準�
 
 [Shift of Sampling Points of Polynomial](https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial)。 [動く小問題](../../examples/combinatorics/shift_sample_points_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

@@ -11,9 +11,9 @@ N要素の集合を、順序のない非空ブロックへ分ける方法を数�
 
 ## API・使用条件
 
-`bell_numbers(max_n,mod=998244353)` → vector<long long>、添字0..N。B(0)=1。
+`bell_numbers(max_n,modulus=998244353)` → vector<long long>、添字0..N。B(0)=1。
 
-N>=0、mod>0。法1・合成数・LLONG_MAXも可。不正入力はinvalid_argument。
+N>=0、modulus>0。法1・合成数・LLONG_MAXも可。不正入力はinvalid_argument。
 
 ## 原理と計算量
 

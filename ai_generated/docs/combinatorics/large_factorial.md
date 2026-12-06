@@ -34,7 +34,7 @@ int main() {
 
 Wilsonの定理で短い側へ移し、長さB=⌊√r⌋の積多項式を構築、Bの倍数で多点評価してブロック積を得ます。積・剰余木と既存convolution_modの3本NTTを共有。M(B)=O(B log B)としてO(M(B) log B+√r)時間、O(B log B)領域。r≤1は定数時間です。
 
-BigInt / BigRationalを使用するヘッダにはBoostのヘッダが必要です。記載した任意精度演算回数とビット計算量は区別してください。
+このヘッダは `number_theory_basic/detail/advanced_arithmetic.hpp` 経由でBigInt（Boost.Multiprecision）をincludeするため、Boostのヘッダが必要です。
 
 ## 使用する問題
 
@@ -42,6 +42,6 @@ BigInt / BigRationalを使用するヘッダにはBoostのヘッダが必要で�
 
 ## 検証・参考資料
 
-`make verify-number-theory-extensions` のDebug/Release、libstdc++ debug mode、ASan/UBSan/LeakSanitizerを対象にしています。小入力の独立な全探索・素朴式、空/不正入力・予算境界、大引数を確認します。対象別の比較方法と実行結果は[検証一覧](../number_theory_extensions/README.md#検証)を参照。オンライン提出ACは未確認です。
+`make verify-number-theory-extensions`（`python3 verify/run_number_theory_extensions.py`）が `-O2` のDebug/Release（`-DNDEBUG`）を、`--sanitize` がASan/UBSanを、`python3 -m tools.cp_tools.suite --stdlib-debug --runners number_theory_extensions` がlibstdc++ debug modeを確認します。小入力の独立な全探索・素朴式、空/不正入力・予算境界、大引数を確認します。対象別の比較方法と実行結果は[検証一覧](../number_theory_extensions/README.md#検証)を参照。オンライン提出ACは未確認です。
 
 [一次資料・共有部品・設計判断](../number_theory_extensions/references.md)。外部ソースコードの転載はせず、既存の共通部品と数学的恒等式から実装しています。

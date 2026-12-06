@@ -1908,7 +1908,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/prime_power_binomial.hpp",
       "documentation": "ai_generated/docs/combinatorics/prime_power_binomial.md",
-      "description": "PrimePowerBinomial(m,max_table_entries=2000000) は正のuint64法を固定し、choose(uint64 n,uint64 k) を繰り返し呼べます。k>nは0、法1も0。各素数冪qについてq+1セルが必要で、その合計が予算を超えればlength_error。例えば10^9+7の表は既定予算では作れません。巨大",
+      "description": "PrimePowerBinomial(m,max_table_entries=2000000) は正のuint64法を固定し（0はinvalid_argument）、choose(uint64 n,uint64 k) を繰り返し呼べます。k>nは0、法1も0。各素数冪qについてq+1セルが必要で、その合計が予算を超えればlength_error。例えば10^",
       "keywords": [
         "combinatorics",
         "組合せ論"

@@ -727,7 +727,7 @@
 </tr>
 <tr>
 <td>prime power binomial / 大引数・任意mod二項係数 / combinatorics / 組合せ論</td>
-<td>PrimePowerBinomial(m,max_table_entries=2000000) は正のuint64法を固定し、choose(uint64 n,uint64 k) を繰り返し呼べます。k&gt;nは0、法1も0。各素数冪qについてq+1セルが必要で、その合計が予算を超えればlength_error。例えば10^9+7の表は既定予算では作れません。巨大</td>
+<td>PrimePowerBinomial(m,max_table_entries=2000000) は正のuint64法を固定し（0はinvalid_argument）、choose(uint64 n,uint64 k) を繰り返し呼べます。k&gt;nは0、法1も0。各素数冪qについてq+1セルが必要で、その合計が予算を超えればlength_error。例えば10^</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/prime_power_binomial.hpp">Source</a></td>
 <td><a href="docs/combinatorics/prime_power_binomial.html">Docs</a></td>
