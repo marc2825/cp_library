@@ -1038,76 +1038,6 @@
    "summary": "入力を変えて状態の更新と復元結果を確認します。"
   },
   {
-   "page": "graph_advanced",
-   "mode": "connected_graph_count",
-   "code": "G-29",
-   "title": "ラベル付き連結グラフ数",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "strongly_connected_graph_count",
-   "code": "G-30",
-   "title": "強連結有向グラフ数",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "euler_circuit_count",
-   "code": "G-31",
-   "title": "Euler閉路数（BEST定理）",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "graph_isomorphism",
-   "code": "G-32",
-   "title": "一般グラフの厳密同型判定",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "series_parallel_decomposition",
-   "code": "G-33",
-   "title": "二端子直並列グラフ分解",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "minimum_edge_cover",
-   "code": "G-03",
-   "title": "最小辺被覆",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "degree_sequence",
-   "code": "G-07",
-   "title": "次数列の判定と構成",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "dag_maximum_antichain",
-   "code": "G-11",
-   "title": "DAGの最大反鎖",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "vizing_edge_coloring",
-   "code": "G-12",
-   "title": "一般単純グラフのΔ+1辺彩色",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "min_cost_disjoint_paths",
-   "code": "G-15",
-   "title": "最小費用の辺素・頂点素パス",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
    "page": "union_find",
    "mode": "ordinary",
    "title": "Union-Find と連結成分",
@@ -2043,48 +1973,6 @@
    "mode": "binomial_prefix_sum",
    "title": "二項係数のPrefix Sum",
    "summary": "Pascal表の各行を累積し、二項係数のprefixと添字区間和を求めます。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "chromatic_polynomial",
-   "title": "彩色多項式",
-   "summary": "独立集合による頂点集合の分割数をsubset DPで数え、下降階乗(x)_kの基底から通常の係数へ変換します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "count_four_cycles",
-   "title": "C4の個数",
-   "summary": "次数と番号の順序で一番大きい頂点を固定し、その下の2辺walkを同じ終点ごとに組み合わせます。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "maximal_clique_enumeration",
-   "title": "極大クリーク列挙",
-   "summary": "既存のpivot付きBron–Kerboschを共通入口から使用します。「これ以上頂点を足せない」クリークをそれぞれ一度列挙します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "steiner_tree",
-   "title": "Steiner Tree DP",
-   "summary": "terminal集合を部分集合ごとに併合し、multi-source Dijkstraで根の位置を広げるDreyfus–Wagner法です。使用した辺も復元します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "dag_minimum_path_cover",
-   "title": "DAGの最小Path Cover",
-   "summary": "元の辺を左→右に写した二部グラフの最大マッチングを求め、頂点を一度ずつ覆うパスへ戻します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "disjoint_paths",
-   "title": "辺素・頂点素パス",
-   "summary": "単位容量フローと頂点分割を使い、s→tのパスを復元します。頂点素版は両端以外の頂点を共有しません。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "graph_isomorphism_filter",
-   "title": "グラフ同型の簡易判定",
-   "summary": "2グラフを同時に1-WL色精緻化し、非同型の証拠または一意な色対応による同型写像を返します。"
   },
   {
    "page": "b_7_11",
@@ -3895,50 +3783,186 @@
   {
    "page": "graph_combinatorics",
    "mode": "triangles",
-   "title": "三角形列挙",
-   "summary": "次数で辺を向け、マークした隣接先から三角形を一度ずつ拾います。",
+   "title": "三角形の列挙",
+   "summary": "辺を (次数, 番号) の小さい方から大きい方へ向け、印を付けた隣と突き合わせて、三角形を 1 回ずつ拾う様子を追います。",
    "source": "graph_combinatorics/triangle_enumeration.hpp",
    "doc": "docs/graph_combinatorics/triangle_enumeration.md"
   },
   {
    "page": "graph_combinatorics",
+   "mode": "count_four_cycles",
+   "title": "長さ 4 の閉路 C4 を数える",
+   "summary": "C4 の中で (次数, 番号) が最大の頂点を固定し、それより下の頂点を通る道 v–u–w を w ごとに数えて組み合わせます。",
+   "source": "graph_combinatorics/count_four_cycles.hpp",
+   "doc": "docs/graph_combinatorics/count_four_cycles.md"
+  },
+  {
+   "page": "graph_combinatorics",
    "mode": "cliques",
-   "title": "全クリーク・極大クリーク",
-   "summary": "候補の交差と P/X/pivot を比べ、極大と最大の違いを確かめます。",
+   "title": "クリークの列挙",
+   "summary": "番号の大きい隣だけを候補に残しながら頂点を足し、すべてのクリークを辞書順に 1 回ずつ列挙します。",
    "source": "graph_combinatorics/clique_enumeration.hpp",
    "doc": "docs/graph_combinatorics/clique_enumeration.md"
   },
   {
    "page": "graph_combinatorics",
+   "mode": "maximal_clique_enumeration",
+   "title": "極大クリークの列挙（Bron–Kerbosch）",
+   "summary": "pivot 付きの Bron–Kerbosch で、候補 P・除外 X を絞りながら、これ以上頂点を足せないクリークだけを列挙します。",
+   "source": "graph_combinatorics/clique_enumeration.hpp",
+   "doc": "docs/graph_combinatorics/maximal_clique_enumeration.md"
+  },
+  {
+   "page": "graph_combinatorics",
    "mode": "maximum",
-   "title": "最大クリーク",
-   "summary": "貪欲彩色の上界で、最良解を更新できない枝を刈ります。",
+   "title": "最大クリーク（貪欲彩色の上界で枝刈り）",
+   "summary": "貪欲彩色の色数を上界にして、最良解を更新できない枝を刈りながら最大クリークを探します。",
    "source": "graph_combinatorics/maximum_clique.hpp",
    "doc": "docs/graph_combinatorics/maximum_clique.md"
   },
   {
    "page": "graph_combinatorics",
    "mode": "independent",
-   "title": "最大独立集合",
-   "summary": "補グラフへ切り替え、隣接しない集合とクリークの対応を見ます。",
+   "title": "最大独立集合（補グラフの最大クリーク）",
+   "summary": "補グラフを作り、その最大クリークとして、互いに隣接しない頂点の最大の集合を求めます。",
    "source": "graph_combinatorics/maximum_independent_set.hpp",
    "doc": "docs/graph_combinatorics/maximum_independent_set.md"
   },
   {
    "page": "graph_combinatorics",
    "mode": "coloring",
-   "title": "彩色数・最小彩色",
-   "summary": "独立集合を一色にする部分集合 DP と、具体的な色分けを復元します。",
+   "title": "彩色数・最小彩色（部分集合 DP）",
+   "summary": "S を塗る最小の色数を、S の最小の頂点を含む独立集合を一色にする部分集合 DP で求め、具体的な色分けも復元します。",
    "source": "graph_combinatorics/chromatic_number.hpp",
    "doc": "docs/graph_combinatorics/chromatic_number.md"
   },
   {
    "page": "graph_combinatorics",
+   "mode": "chromatic_polynomial",
+   "title": "彩色多項式（独立集合への分割 DP）",
+   "summary": "独立集合への分割の数を部分集合 DP で数え、下降階乗の基底から通常の係数へ直して彩色多項式を求めます。",
+   "source": "graph_combinatorics/chromatic_polynomial.hpp",
+   "doc": "docs/graph_combinatorics/chromatic_polynomial.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "vizing_edge_coloring",
+   "title": "辺彩色（Vizing の Δ + 1 色）",
+   "summary": "辺を順に塗り、fan を作って 2 色の交互路を入れ替え、最大次数 + 1 色以内で辺を塗り分けます。",
+   "source": "graph_combinatorics/vizing_edge_coloring.hpp",
+   "doc": "docs/graph_combinatorics/vizing_edge_coloring.md"
+  },
+  {
+   "page": "graph_combinatorics",
    "mode": "trees",
-   "title": "全域木の個数・行列木定理",
-   "summary": "多重辺・重みからラプラシアンを作り、余因子の行列式を求めます。",
+   "title": "全域木の数（行列木定理）",
+   "summary": "多重辺・重みからラプラシアンを作り、1 行 1 列を除いた行列式で全域木の数（重みの積の和）を求めます。",
    "source": "graph_combinatorics/matrix_tree.hpp",
    "doc": "docs/graph_combinatorics/matrix_tree.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "euler_circuit_count",
+   "title": "有向 Euler 閉路の数（BEST 定理）",
+   "summary": "入次数と出次数を確かめ、root への全域有向木の数（行列式）に (出次数 − 1)! を掛ける BEST 定理で Euler 閉路を数えます。",
+   "source": "graph_combinatorics/euler_circuit_count.hpp",
+   "doc": "docs/graph_combinatorics/euler_circuit_count.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "connected_graph_count",
+   "title": "ラベル付き連結グラフの数",
+   "summary": "全グラフの数 2^(i(i−1)/2) から、頂点 1 を含む連結成分の大きさで分けて引く漸化式で、連結グラフを数えます。",
+   "source": "graph_combinatorics/connected_graph_count.hpp",
+   "doc": "docs/graph_combinatorics/connected_graph_count.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "strongly_connected_graph_count",
+   "title": "強連結な有向グラフの数",
+   "summary": "入次数 0 の強連結成分の組を符号付きで数える補助の値を漸化式で求め、そこから強連結な有向グラフの数を取り出します。",
+   "source": "graph_combinatorics/strongly_connected_graph_count.hpp",
+   "doc": "docs/graph_combinatorics/strongly_connected_graph_count.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "disjoint_paths",
+   "title": "辺素・頂点素なパス（単位容量の最大流）",
+   "summary": "単位容量の最大流（頂点素なら頂点を分割）を流し、流れを s から t へのパスに分けて、辺素・頂点素なパスを復元します。",
+   "source": "graph_combinatorics/disjoint_paths.hpp",
+   "doc": "docs/graph_combinatorics/disjoint_paths.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "min_cost_disjoint_paths",
+   "title": "費用最小の辺素・頂点素なパス（最小費用流）",
+   "summary": "ポテンシャル付きの Dijkstra で最短路に 1 本ずつ流す最小費用流で、費用の和が最小の k 本の素なパスを求めます。",
+   "source": "graph_combinatorics/min_cost_disjoint_paths.hpp",
+   "doc": "docs/graph_combinatorics/min_cost_disjoint_paths.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "steiner_tree",
+   "title": "最小 Steiner 木（Dreyfus–Wagner）",
+   "summary": "terminal の部分集合ごとに根の位置の dp を併合し、Dijkstra で広げる Dreyfus–Wagner 法で、最小 Steiner 木と使う辺を求めます。",
+   "source": "graph_combinatorics/steiner_tree.hpp",
+   "doc": "docs/graph_combinatorics/steiner_tree.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "dag_minimum_path_cover",
+   "title": "DAG の最小パス被覆",
+   "summary": "辺を左 → 右に写した二部グラフの最大マッチングを求め、頂点を 1 回ずつ覆うパスに戻します。",
+   "source": "graph_combinatorics/dag_minimum_path_cover.hpp",
+   "doc": "docs/graph_combinatorics/dag_minimum_path_cover.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "dag_maximum_antichain",
+   "title": "DAG の最大反鎖と最小の鎖による被覆（Dilworth）",
+   "summary": "推移閉包の二部グラフで最大マッチングを求め、交互路の到達から最大反鎖を、マッチングから最小の鎖の被覆を作ります。",
+   "source": "graph_combinatorics/dag_maximum_antichain.hpp",
+   "doc": "docs/graph_combinatorics/dag_maximum_antichain.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "minimum_edge_cover",
+   "title": "最小辺被覆（最大マッチング + 1 本ずつ）",
+   "summary": "一般グラフ（Edmonds の花）か二部グラフの最大マッチングを求め、余った頂点に 1 本ずつ辺を足して最小辺被覆にします。",
+   "source": "graph_combinatorics/minimum_edge_cover.hpp",
+   "doc": "docs/graph_combinatorics/minimum_edge_cover.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "graph_isomorphism_filter",
+   "title": "グラフ同型の簡易判定（1-WL の色の精緻化）",
+   "summary": "2 つのグラフに 1-WL の色の精緻化を同時にかけ、色の数の違い（非同型の証拠）か、一意な色による対応を返します。",
+   "source": "graph_combinatorics/graph_isomorphism_filter.hpp",
+   "doc": "docs/graph_combinatorics/graph_isomorphism_filter.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "graph_isomorphism",
+   "title": "グラフの厳密な同型判定（精緻化と個別化）",
+   "summary": "色の精緻化で分けきれない頂点を 1 つずつ個別化して探索し、辺の向き・多重度・頂点の色を保つ同型写像を厳密に求めます。",
+   "source": "graph_combinatorics/graph_isomorphism.hpp",
+   "doc": "docs/graph_combinatorics/graph_isomorphism.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "series_parallel_decomposition",
+   "title": "二端子直並列グラフの分解",
+   "summary": "並列な辺をまとめ、入る辺も出る辺も 1 本の頂点を直列にまとめていき、s → t の 1 本になれば分解木を返します。",
+   "source": "graph_combinatorics/series_parallel_decomposition.hpp",
+   "doc": "docs/graph_combinatorics/series_parallel_decomposition.md"
+  },
+  {
+   "page": "graph_combinatorics",
+   "mode": "degree_sequence",
+   "title": "次数列の判定と構成（Erdős–Gallai・Havel–Hakimi）",
+   "summary": "Erdős–Gallai の不等式で graphical かを判定し、次数の大きい頂点から辺を張る Havel–Hakimi で単純グラフを 1 つ作ります。",
+   "source": "graph_combinatorics/degree_sequence.hpp",
+   "doc": "docs/graph_combinatorics/degree_sequence.md"
   },
   {
    "page": "tree",

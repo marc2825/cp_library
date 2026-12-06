@@ -14,7 +14,7 @@
 
 ## 取り込みとライセンス
 
-G-12はcommit `b3548e973f8772010c1ef84e6d427c749733fd2c` のKACTLを使用。cp名前空間、Graph入力、単純性の例外検査、色数・最大次数・元辺IDを持つ結果型へ変更しました。図解は同じfan法をJavaScriptへ移植し、手順と彩色の状態を保存します。[CC0本文](../range_query/ACL-LICENSE.txt)と[出典台帳](../../verification/provenance.json)に固定版・元hash・変更説明・ローカルhashを記録しています。
+G-12はcommit `b3548e973f8772010c1ef84e6d427c749733fd2c` のKACTLを使用。cp名前空間、Graph入力、単純性の例外検査、色数・最大次数・元辺IDを持つ結果型へ変更しました。図解（[組合せ構造・数え上げ](../../visualizations/graph_combinatorics/index.html#vizing_edge_coloring)）は同じfan法をJavaScriptへ移植し、手順と彩色の状態を保存します。[CC0本文](../range_query/ACL-LICENSE.txt)と[出典台帳](../../verification/provenance.json)に固定版・元hash・変更説明・ローカルhashを記録しています。
 
 他の追加ヘッダは、上記アルゴリズムの定義と既存APIを組み合わせた本ライブラリ向けの実装です。[既存グラフの出典](../graph_basic/references.md)、[フローの出典](../graph_flow/references.md)、[組合せ最適化の出典](../combinatorial_optimization/references.md)も参照してください。
 

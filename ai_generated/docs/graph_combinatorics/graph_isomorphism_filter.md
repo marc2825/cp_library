@@ -5,7 +5,7 @@ documentation_of: //graph_combinatorics/graph_isomorphism_filter.hpp
 
 # グラフ同型の簡易判定
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#graph_isomorphism_filter) / [実装](../../graph_combinatorics/graph_isomorphism_filter.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_combinatorics/index.html#graph_isomorphism_filter) / [実装](../../graph_combinatorics/graph_isomorphism_filter.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 2グラフを同時に1-WL色精緻化し、非同型の証拠または一意な色対応による同型写像を返します。
 
@@ -47,4 +47,4 @@ isomorphic のとき mapping[a の頂点]=b の頂点。different・inconclusive
 
 検証では、8頂点未満のランダム単純グラフ280個とその頂点置換で different にならないこと、isomorphic なら mapping が隣接を保つことを確かめ、6閉路と三角形2個が inconclusive になることも確認します。さらに `verify/graph_advanced/structure_test.cpp` で、7頂点未満の有向・無向多重グラフ300対を全順列と比較し、different・isomorphic の判定と mapping の正しさを確かめます。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/combinatorics_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/combinatorics_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

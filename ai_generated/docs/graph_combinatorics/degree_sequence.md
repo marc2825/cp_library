@@ -7,7 +7,7 @@ documentation_of: //graph_combinatorics/degree_sequence.hpp
 
 Erdős–Gallaiの不等式で単純無向グラフの次数列を判定し、Havel–Hakimiでラベルを保持した実現グラフを作ります。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#degree_sequence) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/degree_sequence.hpp)
+[操作できる図解](../../visualizations/graph_combinatorics/index.html#degree_sequence) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_combinatorics/degree_sequence.hpp)
 
 ## usage
 

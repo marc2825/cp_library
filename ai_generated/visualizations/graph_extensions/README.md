@@ -8,6 +8,8 @@
 
 > フロー・マッチングの 2 件（[gomory_hu_tree](../graph_flow/index.html#gomory_hu_tree)・[bipartite_vertex_cover](../graph_flow/index.html#bipartite_vertex_cover)）は、新しい UI の[フロー・マッチングの図解](../graph_flow/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> グラフの組合せ構造・数え上げの 5 件（[minimum_edge_cover](../graph_combinatorics/index.html#minimum_edge_cover)・[degree_sequence](../graph_combinatorics/index.html#degree_sequence)・[dag_maximum_antichain](../graph_combinatorics/index.html#dag_maximum_antichain)・[vizing_edge_coloring](../graph_combinatorics/index.html#vizing_edge_coloring)・[min_cost_disjoint_paths](../graph_combinatorics/index.html#min_cost_disjoint_paths)）は、新しい UI の[グラフの組合せ構造・数え上げの図解](../graph_combinatorics/index.html)へ移しました。このページの図解はすべて移したので、古い URL で開くと移動先へ転送し、モードを指定しないときは移した先の一覧を出します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 図解は小規模整数入力の説明用モデルです。通常n=1..10、18辺以下、費用−100..100。二部は各側0..6、次数列とXORは空列も許可。XORの値は0..65535。区間辺のopsは`[l,r,a,b,cost]`という区間→区間形式で、長さ1の区間が点を表します。最小費用素パスは12辺・k≤3で辺素/内部頂点素を両方計算します。C++の入力範囲は各APIの説明に従います。
 
 | モード | 表示する手順・C++との違い |

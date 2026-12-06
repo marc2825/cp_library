@@ -57,6 +57,7 @@ p は固定の素数です。色 DP の主要配列は計約 `6×2^N` バイト�
 python3 verify/run_graph_combinatorics.py
 python3 verify/run_graph_combinatorics.py --sanitize
 node verify/visualizations/graph_combinatorics_model_test.js
+node verify/visualizations/graph_combinatorics_variants_model_test.js
 node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/to/chromium
 ```
 
@@ -64,7 +65,7 @@ graph_combinatorics/ の全ヘッダ（detail/ を含む）の単独 include・d
 
 C++ では5頂点までの全1,100単純グラフと240ランダムグラフを、全頂点部分集合・彩色の直接探索と比較します。240多重グラフ／行列では、全辺部分集合による全域木数と全順列による行列式を比較します。全ての余因子、負の重み、符号付き／符号なし極値、素数2・101・998244353・2147483647、行交換・特異行列、64ビット境界、22頂点の彩色、20万頂点の疎グラフを含みます。
 
-図解は6モード。小グラフの入力から履歴を再生成し、列挙上限・極大のみ・空集合・補グラフ・重み・素数mod・除く行列の頂点を切り替えられます。
+図解は [グラフの組合せ構造・数え上げ](../../visualizations/graph_combinatorics/index.html) の 1 ページに 23 件をまとめています。列挙上限・極大のみ・空集合・重み・素数mod・除く行列の頂点などを切り替えられます。図解のモデルは作業中に C++ で出した値（138 件。作業中は 23 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（5,372 回・34,353 手順と、彩色・閉路・辺部分集合・パスの組・頂点置換・グラフの全列挙）と比較し、ブラウザでは 23 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。
 
 [参考資料・設計判断](references.md) / [図解一覧](../../visualizations/index.html)
 
@@ -76,13 +77,13 @@ A 項目の回帰検証は `python3 verify/run_graph_combinatorics.py` です。
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [chromatic_polynomial.hpp](../../graph_combinatorics/chromatic_polynomial.hpp) | [彩色多項式](chromatic_polynomial.md) | [図解](../../visualizations/b_7_11/index.html#chromatic_polynomial) |
-| [count_four_cycles.hpp](../../graph_combinatorics/count_four_cycles.hpp) | [C4の個数](count_four_cycles.md) | [図解](../../visualizations/b_7_11/index.html#count_four_cycles) |
-| [maximal_clique_enumeration.hpp](../../graph_combinatorics/maximal_clique_enumeration.hpp) | [極大クリーク列挙](maximal_clique_enumeration.md) | [図解](../../visualizations/b_7_11/index.html#maximal_clique_enumeration) |
-| [steiner_tree.hpp](../../graph_combinatorics/steiner_tree.hpp) | [Steiner Tree DP](steiner_tree.md) | [図解](../../visualizations/b_7_11/index.html#steiner_tree) |
-| [dag_minimum_path_cover.hpp](../../graph_combinatorics/dag_minimum_path_cover.hpp) | [DAGの最小Path Cover](dag_minimum_path_cover.md) | [図解](../../visualizations/b_7_11/index.html#dag_minimum_path_cover) |
-| [disjoint_paths.hpp](../../graph_combinatorics/disjoint_paths.hpp) | [辺素・頂点素パス](disjoint_paths.md) | [図解](../../visualizations/b_7_11/index.html#disjoint_paths) |
-| [graph_isomorphism_filter.hpp](../../graph_combinatorics/graph_isomorphism_filter.hpp) | [グラフ同型の簡易判定](graph_isomorphism_filter.md) | [図解](../../visualizations/b_7_11/index.html#graph_isomorphism_filter) |
+| [chromatic_polynomial.hpp](../../graph_combinatorics/chromatic_polynomial.hpp) | [彩色多項式](chromatic_polynomial.md) | [図解](../../visualizations/graph_combinatorics/index.html#chromatic_polynomial) |
+| [count_four_cycles.hpp](../../graph_combinatorics/count_four_cycles.hpp) | [C4の個数](count_four_cycles.md) | [図解](../../visualizations/graph_combinatorics/index.html#count_four_cycles) |
+| [maximal_clique_enumeration.hpp](../../graph_combinatorics/maximal_clique_enumeration.hpp) | [極大クリーク列挙](maximal_clique_enumeration.md) | [図解](../../visualizations/graph_combinatorics/index.html#maximal_clique_enumeration) |
+| [steiner_tree.hpp](../../graph_combinatorics/steiner_tree.hpp) | [Steiner Tree DP](steiner_tree.md) | [図解](../../visualizations/graph_combinatorics/index.html#steiner_tree) |
+| [dag_minimum_path_cover.hpp](../../graph_combinatorics/dag_minimum_path_cover.hpp) | [DAGの最小Path Cover](dag_minimum_path_cover.md) | [図解](../../visualizations/graph_combinatorics/index.html#dag_minimum_path_cover) |
+| [disjoint_paths.hpp](../../graph_combinatorics/disjoint_paths.hpp) | [辺素・頂点素パス](disjoint_paths.md) | [図解](../../visualizations/graph_combinatorics/index.html#disjoint_paths) |
+| [graph_isomorphism_filter.hpp](../../graph_combinatorics/graph_isomorphism_filter.hpp) | [グラフ同型の簡易判定](graph_isomorphism_filter.md) | [図解](../../visualizations/graph_combinatorics/index.html#graph_isomorphism_filter) |
 
 ## 辺被覆・次数列・反鎖・辺彩色・最小費用素パス
 
@@ -90,11 +91,11 @@ A 項目の回帰検証は `python3 verify/run_graph_combinatorics.py` です。
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [minimum_edge_cover.hpp](../../graph_combinatorics/minimum_edge_cover.hpp) | [最小辺被覆](minimum_edge_cover.md) | [操作](../../visualizations/graph_extensions/index.html#minimum_edge_cover) |
-| [degree_sequence.hpp](../../graph_combinatorics/degree_sequence.hpp) | [次数列の判定と構成](degree_sequence.md) | [操作](../../visualizations/graph_extensions/index.html#degree_sequence) |
-| [dag_maximum_antichain.hpp](../../graph_combinatorics/dag_maximum_antichain.hpp) | [DAGの最大反鎖](dag_maximum_antichain.md) | [操作](../../visualizations/graph_extensions/index.html#dag_maximum_antichain) |
-| [vizing_edge_coloring.hpp](../../graph_combinatorics/vizing_edge_coloring.hpp) | [一般単純グラフのΔ+1辺彩色](vizing_edge_coloring.md) | [操作](../../visualizations/graph_extensions/index.html#vizing_edge_coloring) |
-| [min_cost_disjoint_paths.hpp](../../graph_combinatorics/min_cost_disjoint_paths.hpp) | [最小費用の辺素・頂点素パス](min_cost_disjoint_paths.md) | [操作](../../visualizations/graph_extensions/index.html#min_cost_disjoint_paths) |
+| [minimum_edge_cover.hpp](../../graph_combinatorics/minimum_edge_cover.hpp) | [最小辺被覆](minimum_edge_cover.md) | [操作](../../visualizations/graph_combinatorics/index.html#minimum_edge_cover) |
+| [degree_sequence.hpp](../../graph_combinatorics/degree_sequence.hpp) | [次数列の判定と構成](degree_sequence.md) | [操作](../../visualizations/graph_combinatorics/index.html#degree_sequence) |
+| [dag_maximum_antichain.hpp](../../graph_combinatorics/dag_maximum_antichain.hpp) | [DAGの最大反鎖](dag_maximum_antichain.md) | [操作](../../visualizations/graph_combinatorics/index.html#dag_maximum_antichain) |
+| [vizing_edge_coloring.hpp](../../graph_combinatorics/vizing_edge_coloring.hpp) | [一般単純グラフのΔ+1辺彩色](vizing_edge_coloring.md) | [操作](../../visualizations/graph_combinatorics/index.html#vizing_edge_coloring) |
+| [min_cost_disjoint_paths.hpp](../../graph_combinatorics/min_cost_disjoint_paths.hpp) | [最小費用の辺素・頂点素パス](min_cost_disjoint_paths.md) | [操作](../../visualizations/graph_combinatorics/index.html#min_cost_disjoint_paths) |
 
 ## グラフ数え上げ・同型・直並列分解
 
@@ -102,8 +103,8 @@ A 項目の回帰検証は `python3 verify/run_graph_combinatorics.py` です。
 
 | API | 説明 | 図解 |
 |---|---|---|
-| [connected_graph_count.hpp](../../graph_combinatorics/connected_graph_count.hpp) | [ラベル付き連結グラフ数](connected_graph_count.md) | [操作](../../visualizations/graph_advanced/index.html#connected_graph_count) |
-| [strongly_connected_graph_count.hpp](../../graph_combinatorics/strongly_connected_graph_count.hpp) | [強連結有向グラフ数](strongly_connected_graph_count.md) | [操作](../../visualizations/graph_advanced/index.html#strongly_connected_graph_count) |
-| [euler_circuit_count.hpp](../../graph_combinatorics/euler_circuit_count.hpp) | [Euler閉路数（BEST定理）](euler_circuit_count.md) | [操作](../../visualizations/graph_advanced/index.html#euler_circuit_count) |
-| [graph_isomorphism.hpp](../../graph_combinatorics/graph_isomorphism.hpp) | [一般グラフの厳密同型判定](graph_isomorphism.md) | [操作](../../visualizations/graph_advanced/index.html#graph_isomorphism) |
-| [series_parallel_decomposition.hpp](../../graph_combinatorics/series_parallel_decomposition.hpp) | [二端子直並列グラフ分解](series_parallel_decomposition.md) | [操作](../../visualizations/graph_advanced/index.html#series_parallel_decomposition) |
+| [connected_graph_count.hpp](../../graph_combinatorics/connected_graph_count.hpp) | [ラベル付き連結グラフ数](connected_graph_count.md) | [操作](../../visualizations/graph_combinatorics/index.html#connected_graph_count) |
+| [strongly_connected_graph_count.hpp](../../graph_combinatorics/strongly_connected_graph_count.hpp) | [強連結有向グラフ数](strongly_connected_graph_count.md) | [操作](../../visualizations/graph_combinatorics/index.html#strongly_connected_graph_count) |
+| [euler_circuit_count.hpp](../../graph_combinatorics/euler_circuit_count.hpp) | [Euler閉路数（BEST定理）](euler_circuit_count.md) | [操作](../../visualizations/graph_combinatorics/index.html#euler_circuit_count) |
+| [graph_isomorphism.hpp](../../graph_combinatorics/graph_isomorphism.hpp) | [一般グラフの厳密同型判定](graph_isomorphism.md) | [操作](../../visualizations/graph_combinatorics/index.html#graph_isomorphism) |
+| [series_parallel_decomposition.hpp](../../graph_combinatorics/series_parallel_decomposition.hpp) | [二端子直並列グラフ分解](series_parallel_decomposition.md) | [操作](../../visualizations/graph_combinatorics/index.html#series_parallel_decomposition) |

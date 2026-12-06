@@ -135,11 +135,12 @@
 <pre><code class="language-sh">python3 verify/run_graph_combinatorics.py
 python3 verify/run_graph_combinatorics.py --sanitize
 node verify/visualizations/graph_combinatorics_model_test.js
+node verify/visualizations/graph_combinatorics_variants_model_test.js
 node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>graph_combinatorics/ の全ヘッダ（detail/ を含む）の単独 include・debug/release・逆順 include・既存カテゴリとの混在・複数翻訳単位・4 使用例を確認します（残りの使用例は run_b_7_11.py・run_graph_extensions.py・run_graph_advanced.py が文書との一致と出力を検査します）。Library Checker 5形式と AtCoder 1形式のラッパーに対して、計288ケースを独立した Python オラクルで確認します。<strong>オンライン AC 済みという意味ではありません。</strong></p>
 <p>C++ では5頂点までの全1,100単純グラフと240ランダムグラフを、全頂点部分集合・彩色の直接探索と比較します。240多重グラフ／行列では、全辺部分集合による全域木数と全順列による行列式を比較します。全ての余因子、負の重み、符号付き／符号なし極値、素数2・101・998244353・2147483647、行交換・特異行列、64ビット境界、22頂点の彩色、20万頂点の疎グラフを含みます。</p>
-<p>図解は6モード。小グラフの入力から履歴を再生成し、列挙上限・極大のみ・空集合・補グラフ・重み・素数mod・除く行列の頂点を切り替えられます。</p>
+<p>図解は <a href="../../../visualizations/graph_combinatorics/index.html">グラフの組合せ構造・数え上げ</a> の 1 ページに 23 件をまとめています。列挙上限・極大のみ・空集合・重み・素数mod・除く行列の頂点などを切り替えられます。図解のモデルは作業中に C++ で出した値（138 件。作業中は 23 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（5,372 回・34,353 手順と、彩色・閉路・辺部分集合・パスの組・頂点置換・グラフの全列挙）と比較し、ブラウザでは 23 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。</p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">図解一覧</a></p>
 <p>A 項目の回帰検証は <code>python3 verify/run_graph_combinatorics.py</code> です。</p>
 <h2 id="b項目">B項目 <a class="heading-anchor" href="#b項目" aria-label="この見出しへのリンク">#</a></h2>
@@ -156,37 +157,37 @@ node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/
 <tr>
 <td><a href="../../../graph_combinatorics/chromatic_polynomial.hpp">chromatic_polynomial.hpp</a></td>
 <td><a href="chromatic_polynomial.html">彩色多項式</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#chromatic_polynomial">図解</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#chromatic_polynomial">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/count_four_cycles.hpp">count_four_cycles.hpp</a></td>
 <td><a href="count_four_cycles.html">C4の個数</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#count_four_cycles">図解</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#count_four_cycles">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/maximal_clique_enumeration.hpp">maximal_clique_enumeration.hpp</a></td>
 <td><a href="maximal_clique_enumeration.html">極大クリーク列挙</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#maximal_clique_enumeration">図解</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#maximal_clique_enumeration">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/steiner_tree.hpp">steiner_tree.hpp</a></td>
 <td><a href="steiner_tree.html">Steiner Tree DP</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#steiner_tree">図解</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#steiner_tree">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/dag_minimum_path_cover.hpp">dag_minimum_path_cover.hpp</a></td>
 <td><a href="dag_minimum_path_cover.html">DAGの最小Path Cover</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#dag_minimum_path_cover">図解</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#dag_minimum_path_cover">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/disjoint_paths.hpp">disjoint_paths.hpp</a></td>
 <td><a href="disjoint_paths.html">辺素・頂点素パス</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#disjoint_paths">図解</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#disjoint_paths">図解</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/graph_isomorphism_filter.hpp">graph_isomorphism_filter.hpp</a></td>
 <td><a href="graph_isomorphism_filter.html">グラフ同型の簡易判定</a></td>
-<td><a href="../../../visualizations/b_7_11/index.html#graph_isomorphism_filter">図解</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#graph_isomorphism_filter">図解</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -204,27 +205,27 @@ node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/
 <tr>
 <td><a href="../../../graph_combinatorics/minimum_edge_cover.hpp">minimum_edge_cover.hpp</a></td>
 <td><a href="minimum_edge_cover.html">最小辺被覆</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#minimum_edge_cover">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#minimum_edge_cover">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/degree_sequence.hpp">degree_sequence.hpp</a></td>
 <td><a href="degree_sequence.html">次数列の判定と構成</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#degree_sequence">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#degree_sequence">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/dag_maximum_antichain.hpp">dag_maximum_antichain.hpp</a></td>
 <td><a href="dag_maximum_antichain.html">DAGの最大反鎖</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#dag_maximum_antichain">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#dag_maximum_antichain">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/vizing_edge_coloring.hpp">vizing_edge_coloring.hpp</a></td>
 <td><a href="vizing_edge_coloring.html">一般単純グラフのΔ+1辺彩色</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#vizing_edge_coloring">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#vizing_edge_coloring">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/min_cost_disjoint_paths.hpp">min_cost_disjoint_paths.hpp</a></td>
 <td><a href="min_cost_disjoint_paths.html">最小費用の辺素・頂点素パス</a></td>
-<td><a href="../../../visualizations/graph_extensions/index.html#min_cost_disjoint_paths">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#min_cost_disjoint_paths">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -242,27 +243,27 @@ node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/
 <tr>
 <td><a href="../../../graph_combinatorics/connected_graph_count.hpp">connected_graph_count.hpp</a></td>
 <td><a href="connected_graph_count.html">ラベル付き連結グラフ数</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#connected_graph_count">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#connected_graph_count">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/strongly_connected_graph_count.hpp">strongly_connected_graph_count.hpp</a></td>
 <td><a href="strongly_connected_graph_count.html">強連結有向グラフ数</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#strongly_connected_graph_count">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#strongly_connected_graph_count">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/euler_circuit_count.hpp">euler_circuit_count.hpp</a></td>
 <td><a href="euler_circuit_count.html">Euler閉路数（BEST定理）</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#euler_circuit_count">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#euler_circuit_count">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/graph_isomorphism.hpp">graph_isomorphism.hpp</a></td>
 <td><a href="graph_isomorphism.html">一般グラフの厳密同型判定</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#graph_isomorphism">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#graph_isomorphism">操作</a></td>
 </tr>
 <tr>
 <td><a href="../../../graph_combinatorics/series_parallel_decomposition.hpp">series_parallel_decomposition.hpp</a></td>
 <td><a href="series_parallel_decomposition.html">二端子直並列グラフ分解</a></td>
-<td><a href="../../../visualizations/graph_advanced/index.html#series_parallel_decomposition">操作</a></td>
+<td><a href="../../../visualizations/graph_combinatorics/index.html#series_parallel_decomposition">操作</a></td>
 </tr>
 </tbody>
 </table></div>
