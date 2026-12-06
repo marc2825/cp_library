@@ -11,11 +11,11 @@ documentation_of: //combinatorics/burnside.hpp
 
 ## API・使用条件
 
-`burnside_orbits(group_order,fixed,mod=998244353)`は群要素i=0..G-1のfixed(i)を平均します。fixedは非負のlong longの固定点数または剰余。`burnside_average(sum,G,mod)`は計算済みの総和を平均する入口です。
+`burnside_orbits(group_order,fixed,modulus=998244353)`は群要素i=0..G-1のfixed(i)を平均します。fixedは非負のlong longの固定点数または剰余。`burnside_average(sum,G,modulus)`は計算済みの総和を平均する入口です。
 
 `burnside_orbits_exact(vector<uint64_t> fixed_counts)`は整数で平均し、mod逆元を使いません。
 
-G>0・mod>0。mod版はgcd(G,mod)=1が必要、非可逆ならdomain_error。mod=1は0。exact版は総和がuint64内、割り切れなければdomain_error、総和超過はoverflow_error。群作用と固定点数が正しいことは呼出側の責任で、可除性だけで群作用の妥当性を証明するものではありません。
+G>0・modulus>0で、違反や負のfixed(i)はinvalid_argument。mod版はgcd(G,modulus)=1が必要、非可逆ならdomain_error。modulus=1は0。exact版は総和がuint64内、割り切れなければdomain_error、総和超過はoverflow_error。群作用と固定点数が正しいことは呼出側の責任で、可除性だけで群作用の妥当性を証明するものではありません。
 
 ## 原理と計算量
 

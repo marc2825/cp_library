@@ -36,7 +36,7 @@ int main() {
 
 `rsk_matrix(vector<vector<uint64_t>>,max_entries=1000000)` は矩形非負整数行列を(行+1,列+1)の多重集合へ展開。`inverse_rsk_matrix(pair,rows,columns,max_cells=1000000)` は末尾0行/列を含む明示サイズへ復元します。0行では列数はvectorに保持されません。
 
-未整列biword、不正な盤、shape不一致、word版Qが1..Nの標準盤でない場合は `invalid_argument`。行列の展開数/出力セル数予算超過は `length_error`、復元ラベルが指定行列の外なら `out_of_range`。逆操作は盤を値渡しでコピーし、呼出し元は保持します。
+未整列biword、長方形でない `rsk_matrix` の行列、不正な盤、shape不一致、word版Qが1..Nの標準盤でない場合は `invalid_argument`。行列の展開数/出力セル数予算超過は `length_error`、復元ラベルが指定行列の外なら `out_of_range`。逆操作は盤を値渡しでコピーし、呼出し元は保持します。
 
 ## 仕組み
 

@@ -27,7 +27,7 @@ int main() {
 
 ## API・使用条件
 
-`bernoulli_numbers(n,modulus=998244353)`→vector<long long>。B0..Bn、B1=−1/2。n>=0、(n+1)!が法で可逆であること（素数ならp>n+1）。
+`bernoulli_numbers(n,modulus=998244353)`→vector<long long>。B0..Bn、B1=−1/2。n>=0、(n+1)!が法で可逆であること（素数ならp>n+1）。n<0・n=INT_MAX・modulus<=0は`invalid_argument`、(n+1)!が可逆でなければ`domain_error`。
 
 ## 仕組み・境界条件
 
@@ -39,6 +39,6 @@ O(N²)時間、O(N)追加領域。 標準整数の演算をO(1)として数え�
 
 ## 使用する問題・検証
 
-[Bernoulli Number](https://judge.yosupo.jp/problem/bernoulli_number)、Faulhaberのべき和。 [動く小問題](../../examples/combinatorics/bernoulli_numbers_b.cpp)。
+[Bernoulli Number](https://judge.yosupo.jp/problem/bernoulli_number)（N≤500,000なので、O(N^2)のこのAPIでは小さいNの確認にだけ使えます）、Faulhaberのべき和。 [動く小問題](../../examples/combinatorics/bernoulli_numbers_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

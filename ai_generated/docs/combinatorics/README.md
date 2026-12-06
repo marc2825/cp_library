@@ -2,6 +2,8 @@
 
 C++17・`namespace cp`。[all.hpp](../../combinatorics/all.hpp)でまとめて、個別のヘッダで必要な機能だけを使えます。
 
+[prime_power_binomial.hpp](../../combinatorics/prime_power_binomial.hpp) と [large_factorial.hpp](../../combinatorics/large_factorial.hpp) は `number_theory_basic/detail/advanced_arithmetic.hpp` 経由で BigInt（Boost.Multiprecision）をincludeするため、この2つとall.hppにはBoostのヘッダが必要です。
+
 | 求めたい数 | 実装・説明 | 主な条件 |
 |---|---|---|
 | 階乗・逆階乗 | [FactorialTable / factorials](factorials.md) | 逆階乗には上限の階乗が法と互いに素であることが必要 |
@@ -19,7 +21,7 @@ C++17・`namespace cp`。[all.hpp](../../combinatorics/all.hpp)でまとめて�
 
 包除原理は和集合と、その補集合を分けています。補集合のmask=0は全体集合です。標準整数では途中の範囲超過を検出します。途中で負になる場合があるため、符号付き整数かmod型を使うのが基本です。部分集合の列挙は指数時間で、63集合という値はビット表現上の上限です。
 
-旧組合せ計算はリポジトリ直下の `depricated/Combination/` に保存しています。公開フィールドや旧関数の別名へは置換していません。巨大nのLucas・任意法の高速二項係数や、具体的な順列の列挙は今回のAPIに含めません。
+旧組合せ計算はリポジトリ直下の `depricated/Combination/` に保存しています。公開フィールドや旧関数の別名へは置換していません。巨大nの二項係数は、任意の法なら[素数冪・CRTによる二項係数](prime_power_binomial.md)、素数法なら[Lucasの定理](../number_theory_basic/lucas.md)を使います。具体的な順列の列挙はこのカテゴリのAPIに含めません。
 
 ## 検証
 
@@ -31,9 +33,9 @@ node verify/visualizations/combinatorics_variants_model_test.js
 node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chromium
 ```
 
-`make verify-combinatorics`、全カテゴリの図解モデルは `make verify-visualizations`。追加のPython/npmパッケージは不要です。
+`make verify-combinatorics`、全カテゴリの図解モデルは `make verify-visualizations`。`run_combinatorics.py` は全ヘッダをincludeするのでBoostのヘッダが必要です。追加のPython/npmパッケージは不要です。
 
-8ヘッダの単独・逆順・混在includeと複数翻訳単位、6使用例、6ジャッジ形式・384ケース。361個の有効な階乗表と889個の拒否ケース、69,905集合族、Python任意精度186ブロック・6,531出力、小さい全列挙と独立した直接計算で比較します。200万階乗・1500行のPascal表・22集合の包除、0・整数極値・合成数法を含みます。オンラインACは未確認です。
+`combinatorics/` の全33ヘッダ（detailを含む）の単独・逆順・混在includeと複数翻訳単位、6使用例、6ジャッジ形式・384ケース。361個の有効な階乗表と889個の拒否ケース、69,905集合族、Python任意精度186ブロック・6,531出力、小さい全列挙と独立した直接計算で比較します。200万階乗・1500行のPascal表・22集合の包除、0・整数極値・合成数法を含みます。オンラインACは未確認です。
 
 ## 追加A項目（2026-10-17）
 
@@ -71,7 +73,7 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 
 ## C追加項目（2026-10-26）
 
-[8項目の契約・検証](../combinatorics_extensions/README.md) / [図解](../../visualizations/combinatorics/index.html#q_binomial)。
+[8項目の契約・検証](../combinatorics_extensions/README.md) / [図解](../../visualizations/combinatorics/index.html#q_binomial)。`make verify-combinatorics-extensions`。
 
 - C-01 [q二項係数・q階乗](q_binomial.md)
 - C-02 [上下境界付き単調列・格子路](bounded_monotone.md)

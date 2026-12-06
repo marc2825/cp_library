@@ -11,9 +11,9 @@ documentation_of: //combinatorics/derangements.hpp
 
 ## API・使用条件
 
-`derangements(max_n,mod=998244353)` → vector<long long>、D(0)=1、D(1)=0。
+`derangements(max_n,modulus=998244353)` → vector<long long>、D(0)=1、D(1)=0。
 
-N>=0、mod>0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。
+N>=0、modulus>0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。
 
 ## 原理と計算量
 

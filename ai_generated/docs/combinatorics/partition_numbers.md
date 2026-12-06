@@ -11,9 +11,9 @@ documentation_of: //combinatorics/partition_numbers.hpp
 
 ## API・使用条件
 
-`partition_numbers(max_n,mod=998244353)` → vector<long long>、p(0)=1、添字0..N。
+`partition_numbers(max_n,modulus=998244353)` → vector<long long>、p(0)=1、添字0..N。
 
-N>=0、mod>0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。
+N>=0、modulus>0。法1・合成数・LLONG_MAXに対応。不正入力はinvalid_argument。
 
 ## 原理と計算量
 
