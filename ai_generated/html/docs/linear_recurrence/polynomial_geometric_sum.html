@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/polynomial_geometric_sum.hpp"><code>linear_recurrence/polynomial_geometric_sum.hpp</code></a></p><h1 id="等比数列の多項式重み付き和">等比数列の多項式重み付き和</h1>
 <p>Σ_(k=0..count-1) polynomial(k)*ratio^kを巨大なcountでも計算します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#polynomial_geometric_sum">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#polynomial_geometric_sum">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>polynomial_geometric_sum&lt;Mod,Root&gt;(polynomial,ratio,uint64 count)</code>→int。有限多項式は昇冪順。</p>
 <p>重み列は(1-rx)^(d+1)で消去でき、さらに(1-x)で割るとprefix和になります。n=0、空・零多項式は0。r=0/1も可、countはuint64最大値まで。d+3≤Lが安全な容量条件。階乗除算を使わず小標数でも恒等式が成り立ちます。</p>

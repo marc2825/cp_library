@@ -7,7 +7,7 @@ documentation_of: //linear_recurrence/infer_nth.hpp
 
 既存のBMによる推定とKitamasaによる延長の公開APIを共有します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#infer_nth) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#infer_nth) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

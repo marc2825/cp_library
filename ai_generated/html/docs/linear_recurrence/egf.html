@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/egf.hpp"><code>linear_recurrence/egf.hpp</code></a></p><h1 id="指数型母関数egfの演算">指数型母関数（EGF）の演算</h1>
 <p>EGFの配列をラベル付き個数a_nとして受け取り、階乗で通常係数へ変換して演算します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#egf">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#egf">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>egf_to_ordinary&lt;Mod&gt;(a)</code>、<code>egf_from_ordinary&lt;Mod&gt;(a)</code>、<code>egf_multiply&lt;Mod,Root&gt;(a,b,n)</code>、<code>egf_inv/log/exp(a,n)</code>。配列aはΣa[k]x^k/k!。</p>
 <p>使用する精度n≤Modかつn≤fps_max_size。積c_n=Σ binom(n,k)a_k b_(n-k)。inv/log/expの定数項条件はFPS版と共通。n=0は空。加減算は通常の係数ごとの加減算です。</p>

@@ -7,7 +7,7 @@ documentation_of: //linear_recurrence/rational_generating_function.hpp
 
 x=0で正則な有理式を約分し、足し算・掛け算・prefix・遠い係数抽出を提供します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#rational_generating_function) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#rational_generating_function) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

@@ -17,18 +17,19 @@ function parse(raw){
  function integer(text,name,low,high){if(!/^-?\d+$/.test(String(text)))throw Error(`${name}は整数で指定します。`);const x=BigInt(text);if(x<low||x>high)throw Error(`${name}が範囲外です。`);return x;}
  function coefficients(text,max){const a=String(text||'').trim();if(!a)return [];const values=a.split(/[\s,]+/).map(x=>norm(integer(x,'係数',-(1n<<31n),(1n<<31n)-1n),p));if(values.length>max)throw Error(`入力列は${max}項までです。`);return values;}
  const a=coefficients(raw.a,mode==='berlekamp'?20:mode==='bostan'&&raw.source==='rational'?12:6),b=coefficients(raw.b,mode==='bostan'&&raw.source==='rational'?12:6),n=integer(raw.n,'項番号・回数',0n,(1n<<64n)-1n),source=String(raw.source||'recurrence');let matrix=[];
- if(mode==='berlekamp'&&[1n,12n].includes(p))throw Error('Berlekamp–Masseyには素数法が必要です。');
+ if(mode==='berlekamp'&&[1n,12n].includes(p))throw Error('Berlekamp–Masseyには素数法が必要です（C++ は static_assert でコンパイルエラーにします）。');
  if(mode==='matrix'&&source==='custom'){
   const rows=String(raw.matrix||'').trim();matrix=rows?rows.split(/\n+/).map(row=>coefficients(row,6)):[];
-  if(matrix.length>6||matrix.some(row=>row.length!==matrix.length)||a.length!==matrix.length)throw Error('行列は6×6以下の正方行列で、状態の長さと一致させてください。');
+  if(matrix.length>6)throw Error('行列は6×6以下の正方行列で、状態の長さと一致させてください。');
+  if(matrix.some(row=>row.length!==matrix.length)||a.length!==matrix.length)throw Error('行列は正方行列で、行数を状態の長さと一致させてください（C++ は invalid_argument を投げます）。');
  }else if(['matrix','kitamasa','bostan'].includes(mode)&&!(mode==='bostan'&&source==='rational')){
-  if(!a.length||a.length!==b.length)throw Error('初期値と係数は同じ非空長にしてください。');
+  if(!a.length||a.length!==b.length)throw Error('初期値と係数は同じ非空長にしてください（C++ は invalid_argument を投げます）。');
  }
  if(mode==='bostan'){
   if(![17n,97n,998244353n].includes(p))throw Error('このBostan–Moriの法は17、97、998244353から選びます。');
   const limit=p===17n?8:p===97n?16:4194304;
-  if(source==='rational'){if(!b[0])throw Error('分母の定数項は非0が必要です。');if(Math.max(trim(a).length,trim(b).length)>limit)throw Error(`P/Qの有効長は${limit}以下です。`);}
-  else if(n>=BigInt(a.length)&&a.length>=limit)throw Error('漸化式の次数がNTT作業容量を超えます。');
+  if(source==='rational'){if(!b[0])throw Error('分母の定数項は非0が必要です（C++ は domain_error を投げます）。');if(Math.max(trim(a).length,trim(b).length)>limit)throw Error(`P/Qの有効長は${limit}以下です（C++ は length_error を投げます）。`);}
+  else if(n>=BigInt(a.length)&&a.length>=limit)throw Error('漸化式の次数がNTT作業容量を超えます（C++ は length_error を投げます）。');
  }
  return {mode,a,b,n,p,source,matrix};
 }

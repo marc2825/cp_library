@@ -7,7 +7,7 @@ documentation_of: //linear_recurrence/p_recursive.hpp
 
 多項式係数を持つ既知の線形漸化式からprefixを逐次生成します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#p_recursive) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_recurrence/index.html#p_recursive) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 
