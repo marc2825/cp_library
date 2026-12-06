@@ -163,6 +163,10 @@ class Catalog:
             category = page
         if category not in CATEGORY_NAMES:
             self.errors.append(f"{label}: 分野を決められません（entries.json に category を指定してください）")
+        elif page in CATEGORY_NAMES and category != page and not entry.get("category"):
+            # 分野のページの図解が、実装の置き場所（例：graph/ は graph_basic）から別の分野に数えられるのを防ぐ
+            self.errors.append(f"{label}: 実装 {header} から分野が {category} になりました"
+                               "（このページの分野の実装を source に書くか、category を指定してください）")
         doc = entry.get("doc")
         if not doc and item.get("doc"):
             doc = posixpath.join("docs", item["doc"])

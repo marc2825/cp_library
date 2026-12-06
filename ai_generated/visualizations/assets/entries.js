@@ -544,7 +544,7 @@ window.VisualizationEntries = [
 {"title":"Lowlink（ord・low）","page":"graph_connectivity","mode":"lowlink","category":"グラフ連結性・分解","terms":"lowlink low link グラフ連結性：Lowlink graph graph_connectivity グラフ グラフ連結性"},
 {"title":"橋（bridges）","page":"graph_connectivity","mode":"bridges","category":"グラフ連結性・分解","terms":"bridges 橋 graph graph_connectivity グラフ グラフ連結性"},
 {"title":"関節点（articulation_points）","page":"graph_connectivity","mode":"articulation","category":"グラフ連結性・分解","terms":"articulation articulation points 関節点 graph graph_connectivity グラフ グラフ連結性"},
-{"title":"Block-Cut Tree（2 重頂点連結成分）","page":"graph_connectivity","mode":"block_cut_tree","category":"グラフ探索・最短路・全域木","terms":"block cut tree biconnected components ライブラリ：biconnected_components graph グラフ"},
+{"title":"Block-Cut Tree（2 重頂点連結成分）","page":"graph_connectivity","mode":"block_cut_tree","category":"グラフ連結性・分解","terms":"block cut tree グラフ連結性：Block-Cut Tree graph graph_connectivity グラフ グラフ連結性"},
 {"title":"3 重辺連結成分（path absorption）","page":"graph_connectivity","mode":"three_edge_connected_components","category":"グラフ連結性・分解","terms":"three edge connected components 三重辺連結成分 graph graph_connectivity グラフ グラフ連結性"},
 {"title":"サボテン分解（cactus_decomposition）","page":"graph_connectivity","mode":"cactus_decomposition","category":"グラフ連結性・分解","terms":"cactus decomposition Cactus Graph分解 graph graph_connectivity グラフ グラフ連結性"},
 {"title":"単閉路グラフの分解（unicyclic_decomposition）","page":"graph_connectivity","mode":"unicyclic_decomposition","category":"グラフ連結性・分解","terms":"unicyclic decomposition 無向なもり分解 graph graph_connectivity グラフ グラフ連結性"},

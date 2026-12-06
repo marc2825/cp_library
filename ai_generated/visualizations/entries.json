@@ -3769,7 +3769,7 @@
    "mode": "block_cut_tree",
    "title": "Block-Cut Tree（2 重頂点連結成分）",
    "summary": "辺のスタックで 2 重頂点連結成分（ブロック）を切り出し、元の頂点とブロックを結ぶ Block-Cut 森を作ります。",
-   "source": "graph/biconnected_components.hpp",
+   "source": "graph_connectivity/block_cut_tree.hpp",
    "doc": "docs/graph_connectivity/block_cut_tree.md"
   },
   {
