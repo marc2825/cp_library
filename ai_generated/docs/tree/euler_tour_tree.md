@@ -5,7 +5,7 @@ documentation_of: //tree/euler_tour_tree.hpp
 
 # Euler Tour Tree
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#euler_tour_tree) / [実装](../../tree/euler_tour_tree.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/tree/index.html#euler_tour_tree) / [実装](../../tree/euler_tour_tree.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 森の各木を巡回Euler列としてimplicit treapに載せ、列の回転・連結・切断からlink/cutを処理します。
 
@@ -49,4 +49,4 @@ int main() {
 
 検証では、同じ100個×600操作で、link/cut の可否・connected・component_prod・component_size を BFS の成分と照合します。上の使用例は実際にコンパイル・実行し、文書中のコードとの一致も検査します。
 
-`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は小入力の教材モデルで、C++との差異は[図解の説明](../../visualizations/b_7_11/README.md)へ明記しています。
+`python3 verify/run_b_7_11.py` / `--sanitize`。[検証コード](../../verify/b_7_11/tree_test.cpp)。[比較方法](../b_7_11/README.md#ローカル検証)を参照してください。オンライン提出・ACは未確認です。図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。

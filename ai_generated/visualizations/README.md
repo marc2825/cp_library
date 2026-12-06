@@ -42,7 +42,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.16〜3.20 B全31モード](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。
 
-[3.7〜3.11 B：9モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ移しました。
+[移した先の一覧](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ、Static Top Tree・Link-Cut Tree・Euler Tour Tree・動的全方位木 DP・木の同型判定・距離分布・Contour Query・動的直径は[木の図解](tree/index.html)へ、マージ過程の木は [Union-Find の図解](union_find/index.html#merge_tree)へ移しました。
 
 [すべての解説を開く](index.html)
 
@@ -50,7 +50,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
-[高度なアルゴリズムの追加：13モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Virtual Tree・DSU on Tree・動的木・Li Chao・Monge最適化・64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
+[高度なアルゴリズムの追加：10モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Li Chao・Monge最適化・64bit数論・Subset Convolution・CRT・AC・回文木を操作できます。Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -175,18 +175,20 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 
 二部グラフ（最小パス被覆・最大反鎖の左右、二部グラフの最小辺被覆）は左右 2 列に、頂点を入口・出口に分けた網（素なパスの 2 件）は頂点ごとの列に、ほかのグラフは円に並べます。行列式を使う 2 件（行列木定理・BEST 定理）は消去の各段の行列を、数え上げの 2 件は漸化式の表を、Steiner 木は terminal の部分集合ごとの dp の表を出します。
 
-## 3.11 木アルゴリズム
+## 3.11 木（25 件）
 
-- [部分木・深さ](tree/index.html#rooted) — 行きがけ／帰りがけ、親・サイズ・半開区間。
-- [LCA](tree/index.html#lca) — 祖先表、深さ調整、同時移動とパス上のk番目。
-- [Euler Tour](tree/index.html#euler) — preorder・往復の頂点列・辺ID列の違い。
-- [木の直径](tree/index.html#diameter) — 非負重みの2回走査と復元。
-- [全方位木DP](tree/index.html#rerooting) — 距離和、親側の寄与、prefix/suffixによる除外。
-- [Binary Lifting](tree/index.html#lifting) — 任意の遷移・閉路・-1終端・uint64の回数。
-- [Tree DP](tree/index.html#dp) — 独立集合の白／黒の状態、帰りがけの集約。
-- [API・usage・計算量・問題例](../docs/tree/README.md)。
+[木の図解](tree/index.html) / [API・usage・計算量・問題例](../docs/tree/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 10 番目のページです。
 
-7モードで根・頂点数0〜12・重み・始点／終点・k・遷移先を編集できます。形や重みの例、前後のステップ・再生・次の段階への移動に対応します。全方位木DPでは各隣接先の寄与と累積表を並べ、どの子を除いたかを表示します。図解のDPは距離和／独立集合の例で、C++の任意のコールバックの実行画面ではありません。Liftingの表は入力kに必要な段数のみを表示します。木のモードは森にも対応し、直径だけ連結・非負重みを要求します。
+- 根付き木の基本：[根付き木（親・深さ・部分木の区間）](tree/index.html#rooted)、[オイラーツアー](tree/index.html#euler)、[LCA（ダブリング）](tree/index.html#lca)、[ダブリング（k 回先の遷移）](tree/index.html#lifting)、[仮想木](tree/index.html#virtual_tree)
+- 木 DP：[木 DP（独立集合の数）](tree/index.html#dp)、[全方位木 DP（距離の和）](tree/index.html#rerooting)、[DSU on Tree](tree/index.html#dsu_on_tree)
+- 分解と距離のクエリ：[根を変えたときの部分木（HLD の区間）](tree/index.html#rerooted_subtree)、[Contour Query](tree/index.html#contour_query)、[木の距離分布](tree/index.html#tree_distance_distribution)
+- 木の形・同型：[木の直径](tree/index.html#diameter)、[木の中心](tree/index.html#tree_center)、[木のハッシュ](tree/index.html#tree_hash)、[木の同型判定](tree/index.html#tree_isomorphism)、[Prüfer Code](tree/index.html#prufer_code)
+- Static Top Tree：[Static Top Tree](tree/index.html#static_top_tree)、[動的な全方位木 DP](tree/index.html#dynamic_rerooting)、[動的な木の直径](tree/index.html#dynamic_tree_diameter)
+- 動的な木（link・cut）：[Link-Cut Tree](tree/index.html#link_cut_tree)、[Euler Tour Tree](tree/index.html#euler_tour_tree)、[Dynamic Top Tree](tree/index.html#dynamic_top_tree)、[Lazy Top Tree](tree/index.html#lazy_top_tree)、[動的な部分木の集約](tree/index.html#dynamic_subtree_aggregate)、[完全動的木 DP](tree/index.html#fully_dynamic_tree_dp)
+
+根付き木・オイラーツアー・LCA・ダブリング・木 DP・全方位木 DP・直径の 7 件は `tree/model.js`、静的な 12 件は `tree/variants_model.js`、辺を足し消しする 6 件は `tree/dynamic_model.js` で計算します。どれも C++ の手順（RootedTree の DFS の隣接順、HLD で子を積む順、Static Top Tree の平衡な分け方、ContourIndex の重心の順、std::map で振る AHU の番号、splitmix64 の salt と treap の優先度、Link-Cut Tree と Top Tree の splay の回転・rake の木の形）をなぞるので、答えだけでなく中の構造も C++ と同じになります。作業中に C++ を動かして突き合わせ、その出力 154 個を `verify/visualizations/tree_variants_model_test.js` に残しています。
+
+木は根から下へ、子を行きがけ順に左から並べて描きます。Link-Cut Tree・Euler Tour Tree・Top Tree は「表している森」と「中の二分木（splay・treap）」を並べ、path-parent や light の辺を点線で描きます。
 
 ## 3.12 DP・最適化
 
@@ -446,7 +448,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 3.10 のモデルは 1,809 バッチ・34,537 スナップショットを全頂点部分集合・色割当の直接探索・全辺部分集合と比較します。枝刈りの上界、極大性、全ての DP 状態、行消去の各操作、多重辺・負の重み・行交換・連結でも0 mod pになるケースも確認します。移した 17 件のうち `variants_model.js` の 16 件は 5,372 回・34,353 手順を全探索の素朴解と比べ、23 件とも C++ の出力 138 件と一致することも確かめます。
 
-3.11のモデルは1720バッチ・34238スナップショットをBFS距離・再帰DFS・全頂点部分集合・独立した閉路走査と比較します。全方位の各メッセージとprefix/suffix、根変更、森・空、負辺と0重み、uint64の境界、スナップショットの独立性を確認します。
+3.11のモデルは1720バッチ・34238スナップショットをBFS距離・再帰DFS・全頂点部分集合・独立した閉路走査と比較します。全方位の各メッセージとprefix/suffix、根変更、森・空、負辺と0重み、uint64の境界、スナップショットの独立性を確認します。移してきた 18 件と基本の 7 件は `tree_variants_model_test.js` が、C++ の出力 154 個・全探索との比較 2700 回・解説の使用例 22 個・誤った入力 45 個で確かめます。
 
 3.12のモデルは1,784入力・19,679スナップショットを独立した部分列、編集する文字列のBFS、品物個数、十進接頭辞、隣接結合順、巡回路順列、全長方形と比較します。途中のdp・候補キュー・tight/started・全集合状態・語境界・スナップショットの独立性も確認します。
 
@@ -482,7 +484,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.7〜3.11 A項目の補完
 
-[1モードを操作](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、Block-Cut Tree・2-SAT・Euler 路は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、下限つきの流れ・Project Selection は[フロー・マッチングの図解](graph_flow/index.html)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
+[移した先の一覧](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、Block-Cut Tree・2-SAT・Euler 路は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、下限つきの流れ・Project Selection は[フロー・マッチングの図解](graph_flow/index.html)へ、木のハッシュは[木の図解](tree/index.html#tree_hash)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
 
 ## 3.12〜3.15 A項目の補完
 
@@ -504,7 +506,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 ## 木の追加項目 T全7項目
 
-[中心・Prüfer・根変更・動的Top Tree・lazy・部分木・DP](tree_extensions/index.html)。[対応範囲](tree_extensions/README.md)。検証は `node verify/visualizations/tree_extensions_model_test.js` と `tree_extensions_browser_test.mjs --browser /path/to/chromium`。
+[移した先の一覧](tree_extensions/index.html) / [対応範囲](tree_extensions/README.md)。木の中心・Prüfer Code・根を変えたときの部分木・Dynamic Top Tree・Lazy Top Tree・動的な部分木の集約・完全動的木 DP は、7 件とも[木の図解](tree/index.html)へ移しました。旧ページは移した先の一覧を出し、旧 URL を転送します。
 
 ## グラフの追加項目 G-01〜G-15
 

@@ -4,13 +4,13 @@
 
 | ID | API・説明 | 図解 |
 |---|---|---|
-| T-01 | [木の中心](../tree/tree_center.md) | [操作](../../visualizations/tree_extensions/index.html#tree_center) |
-| T-02 | [Prüfer Code](../tree/prufer_code.md) | [操作](../../visualizations/tree_extensions/index.html#prufer_code) |
-| T-03 | [根変更時の部分木](../tree/rerooted_subtree.md) | [操作](../../visualizations/tree_extensions/index.html#rerooted_subtree) |
-| T-20 | [Dynamic Top Tree](../tree/dynamic_top_tree.md) | [操作](../../visualizations/tree_extensions/index.html#dynamic_top_tree) |
-| T-21 | [Lazy Top Tree](../tree/lazy_top_tree.md) | [操作](../../visualizations/tree_extensions/index.html#lazy_top_tree) |
-| T-22 | [動的部分木集約](../tree/dynamic_subtree_aggregate.md) | [操作](../../visualizations/tree_extensions/index.html#dynamic_subtree_aggregate) |
-| T-23 | [Fully Dynamic Tree DP](../tree/fully_dynamic_tree_dp.md) | [操作](../../visualizations/tree_extensions/index.html#fully_dynamic_tree_dp) |
+| T-01 | [木の中心](../tree/tree_center.md) | [操作](../../visualizations/tree/index.html#tree_center) |
+| T-02 | [Prüfer Code](../tree/prufer_code.md) | [操作](../../visualizations/tree/index.html#prufer_code) |
+| T-03 | [根変更時の部分木](../tree/rerooted_subtree.md) | [操作](../../visualizations/tree/index.html#rerooted_subtree) |
+| T-20 | [Dynamic Top Tree](../tree/dynamic_top_tree.md) | [操作](../../visualizations/tree/index.html#dynamic_top_tree) |
+| T-21 | [Lazy Top Tree](../tree/lazy_top_tree.md) | [操作](../../visualizations/tree/index.html#lazy_top_tree) |
+| T-22 | [動的部分木集約](../tree/dynamic_subtree_aggregate.md) | [操作](../../visualizations/tree/index.html#dynamic_subtree_aggregate) |
+| T-23 | [Fully Dynamic Tree DP](../tree/fully_dynamic_tree_dp.md) | [操作](../../visualizations/tree/index.html#fully_dynamic_tree_dp) |
 
 ```sh
 make verify-tree-extensions
@@ -29,6 +29,6 @@ python3 -m tools.cp_tools.provenance
 - 動的木は15万混合操作で、代入・符号反転・加算の順序、パスと枝の作用範囲、link/cut後の値、非連結・失敗操作、moveを比較。10万頂点の鎖・星型、ノード再利用も確認。
 - Tree DPは15000段階の更新で独立集合の全列挙と距離和BFS、非可換な文字列compressを比較。
 - Library Checkerの2形式を、各12本の独立Python生成入力（辺の差し替え・作用・問い合わせ）で照合。
-- 図解は入力編集・前後移動・再生・不正入力表示・390px表示を確認。各操作の意味とrake/compress分解を見せるモデルであり、C++のsplay回転列は再現しません。
+- 図解は 7 モードとも [木](../../visualizations/tree/index.html) のページへ移しました。C++ と同じ手順（splay の回転と rake の木の形まで）で動き、作業中に C++ の出力と突き合わせて確かめています。旧ページは移した先の一覧を出し、旧 URL を転送します。
 
 ローカル検証とオンラインACは区別します。オンライン提出は未実施です。[出典・ライセンス](references.md) / [木カテゴリ](../tree/README.md) / [全図解](../../visualizations/index.html)。

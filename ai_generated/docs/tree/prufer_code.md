@@ -44,4 +44,4 @@ int main() {
 1 1
 ```
 
-[操作できる図解](../../visualizations/tree_extensions/index.html#prufer_code) / [検証範囲・コマンド](../tree_extensions/README.md) / [一次資料と設計判断](../tree_extensions/references.md) / [木カテゴリ](README.md)
+[操作できる図解](../../visualizations/tree/index.html#prufer_code) / [検証範囲・コマンド](../tree_extensions/README.md) / [一次資料と設計判断](../tree_extensions/references.md) / [木カテゴリ](README.md)

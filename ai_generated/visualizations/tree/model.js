@@ -137,9 +137,10 @@
     } else if (mode === 'diameter') {
       let start=0, best=0, finalPath=[];
       for (let pass=0;pass<2;++pass) {
-        const queue=[start], parent=Array(n).fill(-1), seen=new Set([start]), distances=Array(n).fill(null);distances[start]=0;
-        save(`第${pass+1}走査を開始`, `${start} から全頂点への距離を求めます。木なので一意なパスをたどれば十分です。`, {phase:`第${pass+1}走査`,scanStart:start,dist:distances,focus:[start]});
-        for (let i=0;i<queue.length;++i) { const v=queue[i]; for(const e of tree.adj[v])if(!seen.has(e.to)){seen.add(e.to);parent[e.to]=v;distances[e.to]=distances[v]+e.w;queue.push(e.to);save(`${e.to} まで到達`, `距離 ${distances[e.to]} を確定。`, {dist:distances,focus:[e.to],activeEdges:[e.id]});} }
+        // C++ の tree_diameter と同じく RootedTree(g, start) の DFS（行きがけ順）で距離を決める
+        const scan=orient({...config,root:start}).tree, parent=scan.parent, distances=Array(n).fill(null);distances[start]=0;
+        save(`第${pass+1}走査を開始`, `${start} を根に DFS して全頂点への距離を求めます。木なので一意なパスをたどれば十分です。`, {phase:`第${pass+1}走査`,scanStart:start,dist:distances,focus:[start]});
+        for (const v of scan.pre) if (v!==start) { distances[v]=scan.dist[v];save(`${v} まで到達`, `距離 ${distances[v]} を確定。`, {dist:distances,focus:[v],activeEdges:[scan.pe[v]]}); }
         best=0;for(let v=0;v<n;++v)if(distances[v]>distances[best])best=v;
         if(!pass){start=best;save('直径の端点を一つ選ぶ', `最遠の ${best} を次の始点にします。`, {focus:[best]});}
         else { for(let v=best;v!==-1;v=parent[v])finalPath.push(v);finalPath.reverse();state.path=finalPath;save('直径を復元', '2回目の最遠点から親を逆にたどります。同じ長さの端点は一意とは限りません。', {phase:'完了',result:distances[best],focus:finalPath,extra:`endpoints: ${start}, ${best} / path: ${finalPath.join(' → ')}`}); }
@@ -167,7 +168,7 @@
         state.neighbors=neighbors.map(e=>e.to);state.incoming=incoming;state.prefix=prefix;state.suffix=suffix;state.excluded=null;state.center=v;
         answers[v]=vertex(prefix[neighbors.length]);
         save(`${v} を根とした答え`, '親側の寄与を元の隣接位置に入れて、全ての寄与をまとめます。', {phase:'全方位の答え',focus:[v],rule:`sum[${v}] = ${answers[v].sum}`});
-        for(let i=0;i<neighbors.length;++i){const e=neighbors[i];if(e.id===tree.pe[v])continue;
+        for(let i=neighbors.length-1;i>=0;--i){const e=neighbors[i];if(e.id===tree.pe[v])continue;
           const excluded=merge(prefix[i],suffix[i+1]);fromParent[e.to]=lift(vertex(excluded),e.w);state.excluded=i;state.messages.push({from:v,to:e.to,...fromParent[e.to]});
           save(`子 ${e.to} を除いて渡す`, `prefix[${i}] と suffix[${i+1}] を結合し、${v} 自身と辺重みを加えます。`, {phase:'上から下へ',focus:[v,e.to],activeEdges:[e.id],rule:`exclude = prefix[${i}] ⊕ suffix[${i+1}]`,extra:`${v} → ${e.to}: count=${fromParent[e.to].count}, sum=${fromParent[e.to].sum}`});
         }

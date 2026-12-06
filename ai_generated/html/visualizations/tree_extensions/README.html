@@ -20,6 +20,9 @@
 <main id="content" class="markdown-body">
 <h1 id="木の追加項目の図解">木の追加項目の図解</h1>
 <p><a href="../../../visualizations/tree_extensions/index.html">index.html</a> は外部通信・依存なしで開ける7モードです。入力JSONを編集し、前後・先頭・最後・再生で操作を追えます。SVGは森と対象頂点、太線はspine、表はrake/compress・作用範囲・木DPの集計を示します。</p>
+<blockquote>
+<p>木の 7 件（<a href="../../../visualizations/tree/index.html#tree_center">tree_center</a>・<a href="../../../visualizations/tree/index.html#prufer_code">prufer_code</a>・<a href="../../../visualizations/tree/index.html#rerooted_subtree">rerooted_subtree</a>・<a href="../../../visualizations/tree/index.html#dynamic_top_tree">dynamic_top_tree</a>・<a href="../../../visualizations/tree/index.html#lazy_top_tree">lazy_top_tree</a>・<a href="../../../visualizations/tree/index.html#dynamic_subtree_aggregate">dynamic_subtree_aggregate</a>・<a href="../../../visualizations/tree/index.html#fully_dynamic_tree_dp">fully_dynamic_tree_dp</a>）は、新しい UI の<a href="../../../visualizations/tree/index.html">木の図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
+</blockquote>
 <p>動的木は意味を確認する小規模モデルです。各操作時にpreferred-pathの分解を再構築し、C++のsplay回転列・実際のlazy tag配置は再現しません。更新前後・作用順・spineとoff-spineの集合・link/cut後の木DPを比較できます。状態は操作ごとのスナップショットであり、再生中に入力を実行し直すと先頭から作り直します。</p>
 <p>nは16以下（中心のみ20以下）、操作は40以下。整数の値、<code>path_apply(u,v,a,b)</code> / <code>subtree_apply(root,v,a,b)</code> は <code>x -&gt; a*x+b</code> を表します。DPの独立集合はBigIntで計算します。Prüferはnを明示し、中心は非負整数重み、根変更区間はHLD順を表示します。n=0はC++では一部対応しますが図解は1以上に制限します。</p>
 <pre><code class="language-sh">node verify/visualizations/tree_extensions_model_test.js

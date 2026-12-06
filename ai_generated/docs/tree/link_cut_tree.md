@@ -5,7 +5,7 @@ documentation_of: //tree/link_cut_tree.hpp
 
 # Link-Cut Tree
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#lct) / [実装](../../tree/link_cut_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/tree/index.html#link_cut_tree) / [実装](../../tree/link_cut_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -42,6 +42,6 @@ int main() {
 
 [追加分の検証入口](../../verify/run_advanced.py)で、1〜40頂点の90試行×1500操作について、link/cut の可否・connected・文字列連結による u→v の非可換なパス積・kth_on_path・make_root 後の get を BFS と照合し、20万頂点の鎖で link・path_prod・kth_on_path・cut を確認します（`verify/advanced/tree_test.cpp`）。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。入力の上限など図で省略していることは、図解のページに書いています。
 
 `add_vertex(value=e()) -> int`で孤立頂点を末尾に追加できます（既存の ID は変わらず、vector の再確保を含めならし O(1)）。[増分MSF](../graph_basic/incremental_msf.md)では辺ノードの作成・再利用に使います。

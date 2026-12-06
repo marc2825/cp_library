@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -8,6 +9,8 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cp-tree-extensions-browser-'));
 const browser=spawn(process.argv[browserIndex+1],['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--disable-breakpad','--remote-debugging-port=0',`--user-data-dir=${temporary}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
 let socket,closeBrowser;
@@ -29,7 +32,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/tree_extensions/manifest.json'),'utf8')).algorithms;
+  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/tree_extensions/manifest.json'),'utf8')).algorithms.filter(e=>moved.kept('tree_extensions',e.mode));
   const expected=JSON.parse(fs.readFileSync(path.join(root,'verify/tree_extensions/visualization_expected.json'),'utf8'));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   for(const {mode} of entries){
@@ -56,13 +59,24 @@ try{
     ['lazy_top_tree',{values:[2,3],edges:[[0,1]],ops:[['subtree_apply',0,1,0,7],['path_sum',0,1],['cut',0,1],['path_sum',0,1]]},['9','null']],
     ['fully_dynamic_tree_dp',{values:[1,1],edges:[],ops:[['independent',0],['link',0,1],['independent',1]]},['2','3']]
   ];
-  for(const [mode,input,want] of edited){
+  const kept=edited.filter(([mode])=>moved.kept('tree_extensions',mode));
+  for(const [mode,input,want] of kept){
     await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
+  if(!entries.length){
+    // すべて移したあとは、移した先の一覧を出す（リンクは移したモードの数だけ）
+    const count=Object.values(moved.MOVED).reduce((n,pages)=>n+(pages["tree_extensions"]||[]).length,0);
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/tree_extensions/index.html')).href});
+    await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+    assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),count);
+    for(const href of await evaluate("[...document.querySelectorAll('#moved-list a')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await check('document.documentElement.scrollWidth<=391');await shot('moved');
+  }
   assert.deepEqual(errors,[]);
-  console.log('tree extensions browser: 7 modes, 3 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
+  console.log(entries.length?`tree extensions browser: ${entries.length} modes (moved modes left out), ${kept.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`:'tree extensions browser: every mode moved to the new pages; moved-notice list, its local links and 390px layout passed');
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

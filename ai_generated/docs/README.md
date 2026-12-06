@@ -22,7 +22,7 @@
 
 [3.16〜3.20 B全31項目のAPI・比較検証](b_16_20/README.md) / [31モードの図解](../visualizations/b_16_20/index.html)。`make verify-b-16-20`。
 
-[3.7〜3.11 B全36掲載箇所の整備・検証](b_7_11/README.md) / [36モードの図解](../visualizations/b_7_11/index.html)。`make verify-b-7-11`。
+[3.7〜3.11 B全36掲載箇所の整備・検証](b_7_11/README.md) / [図解（36 モードとも分野ごとの新しいページへ移しました）](../visualizations/b_7_11/index.html)。`make verify-b-7-11`。
 
 `3.xx` ごとに1つの独立したカテゴリフォルダを用意します。説明はコードと同名の Markdown として、`docs/<カテゴリ>/` に配置します。
 
@@ -50,7 +50,7 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 [3.1〜3.6 A項目の補完・検証](a_priority/README.md) / [追加の27モード図解](../visualizations/a_priority/index.html)
 
-[3.7〜3.11 A項目の補完・検証](graph_a/README.md) / [追加の14モード図解](../visualizations/graph_a/index.html)
+[3.7〜3.11 A項目の補完・検証](graph_a/README.md) / [図解（14 モードとも分野ごとの新しいページへ移しました）](../visualizations/graph_a/index.html)
 
 3.16〜3.20のAは全29掲載箇所が実装済みです。[不足9掲載箇所の補完・検証](transform_a/README.md) / [追加の8モード図解](../visualizations/transform_a/index.html)。`make verify-transform-a` / `python3 verify/run_transform_a.py --sanitize`。
 
@@ -100,7 +100,7 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 ## 木の追加項目
 
-[T-01〜T-03・T-20〜T-23のAPI・検証](tree_extensions/README.md) / [7モードの図解](../visualizations/tree_extensions/index.html)。木の中心・Prüfer符号・根変更区間と、link/cutを伴うTop Tree・lazy・部分木集約・木DPを追加しました。`make verify-tree-extensions`でまとめて検証できます。
+[T-01〜T-03・T-20〜T-23のAPI・検証](tree_extensions/README.md) / [図解（木のページへ移しました）](../visualizations/tree/index.html#tree_center)。木の中心・Prüfer符号・根変更区間と、link/cutを伴うTop Tree・lazy・部分木集約・木DPを追加しました。`make verify-tree-extensions`でまとめて検証できます。
 
 [グラフ追加G-01〜G-15のAPI・検証](graph_extensions/README.md)を追加しました。区間辺・被覆・カット木・st順序・平均閉路・次数列・暗黙/増分MST・なもり・反鎖・辺彩色・差分制約・負閉路・最小費用素パスを扱います。
 

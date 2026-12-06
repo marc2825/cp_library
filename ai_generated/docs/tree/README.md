@@ -31,6 +31,7 @@ python3 verify/run_tree.py
 python3 verify/run_tree.py --sanitize
 python3 verify/run_graph_tree.py --sanitize --stress
 node verify/visualizations/tree_model_test.js
+node verify/visualizations/tree_variants_model_test.js
 node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
 ```
 
@@ -38,15 +39,15 @@ node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
 
 単体検証は339個の非空な小さな森を全根で、300個のランダムな森／木を全頂点対で確認します。再帰DFS・BFSパス・全頂点部分集合・全根からのDPと比較し、文字列連結による非可換集約と辺の送受信方向も確認。終端を含む遷移表700個、uint64の境界、20万頂点のパス・星型・閉路を含みます。空・不正な木・距離超過も検査します。オンライン AC は未確認です。
 
-図解は1720バッチ・34238スナップショットを独立オラクルと比較します。全方位DPの各有向メッセージ・prefix/suffix、部分木区間、往復列、全DP状態、巨大なkの閉路も検査します。ブラウザの操作・入力検査・再生・リンク・390px表示は別のブラウザ検証で確認します。
+図解は 25 件を [木](../../visualizations/tree/index.html) の 1 ページにまとめています。基本の 7 件は `model.js`、残りの 18 件は `variants_model.js`・`dynamic_model.js` で計算し、どれも C++ と同じ手順（DFS の隣接順、HLD で子を積む順、splay の回転、treap の優先度など）で動きます。`tree_variants_model_test.js` は C++ の出力 154 個（基本の 7 件を含む 25 件）、全探索との比較 2700 回、解説の使用例 22 個、誤った入力 45 個を確かめます。`tree_model_test.js` は1720バッチ・34238スナップショットを独立オラクルと比較します。全方位DPの各有向メッセージ・prefix/suffix、部分木区間、往復列、全DP状態、巨大なkの閉路も検査します。ブラウザの操作・入力検査・再生・リンク・390px表示は別のブラウザ検証で確認します。
 
 [一次資料と設計判断](references.md) / [動く使用例](../../examples/tree/) / [全図解](../../visualizations/index.html)
 
 ## 仮想木・DSU on Tree・Link-Cut Tree
 
-- [Virtual Tree](virtual_tree.md) / [操作できる図解](../../visualizations/advanced/index.html#virtual)
-- [DSU on Tree](dsu_on_tree.md) / [操作できる図解](../../visualizations/advanced/index.html#sack)
-- [Link-Cut Tree](link_cut_tree.md) / [操作できる図解](../../visualizations/advanced/index.html#lct)
+- [Virtual Tree](virtual_tree.md) / [操作できる図解](../../visualizations/tree/index.html#virtual_tree)
+- [DSU on Tree](dsu_on_tree.md) / [操作できる図解](../../visualizations/tree/index.html#dsu_on_tree)
+- [Link-Cut Tree](link_cut_tree.md) / [操作できる図解](../../visualizations/tree/index.html#link_cut_tree)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -54,7 +55,7 @@ node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
 
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
-| 木のハッシュ | [hpp](../../tree/tree_hash.hpp) | [説明](tree_hash.md) | [操作](../../visualizations/graph_a/index.html#tree_hash) |
+| 木のハッシュ | [hpp](../../tree/tree_hash.hpp) | [説明](tree_hash.md) | [操作](../../visualizations/tree/index.html#tree_hash) |
 
 検証は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
@@ -64,16 +65,16 @@ node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [static_top_tree.hpp](../../tree/static_top_tree.hpp) | [Static Top Tree](static_top_tree.md) | [図解](../../visualizations/b_7_11/index.html#static_top_tree) |
-| [link_cut_tree.hpp](../../tree/link_cut_tree.hpp) | [Link-Cut Tree（動的森の例）](link_cut_tree_b.md) | [図解](../../visualizations/b_7_11/index.html#link_cut_tree) |
-| [euler_tour_tree.hpp](../../tree/euler_tour_tree.hpp) | [Euler Tour Tree](euler_tour_tree.md) | [図解](../../visualizations/b_7_11/index.html#euler_tour_tree) |
-| [dynamic_rerooting.hpp](../../tree/dynamic_rerooting.hpp) | [動的木DP（Rerooting対応）](dynamic_rerooting.md) | [図解](../../visualizations/b_7_11/index.html#dynamic_rerooting) |
-| [tree_isomorphism.hpp](../../tree/tree_isomorphism.hpp) | [木の同型判定](tree_isomorphism.md) | [図解](../../visualizations/b_7_11/index.html#tree_isomorphism) |
-| [tree_distance_distribution.hpp](../../tree/tree_distance_distribution.hpp) | [木の距離分布](tree_distance_distribution.md) | [図解](../../visualizations/b_7_11/index.html#tree_distance_distribution) |
-| [contour_query.hpp](../../tree/contour_query.hpp) | [Contour Query](contour_query.md) | [図解](../../visualizations/b_7_11/index.html#contour_query) |
-| [dynamic_tree_diameter.hpp](../../tree/dynamic_tree_diameter.hpp) | [動的木直径](dynamic_tree_diameter.md) | [図解](../../visualizations/b_7_11/index.html#dynamic_tree_diameter) |
-| [merge_tree.hpp](../../tree/merge_tree.hpp) | [木上のマージ過程](merge_tree.md) | [図解](../../visualizations/b_7_11/index.html#merge_tree) |
+| [static_top_tree.hpp](../../tree/static_top_tree.hpp) | [Static Top Tree](static_top_tree.md) | [図解](../../visualizations/tree/index.html#static_top_tree) |
+| [link_cut_tree.hpp](../../tree/link_cut_tree.hpp) | [Link-Cut Tree（動的森の例）](link_cut_tree_b.md) | [図解](../../visualizations/tree/index.html#link_cut_tree) |
+| [euler_tour_tree.hpp](../../tree/euler_tour_tree.hpp) | [Euler Tour Tree](euler_tour_tree.md) | [図解](../../visualizations/tree/index.html#euler_tour_tree) |
+| [dynamic_rerooting.hpp](../../tree/dynamic_rerooting.hpp) | [動的木DP（Rerooting対応）](dynamic_rerooting.md) | [図解](../../visualizations/tree/index.html#dynamic_rerooting) |
+| [tree_isomorphism.hpp](../../tree/tree_isomorphism.hpp) | [木の同型判定](tree_isomorphism.md) | [図解](../../visualizations/tree/index.html#tree_isomorphism) |
+| [tree_distance_distribution.hpp](../../tree/tree_distance_distribution.hpp) | [木の距離分布](tree_distance_distribution.md) | [図解](../../visualizations/tree/index.html#tree_distance_distribution) |
+| [contour_query.hpp](../../tree/contour_query.hpp) | [Contour Query](contour_query.md) | [図解](../../visualizations/tree/index.html#contour_query) |
+| [dynamic_tree_diameter.hpp](../../tree/dynamic_tree_diameter.hpp) | [動的木直径](dynamic_tree_diameter.md) | [図解](../../visualizations/tree/index.html#dynamic_tree_diameter) |
+| [merge_tree.hpp](../../tree/merge_tree.hpp) | [木上のマージ過程](merge_tree.md) | [図解](../../visualizations/union_find/index.html#merge_tree) |
 
 ## 木の中心・Prüfer 符号・動的 Top Tree
 
-[木の中心](tree_center.md)・[Prüfer 符号](prufer_code.md)・[根変更時の部分木](rerooted_subtree.md)・[Dynamic Top Tree](dynamic_top_tree.md)・[Lazy Top Tree](lazy_top_tree.md)・[動的部分木集約](dynamic_subtree_aggregate.md)・[Fully Dynamic Tree DP](fully_dynamic_tree_dp.md)。[API・検証の一覧](../tree_extensions/README.md) / [7モードの図解](../../visualizations/tree_extensions/index.html)。`make verify-tree-extensions`でまとめて検証できます。
+[木の中心](tree_center.md)・[Prüfer 符号](prufer_code.md)・[根変更時の部分木](rerooted_subtree.md)・[Dynamic Top Tree](dynamic_top_tree.md)・[Lazy Top Tree](lazy_top_tree.md)・[動的部分木集約](dynamic_subtree_aggregate.md)・[Fully Dynamic Tree DP](fully_dynamic_tree_dp.md)。[API・検証の一覧](../tree_extensions/README.md) / [図解](../../visualizations/tree/index.html#tree_center)。`make verify-tree-extensions`でまとめて検証できます。

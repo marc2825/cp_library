@@ -32,37 +32,37 @@
 <tr>
 <td>T-01</td>
 <td><a href="../tree/tree_center.html">木の中心</a></td>
-<td><a href="../../../visualizations/tree_extensions/index.html#tree_center">操作</a></td>
+<td><a href="../../../visualizations/tree/index.html#tree_center">操作</a></td>
 </tr>
 <tr>
 <td>T-02</td>
 <td><a href="../tree/prufer_code.html">Prüfer Code</a></td>
-<td><a href="../../../visualizations/tree_extensions/index.html#prufer_code">操作</a></td>
+<td><a href="../../../visualizations/tree/index.html#prufer_code">操作</a></td>
 </tr>
 <tr>
 <td>T-03</td>
 <td><a href="../tree/rerooted_subtree.html">根変更時の部分木</a></td>
-<td><a href="../../../visualizations/tree_extensions/index.html#rerooted_subtree">操作</a></td>
+<td><a href="../../../visualizations/tree/index.html#rerooted_subtree">操作</a></td>
 </tr>
 <tr>
 <td>T-20</td>
 <td><a href="../tree/dynamic_top_tree.html">Dynamic Top Tree</a></td>
-<td><a href="../../../visualizations/tree_extensions/index.html#dynamic_top_tree">操作</a></td>
+<td><a href="../../../visualizations/tree/index.html#dynamic_top_tree">操作</a></td>
 </tr>
 <tr>
 <td>T-21</td>
 <td><a href="../tree/lazy_top_tree.html">Lazy Top Tree</a></td>
-<td><a href="../../../visualizations/tree_extensions/index.html#lazy_top_tree">操作</a></td>
+<td><a href="../../../visualizations/tree/index.html#lazy_top_tree">操作</a></td>
 </tr>
 <tr>
 <td>T-22</td>
 <td><a href="../tree/dynamic_subtree_aggregate.html">動的部分木集約</a></td>
-<td><a href="../../../visualizations/tree_extensions/index.html#dynamic_subtree_aggregate">操作</a></td>
+<td><a href="../../../visualizations/tree/index.html#dynamic_subtree_aggregate">操作</a></td>
 </tr>
 <tr>
 <td>T-23</td>
 <td><a href="../tree/fully_dynamic_tree_dp.html">Fully Dynamic Tree DP</a></td>
-<td><a href="../../../visualizations/tree_extensions/index.html#fully_dynamic_tree_dp">操作</a></td>
+<td><a href="../../../visualizations/tree/index.html#fully_dynamic_tree_dp">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -81,7 +81,7 @@ python3 -m tools.cp_tools.provenance
 <li>動的木は15万混合操作で、代入・符号反転・加算の順序、パスと枝の作用範囲、link/cut後の値、非連結・失敗操作、moveを比較。10万頂点の鎖・星型、ノード再利用も確認。</li>
 <li>Tree DPは15000段階の更新で独立集合の全列挙と距離和BFS、非可換な文字列compressを比較。</li>
 <li>Library Checkerの2形式を、各12本の独立Python生成入力（辺の差し替え・作用・問い合わせ）で照合。</li>
-<li>図解は入力編集・前後移動・再生・不正入力表示・390px表示を確認。各操作の意味とrake/compress分解を見せるモデルであり、C++のsplay回転列は再現しません。</li>
+<li>図解は 7 モードとも <a href="../../../visualizations/tree/index.html">木</a> のページへ移しました。C++ と同じ手順（splay の回転と rake の木の形まで）で動き、作業中に C++ の出力と突き合わせて確かめています。旧ページは移した先の一覧を出し、旧 URL を転送します。</li>
 </ul>
 <p>ローカル検証とオンラインACは区別します。オンライン提出は未実施です。<a href="references.html">出典・ライセンス</a> / <a href="../tree/README.html">木カテゴリ</a> / <a href="../../../visualizations/index.html">全図解</a>。</p>
 </main>

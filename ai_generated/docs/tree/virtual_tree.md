@@ -5,7 +5,7 @@ documentation_of: //tree/virtual_tree.hpp
 
 # Virtual Tree
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#virtual) / [実装](../../tree/virtual_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/tree/index.html#virtual_tree) / [実装](../../tree/virtual_tree.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -40,4 +40,4 @@ DFS順で隣り合う重要頂点のLCAを加えるだけで、必要な分岐�
 
 [追加分の検証入口](../../verify/run_advanced.py)で、0〜69頂点の森180個×50クエリ（重複を含む重要頂点）について、頂点集合を全対 LCA の閉包と、親を最も近い残存祖先と、marked・edge_length を深さの差と照合し、20万頂点のパスで重複入力も確認します（`verify/advanced/tree_test.cpp`）。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は C++ と同じ手順で動き、作業中に C++ の出力と突き合わせて確かめています。入力の上限など図で省略していることは、図解のページに書いています。
