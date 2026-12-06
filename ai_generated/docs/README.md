@@ -108,7 +108,7 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 [P全14項目のAPI・検証](dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。[図解](../visualizations/dp_optimization/index.html#frontier_dp)。`make verify-dp-extensions`。
 
-[N全19項目のAPI・検証](number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[19モードの図解](../visualizations/number_theory_extensions/index.html)。`make verify-number-theory-extensions`。
+[N全19項目のAPI・検証](number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[2モードの図解](../visualizations/number_theory_extensions/index.html)（12 件は[基本数論の図解](../visualizations/number_theory_basic/index.html)、商prefix・素数和・Min_25 など 5 件は[高度な数論の図解](../visualizations/number_theory_convolution/index.html)へ移しました）。`make verify-number-theory-extensions`。
 
 ## 組合せ C全8項目
 

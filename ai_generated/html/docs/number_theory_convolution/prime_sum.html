@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/prime_sum.hpp"><code>number_theory_convolution/prime_sum.hpp</code></a></p><h1 id="高速素数和n-25">高速素数和（N-25）</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#prime_sum">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_convolution/index.html#prime_sum">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>prime_sum(N,max_root=5000000)</code> はN以下の素数の和をBigIntで返します。<code>prime_sum_table</code> は全商での和をQuotientPrefix<BigInt>として返します。<code>prime_sum_sieve&lt;T&gt;(N,prefix,weight,max_root)</code> は完全乗法的hについてprefix(x)=Σ_{i≤x}h(i)、weight(p)=h(p)を受け、素数上の和を返します。h(1)=1が前提。一般の乗法的関数ではなく、完全乗法的な重みが必要です。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

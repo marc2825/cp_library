@@ -88,6 +88,11 @@
       b_12_15: ["discrete_log", "mod_sqrt", "integer_kth_root", "mod_tetration", "quotient_enumeration", "linear_congruence", "lucas", "prime_count"],
       math_a: ["euler_phi", "mobius", "crt", "garner", "floor_sum", "primitive_root"],
     },
+    number_theory_convolution: {
+      number_theory_extensions: ["dirichlet_prefix_product", "dirichlet_inverse", "prime_sum", "min25_sieve", "multiplicative_summatory"],
+      b_12_15: ["divisor_count_sum", "summatory_totient", "mertens", "prime_counting", "multiplicative_function_sum", "square_free_counting"],
+      advanced: ["primality", "rho"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -102,7 +107,7 @@
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
-    number_theory_basic: "基本数論"};
+    number_theory_basic: "基本数論", number_theory_convolution: "高度な数論"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

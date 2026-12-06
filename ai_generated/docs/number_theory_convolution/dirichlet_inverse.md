@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/dirichlet_inverse.hpp
 
 # Dirichlet逆元（N-10）
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#dirichlet_inverse)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解（配列）](../../visualizations/number_theory_convolution/index.html#dirichlet_inverse) / [図解（商の表）](../../visualizations/number_theory_convolution/index.html#dirichlet_prefix_inverse)
 
 ## API・条件
 

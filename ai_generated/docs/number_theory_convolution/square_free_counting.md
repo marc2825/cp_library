@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/square_free_counting.hpp
 
 # Square-Free Counting
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#square_free_counting) / [実装](../../number_theory_convolution/square_free_counting.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#square_free_counting) / [実装](../../number_theory_convolution/square_free_counting.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 Möbius関数を使い、平方因子を持たない正整数の個数を数えます。
 

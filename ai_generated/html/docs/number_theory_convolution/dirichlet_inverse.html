@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/dirichlet_inverse.hpp"><code>number_theory_convolution/dirichlet_inverse.hpp</code></a></p><h1 id="dirichlet逆元n-10">Dirichlet逆元（N-10）</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#dirichlet_inverse">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_convolution/index.html#dirichlet_inverse">操作できる図解（配列）</a> / <a href="../../../visualizations/number_theory_convolution/index.html#dirichlet_prefix_inverse">図解（商の表）</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>dirichlet_inverse&lt;T&gt;(f,inverse)</code> はfと同じ長さの配列をoptionalで返し、添字0は無視して0にします。<code>dirichlet_prefix_inverse(f,inverse)</code> は商prefix表版。callbackは <code>inverse(f(1))-&gt;optional&lt;T&gt;</code>、非unitならnullopt。空/添字1のない配列、N=0の表はそのまま空の有効範囲を返しcallbackを呼びません。可換環での逆元条件です。通常整数環のunitは±1で、単なる整数除算1/f(1)ではありません。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

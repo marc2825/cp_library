@@ -63,7 +63,7 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 
 ## N追加項目（2026-10-26）
 
-[N全19項目の条件・検証](../number_theory_extensions/README.md) / [19モードの図解](../../visualizations/number_theory_extensions/index.html)。`make verify-number-theory-extensions`。
+[N全19項目の条件・検証](../number_theory_extensions/README.md) / [図解](../../visualizations/number_theory_extensions/index.html)（下の 2 項目）。`make verify-number-theory-extensions`。
 
 - [大引数・任意mod二項係数](prime_power_binomial.md)（N-06）
 - [巨大なnの階乗 mod p](large_factorial.md)（N-07）

@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/pollard_rho.hpp
 
 # 64bit Pollard’s Rho
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#rho) / [実装](../../number_theory_convolution/pollard_rho.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/number_theory_convolution/index.html#rho) / [実装](../../number_theory_convolution/pollard_rho.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 
@@ -36,4 +36,4 @@ f(x)=x²+c mod nの列の衝突を利用します。Brent型の長さ倍増と12
 
 [追加分の検証入口](../../verify/run_advanced.py)で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は C++ と同じ手順（seed からの SplitMix64、Brent の循環検出、128 回ずつの GCD、g = n のときの戻り）を 64 ビットの入力のまま追えます。[図で省略していること](../../visualizations/number_theory_convolution/index.html#rho)は図解のページにあります。

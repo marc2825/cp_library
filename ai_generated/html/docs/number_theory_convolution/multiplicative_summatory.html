@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/multiplicative_summatory.hpp"><code>number_theory_convolution/multiplicative_summatory.hpp</code></a></p><h1 id="任意乗法的関数の大規模総和n-27">任意乗法的関数の大規模総和（N-27）</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#multiplicative_summatory">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_convolution/index.html#multiplicative_summatory">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>multiplicative_summatory_table(prime_prefix,prime_power)</code> と <code>.total()</code>だけを返す <code>multiplicative_summatory</code>。fは乗法的でf(1)=1。入力表は各商でΣ_{p≤x}f(p)、callbackはf(p^e)。f(p)が多項式である必要はありませんが、その素数prefixを呼出側で与える必要があります。任意のcallbackだけから素数和を自動で高速構築するという意味ではありません。表とcallbackの一致は契約であり自動検査しません。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

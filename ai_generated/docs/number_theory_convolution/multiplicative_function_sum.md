@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/multiplicative_function_sum.hpp
 
 # 乗法的関数の総和
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#multiplicative_function_sum) / [実装](../../number_theory_convolution/multiplicative_function_sum.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#multiplicative_function_sum) / [実装](../../number_theory_convolution/multiplicative_function_sum.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 素数冪での値をコールバックで指定し、乗法的関数の値と全prefixを線形篩で構築します。
 

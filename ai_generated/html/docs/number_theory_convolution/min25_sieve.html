@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/min25_sieve.hpp"><code>number_theory_convolution/min25_sieve.hpp</code></a></p><h1 id="一般化min_25-sieven-26">一般化Min_25 Sieve（N-26）</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#min25_sieve">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_convolution/index.html#min25_sieve">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>min25_sieve&lt;T&gt;(N,prime_coefficients,prime_power,max_root=5000000,max_degree=12)</code> は全商のΣ_{i≤x}f(i)。fは乗法的、f(1)=1、f(p)=Σc_j p^j、callback <code>(uint64 p,unsigned e,uint64 power)-&gt;T</code> はf(p^e)。両方の指定は一致する必要があります。<code>polynomial_prime_sum_table&lt;T&gt;</code> は素数項の表だけを返します。空の係数列はf(p)=0。TはBigInt・組込み整数・modint等の可換環。modintは合成数法も可。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

@@ -20,7 +20,8 @@
   const I32_MIN = -(1n << 31n), I32_MAX = (1n << 31n) - 1n, U32_MAX = (1n << 32n) - 1n;
   const I64_MIN = -(1n << 63n), I64_MAX = (1n << 63n) - 1n, U64_MAX = (1n << 64n) - 1n, E12 = 10n ** 12n;
   const showBound = x => (x === I64_MIN ? "−2^63" : x === I64_MAX ? "2^63 − 1" : x === U64_MAX ? "2^64 − 1" : x === U32_MAX ? "2^32 − 1"
-    : x === I32_MIN ? "−2^31" : x === I32_MAX ? "2^31 − 1" : x >= 10n ** 6n && /^10+$/.test(String(x)) ? `10^${String(x).length - 1}` : String(x));
+    : x === I32_MIN ? "−2^31" : x === I32_MAX ? "2^31 − 1" : x >= 10n ** 6n && /^10+$/.test(String(x)) ? `10^${String(x).length - 1}`
+    : x <= -(10n ** 6n) && /^-10+$/.test(String(x)) ? `−10^${String(x).length - 2}` : String(x));
   const list = xs => (xs.length ? xs.join(", ") : "なし");
 
   // ---- 入力 -----------------------------------------------------------------------------

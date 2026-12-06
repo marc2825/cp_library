@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/prime_sum.hpp
 
 # 高速素数和（N-25）
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#prime_sum)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#prime_sum)
 
 ## API・条件
 

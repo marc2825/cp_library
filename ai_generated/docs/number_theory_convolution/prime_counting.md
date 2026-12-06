@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/prime_counting.hpp
 
 # 素数個数計算（Lucy DP）
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#prime_counting) / [実装](../../number_theory_convolution/prime_counting.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#prime_counting) / [実装](../../number_theory_convolution/prime_counting.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 Nの商だけを状態に持ち、素数pの倍数をまとめて除くLucy DPです。各商以下の素数個数も取得できます。
 

@@ -20,6 +20,8 @@ function scenario(mode,kind){const c=defaults(mode);if(kind==='basic')return c;i
  else throw new Error('未対応の例です。');return c;}
 function primes(n){const result=[];for(let p=2;p<=n;++p){let yes=true;for(let d=2;d*d<=p;++d)if(p%d===0){yes=false;break;}if(yes)result.push(p);}return result;}
 function run(input){const c=normalize(input),n=c.n,m=BigInt(c.modulus),conv=['dirichlet','gcd','lcm'].includes(c.mode),reduce=x=>m?(x%m+m)%m:x;
+ // 法 0（long long）では、C++ の加算・減算・乗算はあふれると overflow_error を投げる（detail/arithmetic.hpp）
+ const fit=(x,what)=>{if(!m&&(x<MIN||x>MAX))throw new Error(`${what} = ${x} が long long の範囲を超えます（C++ は overflow_error を投げます）。`);return x;};
  let a=Array(n+1).fill(0n),b=Array(n+1).fill(0n),h=Array(n+1).fill(0n);c.a.forEach((x,i)=>a[i+1]=BigInt(x));c.b.forEach((x,i)=>b[i+1]=BigInt(x));if(!conv)a[0]=BigInt(c.zero);
  const frames=[],history=[],ps=primes(n);let stage='initial',phase='初期',active='a',processed=[],p=null,k=null,operation=null;
  const save=(title,description,more={})=>{const output=conv?h:a;frames.push(clone({title,description,stage,phase,active,processed,p,k,operation,a,b,h,history,output,current:c.focus?(active==='a'?a:active==='b'?b:h)[c.focus]:null,result:'未確定',done:false,checkpoint:false,...more}));};
@@ -28,18 +30,18 @@ function run(input){const c=normalize(input),n=c.n,m=BigInt(c.modulus),conv=['di
   stage=nextStage;phase=label;active=target;processed=[];p=null;k=null;operation=null;const row=target==='a'?a:target==='b'?b:h;
   save(label+'を始める',inverse?'各更新を逆順に引いて戻します。素数もkも順方向の変換と逆にたどります。':divisor?'kの小さい方から、f[k]をf[k*p]へ加えます。':'kの大きい方から、f[k*p]をf[k]へ加えます。',{checkpoint:true});
   for(const prime of inverse?[...ps].reverse():ps){p=prime;const bound=Math.floor(n/p),ascending=divisor!==inverse;
-   for(let step=0;step<bound;++step){k=ascending?step+1:bound-step;const source=divisor?k:k*p,targetIndex=divisor?k*p:k,before=row[targetIndex],value=row[source];row[targetIndex]=reduce(inverse?before-value:before+value);operation={kind:inverse?'subtract':'add',source,target:targetIndex,before,value,after:row[targetIndex]};history.push({stage,p,k,...operation});save(`p=${p}, k=${k}: ${source} → ${targetIndex}`,`f[${targetIndex}] = ${before} ${inverse?'−':'+'} ${value} = ${row[targetIndex]}${m?' (mod '+m+')':''}`);}
+   for(let step=0;step<bound;++step){k=ascending?step+1:bound-step;const source=divisor?k:k*p,targetIndex=divisor?k*p:k,before=row[targetIndex],value=row[source];row[targetIndex]=reduce(fit(inverse?before-value:before+value,`f[${targetIndex}] ${inverse?'−':'+'} f[${source}]`));operation={kind:inverse?'subtract':'add',source,target:targetIndex,before,value,after:row[targetIndex]};history.push({stage,p,k,...operation});save(`p=${p}, k=${k}: ${source} → ${targetIndex}`,`f[${targetIndex}] = ${before} ${inverse?'−':'+'} ${value} = ${row[targetIndex]}${m?' (mod '+m+')':''}`);}
    processed.push(p);p=null;k=null;operation=null;save(`素数 ${prime} の処理が完了`,'この素数の指数に沿う更新が終わりました。',{checkpoint:true});
   }
  }
  if(!conv){const divisor=c.mode.startsWith('divisor'),inverse=c.mode.endsWith('mobius');transform('a',divisor,inverse,'transform',(divisor?'約数':'倍数')+(inverse?'メビウス':'ゼータ'));}
  else if(c.mode==='dirichlet'){
   stage='direct';phase='積へ集計';active='h';save('i*jへ加える','i+jではなく、添字の積へ集計します。出力上限Nを超える組は省きます。',{checkpoint:true});
-  for(let i=1;i<=c.a.length;++i)for(let j=1;j<=c.b.length&&i*j<=n;++j){const target=i*j,before=h[target],value=reduce(a[i]*b[j]);h[target]=reduce(before+value);operation={kind:'pair',i,j,target,before,value,after:h[target]};history.push({stage,...operation});save(`(${i},${j}) → ${target}`,`c[${target}] += a[${i}] × b[${j}] = ${a[i]} × ${b[j]}`);}
+  for(let i=1;i<=c.a.length;++i)for(let j=1;j<=c.b.length&&i*j<=n;++j){const target=i*j,before=h[target],value=reduce(fit(a[i]*b[j],`a[${i}] × b[${j}]`));h[target]=reduce(fit(before+value,`c[${target}] + a[${i}] × b[${j}]`));operation={kind:'pair',i,j,target,before,value,after:h[target]};history.push({stage,...operation});save(`(${i},${j}) → ${target}`,`c[${target}] += a[${i}] × b[${j}] = ${a[i]} × ${b[j]}`);}
  }else{
   const divisor=c.mode==='lcm',kind=divisor?'約数':'倍数';transform('a',divisor,false,'a-zeta','Aの'+kind+'ゼータ');transform('b',divisor,false,'b-zeta','Bの'+kind+'ゼータ');
   stage='product';phase='要素積';active='h';processed=[];p=null;k=null;operation=null;save('変換後の値を掛ける','同じ添字の集計値どうしを掛けます。まだ「ちょうど」の集計にはなっていません。',{checkpoint:true});
-  for(let i=1;i<=n;++i){h[i]=reduce(a[i]*b[i]);operation={kind:'multiply',target:i,before:0n,value:h[i],after:h[i]};history.push({stage,...operation});save(`添字 ${i} の要素積`,`${a[i]} × ${b[i]} = ${h[i]}${m?' (mod '+m+')':''}`);}
+  for(let i=1;i<=n;++i){h[i]=reduce(fit(a[i]*b[i],`添字 ${i} の要素積`));operation={kind:'multiply',target:i,before:0n,value:h[i],after:h[i]};history.push({stage,...operation});save(`添字 ${i} の要素積`,`${a[i]} × ${b[i]} = ${h[i]}${m?' (mod '+m+')':''}`);}
   transform('h',divisor,true,'h-mobius',kind+'メビウス');
  }
  stage='done';phase='完了';p=null;k=null;operation=null;const output=conv?h:a;

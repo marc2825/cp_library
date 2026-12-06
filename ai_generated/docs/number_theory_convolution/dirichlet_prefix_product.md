@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/dirichlet_prefix_product.hpp
 
 # 商prefix表のDirichlet積（N-09）
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#dirichlet_prefix_product)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#dirichlet_prefix_product)
 
 ## API・条件
 

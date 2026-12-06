@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/min25_sieve.hpp
 
 # 一般化Min_25 Sieve（N-26）
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#min25_sieve)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#min25_sieve)
 
 ## API・条件
 

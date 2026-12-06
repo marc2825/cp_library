@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/multiplicative_summatory.hpp
 
 # 任意乗法的関数の大規模総和（N-27）
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#multiplicative_summatory)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#multiplicative_summatory)
 
 ## API・条件
 

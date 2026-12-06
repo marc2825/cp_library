@@ -45,7 +45,7 @@ try{
     for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),`broken link ${href}`);
     await click('first');await check("document.getElementById('previous').disabled");await click('next');await click('previous');await click('play');await new Promise(resolve=>setTimeout(resolve,500));await click('play');
     await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');await check("document.getElementById('input-error').textContent===''");
-    if(['prime_counting','lagrange_inversion','factorial_basis'].includes(mode)){await click('finish');await click('previous');await shot(mode);}
+    if(['narayana','lagrange_inversion','factorial_basis'].includes(mode)){await click('finish');await click('previous');await shot(mode);}
     await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await check('document.documentElement.scrollWidth<=391');if(mode==='lagrange_inversion')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
@@ -55,9 +55,10 @@ try{
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
   assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
   assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
-  await evaluate("document.getElementById('mode').value='mertens';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Mertens Function'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({n:10,precompute:3})");await click('run');assert.equal(JSON.parse(await evaluate("document.getElementById('result').textContent")),-1);
-  await evaluate("document.getElementById('input').value=JSON.stringify({n:-1,precompute:3})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
+  // 切り替え先は残すモード（Mertens などの 6 件は高度な数論のページへ移した）。N(4,2) = C(4,2)·C(4,1)/4 = 6
+  await evaluate("document.getElementById('mode').value='narayana';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Narayana数'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:4,k:2,mod:101})");await click('run');assert.equal(JSON.parse(await evaluate("document.getElementById('result').textContent")),6);
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:-1,k:2,mod:101})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
   assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, mode switch, kept options, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}

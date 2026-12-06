@@ -5,7 +5,7 @@ documentation_of: //number_theory_convolution/summatory_totient.hpp
 
 # Euler φの総和
 
-[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/b_12_15/index.html#summatory_totient) / [実装](../../number_theory_convolution/summatory_totient.hpp) / [一次資料と設計](../b_12_15/references.md)
+[カテゴリ索引](README.md) / [B項目の対応表](../b_12_15/README.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#summatory_totient) / [実装](../../number_theory_convolution/summatory_totient.hpp) / [一次資料と設計](../b_12_15/references.md)
 
 小さいprefixを篩で持ち、大きいNは畳み込み恒等式と商区間のmemoから計算するDu Jiao方式です。
 
