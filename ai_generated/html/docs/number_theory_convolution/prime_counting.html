@@ -34,7 +34,7 @@ int main() {
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>PrimeCounting(uint64_t n,max_root=5000000)</code>、count()、count_quotient(x)、quotients()。xは0またはNの正の商floor(N/i)、それ以外はinvalid_argument。prime_count(n,max_root)も公開。</p>
 <h2 id="仕組み境界条件">仕組み・境界条件 <a class="heading-anchor" href="#仕組み境界条件" aria-label="この見出しへのリンク">#</a></h2>
-<p>初期値g(v)=v−1から、降順のv&gt;=p²に対しg(v)−=g(v/p)−g(p−1)。小さい商とN/vによる大きい商の索引を分け、二分探索を避けます。max_rootを超える確保はlength_error。一般化Min_25による任意素数重みの和はCに残します。</p>
+<p>初期値g(v)=v−1から、降順のv&gt;=p²に対しg(v)−=g(v/p)−g(p−1)。小さい商とN/vによる大きい商の索引を分け、二分探索を避けます。max_rootを超える確保はlength_error。素数の重みつきの和は<a href="prime_sum.html">prime_sum</a>（完全乗法的な重み）と<a href="min25_sieve.html">Min_25篩</a>（多項式の重み）にあります。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>O(N^(3/4))の上界、O(sqrt N)領域。商の参照はO(1)。 標準整数の演算をO(1)として数えています。64bitの汎用mod乗算は最大O(log m)の加算を使うため、それを使う処理は別途その係数が掛かります。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>

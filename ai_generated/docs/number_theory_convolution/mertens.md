@@ -41,4 +41,4 @@ M(N)=1−Σ_{i=2}^N M(floor(N/i))を使用。負のMertens値と商区間の中�
 
 互いに素な対の個数やMöbius反転のprefix計算。 [動く小問題](../../examples/number_theory_convolution/mertens_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/number_test.cpp)は n = 1〜20,000 の全てで、試し割りで求めた μ の累積と比べ、前計算 32 でメモつき再帰を通します。n = 10^6 は既知値 212 と比べます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

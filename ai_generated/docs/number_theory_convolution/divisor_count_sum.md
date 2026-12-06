@@ -41,4 +41,4 @@ O(sqrt N)時間、O(1)領域。 標準整数の演算をO(1)として数えて�
 
 約数を列挙せずN以下の全約数個数を数える問題。 [動く小問題](../../examples/number_theory_convolution/divisor_count_sum_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/number_test.cpp)は n = 1〜20,000 の全てで、試し割りで求めた τ の累積と比べます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

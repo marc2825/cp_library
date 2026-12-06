@@ -160,8 +160,12 @@ void large_tests() {
     long long pair_count=0;for(int d=1;d<=n;++d)for(int k=d;k<=n;k+=d){++tau[k];++pair_count;}
     std::vector<long long> coprime(n+1);coprime[1]=1;for(int i=2;i<=n;++i)coprime[i]=coprime[i-1]+2LL*phi[i];
     std::vector<Counted> one(n+1,Counted(1));one[0]=Counted(0);
+    // 全て 1 の列の変換：約数ゼータは τ、約数メビウスは [i=1]、倍数ゼータは floor(n/i)、倍数メビウスは M(floor(n/i))。
+    // μ は Σ_{d|n} μ(d) = [n=1] から直接作る（変換とは別の計算）。
+    std::vector<long long> mu(n+1),mertens(n+1);mu[1]=1;for(int i=1;i<=n;++i)for(int j=2*i;j<=n;j+=i)mu[j]-=mu[i];
+    for(int i=1;i<=n;++i)mertens[i]=mertens[i-1]+mu[i];
     const cp::PrimeSieve primes(n);long long steps=0;for(int p:primes.primes())steps+=n/p;
-    for(int kind=0;kind<4;++kind){auto f=one;Counted::reset();if(kind==0)cp::divisor_zeta_transform(f);if(kind==1)cp::divisor_mobius_transform(f);if(kind==2)cp::multiple_zeta_transform(f);if(kind==3)cp::multiple_mobius_transform(f);CHECK(Counted::adds+Counted::subtracts==steps && Counted::multiplies==0);if(kind==0)for(int i=1;i<=n;++i)CHECK(f[i].value==tau[i]);}
+    for(int kind=0;kind<4;++kind){auto f=one;Counted::reset();if(kind==0)cp::divisor_zeta_transform(f);if(kind==1)cp::divisor_mobius_transform(f);if(kind==2)cp::multiple_zeta_transform(f);if(kind==3)cp::multiple_mobius_transform(f);CHECK(Counted::adds+Counted::subtracts==steps && Counted::multiplies==0);for(int i=1;i<=n;++i){const long long expected=kind==0?tau[i]:kind==1?(i==1):kind==2?n/i:mertens[n/i];CHECK(f[i].value==expected);}}
     Counted::reset();auto gcd=cp::gcd_convolution(one,one);
     CHECK(Counted::adds==2*steps && Counted::subtracts==steps && Counted::multiplies==n);
     for(int i=1;i<=n;++i)CHECK(gcd[i].value==coprime[n/i]);

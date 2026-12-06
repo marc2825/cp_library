@@ -33,14 +33,14 @@ int main() {
 <pre><code class="language-text">27
 </code></pre>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>multiplicative_function_sums&lt;T&gt;(limit,prime_power(p,e,p_power))</code>→{values,prefix}。limit&gt;=0、f(1)=T(1)、f(0)=0、prefix[0]=0。返値は長さlimit+1。Tは0/1から構築でき、可換加算と乗算が必要。</p>
+<p><code>multiplicative_function_sums&lt;T&gt;(limit,prime_power)</code>→{values,prefix}。<code>prime_power(int p,int e,std::uint64_t p_power)</code> は f(p^e) を返します（Min_25 側の同名のコールバックは <code>(std::uint64_t p,unsigned e,std::uint64_t power)</code> です）。limit&gt;=0、f(1)=T(1)、f(0)=0、prefix[0]=0。返値は長さlimit+1。Tは0/1から構築でき、可換加算と乗算が必要。</p>
 <h2 id="仕組み境界条件">仕組み・境界条件 <a class="heading-anchor" href="#仕組み境界条件" aria-label="この見出しへのリンク">#</a></h2>
-<p>最小素因数を使い、i=p^e*q（gcd(p,q)=1）に対しf(i)=f(q)f(p^e)を評価。標準整数の積・prefix加算超過は例外。mod型等の独自演算は利用者が管理します。全prefixを作るO(N)版で、任意乗法的関数の巨大N総和や一般化Min_25はC側です。</p>
+<p>最小素因数を使い、i=p^e*q（gcd(p,q)=1）に対しf(i)=f(q)f(p^e)を評価。標準整数の積・prefix加算超過は例外。mod型等の独自演算は利用者が管理します。全prefixを作るO(N)版で、巨大なNの総和は<a href="min25_sieve.html">Min_25篩</a>・<a href="multiplicative_summatory.html">素数での和からの総和</a>を使います。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>O(N)時間・領域とO(N)回以下のprime_power評価。 標準整数の演算をO(1)として数えています。64bitの汎用mod乗算は最大O(log m)の加算を使うため、それを使う処理は別途その係数が掛かります。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>τ(p^e)=e+1、σ(p^e)、φ(p^e)、μ(p^e)等の全prefix計算。 <a href="../../../examples/number_theory_convolution/multiplicative_function_sum_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../b_12_15/README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">独立した比較方法</a>に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/number_test.cpp">検証</a>は τ（f(p^e) = e+1）を上限 15,000 で作り、全ての n で約数の数え上げと値・累積を比べます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/number_theory_convolution/multiplicative_function_sum.md">docs/number_theory_convolution/multiplicative_function_sum.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

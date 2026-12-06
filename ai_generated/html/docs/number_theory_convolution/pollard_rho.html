@@ -35,8 +35,8 @@ int main() {
 <p>最小素因数pを発見するまでの反復は経験的・確率的解析で期待O(sqrt(p))が目安、最悪時間保証なし。1反復のmod乗算は標準C++17版で最大O(log n)。結果・分割スタックはO(log n)。</p>
 <p>f(x)=x²+c mod nの列の衝突を利用します。Brent型の長さ倍増と128個ずつの積のGCDで、毎回GCDする費用を減らします。GCDがnになれば保存位置から1ステップずつ戻って調べ、失敗した試行はseedを進めてやり直します。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/factorize">関連問題</a>。関連問題は用途の例であり、このAPIだけでそのまま全て解けるという意味ではありません。特に動的連結性の関連問題は追加の成分和が必要です。</p>
-<p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
+<p><a href="https://judge.yosupo.jp/problem/factorize">関連問題</a>。関連問題は用途の例です。</p>
+<p><a href="../../../verify/run_advanced.py">検証入口</a>の<a href="../../../verify/advanced/algebra_test.cpp">テスト</a>は 10^7 以下の乱択 500 件と、2^63・素数の積（10^9+7 と 10^9+9、2^32 未満の 2 素数）・2^64−1・2^64−59 を分解し、昇順・素数・積の一致と <code>prime_factorization_64</code> のまとめ方、0 の invalid_argument を確かめます。ジャッジ形式の例（3 個の問い合わせ）も通します。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
 <p>図解は C++ と同じ手順（seed からの SplitMix64、Brent の循環検出、128 回ずつの GCD、g = n のときの戻り）を 64 ビットの入力のまま追えます。<a href="../../../visualizations/number_theory_convolution/index.html#rho">図で省略していること</a>は図解のページにあります。</p>
 </main>
 </div>

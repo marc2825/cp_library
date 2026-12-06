@@ -38,8 +38,8 @@ int main() {
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>O(sqrt N)時間・領域。 標準整数の演算をO(1)として数えています。64bitの汎用mod乗算は最大O(log m)の加算を使うため、それを使う処理は別途その係数が掛かります。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/counting_squarefrees">Counting Square-free Integers</a>。 <a href="../../../examples/number_theory_convolution/square_free_counting_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../b_12_15/README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">独立した比較方法</a>に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
+<p><a href="https://judge.yosupo.jp/problem/counting_squarefrees">Counting Square-free Integers</a>。既定の max_root = 5×10^6 では N が約 2.5×10^13 を超えると length_error です。それより大きい N では max_root を上げる必要があり、√N 個の μ の表を作るので、その分のメモリを使います。 <a href="../../../examples/number_theory_convolution/square_free_counting_b.cpp">動く小問題</a>。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/number_test.cpp">検証</a>は n ≤ 1,200 の全てと 20,000 までの 123 の倍数で、試し割りで求めた μ ≠ 0 の個数と比べます。n = 10^6 は既知値 607926 と比べます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/number_theory_convolution/square_free_counting.md">docs/number_theory_convolution/square_free_counting.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
