@@ -5,6 +5,8 @@ documentation_of: //convolution/convolution.hpp
 
 # 通常の畳み込み（mod）
 
+NTTに適した素数を法として、2つの整数列の畳み込みを正確に求めます。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/convolution/index.html#convolution) / [実装](../../convolution/convolution.hpp) / [参考資料](references.md)
 
 ## usage
@@ -20,6 +22,13 @@ int main() {
     for (int x : cp::convolution<17, 3>(a, b)) std::cout << x << ' ';
     std::cout << '\n';
 }
+```
+
+出力:
+
+```text
+4 998244350 2 15
+4 14 2 15
 ```
 
 [動く使用例](../../examples/convolution/convolution.cpp)。ルートディレクトリをincludeパスへ通します。
@@ -44,8 +53,4 @@ c[k]=Σ_(i+j=k) a[i]b[j]です。結果が折り返さないように|a|+|b|−1
 
 [使用する問題](https://atcoder.jp/contests/practice2/tasks/practice2_f)：Convolution。998244353の法で多項式を掛けます。
 
-7ヘッダの単独／逆順／混在includeと複数翻訳単位、5使用例、5ジャッジ形式・360ケースを検証します。14,641組の三値配列、8組の法／根、直接の有限体DFT・複素DFT、400ランダム整数積・300複素数積、Python任意精度858組・2,838出力と比較します。空・1要素・2冪境界・符号付き／符号なし極値・CRTの符号・保守的上限・NaN/Inf・非有限の途中値も含みます。
-
-2^20点NTT、10万×10万の整数／mod積、65,537×65,537の実数FFTも確認します。doubleの大きい実数例では全出力の絶対誤差を測定しますが、この試験の誤差を一般の保証値とはしません。
-
-[検証入口](../../verify/run_convolution.py)：通常／ASan・UBSan、debug/release。オンラインACは未確認です。
+三値配列14,641組を法998244353と法17で、400組のランダム積、符号付き／符号なし・short/unsigned charの混在、10万×10万の積、容量超過を確認します。共通の検証内容は[カテゴリ索引の検証](README.md#検証)にあります。[検証入口](../../verify/run_convolution.py)：通常／ASan・UBSan、debug/release。オンラインACは未確認です。

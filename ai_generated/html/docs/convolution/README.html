@@ -17,9 +17,14 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#316320-a項目の補完">3.16〜3.20 A項目の補完</a></li><li class="toc-h2"><a href="#316320-b項目">3.16〜3.20 B項目</a></li><li class="toc-h2"><a href="#q追加項目2026-10-26">Q追加項目（2026-10-26）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#一覧">一覧</a></li><li class="toc-h3"><a href="#ntt-と-mod-の畳み込み">NTT と mod の畳み込み</a></li><li class="toc-h3"><a href="#fft浮動小数点">FFT（浮動小数点）</a></li><li class="toc-h3"><a href="#中間積転置オンライン等比点">中間積・転置・オンライン・等比点</a></li><li class="toc-h3"><a href="#係数の環添字を変えた畳み込み">係数の環・添字を変えた畳み込み</a></li><li class="toc-h3"><a href="#ビット演算の添字集合関数">ビット演算の添字（集合関数）</a></li><li class="toc-h2"><a href="#規約">規約</a></li><li class="toc-h2"><a href="#検証">検証</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="316-畳み込み高速変換">3.16 畳み込み・高速変換</h1>
+<p>NTT・FFT（任意長のBluestein、素数長のRaderを含む）と、mod素数・任意mod・64ビット整数・mod 2^64・GF(2^64)・実数／複素数の畳み込み、巨大な長さ・オンライン・多次元・中間積・ビット演算の添字・GCD/LCM・Min-Plusの畳み込みをまとめます。</p>
 <p>C++17・<code>namespace cp</code>。<a href="../../../convolution/all.hpp">all.hpp</a>でまとめて、個別ヘッダでも使えます。</p>
+<p><a href="../../../visualizations/convolution/index.html">操作できる図解：28 件</a> / <a href="../../../examples/convolution/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
+<h2 id="一覧">一覧 <a class="heading-anchor" href="#一覧" aria-label="この見出しへのリンク">#</a></h2>
+<p>分け方は図解のメニューと同じです。</p>
+<h3 id="ntt-と-mod-の畳み込み">NTT と mod の畳み込み <a class="heading-anchor" href="#ntt-と-mod-の畳み込み" aria-label="この見出しへのリンク">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -45,6 +50,48 @@
 <td>3法CRT、64ビット整数。絶対値の十分条件を検査</td>
 </tr>
 <tr>
+<td>任意の法の畳み込み</td>
+<td><a href="convolution_mod.html">convolution_mod</a></td>
+<td>法1〜2×10^9（合成数も可）。3素数のCRT</td>
+</tr>
+<tr>
+<td>mod 2^64 の畳み込み</td>
+<td><a href="convolution_u64.html">convolution_u64</a></td>
+<td>uint64_tの積を2^64で折り返した正確な値</td>
+</tr>
+<tr>
+<td>64ビットのNTT</td>
+<td><a href="ntt64.html">ntt64 / convolution_ntt64</a></td>
+<td>法2^64−2^32+1。GCC/Clang</td>
+</tr>
+<tr>
+<td>AVX2のNTT</td>
+<td><a href="ntt_avx2.html">ntt_avx2</a></td>
+<td>nttと同じ結果。AVX2がなければ通常の計算</td>
+</tr>
+<tr>
+<td>NTTの長さの倍化</td>
+<td><a href="ntt_doubling.html">ntt_doubling</a></td>
+<td>長さnの変換値から、0埋めした長さ2nの変換値</td>
+</tr>
+<tr>
+<td>NTTの上限を超える畳み込み</td>
+<td><a href="convolution_large.html">convolution_large</a></td>
+<td>ブロックに分けて積を足す</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fft浮動小数点">FFT（浮動小数点） <a class="heading-anchor" href="#fft浮動小数点" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td>実数・複素数のFFT</td>
 <td><a href="fft.html">fft / fft_real</a></td>
 <td>float/double/long double、全スペクトル、近似値</td>
@@ -54,13 +101,129 @@
 <td><a href="convolution_fft.html">convolution_fft</a></td>
 <td>自動0埋め、実数または複素数の近似値</td>
 </tr>
+<tr>
+<td>素数長のDFT</td>
+<td><a href="rader_fft.html">rader_fft</a></td>
+<td>長さn−1の巡回畳み込みへ帰着</td>
+</tr>
+<tr>
+<td>任意長のDFT</td>
+<td><a href="bluestein_fft.html">bluestein_fft</a></td>
+<td>chirp列との畳み込みへ帰着</td>
+</tr>
 </tbody>
 </table></div>
-<p><a href="../../../visualizations/convolution/index.html">操作できる図解：28 件</a> / <a href="../../../examples/convolution/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
-<p>通常の畳み込みは <strong>c[k]=Σ_(i+j=k) a[i]b[j]</strong> で、係数は定数項から昇冪順です。空を含む場合は空、それ以外は|a|+|b|−1個を返し、末尾の0も残します。畳み込み関数は自動0埋め、変換関数は2冪の長さを利用者が用意します。</p>
+<h3 id="中間積転置オンライン等比点">中間積・転置・オンライン・等比点 <a class="heading-anchor" href="#中間積転置オンライン等比点" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中間積</td>
+<td><a href="middle_product.html">middle_product</a></td>
+<td>全長の積の中央の|a|−|b|+1個</td>
+</tr>
+<tr>
+<td>中間積（短い変換）</td>
+<td><a href="fast_middle_product.html">fast_middle_product</a></td>
+<td>長さ|a|の切上げ2冪の巡回積</td>
+</tr>
+<tr>
+<td>転置原理</td>
+<td><a href="transposed_convolution.html">TransposedConvolutionPlan</a></td>
+<td>固定した核の畳み込みと、その転置</td>
+</tr>
+<tr>
+<td>オンライン畳み込み</td>
+<td><a href="relaxed_convolution.html">RelaxedConvolution</a></td>
+<td>係数を1項ずつ受け取り、その時点の積の係数を返す</td>
+</tr>
+<tr>
+<td>等比点での評価</td>
+<td><a href="chirp_z.html">chirp_z</a></td>
+<td>f(start·ratio^k)、k&lt;count</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="係数の環添字を変えた畳み込み">係数の環・添字を変えた畳み込み <a class="heading-anchor" href="#係数の環添字を変えた畳み込み" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始根のない環の積</td>
+<td><a href="karatsuba.html">convolution_karatsuba</a></td>
+<td>O(N^1.585)、整数の途中超過は例外</td>
+</tr>
+<tr>
+<td>GF(2^64)の畳み込み</td>
+<td><a href="convolution_nimber.html">convolution_nimber</a></td>
+<td>nimberの和（XOR）と積</td>
+</tr>
+<tr>
+<td>添字の積</td>
+<td><a href="multiplicative_convolution.html">multiplicative_convolution</a></td>
+<td>素数pでi·j mod pに集計</td>
+</tr>
+<tr>
+<td>多次元</td>
+<td><a href="multidimensional_convolution.html">multidimensional_convolution</a></td>
+<td>各軸で添字を足す通常の積</td>
+</tr>
+<tr>
+<td>多次元の巡回</td>
+<td><a href="multidimensional_cyclic_convolution.html">multidimensional_cyclic_convolution</a></td>
+<td>各軸で添字を軸の長さで割った余りに足す</td>
+</tr>
+<tr>
+<td>GCD・LCM</td>
+<td><a href="gcd_lcm_convolution.html">gcd_convolution / lcm_convolution</a></td>
+<td>3.14の実装を共有</td>
+</tr>
+<tr>
+<td>Min-Plus</td>
+<td><a href="min_plus_convolution.html">min_plus_convolution_*</a></td>
+<td>3.12の実装を共有。凸・凹の形を使う</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ビット演算の添字集合関数">ビット演算の添字（集合関数） <a class="heading-anchor" href="#ビット演算の添字集合関数" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walsh–Hadamard変換</td>
+<td><a href="fwht.html">fwht</a></td>
+<td>2冪長、逆変換は割り切れないとdomain_error</td>
+</tr>
+<tr>
+<td>AND・OR・XORの畳み込み</td>
+<td><a href="bitwise_convolution.html">bitwise_and/or/xor_convolution</a></td>
+<td>3.19と同じ公開関数</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="規約">規約 <a class="heading-anchor" href="#規約" aria-label="この見出しへのリンク">#</a></h2>
+<p>通常の畳み込みは <strong>c[k]=Σ_(i+j=k) a[i]b[j]</strong> で、係数は定数項から昇冪順です。空を含む場合は空、それ以外は|a|+|b|−1個を返し、末尾の0も残します。畳み込み関数は自動0埋めです。ntt・fft・ntt64・ntt_avx2は2冪長を利用者が用意します（bluestein_fftは任意長、rader_fftは素数長）。</p>
 <p>NTTとFFTはどちらも順変換に正の指数、逆変換に負の指数と1/nを使い、自然順→自然順です。FFTを他ライブラリと比較するときは符号と正規化を確認してください。</p>
 <p>mod版はNTTに適した素数が対象です。任意法への高速CRT版は<a href="convolution_mod.html">convolution_mod</a>を使います。整数版は保守的な絶対値上限を満たす場合に正確な値を返し、打ち消しで上限を超える入力も明示的に拒否します。実数・複素数版は近似値なので、整数の正確さが必要な場合と使い分けます。</p>
-<p>3.14の<a href="../number_theory_convolution/README.html">約数・倍数による畳み込み</a>とは添字の集計規則が異なり、別カテゴリです。既存カテゴリと3.15の変更は保持しています。標準C++17のみで、外部ライブラリや__int128に依存しません。</p>
+<p>3.14の<a href="../number_theory_convolution/README.html">約数・倍数による畳み込み</a>は添字のgcd・lcm・約数で集計する別カテゴリで、ここの<a href="gcd_lcm_convolution.html">GCD / LCM Convolution</a>はその実装を共有する入口です。Boostなどの外部ライブラリには依存しません。ただし<a href="ntt64.html">ntt64</a>は<code>unsigned __int128</code>（GCC/Clangの拡張）を使うため、ntt64.hppとall.hppはGCC/Clangが前提です。<a href="ntt_avx2.html">ntt_avx2</a>はx86のGCC/Clangでだけ<code>&lt;immintrin.h&gt;</code>・<code>target(&quot;avx2&quot;)</code>・<code>__builtin_cpu_supports</code>を使い、それ以外では通常のnttで計算します。</p>
 <h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">python3 verify/run_convolution.py
 python3 verify/run_convolution.py --sanitize
@@ -69,47 +232,18 @@ node verify/visualizations/convolution_variants_model_test.js
 node verify/visualizations/convolution_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p><code>make verify-convolution</code>、全図解モデルは<code>make verify-visualizations</code>。Python/npmの追加パッケージは不要です。</p>
-<p>7ヘッダの単独／逆順／混在includeと複数翻訳単位、5使用例、5ジャッジ形式・360ケースを検証します。14,641組の三値配列、8組の法／根、直接の有限体DFT・複素DFT、400ランダム整数積・300複素数積、Python任意精度858組・2,838出力と比較します。空・1要素・2冪境界・符号付き／符号なし極値・CRTの符号・保守的上限・NaN/Inf・非有限の途中値も含みます。</p>
+<p><code>convolution/</code>の全29ヘッダ（all.hpp・detailを含む）の単独／逆順／混在includeと複数翻訳単位を検証します。27個の解説のコードが使用例と同じであること、使用例27個の出力が解説の出力と同じであることも確かめます。</p>
+<p>基本の5件（ntt・convolution・convolution_ll・fft・convolution_fft）は、5ジャッジ形式・360ケースを検証します。14,641組の三値配列、8組の法／根、直接の有限体DFT・複素DFT、400ランダム整数積・300複素数積、Python任意精度858組・2,838出力と比較します。空・1要素・2冪境界・符号付き／符号なし極値・CRTの符号・保守的上限・NaN/Inf・非有限の途中値も含みます。</p>
 <p>2^20点NTT、10万×10万の整数／mod積、65,537×65,537の実数FFTも確認します。doubleの大きい実数例では全出力の絶対誤差を測定しますが、この試験の誤差を一般の保証値とはしません。</p>
+<p>ほかの22件は<a href="../../../verify/convolution/random_test.cpp">random_test.cpp</a>で、素朴な別実装と乱択で比べます（14,674回）。</p>
+<ul>
+<li>法998244353・97・17で、NTTの容量の境界をまたぐ長さを選びます。</li>
+<li>nim積は、mexの定義から作った表と体の公理で確かめた別実装と比べます。</li>
+<li>Rader・Bluesteinはlong doubleの直接DFTと、ntt64は直接の有限体DFTと比べます。</li>
+<li>投げる例外の種類も確かめます。</li>
+</ul>
 <p><a href="../../../verify/run_convolution.py">検証入口</a>：通常／ASan・UBSan、debug/release。オンラインACは未確認です。</p>
-<h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
-<ul>
-<li><a href="convolution_mod.html">任意mod畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_mod">操作できる図解</a></li>
-</ul>
-<p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
-<h2 id="316320-a項目の補完">3.16〜3.20 A項目の補完 <a class="heading-anchor" href="#316320-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
-<ul>
-<li><a href="karatsuba.html">Karatsuba畳み込み</a> / <a href="../../../visualizations/convolution/index.html#karatsuba">操作できる図解</a></li>
-<li><a href="fwht.html">FWHT / Walsh–Hadamard変換</a> / <a href="../../../visualizations/convolution/index.html#fwht">操作できる図解</a></li>
-<li><a href="bitwise_convolution.html">AND / OR / XOR Convolution</a> / <a href="../../../visualizations/convolution/index.html#bitwise_convolution">操作できる図解</a></li>
-</ul>
-<p><a href="../transform_a/README.html">追加分のAPI条件・使用例・検証範囲</a>。<code>python3 verify/run_transform_a.py</code> / <code>--sanitize</code> / <code>make verify-transform-a</code>。</p>
-<h2 id="316320-b項目">3.16〜3.20 B項目 <a class="heading-anchor" href="#316320-b項目" aria-label="この見出しへのリンク">#</a></h2>
-<ul>
-<li><a href="relaxed_convolution.html">Relaxed / Online Convolution</a> / <a href="../../../visualizations/convolution/index.html#relaxed_convolution">操作できる図解</a></li>
-<li><a href="gcd_lcm_convolution.html">GCD / LCM Convolution（共通入口）</a> / <a href="../../../visualizations/convolution/index.html#gcd_lcm_convolution">操作できる図解</a></li>
-<li><a href="min_plus_convolution.html">Min-Plus Convolution（共通入口）</a> / <a href="../../../visualizations/convolution/index.html#min_plus_convolution">操作できる図解</a></li>
-<li><a href="multidimensional_convolution.html">多次元畳み込み</a> / <a href="../../../visualizations/convolution/index.html#multidimensional_convolution">操作できる図解</a></li>
-<li><a href="convolution_large.html">巨大配列の畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_large">操作できる図解</a></li>
-<li><a href="middle_product.html">Middle Product</a> / <a href="../../../visualizations/convolution/index.html#middle_product">操作できる図解</a></li>
-<li><a href="chirp_z.html">Chirp-Z Transform</a> / <a href="../../../visualizations/convolution/index.html#chirp_z">操作できる図解</a></li>
-</ul>
-<p><a href="../b_16_20/README.html">全31項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code> / <code>make verify-b-16-20</code>。</p>
-<h2 id="q追加項目2026-10-26">Q追加項目（2026-10-26） <a class="heading-anchor" href="#q追加項目2026-10-26" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../polynomial_extensions/README.html">Q全31項目と検証</a>。既存APIを保持し、以下を追加しました。</p>
-<ul>
-<li>Q-04 <a href="convolution_u64.html">mod 2^64 畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_u64">図解</a></li>
-<li>Q-05 <a href="convolution_nimber.html">GF(2^64) 畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_nimber">図解</a></li>
-<li>Q-06 <a href="transposed_convolution.html">転置原理・固定畳み込みの共有前計算</a> / <a href="../../../visualizations/convolution/index.html#transposed_convolution">図解</a></li>
-<li>Q-07 <a href="ntt_doubling.html">NTT Doubling</a> / <a href="../../../visualizations/convolution/index.html#ntt_doubling">図解</a></li>
-<li>Q-20 <a href="rader_fft.html">Rader FFT</a> / <a href="../../../visualizations/convolution/index.html#rader_fft">図解</a></li>
-<li>Q-21 <a href="bluestein_fft.html">Bluestein FFT</a> / <a href="../../../visualizations/convolution/index.html#bluestein_fft">図解</a></li>
-<li>Q-22 <a href="ntt64.html">Goldilocks 64bit NTT</a> / <a href="../../../visualizations/convolution/index.html#ntt64">図解</a></li>
-<li>Q-23 <a href="ntt_avx2.html">AVX2 NTT</a> / <a href="../../../visualizations/convolution/index.html#ntt_avx2">図解</a></li>
-<li>Q-25 <a href="multidimensional_cyclic_convolution.html">多変数巡回畳み込み</a> / <a href="../../../visualizations/convolution/index.html#multidimensional_cyclic_convolution">図解</a></li>
-<li>Q-26 <a href="multiplicative_convolution.html">乗法剰余添字の畳み込み</a> / <a href="../../../visualizations/convolution/index.html#multiplicative_convolution">図解</a></li>
-<li>Q-35 <a href="fast_middle_product.html">高速中間積</a> / <a href="../../../visualizations/convolution/index.html#fast_middle_product">図解</a></li>
-</ul>
+<p>各項目を追加したときの検証入口も、それぞれ動かせます。任意mod畳み込みは<code>python3 verify/run_advanced.py</code>、Karatsuba・FWHT・AND/OR/XORは<a href="../transform_a/README.html">A補完の一覧</a>（<code>python3 verify/run_transform_a.py</code>）、B項目7件は<a href="../b_16_20/README.html">B項目の一覧</a>（<code>python3 verify/run_b_16_20.py</code>）、Q項目11件は<a href="../polynomial_extensions/README.html">Q項目の一覧</a>（<code>python3 verify/run_polynomial_extensions.py</code>）。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/convolution/README.md">docs/convolution/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

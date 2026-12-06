@@ -5,6 +5,8 @@ documentation_of: //convolution/ntt.hpp
 
 # NTT
 
+有限体上で長さ2冪の数論変換（NTT）と逆変換を、自然順のままその場で行います。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/convolution/index.html#ntt) / [実装](../../convolution/ntt.hpp) / [参考資料](references.md)
 
 ## usage
@@ -22,6 +24,13 @@ int main() {
     for (int x : a) std::cout << x << ' ';
     std::cout << '\n';
 }
+```
+
+出力:
+
+```text
+10 6 15 7
+1 2 3 4
 ```
 
 [動く使用例](../../examples/convolution/ntt.cpp)。ルートディレクトリをincludeパスへ通します。
@@ -48,8 +57,4 @@ Modは2以上2×10^9以下の素数、Rootは乗法群の原始根です。ど�
 
 [使用する問題](https://judge.yosupo.jp/problem/convolution_mod)：Convolution (Mod 998244353)。ラッパはNTTを直接呼び、0埋め・各点積・逆変換を行います。
 
-7ヘッダの単独／逆順／混在includeと複数翻訳単位、5使用例、5ジャッジ形式・360ケースを検証します。14,641組の三値配列、8組の法／根、直接の有限体DFT・複素DFT、400ランダム整数積・300複素数積、Python任意精度858組・2,838出力と比較します。空・1要素・2冪境界・符号付き／符号なし極値・CRTの符号・保守的上限・NaN/Inf・非有限の途中値も含みます。
-
-2^20点NTT、10万×10万の整数／mod積、65,537×65,537の実数FFTも確認します。doubleの大きい実数例では全出力の絶対誤差を測定しますが、この試験の誤差を一般の保証値とはしません。
-
-[検証入口](../../verify/run_convolution.py)：通常／ASan・UBSan、debug/release。オンラインACは未確認です。
+8組の法／根で長さ64までを直接の有限体DFT・逆変換と比較し、2^20点の往復、非2冪・容量超過の拒否と配列が変わらないこと、不正な法／根4種のコンパイルエラーを確認します。共通の検証内容は[カテゴリ索引の検証](README.md#検証)にあります。[検証入口](../../verify/run_convolution.py)：通常／ASan・UBSan、debug/release。オンラインACは未確認です。

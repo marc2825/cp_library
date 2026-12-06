@@ -5,6 +5,8 @@ documentation_of: //convolution/convolution_mod.hpp
 
 # 任意mod畳み込み
 
+3つのNTT素数とCRTで、1〜2×10^9の任意の法の畳み込みを求めます。
+
 [カテゴリ索引](README.md) / [図解](../../visualizations/convolution/index.html#convolution_mod) / [実装](../../convolution/convolution_mod.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
@@ -19,11 +21,17 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+1000000004 2 8
+```
+
 [実行できる使用例](../../examples/convolution/convolution_mod.cpp)。C++17、namespace cp。ライブラリルートをincludeパスに追加してください。
 
 ## API・使用条件
 
-`convolution_mod(vector<T> a,vector<U> b,int modulus)->vector<int>`。法は1..2×10^9、合成数・法1可。不正法はinvalid_argument。bool以外の64bit以下の標準整数型、異種型・負数・UINT64_MAX可。係数は先に目的の法で正規化。片方が空なら空、非空の結果はn+m−1個、末尾0も保持。結果長は2^24以下、超過length_error。既存のNTT・FFT・convolution・convolution_llは保持。
+`convolution_mod(const vector<T>& a, const vector<U>& b, int modulus) -> vector<int>`。法は1..2×10^9、合成数・法1可。不正法はinvalid_argument。bool以外の64bit以下の標準整数型、異種型・負数・UINT64_MAX可。係数は先に目的の法で正規化。片方が空なら空、非空の結果はn+m−1個、末尾0も保持。結果長は2^24以下、超過length_error。
 
 ## 計算量・原理
 
@@ -33,8 +41,10 @@ int main() {
 
 ## 使用する問題・検証
 
-[関連問題](https://judge.yosupo.jp/problem/convolution_mod_1000000007)。関連問題は用途の例であり、このAPIだけでそのまま全て解けるという意味ではありません。特に動的連結性の関連問題は追加の成分和が必要です。
+[Convolution (Mod 1,000,000,007)](https://judge.yosupo.jp/problem/convolution_mod_1000000007)。
 
-[追加分の検証入口](../../verify/run_advanced.py)で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
+[追加分の検証入口](../../verify/run_advanced.py)の`algebra_test.cpp`で、法1・2・6・998244353・10^9+7・2×10^9と長さ70未満の300組を素朴な二重和と比較し、UINT64_MAXと負数の混在、長さ65,537同士で係数が64ビットを超えるCRT、法0の拒否を確認します。オンライン提出のACは未確認です。
+
+`python3 verify/run_convolution.py`でも、[素朴な別実装との乱択比較](../../verify/convolution/random_test.cpp)を debug/release・ASan/UBSan で実行します。
 
 [図解](../../visualizations/convolution/index.html#convolution_mod)は C++ と同じ値・同じ例外の条件で動きます。図で省略していること（3 回の畳み込みの値を定義どおりの和で求める）は、図解の「図で省略していること」に書いています。

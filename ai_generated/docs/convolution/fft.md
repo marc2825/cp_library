@@ -5,6 +5,8 @@ documentation_of: //convolution/fft.hpp
 
 # FFT（実数・複素数）
 
+実数・複素数の列の離散フーリエ変換（DFT）と逆変換を、長さ2冪でその場で行います。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/convolution/index.html#fft-complex) / [実装](../../convolution/fft.hpp) / [参考資料](references.md)
 
 ## usage
@@ -26,6 +28,13 @@ int main() {
     for (auto x : z) std::cout << x.real() << ',' << x.imag() << ' ';
     std::cout << '\n';
 }
+```
+
+出力:
+
+```text
+1.000 2.000 3.000 4.000
+3.000,0.000 -1.000,2.000
 ```
 
 [動く使用例](../../examples/convolution/fft.cpp)。ルートディレクトリをincludeパスへ通します。
@@ -54,8 +63,4 @@ fftはO(n log n)時間・O(1)補助領域。fft_realは変換結果を確保す�
 
 [使用する問題](https://atcoder.jp/contests/atc001/tasks/fft_c)：高速フーリエ変換。ラッパは問題の小さい非負整数係数で逆変換後に丸めます。これは任意の整数入力への丸め保証ではありません。
 
-7ヘッダの単独／逆順／混在includeと複数翻訳単位、5使用例、5ジャッジ形式・360ケースを検証します。14,641組の三値配列、8組の法／根、直接の有限体DFT・複素DFT、400ランダム整数積・300複素数積、Python任意精度858組・2,838出力と比較します。空・1要素・2冪境界・符号付き／符号なし極値・CRTの符号・保守的上限・NaN/Inf・非有限の途中値も含みます。
-
-2^20点NTT、10万×10万の整数／mod積、65,537×65,537の実数FFTも確認します。doubleの大きい実数例では全出力の絶対誤差を測定しますが、この試験の誤差を一般の保証値とはしません。
-
-[検証入口](../../verify/run_convolution.py)：通常／ASan・UBSan、debug/release。オンラインACは未確認です。
+長さ64までをfloat/double/long doubleの直接DFT・逆変換と比較し、共役対称性、非2冪・NaN/Infの拒否、途中値の非有限によるoverflow_errorを確認します。共通の検証内容は[カテゴリ索引の検証](README.md#検証)にあります。[検証入口](../../verify/run_convolution.py)：通常／ASan・UBSan、debug/release。オンラインACは未確認です。

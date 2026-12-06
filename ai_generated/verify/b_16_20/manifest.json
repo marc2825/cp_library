@@ -10,7 +10,7 @@
       "api": "`RelaxedConvolution<Mod=998244353,Root=3>(terms)`、`append(int a_t,int b_t)->int`、`size()`、`capacity()`。容量は出力項数、0も可。素数Modと原始根Root、terms≤fps_max_sizeが必要。",
       "cost": "N項をすべて追加してO(N log²(N+1))時間、O(N)領域。構築O(N)。単独appendの最悪はO(N log N)、償却時間と区別します。",
       "notes": "入力は正規化し出力は[0,Mod)。満杯はlength_error。各組(i,j)をmin(i,j)の最高位bitごとに分け、完成したブロックと先頭側の帯の積を将来の係数へ予約します。0番目を含む項は即時計算します。例外発生時のオブジェクトの再利用は保証しません。",
-      "problem": "[Convolution](https://judge.yosupo.jp/problem/convolution)、オンラインFPS exp / inv。",
+      "problem": "[Exp of Formal Power Series](https://judge.yosupo.jp/problem/exp_of_formal_power_series)（[OnlineFPS](../../fps/online_fps.hpp)が内部で使います。verify/b_16_20/online_exp.test.cpp）、[Inv of Formal Power Series](https://judge.yosupo.jp/problem/inv_of_formal_power_series)。",
       "output": "4 13 28\n",
       "test": "180項までの全prefixと32768項の全1列を直接和と比較。"
     },
@@ -21,12 +21,12 @@
       "mode": "gcd_lcm_convolution",
       "title": "GCD / LCM Convolution（共通入口）",
       "summary": "約数・倍数の変換を使う3.14の実装を共有します。",
-      "api": "`gcd_convolution(vector<T>,vector<T>)`、`lcm_convolution(...)`。添字0は未使用、同じ長さ。既存APIと同じ条件。",
-      "cost": "長さNでO(N log N)時間、O(N)領域。係数型の演算費用を掛けます。",
+      "api": "`gcd_convolution(const vector<T>& a, const vector<T>& b) -> vector<T>`、`lcm_convolution`も同じ形。添字0は使いません。出力長はmax(|a|,|b|)で、短い方を0で補います（一方が空なら他方と同じ長さの0列）。",
+      "cost": "長さN=max(|a|,|b|)でO(N log log(N+2))時間（素数の篩を含む）、O(N)領域。係数型の演算費用を掛けます。",
       "notes": "[GCDの既存説明](../number_theory_convolution/gcd_convolution.md)と[LCMの既存説明](../number_theory_convolution/lcm_convolution.md)を参照。LCMは出力範囲外の組を捨てます。標準整数の途中超過は例外。",
-      "problem": "[Gcd Convolution](https://judge.yosupo.jp/problem/gcd_convolution)。",
+      "problem": "[Gcd Convolution](https://judge.yosupo.jp/problem/gcd_convolution) / [Lcm Convolution](https://judge.yosupo.jp/problem/lcm_convolution)。",
       "output": "13 8\n",
-      "test": "全添字対のgcd/lcmと比較。既存3.14の検証も実行。"
+      "test": "5要素の例でgcd/lcmの全添字対と比較します。長さ違い・整数の極値・100万の上限などは3.14の`python3 verify/run_number_theory_convolution.py`で検証しています。"
     },
     {
       "header": "convolution/min_plus_convolution.hpp",
@@ -35,12 +35,12 @@
       "mode": "min_plus_convolution",
       "title": "Min-Plus Convolution（共通入口）",
       "summary": "3.12の凸・凹形状を使うMin-Plus実装を共有します。",
-      "api": "`min_plus_convolution_convex_convex(a,b)`、`_arbitrary_convex`、`_convex_arbitrary`、`_concave_concave`、`_arbitrary_concave`、`_concave_arbitrary`。",
+      "api": "`min_plus_convolution_convex_convex(a,b)`、`_arbitrary_convex`、`_convex_arbitrary`、`_concave_concave`、`_arbitrary_concave`、`_concave_arbitrary`、Max-Plusの`max_plus_convolution_concave_concave(a,b)`（両列が凹でO(N+M)）。",
       "cost": "凸×凸と凹×凹はO(N+M)、任意×凸はO((N+M)log(N+M))、任意×凹はO(N log(M+1)+M)。領域O(N+M)。",
       "notes": "凸は隣接差が非減少、凹は非増加。形状の検査は行いません。一般の無条件な高速Min-Plusではありません。[全APIと形状条件](../dp_optimization/min_plus_convolution_b.md)を共有します。空を含むと空、整数の加算超過は例外。",
-      "problem": "[Min Plus Convolution (Convex and Arbitrary)](https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary)。",
+      "problem": "[Min Plus Convolution (Convex and Convex)](https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex) / [Min Plus Convolution (Convex and Arbitrary)](https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary)。",
       "output": "3\n",
-      "test": "既存3.12の全添字対比較と今回の共通入口を検証。"
+      "test": "この共通入口は凸×凸の1例を確認します。素朴な全添字対との比較は`python3 verify/run_advanced.py`と`python3 verify/run_b_12_15.py`にあります。"
     },
     {
       "header": "convolution/multidimensional_convolution.hpp",
@@ -66,7 +66,7 @@
       "api": "`convolution_large<Mod,Root>(a,b,block_size=fps_max_size<Mod,Root>())`→vector<int>。block_sizeは正の2冪かつNTT容量の半分以下（容量1では1）。",
       "cost": "ブロック長B、入力長N,MとしてO(ceil(N/B)ceil(M/B) B log(B+1)+N+M)時間、出力を含めO(N+M+B)領域。",
       "notes": "結果を全てメモリに保持します。外部記憶方式ではありません。空を含むと空。不正ブロックinvalid_argument、結果長の超過length_error。変換結果のブロック間キャッシュはせず、同じ入力ブロックを繰り返し変換します。",
-      "problem": "[Convolution](https://judge.yosupo.jp/problem/convolution)。",
+      "problem": "[Convolution (Large)](https://judge.yosupo.jp/problem/convolution_mod_large)（N,M≤2^24、法998244353）。",
       "output": "39 3\n",
       "test": "法17のNTT容量16を超える長さの積、ランダム列を直接二重和と比較。"
     },

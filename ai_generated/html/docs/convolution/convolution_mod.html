@@ -19,6 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量原理">計算量・原理</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/convolution_mod.hpp"><code>convolution/convolution_mod.hpp</code></a></p><h1 id="任意mod畳み込み">任意mod畳み込み</h1>
+<p>3つのNTT素数とCRTで、1〜2×10^9の任意の法の畳み込みを求めます。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/convolution/index.html#convolution_mod">図解</a> / <a href="../../../convolution/convolution_mod.hpp">実装</a> / <a href="../advanced/references.html">一次資料・設計判断</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -29,15 +30,19 @@ int main() {
     std::cout &lt;&lt; '\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">1000000004 2 8
+</code></pre>
 <p><a href="../../../examples/convolution/convolution_mod.cpp">実行できる使用例</a>。C++17、namespace cp。ライブラリルートをincludeパスに追加してください。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>convolution_mod(vector&lt;T&gt; a,vector&lt;U&gt; b,int modulus)-&gt;vector&lt;int&gt;</code>。法は1..2×10^9、合成数・法1可。不正法はinvalid_argument。bool以外の64bit以下の標準整数型、異種型・負数・UINT64_MAX可。係数は先に目的の法で正規化。片方が空なら空、非空の結果はn+m−1個、末尾0も保持。結果長は2^24以下、超過length_error。既存のNTT・FFT・convolution・convolution_llは保持。</p>
+<p><code>convolution_mod(const vector&lt;T&gt;&amp; a, const vector&lt;U&gt;&amp; b, int modulus) -&gt; vector&lt;int&gt;</code>。法は1..2×10^9、合成数・法1可。不正法はinvalid_argument。bool以外の64bit以下の標準整数型、異種型・負数・UINT64_MAX可。係数は先に目的の法で正規化。片方が空なら空、非空の結果はn+m−1個、末尾0も保持。結果長は2^24以下、超過length_error。</p>
 <h2 id="計算量原理">計算量・原理 <a class="heading-anchor" href="#計算量原理" aria-label="この見出しへのリンク">#</a></h2>
 <p>パディング長Nで3回のNTT畳み込み、O(N log N)時間・O(N)領域。</p>
 <p>167772161,469762049,1224736769で畳み込み、混合基数CRTの桁を目的の法へ復元します。3素数の積は約9.65×10^25。正規化後の1係数はmin(n,m)(mod−1)² &lt; 3.36×10^25（結果長2^24以下）なのでCRTで一意に復元できます。整数全体が64bitを超えても、2桁目までの値と各積はlong long内です。NTT素数だけでなく目的の法に対する剰余を最後に計算します。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/convolution_mod_1000000007">関連問題</a>。関連問題は用途の例であり、このAPIだけでそのまま全て解けるという意味ではありません。特に動的連結性の関連問題は追加の成分和が必要です。</p>
-<p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
+<p><a href="https://judge.yosupo.jp/problem/convolution_mod_1000000007">Convolution (Mod 1,000,000,007)</a>。</p>
+<p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>の<code>algebra_test.cpp</code>で、法1・2・6・998244353・10^9+7・2×10^9と長さ70未満の300組を素朴な二重和と比較し、UINT64_MAXと負数の混在、長さ65,537同士で係数が64ビットを超えるCRT、法0の拒否を確認します。オンライン提出のACは未確認です。</p>
+<p><code>python3 verify/run_convolution.py</code>でも、<a href="../../../verify/convolution/random_test.cpp">素朴な別実装との乱択比較</a>を debug/release・ASan/UBSan で実行します。</p>
 <p><a href="../../../visualizations/convolution/index.html#convolution_mod">図解</a>は C++ と同じ値・同じ例外の条件で動きます。図で省略していること（3 回の畳み込みの値を定義どおりの和で求める）は、図解の「図で省略していること」に書いています。</p>
 </main>
 </div>

@@ -7,7 +7,7 @@ documentation_of: //convolution/relaxed_convolution.hpp
 
 両列の係数を1項ずつ受け取り、その時点の積の係数を返します。前の出力を次の入力に使えるため、自己依存する級数にも使えます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#relaxed_convolution) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [B項目の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#relaxed_convolution) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 
@@ -42,6 +42,8 @@ N項をすべて追加してO(N log²(N+1))時間、O(N)領域。構築O(N)。�
 
 ## 使用する問題・検証範囲
 
-[Convolution](https://judge.yosupo.jp/problem/convolution)、オンラインFPS exp / inv。
+[Exp of Formal Power Series](https://judge.yosupo.jp/problem/exp_of_formal_power_series)（[OnlineFPS](../../fps/online_fps.hpp)が内部で使います。verify/b_16_20/online_exp.test.cpp）、[Inv of Formal Power Series](https://judge.yosupo.jp/problem/inv_of_formal_power_series)。
 
 180項までの全prefixと32768項の全1列を直接和と比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+
+`python3 verify/run_convolution.py`でも、[素朴な別実装との乱択比較](../../verify/convolution/random_test.cpp)を debug/release・ASan/UBSan で実行します。
