@@ -7,7 +7,7 @@ documentation_of: //fps/sparse_fps.hpp
 
 非零項が少ない入力から、逆数・log・exp・非負整数冪のdenseな低次項を生成します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#sparse_fps) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/fps/index.html#sparse_fps) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

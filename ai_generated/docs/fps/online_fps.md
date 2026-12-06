@@ -7,7 +7,7 @@ documentation_of: //fps/online_fps.hpp
 
 入力が順に確定する状況で、逆数またはexpの同次数係数を返します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#online_fps) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/fps/index.html#online_fps) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

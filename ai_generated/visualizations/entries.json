@@ -535,97 +535,6 @@
   },
   {
    "page": "polynomial_extensions",
-   "mode": "extended_gcd",
-   "code": "Q-01",
-   "title": "多項式拡張GCD・剰余逆元",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "resultant",
-   "code": "Q-02",
-   "title": "終結式・判別式",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "factorization",
-   "code": "Q-03",
-   "title": "有限体上の多項式因数分解",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "subset_sum",
-   "code": "Q-08",
-   "title": "Sharp P Subset Sum",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "prefix_sum",
-   "code": "Q-09",
-   "title": "多項式の不定和分",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "projection",
-   "code": "Q-27",
-   "title": "Power Projection",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "roots",
-   "code": "Q-28",
-   "title": "有限体の根の列挙",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "composition",
-   "code": "Q-29",
-   "title": "高速FPS合成",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "fractional",
-   "code": "Q-30",
-   "title": "FPSの一次分数変数変換",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "multivariate",
-   "code": "Q-31",
-   "title": "多変数FPS",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "ode",
-   "code": "Q-33",
-   "title": "FPSの微分方程式",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "polynomial_matrix",
-   "code": "Q-24",
-   "title": "多項式行列式・評価行列Prefix Product",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "composed",
-   "code": "Q-34",
-   "title": "Composed Sum / Product",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
    "mode": "holonomic",
    "code": "Q-36",
    "title": "Holonomic数列の推定と大きな添字",
@@ -1243,54 +1152,6 @@
    "mode": "neighborhood_manager",
    "title": "焼きなましの近傍管理",
    "summary": "近傍ごとの重みを管理して選択し、採用数・最良改善数を記録します。SAへ直接接続する版も提供します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "composition",
-   "title": "FPS合成",
-   "summary": "有限多項式fをgへ代入した低次項を求めます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "compositional_inverse",
-   "title": "FPS合成逆関数",
-   "summary": "f(g(x))=xとなる級数gをNewton法で求めます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "sparse_fps",
-   "title": "Sparse FPS",
-   "summary": "非零項が少ない入力から、逆数・log・exp・非負整数冪のdenseな低次項を生成します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "online_fps",
-   "title": "Online FPS",
-   "summary": "入力が順に確定する状況で、逆数またはexpの同次数係数を返します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "polynomial_gcd",
-   "title": "Polynomial GCD",
-   "summary": "2多項式のmonicな最大公約多項式をEuclid法で求めます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "polynomial_mod_pow",
-   "title": "Polynomial Mod Pow",
-   "summary": "多項式環の剰余として非負整数冪を計算します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "subproduct_tree",
-   "title": "Subproduct Tree",
-   "summary": "点集合の積木を保存し、同じ点での評価・補間を繰り返せます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "partial_fraction",
-   "title": "Partial Fraction Decomposition",
-   "summary": "分母の全根と重複度が既知の有理式を、多項式部と各極の主部へ分解します。"
   },
   {
    "page": "b_16_20",
@@ -4594,74 +4455,266 @@
   {
    "page": "fps",
    "mode": "polynomial",
-   "title": "多項式の加減乗",
-   "summary": "同じ次数の係数を計算し、積では添字の和ごとに集めます。"
+   "title": "多項式の加減乗 polynomial_add / subtract / multiply",
+   "summary": "係数ごとの和・差と、添字の和で集める積を mod p で求めます。短いほうが 32 項を超える積は NTT です。",
+   "source": "fps/polynomial.hpp",
+   "doc": "docs/fps/polynomial.md"
   },
   {
    "page": "fps",
    "mode": "calculus",
-   "title": "微積分・係数切り詰め",
-   "summary": "次数を掛ける・逆元で割る・高次を捨てる操作を試します。"
-  },
-  {
-   "page": "fps",
-   "mode": "inv",
-   "title": "FPS逆数 inv",
-   "summary": "誤差の二乗が消える補正で、確定する項数を倍増します。"
-  },
-  {
-   "page": "fps",
-   "mode": "log",
-   "title": "FPS対数 log",
-   "summary": "微分・逆数・積分から対数の係数を作ります。"
-  },
-  {
-   "page": "fps",
-   "mode": "exp",
-   "title": "FPS指数 exp",
-   "summary": "目標とlog(g)の差を補正して精度を増やします。"
-  },
-  {
-   "page": "fps",
-   "mode": "pow",
-   "title": "FPS累乗 pow",
-   "summary": "先頭の次数と係数を分離し、logとexpへ帰着します。"
-  },
-  {
-   "page": "fps",
-   "mode": "sqrt",
-   "title": "FPS平方根 sqrt",
-   "summary": "平方根の存在条件と、平均による精度倍増を追います。"
+   "title": "微分・積分・切り詰め polynomial_derivative / integral / fps_truncate",
+   "summary": "微分は次数を掛けて前へ、積分は逆元の漸化式で次数 + 1 で割って後ろへずらし、fps_truncate は先頭 n 項に切ります。",
+   "source": "fps/polynomial.hpp",
+   "doc": "docs/fps/polynomial.md"
   },
   {
    "page": "fps",
    "mode": "division",
-   "title": "多項式除算・剰余",
-   "summary": "最高次の項を消し、商と剰余の関係を確認します。"
-  },
-  {
-   "page": "fps",
-   "mode": "multipoint",
-   "title": "多点評価",
-   "summary": "積木で剰余を子へ渡し、葉から評価値を取り出します。"
-  },
-  {
-   "page": "fps",
-   "mode": "interpolation",
-   "title": "多項式補間",
-   "summary": "導関数の重みと左右の積で、値から係数を復元します。"
+   "title": "多項式の除算 polynomial_divmod",
+   "summary": "最高次から商の係数を決めて割る式の倍を引く筆算で、商と余りを求めます。長い入力では逆数で商を求めます。",
+   "source": "fps/division.hpp",
+   "doc": "docs/fps/division.md"
   },
   {
    "page": "fps",
    "mode": "taylor",
-   "title": "Taylor Shift",
-   "summary": "階乗で重み付けして、平行移動を畳み込みへ変えます。"
+   "title": "Taylor Shift taylor_shift（f(x + c)）",
+   "summary": "a[i]·i! を逆順にして c^j/j! と 1 回掛け、f(x + c) の係数を求めます。",
+   "source": "fps/taylor_shift.hpp",
+   "doc": "docs/fps/taylor_shift.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_prefix_sum",
+   "title": "多項式の不定和分 polynomial_prefix_sum",
+   "summary": "S(x + 1) − S(x) = f(x)、S(0) = 0 となる S の係数を、上の次数から係数比較で決めます。",
+   "source": "fps/polynomial_prefix_sum.hpp",
+   "doc": "docs/fps/polynomial_prefix_sum.md"
+  },
+  {
+   "page": "fps",
+   "mode": "inv",
+   "title": "逆数 fps_inv（Newton 法）",
+   "summary": "g ← g·(2 − f·g) で正しい項の数を倍にする Newton 法で、1/f mod x^n を求めます。",
+   "source": "fps/inv.hpp",
+   "doc": "docs/fps/inv.md"
+  },
+  {
+   "page": "fps",
+   "mode": "log",
+   "title": "対数 fps_log",
+   "summary": "f の微分と 1/f の積を n − 1 項に切って積分し、log f を求めます。",
+   "source": "fps/log.hpp",
+   "doc": "docs/fps/log.md"
+  },
+  {
+   "page": "fps",
+   "mode": "exp",
+   "title": "指数 fps_exp（Newton 法）",
+   "summary": "g ← g·(1 + f − log g) で精度を倍にする Newton 法で、exp f を求めます。",
+   "source": "fps/exp.hpp",
+   "doc": "docs/fps/exp.md"
+  },
+  {
+   "page": "fps",
+   "mode": "pow",
+   "title": "累乗 fps_pow（f^k mod x^n）",
+   "summary": "先頭の 0 と最初の係数を分け、exp(k·log u) を求めてから c^k を掛けて x^(v·k) だけずらします。",
+   "source": "fps/pow.hpp",
+   "doc": "docs/fps/pow.md"
+  },
+  {
+   "page": "fps",
+   "mode": "sqrt",
+   "title": "平方根 fps_sqrt（Newton 法）",
+   "summary": "先頭の係数の平方根（Tonelli–Shanks）から、g ← (g + f/g)/2 で精度を倍にします。平方根がなければ nullopt です。",
+   "source": "fps/sqrt.hpp",
+   "doc": "docs/fps/sqrt.md"
+  },
+  {
+   "page": "fps",
+   "mode": "sparse_fps",
+   "title": "疎な FPS の inv / exp / log / pow sparse_fps_*",
+   "summary": "0 でない項が k 個の f について、inv・exp・log・pow の各係数を k 項の和の漸化式で順に決めます（O(nk)）。",
+   "source": "fps/sparse_fps.hpp",
+   "doc": "docs/fps/sparse_fps.md"
+  },
+  {
+   "page": "fps",
+   "mode": "online_fps",
+   "title": "オンライン FPS OnlineFPSInverse / OnlineFPSExp",
+   "summary": "a[t] を 1 個ずつ受け取り、Relaxed 畳み込みの和から 1/a・exp(a) の t 次の係数をその場で返します。",
+   "source": "fps/online_fps.hpp",
+   "doc": "docs/fps/online_fps.md"
+  },
+  {
+   "page": "fps",
+   "mode": "compositional_inverse",
+   "title": "合成逆関数 fps_compositional_inverse（Newton 法）",
+   "summary": "誤差 f(g) − x と f′(g) を合成で求め、g ← g − e/f′(g) で f(g(x)) = x となる g を育てます。",
+   "source": "fps/compositional_inverse.hpp",
+   "doc": "docs/fps/compositional_inverse.md"
+  },
+  {
+   "page": "fps",
+   "mode": "differential_equation",
+   "title": "微分方程式 fps_solve_linear_ode / fps_solve_polynomial_ode",
+   "summary": "線形 ODE は積分因子 exp(∫a) で解き、y′ = Σ c_j(x)·y^j は Newton 法で線形の方程式に直して精度を倍にします。",
+   "source": "fps/differential_equation.hpp",
+   "doc": "docs/fps/differential_equation.md"
+  },
+  {
+   "page": "fps",
+   "mode": "multivariate_fps",
+   "title": "多変数 FPS MultivariateFPS（積・逆数・log・exp・累乗）",
+   "summary": "各軸を切り詰めた多変数の冪級数で、積・逆数・log・exp・累乗を全次数の Newton 法で求めます。",
+   "source": "fps/multivariate_fps.hpp",
+   "doc": "docs/fps/multivariate_fps.md"
   },
   {
    "page": "fps",
    "mode": "bostan",
-   "title": "Bostan–Mori",
-   "summary": "分母の奇数次を消し、偶奇抽出で項番号を半分にします。"
+   "title": "Bostan–Mori bostan_mori（[x^k] P/Q）",
+   "summary": "P(x)Q(−x)/(Q(x)Q(−x)) で分母を x² の式にし、k の偶奇に合う係数を残して k を半分にしていきます。",
+   "source": "fps/bostan_mori.hpp",
+   "doc": "docs/fps/bostan_mori.md"
+  },
+  {
+   "page": "fps",
+   "mode": "power_projection",
+   "title": "Power Projection power_projection（Σ w_i [x^i] g^k）",
+   "summary": "1/(1 − y·g(x)) の分母を Q(x, y)·Q(−x, y) で x について半分にしていき、Σ w_i [x^i] g^k をまとめて求めます。",
+   "source": "fps/power_projection.hpp",
+   "doc": "docs/fps/power_projection.md"
+  },
+  {
+   "page": "fps",
+   "mode": "composition",
+   "title": "合成 fps_compose（f(g(x)) mod x^n）",
+   "summary": "g^0〜g^B を用意し、f を B 項ずつのブロックに分けて Horner 法のように g^B を掛ける baby-step / giant-step で f(g(x)) を求めます。",
+   "source": "fps/composition.hpp",
+   "doc": "docs/fps/composition.md"
+  },
+  {
+   "page": "fps",
+   "mode": "fast_composition",
+   "title": "高速合成 fps_compose_fast（Power Projection の転置）",
+   "summary": "Power Projection の各段を逆順にたどり、積を中間積に置き換える転置原理で f(g(x)) mod x^n を求めます。",
+   "source": "fps/fast_composition.hpp",
+   "doc": "docs/fps/fast_composition.md"
+  },
+  {
+   "page": "fps",
+   "mode": "fractional_linear_transform",
+   "title": "一次分数変換 fps_fractional_linear_transform（f(x/(1 − cx))）",
+   "summary": "(x/(1 − cx))^j の x^k の係数の表を 1 行ずつ更新しながら、f(x/(1 − cx)) の係数を割り算なしで求めます。",
+   "source": "fps/fractional_linear_transform.hpp",
+   "doc": "docs/fps/fractional_linear_transform.md"
+  },
+  {
+   "page": "fps",
+   "mode": "sharp_p_subset_sum",
+   "title": "部分和の数え上げ sharp_p_subset_sum",
+   "summary": "重みごとの個数で log(1 + x^w) を足し、exp で戻して和ごとの部分集合の個数を数えます。",
+   "source": "fps/sharp_p_subset_sum.hpp",
+   "doc": "docs/fps/sharp_p_subset_sum.md"
+  },
+  {
+   "page": "fps",
+   "mode": "multipoint",
+   "title": "多点評価 multipoint_evaluation（積木）",
+   "summary": "(x − x_i) の積木を作り、根から f の余りを子へ配って、葉の定数として f(x_i) を求めます。",
+   "source": "fps/multipoint_evaluation.hpp",
+   "doc": "docs/fps/multipoint_evaluation.md"
+  },
+  {
+   "page": "fps",
+   "mode": "interpolation",
+   "title": "補間 polynomial_interpolation（積木）",
+   "summary": "積木で M′(x_i) を多点評価して重みを作り、下から（左の答え）·（右の積）＋（右の答え）·（左の積）で合成します。",
+   "source": "fps/interpolation.hpp",
+   "doc": "docs/fps/interpolation.md"
+  },
+  {
+   "page": "fps",
+   "mode": "subproduct_tree",
+   "title": "積木 SubproductTree（評価と補間の使い回し）",
+   "summary": "一度作った (x − x_i) の積木を、多点評価と補間の両方に使い回します。",
+   "source": "fps/subproduct_tree.hpp",
+   "doc": "docs/fps/subproduct_tree.md"
+  },
+  {
+   "page": "fps",
+   "mode": "partial_fraction",
+   "title": "部分分数分解 partial_fraction_decomposition",
+   "summary": "多項式部分を割り算で取り、各根で x = r + t と置き直した冪級数の先頭から主部の係数を読みます。",
+   "source": "fps/partial_fraction.hpp",
+   "doc": "docs/fps/partial_fraction.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_matrix",
+   "title": "多項式行列の行列式・値の積 polynomial_matrix_determinant / prefix_product",
+   "summary": "多項式行列の行列式を Bareiss 法で、値の積 M(start + count − 1)·…·M(start) をまとめた行列の多点評価で求めます。",
+   "source": "fps/polynomial_matrix.hpp",
+   "doc": "docs/fps/polynomial_matrix.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_gcd",
+   "title": "多項式の GCD polynomial_gcd",
+   "summary": "余りを取る Euclid の互除法で、モニックな最大公約式を求めます。",
+   "source": "fps/polynomial_gcd.hpp",
+   "doc": "docs/fps/polynomial_gcd.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_extended_gcd",
+   "title": "多項式の拡張互除法・剰余の逆元 polynomial_extended_gcd / polynomial_mod_inverse",
+   "summary": "互除法と同時に s·a + t·b = 余り を満たす (s, t) を育て、gcd と剰余の逆元を求めます。",
+   "source": "fps/polynomial_extended_gcd.hpp",
+   "doc": "docs/fps/polynomial_extended_gcd.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_mod_pow",
+   "title": "多項式の剰余つき累乗 polynomial_mod_pow",
+   "summary": "指数の 2 進数の桁ごとに、積と二乗を法の多項式で割った余りで持つ繰り返し二乗法です。",
+   "source": "fps/polynomial_mod_pow.hpp",
+   "doc": "docs/fps/polynomial_mod_pow.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_resultant",
+   "title": "終結式・判別式 polynomial_resultant / polynomial_discriminant",
+   "summary": "Euclid の互除法の各段で最高次の係数の冪と符号を掛けて、終結式と判別式を求めます。",
+   "source": "fps/polynomial_resultant.hpp",
+   "doc": "docs/fps/polynomial_resultant.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_factorization",
+   "title": "有限体上の多項式の因数分解 polynomial_factorization",
+   "summary": "無平方分解・次数ごとの分解・乱択の分割（Cantor–Zassenhaus）の順に、有限体上の多項式を既約因子に分けます。",
+   "source": "fps/polynomial_factorization.hpp",
+   "doc": "docs/fps/polynomial_factorization.md"
+  },
+  {
+   "page": "fps",
+   "mode": "polynomial_roots",
+   "title": "有限体上の根の列挙 polynomial_roots",
+   "summary": "gcd(f, x^p − x) で 1 次因子の積だけを取り出し、乱択で 1 次式に分けて根を列挙します。",
+   "source": "fps/polynomial_roots.hpp",
+   "doc": "docs/fps/polynomial_roots.md"
+  },
+  {
+   "page": "fps",
+   "mode": "composed_polynomial",
+   "title": "Composed Sum / Product polynomial_composed_sum / product",
+   "summary": "根の冪和を Newton の恒等式で求め、和なら指数型の畳み込み、積なら各項の積を取って exp で多項式に戻します。",
+   "source": "fps/composed_polynomial.hpp",
+   "doc": "docs/fps/composed_polynomial.md"
   },
   {
    "page": "linear_recurrence",

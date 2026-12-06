@@ -7,7 +7,7 @@ documentation_of: //fps/polynomial_mod_pow.hpp
 
 多項式環の剰余として非負整数冪を計算します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#polynomial_mod_pow) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/fps/index.html#polynomial_mod_pow) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

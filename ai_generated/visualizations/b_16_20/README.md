@@ -4,6 +4,8 @@
 
 > 畳み込みの 7 件（[relaxed_convolution](../convolution/index.html#relaxed_convolution)・[gcd_lcm_convolution](../convolution/index.html#gcd_lcm_convolution)・[min_plus_convolution](../convolution/index.html#min_plus_convolution)・[multidimensional_convolution](../convolution/index.html#multidimensional_convolution)・[convolution_large](../convolution/index.html#convolution_large)・[middle_product](../convolution/index.html#middle_product)・[chirp_z](../convolution/index.html#chirp_z)）は、新しい UI の[畳み込みの図解](../convolution/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 多項式・形式的冪級数の 8 件（[composition](../fps/index.html#composition)・[compositional_inverse](../fps/index.html#compositional_inverse)・[sparse_fps](../fps/index.html#sparse_fps)・[online_fps](../fps/index.html#online_fps)・[polynomial_gcd](../fps/index.html#polynomial_gcd)・[polynomial_mod_pow](../fps/index.html#polynomial_mod_pow)・[subproduct_tree](../fps/index.html#subproduct_tree)・[partial_fraction](../fps/index.html#partial_fraction)）は、新しい UI の[多項式・形式的冪級数の図解](../fps/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 JSONの入力を変えて「入力を反映」を押し、最初・戻る・次へ・最後・再生で係数や内部状態を追います。表とセル図を連動させ、行列木では入力グラフも表示します。右下から個別のAPIへ辿れます。
 
 ## 図の範囲と簡略化

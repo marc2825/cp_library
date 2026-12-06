@@ -8,29 +8,29 @@ Q-30は一次分数置換と逆変換、Q-38はラベル付きSET/SEQ/CYC、Q-42
 
 | ID | 説明・API・使用例 | ヘッダ | 図解 |
 |---|---|---|---|
-| Q-01 | [多項式拡張GCD・剰余逆元](../fps/polynomial_extended_gcd.md) | [fps/polynomial_extended_gcd.hpp](../../fps/polynomial_extended_gcd.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#extended_gcd) |
-| Q-02 | [終結式・判別式](../fps/polynomial_resultant.md) | [fps/polynomial_resultant.hpp](../../fps/polynomial_resultant.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#resultant) |
-| Q-03 | [有限体上の多項式因数分解](../fps/polynomial_factorization.md) | [fps/polynomial_factorization.hpp](../../fps/polynomial_factorization.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#factorization) |
+| Q-01 | [多項式拡張GCD・剰余逆元](../fps/polynomial_extended_gcd.md) | [fps/polynomial_extended_gcd.hpp](../../fps/polynomial_extended_gcd.hpp) | [図解](../../visualizations/fps/index.html#polynomial_extended_gcd) |
+| Q-02 | [終結式・判別式](../fps/polynomial_resultant.md) | [fps/polynomial_resultant.hpp](../../fps/polynomial_resultant.hpp) | [図解](../../visualizations/fps/index.html#polynomial_resultant) |
+| Q-03 | [有限体上の多項式因数分解](../fps/polynomial_factorization.md) | [fps/polynomial_factorization.hpp](../../fps/polynomial_factorization.hpp) | [図解](../../visualizations/fps/index.html#polynomial_factorization) |
 | Q-04 | [mod 2^64 畳み込み](../convolution/convolution_u64.md) | [convolution/convolution_u64.hpp](../../convolution/convolution_u64.hpp) | [図解](../../visualizations/convolution/index.html#convolution_u64) |
 | Q-05 | [GF(2^64) 畳み込み](../convolution/convolution_nimber.md) | [convolution/convolution_nimber.hpp](../../convolution/convolution_nimber.hpp) | [図解](../../visualizations/convolution/index.html#convolution_nimber) |
 | Q-06 | [転置原理・固定畳み込みの共有前計算](../convolution/transposed_convolution.md) | [convolution/transposed_convolution.hpp](../../convolution/transposed_convolution.hpp) | [図解](../../visualizations/convolution/index.html#transposed_convolution) |
 | Q-07 | [NTT Doubling](../convolution/ntt_doubling.md) | [convolution/ntt_doubling.hpp](../../convolution/ntt_doubling.hpp) | [図解](../../visualizations/convolution/index.html#ntt_doubling) |
-| Q-08 | [Sharp P Subset Sum](../fps/sharp_p_subset_sum.md) | [fps/sharp_p_subset_sum.hpp](../../fps/sharp_p_subset_sum.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#subset_sum) |
-| Q-09 | [多項式の不定和分](../fps/polynomial_prefix_sum.md) | [fps/polynomial_prefix_sum.hpp](../../fps/polynomial_prefix_sum.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#prefix_sum) |
+| Q-08 | [Sharp P Subset Sum](../fps/sharp_p_subset_sum.md) | [fps/sharp_p_subset_sum.hpp](../../fps/sharp_p_subset_sum.hpp) | [図解](../../visualizations/fps/index.html#sharp_p_subset_sum) |
+| Q-09 | [多項式の不定和分](../fps/polynomial_prefix_sum.md) | [fps/polynomial_prefix_sum.hpp](../../fps/polynomial_prefix_sum.hpp) | [図解](../../visualizations/fps/index.html#polynomial_prefix_sum) |
 | Q-20 | [Rader FFT](../convolution/rader_fft.md) | [convolution/rader_fft.hpp](../../convolution/rader_fft.hpp) | [図解](../../visualizations/convolution/index.html#rader_fft) |
 | Q-21 | [Bluestein FFT](../convolution/bluestein_fft.md) | [convolution/bluestein_fft.hpp](../../convolution/bluestein_fft.hpp) | [図解](../../visualizations/convolution/index.html#bluestein_fft) |
 | Q-22 | [Goldilocks 64bit NTT](../convolution/ntt64.md) | [convolution/ntt64.hpp](../../convolution/ntt64.hpp) | [図解](../../visualizations/convolution/index.html#ntt64) |
 | Q-23 | [AVX2 NTT](../convolution/ntt_avx2.md) | [convolution/ntt_avx2.hpp](../../convolution/ntt_avx2.hpp) | [図解](../../visualizations/convolution/index.html#ntt_avx2) |
 | Q-25 | [多変数巡回畳み込み](../convolution/multidimensional_cyclic_convolution.md) | [convolution/multidimensional_cyclic_convolution.hpp](../../convolution/multidimensional_cyclic_convolution.hpp) | [図解](../../visualizations/convolution/index.html#multidimensional_cyclic_convolution) |
 | Q-26 | [乗法剰余添字の畳み込み](../convolution/multiplicative_convolution.md) | [convolution/multiplicative_convolution.hpp](../../convolution/multiplicative_convolution.hpp) | [図解](../../visualizations/convolution/index.html#multiplicative_convolution) |
-| Q-27 | [Power Projection](../fps/power_projection.md) | [fps/power_projection.hpp](../../fps/power_projection.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#projection) |
-| Q-28 | [有限体の根の列挙](../fps/polynomial_roots.md) | [fps/polynomial_roots.hpp](../../fps/polynomial_roots.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#roots) |
-| Q-29 | [高速FPS合成](../fps/fast_composition.md) | [fps/fast_composition.hpp](../../fps/fast_composition.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#composition) |
-| Q-30 | [FPSの一次分数変数変換](../fps/fractional_linear_transform.md) | [fps/fractional_linear_transform.hpp](../../fps/fractional_linear_transform.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#fractional) |
-| Q-31 | [多変数FPS](../fps/multivariate_fps.md) | [fps/multivariate_fps.hpp](../../fps/multivariate_fps.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#multivariate) |
-| Q-33 | [FPSの微分方程式](../fps/differential_equation.md) | [fps/differential_equation.hpp](../../fps/differential_equation.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#ode) |
-| Q-24 | [多項式行列式・評価行列Prefix Product](../fps/polynomial_matrix.md) | [fps/polynomial_matrix.hpp](../../fps/polynomial_matrix.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#polynomial_matrix) |
-| Q-34 | [Composed Sum / Product](../fps/composed_polynomial.md) | [fps/composed_polynomial.hpp](../../fps/composed_polynomial.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#composed) |
+| Q-27 | [Power Projection](../fps/power_projection.md) | [fps/power_projection.hpp](../../fps/power_projection.hpp) | [図解](../../visualizations/fps/index.html#power_projection) |
+| Q-28 | [有限体の根の列挙](../fps/polynomial_roots.md) | [fps/polynomial_roots.hpp](../../fps/polynomial_roots.hpp) | [図解](../../visualizations/fps/index.html#polynomial_roots) |
+| Q-29 | [高速FPS合成](../fps/fast_composition.md) | [fps/fast_composition.hpp](../../fps/fast_composition.hpp) | [図解](../../visualizations/fps/index.html#fast_composition) |
+| Q-30 | [FPSの一次分数変数変換](../fps/fractional_linear_transform.md) | [fps/fractional_linear_transform.hpp](../../fps/fractional_linear_transform.hpp) | [図解](../../visualizations/fps/index.html#fractional_linear_transform) |
+| Q-31 | [多変数FPS](../fps/multivariate_fps.md) | [fps/multivariate_fps.hpp](../../fps/multivariate_fps.hpp) | [図解](../../visualizations/fps/index.html#multivariate_fps) |
+| Q-33 | [FPSの微分方程式](../fps/differential_equation.md) | [fps/differential_equation.hpp](../../fps/differential_equation.hpp) | [図解](../../visualizations/fps/index.html#differential_equation) |
+| Q-24 | [多項式行列式・評価行列Prefix Product](../fps/polynomial_matrix.md) | [fps/polynomial_matrix.hpp](../../fps/polynomial_matrix.hpp) | [図解](../../visualizations/fps/index.html#polynomial_matrix) |
+| Q-34 | [Composed Sum / Product](../fps/composed_polynomial.md) | [fps/composed_polynomial.hpp](../../fps/composed_polynomial.hpp) | [図解](../../visualizations/fps/index.html#composed_polynomial) |
 | Q-35 | [高速中間積](../convolution/fast_middle_product.md) | [convolution/fast_middle_product.hpp](../../convolution/fast_middle_product.hpp) | [図解](../../visualizations/convolution/index.html#fast_middle_product) |
 | Q-36 | [Holonomic数列の推定と大きな添字](../linear_recurrence/holonomic.md) | [linear_recurrence/holonomic.hpp](../../linear_recurrence/holonomic.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#holonomic) |
 | Q-37 | [Reeds–Sloane](../linear_recurrence/reeds_sloane.md) | [linear_recurrence/reeds_sloane.hpp](../../linear_recurrence/reeds_sloane.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#reeds_sloane) |

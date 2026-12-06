@@ -108,6 +108,12 @@
       transform_a: ["karatsuba", "fwht", "bitwise"],
       advanced: ["crt"],
     },
+    fps: {
+      polynomial_extensions: ["extended_gcd", "resultant", "factorization", "subset_sum", "prefix_sum", "projection", "roots", "composition",
+        "fractional", "multivariate", "ode", "polynomial_matrix", "composed"],
+      b_16_20: ["composition", "compositional_inverse", "sparse_fps", "online_fps", "polynomial_gcd", "polynomial_mod_pow", "subproduct_tree",
+        "partial_fraction"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -119,7 +125,12 @@
     // polynomial_extensions#middle は convolution/fast_middle_product.hpp（NTT の中間積）の図解
     polynomial_extensions: {wrap_convolution: "convolution_u64", nimber_convolution: "convolution_nimber", transpose: "transposed_convolution",
       doubling: "ntt_doubling", rader: "rader_fft", bluestein: "bluestein_fft", avx2: "ntt_avx2", cyclic_tensor: "multidimensional_cyclic_convolution",
-      multiplicative: "multiplicative_convolution", middle: "fast_middle_product"},
+      multiplicative: "multiplicative_convolution", middle: "fast_middle_product",
+      // ここから fps。polynomial_extensions#composition は fps/fast_composition.hpp（b_16_20#composition は fps/composition.hpp で名前はそのまま）
+      extended_gcd: "polynomial_extended_gcd", resultant: "polynomial_resultant", factorization: "polynomial_factorization",
+      subset_sum: "sharp_p_subset_sum", prefix_sum: "polynomial_prefix_sum", projection: "power_projection", roots: "polynomial_roots",
+      composition: "fast_composition", fractional: "fractional_linear_transform", multivariate: "multivariate_fps", ode: "differential_equation",
+      composed: "composed_polynomial"},
     transform_a: {bitwise: "bitwise_convolution"},
   };
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
@@ -127,7 +138,8 @@
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
-    number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み"};
+    number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
+    fps: "多項式・形式的冪級数"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

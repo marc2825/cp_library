@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/polynomial_mod_pow.hpp"><code>fps/polynomial_mod_pow.hpp</code></a></p><h1 id="polynomial-mod-pow">Polynomial Mod Pow</h1>
 <p>多項式環の剰余として非負整数冪を計算します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#polynomial_mod_pow">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#polynomial_mod_pow">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>polynomial_mod_pow&lt;Mod,Root&gt;(a,uint64 exponent,modulus)</code>。法多項式は非零、定数法の結果は空。</p>
 <p>二分累乗ごとに剰余を取ります。指数0でも法を検査。既存polynomial_divmodの有効長上限Lは全中間積にも適用されるので、安全な十分条件は|a|≤L、2D−1≤L、|modulus|≤L。出力はtrimされます。</p>

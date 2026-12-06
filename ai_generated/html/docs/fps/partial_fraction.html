@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/partial_fraction.hpp"><code>fps/partial_fraction.hpp</code></a></p><h1 id="partial-fraction-decomposition">Partial Fraction Decomposition</h1>
 <p>分母の全根と重複度が既知の有理式を、多項式部と各極の主部へ分解します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#partial_fraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#partial_fraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>partial_fraction_decomposition&lt;Mod,Root&gt;(numerator,roots,multiplicities)</code>→<code>{polynomial_part,coefficients}</code>。coefficients[i][j-1]は1/(x-roots[i])^jの係数。</p>
 <p>根は法で相異なる、重複度は正、D+1≤L、D≤Mod、有効分子長≤L。Q=Π(x-root)^mはmonic。各極でR(x+root)/(Q/(x-root)^m)(x+root)の低次m項を逆順に主部へ配置します。極が空ならQ=1、多項式部のみ。</p>

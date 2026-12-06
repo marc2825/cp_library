@@ -4,7 +4,7 @@ documentation_of: //fps/polynomial_matrix.hpp
 
 # 多項式行列式・評価行列Prefix Product（Q-24）
 
-[カテゴリ](README.md) / [Q全31項目](../polynomial_extensions/README.md) / [実装](../../fps/polynomial_matrix.hpp) / [操作できる図解](../../visualizations/polynomial_extensions/index.html#polynomial_matrix)
+[カテゴリ](README.md) / [Q全31項目](../polynomial_extensions/README.md) / [実装](../../fps/polynomial_matrix.hpp) / [操作できる図解](../../visualizations/fps/index.html#polynomial_matrix)
 
 ## API・使用条件
 
@@ -58,4 +58,4 @@ int main() {
 
 [Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。
 
-[一次資料と設計判断](../polynomial_extensions/references.md)。図解は小規模入力用の説明モデルで、高速実装と異なる手順を使う箇所は各ステップと[対応範囲](../../visualizations/polynomial_extensions/README.md)に記載しています。
+[一次資料と設計判断](../polynomial_extensions/references.md)。[図解](../../visualizations/fps/index.html#polynomial_matrix)は C++ と同じ値・同じ例外の条件で動きます。図で省略していることは、図解の「図で省略していること」に書いています。

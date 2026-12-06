@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/compositional_inverse.hpp"><code>fps/compositional_inverse.hpp</code></a></p><h1 id="fps合成逆関数">FPS合成逆関数</h1>
 <p>f(g(x))=xとなる級数gをNewton法で求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#compositional_inverse">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#compositional_inverse">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>fps_compositional_inverse&lt;Mod,Root&gt;(f,n)</code>。n&gt;0ではf[0]=0,f[1]≠0。n≤fps_max_size。</p>
 <p>g←g−(f(g)−x)/f'(g)で精度を倍にします。n=0では条件を検査せず空。微分係数がunitであるため小標数でも代数的に定義されますがNTT容量は既存制限を受けます。</p>
