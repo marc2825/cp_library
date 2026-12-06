@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/sum_two_squares.hpp
 
 # 二平方数和の全表示
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#sum_two_squares)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#sum_two_squares)
 
 ## API・条件
 

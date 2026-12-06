@@ -55,10 +55,10 @@ try{
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
   assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));
   assert.equal(await evaluate("document.getElementById('mode').value"),algorithms[0].mode);
-  await evaluate("document.getElementById('mode').value='crt';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='CRT / 一般化中国剰余定理'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({residues:[2,8],moduli:[6,9]})");await click('run');
-  assert.equal(await evaluate("document.getElementById('result').textContent"),JSON.stringify({remainder:'8',modulus:'18'}));
-  await evaluate("document.getElementById('input').value=JSON.stringify({residues:[0],moduli:[0]})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
+  await evaluate("document.getElementById('mode').value='derangements';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Montmort数 / Derangements'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:5,modulus:1000})");await click('run');
+  assert.equal(await evaluate("document.getElementById('result').textContent"),JSON.stringify([1,0,1,2,9,44]));
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:5,modulus:0})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
   assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes (moved modes left out): input editing, history, play/pause, errors, mode switch, kept options, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}

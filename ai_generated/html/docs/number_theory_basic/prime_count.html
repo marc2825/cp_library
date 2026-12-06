@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#仕組み境界条件">仕組み・境界条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_basic/prime_count.hpp"><code>number_theory_basic/prime_count.hpp</code></a></p><h1 id="素数カウント共通入口">素数カウント（共通入口）</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_12_15/README.html">B項目の対応表</a> / <a href="../../../visualizations/b_12_15/index.html#prime_count">操作できる図解</a> / <a href="../../../number_theory_basic/prime_count.hpp">実装</a> / <a href="../b_12_15/references.html">一次資料と設計</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_12_15/README.html">B項目の対応表</a> / <a href="../../../visualizations/number_theory_basic/index.html#prime_count">操作できる図解</a> / <a href="../../../number_theory_basic/prime_count.hpp">実装</a> / <a href="../b_12_15/references.html">一次資料と設計</a></p>
 <p>3.14のLucy DPによる素数個数計算を、数論の基本カテゴリから共有します。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -39,7 +39,7 @@ int main() {
 <p>O(N^(3/4))の上界、O(sqrt N)領域。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/counting_primes">Counting Primes</a>。 <a href="../../../examples/number_theory_basic/prime_count_b.cpp">動く小問題</a>。</p>
-<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/number_test.cpp">検証</a>は n=0〜2,500 の全ての n と全ての商を篩の累積個数と比較し、π(10^9)=50,847,534 を確かめます。ジャッジ形式は10^5未満の24件を Python の篩と照合します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解の小入力化と代替計算は<a href="../../visualizations/b_12_15/README.html">図解の範囲</a>に明記しています。</p>
+<p><code>python3 verify/run_b_12_15.py</code> / <code>--sanitize</code>。<a href="../../../verify/b_12_15/number_test.cpp">検証</a>は n=0〜2,500 の全ての n と全ての商を篩の累積個数と比較し、π(10^9)=50,847,534 を確かめます。ジャッジ形式は10^5未満の24件を Python の篩と照合します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。図解は C++ と同じ手順を小さい入力で 1 手順ずつ追えます。入力の上限などは図解の「図で省略していること」にあります。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/number_theory_basic/prime_count.md">docs/number_theory_basic/prime_count.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_basic/multiplicative_order.hpp"><code>number_theory_basic/multiplicative_order.hpp</code></a></p><h1 id="乗法位数carmichael関数">乗法位数・Carmichael関数</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#multiplicative_order">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_basic/index.html#multiplicative_order">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>carmichael_lambda(m)</code> と <code>multiplicative_order(a,m)</code> はuint64全域、m&gt;0。位数は最小の正の指数でoptional<uint64>、gcd(a,m)≠1ならnullopt。λ(1)=1、法1での位数は1と定めます。m=0はinvalid_argument。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

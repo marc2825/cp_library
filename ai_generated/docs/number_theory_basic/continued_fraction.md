@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/continued_fraction.hpp
 
 # 連分数・有理数近似
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#continued_fraction)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#continued_fraction)
 
 ## API・条件
 

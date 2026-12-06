@@ -13,7 +13,7 @@ C++17・`namespace cp`。まとめて使う場合は [all.hpp](../../number_theo
 | 単発の素因数分解 | [試し割り](prime_factorization.md) | 正整数、(素数,指数)を昇順 |
 | 正の約数 | [約数列挙](divisors.md) | 正整数、重複なし・昇順 |
 
-[操作できる図解：8モード](../../visualizations/number_theory_basic/index.html) / [使用例](../../examples/number_theory_basic/) / [一次資料・設計判断](references.md)
+[操作できる図解：34モード](../../visualizations/number_theory_basic/index.html) / [使用例](../../examples/number_theory_basic/) / [一次資料・設計判断](references.md)
 
 篩とSPFの上限は両端を含む `[0,N]` です。分解・約数列挙の0以下は例外で拒否します。1の素因数分解は空、約数は `{1}` です。GCDと拡張Euclidは `LLONG_MIN` の大きさも返すためGCDを符号なし型にします。GCD・拡張Euclidは `long long` 引数で、`LLONG_MAX` を超える符号なし入力は受け取りません。
 
@@ -43,7 +43,7 @@ node verify/visualizations/number_theory_basic_browser_test.mjs --browser /path/
 - [Floor Sum](floor_sum.md) — 負の係数にも対応し、一次式を割って床を取った総和を求めます。
 - [Primitive Root](primitive_root.md) — 素数を法とした乗法群の最小の正の原始根を求めます。
 
-[追加分の契約・検証範囲](../math_a/README.md) / [18モードの図解](../../visualizations/math_a/index.html)。追加分は `python3 verify/run_math_a.py` / `--sanitize` で検証します。既存APIとカテゴリ検証は保持します。
+[追加分の契約・検証範囲](../math_a/README.md) / [基本数論の図解](../../visualizations/number_theory_basic/index.html)。追加分は `python3 verify/run_math_a.py` / `--sanitize` で検証します。既存APIとカテゴリ検証は保持します。
 
 ## 離散対数・根・素数計数
 
@@ -51,18 +51,18 @@ node verify/visualizations/number_theory_basic_browser_test.mjs --browser /path/
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [discrete_log.hpp](../../number_theory_basic/discrete_log.hpp) | [Discrete Log（BSGS）](discrete_log.md) | [図解](../../visualizations/b_12_15/index.html#discrete_log) |
-| [mod_sqrt.hpp](../../number_theory_basic/mod_sqrt.hpp) | [mod平方根（Tonelli–Shanks）](mod_sqrt.md) | [図解](../../visualizations/b_12_15/index.html#mod_sqrt) |
-| [integer_kth_root.hpp](../../number_theory_basic/integer_kth_root.hpp) | [整数k乗根（数論入口）](integer_kth_root.md) | [図解](../../visualizations/b_12_15/index.html#integer_kth_root) |
-| [mod_tetration.hpp](../../number_theory_basic/mod_tetration.hpp) | [modテトレーション](mod_tetration.md) | [図解](../../visualizations/b_12_15/index.html#mod_tetration) |
-| [quotient_enumeration.hpp](../../number_theory_basic/quotient_enumeration.hpp) | [商列挙（数論入口）](quotient_enumeration.md) | [図解](../../visualizations/b_12_15/index.html#quotient_enumeration) |
-| [linear_congruence.hpp](../../number_theory_basic/linear_congruence.hpp) | [線形合同方程式](linear_congruence.md) | [図解](../../visualizations/b_12_15/index.html#linear_congruence) |
-| [lucas.hpp](../../number_theory_basic/lucas.hpp) | [Lucasの定理](lucas.md) | [図解](../../visualizations/b_12_15/index.html#lucas) |
-| [prime_count.hpp](../../number_theory_basic/prime_count.hpp) | [素数カウント（共通入口）](prime_count.md) | [図解](../../visualizations/b_12_15/index.html#prime_count) |
+| [discrete_log.hpp](../../number_theory_basic/discrete_log.hpp) | [Discrete Log（BSGS）](discrete_log.md) | [図解](../../visualizations/number_theory_basic/index.html#discrete_log) |
+| [mod_sqrt.hpp](../../number_theory_basic/mod_sqrt.hpp) | [mod平方根（Tonelli–Shanks）](mod_sqrt.md) | [図解](../../visualizations/number_theory_basic/index.html#mod_sqrt) |
+| [integer_kth_root.hpp](../../number_theory_basic/integer_kth_root.hpp) | [整数k乗根（数論入口）](integer_kth_root.md) | [図解](../../visualizations/number_theory_basic/index.html#integer_kth_root) |
+| [mod_tetration.hpp](../../number_theory_basic/mod_tetration.hpp) | [modテトレーション](mod_tetration.md) | [図解](../../visualizations/number_theory_basic/index.html#mod_tetration) |
+| [quotient_enumeration.hpp](../../number_theory_basic/quotient_enumeration.hpp) | [商列挙（数論入口）](quotient_enumeration.md) | [図解](../../visualizations/number_theory_basic/index.html#quotient_enumeration) |
+| [linear_congruence.hpp](../../number_theory_basic/linear_congruence.hpp) | [線形合同方程式](linear_congruence.md) | [図解](../../visualizations/number_theory_basic/index.html#linear_congruence) |
+| [lucas.hpp](../../number_theory_basic/lucas.hpp) | [Lucasの定理](lucas.md) | [図解](../../visualizations/number_theory_basic/index.html#lucas) |
+| [prime_count.hpp](../../number_theory_basic/prime_count.hpp) | [素数カウント（共通入口）](prime_count.md) | [図解](../../visualizations/number_theory_basic/index.html#prime_count) |
 
 ## 区間篩・任意精度の数論
 
-[N全19項目の条件・検証](../number_theory_extensions/README.md) / [19モードの図解](../../visualizations/number_theory_extensions/index.html)。`make verify-number-theory-extensions`。
+[N全19項目の条件・検証](../number_theory_extensions/README.md) / [基本数論の図解](../../visualizations/number_theory_basic/index.html)。`make verify-number-theory-extensions`。
 
 - [区間篩](segmented_sieve.md)（N-01）
 - [乗法位数・Carmichael関数](multiplicative_order.md)（N-02）

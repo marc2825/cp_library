@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/floor_sum_polynomial.hpp
 
 # 多項式Floor Sum・万能Euclid
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#floor_sum_polynomial)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#floor_sum_polynomial)
 
 ## API・条件
 

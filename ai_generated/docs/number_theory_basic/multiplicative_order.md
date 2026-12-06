@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/multiplicative_order.hpp
 
 # 乗法位数・Carmichael関数
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#multiplicative_order)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#multiplicative_order)
 
 ## API・条件
 

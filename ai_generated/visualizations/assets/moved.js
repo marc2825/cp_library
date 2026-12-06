@@ -82,6 +82,12 @@
       math_a: ["divide_conquer_dp", "knuth_optimization", "convex_hull_trick_dp", "li_chao_dp", "slope_trick", "aliens_trick"],
       advanced: ["lichao", "monotone", "smawk", "minplus"],
     },
+    number_theory_basic: {
+      number_theory_extensions: ["segmented_sieve", "multiplicative_order", "min_mod_linear", "floor_sum_polynomial", "batch_inversion", "discrete_log_table",
+        "mod_kth_root", "gaussian_integer", "continued_fraction", "pell_equation", "sum_two_squares", "mod_sum_polynomial"],
+      b_12_15: ["discrete_log", "mod_sqrt", "integer_kth_root", "mod_tetration", "quotient_enumeration", "linear_congruence", "lucas", "prime_count"],
+      math_a: ["euler_phi", "mobius", "crt", "garner", "floor_sum", "primitive_root"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -95,7 +101,8 @@
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
     ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造",
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
-    graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化"};
+    graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
+    number_theory_basic: "基本数論"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

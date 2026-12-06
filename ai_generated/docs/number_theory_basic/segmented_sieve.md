@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/segmented_sieve.hpp
 
 # 区間篩
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#segmented_sieve)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#segmented_sieve)
 
 ## API・条件
 

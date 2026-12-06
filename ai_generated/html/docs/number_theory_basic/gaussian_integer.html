@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証参考資料">検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_basic/gaussian_integer.hpp"><code>number_theory_basic/gaussian_integer.hpp</code></a></p><h1 id="gaussian-integer">Gaussian Integer</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_extensions/index.html#gaussian_integer">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../number_theory_extensions/README.html">N全項目と検証</a> / <a href="../../../visualizations/number_theory_basic/index.html#gaussian_integer">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>GaussianInteger(real,imag=0)</code> はBigIntの公開成分を持ち、加減乗算、比較、共役 <code>conjugate()</code>、<code>norm()</code> を提供します。<code>gaussian_divmod(a,b)</code> はa=b*q+r、2norm(r)≤norm(b)。商の各成分は最近整数、半整数なら+∞側に丸めます。b=0はdomain_error。<code>gaussian_gcd(a,b)</code> はreal&gt;0,imag≥0のassociateへ正規化し、gcd(0,0)=0。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

@@ -204,17 +204,17 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 
 基本の 12 件（LIS・LCS・編集距離・ナップサック 4 種・区間・桁・部分集合・最大長方形 2 種）は `dp_optimization/model.js`、移してきた 30 件は `dp_optimization/variants_model.js`・`convex_model.js`（CHT・Li Chao・Slope Trick）・`search_model.js`（探索）で計算します。どれも C++ と同じ手順・同じ同点の扱い（最大長方形は最初の棒・上の行、Monge の最小は最も左など）で動かし、204 件の C++ の出力・素朴解と比べています。探索のグラフは start からの距離で列に並べます。
 
-## 3.13 数論：基本整数演算
+## 3.13 基本数論（34 件）
 
-- [GCD・LCM](number_theory_basic/index.html#gcd) — 余りを小さくする互除法と、LCMの整数範囲を確かめます。
-- [拡張Euclid](number_theory_basic/index.html#extended) — 各余りの係数を更新し、Bézoutの恒等式を保ちます。
-- [mod累乗](number_theory_basic/index.html#pow) — 指数をビットに分け、積と二乗を追います。
-- [mod逆元](number_theory_basic/index.html#inverse) — GCDが1のときだけ、係数を逆元へ正規化します。
-- [素数篩](number_theory_basic/index.html#sieve) — 素数の平方から倍数を消し、候補を絞ります。
-- [SPF・最小素因数](number_theory_basic/index.html#spf) — 合成数を一度ずつ生成し、表をたどって分解します。
-- [素因数分解](number_theory_basic/index.html#factor) — 試し割りで素因数を取り出し、残る素数を見つけます。
-- [約数列挙](number_theory_basic/index.html#divisors) — 小さい約数と大きい約数を対で集め、昇順につなぎます。
-- [API・usage・計算量・問題例](../docs/number_theory_basic/README.md)。
+[基本数論の図解](number_theory_basic/index.html) / [API・usage・計算量・問題例](../docs/number_theory_basic/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 12 番目のページです。
+
+- GCD・逆元・合同式：[GCD・LCM](number_theory_basic/index.html#gcd)、[拡張 Euclid](number_theory_basic/index.html#extended)、[mod 逆元](number_theory_basic/index.html#inverse)、[線形合同方程式](number_theory_basic/index.html#linear_congruence)、[中国剰余定理](number_theory_basic/index.html#crt)、[Garner](number_theory_basic/index.html#garner)、[Batch Inversion](number_theory_basic/index.html#batch_inversion)
+- 累乗・根・位数・離散対数：[mod 累乗](number_theory_basic/index.html#pow)、[整数 k 乗根](number_theory_basic/index.html#integer_kth_root)、[mod テトレーション](number_theory_basic/index.html#mod_tetration)、[mod 平方根](number_theory_basic/index.html#mod_sqrt)、[mod k 乗根](number_theory_basic/index.html#mod_kth_root)、[原始根](number_theory_basic/index.html#primitive_root)、[Carmichael 関数と位数](number_theory_basic/index.html#multiplicative_order)、[離散対数](number_theory_basic/index.html#discrete_log)、[使い回せる離散対数の表](number_theory_basic/index.html#discrete_log_table)
+- 素数・約数・乗法的関数：[エラトステネスの篩](number_theory_basic/index.html#sieve)、[SPF の線形篩](number_theory_basic/index.html#spf)、[区間篩](number_theory_basic/index.html#segmented_sieve)、[素因数分解](number_theory_basic/index.html#factor)、[約数の列挙](number_theory_basic/index.html#divisors)、[Euler の φ](number_theory_basic/index.html#euler_phi)、[Möbius の μ](number_theory_basic/index.html#mobius)、[素数の個数（Lucy DP）](number_theory_basic/index.html#prime_count)、[商の列挙](number_theory_basic/index.html#quotient_enumeration)
+- Floor Sum とその仲間：[Floor Sum](number_theory_basic/index.html#floor_sum)、[多項式の Floor Sum](number_theory_basic/index.html#floor_sum_polynomial)、[重み付きの mod の和](number_theory_basic/index.html#mod_sum_polynomial)、[一次式の mod の最小値](number_theory_basic/index.html#min_mod_linear)
+- 二項係数・連分数・二次の整数：[Lucas の定理](number_theory_basic/index.html#lucas)、[連分数と最良近似](number_theory_basic/index.html#continued_fraction)、[Pell 方程式](number_theory_basic/index.html#pell_equation)、[Gaussian 整数](number_theory_basic/index.html#gaussian_integer)、[二平方和](number_theory_basic/index.html#sum_two_squares)
+
+基本の 8 件（GCD・拡張 Euclid・mod 逆元・mod 累乗・篩・SPF・素因数分解・約数）は `number_theory_basic/model.js`、移してきた 26 件は `number_theory_basic/modular_model.js`（合同式・累乗・根・離散対数・Lucas）・`arithmetic_model.js`（篩・乗法的関数・商・Floor Sum・連分数・Pell・Gaussian 整数）で計算します。どれも C++ と同じ手順・同じ打ち切り・同じ例外の条件で動かし、C++ の出力と比べています。
 
 8モードで負数・整数極値・指数・法・篩の上限・分解する数を変更できます。0・1・逆元なし・LCM超過・平方等の例、前後のステップ・再生・次の段階への移動に対応します。計算はBigIntで行い、Euclidの係数・累乗のビット・篩の除去・SPFの生成と分解経路・約数の2列を表示します。図解の上限は篩80・試し割り10,000です。余り0の係数もBigIntで表示しますが、C++はその不要な計算を省きます。mod乗算の各加算は再現しません。
 
@@ -492,9 +492,9 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.12〜3.15 A項目の補完
 
-[12モードを操作する](math_a/index.html) / [図の範囲・数値・簡略化](math_a/README.md) / [実装・使用例・検証](../docs/math_a/README.md)
+[6モードを操作する](math_a/index.html) / [図の範囲・数値・簡略化](math_a/README.md) / [実装・使用例・検証](../docs/math_a/README.md)
 
-φ/μ・CRT/Garner/floor_sum・原始根・Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました。
+Stirling/Bell/分割/Montmort・Burnside/Pólyaを操作できます。D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、φ/μ・CRT/Garner・floor_sum・原始根は[基本数論の図解](number_theory_basic/index.html)へ移しました。
 
 ## 3.16〜3.20 A項目
 
@@ -504,7 +504,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 [10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。SAM・Lyndon・LCS・2Dハッシュ、nim積・周期Grundy、Zobrist・Tabu・Beam重複除去・差分スコアを追います。
 
-[3.12〜3.15 Bの23モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました。
+[3.12〜3.15 Bの15モード](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ移しました。
 
 - [D-20〜D-35](data_structure_advanced/index.html)：図解はすべて分野ごとのページへ移しました（旧ページは移動先の一覧を表示します）。Inversions・多次元 box は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html#static_range_inversions)へ、RBST セグ木・動的 bit 列・Finger Tree・Retroactive PQ・永続 lazy RBST は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ、非可換DSU・動的連結は [Union-Find の図解](union_find/index.html)へ、区間最頻値・区間 LIS は[静的クエリの図解](static_query/index.html#static_range_mode)へ移しました。
 
@@ -522,7 +522,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 [P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。図解はすべて[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました（[旧ページ](dp_extensions/index.html)は移した先の一覧を出します）。`make verify-dp-extensions`。
 
-[N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[19モードの図解](number_theory_extensions/index.html)。`make verify-number-theory-extensions`。
+[N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。[7モードの図解](number_theory_extensions/index.html)（区間篩・位数・多項式Floor Sum・Batch Inversion・再利用BSGS・mod根・Gaussian整数・連分数・Pell・二平方数和・重み付きmod和・一次式modの最小値の 12 件は[基本数論の図解](number_theory_basic/index.html)へ移しました）。`make verify-number-theory-extensions`。
 
 ## 組合せ C全8項目（2026-10-26）
 

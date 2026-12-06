@@ -40,9 +40,10 @@
   }
 
   /** 1 次元の配列。prev は前の手順の配列、active(i) でいま見ている要素を示す。 */
-  function strip(el, {values, prev, active = () => false, title, label = i => i, state = () => ""}) {
+  function strip(el, {values, prev, active = () => false, title, label = i => i, state = () => "", cols}) {
     if (!values.length) { el.append(block(title, h("p", {class: "figure-empty"}, "要素がありません。"))); return; }
-    const row = h("div", {class: "strip", style: `--cols: ${values.length}`},
+    // cols を指定すると、その列数で折り返す（篩の表など長い列）
+    const row = h("div", {class: "strip", style: `--cols: ${cols ? Math.min(cols, values.length) : values.length}`},
       values.map((value, i) => {
         const was = prev && i < prev.length ? prev[i] : undefined;
         const changed = was !== undefined && text(was) !== text(value);

@@ -5,7 +5,7 @@ documentation_of: //number_theory_basic/pell_equation.hpp
 
 # Pell方程式
 
-[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_extensions/index.html#pell_equation)
+[カテゴリ索引](README.md) / [N全項目と検証](../number_theory_extensions/README.md) / [操作できる図解](../../visualizations/number_theory_basic/index.html#pell_equation)
 
 ## API・条件
 

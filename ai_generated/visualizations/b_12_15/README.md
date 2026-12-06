@@ -4,6 +4,8 @@
 
 > 動的計画法・DP最適化の 7 件（[min_plus_convolution](../dp_optimization/index.html#min_plus_convolution)・[monge_shortest_path](../dp_optimization/index.html#monge_shortest_path)・[monge_shortest_path_k_edges](../dp_optimization/index.html#monge_shortest_path_k_edges)・[larsch](../dp_optimization/index.html#larsch)・[online_offline_dp](../dp_optimization/index.html#online_offline_dp)・[branch_bound_knapsack](../dp_optimization/index.html#branch_bound_knapsack)・[four_russians](../dp_optimization/index.html#four_russians)）は、新しい UI の[動的計画法・DP最適化の図解](../dp_optimization/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 基本数論の 8 件（[discrete_log](../number_theory_basic/index.html#discrete_log)・[mod_sqrt](../number_theory_basic/index.html#mod_sqrt)・[integer_kth_root](../number_theory_basic/index.html#integer_kth_root)・[mod_tetration](../number_theory_basic/index.html#mod_tetration)・[quotient_enumeration](../number_theory_basic/index.html#quotient_enumeration)・[linear_congruence](../number_theory_basic/index.html#linear_congruence)・[lucas](../number_theory_basic/index.html#lucas)・[prime_count](../number_theory_basic/index.html#prime_count)）は、新しい UI の[基本数論の図解](../number_theory_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 ## 入力と簡略化
 
 モデルは小入力の教材で、C++の性能・数値範囲の代用にはしません。一般の配列は20要素程度、Mongeは18頂点、行列は12×12、ナップサックは20品物、組合せの次数は20程度に制限します。基本の法は101で編集可能。モデル固有の上限違反はエラーへ表示します。

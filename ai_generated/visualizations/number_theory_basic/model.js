@@ -16,7 +16,7 @@ function normalize(input){
  if(mode==='gcd'||mode==='extended')c.b=big(input.b,'b');
  if(mode==='pow'){c.exponent=big(input.exponent,'指数',0n);c.modulus=big(input.modulus,'法',1n);}
  if(mode==='inverse')c.modulus=big(input.modulus,'法',1n);
- if(mode==='sieve'||mode==='spf')c.limit=small(input.limit,'上限',0,80);
+ if(mode==='sieve'||mode==='spf')c.limit=small(input.limit,'上限',0,100);
  if(mode==='spf')c.query=small(input.query,'分解する数（0は分解なし）',0,c.limit);
  if(mode==='factor'||mode==='divisors')c.n=big(input.n,'n',1n,10000n);
  return c;
@@ -51,6 +51,7 @@ function run(input){
   frame('絶対値から始める','各余りを元の符号付きa,bの線形結合として持ちます。GCDは非負です。');
   while(r1){
    const q=r0/r1,r=r0%r1;history.push({dividend:r0,divisor:r1,q,remainder:r});
+   if(!r){r0=r1;r1=0n;x0=x1;y0=y1;x1=null;y1=null;frame(`商 ${q}、余り 0`,'余りが0なので、今の割る数がGCDです。その係数は前の手順で求めてあるので、余り0の係数は計算せずに止めます（C++と同じ。|LLONG_MIN|の係数を作らないため）。',{q});break;}
    const x=x0-q*x1,y=y0-q*y1;
    r0=r1;r1=r;x0=x1;x1=x;y0=y1;y1=y;
    frame(`商 ${q}、余り ${r}`,`前の余り − 商 × 次の余り。係数も同じ引き算で更新します。`,{q});
@@ -69,8 +70,8 @@ function run(input){
   while(remaining){
    const bit=remaining&1n,base=value,previous=acc;
    if(bit){acc=acc*value%m;used+=weight;}
-   bits.push({weight,bit,base,previous,acc});remaining>>=1n;value=value*value%m;weight<<=1n;
-   frame(`ビット ${bits.length-1}: ${bit}`,bit?'この桁を採用して積に掛けます。底を二乗し、指数を右へ1ビットずらします。':'この桁は掛けずに進みます。底を二乗し、指数を右へ1ビットずらします。');
+   bits.push({weight,bit,base,previous,acc});remaining>>=1n;if(remaining)value=value*value%m;weight<<=1n;
+   frame(`ビット ${bits.length-1}: ${bit}`,(bit?'この桁を採用して積に掛けます。':'この桁は掛けずに進みます。')+(remaining?'指数を右へ1ビットずらし、底を二乗します。':'指数が0になったので、底は二乗せずに終わります。'));
   }
   frame('結果','処理した指数の合計が元の指数に一致しました。0^0は1、法1では0です。',{phase:'完了',result:String(acc),extra:`採用した指数 = ${used}`});
  }else if(c.mode==='sieve'){

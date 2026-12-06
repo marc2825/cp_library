@@ -1,6 +1,8 @@
-# 数論の19モード
+# 数論の追加項目の図解（7 モード）
 
 [図解を開く](index.html) / [API・検証](../../docs/number_theory_extensions/README.md) / [全図解](../README.md)
+
+> 基本数論の 12 件（[segmented_sieve](../number_theory_basic/index.html#segmented_sieve)・[multiplicative_order](../number_theory_basic/index.html#multiplicative_order)・[min_mod_linear](../number_theory_basic/index.html#min_mod_linear)・[floor_sum_polynomial](../number_theory_basic/index.html#floor_sum_polynomial)・[batch_inversion](../number_theory_basic/index.html#batch_inversion)・[discrete_log_table](../number_theory_basic/index.html#discrete_log_table)・[mod_kth_root](../number_theory_basic/index.html#mod_kth_root)・[gaussian_integer](../number_theory_basic/index.html#gaussian_integer)・[continued_fraction](../number_theory_basic/index.html#continued_fraction)・[pell_equation](../number_theory_basic/index.html#pell_equation)・[sum_two_squares](../number_theory_basic/index.html#sum_two_squares)・[mod_sum_polynomial](../number_theory_basic/index.html#mod_sum_polynomial)）は、新しい UI の[基本数論の図解](../number_theory_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 JSONを編集し、実行・先頭/前/次/最後・再生を操作できます。区間の残り因子、剰余の点、累積積、BSGSの共通表、商prefix、Gaussianの剰余、連分数の収束値を表示します。計算結果は19個のC++使用例と照合します。390px幅で操作できるレイアウトです。
 
