@@ -26,12 +26,13 @@
 python3 verify/run_number_theory_convolution.py
 python3 verify/run_number_theory_convolution.py --sanitize
 node verify/visualizations/number_theory_convolution_model_test.js
+node verify/visualizations/number_theory_convolution_variants_model_test.js
 node verify/visualizations/number_theory_convolution_browser_test.mjs --browser /path/to/chromium
 ```
 
 `make verify-number-theory-convolution`、全カテゴリの図解モデルは `make verify-visualizations`。追加のPython/npmパッケージは不要です。
 
-10ヘッダの単独・逆順・混在includeと複数翻訳単位、7使用例、3ジャッジ形式・288ケース。三値列、全添字対、直接の約数／倍数和・μ、符号付き・mod・合成数法・行列・整数極値を照合します。100万上限で全出力と更新回数も確認します。オンラインACは未確認です。
+全 24 ヘッダ（detail を含む）の単独・逆順・混在includeと複数翻訳単位、7使用例、3ジャッジ形式・288ケース。三値列、全添字対、直接の約数／倍数和・μ、符号付き・mod・合成数法・行列・整数極値を照合します。100万上限で全出力と更新回数も確認します（全て 1 の列の変換は τ・[n=1]・floor(N/n)・Mertens 関数と比べます）。オンラインACは未確認です。
 
 ## 高度なアルゴリズムの追加
 

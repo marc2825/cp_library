@@ -74,10 +74,11 @@
 <pre><code class="language-sh">python3 verify/run_number_theory_convolution.py
 python3 verify/run_number_theory_convolution.py --sanitize
 node verify/visualizations/number_theory_convolution_model_test.js
+node verify/visualizations/number_theory_convolution_variants_model_test.js
 node verify/visualizations/number_theory_convolution_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p><code>make verify-number-theory-convolution</code>、全カテゴリの図解モデルは <code>make verify-visualizations</code>。追加のPython/npmパッケージは不要です。</p>
-<p>10ヘッダの単独・逆順・混在includeと複数翻訳単位、7使用例、3ジャッジ形式・288ケース。三値列、全添字対、直接の約数／倍数和・μ、符号付き・mod・合成数法・行列・整数極値を照合します。100万上限で全出力と更新回数も確認します。オンラインACは未確認です。</p>
+<p>全 24 ヘッダ（detail を含む）の単独・逆順・混在includeと複数翻訳単位、7使用例、3ジャッジ形式・288ケース。三値列、全添字対、直接の約数／倍数和・μ、符号付き・mod・合成数法・行列・整数極値を照合します。100万上限で全出力と更新回数も確認します（全て 1 の列の変換は τ・[n=1]・floor(N/n)・Mertens 関数と比べます）。オンラインACは未確認です。</p>
 <h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="miller_rabin.html">64bit Miller–Rabin</a> / <a href="../../../visualizations/number_theory_convolution/index.html#primality">操作できる図解</a></li>

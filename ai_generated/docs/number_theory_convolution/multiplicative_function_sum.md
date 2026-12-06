@@ -28,11 +28,11 @@ int main() {
 
 ## API・使用条件
 
-`multiplicative_function_sums<T>(limit,prime_power(p,e,p_power))`→{values,prefix}。limit>=0、f(1)=T(1)、f(0)=0、prefix[0]=0。返値は長さlimit+1。Tは0/1から構築でき、可換加算と乗算が必要。
+`multiplicative_function_sums<T>(limit,prime_power)`→{values,prefix}。`prime_power(int p,int e,std::uint64_t p_power)` は f(p^e) を返します（Min_25 側の同名のコールバックは `(std::uint64_t p,unsigned e,std::uint64_t power)` です）。limit>=0、f(1)=T(1)、f(0)=0、prefix[0]=0。返値は長さlimit+1。Tは0/1から構築でき、可換加算と乗算が必要。
 
 ## 仕組み・境界条件
 
-最小素因数を使い、i=p^e*q（gcd(p,q)=1）に対しf(i)=f(q)f(p^e)を評価。標準整数の積・prefix加算超過は例外。mod型等の独自演算は利用者が管理します。全prefixを作るO(N)版で、任意乗法的関数の巨大N総和や一般化Min_25はC側です。
+最小素因数を使い、i=p^e*q（gcd(p,q)=1）に対しf(i)=f(q)f(p^e)を評価。標準整数の積・prefix加算超過は例外。mod型等の独自演算は利用者が管理します。全prefixを作るO(N)版で、巨大なNの総和は[Min_25篩](min25_sieve.md)・[素数での和からの総和](multiplicative_summatory.md)を使います。
 
 ## 計算量
 
@@ -42,4 +42,4 @@ O(N)時間・領域とO(N)回以下のprime_power評価。 標準整数の演算
 
 τ(p^e)=e+1、σ(p^e)、φ(p^e)、μ(p^e)等の全prefix計算。 [動く小問題](../../examples/number_theory_convolution/multiplicative_function_sum_b.cpp)。
 
-`python3 verify/run_b_12_15.py` / `--sanitize`。[独立した比較方法](../b_12_15/README.md#ローカル検証)に従い、全列挙・定義からの直接計算・Python任意精度と比較します。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。
+`python3 verify/run_b_12_15.py` / `--sanitize`。[検証](../../verify/b_12_15/number_test.cpp)は τ（f(p^e) = e+1）を上限 15,000 で作り、全ての n で約数の数え上げと値・累積を比べます。使用例は文書中のコードと一致を検査してコンパイル・実行します。オンライン提出・ACは未確認です。

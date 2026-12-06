@@ -15,4 +15,4 @@ Nyaanのリポジトリは [CC0](https://github.com/NyaanNyaan/library/blob/mast
 
 GCDとLCMは同じ添字対に異なる集計先を与えます。約数／倍数のzetaの向きを逆にすると結果も入れ替わるため、往復テストに加えて全添字対の独立オラクルを使います。逆変換のμも定義から独立に計算し、同じ変換実装で期待値を作りません。
 
-3.12〜3.15のB追加分は[一次資料・設計判断](../b_12_15/references.md)を参照してください。
+3.12〜3.15のB追加分は[一次資料・設計判断](../b_12_15/references.md)を参照してください。N 追加分（商の表の Dirichlet 積・逆元、素数和、Min_25、乗法的関数の総和）は[N の一次資料](../number_theory_extensions/references.md)、Miller–Rabin・Pollard–Rho は[追加項目の一次資料](../advanced/references.md)を参照してください。

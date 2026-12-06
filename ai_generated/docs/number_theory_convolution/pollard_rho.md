@@ -32,8 +32,8 @@ f(x)=x²+c mod nの列の衝突を利用します。Brent型の長さ倍増と12
 
 ## 使用する問題・検証
 
-[関連問題](https://judge.yosupo.jp/problem/factorize)。関連問題は用途の例であり、このAPIだけでそのまま全て解けるという意味ではありません。特に動的連結性の関連問題は追加の成分和が必要です。
+[関連問題](https://judge.yosupo.jp/problem/factorize)。関連問題は用途の例です。
 
-[追加分の検証入口](../../verify/run_advanced.py)で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
+[検証入口](../../verify/run_advanced.py)の[テスト](../../verify/advanced/algebra_test.cpp)は 10^7 以下の乱択 500 件と、2^63・素数の積（10^9+7 と 10^9+9、2^32 未満の 2 素数）・2^64−1・2^64−59 を分解し、昇順・素数・積の一致と `prime_factorization_64` のまとめ方、0 の invalid_argument を確かめます。ジャッジ形式の例（3 個の問い合わせ）も通します。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
 図解は C++ と同じ手順（seed からの SplitMix64、Brent の循環検出、128 回ずつの GCD、g = n のときの戻り）を 64 ビットの入力のまま追えます。[図で省略していること](../../visualizations/number_theory_convolution/index.html#rho)は図解のページにあります。

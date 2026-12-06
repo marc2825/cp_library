@@ -45,11 +45,11 @@ int main() {
 </code></pre>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>f(1)g(n)=δ(n)−Σ_{d|n,d&gt;1}f(d)g(n/d)を小さいnから計算。配列版O(n log n)時間/O(n)領域。表版は区間ごとに同じ商をまとめ、昇順xでG(x)を復元します。O(N^(3/4))環演算/O(√N)領域。</p>
-<p>BigInt / BigRationalを使用するヘッダにはBoostのヘッダが必要です。記載した任意精度演算回数とビット計算量は区別してください。</p>
+<p>このヘッダ自体は Boost を使いませんが、BigInt を係数にする使用例には Boost のヘッダが必要です。記載した任意精度演算回数とビット計算量は区別してください。</p>
 <h2 id="使用する問題">使用する問題 <a class="heading-anchor" href="#使用する問題" aria-label="この見出しへのリンク">#</a></h2>
 <p>定数1の逆元としてMöbius関数/その総和、Dirichlet方程式の解法。</p>
 <h2 id="検証参考資料">検証・参考資料 <a class="heading-anchor" href="#検証参考資料" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>make verify-number-theory-extensions</code> のDebug/Release、libstdc++ debug mode、ASan/UBSan/LeakSanitizerを対象にしています。小入力の独立な全探索・素朴式、空/不正入力・予算境界、大引数を確認します。対象別の比較方法と実行結果は<a href="../number_theory_extensions/README.html#%E6%A4%9C%E8%A8%BC">検証一覧</a>を参照。オンライン提出ACは未確認です。</p>
+<p><code>make verify-number-theory-extensions</code>（-O2 の debug/release）で検証し、libstdc++ のデバッグモードは <code>python3 -m tools.cp_tools.suite --stdlib-debug --runners number_theory_extensions</code>、ASan/UBSan は <code>--sanitize</code> で実行します。<a href="../../../verify/number_theory_extensions/summatory_test.cpp">検証</a>は N = 0〜180 の全てで独立な Dirichlet 積・逆元・素数和・φ の総和と比べ、合成数の法・空/不正入力・予算境界と、N = 10^8 の商の表の逆元（既知値）も確認します。対象別の比較方法と実行結果は<a href="../number_theory_extensions/README.html#%E6%A4%9C%E8%A8%BC">検証一覧</a>を参照。オンライン提出ACは未確認です。</p>
 <p><a href="../number_theory_extensions/references.html">一次資料・共有部品・設計判断</a>。外部ソースコードの転載はせず、既存の共通部品と数学的恒等式から実装しています。</p>
 </main>
 </div>

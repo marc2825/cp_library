@@ -44,6 +44,6 @@ BigInt / BigRationalを使用するヘッダにはBoostのヘッダが必要で�
 
 ## 検証・参考資料
 
-`make verify-number-theory-extensions` のDebug/Release、libstdc++ debug mode、ASan/UBSan/LeakSanitizerを対象にしています。小入力の独立な全探索・素朴式、空/不正入力・予算境界、大引数を確認します。対象別の比較方法と実行結果は[検証一覧](../number_theory_extensions/README.md#検証)を参照。オンライン提出ACは未確認です。
+`make verify-number-theory-extensions`（-O2 の debug/release）で検証し、libstdc++ のデバッグモードは `python3 -m tools.cp_tools.suite --stdlib-debug --runners number_theory_extensions`、ASan/UBSan は `--sanitize` で実行します。[検証](../../verify/number_theory_extensions/summatory_test.cpp)は N = 0〜180 の全てで独立な Dirichlet 積・逆元・素数和・φ の総和と比べ、合成数の法・空/不正入力・予算境界と N = 10^8 の既知値も確認します。対象別の比較方法と実行結果は[検証一覧](../number_theory_extensions/README.md#検証)を参照。オンライン提出ACは未確認です。
 
 [一次資料・共有部品・設計判断](../number_theory_extensions/references.md)。外部ソースコードの転載はせず、既存の共通部品と数学的恒等式から実装しています。
