@@ -20,9 +20,9 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/polynomial_gcd.hpp"><code>fps/polynomial_gcd.hpp</code></a></p><h1 id="polynomial-gcd">Polynomial GCD</h1>
 <p>2多項式のmonicな最大公約多項式をEuclid法で求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#polynomial_gcd">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目の一覧</a> / <a href="../../../visualizations/fps/index.html#polynomial_gcd">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>polynomial_gcd&lt;Mod,Root&gt;(a,b)</code>→vector<int>。gcd(0,0)は空。入力の有効長≤fps_max_size。</p>
+<p><code>polynomial_gcd&lt;Mod,Root&gt;(a,b)</code>→vector<int>。gcd(0,0)は空。入力の有効長≤fps_max_size（超えると<code>length_error</code>。法17では8項まで）。小さい法や長い入力には、NTTを使わない<a href="polynomial_extended_gcd.html">polynomial_extended_gcd</a>のgcdを使えます。</p>
 <p>零多項式は空に正規化。非零結果の最高次係数は1。片方が0なら他方をmonic化。根の共通部分だけでなく重複度も扱います。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -41,8 +41,9 @@ int main() {
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>次数上限Dとして最悪O(D M(D))時間、O(D)作業領域。高速half-GCDは実装しません。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/gcd_of_polynomials">GCD of Polynomials</a>。</p>
+<p>Library Checkerに多項式GCDだけの問題はありません。関連：<a href="https://judge.yosupo.jp/problem/inv_of_polynomials">Inv of Polynomials</a>（拡張GCDによる剰余逆元。ジャッジ形式は未用意）。</p>
 <p>共通因子付きランダム積の両方が余り0、monic、零入力を検証。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p><code>python3 verify/run_fps.py</code>でも、<a href="../../../verify/fps/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類）を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/fps/polynomial_gcd.md">docs/fps/polynomial_gcd.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

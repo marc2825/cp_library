@@ -20,9 +20,9 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../fps/composition.hpp"><code>fps/composition.hpp</code></a></p><h1 id="fps合成">FPS合成</h1>
 <p>有限多項式fをgへ代入した低次項を求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/fps/index.html#composition">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目の一覧</a> / <a href="../../../visualizations/fps/index.html#composition">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>fps_compose&lt;Mod,Root&gt;(f,g,n)</code>→正確にn項。n≤fps_max_size。素数法・原始根。</p>
+<p><code>fps_compose&lt;Mod,Root&gt;(f,g,n)</code>→正確にn項。n&gt;fps_max_sizeは<code>length_error</code>（ほかの検査より先）。fが空ならn個の0、fの長さに上限はありません。</p>
 <p>baby-step/giant-stepでgの小さい冪を保存し、係数ブロックを合成します。g[0]≠0も可。この場合fの高次も低次に寄与するためf全体を使用。無限FPSの合成として解釈する場合はg[0]=0が必要。n=0は空。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -41,8 +41,9 @@ int main() {
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>d=|f|、M(n)を積の費用としてO(sqrt(d)M(n)+nd)、領域O(n sqrt(d)+d)。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/composition_of_formal_power_series">Composition of Formal Power Series</a>。計画のCにある高速合成とは計算量が異なります。</p>
+<p><a href="https://judge.yosupo.jp/problem/composition_of_formal_power_series">Composition of Formal Power Series</a>。g[0]=0なら<a href="fast_composition.html">高速FPS合成</a>がO(n log² n)です。</p>
 <p>独立した冪の逐次加算と任意定数の有限多項式合成を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p><code>python3 verify/run_fps.py</code>でも、<a href="../../../verify/fps/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類）を debug/release・ASan/UBSan で実行します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/fps/composition.md">docs/fps/composition.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

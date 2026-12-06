@@ -24,6 +24,13 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+4
+4
+```
+
 [動く使用例](../../examples/fps/bostan_mori.cpp)。ルートをincludeパスに追加します。
 
 ## API・使用条件
@@ -50,7 +57,7 @@ N=max(|trim(P)|,|trim(Q)|)。入力正規化O(|P|+|Q|)、Bostan–MoriはO(M(N) 
 
 [Library Checker: kth_term_of_linearly_recurrent_sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence)。[ジャッジ形式のプログラム](../../verify/fps/bostan_mori.test.cpp)を用意しています。
 
-[検証入口](../../verify/run_fps.py)は14ヘッダの単独／逆順／混在includeと複数翻訳単位、11使用例、10ジャッジ形式・480ケースを確認します。1,093三値級数を9種類の出力精度で、240ランダム多項式、300漸化式、Python任意精度4,352クエリを独立の定義式・係数漸化式・Horner・特性多項式の剰余と比較します。空、精度0、先頭と末尾0、平方根なし、重複点、除数0、int/long long/uint64の極値、法2/3/17/97/998244353/1224736769を含みます。
+[検証入口](../../verify/run_fps.py)はfps/以下の全36ヘッダの単独／逆順／混在includeと複数翻訳単位、32ページの使用例と出力の一致、10ジャッジ形式・480ケースを確認します。1,093三値級数を9種類の出力精度で、240ランダム多項式、300漸化式、Python任意精度4,352クエリを独立の定義式・係数漸化式・Horner・特性多項式の剰余と比較します。空、精度0、先頭と末尾0、平方根なし、重複点、除数0、int/long long/uint64の極値、法2/3/17/97/998244353/1224736769を含みます。
 
 65,536項のNewton法・Taylor Shift・高速除算、8,192点の評価／補間、4,096次の漸化式とuint64の巨大項も確認します。通常とASan/UBSan、debug/releaseで実行します。図解モデルとブラウザ操作にも独立検証を用意しています。オンラインACは未確認です。
 

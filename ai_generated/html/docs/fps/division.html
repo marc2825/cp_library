@@ -34,11 +34,15 @@ int main() {
     print(q); print(r);
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">3 16 4
+15
+</code></pre>
 <p><a href="../../../examples/fps/division.cpp">動く使用例</a>。ルートをincludeパスに追加します。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>polynomial_divmod&lt;Mod,Root&gt;(a,b) -&gt; pair&lt;vector&lt;int&gt;,vector&lt;int&gt;&gt;</code></p>
 <p>戻り値は{商q,剰余r}で a=b*q+r、deg(r)&lt;deg(b)。正規化してから末尾0を除き、零多項式は空です。bが零ならdomain_error。aが零なら両方空、deg(a)&lt;deg(b)なら商は空、剰余はtrim(a)。定数除数、単位でない最高次係数、入力の末尾0も扱います。</p>
-<p><code>polynomial_quotient&lt;Mod,Root&gt;(a,b)</code> / <code>polynomial_remainder&lt;Mod,Root&gt;(a,b)</code> はそれぞれ商／剰余だけを返します。それぞれdivmodを実行するため、両方必要ならdivmodを一度呼びます。正規化・trim後の両入力の長さがL以下である必要があります。</p>
+<p><code>polynomial_quotient&lt;Mod,Root&gt;(a,b)</code> / <code>polynomial_remainder&lt;Mod,Root&gt;(a,b)</code> はそれぞれ商／剰余だけを返します。それぞれdivmodを実行するため、両方必要ならdivmodを一度呼びます。正規化・trim後の両入力の長さがL以下である必要があり、超えると<code>length_error</code>です（bが零の<code>domain_error</code>はこれより先に検査します）。</p>
 <p>全て昇冪順の <code>vector&lt;int&gt;</code> を入力とし、入力を変更しません。負の係数も[0,Mod)へ正規化します。Modの既定値998244353、Rootの既定値3。<a href="README.html#%E5%85%B1%E9%80%9A%E4%BB%95%E6%A7%98">共通仕様・精度上限L</a>を参照してください。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>多項式の除算は、高次から商を決めます。大きい入力では係数順を反転し、商の長さをkとして rev(q)=rev(a)<em>inv(rev(b)) mod x^k。商を逆順へ戻し、a−b</em>qから剰余を得ます。FPSのa*inv(b)とは用途が違い、ここではb₀=0も許されます。</p>
@@ -46,7 +50,7 @@ int main() {
 <p>ここでM(N)=O(N log(N+1))はNTTによる積の費用です。法の乗算をO(1)として数えます。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/division_of_polynomials">Library Checker: division_of_polynomials</a>。<a href="../../../verify/fps/division.test.cpp">ジャッジ形式のプログラム</a>を用意しています。</p>
-<p><a href="../../../verify/run_fps.py">検証入口</a>は14ヘッダの単独／逆順／混在includeと複数翻訳単位、11使用例、10ジャッジ形式・480ケースを確認します。1,093三値級数を9種類の出力精度で、240ランダム多項式、300漸化式、Python任意精度4,352クエリを独立の定義式・係数漸化式・Horner・特性多項式の剰余と比較します。空、精度0、先頭と末尾0、平方根なし、重複点、除数0、int/long long/uint64の極値、法2/3/17/97/998244353/1224736769を含みます。</p>
+<p><a href="../../../verify/run_fps.py">検証入口</a>はfps/以下の全36ヘッダの単独／逆順／混在includeと複数翻訳単位、32ページの使用例と出力の一致、10ジャッジ形式・480ケースを確認します。1,093三値級数を9種類の出力精度で、240ランダム多項式、300漸化式、Python任意精度4,352クエリを独立の定義式・係数漸化式・Horner・特性多項式の剰余と比較します。空、精度0、先頭と末尾0、平方根なし、重複点、除数0、int/long long/uint64の極値、法2/3/17/97/998244353/1224736769を含みます。</p>
 <p>65,536項のNewton法・Taylor Shift・高速除算、8,192点の評価／補間、4,096次の漸化式とuint64の巨大項も確認します。通常とASan/UBSan、debug/releaseで実行します。図解モデルとブラウザ操作にも独立検証を用意しています。オンラインACは未確認です。</p>
 </main>
 </div>
