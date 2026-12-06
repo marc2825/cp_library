@@ -4,7 +4,7 @@ documentation_of: //set_function/sps_power_projection.hpp
 
 # SPS Power Projection（Q-40）
 
-[カテゴリ](README.md) / [Q全31項目](../polynomial_extensions/README.md) / [実装](../../set_function/sps_power_projection.hpp) / [操作できる図解](../../visualizations/polynomial_extensions/index.html#sps_projection)
+[カテゴリ](README.md) / [Q全31項目](../polynomial_extensions/README.md) / [実装](../../set_function/sps_power_projection.hpp) / [操作できる図解](../../visualizations/set_function/index.html#sps_power_projection)
 
 ## API・使用条件
 
@@ -50,4 +50,4 @@ int main() { print(cp::sps_power_projection({1, 1, 1, 1}, {0, 2, 3, 4}, 5)); }
 
 [Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。
 
-[一次資料と設計判断](../polynomial_extensions/references.md)。図解は小規模入力用の説明モデルで、高速実装と異なる手順を使う箇所は各ステップと[対応範囲](../../visualizations/polynomial_extensions/README.md)に記載しています。
+[一次資料と設計判断](../polynomial_extensions/references.md)。図解は C++ と同じ手順・同じ例外の条件で小さい入力を追います。図で省いていることは、図解の「図で省略していること」に書いています。

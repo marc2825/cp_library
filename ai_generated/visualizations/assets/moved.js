@@ -118,12 +118,19 @@
       b_16_20: ["infer_nth", "p_recursive", "egf", "coefficient_extraction", "rational_generating_function", "polynomial_geometric_sum"],
       polynomial_extensions: ["holonomic", "reeds_sloane", "labelled", "recurrence_slice"],
     },
+    set_function: {
+      b_16_20: ["set_power_series", "sps_composition", "set_partition", "fast_subset_convolution"],
+      polynomial_extensions: ["sps_projection", "online_subset", "intersection"],
+      transform_a: ["ranked"],
+      advanced: ["subset"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
     advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap",
       mo: "mo_with_updates", connectivity: "offline_dynamic_connectivity", virtual: "virtual_tree", sack: "dsu_on_tree", lct: "link_cut_tree",
-      lichao: "li_chao_tree", monotone: "monotone_minima", minplus: "min_plus_convolution", crt: "convolution_mod"},
+      lichao: "li_chao_tree", monotone: "monotone_minima", minplus: "min_plus_convolution", crt: "convolution_mod",
+      subset: "subset_convolution"},
     // graph_extensions#boruvka の例は値の xor を重みにした完全グラフ（xor_minimum_spanning_tree）だった
     graph_extensions: {boruvka: "xor_minimum_spanning_tree"},
     // polynomial_extensions#middle は convolution/fast_middle_product.hpp（NTT の中間積）の図解
@@ -136,8 +143,11 @@
       composition: "fast_composition", fractional: "fractional_linear_transform", multivariate: "multivariate_fps", ode: "differential_equation",
       composed: "composed_polynomial",
       // ここから linear_recurrence。polynomial_extensions#labelled は linear_recurrence/combinatorial_composition.hpp の図解
-      labelled: "combinatorial_composition"},
-    transform_a: {bitwise: "bitwise_convolution"},
+      labelled: "combinatorial_composition",
+      // ここから set_function。図解の名前をヘッダの名前にそろえる
+      sps_projection: "sps_power_projection", online_subset: "online_subset_convolution", intersection: "intersection_convolution"},
+    // transform_a#intersection（線形空間の交差）は移していないので名前もそのまま
+    transform_a: {bitwise: "bitwise_convolution", ranked: "ranked_zeta_transform"},
   };
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
@@ -145,7 +155,7 @@
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
     number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
-    fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数"};
+    fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

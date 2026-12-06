@@ -1,6 +1,6 @@
 # 畳み込み・多項式・母関数 Q全31項目
 
-[一次資料](references.md) / [図解](../../visualizations/polynomial_extensions/index.html)
+[一次資料](references.md) / [図解](../../visualizations/polynomial_extensions/index.html)（31 モードとも分野ごとの新しいページへ移しました。旧ページは移した先の一覧を出します）
 
 Q-01〜Q-09、Q-20〜Q-31、Q-33〜Q-42の31項目。Q-10〜Q-19とQ-32は欠番です。実装は既存の `convolution/`、`fps/`、`linear_recurrence/`、`set_function/` に置き、通常NTT・任意mod畳み込み・FPS・Kitamasa・集合畳み込みを共有します。
 
@@ -36,9 +36,9 @@ Q-30は一次分数置換と逆変換、Q-38はラベル付きSET/SEQ/CYC、Q-42
 | Q-37 | [Reeds–Sloane](../linear_recurrence/reeds_sloane.md) | [linear_recurrence/reeds_sloane.hpp](../../linear_recurrence/reeds_sloane.hpp) | [図解](../../visualizations/linear_recurrence/index.html#reeds_sloane) |
 | Q-38 | [SET・SEQ・CYCの母関数合成](../linear_recurrence/combinatorial_composition.md) | [linear_recurrence/combinatorial_composition.hpp](../../linear_recurrence/combinatorial_composition.hpp) | [図解](../../visualizations/linear_recurrence/index.html#combinatorial_composition) |
 | Q-39 | [線形漸化式の連続大量項](../linear_recurrence/recurrence_slice.md) | [linear_recurrence/recurrence_slice.hpp](../../linear_recurrence/recurrence_slice.hpp) | [図解](../../visualizations/linear_recurrence/index.html#recurrence_slice) |
-| Q-40 | [SPS Power Projection](../set_function/sps_power_projection.md) | [set_function/sps_power_projection.hpp](../../set_function/sps_power_projection.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#sps_projection) |
-| Q-41 | [オンライン集合関数畳み込み](../set_function/online_subset_convolution.md) | [set_function/online_subset_convolution.hpp](../../set_function/online_subset_convolution.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#online_subset) |
-| Q-42 | [交差サイズ別の集合畳み込み](../set_function/intersection_convolution.md) | [set_function/intersection_convolution.hpp](../../set_function/intersection_convolution.hpp) | [図解](../../visualizations/polynomial_extensions/index.html#intersection) |
+| Q-40 | [SPS Power Projection](../set_function/sps_power_projection.md) | [set_function/sps_power_projection.hpp](../../set_function/sps_power_projection.hpp) | [図解](../../visualizations/set_function/index.html#sps_power_projection) |
+| Q-41 | [オンライン集合関数畳み込み](../set_function/online_subset_convolution.md) | [set_function/online_subset_convolution.hpp](../../set_function/online_subset_convolution.hpp) | [図解](../../visualizations/set_function/index.html#online_subset_convolution) |
+| Q-42 | [交差サイズ別の集合畳み込み](../set_function/intersection_convolution.md) | [set_function/intersection_convolution.hpp](../../set_function/intersection_convolution.hpp) | [図解](../../visualizations/set_function/index.html#intersection_convolution) |
 
 高速合成はO(n log² n)、専用中間積は長さceil_pow2(|a|)の巡回積を使用します。GF(2^64)はConway nimber＋Karatsuba、64bit NTTはGoldilocks素数専用、AVX2は実行時dispatch付きです。有限体因数分解は素朴な剰余演算を使うLas Vegas法で、最先端の因数分解計算量を主張していません。多変数FPSのパディング体積、Holonomicのblock予算、係数法と添字法の違いを各説明に明記しています。
 

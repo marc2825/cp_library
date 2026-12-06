@@ -8,10 +8,11 @@ function scenario(mode,type){const c=defaults(mode);if(type==='zero'){c.mask='0'
 function parse(raw){
  const mode=MODES.includes(raw.mode)?raw.mode:'submask',enumeration=mode==='submask'||mode==='supermask';
  function integer(s,name,low,high){if(!/^-?\d+$/.test(String(s)))throw Error(`${name}は整数で指定します。`);const n=BigInt(s);if(n<low||n>high)throw Error(`${name}が範囲外です。`);return n;}
+ if(mode==='supermask'&&/^-?\d+$/.test(String(raw.bits))&&(BigInt(raw.bits)<0n||BigInt(raw.bits)>64n))throw Error('ビット数が 0〜64 の範囲外です（C++ は invalid_argument を投げます）。');
  const bits=Number(integer(raw.bits,'ビット数',0n,64n)),operation=['sum','min','max','or'].includes(raw.operation)?raw.operation:'sum';
  let mask=0n,values=[],p=0n;
  if(enumeration){
-  if(!/^(?:\d+|0[bB][01]+)$/.test(String(raw.mask)))throw Error('maskは非負の整数または0b形式で指定します。');mask=BigInt(raw.mask);if(mask>=(1n<<64n))throw Error('maskがuint64の範囲外です。');if(mask>=(1n<<BigInt(bits)))throw Error('maskが指定したビット数に収まりません。');const free=mode==='submask'?popcount(mask):bits-popcount(mask);if(free>8)throw Error('図の列挙は自由なビット8個までです。');
+  if(!/^(?:\d+|0[bB][01]+)$/.test(String(raw.mask)))throw Error('maskは非負の整数または0b形式で指定します。');mask=BigInt(raw.mask);if(mask>=(1n<<64n))throw Error('maskがuint64の範囲外です。');if(mask>=(1n<<BigInt(bits)))throw Error(mode==='supermask'?'maskが指定したビット数に収まりません（C++ は invalid_argument を投げます）。':'maskが指定したビット数に収まりません（図の全体集合の幅です。C++ の for_each_submask にビット数の引数はありません）。');const free=mode==='submask'?popcount(mask):bits-popcount(mask);if(free>8)throw Error('図の列挙は自由なビット8個までです。');
  }else{
   if(bits>4)throw Error('図の集合変換は4ビットまでです。');const s=String(raw.values||'').trim();values=s?s.split(/[\s,]+/).map(x=>integer(x,'係数',-(1n<<63n),(1n<<63n)-1n)):[];if(values.length!==2**bits)throw Error(`係数列は2^${bits}=${2**bits}項が必要です。`);
   if(raw.modulus!=='integer'&&!(mode==='sos'&&operation!=='sum')){if(!['1','12','998244353'].includes(String(raw.modulus)))throw Error('法を選んでください。');p=BigInt(raw.modulus);values=values.map(x=>norm(x,p));}
@@ -39,7 +40,7 @@ function run(raw){
  const order=Array.from({length:bits},(_,i)=>i);if(inverse)order.reverse();
  function merge(a,b){
   if(sos&&operation!=='sum')return operation==='min'?(a<b?a:b):operation==='max'?(a>b?a:b):a|b;
-  const x=norm(inverse?a-b:a+b,p);if(!p&&(x<-(1n<<63n)||x>=(1n<<63n)))throw Error('途中の加減算がlong longの範囲を超えます。');return x;
+  const x=norm(inverse?a-b:a+b,p);if(!p&&(x<-(1n<<63n)||x>=(1n<<63n)))throw Error('途中の加減算がlong longの範囲を超えます（C++ は overflow_error を投げます）。');return x;
  }
  for(const bit of order){
   const flag=1<<bit,updated=[];columns.push({label:`bit ${bit}`,values:[...f]});

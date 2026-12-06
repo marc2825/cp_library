@@ -4,6 +4,8 @@
 
 > 畳み込みの 3 件（[karatsuba](../convolution/index.html#karatsuba)・[fwht](../convolution/index.html#fwht)・[bitwise → bitwise_convolution](../convolution/index.html#bitwise_convolution)）は、新しい UI の[畳み込みの図解](../convolution/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 集合関数の 1 件（[ranked → ranked_zeta_transform](../set_function/index.html#ranked_zeta_transform)）は、新しい UI の[集合関数の図解](../set_function/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 8モードでJSON入力を変え、最初・前・次・最後・再生を操作できます。SVGの係数表・行列で読み取りと更新先を強調し、各段の説明と履歴表を表示します。外部通信・追加パッケージは不要です。
 
 | モード | 追跡する内部状態 |
@@ -24,7 +26,7 @@
 - 集合変換は整数modulus=0または0〜101の法。AND/ORとRanked Zetaは合成数法も可、XORの逆は2の逆元が必要です。整数逆FWHTは割り切れを検査します。C++の整数型の超過例外は再現しません。
 - 行列は2〜101の素数法だけを扱います。実数epsilon・複素数・独自体型はC++ APIの説明とテストを参照してください。
 - GF(2)はbitsetの列を0/1表として見せるモデルで、機械wordへのpackingは表示しません。XOR空間の整数追跡版はC++の専用検証で確認します。
-- Ranked Zetaの逆APIはC++使用例で説明し、図解はrank層の順変換を追います。Subset Convolution全体の図解は[既存の図解](../advanced/index.html#subset)へ。
+- Ranked Zetaの逆APIはC++使用例で説明し、図解はrank層の順変換を追います。Subset Convolution全体の図解は[集合関数の図解](../set_function/index.html#subset_convolution)へ。
 
 ## 検証
 

@@ -38,16 +38,17 @@ python3 verify/run_set_function.py --sanitize
 python3 verify/run_dp_optimization.py
 python3 verify/run_dp_optimization.py --sanitize
 node verify/visualizations/set_function_model_test.js
+node verify/visualizations/set_function_variants_model_test.js
 node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chromium
 ```
 
 `--compiler clang++`で変更できます。9ヘッダ、7使用例、4ジャッジ形式・256ケース、Python任意精度2,428クエリ。2,047基準mask・177,146組、6,654三値表・180ランダム表、全int8加減算、mod12・複素数・単位元不要の型、2^20項の全出力と演算回数を検証します。旧DPカテゴリも通常・サニタイザのdebug/releaseで回帰確認します。オンラインACは未確認です。
 
-図解は7モード。ビット列、列挙の次のmask、各ビット段階の配列、読み取り元と更新先、注目する集合への途中の寄与を表示します。変換4ビット、列挙64ビット・自由ビット8個まで。2,853入力・50,838スナップショットを、処理済みビットを制限した集合の定義から独立に照合します。
+[図解](../../visualizations/set_function/index.html)は、下の拡張 9 件も含めて 16 モードです。ビット列、列挙の次のmask、各ビット段階の配列、読み取り元と更新先、注目する集合への途中の寄与を表示します。表は4ビット、列挙は64ビット・自由ビット8個まで。基本 7 件は2,853入力・50,838スナップショットを、処理済みビットを制限した集合の定義から独立に照合します。拡張 9 件は C++ の出力と 2 万件の乱択入力で比べ、値と例外の種類が一致することを確かめています。
 
 ## 高度なアルゴリズムの追加
 
-- [Subset Convolution](subset_convolution.md) / [操作できる図解](../../visualizations/advanced/index.html#subset)
+- [Subset Convolution](subset_convolution.md) / [操作できる図解](../../visualizations/set_function/index.html#subset_convolution)
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
@@ -55,16 +56,16 @@ node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chro
 
 - [FWHT / Walsh–Hadamard変換](fwht.md) / [操作できる図解](../../visualizations/convolution/index.html#fwht)
 - [AND / OR / XOR Convolution](bitwise_convolution.md) / [操作できる図解](../../visualizations/convolution/index.html#bitwise_convolution)
-- [Ranked Zeta Transform](ranked_zeta_transform.md) / [操作できる図解](../../visualizations/transform_a/index.html#ranked)
+- [Ranked Zeta Transform](ranked_zeta_transform.md) / [操作できる図解](../../visualizations/set_function/index.html#ranked_zeta_transform)
 
 [追加分のAPI条件・使用例・検証範囲](../transform_a/README.md)。`python3 verify/run_transform_a.py` / `--sanitize` / `make verify-transform-a`。
 
 ## 3.16〜3.20 B項目
 
-- [SPSのexp / log / inv](set_power_series.md) / [操作できる図解](../../visualizations/b_16_20/index.html#set_power_series)
-- [SPSの合成](sps_composition.md) / [操作できる図解](../../visualizations/b_16_20/index.html#sps_composition)
-- [集合分割DP](set_partition.md) / [操作できる図解](../../visualizations/b_16_20/index.html#set_partition)
-- [高速な部分集合畳み込み](fast_subset_convolution.md) / [操作できる図解](../../visualizations/b_16_20/index.html#fast_subset_convolution)
+- [SPSのexp / log / inv](set_power_series.md) / [操作できる図解](../../visualizations/set_function/index.html#set_power_series)
+- [SPSの合成](sps_composition.md) / [操作できる図解](../../visualizations/set_function/index.html#sps_composition)
+- [集合分割DP](set_partition.md) / [操作できる図解](../../visualizations/set_function/index.html#set_partition)
+- [高速な部分集合畳み込み](fast_subset_convolution.md) / [操作できる図解](../../visualizations/set_function/index.html#fast_subset_convolution)
 
 [全31項目のAPI・条件・比較検証](../b_16_20/README.md)。`python3 verify/run_b_16_20.py` / `--sanitize` / `make verify-b-16-20`。
 
@@ -72,6 +73,6 @@ node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chro
 
 [Q全31項目と検証](../polynomial_extensions/README.md)。既存APIを保持し、以下を追加しました。
 
-- Q-40 [SPS Power Projection](sps_power_projection.md) / [図解](../../visualizations/polynomial_extensions/index.html#sps_projection)
-- Q-41 [オンライン集合関数畳み込み](online_subset_convolution.md) / [図解](../../visualizations/polynomial_extensions/index.html#online_subset)
-- Q-42 [交差サイズ別の集合畳み込み](intersection_convolution.md) / [図解](../../visualizations/polynomial_extensions/index.html#intersection)
+- Q-40 [SPS Power Projection](sps_power_projection.md) / [図解](../../visualizations/set_function/index.html#sps_power_projection)
+- Q-41 [オンライン集合関数畳み込み](online_subset_convolution.md) / [図解](../../visualizations/set_function/index.html#online_subset_convolution)
+- Q-42 [交差サイズ別の集合畳み込み](intersection_convolution.md) / [図解](../../visualizations/set_function/index.html#intersection_convolution)

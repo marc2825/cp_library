@@ -624,27 +624,6 @@
    "summary": "成分の EGF から、集まり exp(f)・列 1/(1 − f)・巡回列 −log(1 − f) を作ります。"
   },
   {
-   "page": "polynomial_extensions",
-   "mode": "sps_projection",
-   "code": "Q-40",
-   "title": "SPS Power Projection",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "online_subset",
-   "code": "Q-41",
-   "title": "オンライン集合関数畳み込み",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
-   "page": "polynomial_extensions",
-   "mode": "intersection",
-   "code": "Q-42",
-   "title": "交差サイズ別の集合畳み込み",
-   "summary": "係数表と途中計算を入力から追います。"
-  },
-  {
    "page": "union_find",
    "mode": "ordinary",
    "title": "Union-Find と連結成分",
@@ -1217,30 +1196,6 @@
   },
   {
    "page": "b_16_20",
-   "mode": "set_power_series",
-   "title": "SPSのexp / log / inv",
-   "summary": "互いに交わらない部分集合の畳み込みを積とする集合冪級数を扱います。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "sps_composition",
-   "title": "SPSの合成",
-   "summary": "有限の1変数多項式を集合冪級数へ代入します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "set_partition",
-   "title": "集合分割DP",
-   "summary": "各非空ブロックの重みの積を、全てのラベルなし集合分割にわたって足します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "fast_subset_convolution",
-   "title": "高速な部分集合畳み込み",
-   "summary": "既存のranked-zetaによる高速な部分集合畳み込みを共有し、intの素数mod配列向けの入口を加えます。"
-  },
-  {
-   "page": "b_16_20",
    "mode": "sparse_matrix",
    "title": "Sparse Matrix",
    "summary": "CSR形式で行列を保存し、行列・ベクトル積だけで計算するアルゴリズムへ接続します。"
@@ -1379,12 +1334,6 @@
   },
   {
    "page": "transform_a",
-   "mode": "ranked",
-   "title": "Ranked Zeta Transform",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "transform_a",
    "mode": "inverse",
    "title": "逆行列",
    "summary": "係数列・変換・行操作の内部状態を入力から追います。"
@@ -1448,12 +1397,6 @@
    "mode": "permutation_rank",
    "title": "順列のランク・アンランク",
    "summary": "0..n-1の順列を辞書順の0始まり順位と相互変換。"
-  },
-  {
-   "page": "advanced",
-   "mode": "subset",
-   "title": "Subset Convolution",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
    "page": "advanced",
@@ -4745,44 +4688,130 @@
   {
    "page": "set_function",
    "mode": "submask",
-   "title": "Submask列挙",
-   "summary": "1を引いてANDを取り、空集合まで降順にたどります。"
+   "title": "Submask の列挙 for_each_submask",
+   "summary": "(s − 1) & mask で、mask の部分集合を大きい順に空集合までたどります。",
+   "source": "set_function/submask_enumeration.hpp",
+   "doc": "docs/set_function/submask_enumeration.md"
   },
   {
    "page": "set_function",
    "mode": "supermask",
-   "title": "Supermask列挙",
-   "summary": "1を足してORを取り、全体集合まで昇順にたどります。"
+   "title": "Supermask の列挙 for_each_supermask",
+   "summary": "(s + 1) | mask で、全体集合の中の上位集合を小さい順にたどります。",
+   "source": "set_function/supermask_enumeration.hpp",
+   "doc": "docs/set_function/supermask_enumeration.md"
   },
   {
    "page": "set_function",
    "mode": "sos",
-   "title": "SOS DP",
-   "summary": "和・min・max・ORで、全部分集合の値をまとめます。"
+   "title": "SOS DP sos_dp",
+   "summary": "部分集合すべての値を、和・min・max・OR などの可換で結合的な演算でまとめます。",
+   "source": "set_function/sos_dp.hpp",
+   "doc": "docs/set_function/sos_dp.md"
   },
   {
    "page": "set_function",
    "mode": "subset-zeta",
-   "title": "部分集合ゼータ変換",
-   "summary": "ビットを含まない集合から、含む集合へ値を渡します。"
+   "title": "部分集合ゼータ変換 subset_zeta_transform",
+   "summary": "ビットを含まない集合から含む集合へ値を足し、F[S] = Σ_{T ⊆ S} f[T] を作ります。",
+   "source": "set_function/subset_zeta_transform.hpp",
+   "doc": "docs/set_function/subset_zeta_transform.md"
   },
   {
    "page": "set_function",
    "mode": "subset-mobius",
-   "title": "部分集合メビウス変換",
-   "summary": "ビットの段階を逆順にして、重複した寄与を引きます。"
+   "title": "部分集合メビウス変換 subset_mobius_transform",
+   "summary": "ビットの段階を逆順にして、ゼータ変換で足した分を交互和で引きます。",
+   "source": "set_function/subset_mobius_transform.hpp",
+   "doc": "docs/set_function/subset_mobius_transform.md"
   },
   {
    "page": "set_function",
    "mode": "superset-zeta",
-   "title": "上位集合ゼータ変換",
-   "summary": "ビットを含む集合から、含まない集合へ値を渡します。"
+   "title": "上位集合ゼータ変換 superset_zeta_transform",
+   "summary": "ビットを含む集合から含まない集合へ値を足し、F[S] = Σ_{T ⊇ S} f[T] を作ります。",
+   "source": "set_function/superset_zeta_transform.hpp",
+   "doc": "docs/set_function/superset_zeta_transform.md"
   },
   {
    "page": "set_function",
    "mode": "superset-mobius",
-   "title": "上位集合メビウス変換",
-   "summary": "上位集合の交互和と、元の値への復元を追います。"
+   "title": "上位集合メビウス変換 superset_mobius_transform",
+   "summary": "上位集合の交互和で、上位集合ゼータ変換の前の値に戻します。",
+   "source": "set_function/superset_mobius_transform.hpp",
+   "doc": "docs/set_function/superset_mobius_transform.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "ranked_zeta_transform",
+   "title": "Ranked Zeta Transform ranked_zeta_transform / ranked_mobius_transform",
+   "summary": "f[S] を集合の大きさごとの行に置き、行ごとにゼータ変換します。部分集合畳み込みの部品です。",
+   "source": "set_function/ranked_zeta_transform.hpp",
+   "doc": "docs/set_function/ranked_zeta_transform.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "subset_convolution",
+   "title": "部分集合畳み込み subset_convolution",
+   "summary": "大きさごとのゼータ変換の積をメビウス変換し、交わらない 2 つに分ける組の和を求めます。",
+   "source": "set_function/subset_convolution.hpp",
+   "doc": "docs/set_function/subset_convolution.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "fast_subset_convolution",
+   "title": "部分集合畳み込み（素数 mod）subset_convolution_mod",
+   "summary": "int の列を素数の法の値に直して部分集合畳み込みをする入口です。",
+   "source": "set_function/fast_subset_convolution.hpp",
+   "doc": "docs/set_function/fast_subset_convolution.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "intersection_convolution",
+   "title": "交差の大きさ別の畳み込み intersection_size_convolution",
+   "summary": "和集合が S で、共通部分の大きさが k の組の積の和を、k ごとに求めます。",
+   "source": "set_function/intersection_convolution.hpp",
+   "doc": "docs/set_function/intersection_convolution.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "online_subset_convolution",
+   "title": "オンライン部分集合畳み込み OnlineSubsetConvolution",
+   "summary": "値を mask の順に 1 つずつ受け取り、その mask の部分集合畳み込みをすぐ返します。",
+   "source": "set_function/online_subset_convolution.hpp",
+   "doc": "docs/set_function/online_subset_convolution.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "set_power_series",
+   "title": "集合冪級数の inv・exp・log sps_inv / sps_exp / sps_log",
+   "summary": "要素を 1 つずつ足し、下半分の結果から上半分を部分集合畳み込みで作ります。",
+   "source": "set_function/set_power_series.hpp",
+   "doc": "docs/set_function/set_power_series.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "sps_composition",
+   "title": "SPS の合成 sps_compose",
+   "summary": "1 変数多項式に集合冪級数を代入します。定数項を分けてから Horner 法で組み立てます。",
+   "source": "set_function/sps_composition.hpp",
+   "doc": "docs/set_function/sps_composition.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "set_partition",
+   "title": "集合分割 set_partition_by_blocks / set_partition_sum",
+   "summary": "最小の要素を含むブロックを選ぶ DP で、ブロック数ごとの分割の重みの和を求めます。",
+   "source": "set_function/set_partition.hpp",
+   "doc": "docs/set_function/set_partition.md"
+  },
+  {
+   "page": "set_function",
+   "mode": "sps_power_projection",
+   "title": "SPS Power Projection sps_power_projection",
+   "summary": "f の冪 f^k を重みで足し合わせた値を、定数項を分けた二項展開で求めます。",
+   "source": "set_function/sps_power_projection.hpp",
+   "doc": "docs/set_function/sps_power_projection.md"
   },
   {
    "page": "linear_algebra",

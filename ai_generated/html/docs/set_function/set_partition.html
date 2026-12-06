@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../set_function/set_partition.hpp"><code>set_function/set_partition.hpp</code></a></p><h1 id="集合分割dp">集合分割DP</h1>
 <p>各非空ブロックの重みの積を、全てのラベルなし集合分割にわたって足します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#set_partition">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/set_function/index.html#set_partition">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>set_partition_sum&lt;Mod&gt;(weights)</code>→各集合の総和。<code>set_partition_by_blocks&lt;Mod&gt;(weights)</code>→[ブロック数][集合]。weights[0]は無視。</p>
 <p>空集合には0ブロックの分割が1つ。個数別では最小要素を含むブロックを選ぶことで順序の重複を除きます。個数別の版は小さいn向けで、SPS合成と同じ高速性は主張しません。</p>

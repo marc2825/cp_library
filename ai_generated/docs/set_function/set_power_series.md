@@ -7,7 +7,7 @@ documentation_of: //set_function/set_power_series.hpp
 
 互いに交わらない部分集合の畳み込みを積とする集合冪級数を扱います。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#set_power_series) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/set_function/index.html#set_power_series) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 
