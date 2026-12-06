@@ -18,6 +18,13 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+55
+55
+```
+
 [動く使用例](../../examples/linear_recurrence/bostan_mori.cpp)。ライブラリのルートをincludeパスに指定します。
 
 ## API・使用条件

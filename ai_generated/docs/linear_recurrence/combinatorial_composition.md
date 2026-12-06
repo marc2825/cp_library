@@ -1,4 +1,5 @@
 ---
+title: SET・SEQ・CYCの母関数合成（Q-38）
 documentation_of: //linear_recurrence/combinatorial_composition.hpp
 ---
 
@@ -8,19 +9,17 @@ documentation_of: //linear_recurrence/combinatorial_composition.hpp
 
 ## API・使用条件
 
-`labelled_generating_function_compose<Mod,Root>(f,n,LabelledConstruction::{set,sequence,cycle})`。
+`labelled_generating_function_compose<Mod,Root>(f,n,LabelledConstruction::{set,sequence,cycle})` → 長さ n の FPS（x^k の係数。大きさ k の構造の数は k! を掛けた値です）。
 
-今回の具体化はラベル付き組合せクラス。fは既にk!で割ったEGF係数、f(0)=0。非ラベルSETのEuler積とは別。
+f はラベルつきの成分の EGF を x^k の係数（数/k!）で持ったもので、f[0] = 0（空の成分がない）が必要です。f[0] ≢ 0 なら `domain_error`（ほかの検査より先、n = 0 でも）。n > fps_max_size なら `length_error` です（先頭 n 項を取り出す前に確かめます）。n = 0 なら空。set・sequence・cycle 以外の値は、n ≥ 1 のとき `invalid_argument`。ラベルなしの SET（Euler 変換）とは別物です。
 
-C++17、namespace `cp`。係数列は昇冪です。多項式を正規化するAPIでは末尾0を除き、ゼロ多項式を空配列で返します。FPS・畳み込み・変換の出力長は各APIの精度や入力長に従います。通常のmod係数は負数を正規化して返します。個別ヘッダと所属カテゴリの `all.hpp` から利用できます。NTTを共有するAPIの既定は `Mod=998244353, Root=3`、元のNTTの素数・原始根・容量条件を引き継ぎます。64bit/GF/複素数の係数型と規約は上記の専用APIに従います。
-
-入力形状の不一致は `invalid_argument`、代数的な前提違反は `domain_error`、長さ・明示的予算超過は `length_error` です。NTT容量検査が先に行われる場合は代数的前提の検査より先に `length_error` となります。メモリ割当失敗は標準例外に従います。
+C++17、namespace `cp`。既定は `Mod=998244353, Root=3`（NTT の素数と原始根）。結果はちょうど n 項です。
 
 ## 原理・計算量
 
-SET=exp(f)、SEQ=1/(1−f)、CYC=−log(1−f)。
+SET = exp(f)、SEQ = 1/(1 − f)、CYC = −log(1 − f) を、3.17 の fps_exp・fps_inv・fps_log で計算します。
 
-既存FPSのexp/inv/logを共有しO(M(n))時間・O(n)領域。 ここで `M(n)` はNTT多項式積の時間です。実用上の上限は計算量・パディング・領域から判断してください。
+O(M(n)) 時間・O(n) 領域。ここで M(n) は長さ n の NTT 多項式積の時間です。
 
 ## 使用例
 
@@ -48,6 +47,6 @@ int main() { print(cp::labelled_generating_function_compose({0, 1}, 5, cp::Label
 
 集合・順序列・巡回列からなるラベル付き構造の計数。
 
-[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。
+[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。`python3 verify/run_linear_recurrence.py`でも、[素朴な別実装との乱択比較](../../verify/linear_recurrence/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。
 
 [一次資料と設計判断](../polynomial_extensions/references.md)。[図解](../../visualizations/linear_recurrence/index.html#combinatorial_composition)は C++ と同じ値・同じ例外の条件で動きます。図で省略していることは、図解の「図で省略していること」に書いています。

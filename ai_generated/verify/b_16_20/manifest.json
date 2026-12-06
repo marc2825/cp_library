@@ -217,9 +217,9 @@
       "mode": "infer_nth",
       "title": "線形漸化式の推定と第N項",
       "summary": "既存のBMによる推定とKitamasaによる延長の公開APIを共有します。",
-      "api": "`linear_recurrence_from_prefix<Mod>(samples,uint64 n)`。Modは素数。係数順は直前の項から。",
+      "api": "`linear_recurrence_from_prefix<Mod>(samples,uint64 n)` → 観測を延長したa[n]。Modは2〜2×10^9の素数。係数c[0]が直前の項に掛かります。",
       "cost": "観測S個でO(S²+S log Mod)、推定次数dで延長O(d² log(n+1))時間、O(S+d)領域。",
-      "notes": "[既存BMの詳細](berlekamp_massey.md)。観測範囲内は入力値を返し、空・全零は零列として延長。真の列が次数d以下の線形漸化式を持つ前提なら2d観測で復元可能。有限prefixだけで未知の将来は保証しません。",
+      "notes": "[Berlekamp–Massey](berlekamp_massey.md)で最短の式を求め、[Kitamasa](kitamasa.md)で延長します。n<samples.size()なら観測そのもの（法で正規化）を返し、空・全0の観測は零列として延長。真の列が次数d以下の線形漸化式を持つなら2d項の観測で復元できます。有限の観測だけでは未知の将来は保証しません。例外は投げません。",
       "problem": "[Find Linear Recurrence](https://judge.yosupo.jp/problem/find_linear_recurrence)、[K-th Term of Linear Recurrence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence)。",
       "output": "6765\n",
       "test": "既存漸化式の逐次生成、BMとKitamasaの既存比較を共有。"
@@ -231,9 +231,9 @@
       "mode": "p_recursive",
       "title": "P-recursive数列",
       "summary": "多項式係数を持つ既知の線形漸化式からprefixを逐次生成します。",
-      "api": "`p_recursive_prefix<Mod>(initial,p,count)`。`Σ_(j=0..r) p[j](t)*a[t+j]=0`。p[j]は昇冪係数、r≥1、initialはr項。",
+      "api": "`p_recursive_prefix<Mod>(initial,p,count)` → 先頭count項。式は`Σ_(j=0..r) p[j](t)*a[t+j]=0`、p[j]は昇冪の係数、r=p.size()−1≥1、initialはr項。",
       "cost": "生成N項、各pの長さの和DとしてO(N(D+r+log Mod))時間、出力を含むO(N)追加領域。",
-      "notes": "各ステップで`p[r](t)`が非零で必要。零になればdomain_error（非一意や矛盾を自動で判定しません）。countが初期項数未満なら切り詰め。未知漸化式の推定や巨大N項の高速計算は扱いません。",
+      "notes": "p.size()<2かinitial.size()≠p.size()−1なら`invalid_argument`。各ステップで`p[r](t)`≡0になれば`domain_error`（非一意や矛盾は判定しません）。countがr未満ならinitialの先頭count項。大きな添字は[holonomic_nth](holonomic.md)、式の推定は[infer_holonomic](holonomic.md)。",
       "problem": "階乗、Catalan数、超幾何型の係数漸化式。",
       "output": "120\n",
       "test": "階乗と直接逐次計算、小さい法で先頭係数が消える条件を検証。"
@@ -247,7 +247,7 @@
       "summary": "EGFの配列をラベル付き個数a_nとして受け取り、階乗で通常係数へ変換して演算します。",
       "api": "`egf_to_ordinary<Mod>(a)`、`egf_from_ordinary<Mod>(a)`、`egf_multiply<Mod,Root>(a,b,n)`、`egf_inv/log/exp(a,n)`。配列aはΣa[k]x^k/k!。",
       "cost": "変換O(n+log Mod)、積・inv/log/expはO(M(n)+n+log Mod)時間、O(n)領域。",
-      "notes": "使用する精度n≤Modかつn≤fps_max_size。積c_n=Σ binom(n,k)a_k b_(n-k)。inv/log/expの定数項条件はFPS版と共通。n=0は空。加減算は通常の係数ごとの加減算です。",
+      "notes": "egf_multiply・inv・log・expはn>fps_max_sizeなら`length_error`（n≤fps_max_size<Modなのでk!はいつも逆元を持ちます）。積c[m]=Σ binom(m,k)a[k]b[m−k]。n≥1のとき、invはa[0]≡0、logはa[0]≢1、expはa[0]≢0で`domain_error`。n=0は空。egf_to_ordinary・egf_from_ordinaryは長さがModを超えると`domain_error`。和・差は係数ごとの和・差です。",
       "problem": "ラベル付き集合の積・集合構成、[Exp of FPS](https://judge.yosupo.jp/problem/exp_of_formal_power_series)の階乗スケール変換。",
       "output": "16\n",
       "test": "Pascalの二項係数による直接積、階乗変換とexp/logの往復を比較。"
@@ -261,7 +261,7 @@
       "summary": "有理式のprefixと、有限多項式の積の指定次数を抽出します。",
       "api": "`generating_function_coefficients<Mod,Root>(P,Q,n)`→P/Qの低次n項。`product_coefficient<Mod,Root>(factors,degree)`→積の指定係数。",
       "cost": "有理prefixはO(M(n))、積は因子数kとして保守的にO(k M(degree+1))時間。領域は入力を除きO(k(degree+1))の保守的上界。",
-      "notes": "Q[0]≠0、n≤L、degree<L。prefixのn=0は分母条件を検査せず空。積の空因子列は1、空多項式を含む積は0。各段で不要な高次を切り、積木状に乗算。遠い有理係数には既存Bostan–Moriを使います。",
+      "notes": "generating_function_coefficientsはn>fps_max_sizeなら`length_error`、n=0なら空（Qは確かめません）、Qが空かQ[0]≡0なら`domain_error`。product_coefficientはdegree≥fps_max_sizeなら`length_error`。空の因子列は1、空多項式を含む積は0。各段でdegree+1項より上を切りながら2つずつ掛けます。遠い係数は[bostan_mori](bostan_mori.md)を使います。",
       "problem": "多項式の積による数え上げ、有理母関数の初期項生成。",
       "output": "3\n",
       "test": "直接積、逆数の係数漸化式と比較。"
@@ -275,7 +275,7 @@
       "summary": "x=0で正則な有理式を約分し、足し算・掛け算・prefix・遠い係数抽出を提供します。",
       "api": "`RationalGeneratingFunction<Mod,Root>(P={},Q={1})`、`numerator()`、`denominator()`、`prefix(n)`、`coefficient(uint64 index)`、`operator+/*`。",
       "cost": "構築はEuclid法で最悪O(D M(D))、prefixはO(M(n))、遠い係数はO(M(D) log(index+1))。加算・乗算は積と再約分の費用。保存O(D)。",
-      "notes": "入力分母の定数項は非零が必要。零式は0/1、共通因子で約分して分母定数を1にします。演算の全中間多項式の長さが既存FPS容量内で必要。極を持つLaurent級数は対象外。",
+      "notes": "Q（末尾0を除く）が空かQ[0]≡0なら`domain_error`。P・Qのgcdで約分し、分母の定数項を1にそろえます（零式は0/1）。約分のgcdは、末尾0を除いたP・Qの長さがどちらもfps_max_size以下でないと`length_error`。+・*は約分前の分子・分母を作ってから約分するので、それらの長さにも同じ条件がかかります。prefix(n)はn>fps_max_sizeで`length_error`。x=0に極がある式（Laurent級数）は扱いません。",
       "problem": "[K-th Term of Linearly Recurrent Sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence)。",
       "output": "13\n",
       "test": "直接prefix漸化式、和・積、全初期係数とBostan–Moriを比較。"
@@ -287,9 +287,9 @@
       "mode": "polynomial_geometric_sum",
       "title": "等比数列の多項式重み付き和",
       "summary": "Σ_(k=0..count-1) polynomial(k)*ratio^kを巨大なcountでも計算します。",
-      "api": "`polynomial_geometric_sum<Mod,Root>(polynomial,ratio,uint64 count)`→int。有限多項式は昇冪順。",
+      "api": "`polynomial_geometric_sum<Mod,Root>(polynomial,ratio,uint64 count)` → Σ_(k=0..count−1) P(k)·ratio^k。Pは昇冪の係数。",
       "cost": "次数dとしてO(d²+M(d+1)log(count+1))時間、O(d+1)領域。",
-      "notes": "重み列は(1-rx)^(d+1)で消去でき、さらに(1-x)で割るとprefix和になります。n=0、空・零多項式は0。r=0/1も可、countはuint64最大値まで。d+3≤Lが安全な容量条件。階乗除算を使わず小標数でも恒等式が成り立ちます。",
+      "notes": "count=0か、Pが空・零多項式なら0（容量は確かめません）。Pの次数d（末尾0を除く）についてd+3>fps_max_sizeなら`length_error`（法17ではd≤5、法97ではd≤13まで）。0^0=1なのでratio=0ならP(0)。countはuint64の最大値まで。重み列は(1−rx)^(d+1)を掛けると多項式になり、さらに(1−x)で割ると和の列になります。",
       "problem": "幾何級数・べき和・重み付き線形漸化式のprefix。",
       "output": "34\n",
       "test": "直接有限和、ratio=0/1、uint64最大値、小さい法を比較。"

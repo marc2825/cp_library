@@ -1,16 +1,68 @@
 #!/usr/bin/env python3
-"""3.18 matrix recurrences, Kitamasa, Berlekamp-Massey and shared Bostan-Mori."""
+"""3.18 linear recurrences and generating functions: the 4 core APIs and the 10 extension headers."""
 import argparse
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = 998244353
-EXAMPLES = {'matrix_recurrence': '55\n5 1\n', 'kitamasa': '55\n0 4 \n', 'berlekamp_massey': '1 1 \n55\n', 'bostan_mori': '55\n55\n'}
+# Standard headers a linear_recurrence header must include itself when it names these (no reliance on transitive includes).
+STANDARD = {
+    'algorithm': r'std::(min|max|copy_n|copy|fill|all_of|any_of|reverse|sort)\b',
+    'cstddef': r'std::(size_t|ptrdiff_t)\b',
+    'cstdint': r'std::u?int(8|16|32|64)_t\b',
+    'limits': r'std::numeric_limits\b',
+    'optional': r'std::(optional|nullopt)\b',
+    'stdexcept': r'std::(invalid_argument|domain_error|length_error|logic_error|out_of_range)\b',
+    'utility': r'std::(move|pair|swap)\b',
+    'vector': r'std::vector\b',
+}
+
+
+def check_includes(headers):
+    """Each header includes the standard headers for the std:: names it uses."""
+    for header in headers:
+        text = (ROOT/header).read_text(encoding='utf-8')
+        code = re.sub(r'//[^\n]*', '', text)
+        for name, pattern in STANDARD.items():
+            if re.search(pattern, code):
+                assert f'#include <{name}>' in text, f'{header}: uses {pattern} without #include <{name}>'
+
+
+def documented_examples():
+    """Each doc's single cpp block must be its example; return (example, the output shown in the doc)."""
+    pairs = []
+    for doc in sorted((ROOT/'docs/linear_recurrence').glob('*.md')):
+        if doc.stem in ('README', 'references'):
+            continue
+        text = doc.read_text(encoding='utf-8')
+        blocks = re.findall(r'```cpp\n(.*?)```', text, re.S)
+        example = next(p for p in (ROOT/f'examples/linear_recurrence/{doc.stem}{s}.cpp' for s in ('', '_b')) if p.exists())
+        assert len(blocks) == 1 and blocks[0] == example.read_text(encoding='utf-8'), f'{doc.stem}: doc block differs from {example.name}'
+        outputs = re.findall(r'^出力:\n\n```text\n(.*?)```', text, re.S | re.M)
+        assert len(outputs) == 1, f'{doc.stem}: the doc must show the example output once'
+        pairs.append((example, outputs[0]))
+    return pairs
+
+
+def check_links():
+    """Local links in the linear_recurrence docs (outside code) must point at existing files."""
+    count = 0
+    for doc in sorted((ROOT/'docs/linear_recurrence').glob('*.md')):
+        prose = re.sub(r'`[^`\n]*`', '', re.sub(r'```.*?```', '', doc.read_text(encoding='utf-8'), flags=re.S))
+        for target in re.findall(r'\]\(([^)\s]+)\)', prose):
+            target = target.split('#')[0]
+            if not target or re.match(r'[a-z]+:', target):
+                continue
+            assert (doc.parent/unquote(target)).exists(), (doc.name, target)
+            count += 1
+    return count
 
 
 def run(command, **kwargs):
@@ -181,7 +233,8 @@ def main():
     for declaration in ['cp::berlekamp_massey<12>({});', 'cp::berlekamp_massey<1>({});', 'cp::kitamasa<0>({1},{1},0);', 'cp::matrix_power_mod<2000000001>({{1}},0);']:
         result = subprocess.run(compiler+flags+['-fsyntax-only', '-x', 'c++', '-'], input='#include "linear_recurrence/all.hpp"\nint main(){'+declaration+'}\n', text=True, capture_output=True)
         assert result.returncode and 'static assertion failed' in result.stderr
-    print(f'{len(headers)} standalone headers (debug/release); 4 invalid modulus configurations rejected', flush=True)
+    check_includes(headers)
+    print(f'{len(headers)} standalone headers (debug/release) with their own standard includes; 4 invalid modulus configurations rejected', flush=True)
     with tempfile.TemporaryDirectory(prefix='cp-linear-recurrence-') as directory:
         temp = Path(directory)
         def compile(source, suffix='', extra=()):
@@ -193,16 +246,22 @@ def main():
         (temp/'second.cpp').write_text(includes+'int first();int main(){return first()+cp::kitamasa({1},{1},1)-1;}\n')
         run(compiler+flags+runtime+[str(temp/'first.cpp'), str(temp/'second.cpp'), '-o', str(temp/'multi')])
         run([str(temp/'multi')])
-        for name, want in EXAMPLES.items():
-            actual = run([str(compile(ROOT/f'examples/linear_recurrence/{name}.cpp'))])
-            assert actual == want, (name, actual, want)
+        print('mixed/reverse includes and multiple translation units passed', flush=True)
+        print(f'{check_links()} local document links passed', flush=True)
+        examples = documented_examples()
+        for example, want in examples:
+            # Examples may end lines with a space; the docs show them without it.
+            actual = run([str(compile(example))])
+            assert [line.rstrip() for line in actual.splitlines()] == want.splitlines(), (example.name, actual, want)
+        print(f'{len(examples)} doc blocks equal their examples; {len(examples)} example outputs match the docs', flush=True)
         for source in sorted((ROOT/'verify/linear_recurrence').glob('*.test.cpp')):
             protocol(source.name.removesuffix('.test.cpp'), compile(source))
-        print('mixed/reverse includes, multiple TUs, 4 examples, 5 judge wrappers / 320 cases passed', flush=True)
+        print('5 judge wrappers / 320 cases passed', flush=True)
         for suffix, extra in [('_debug', []), ('_release', ['-DNDEBUG'])]:
             count = arbitrary_precision(compile(ROOT/'verify/linear_recurrence/query_driver.cpp', suffix, extra))
             print(f'{suffix[1:]}: {count} arbitrary-precision queries passed', flush=True)
             print(run([str(compile(ROOT/'verify/linear_recurrence/unit_test.cpp', suffix, extra))]), end='', flush=True)
+            print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/linear_recurrence/random_test.cpp', suffix, extra))]), end='', flush=True)
 
 
 if __name__ == '__main__':

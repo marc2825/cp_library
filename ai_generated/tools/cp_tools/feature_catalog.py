@@ -96,7 +96,8 @@ def _description(text, fallback):
     text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
     for paragraph in text.split("\n\n"):
         paragraph = paragraph.strip()
-        if paragraph and not paragraph.startswith(("#", "```", "|", "- ", "[")):
+        # 「出力:」のようなコードブロックの見出しだけの段落は説明にしない
+        if paragraph and not paragraph.startswith(("#", "```", "|", "- ", "[")) and not re.fullmatch(r"[^\s:：]{1,16}[:：]", paragraph):
             paragraph = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", paragraph)
             return " ".join(paragraph.replace("`", "").split())[:180]
     return fallback

@@ -1,5 +1,8 @@
 #pragma once
+#include <algorithm>
 #include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 #include "../fps/inv.hpp"
 #include "../fps/polynomial.hpp"

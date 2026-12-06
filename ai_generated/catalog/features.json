@@ -1551,7 +1551,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/bounded_monotone.hpp",
       "documentation": "ai_generated/docs/combinatorics/bounded_monotone.md",
-      "description": "出力:",
+      "description": "count_bounded_monotone_sequences<Mod=998244353,Root=3>(lower,upper,strict=false,max_extent=1000000) は lower[i]≤a[i]≤upper[i] の整数非減少列を数えます。両端を含むsigned64配列。strict=trueなら狭義増加。空列は1、不可能",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1614,7 +1614,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/combinatorial_transforms.hpp",
       "documentation": "ai_generated/docs/combinatorics/combinatorial_transforms.md",
-      "description": "出力:",
+      "description": "lah_transform<Mod=998244353,Root=3>(vector<int> a,inverse=false) は符号なしLah行列による変換。euler_transform<Mod,Root>(a,inverse=false) は積 product_{k≥1}(1−x^k)^−a[k] の係数への変換。ともに入力と同じ長さ、空入力は空です",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1719,7 +1719,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/hook_length.hpp",
       "documentation": "ai_generated/docs/combinatorics/hook_length.md",
-      "description": "出力:",
+      "description": "young_hook_lengths(shape,max_cells=1000000) は各セルの右+下+自身のhook長を返します。standard_young_tableaux_count(shape,max_cells) は標準盤数をBigIntで、standard_young_tableaux_count_mod(shape,uint64 modul",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1929,7 +1929,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/q_binomial.hpp",
       "documentation": "ai_generated/docs/combinatorics/q_binomial.md",
-      "description": "出力:",
+      "description": "QBinomial(prime, q, max_prime=2000000) は素数法と固定のqについて前計算します。qはsigned64から正規化します。operator()(uint64 n,uint64 k) はGaussian二項係数、factorial(n) は [n]_q!、zero_period() は [d]_q=0 となる最初のd（存在しな",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1950,7 +1950,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/rsk.hpp",
       "documentation": "ai_generated/docs/combinatorics/rsk.md",
-      "description": "出力:",
+      "description": "RSKPair<Upper,Lower> は insertion（Lower型のP）と recording（Upper型のQ）を保持します。rsk_word(vector<T>,less) はQに1始まりのsize_t添字を記録。inverse_rsk_word(pair,less) で元の列へ戻します。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -2013,7 +2013,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/stirling_small_prime.hpp",
       "documentation": "ai_generated/docs/combinatorics/stirling_small_prime.md",
-      "description": "出力:",
+      "description": "StirlingSmallPrime(p,max_cells=4000000)。first(uint64 n,uint64 k,signed_values=false) は第1種（既定は符号なしcycle数）、second(n,k) は第2種（集合分割数）。modulus() はp。k>nは0、(0,0)は1。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -2055,7 +2055,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/unlabeled_trees.hpp",
       "documentation": "ai_generated/docs/combinatorics/unlabeled_trees.md",
-      "description": "出力:",
+      "description": "unlabeled_tree_counts(n,max_vertices=2000) は UnlabeledTreeCounts{rooted,unrooted} を返します。配列の添字は頂点数0..n。値はBigIntです。兄弟の順序を区別しない非平面木の同型類を数え、根付きと無根を分けます。空木は双方0、1頂点は双方1。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -2076,7 +2076,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorics/young_tableaux.hpp",
       "documentation": "ai_generated/docs/combinatorics/young_tableaux.md",
-      "description": "出力:",
+      "description": "YoungShape=vector<int> は正の非増加行長、YoungTableau<T>=vector<vector<T>> はそのセル。空shape/空盤は有効、長さ0の行は無効です。is_young_shape、young_shape_size(shape,max_cells=1000000)、conjugate_young_shape、young",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -10002,7 +10002,7 @@
       "verification": "unknown",
       "source": "ai_generated/linear_recurrence/all.hpp",
       "documentation": "ai_generated/docs/linear_recurrence/README.md",
-      "description": "A項目の行列累乗、Kitamasa、Berlekamp–Massey、Bostan–Moriを linear_recurrence/ にまとめています。all.hppが入口です。Bostan–Moriは3.17 FPSの実装を再利用し、どちらの入口からも同じAPIを使えます。",
+      "description": "定数係数の線形漸化式の第 N 項（行列累乗・Kitamasa・Bostan–Mori・連続する項）、観測からの漸化式の推定（Berlekamp–Massey・合成数の法の Reeds–Sloane）、多項式係数の漸化式（P-recursive・Holonomic）、母関数の演算（有理母関数・係数抽出・多項式重みの等比和・EGF・SET/SEQ/CYC）を l",
       "keywords": [
         "linear_recurrence",
         "線形漸化式"
@@ -10086,17 +10086,17 @@
       "verification": "unknown",
       "source": "ai_generated/linear_recurrence/combinatorial_composition.hpp",
       "documentation": "ai_generated/docs/linear_recurrence/combinatorial_composition.md",
-      "description": "labelled_generating_function_compose<Mod,Root>(f,n,LabelledConstruction::{set,sequence,cycle})。",
+      "description": "labelled_generating_function_compose<Mod,Root>(f,n,LabelledConstruction::{set,sequence,cycle}) → 長さ n の FPS（x^k の係数。大きさ k の構造の数は k! を掛けた値です）。",
       "keywords": [
         "linear_recurrence",
         "線形漸化式"
       ],
       "public_api": [],
-      "api_summary": "labelled_generating_function_compose<Mod,Root>(f,n,LabelledConstruction::{set,sequence,cycle})。",
+      "api_summary": "`labelled_generating_function_compose<Mod,Root>(f,n,LabelledConstruction::{set,sequence,cycle})` → 長さnのFPS（x^kの係数。構造の数はk!を掛けた値）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
-      "complexity": "既存FPSのexp/inv/logを共有しO(M(n))時間・O(n)領域。",
-      "constraints": "今回の具体化はラベル付き組合せクラス。fは既にk!で割ったEGF係数、f(0)=0。非ラベルSETのEuler積とは別。"
+      "complexity": "3.17のexp・inv・logを共有しO(M(n))時間・O(n)領域。",
+      "constraints": "fはEGFをx^kの係数（数/k!）で持ったもので、f[0]=0が必要。f[0]≢0なら`domain_error`（ほかの検査より先）。n>fps_max_sizeなら`length_error`（先頭n項を取り出す前）。n=0は空。set・sequence・cycle以外は`invalid_argument`。ラベルなしのSET（Euler変換）とは別物です。"
     },
     {
       "id": "ai_generated.linear_recurrence.egf",
@@ -10130,17 +10130,17 @@
       "verification": "unknown",
       "source": "ai_generated/linear_recurrence/holonomic.hpp",
       "documentation": "ai_generated/docs/linear_recurrence/holonomic.md",
-      "description": "infer_holonomic<Mod>(samples,order,degree) → optional<多項式列>、holonomic_nth<Mod,Root>(initial,p,index,budget=65536)。",
+      "description": "infer_holonomic<Mod>(samples,order,degree) → std::optional<std::vector<std::vector<int>>>。holonomic_nth<Mod,Root>(initial,p,index,budget=65536) → a[index]。",
       "keywords": [
         "linear_recurrence",
         "線形漸化式"
       ],
       "public_api": [],
-      "api_summary": "infer_holonomic<Mod>(samples,order,degree) → optional<多項式列>、holonomic_nth<Mod,Root>(initial,p,index,budget=65536)。",
+      "api_summary": "`infer_holonomic<Mod>(samples,order,degree)` → `optional<vector<vector<int>>>`、`holonomic_nth<Mod,Root>(initial,p,index,budget=65536)` → a[index]。式は`Σ_(j=0..r) p[j](t)·a[t+j]=0`。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
-      "complexity": "推定はR×C行列のGaussian消去（C=(order+1)(degree+1)）、大引数は多項式行列prefixと同じblock法。逐次prefixは既存APIを共有。",
-      "constraints": "今回は次数・order上限付き推定と高速大引数を具体化。推定は有限サンプルへの適合候補で、無限列の証明ではない。式はΣp[j](t)a[t+j]=0。生成区間でp.back()が0ならdomain_error。"
+      "complexity": "推定はR×C行列の掃き出しでO(R·C·min(R,C))時間（R=samples.size()−order、C=(order+1)(degree+1)）。大きな添字はcount=index−r+1、行列の要素の最大次数Dとして、block≈√(count/D)個ずつの多項式行列の積と多点評価でおおよそO(r³·M(√(count·D))·log count)時間。",
+      "constraints": "推定：order=0、samples.size()<order、式の数samples.size()−orderが未知数(order+1)(degree+1)−1より少ないと`invalid_argument`。`p[order]`≠0の解がなければnullopt（有限の観測に合う候補で、証明ではありません）。大きな添字：initialが空かp.size()≠r+1なら`invalid_argument`、途中で`p[r](t)`≡0なら`domain_error`、block法の大きさがbudgetかfps_max_sizeを超えると`length_error`（法17・97ではD=1でもcount=48・224から）。"
     },
     {
       "id": "ai_generated.linear_recurrence.infer_nth",
@@ -10159,7 +10159,7 @@
         "線形漸化式"
       ],
       "public_api": [],
-      "api_summary": "`linear_recurrence_from_prefix<Mod>(samples,uint64 n)`。Modは素数。係数順は直前の項から。",
+      "api_summary": "`linear_recurrence_from_prefix<Mod>(samples,uint64 n)` → 観測を延長したa[n]。Modは2〜2×10^9の素数。係数c[0]が直前の項に掛かります。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -10222,7 +10222,7 @@
         "線形漸化式"
       ],
       "public_api": [],
-      "api_summary": "`p_recursive_prefix<Mod>(initial,p,count)`。`Σ_(j=0..r) p[j](t)*a[t+j]=0`。p[j]は昇冪係数、r≥1、initialはr項。",
+      "api_summary": "`p_recursive_prefix<Mod>(initial,p,count)` → 先頭count項。式は`Σ_(j=0..r) p[j](t)*a[t+j]=0`、p[j]は昇冪の係数、r=p.size()−1≥1、initialはr項。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -10243,7 +10243,7 @@
         "線形漸化式"
       ],
       "public_api": [],
-      "api_summary": "`polynomial_geometric_sum<Mod,Root>(polynomial,ratio,uint64 count)`→int。有限多項式は昇冪順。",
+      "api_summary": "`polynomial_geometric_sum<Mod,Root>(polynomial,ratio,uint64 count)` → Σ_(k=0..count−1) P(k)·ratio^k。Pは昇冪の係数。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -10279,17 +10279,17 @@
       "verification": "unknown",
       "source": "ai_generated/linear_recurrence/recurrence_slice.hpp",
       "documentation": "ai_generated/docs/linear_recurrence/recurrence_slice.md",
-      "description": "linear_recurrence_slice<Mod,Root>(initial,coefficients,start,count)。",
+      "description": "linear_recurrence_slice<Mod,Root>(initial,coefficients,start,count) → a[start], …, a[start+count−1]。",
       "keywords": [
         "linear_recurrence",
         "線形漸化式"
       ],
       "public_api": [],
-      "api_summary": "linear_recurrence_slice<Mod,Root>(initial,coefficients,start,count)。",
+      "api_summary": "`linear_recurrence_slice<Mod,Root>(initial,coefficients,start,count)` → a[start..start+count)。c[0]が直前の項に掛かります（Kitamasaと同じ向き）。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
-      "complexity": "O(d²log(start+1)+d²+M(d+count))時間・O(d+count)領域。",
-      "constraints": "initialとcoefficientsは同じ正長d。係数向きは既存Kitamasa。startはuint64、最終添字のoverflowは拒否。非可逆な末尾係数も可。"
+      "complexity": "O(d²log(start+1)+M(d+count))時間・O(d+count)領域。",
+      "constraints": "initialとcoefficientsは同じ長さd≥1、違えば`invalid_argument`。count=0は空（容量は確かめません）。start+count−1がuint64を超えるか、max(count,d+1)>fps_max_sizeなら`length_error`。c[d−1]=0でも使えます。startはuint64。"
     },
     {
       "id": "ai_generated.linear_recurrence.reeds_sloane",
@@ -10302,17 +10302,17 @@
       "verification": "unknown",
       "source": "ai_generated/linear_recurrence/reeds_sloane.hpp",
       "documentation": "ai_generated/docs/linear_recurrence/reeds_sloane.md",
-      "description": "reeds_sloane(samples,modulus) → 最小長の係数c。s[i]=Σc[j]s[i−1−j]、i≥c.size()。",
+      "description": "reeds_sloane(samples,modulus) → 観測を満たす最短の係数 c（s[i] = Σ c[j]·s[i−1−j]、i ≥ c.size()）。各係数は [0, modulus) です。",
       "keywords": [
         "linear_recurrence",
         "線形漸化式"
       ],
       "public_api": [],
-      "api_summary": "reeds_sloane(samples,modulus) → 最小長の係数c。s[i]=Σc[j]s[i−1−j]、i≥c.size()。",
+      "api_summary": "`reeds_sloane(samples,modulus)` → 観測を満たす最短の係数c（s[i]=Σc[j]·s[i−1−j]、i≥c.size()）。各係数は[0,modulus)。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
-      "complexity": "O(N²Σe+√modulus)時間、O(NΣe)領域（p^eごとの処理）。",
-      "constraints": "modulusは1〜2×10^9、合成数・素数冪可。空列・法1は空。末尾0係数も必要な漸化式長として保持。有限サンプル適合で、将来項の一意性は保証しない。"
+      "complexity": "O(N²Σe+√modulus)時間、O(NΣe)領域（modulus=Πp^eの素因数ごと）。",
+      "constraints": "modulusは実行時のintで1〜2×10^9（合成数・素数冪も可）。範囲外は`invalid_argument`。法1か空の観測なら空。末尾0の係数も長さとして必要なら残します。有限の観測に合う最短の式で、将来の項は保証しません。法が素数ならBerlekamp–Masseyと同じ長さ。"
     },
     {
       "id": "ai_generated.my_template",
@@ -19157,7 +19157,7 @@
       "public_api": [
         "check_catalog"
       ],
-      "line": 230,
+      "line": 231,
       "role": "public_api",
       "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
@@ -19180,7 +19180,7 @@
       "public_api": [
         "collect_features"
       ],
-      "line": 105,
+      "line": 106,
       "role": "public_api",
       "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
@@ -19203,7 +19203,7 @@
       "public_api": [
         "main"
       ],
-      "line": 263,
+      "line": 264,
       "role": "public_api",
       "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
@@ -19226,7 +19226,7 @@
       "public_api": [
         "render_markdown"
       ],
-      "line": 193,
+      "line": 194,
       "role": "public_api",
       "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
@@ -19249,7 +19249,7 @@
       "public_api": [
         "search_features"
       ],
-      "line": 219,
+      "line": 220,
       "role": "public_api",
       "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },

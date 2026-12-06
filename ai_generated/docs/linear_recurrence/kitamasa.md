@@ -19,6 +19,13 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+55
+0 4
+```
+
 [動く使用例](../../examples/linear_recurrence/kitamasa.cpp)。ライブラリのルートをincludeパスに指定します。
 
 ## API・使用条件

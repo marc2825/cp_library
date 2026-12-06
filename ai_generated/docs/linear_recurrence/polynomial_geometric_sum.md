@@ -11,9 +11,9 @@ documentation_of: //linear_recurrence/polynomial_geometric_sum.hpp
 
 ## API・使用条件
 
-`polynomial_geometric_sum<Mod,Root>(polynomial,ratio,uint64 count)`→int。有限多項式は昇冪順。
+`polynomial_geometric_sum<Mod,Root>(polynomial,ratio,uint64 count)` → Σ_(k=0..count−1) P(k)·ratio^k。P は昇冪の係数です。
 
-重み列は(1-rx)^(d+1)で消去でき、さらに(1-x)で割るとprefix和になります。n=0、空・零多項式は0。r=0/1も可、countはuint64最大値まで。d+3≤Lが安全な容量条件。階乗除算を使わず小標数でも恒等式が成り立ちます。
+count = 0 か、P が空・零多項式なら 0（容量は確かめません）。P の次数を d（末尾 0 を除いた長さ − 1）として、d + 3 > fps_max_size なら `length_error`（法 17 では d ≤ 5、法 97 では d ≤ 13 まで）。ratio は int で、法で正規化します。0^0 = 1 とするので、ratio = 0 なら P(0) です。count は uint64 の最大値まで使えます。重み列 P(k)·r^k は (1 − rx)^(d+1) を掛けると多項式になり、さらに (1 − x) で割ると和の列になります。
 
 ## usage
 
@@ -41,6 +41,6 @@ int main() {
 
 ## 使用する問題・検証範囲
 
-幾何級数・べき和・重み付き線形漸化式のprefix。
+幾何級数・べき和・重み付き線形漸化式のprefix。[Sum of Exponential Times Polynomial](https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial)（d が小さいとき。O(d²) なので、d = 10^7 の制約には遅すぎます）。
 
-直接有限和、ratio=0/1、uint64最大値、小さい法を比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+直接有限和、ratio=0/1、uint64最大値、小さい法を比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。`python3 verify/run_linear_recurrence.py`でも、[素朴な別実装との乱択比較](../../verify/linear_recurrence/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。

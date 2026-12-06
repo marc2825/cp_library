@@ -11,9 +11,9 @@ documentation_of: //linear_recurrence/infer_nth.hpp
 
 ## API・使用条件
 
-`linear_recurrence_from_prefix<Mod>(samples,uint64 n)`。Modは素数。係数順は直前の項から。
+`linear_recurrence_from_prefix<Mod>(samples,uint64 n)` → 観測を延長した a[n]。Mod は 2〜2×10^9 の素数（static_assert）。係数 c[0] が直前の項に掛かります。
 
-[既存BMの詳細](berlekamp_massey.md)。観測範囲内は入力値を返し、空・全零は零列として延長。真の列が次数d以下の線形漸化式を持つ前提なら2d観測で復元可能。有限prefixだけで未知の将来は保証しません。
+[Berlekamp–Massey](berlekamp_massey.md) で最短の式を求め、[Kitamasa](kitamasa.md) で延長します。n < samples.size() なら観測そのもの（法で正規化）を返し、空・全 0 の観測は零列として延長します。真の列が次数 d 以下の線形漸化式を持つなら、2d 項の観測で復元できます。有限の観測だけでは未知の将来は保証しません。例外は投げません。
 
 ## usage
 
@@ -43,4 +43,4 @@ int main() {
 
 [Find Linear Recurrence](https://judge.yosupo.jp/problem/find_linear_recurrence)、[K-th Term of Linear Recurrence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence)。
 
-既存漸化式の逐次生成、BMとKitamasaの既存比較を共有。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+既存漸化式の逐次生成、BMとKitamasaの既存比較を共有。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。`python3 verify/run_linear_recurrence.py`でも、[素朴な別実装との乱択比較](../../verify/linear_recurrence/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。

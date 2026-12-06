@@ -13,7 +13,7 @@ x=0で正則な有理式を約分し、足し算・掛け算・prefix・遠い�
 
 `RationalGeneratingFunction<Mod,Root>(P={},Q={1})`、`numerator()`、`denominator()`、`prefix(n)`、`coefficient(uint64 index)`、`operator+/*`。
 
-入力分母の定数項は非零が必要。零式は0/1、共通因子で約分して分母定数を1にします。演算の全中間多項式の長さが既存FPS容量内で必要。極を持つLaurent級数は対象外。
+Q（末尾 0 を除く）が空か Q[0] ≡ 0 なら `domain_error`。P・Q の gcd で約分し、分母の定数項を 1 にそろえます（零式は 0/1）。約分の gcd は、末尾 0 を除いた P・Q の長さがどちらも fps_max_size 以下でないと `length_error` です。+・* は約分前の分子・分母（a.P·b.Q + b.P·a.Q と a.Q·b.Q、または a.P·b.P と a.Q·b.Q）を作ってから約分するので、それらの長さにも同じ条件がかかります。prefix(n) は n > fps_max_size で `length_error`。coefficient(index) は Bostan–Mori で、index は uint64 です。x = 0 に極がある式（Laurent 級数）は扱いません。
 
 ## usage
 
@@ -44,4 +44,4 @@ int main() {
 
 [K-th Term of Linearly Recurrent Sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence)。
 
-直接prefix漸化式、和・積、全初期係数とBostan–Moriを比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+直接prefix漸化式、和・積、全初期係数とBostan–Moriを比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。`python3 verify/run_linear_recurrence.py`でも、[素朴な別実装との乱択比較](../../verify/linear_recurrence/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。

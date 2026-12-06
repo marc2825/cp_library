@@ -11,9 +11,9 @@ documentation_of: //linear_recurrence/p_recursive.hpp
 
 ## API・使用条件
 
-`p_recursive_prefix<Mod>(initial,p,count)`。`Σ_(j=0..r) p[j](t)*a[t+j]=0`。p[j]は昇冪係数、r≥1、initialはr項。
+`p_recursive_prefix<Mod>(initial,p,count)` → 先頭 count 項。式は `Σ_(j=0..r) p[j](t)·a[t+j] = 0`、p[j] は昇冪の係数、r = p.size() − 1 ≥ 1、initial は r 項です。
 
-各ステップで`p[r](t)`が非零で必要。零になればdomain_error（非一意や矛盾を自動で判定しません）。countが初期項数未満なら切り詰め。未知漸化式の推定や巨大N項の高速計算は扱いません。
+Mod は 2〜2×10^9 の素数（static_assert）。p.size() < 2 か initial.size() ≠ p.size() − 1 なら `invalid_argument`。t = 0, 1, … の各ステップで `p[r](t)` ≡ 0 になれば `domain_error` です（その先を割り出せません。非一意や矛盾は判定しません）。count が r 未満なら initial の先頭 count 項を返します。大きな添字は [holonomic_nth](holonomic.md)、観測からの式の推定は [infer_holonomic](holonomic.md) を使います。
 
 ## usage
 
@@ -44,4 +44,4 @@ int main() {
 
 階乗、Catalan数、超幾何型の係数漸化式。
 
-階乗と直接逐次計算、小さい法で先頭係数が消える条件を検証。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+階乗と直接逐次計算、小さい法で先頭係数が消える条件を検証。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。`python3 verify/run_linear_recurrence.py`でも、[素朴な別実装との乱択比較](../../verify/linear_recurrence/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類。体の演算だけの関数は法2・3・5・7でも）を debug/release・ASan/UBSan で実行します。

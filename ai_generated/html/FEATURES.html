@@ -608,7 +608,7 @@
 </tr>
 <tr>
 <td>bounded monotone / 上下境界付き単調列・格子路 / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>count_bounded_monotone_sequences&lt;Mod=998244353,Root=3&gt;(lower,upper,strict=false,max_extent=1000000) は lower[i]≤a[i]≤upper[i] の整数非減少列を数えます。両端を含むsigned64配列。strict=trueなら狭義増加。空列は1、不可能</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/bounded_monotone.hpp">Source</a></td>
 <td><a href="docs/combinatorics/bounded_monotone.html">Docs</a></td>
@@ -629,7 +629,7 @@
 </tr>
 <tr>
 <td>combinatorial transforms / Lah・Euler変換と逆変換 / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>lah_transform&lt;Mod=998244353,Root=3&gt;(vector&lt;int&gt; a,inverse=false) は符号なしLah行列による変換。euler_transform&lt;Mod,Root&gt;(a,inverse=false) は積 product_{k≥1}(1−x^k)^−a[k] の係数への変換。ともに入力と同じ長さ、空入力は空です</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/combinatorial_transforms.hpp">Source</a></td>
 <td><a href="docs/combinatorics/combinatorial_transforms.html">Docs</a></td>
@@ -664,7 +664,7 @@
 </tr>
 <tr>
 <td>hook length / 組合せ論：Hook-Length / Hook-Content / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>young_hook_lengths(shape,max_cells=1000000) は各セルの右+下+自身のhook長を返します。standard_young_tableaux_count(shape,max_cells) は標準盤数をBigIntで、standard_young_tableaux_count_mod(shape,uint64 modul</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/hook_length.hpp">Source</a></td>
 <td><a href="docs/combinatorics/hook_length.html">Docs</a></td>
@@ -734,14 +734,14 @@
 </tr>
 <tr>
 <td>q binomial / q二項係数・q階乗 / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>QBinomial(prime, q, max_prime=2000000) は素数法と固定のqについて前計算します。qはsigned64から正規化します。operator()(uint64 n,uint64 k) はGaussian二項係数、factorial(n) は [n]_q!、zero_period() は [d]_q=0 となる最初のd（存在しな</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/q_binomial.hpp">Source</a></td>
 <td><a href="docs/combinatorics/q_binomial.html">Docs</a></td>
 </tr>
 <tr>
 <td>rsk / RSK対応と逆対応 / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>RSKPair&lt;Upper,Lower&gt; は insertion（Lower型のP）と recording（Upper型のQ）を保持します。rsk_word(vector&lt;T&gt;,less) はQに1始まりのsize_t添字を記録。inverse_rsk_word(pair,less) で元の列へ戻します。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/rsk.hpp">Source</a></td>
 <td><a href="docs/combinatorics/rsk.html">Docs</a></td>
@@ -762,7 +762,7 @@
 </tr>
 <tr>
 <td>stirling small prime / 小素数法・巨大引数のStirling数 / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>StirlingSmallPrime(p,max_cells=4000000)。first(uint64 n,uint64 k,signed_values=false) は第1種（既定は符号なしcycle数）、second(n,k) は第2種（集合分割数）。modulus() はp。k&gt;nは0、(0,0)は1。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/stirling_small_prime.hpp">Source</a></td>
 <td><a href="docs/combinatorics/stirling_small_prime.html">Docs</a></td>
@@ -776,14 +776,14 @@
 </tr>
 <tr>
 <td>unlabeled trees / ラベルなし木の同型類数 / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>unlabeled_tree_counts(n,max_vertices=2000) は UnlabeledTreeCounts{rooted,unrooted} を返します。配列の添字は頂点数0..n。値はBigIntです。兄弟の順序を区別しない非平面木の同型類を数え、根付きと無根を分けます。空木は双方0、1頂点は双方1。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/unlabeled_trees.hpp">Source</a></td>
 <td><a href="docs/combinatorics/unlabeled_trees.html">Docs</a></td>
 </tr>
 <tr>
 <td>young tableaux / Young図形と標準盤の列挙 / combinatorics / 組合せ論</td>
-<td>出力:</td>
+<td>YoungShape=vector&lt;int&gt; は正の非増加行長、YoungTableau&lt;T&gt;=vector&lt;vector&lt;T&gt;&gt; はそのセル。空shape/空盤は有効、長さ0の行は無効です。is_young_shape、young_shape_size(shape,max_cells=1000000)、conjugate_young_shape、young</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../combinatorics/young_tableaux.hpp">Source</a></td>
 <td><a href="docs/combinatorics/young_tableaux.html">Docs</a></td>
@@ -4272,7 +4272,7 @@
 <tbody>
 <tr>
 <td>all / 線形漸化式：all / linear_recurrence / 線形漸化式</td>
-<td>A項目の行列累乗、Kitamasa、Berlekamp–Massey、Bostan–Moriを linear_recurrence/ にまとめています。all.hppが入口です。Bostan–Moriは3.17 FPSの実装を再利用し、どちらの入口からも同じAPIを使えます。</td>
+<td>定数係数の線形漸化式の第 N 項（行列累乗・Kitamasa・Bostan–Mori・連続する項）、観測からの漸化式の推定（Berlekamp–Massey・合成数の法の Reeds–Sloane）、多項式係数の漸化式（P-recursive・Holonomic）、母関数の演算（有理母関数・係数抽出・多項式重みの等比和・EGF・SET/SEQ/CYC）を l</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../linear_recurrence/all.hpp">Source</a></td>
 <td><a href="docs/linear_recurrence/README.html">Docs</a></td>
@@ -4300,7 +4300,7 @@
 </tr>
 <tr>
 <td>combinatorial composition / SET・SEQ・CYCの母関数合成 / linear_recurrence / 線形漸化式</td>
-<td>labelled_generating_function_compose&lt;Mod,Root&gt;(f,n,LabelledConstruction::{set,sequence,cycle})。</td>
+<td>labelled_generating_function_compose&lt;Mod,Root&gt;(f,n,LabelledConstruction::{set,sequence,cycle}) → 長さ n の FPS（x^k の係数。大きさ k の構造の数は k! を掛けた値です）。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../linear_recurrence/combinatorial_composition.hpp">Source</a></td>
 <td><a href="docs/linear_recurrence/combinatorial_composition.html">Docs</a></td>
@@ -4314,7 +4314,7 @@
 </tr>
 <tr>
 <td>holonomic / Holonomic数列の推定と大きな添字 / linear_recurrence / 線形漸化式</td>
-<td>infer_holonomic&lt;Mod&gt;(samples,order,degree) → optional&lt;多項式列&gt;、holonomic_nth&lt;Mod,Root&gt;(initial,p,index,budget=65536)。</td>
+<td>infer_holonomic&lt;Mod&gt;(samples,order,degree) → std::optional&lt;std::vector&lt;std::vector&lt;int&gt;&gt;&gt;。holonomic_nth&lt;Mod,Root&gt;(initial,p,index,budget=65536) → a[index]。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../linear_recurrence/holonomic.hpp">Source</a></td>
 <td><a href="docs/linear_recurrence/holonomic.html">Docs</a></td>
@@ -4363,14 +4363,14 @@
 </tr>
 <tr>
 <td>recurrence slice / 線形漸化式の連続大量項 / linear_recurrence / 線形漸化式</td>
-<td>linear_recurrence_slice&lt;Mod,Root&gt;(initial,coefficients,start,count)。</td>
+<td>linear_recurrence_slice&lt;Mod,Root&gt;(initial,coefficients,start,count) → a[start], …, a[start+count−1]。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../linear_recurrence/recurrence_slice.hpp">Source</a></td>
 <td><a href="docs/linear_recurrence/recurrence_slice.html">Docs</a></td>
 </tr>
 <tr>
 <td>reeds sloane / Reeds–Sloane / linear_recurrence / 線形漸化式</td>
-<td>reeds_sloane(samples,modulus) → 最小長の係数c。s[i]=Σc[j]s[i−1−j]、i≥c.size()。</td>
+<td>reeds_sloane(samples,modulus) → 観測を満たす最短の係数 c（s[i] = Σ c[j]·s[i−1−j]、i ≥ c.size()）。各係数は [0, modulus) です。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../linear_recurrence/reeds_sloane.hpp">Source</a></td>
 <td><a href="docs/linear_recurrence/reeds_sloane.html">Docs</a></td>
