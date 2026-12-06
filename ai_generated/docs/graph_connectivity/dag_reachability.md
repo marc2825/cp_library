@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/dag_reachability.hpp
 
 # DAG Reachability
 
-[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/b_7_11/index.html#dag_reachability) / [実装](../../graph_connectivity/dag_reachability.hpp) / [一次資料と設計](../b_7_11/references.md)
+[カテゴリ索引](README.md) / [B項目一覧](../b_7_11/README.md) / [操作できる図解](../../visualizations/graph_connectivity/index.html#dag_reachability) / [実装](../../graph_connectivity/dag_reachability.hpp) / [一次資料と設計](../b_7_11/references.md)
 
 逆topological順でpacked bitsetを併合する全対版と、64問い合わせずつ始点bitを伝える省領域バッチ版を用意します。
 

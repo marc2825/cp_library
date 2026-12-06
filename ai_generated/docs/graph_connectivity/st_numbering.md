@@ -7,7 +7,7 @@ documentation_of: //graph_connectivity/st_numbering.hpp
 
 sを先頭、tを末尾とし、中間頂点が小さい番号と大きい番号の隣接頂点をともに持つ順序を作ります。小さい番号から大きい番号へ辺を向ければ、唯一の始点sと終点tを持つDAGになります。
 
-[操作できる図解](../../visualizations/graph_extensions/index.html#st_numbering) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_connectivity/st_numbering.hpp)
+[操作できる図解](../../visualizations/graph_connectivity/index.html#st_numbering) / [15項目の検証](../graph_extensions/README.md) / [実装](../../graph_connectivity/st_numbering.hpp)
 
 ## usage
 

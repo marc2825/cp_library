@@ -84,8 +84,23 @@
         }
         s.after=s.groups.length;s.work=[];frame(`成分数 ${s.before} → ${s.after}`,s.after>s.before?`成分数が増えるので、この${s.removal.kind==="edge"?"辺は橋":"頂点は関節点"}です。`:"成分数は増えません。孤立点を削除して成分数が減る場合も、関節点にはしません。",{activeVertex:-1,activeEdge:-1});
       }
-    }else if(mode==="components"||mode==="bipartite"){
-      s.phase="search";s.bipartite=mode==="bipartite"?true:null;
+    }else if(mode==="components"){
+      // graph_connectivity/connected_components.hpp：スタックの末尾から取り出した順に groups へ足し、積むときに成分番号を付ける
+      s.phase="search";
+      for(let root=0;root<n;++root){
+        if(s.component[root]>=0)continue;const c=s.groups.length,stack=[root];s.groups.push([]);s.component[root]=c;s.visit[root]=1;s.work=[String(root)];
+        frame(`未訪問の根 ${root} から成分 ${c} を始める`,"根に成分番号を付けてスタックに積みます。",{activeVertex:root,activeEdge:-1});
+        while(stack.length){const v=stack.pop();s.groups[c].push(v);s.visit[v]=2;s.work=stack.map(String);
+          frame(`スタックから ${v} を取り出す`,"取り出した順に groups の末尾へ足し、隣接先を調べます。",{activeVertex:v,activeEdge:-1});
+          for(const e of adj[v]){
+            if(s.component[e.to]>=0)continue;s.component[e.to]=c;s.visit[e.to]=1;stack.push(e.to);s.work=stack.map(String);
+            frame(`${e.to} を成分 ${c} にして積む`,"積むときに成分番号を付けるので、同じ頂点を 2 回は積みません。",{activeVertex:e.to,activeEdge:e.id});
+          }
+        }
+      }
+      s.phase="done";s.work=[];frame("連結成分が確定","component[v] は groups の添字です。groups の中は取り出した順（番号順とは限りません）。",{activeVertex:-1,activeEdge:-1});
+    }else if(mode==="bipartite"){
+      s.phase="search";s.bipartite=true;
       for(let root=0;root<n;++root){
         if(s.component[root]>=0)continue;const c=s.groups.length,queue=[root];s.groups.push([root]);s.component[root]=c;s.colors[root]=0;s.visit[root]=1;s.work=[String(root)];
         frame(`未訪問の根 ${root} から開始`,mode==="bipartite"?"各連結成分の根を色 0 にし、隣接先を反対の色にします。":"この根とつながる頂点を同じ成分へ集めます。",{activeVertex:root,activeEdge:-1});

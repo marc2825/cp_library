@@ -49,10 +49,9 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='static_top_tree')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  await evaluate("document.getElementById('mode').value='dag_reachability';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('mode').value==='dag_reachability'&&document.getElementById('title').textContent==='DAG Reachability'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({n:2,edges:[[0,1]],queries:[[0,1],[1,0]]})");await click('run');
-  assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),[true,false]);
-  await evaluate("document.getElementById('input').value=JSON.stringify({n:2,edges:[[0,1],[1,0]],queries:[]})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
+  await evaluate("document.getElementById('mode').value='push_relabel';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('mode').value==='push_relabel'&&document.getElementById('title').textContent==='Push-Relabel'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:2,source:0,sink:1,edges:[[0,1,5]]})");await click('run');await check("document.getElementById('input-error').textContent===''&&/5/.test(document.getElementById('result').textContent)");
+  await evaluate("document.getElementById('input').value=JSON.stringify({n:2,source:0,sink:0,edges:[[0,1,5]]})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
   await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/b_7_11/index.html')).href+'?case=kept'});
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
   assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),algorithms.map(e=>e.mode));

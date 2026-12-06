@@ -7,7 +7,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 一覧では分野別の目次、検索（日本語・英名・略称。ひらがな・全角も可）、A–Z 索引から各図解へ移動できます。`index.html?q=segtree` のように検索語を付けて開くこともできます。
 - 図解の「解説」「仕様・使い方」リンクは、Markdown を変換した [html/](../html/README.html) のページを開きます。元の `.md` は GitHub や VS Code で読むためのものです。
 - 一覧は [entries.json](entries.json) から生成します。図解を追加・変更したら `entries.json` を編集し、`make site` で一覧と `html/` を再生成、`make check-site` で最新か確認します。新しいページには `<script defer src="../assets/doc-links.js"></script>` を入れてください。
-- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは [Union-Find](union_find/index.html)・[区間クエリ](range_query/index.html)・[静的クエリ](static_query/index.html)・[平衡二分探索木・永続データ構造](ordered_structure/index.html)・[オフラインクエリ・二次元データ構造](offline_query/index.html)・[グラフの探索・最短路・全域木](graph_basic/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
+- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは [Union-Find](union_find/index.html)・[区間クエリ](range_query/index.html)・[静的クエリ](static_query/index.html)・[平衡二分探索木・永続データ構造](ordered_structure/index.html)・[オフラインクエリ・二次元データ構造](offline_query/index.html)・[グラフの探索・最短路・全域木](graph_basic/index.html)・[グラフの連結性・分解](graph_connectivity/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
 
 ## 更新メモ
 
@@ -42,7 +42,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.16〜3.20 B全31モード](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。
 
-[3.7〜3.11 B：30モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。
+[3.7〜3.11 B：23モード](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。
 
 [すべての解説を開く](index.html)
 
@@ -135,15 +135,18 @@ BFS〜経路復元の 11 件は `graph_basic/model.js`、残りの 25 件は `gr
 
 頂点数・向き・辺・重み・始点・終点を変更できます。基本／非連結／負閉路／多重辺等の例を選び、入力から履歴を再生成します。全 11 モードで戻る／次へ／再生が可能です。最短路モードは「経路復元へ」で親の逆走査へ移動できます。DFS は全成分の dfs_forest、優先度付きキューは取り出し順の候補列で示します。C++ の各命令や内部ヒープ形状との一致は意図していません。
 
-## 3.8 グラフ：連結成分・構造分解
+## 3.8 グラフの連結性・分解（22 件）
 
-- [SCC](graph_connectivity/index.html#scc) / [縮約 DAG](graph_connectivity/index.html#condensation) — 正逆 2 回の DFS、成分順、内部辺と重複辺の除外。
-- [Lowlink](graph_connectivity/index.html#lowlink) — ord/low と部分木サイズの伝播。
-- [橋](graph_connectivity/index.html#bridges) / [関節点](graph_connectivity/index.html#articulation) — < / ≤、根の特例、辺／頂点の仮削除。
-- [二部グラフ](graph_connectivity/index.html#bipartite) / [無向連結成分](graph_connectivity/index.html#components) — 全成分の探索・彩色・衝突。
-- [API・usage・計算量・問題例](../docs/graph_connectivity/README.md)。
+[グラフの連結性・分解の図解](graph_connectivity/index.html) / [API・usage・計算量・問題例](../docs/graph_connectivity/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 7 番目のページです。
 
-7 モードで頂点数・辺・例を変更し、逆グラフへの移動、縮約辺の重複集約、再生・前後のステップを試せます。Lowlink／橋／関節点では辺 ID または頂点を仮に削除して成分数の増減を確認できます。そのとき ord/low は元のグラフの値、色分けと成分一覧は削除後です。二部グラフの衝突辺は説明用で、奇閉路全体の復元ではありません。
+- 連結成分・二部グラフ・一筆書き：[連結成分](graph_connectivity/index.html#components)、[二部グラフ判定](graph_connectivity/index.html#bipartite)、[Euler 路（Hierholzer）](graph_connectivity/index.html#eulerian_trail)
+- 強連結成分と有向グラフ：[SCC（Kosaraju）](graph_connectivity/index.html#scc)、[SCC の縮約](graph_connectivity/index.html#condensation)、[2-SAT](graph_connectivity/index.html#two_sat)、[Incremental SCC](graph_connectivity/index.html#incremental_scc)、[DAG の到達可能性](graph_connectivity/index.html#dag_reachability)、[支配木（Lengauer–Tarjan）](graph_connectivity/index.html#dominator_tree)
+- 橋・関節点・ブロック：[Lowlink](graph_connectivity/index.html#lowlink)、[橋](graph_connectivity/index.html#bridges)、[関節点](graph_connectivity/index.html#articulation)、[Block-Cut Tree](graph_connectivity/index.html#block_cut_tree)、[3 重辺連結成分](graph_connectivity/index.html#three_edge_connected_components)、[サボテン分解](graph_connectivity/index.html#cactus_decomposition)、[単閉路グラフの分解](graph_connectivity/index.html#unicyclic_decomposition)
+- 分解と特別なグラフ：[st-numbering](graph_connectivity/index.html#st_numbering)、[SPQR Tree](graph_connectivity/index.html#spqr_tree)、[弦グラフ](graph_connectivity/index.html#chordal_graph)、[木幅 2 以下の木分解](graph_connectivity/index.html#tree_decomposition_width_2)、[木分解（厳密な DP・min-fill）](graph_connectivity/index.html#tree_decomposition)、[Cograph の標準形](graph_connectivity/index.html#cograph_canonical_form)
+
+連結成分・二部グラフ・SCC・縮約・Lowlink・橋・関節点の 7 件は `graph_connectivity/model.js`、残りの 15 件は `graph_connectivity/variants_model.js` で計算します。どちらも C++ の手順（スタックで取り出した順に成分へ加える連結成分、Kosaraju の 2 回の探索、Hierholzer 法、Lengauer–Tarjan の link・eval、path absorption、Maximum Cardinality Search、消去順序の部分集合 DP、cotree の子の並べ方など）をたどるので、同じ入力なら返す成分の順・辺番号・木の形・文字列まで C++ と一致します。`graph_connectivity_variants_model_test.js` は作業中に C++ で出した 141 件の出力と比べ、単純閉路・カット・順列・支配の定義・誘導部分グラフの全探索や 2-SAT の全割当とも乱択で比べます。15 件はすべて旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11）から移したもので、旧ページの URL はこのページへ転送します。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+
+SCC は逆グラフでの 2 回目の探索まで追え、縮約では重複辺をまとめるか残すかを選べます。Lowlink／橋／関節点では辺 ID または頂点を仮に削除して成分数の増減を確認できます。そのとき ord/low は元のグラフの値、色分けと成分一覧は削除後です。二部グラフの衝突辺は説明用で、奇閉路全体の復元ではありません。
 
 ## 3.9 グラフ：フロー・マッチング・最適化
 
@@ -378,6 +381,7 @@ node verify/visualizations/graph_basic_model_test.js
 node verify/visualizations/graph_basic_variants_model_test.js
 node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/graph_connectivity_model_test.js
+node verify/visualizations/graph_connectivity_variants_model_test.js
 node verify/visualizations/graph_connectivity_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/graph_flow_model_test.js
 node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromium
@@ -427,7 +431,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 3.7 のモデルは 1,042 バッチ・11,022 スナップショットを独立した歩道 DP・DFS・到達探索・辺部分集合と比較します。負閉路の影響する組、全成分の訪問順、閉路の辺番号と向き、多重辺、復元経路を確認します。
 
-3.8 のモデルは 1,559 ケース・37,101 スナップショットを相互到達性・辺／頂点削除・全彩色の素朴解と比較します。縮約辺の重複と元辺対応、根の特例、仮削除後の成分数も確認します。
+3.8 のモデルは 1,559 ケース・37,101 スナップショットを相互到達性・辺／頂点削除・全彩色の素朴解と比較します。縮約辺の重複と元辺対応、根の特例、仮削除後の成分数も確認します。移した 15 件は 2,530 回・22,350 手順を全探索の素朴解と比べ、C++ の出力 141 件と一致することも確かめます。
 
 3.9 のモデルは 1,479 バッチ・20,355 スナップショットを全カット列挙・右部分集合 DP と比較します。各フレームの容量制約・流量保存・左右の一意性、残余到達性、上限停止、カット元辺 ID、逆向きの増加路と長い交互路も検証します。
 
@@ -469,7 +473,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.7〜3.11 A項目の補完
 
-[6モードを操作](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
+[3モードを操作](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、Block-Cut Tree・2-SAT・Euler 路は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
 
 ## 3.12〜3.15 A項目の補完
 
@@ -495,11 +499,11 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS・φ/μ・CRT/Garner/floor_sum・
 
 ## グラフの追加項目 G-01〜G-15
 
-[9モードを操作する](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。
+[7モードを操作する](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、st-numbering・単閉路グラフの分解は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。
 
 ## グラフの残り G-16・G-20〜G-33
 
-[12モードを操作](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ移しました。入力を変えて最適化・分解・同型・数え上げの証拠を比較できます。
+[9モードを操作](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、SPQR Tree・木分解・Cograph の標準形は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ移しました。入力を変えて最適化・分解・同型・数え上げの証拠を比較できます。
 
 [P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。[14モードの図解](dp_extensions/index.html)。`make verify-dp-extensions`。
 

@@ -1046,27 +1046,6 @@
   },
   {
    "page": "graph_advanced",
-   "mode": "spqr_tree",
-   "code": "G-23",
-   "title": "SPQR Tree（分離対探索版）",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "tree_decomposition",
-   "code": "G-24",
-   "title": "一般グラフの木幅分解",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
-   "mode": "cograph_canonical_form",
-   "code": "G-25",
-   "title": "Cographの標準形",
-   "summary": "入力を変えて候補・証拠・数え上げを確認します。"
-  },
-  {
-   "page": "graph_advanced",
    "mode": "general_weighted_matching",
    "code": "G-26",
    "title": "一般グラフ最大重みMatching",
@@ -1144,23 +1123,9 @@
   },
   {
    "page": "graph_extensions",
-   "mode": "st_numbering",
-   "code": "G-05",
-   "title": "st-Numbering・Bipolar Orientation",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
    "mode": "degree_sequence",
    "code": "G-07",
    "title": "次数列の判定と構成",
-   "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
-  },
-  {
-   "page": "graph_extensions",
-   "mode": "unicyclic_decomposition",
-   "code": "G-10",
-   "title": "無向なもり分解",
    "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
   },
   {
@@ -2123,48 +2088,6 @@
   },
   {
    "page": "b_7_11",
-   "mode": "dominator_tree",
-   "title": "Dominator Tree",
-   "summary": "指定始点から頂点vへ至る全経路が通る頂点を、即時支配頂点の木として求めます。Lengauer–Tarjanの半支配頂点とlink/evalを使います。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "three_edge_connected_components",
-   "title": "三重辺連結成分",
-   "summary": "どの2本の辺を削除しても同じ連結成分に残る頂点をまとめます。橋を除いてDFSのpath absorptionを行います。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "cactus_decomposition",
-   "title": "Cactus Graph分解",
-   "summary": "各辺が高々一つの単純閉路に属するかを、頂点二重連結blockごとに調べます。橋・閉路・孤立頂点をblockとして返します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "chordal_graph",
-   "title": "Chordal Graph判定",
-   "summary": "Maximum Cardinality Searchの逆順が完全消去順序かを検証します。chordalなら最適彩色と最大クリークも返します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "tree_decomposition_width_2",
-   "title": "Tree Decomposition（幅2）",
-   "summary": "次数2以下の頂点を消し、残る隣接頂点間へfill辺を加えます。幅2以下ならサイズ3以下のbagからなる木分解を作ります。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "incremental_scc",
-   "title": "Incremental SCC",
-   "summary": "有向辺を一つずつ追加し、縮約DAGで新たにできる閉路上の成分だけを併合します。"
-  },
-  {
-   "page": "b_7_11",
-   "mode": "dag_reachability",
-   "title": "DAG Reachability",
-   "summary": "逆topological順でpacked bitsetを併合する全対版と、64問い合わせずつ始点bitを伝える省領域バッチ版を用意します。"
-  },
-  {
-   "page": "b_7_11",
    "mode": "min_cost_b_flow",
    "title": "Min-Cost b-Flow",
    "summary": "各頂点の流出−流入を指定し、辺の下限・上限を満たす最小費用流を求めます。負費用辺を上限まで流してから、残余網で不均衡を解消します。"
@@ -2559,24 +2482,6 @@
    "mode": "polya",
    "title": "Pólya Enumeration / Cycle Index",
    "summary": "群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "block_cut_tree",
-   "title": "Block-Cut Tree",
-   "summary": "既存の二重頂点連結分解を共有し、元頂点とブロックの所属関係を森にする。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "two_sat",
-   "title": "2-SAT",
-   "summary": "二つのリテラルからなる節を満たす真偽値割当を取得。"
-  },
-  {
-   "page": "graph_a",
-   "mode": "eulerian_trail",
-   "title": "Eulerian Trail",
-   "summary": "全ての論理辺をちょうど一度使う道を頂点列と辺ID列で復元。"
   },
   {
    "page": "graph_a",
@@ -3765,51 +3670,179 @@
   },
   {
    "page": "graph_connectivity",
+   "mode": "components",
+   "title": "連結成分（connected_components）",
+   "summary": "未訪問の頂点からスタックでたどって成分番号を付け、取り出した順に頂点を成分へ加える様子を追います。孤立点も一つの成分です。",
+   "source": "graph_connectivity/connected_components.hpp",
+   "doc": "docs/graph_connectivity/connected_components.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "bipartite",
+   "title": "二部グラフ判定（bipartite_coloring）",
+   "summary": "成分ごとに BFS で 0 と 1 を交互に塗り、同じ色どうしを結ぶ辺（奇閉路）が見つかれば nullopt を返す様子を追います。",
+   "source": "graph_connectivity/bipartite.hpp",
+   "doc": "docs/graph_connectivity/bipartite.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "eulerian_trail",
+   "title": "Euler 路（Hierholzer 法）",
+   "summary": "次数の条件で始点を決め、Hierholzer 法で未使用の辺をたどり、行き止まりから頂点列と辺番号列を組み立てます。",
+   "source": "graph_connectivity/eulerian_trail.hpp",
+   "doc": "docs/graph_connectivity/eulerian_trail.md"
+  },
+  {
+   "page": "graph_connectivity",
    "mode": "scc",
-   "title": "SCC（強連結成分）",
-   "summary": "帰りがけの逆順と逆グラフで、相互に行き来できる範囲をまとめます。"
+   "title": "強連結成分（Kosaraju 法）",
+   "summary": "1 回目の DFS の帰りがけ順の逆に、逆向きの辺で届く範囲を集め、互いに行き来できる頂点をまとめます。",
+   "source": "graph_connectivity/scc.hpp",
+   "doc": "docs/graph_connectivity/scc.md"
   },
   {
    "page": "graph_connectivity",
    "mode": "condensation",
-   "title": "SCC の縮約 DAG",
-   "summary": "成分を頂点にし、内部辺と重複辺を除いて元辺 ID も保存します。"
+   "title": "SCC の縮約（condensation_graph）",
+   "summary": "SCC を頂点にした DAG を作り、成分の内側の辺を除き、重複辺をまとめるか残すかを選んで元の辺番号も保存します。",
+   "source": "graph_connectivity/condensation.hpp",
+   "doc": "docs/graph_connectivity/condensation.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "two_sat",
+   "title": "2-SAT（含意グラフと SCC）",
+   "summary": "節を含意辺 ¬a→b・¬b→a に直し、x と ¬x が同じ SCC に入らないかを調べ、成分のトポロジカル順から真偽を割り当てます。",
+   "source": "graph_connectivity/two_sat.hpp",
+   "doc": "docs/graph_connectivity/two_sat.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "incremental_scc",
+   "title": "Incremental SCC（辺を足しながら SCC を保つ）",
+   "summary": "有向辺を一つずつ足し、縮約 DAG に新しくできた閉路上の成分だけを併合して、成分数と同じ成分かどうかに答えます。",
+   "source": "graph_connectivity/incremental_scc.hpp",
+   "doc": "docs/graph_connectivity/incremental_scc.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "dag_reachability",
+   "title": "DAG の到達可能性（bit 並列）",
+   "summary": "トポロジカル順の逆に、後ろの頂点の到達集合を bit 列の OR でまとめ、u から v へ行けるかに答えます。閉路があれば例外です。",
+   "source": "graph_connectivity/dag_reachability.hpp",
+   "doc": "docs/graph_connectivity/dag_reachability.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "dominator_tree",
+   "title": "支配木（Lengauer–Tarjan）",
+   "summary": "始点からの DFS 番号で半支配点を求め、link・eval で即時支配点（idom）を決める Lengauer–Tarjan 法を追います。",
+   "source": "graph_connectivity/dominator_tree.hpp",
+   "doc": "docs/graph_connectivity/dominator_tree.md"
   },
   {
    "page": "graph_connectivity",
    "mode": "lowlink",
-   "title": "Lowlink",
-   "summary": "ord と low が DFS 木を戻る過程を、親辺 ID と一緒に追います。",
+   "title": "Lowlink（ord・low）",
+   "summary": "DFS 木で ord と low を求め、親辺の番号で多重辺を区別しながら、橋と関節点の判定に使う値を追います。",
    "source": "graph_connectivity/low_link.hpp",
    "doc": "docs/graph_connectivity/low_link.md"
   },
   {
    "page": "graph_connectivity",
    "mode": "bridges",
-   "title": "橋",
-   "summary": "厳密な比較と平行辺の違いを見て、辺の仮削除で確認します。"
+   "title": "橋（bridges）",
+   "summary": "low[v] > ord[u] となる木辺を橋とし、平行辺があると橋にならないことを辺の仮削除で確かめます。",
+   "source": "graph_connectivity/bridges.hpp",
+   "doc": "docs/graph_connectivity/bridges.md"
   },
   {
    "page": "graph_connectivity",
    "mode": "articulation",
-   "title": "関節点",
-   "summary": "根の子数と ≤ の条件を比べ、頂点の仮削除で確認します。",
+   "title": "関節点（articulation_points）",
+   "summary": "根は子が 2 つ以上、ほかは low[子] ≥ ord[u] となる子があれば関節点とし、頂点の仮削除で確かめます。",
    "source": "graph_connectivity/articulation_points.hpp",
    "doc": "docs/graph_connectivity/articulation_points.md"
   },
   {
    "page": "graph_connectivity",
-   "mode": "bipartite",
-   "title": "二部グラフ判定",
-   "summary": "全成分を 0/1 に塗り、同色の端点を結ぶ衝突辺を調べます。"
+   "mode": "block_cut_tree",
+   "title": "Block-Cut Tree（2 重頂点連結成分）",
+   "summary": "辺のスタックで 2 重頂点連結成分（ブロック）を切り出し、元の頂点とブロックを結ぶ Block-Cut 森を作ります。",
+   "source": "graph_connectivity/block_cut_tree.hpp",
+   "doc": "docs/graph_connectivity/block_cut_tree.md"
   },
   {
    "page": "graph_connectivity",
-   "mode": "components",
-   "title": "無向グラフの連結成分",
-   "summary": "未訪問の根ごとに到達範囲を塗り分け、孤立点も成分へ数えます。",
-   "source": "graph_connectivity/connected_components.hpp",
-   "doc": "docs/graph_connectivity/connected_components.md"
+   "mode": "three_edge_connected_components",
+   "title": "3 重辺連結成分（path absorption）",
+   "summary": "どの 2 本の辺を除いても同じ成分に残る頂点を、橋を除いた DFS の path absorption でまとめます。",
+   "source": "graph_connectivity/three_edge_connected_components.hpp",
+   "doc": "docs/graph_connectivity/three_edge_connected_components.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "cactus_decomposition",
+   "title": "サボテン分解（cactus_decomposition）",
+   "summary": "ブロックごとに辺と頂点の数を比べ、どの辺も高々一つの単純閉路にしか入らない（サボテン）かを調べて閉路を復元します。",
+   "source": "graph_connectivity/cactus_decomposition.hpp",
+   "doc": "docs/graph_connectivity/cactus_decomposition.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "unicyclic_decomposition",
+   "title": "単閉路グラフの分解（unicyclic_decomposition）",
+   "summary": "サボテン分解でただ一つの閉路を見つけ、閉路の辺を除いて閉路上の各頂点を根とする木に分けます。",
+   "source": "graph_connectivity/unicyclic_decomposition.hpp",
+   "doc": "docs/graph_connectivity/unicyclic_decomposition.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "st_numbering",
+   "title": "st-numbering（双極向き付け）",
+   "summary": "s と t を結ぶ 2 連結グラフで、どの頂点も番号の小さい隣と大きい隣を持つ順序（st-numbering）と辺の向きを求めます。",
+   "source": "graph_connectivity/st_numbering.hpp",
+   "doc": "docs/graph_connectivity/st_numbering.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "spqr_tree",
+   "title": "SPQR Tree（分離対の全探索版）",
+   "summary": "分離対を全探索して 3 連結成分に分け、S（閉路）・P（多重辺）・R（3 連結）の節点と仮想辺からなる木を作ります。",
+   "source": "graph_connectivity/spqr_tree.hpp",
+   "doc": "docs/graph_connectivity/spqr_tree.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "chordal_graph",
+   "title": "弦グラフ（MCS と完全消去順序）",
+   "summary": "Maximum Cardinality Search の逆順が完全消去順序かを確かめ、弦グラフなら彩色と最大クリーク、違えば反例の 3 頂点を返します。",
+   "source": "graph_connectivity/chordal_graph.hpp",
+   "doc": "docs/graph_connectivity/chordal_graph.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "tree_decomposition_width_2",
+   "title": "木幅 2 以下の木分解",
+   "summary": "次数 2 以下の頂点を消して隣どうしに fill 辺を足し、木幅 2 以下ならサイズ 3 以下の bag からなる木分解を作ります。",
+   "source": "graph_connectivity/tree_decomposition_width_2.hpp",
+   "doc": "docs/graph_connectivity/tree_decomposition_width_2.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "tree_decomposition",
+   "title": "木分解（厳密な DP・min-fill）",
+   "summary": "消去順序を部分集合 DP で最適に選ぶ厳密版と、fill 辺の少ない頂点から消す greedy 版で木分解を作ります。",
+   "source": "graph_connectivity/tree_decomposition.hpp",
+   "doc": "docs/graph_connectivity/tree_decomposition.md"
+  },
+  {
+   "page": "graph_connectivity",
+   "mode": "cograph_canonical_form",
+   "title": "Cograph の標準形（cotree）",
+   "summary": "非連結なら和（union）、補グラフが非連結なら結合（join）に分けて cotree を作り、色つきの標準形の文字列を返します。P4 を含めば nullopt です。",
+   "source": "graph_connectivity/cograph_canonical_form.hpp",
+   "doc": "docs/graph_connectivity/cograph_canonical_form.md"
   },
   {
    "page": "graph_flow",

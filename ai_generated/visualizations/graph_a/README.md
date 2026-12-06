@@ -4,6 +4,8 @@
 
 > グラフの探索・最短路・全域木の 8 件（[radix_heap_dijkstra](../graph_basic/index.html#radix_heap_dijkstra)・[dial_shortest_path](../graph_basic/index.html#dial_shortest_path)・[dag_shortest_path](../graph_basic/index.html#dag_shortest_path)・[johnson](../graph_basic/index.html#johnson)・[k_shortest_paths](../graph_basic/index.html#k_shortest_paths)・[k_shortest_walks](../graph_basic/index.html#k_shortest_walks)・[complement_bfs](../graph_basic/index.html#complement_bfs)・[functional_graph](../graph_basic/index.html#functional_graph)）は、新しい UI の[グラフの探索・最短路・全域木の図解](../graph_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> グラフの連結性・分解の 3 件（[block_cut_tree](../graph_connectivity/index.html#block_cut_tree)・[two_sat](../graph_connectivity/index.html#two_sat)・[eulerian_trail](../graph_connectivity/index.html#eulerian_trail)）は、新しい UI の[グラフの連結性・分解の図解](../graph_connectivity/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 頂点は原則10個、辺24本、K-shortestは10個まで。番号は0始まりです。重みと費用は小さな整数を用い、C++の全整数型や最大規模は再現しません。グラフの矢印は向き、辺ラベルは重み/容量、色は選択した経路や処理対象です。
 
 - Radixは現在キーとのXORによるバケット、Dialは循環バケット、DAGはトポロジカル順、Johnsonはpotentialとreweightを表示します。

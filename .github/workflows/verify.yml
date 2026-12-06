@@ -50,6 +50,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # The first Chromium start on a fresh runner can take longer than the tests'
+      # 10 s startup limit (a_priority, the first test, kept failing); start it once first.
+      - run: timeout 120 google-chrome --headless=new --no-sandbox --disable-gpu --dump-dom about:blank > /dev/null || true
       - run: make verify-visualizations-browser CHROMIUM="$(command -v google-chrome)"
   # The stdlib-debug runner suite is split across machines; shards are balanced by
   # measured CI time and list the longest runners first. Each shard also runs its
