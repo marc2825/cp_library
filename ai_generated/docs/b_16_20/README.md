@@ -1,6 +1,6 @@
 # 3.16〜3.20 B項目
 
-対象全31掲載箇所を整備しました。[31モードの図解](../../visualizations/b_16_20/index.html) / [一次資料と設計判断](references.md)。既存のGCD/LCM・Min-Plus・BMと第N項・Matrix Tree・Subset Convolutionは共通利用し、公開入口と不足機能を補っています。
+対象全31掲載箇所を整備しました。[図解](../../visualizations/b_16_20/index.html)（畳み込みの 7 件は[畳み込みの図解](../../visualizations/convolution/index.html#relaxed_convolution)へ移しました） / [一次資料と設計判断](references.md)。既存のGCD/LCM・Min-Plus・BMと第N項・Matrix Tree・Subset Convolutionは共通利用し、公開入口と不足機能を補っています。
 
 | カテゴリ | B掲載数 | 主な対応 |
 |---|---:|---|

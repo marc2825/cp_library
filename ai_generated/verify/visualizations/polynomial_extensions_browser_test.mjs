@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
+
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。
+const moved=createRequire(import.meta.url)('../../visualizations/assets/moved.js');
 
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
@@ -29,7 +33,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/polynomial_extensions/manifest.json'),'utf8')).algorithms;
+  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/polynomial_extensions/manifest.json'),'utf8')).algorithms.filter(e=>moved.kept('polynomial_extensions',e.mode));
   const expected=JSON.parse(fs.readFileSync(path.join(root,'verify/polynomial_extensions/visualization_expected.json'),'utf8'));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   for(const {mode} of entries){
@@ -52,15 +56,20 @@ try{
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   }
   const changes={extended_gcd:x=>x.a[0]++,resultant:x=>x.b[0]--,factorization:x=>x.a[1]=0,wrap_convolution:x=>x.a[0]='0',nimber_convolution:x=>x.a[0]='4',transpose:x=>x.kernel[0]++,doubling:x=>x.a[0]++,subset_sum:x=>x.weights[0]++,prefix_sum:x=>x.a[0]++,rader:x=>x.a[0][0]++,bluestein:x=>x.a[0][0]++,ntt64:x=>x.a[0]='1',avx2:x=>x.a[0]++,cyclic_tensor:x=>x.b[0]++,multiplicative:x=>x.a[1]++,projection:x=>x.count++,roots:x=>x.a[0]--,composition:x=>x.n++,fractional:x=>x.c++,multivariate:x=>x.a[1]=0,ode:x=>x.n++,polynomial_matrix:x=>x.count++,composed:x=>x.b[0]--,middle:x=>x.b[0]++,holonomic:x=>x.n--,reeds_sloane:x=>x.samples=[0,0,0],labelled:x=>x.operation='set',recurrence_slice:x=>x.start+=2,sps_projection:x=>x.count--,online_subset:x=>x.a[0]++,intersection:x=>x.b[0]++};
-  const {createRequire}=await import('node:module');const require=createRequire(import.meta.url),model=require('../../visualizations/polynomial_extensions/model.js');
-  const edited=model.modes.map(m=>{const input=structuredClone(m.sample);changes[m.id](input);return [m.id,input,model.trace(m.id,input).result];});
+  const require=createRequire(import.meta.url),model=require('../../visualizations/polynomial_extensions/model.js');
+  const edited=model.modes.filter(m=>moved.kept('polynomial_extensions',m.id)).map(m=>{const input=structuredClone(m.sample);changes[m.id](input);return [m.id,input,model.trace(m.id,input).result];});
   for(const [mode,input,want] of edited){
     await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
+  // 選択肢は移していないモードだけで、既定はその先頭
+  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/polynomial_extensions/index.html')).href+'?case=kept'});
+  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),entries.map(e=>e.mode));
+  assert.equal(await evaluate("document.getElementById('mode').value"),entries[0].mode);
   assert.deepEqual(errors,[]);
-  console.log('polynomial extensions browser: 31 modes, 31 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
+  console.log(`polynomial extensions browser: ${entries.length} modes (moved modes left out), ${edited.length} edited inputs, kept options, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

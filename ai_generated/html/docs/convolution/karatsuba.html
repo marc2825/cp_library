@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/karatsuba.hpp"><code>convolution/karatsuba.hpp</code></a></p><h1 id="karatsuba畳み込み">Karatsuba畳み込み</h1>
 <p>原始根を使わず、一般の環上で通常の多項式積を求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/transform_a/index.html#karatsuba">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/convolution/index.html#karatsuba">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>convolution_karatsuba&lt;T&gt;(const vector&lt;T&gt;&amp; a, const vector&lt;T&gt;&amp; b) -&gt; vector&lt;T&gt;</code>。係数は定数項から昇冪順。空入力を含めば空、それ以外は長さa.size()+b.size()-1で末尾の0も保持します。入力は変更しません。</p>
 <p>TはT(0)、コピー、+=、-=、積を持つ環です。除算・原始根・素数法を要求せず、合成数法や非可換の係数でも乗算順a[i]*b[j]を保ちます。boolは未対応。標準整数は途中の加減乗算も型内に収まる必要があり、超過はoverflow_error。最終値だけ収まっても途中で拒否する場合があります。独自型の演算条件と浮動小数点誤差は呼出側が管理します。長さ・padding容量超過はlength_error。</p>

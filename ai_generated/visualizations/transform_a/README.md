@@ -2,6 +2,8 @@
 
 [図解を開く](index.html) / [全図解](../index.html) / [API・検証一覧](../../docs/transform_a/README.md) / [一次資料](../../docs/transform_a/references.md)
 
+> 畳み込みの 3 件（[karatsuba](../convolution/index.html#karatsuba)・[fwht](../convolution/index.html#fwht)・[bitwise → bitwise_convolution](../convolution/index.html#bitwise_convolution)）は、新しい UI の[畳み込みの図解](../convolution/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 8モードでJSON入力を変え、最初・前・次・最後・再生を操作できます。SVGの係数表・行列で読み取りと更新先を強調し、各段の説明と履歴表を表示します。外部通信・追加パッケージは不要です。
 
 | モード | 追跡する内部状態 |

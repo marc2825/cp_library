@@ -7,7 +7,7 @@ documentation_of: //convolution/convolution_large.hpp
 
 配列を分割し、各ブロック対の積を足すことで単一NTTの容量より長い結果を扱います。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#convolution_large) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#convolution_large) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

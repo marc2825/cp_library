@@ -56,7 +56,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="../../../visualizations/convolution/index.html">操作できる図解：6モード</a> / <a href="../../../examples/convolution/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
+<p><a href="../../../visualizations/convolution/index.html">操作できる図解：28 件</a> / <a href="../../../examples/convolution/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
 <p>通常の畳み込みは <strong>c[k]=Σ_(i+j=k) a[i]b[j]</strong> で、係数は定数項から昇冪順です。空を含む場合は空、それ以外は|a|+|b|−1個を返し、末尾の0も残します。畳み込み関数は自動0埋め、変換関数は2冪の長さを利用者が用意します。</p>
 <p>NTTとFFTはどちらも順変換に正の指数、逆変換に負の指数と1/nを使い、自然順→自然順です。FFTを他ライブラリと比較するときは符号と正規化を確認してください。</p>
 <p>mod版はNTTに適した素数が対象です。任意法への高速CRT版は<a href="convolution_mod.html">convolution_mod</a>を使います。整数版は保守的な絶対値上限を満たす場合に正確な値を返し、打ち消しで上限を超える入力も明示的に拒否します。実数・複素数版は近似値なので、整数の正確さが必要な場合と使い分けます。</p>
@@ -65,6 +65,7 @@
 <pre><code class="language-sh">python3 verify/run_convolution.py
 python3 verify/run_convolution.py --sanitize
 node verify/visualizations/convolution_model_test.js
+node verify/visualizations/convolution_variants_model_test.js
 node verify/visualizations/convolution_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p><code>make verify-convolution</code>、全図解モデルは<code>make verify-visualizations</code>。Python/npmの追加パッケージは不要です。</p>
@@ -73,41 +74,41 @@ node verify/visualizations/convolution_browser_test.mjs --browser /path/to/chrom
 <p><a href="../../../verify/run_convolution.py">検証入口</a>：通常／ASan・UBSan、debug/release。オンラインACは未確認です。</p>
 <h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="convolution_mod.html">任意mod畳み込み</a> / <a href="../../../visualizations/advanced/index.html#crt">操作できる図解</a></li>
+<li><a href="convolution_mod.html">任意mod畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_mod">操作できる図解</a></li>
 </ul>
 <p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
 <h2 id="316320-a項目の補完">3.16〜3.20 A項目の補完 <a class="heading-anchor" href="#316320-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="karatsuba.html">Karatsuba畳み込み</a> / <a href="../../../visualizations/transform_a/index.html#karatsuba">操作できる図解</a></li>
-<li><a href="fwht.html">FWHT / Walsh–Hadamard変換</a> / <a href="../../../visualizations/transform_a/index.html#fwht">操作できる図解</a></li>
-<li><a href="bitwise_convolution.html">AND / OR / XOR Convolution</a> / <a href="../../../visualizations/transform_a/index.html#bitwise">操作できる図解</a></li>
+<li><a href="karatsuba.html">Karatsuba畳み込み</a> / <a href="../../../visualizations/convolution/index.html#karatsuba">操作できる図解</a></li>
+<li><a href="fwht.html">FWHT / Walsh–Hadamard変換</a> / <a href="../../../visualizations/convolution/index.html#fwht">操作できる図解</a></li>
+<li><a href="bitwise_convolution.html">AND / OR / XOR Convolution</a> / <a href="../../../visualizations/convolution/index.html#bitwise_convolution">操作できる図解</a></li>
 </ul>
 <p><a href="../transform_a/README.html">追加分のAPI条件・使用例・検証範囲</a>。<code>python3 verify/run_transform_a.py</code> / <code>--sanitize</code> / <code>make verify-transform-a</code>。</p>
 <h2 id="316320-b項目">3.16〜3.20 B項目 <a class="heading-anchor" href="#316320-b項目" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="relaxed_convolution.html">Relaxed / Online Convolution</a> / <a href="../../../visualizations/b_16_20/index.html#relaxed_convolution">操作できる図解</a></li>
-<li><a href="gcd_lcm_convolution.html">GCD / LCM Convolution（共通入口）</a> / <a href="../../../visualizations/b_16_20/index.html#gcd_lcm_convolution">操作できる図解</a></li>
-<li><a href="min_plus_convolution.html">Min-Plus Convolution（共通入口）</a> / <a href="../../../visualizations/b_16_20/index.html#min_plus_convolution">操作できる図解</a></li>
-<li><a href="multidimensional_convolution.html">多次元畳み込み</a> / <a href="../../../visualizations/b_16_20/index.html#multidimensional_convolution">操作できる図解</a></li>
-<li><a href="convolution_large.html">巨大配列の畳み込み</a> / <a href="../../../visualizations/b_16_20/index.html#convolution_large">操作できる図解</a></li>
-<li><a href="middle_product.html">Middle Product</a> / <a href="../../../visualizations/b_16_20/index.html#middle_product">操作できる図解</a></li>
-<li><a href="chirp_z.html">Chirp-Z Transform</a> / <a href="../../../visualizations/b_16_20/index.html#chirp_z">操作できる図解</a></li>
+<li><a href="relaxed_convolution.html">Relaxed / Online Convolution</a> / <a href="../../../visualizations/convolution/index.html#relaxed_convolution">操作できる図解</a></li>
+<li><a href="gcd_lcm_convolution.html">GCD / LCM Convolution（共通入口）</a> / <a href="../../../visualizations/convolution/index.html#gcd_lcm_convolution">操作できる図解</a></li>
+<li><a href="min_plus_convolution.html">Min-Plus Convolution（共通入口）</a> / <a href="../../../visualizations/convolution/index.html#min_plus_convolution">操作できる図解</a></li>
+<li><a href="multidimensional_convolution.html">多次元畳み込み</a> / <a href="../../../visualizations/convolution/index.html#multidimensional_convolution">操作できる図解</a></li>
+<li><a href="convolution_large.html">巨大配列の畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_large">操作できる図解</a></li>
+<li><a href="middle_product.html">Middle Product</a> / <a href="../../../visualizations/convolution/index.html#middle_product">操作できる図解</a></li>
+<li><a href="chirp_z.html">Chirp-Z Transform</a> / <a href="../../../visualizations/convolution/index.html#chirp_z">操作できる図解</a></li>
 </ul>
 <p><a href="../b_16_20/README.html">全31項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code> / <code>make verify-b-16-20</code>。</p>
 <h2 id="q追加項目2026-10-26">Q追加項目（2026-10-26） <a class="heading-anchor" href="#q追加項目2026-10-26" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../polynomial_extensions/README.html">Q全31項目と検証</a>。既存APIを保持し、以下を追加しました。</p>
 <ul>
-<li>Q-04 <a href="convolution_u64.html">mod 2^64 畳み込み</a> / <a href="../../../visualizations/polynomial_extensions/index.html#wrap_convolution">図解</a></li>
-<li>Q-05 <a href="convolution_nimber.html">GF(2^64) 畳み込み</a> / <a href="../../../visualizations/polynomial_extensions/index.html#nimber_convolution">図解</a></li>
-<li>Q-06 <a href="transposed_convolution.html">転置原理・固定畳み込みの共有前計算</a> / <a href="../../../visualizations/polynomial_extensions/index.html#transpose">図解</a></li>
-<li>Q-07 <a href="ntt_doubling.html">NTT Doubling</a> / <a href="../../../visualizations/polynomial_extensions/index.html#doubling">図解</a></li>
-<li>Q-20 <a href="rader_fft.html">Rader FFT</a> / <a href="../../../visualizations/polynomial_extensions/index.html#rader">図解</a></li>
-<li>Q-21 <a href="bluestein_fft.html">Bluestein FFT</a> / <a href="../../../visualizations/polynomial_extensions/index.html#bluestein">図解</a></li>
-<li>Q-22 <a href="ntt64.html">Goldilocks 64bit NTT</a> / <a href="../../../visualizations/polynomial_extensions/index.html#ntt64">図解</a></li>
-<li>Q-23 <a href="ntt_avx2.html">AVX2 NTT</a> / <a href="../../../visualizations/polynomial_extensions/index.html#avx2">図解</a></li>
-<li>Q-25 <a href="multidimensional_cyclic_convolution.html">多変数巡回畳み込み</a> / <a href="../../../visualizations/polynomial_extensions/index.html#cyclic_tensor">図解</a></li>
-<li>Q-26 <a href="multiplicative_convolution.html">乗法剰余添字の畳み込み</a> / <a href="../../../visualizations/polynomial_extensions/index.html#multiplicative">図解</a></li>
-<li>Q-35 <a href="fast_middle_product.html">高速中間積</a> / <a href="../../../visualizations/polynomial_extensions/index.html#middle">図解</a></li>
+<li>Q-04 <a href="convolution_u64.html">mod 2^64 畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_u64">図解</a></li>
+<li>Q-05 <a href="convolution_nimber.html">GF(2^64) 畳み込み</a> / <a href="../../../visualizations/convolution/index.html#convolution_nimber">図解</a></li>
+<li>Q-06 <a href="transposed_convolution.html">転置原理・固定畳み込みの共有前計算</a> / <a href="../../../visualizations/convolution/index.html#transposed_convolution">図解</a></li>
+<li>Q-07 <a href="ntt_doubling.html">NTT Doubling</a> / <a href="../../../visualizations/convolution/index.html#ntt_doubling">図解</a></li>
+<li>Q-20 <a href="rader_fft.html">Rader FFT</a> / <a href="../../../visualizations/convolution/index.html#rader_fft">図解</a></li>
+<li>Q-21 <a href="bluestein_fft.html">Bluestein FFT</a> / <a href="../../../visualizations/convolution/index.html#bluestein_fft">図解</a></li>
+<li>Q-22 <a href="ntt64.html">Goldilocks 64bit NTT</a> / <a href="../../../visualizations/convolution/index.html#ntt64">図解</a></li>
+<li>Q-23 <a href="ntt_avx2.html">AVX2 NTT</a> / <a href="../../../visualizations/convolution/index.html#ntt_avx2">図解</a></li>
+<li>Q-25 <a href="multidimensional_cyclic_convolution.html">多変数巡回畳み込み</a> / <a href="../../../visualizations/convolution/index.html#multidimensional_cyclic_convolution">図解</a></li>
+<li>Q-26 <a href="multiplicative_convolution.html">乗法剰余添字の畳み込み</a> / <a href="../../../visualizations/convolution/index.html#multiplicative_convolution">図解</a></li>
+<li>Q-35 <a href="fast_middle_product.html">高速中間積</a> / <a href="../../../visualizations/convolution/index.html#fast_middle_product">図解</a></li>
 </ul>
 </main>
 </div>

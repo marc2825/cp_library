@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/middle_product.hpp"><code>convolution/middle_product.hpp</code></a></p><h1 id="middle-product">Middle Product</h1>
 <p>連続する窓と短い列の内積をまとめて求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#middle_product">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/convolution/index.html#middle_product">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>middle_product&lt;Mod,Root&gt;(a,b)</code>→h、h[k]=Σ_i a[k+i]b[i]。0&lt;|b|≤|a|。</p>
 <p>bを反転した全長畳み込みから中央の|a|-|b|+1個を抽出します。変換長の短縮を行う専用中間積ではありません。全長の積がNTT容量内で必要。条件違反invalid_argument。</p>

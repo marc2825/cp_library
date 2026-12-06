@@ -20,7 +20,7 @@
 
 [3.21〜3.25 B全28項目のAPI・検証](b_21_25/README.md) / [28モードの図解](../visualizations/b_21_25/index.html)。`make verify-b-21-25`。
 
-[3.16〜3.20 B全31項目のAPI・比較検証](b_16_20/README.md) / [31モードの図解](../visualizations/b_16_20/index.html)。`make verify-b-16-20`。
+[3.16〜3.20 B全31項目のAPI・比較検証](b_16_20/README.md) / [図解](../visualizations/b_16_20/index.html)（畳み込みの 7 件は[畳み込みの図解](../visualizations/convolution/index.html#relaxed_convolution)へ移しました）。`make verify-b-16-20`。
 
 [3.7〜3.11 B全36掲載箇所の整備・検証](b_7_11/README.md) / [図解（36 モードとも分野ごとの新しいページへ移しました）](../visualizations/b_7_11/index.html)。`make verify-b-7-11`。
 
@@ -52,7 +52,7 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 [3.7〜3.11 A項目の補完・検証](graph_a/README.md) / [図解（14 モードとも分野ごとの新しいページへ移しました）](../visualizations/graph_a/index.html)
 
-3.16〜3.20のAは全29掲載箇所が実装済みです。[不足9掲載箇所の補完・検証](transform_a/README.md) / [追加の8モード図解](../visualizations/transform_a/index.html)。`make verify-transform-a` / `python3 verify/run_transform_a.py --sanitize`。
+3.16〜3.20のAは全29掲載箇所が実装済みです。[不足9掲載箇所の補完・検証](transform_a/README.md) / [追加の図解](../visualizations/transform_a/index.html)（Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](../visualizations/convolution/index.html#karatsuba)へ移しました）。`make verify-transform-a` / `python3 verify/run_transform_a.py --sanitize`。
 
 3.21〜3.25のAは全25掲載箇所が実装済みです。[不足10項目の補完・検証](final_a/README.md) / [追加の10モード図解](../visualizations/final_a/index.html)。`make verify-final-a` / `python3 verify/run_final_a.py --sanitize`。
 

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../convolution/multidimensional_convolution.hpp"><code>convolution/multidimensional_convolution.hpp</code></a></p><h1 id="多次元畳み込み">多次元畳み込み</h1>
 <p>各軸に沿って添字を加える通常の多次元積を、Kronecker置換で1回のNTT畳み込みへ変換します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#multidimensional_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/convolution/index.html#multidimensional_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>multidimensional_convolution&lt;Mod,Root&gt;(a,a_shape,b,b_shape)</code>→<code>{shape,coefficients}</code>。row-major、最後の軸が最速。両shapeの次元数は同じ、全軸は正。0次元は配列長1のスカラー。</p>
 <p>配列長とshapeの積が一致しなければinvalid_argument。出力軸はa_shape[i]+b_shape[i]-1。出力体積と切上げ2冪がNTT容量内であることが必要。サイズ超過length_error。巡回畳み込みではありません。</p>

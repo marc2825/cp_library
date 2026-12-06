@@ -7,7 +7,7 @@ documentation_of: //convolution/chirp_z.hpp
 
 多項式を等比数列の点start*ratio^kで評価します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#chirp_z) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#chirp_z) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

@@ -7,7 +7,7 @@ documentation_of: //convolution/fwht.hpp
 
 ビット集合のXORに対応する高速変換です。3.16のヘッダは3.19の共通実装をincludeします。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/transform_a/index.html#fwht) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/convolution/index.html#fwht) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
 
 ## API・条件
 

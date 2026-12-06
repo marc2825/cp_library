@@ -7,7 +7,7 @@ documentation_of: //convolution/bitwise_convolution.hpp
 
 添字のAND・OR・XORで係数を集計します。3.16と3.19は同じ公開関数を共有します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/transform_a/index.html#bitwise) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/convolution/index.html#bitwise_convolution) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
 
 ## API・条件
 

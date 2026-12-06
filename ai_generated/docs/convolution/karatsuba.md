@@ -7,7 +7,7 @@ documentation_of: //convolution/karatsuba.hpp
 
 原始根を使わず、一般の環上で通常の多項式積を求めます。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/transform_a/index.html#karatsuba) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/convolution/index.html#karatsuba) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
 
 ## API・条件
 

@@ -7,7 +7,7 @@ documentation_of: //convolution/multidimensional_convolution.hpp
 
 各軸に沿って添字を加える通常の多次元積を、Kronecker置換で1回のNTT畳み込みへ変換します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#multidimensional_convolution) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/convolution/index.html#multidimensional_convolution) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

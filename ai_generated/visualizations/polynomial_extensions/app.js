@@ -1,8 +1,11 @@
 (function () {
   'use strict';
+  const moved=window.MovedVisualizations;
+  if(moved.redirect('polynomial_extensions'))return;
   const model=window.PolynomialExtensionsModel,$=id=>document.getElementById(id);
+  const modes=model.modes.filter(mode=>moved.kept('polynomial_extensions',mode.id));
   let state=null,index=0,timer=null;
-  for(const mode of model.modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
+  for(const mode of modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}
   function render(){
     if(!state)return;
@@ -50,6 +53,6 @@
     if(index===state.steps.length-1)index=0;render();$('play').textContent='停止';
     timer=setInterval(()=>{index=Math.min(index+1,state.steps.length-1);render();if(index===state.steps.length-1)stop();},650);
   });
-  function fromHash(){const id=location.hash.slice(1);$('mode').value=model.modes.some(x=>x.id===id)?id:model.modes[0].id;select();}
+  function fromHash(){if(moved.redirect('polynomial_extensions'))return;const id=location.hash.slice(1);$('mode').value=modes.some(x=>x.id===id)?id:modes[0].id;select();}
   window.addEventListener('hashchange',fromHash);fromHash();
 })();

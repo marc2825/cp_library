@@ -19,7 +19,7 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <h1 id="畳み込み多項式母関数-q全31項目">畳み込み・多項式・母関数 Q全31項目</h1>
-<p><a href="references.html">一次資料</a> / <a href="../../../visualizations/polynomial_extensions/index.html">31モードの図解</a></p>
+<p><a href="references.html">一次資料</a> / <a href="../../../visualizations/polynomial_extensions/index.html">図解</a></p>
 <p>Q-01〜Q-09、Q-20〜Q-31、Q-33〜Q-42の31項目。Q-10〜Q-19とQ-32は欠番です。実装は既存の <code>convolution/</code>、<code>fps/</code>、<code>linear_recurrence/</code>、<code>set_function/</code> に置き、通常NTT・任意mod畳み込み・FPS・Kitamasa・集合畳み込みを共有します。</p>
 <p>Q-30は一次分数置換と逆変換、Q-38はラベル付きSET/SEQ/CYC、Q-42は交差サイズ別の和集合畳み込みに具体化しました。Q-36は次数・order上限付き推定とblock法による大引数計算です。任意の「特殊変換」や全てのHolonomic閉包演算を意味しません。</p>
 <div class="table-wrap"><table>
@@ -54,25 +54,25 @@
 <td>Q-04</td>
 <td><a href="../convolution/convolution_u64.html">mod 2^64 畳み込み</a></td>
 <td><a href="../../../convolution/convolution_u64.hpp">convolution/convolution_u64.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#wrap_convolution">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#convolution_u64">図解</a></td>
 </tr>
 <tr>
 <td>Q-05</td>
 <td><a href="../convolution/convolution_nimber.html">GF(2^64) 畳み込み</a></td>
 <td><a href="../../../convolution/convolution_nimber.hpp">convolution/convolution_nimber.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#nimber_convolution">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#convolution_nimber">図解</a></td>
 </tr>
 <tr>
 <td>Q-06</td>
 <td><a href="../convolution/transposed_convolution.html">転置原理・固定畳み込みの共有前計算</a></td>
 <td><a href="../../../convolution/transposed_convolution.hpp">convolution/transposed_convolution.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#transpose">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#transposed_convolution">図解</a></td>
 </tr>
 <tr>
 <td>Q-07</td>
 <td><a href="../convolution/ntt_doubling.html">NTT Doubling</a></td>
 <td><a href="../../../convolution/ntt_doubling.hpp">convolution/ntt_doubling.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#doubling">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#ntt_doubling">図解</a></td>
 </tr>
 <tr>
 <td>Q-08</td>
@@ -90,37 +90,37 @@
 <td>Q-20</td>
 <td><a href="../convolution/rader_fft.html">Rader FFT</a></td>
 <td><a href="../../../convolution/rader_fft.hpp">convolution/rader_fft.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#rader">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#rader_fft">図解</a></td>
 </tr>
 <tr>
 <td>Q-21</td>
 <td><a href="../convolution/bluestein_fft.html">Bluestein FFT</a></td>
 <td><a href="../../../convolution/bluestein_fft.hpp">convolution/bluestein_fft.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#bluestein">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#bluestein_fft">図解</a></td>
 </tr>
 <tr>
 <td>Q-22</td>
 <td><a href="../convolution/ntt64.html">Goldilocks 64bit NTT</a></td>
 <td><a href="../../../convolution/ntt64.hpp">convolution/ntt64.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#ntt64">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#ntt64">図解</a></td>
 </tr>
 <tr>
 <td>Q-23</td>
 <td><a href="../convolution/ntt_avx2.html">AVX2 NTT</a></td>
 <td><a href="../../../convolution/ntt_avx2.hpp">convolution/ntt_avx2.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#avx2">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#ntt_avx2">図解</a></td>
 </tr>
 <tr>
 <td>Q-25</td>
 <td><a href="../convolution/multidimensional_cyclic_convolution.html">多変数巡回畳み込み</a></td>
 <td><a href="../../../convolution/multidimensional_cyclic_convolution.hpp">convolution/multidimensional_cyclic_convolution.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#cyclic_tensor">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#multidimensional_cyclic_convolution">図解</a></td>
 </tr>
 <tr>
 <td>Q-26</td>
 <td><a href="../convolution/multiplicative_convolution.html">乗法剰余添字の畳み込み</a></td>
 <td><a href="../../../convolution/multiplicative_convolution.hpp">convolution/multiplicative_convolution.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#multiplicative">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#multiplicative_convolution">図解</a></td>
 </tr>
 <tr>
 <td>Q-27</td>
@@ -174,7 +174,7 @@
 <td>Q-35</td>
 <td><a href="../convolution/fast_middle_product.html">高速中間積</a></td>
 <td><a href="../../../convolution/fast_middle_product.hpp">convolution/fast_middle_product.hpp</a></td>
-<td><a href="../../../visualizations/polynomial_extensions/index.html#middle">図解</a></td>
+<td><a href="../../../visualizations/convolution/index.html#fast_middle_product">図解</a></td>
 </tr>
 <tr>
 <td>Q-36</td>

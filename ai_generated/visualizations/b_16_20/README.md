@@ -1,6 +1,8 @@
 # 3.16〜3.20 B項目の図解
 
-[31モードを開く](index.html) / [API・使用例・検証](../../docs/b_16_20/README.md) / [一次資料](../../docs/b_16_20/references.md) / [図解一覧](../index.html)。ローカルのHTMLを直接開けます。外部通信・追加パッケージは不要です。
+[図解を開く](index.html) / [API・使用例・検証](../../docs/b_16_20/README.md) / [一次資料](../../docs/b_16_20/references.md) / [図解一覧](../index.html)。ローカルのHTMLを直接開けます。外部通信・追加パッケージは不要です。
+
+> 畳み込みの 7 件（[relaxed_convolution](../convolution/index.html#relaxed_convolution)・[gcd_lcm_convolution](../convolution/index.html#gcd_lcm_convolution)・[min_plus_convolution](../convolution/index.html#min_plus_convolution)・[multidimensional_convolution](../convolution/index.html#multidimensional_convolution)・[convolution_large](../convolution/index.html#convolution_large)・[middle_product](../convolution/index.html#middle_product)・[chirp_z](../convolution/index.html#chirp_z)）は、新しい UI の[畳み込みの図解](../convolution/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 JSONの入力を変えて「入力を反映」を押し、最初・戻る・次へ・最後・再生で係数や内部状態を追います。表とセル図を連動させ、行列木では入力グラフも表示します。右下から個別のAPIへ辿れます。
 

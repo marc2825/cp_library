@@ -18,6 +18,8 @@
 
 > 高度な数論の 2 件（[primality](../number_theory_convolution/index.html#primality)・[rho](../number_theory_convolution/index.html#rho)）は、新しい UI の[高度な数論の図解](../number_theory_convolution/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 畳み込みの 1 件（[crt → convolution_mod](../convolution/index.html#convolution_mod)）は、新しい UI の[畳み込みの図解](../convolution/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 20モード。アルゴリズムを選び、JSON入力を変更して「入力を反映」で履歴を再構築します。最初・前後・最後・再生に対応し、各段階の候補・集約・親・履歴・rankを表と配列／グラフの図で表示します。入力変更は常に新しいバッチとして扱い、更新途中の状態から別操作を始めません。外部通信・追加パッケージは不要です。
 
 学習のため次の範囲に簡略化しています。
