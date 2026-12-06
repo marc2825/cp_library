@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../offline_query/static_range_inversions.hpp"><code>offline_query/static_range_inversions.hpp</code></a></p><h1 id="静的転倒数クエリd-27">静的転倒数クエリ（D-27）</h1>
 <p>既存のMo・FenwickTree・CoordinateCompressionを組み合わせた転倒数計算を、使用側から呼べる公開関数へ抽出しました。区間ごとの <code>i&lt;j</code> かつ <code>compare(a[j],a[i])</code> を満たす組数を返します。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#static_range_inversions">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/offline_query/index.html#static_range_inversions">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>static_range_inversions(values,queries,compare={},block_size=0)</code> → <code>vector&lt;long long&gt;</code>。queriesは <code>vector&lt;pair&lt;int,int&gt;&gt;</code> の半開区間。返却順は入力順です。</p>
 <p>Compareはstrict weak ordering。同値は転倒に含めません。全問い合わせを先に渡すオフラインAPIです。添字はMoのassert条件、組数はlong longに収まること。</p>

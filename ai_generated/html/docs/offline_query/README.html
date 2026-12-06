@@ -56,6 +56,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>このカテゴリの図解 19 件（下の追加分を含む）は <a href="../../../visualizations/offline_query/index.html">オフラインクエリ・二次元データ構造の図解</a> の 1 ページにまとめてあり、ページ上部のメニューで切り替えられます。Offline Dynamic Connectivity の図解は <a href="../../../visualizations/union_find/index.html#offline_dynamic_connectivity">Union-Find の図解</a> にあります。</p>
 <p>全体の入口は <code>#include &quot;offline_query/all.hpp&quot;</code>。点・長方形の型は <a href="../../../offline_query/rectangle.hpp">rectangle.hpp</a> / <a href="rectangle.html">型の説明</a> に分けています。</p>
 <p>Sweep Line は静的問題、CDQ は時刻を含む問題の具体的な基本形です。平面全体を確保せず、3.5 の <a href="../ordered_structure/coordinate_compression.html">座標圧縮</a> と 3.3 の <a href="../range_query/fenwick_tree.html">Fenwick Tree</a> を再利用します。任意の幾何イベント処理、長方形の面積、CDQ による DP 最適化は含みません（動的な二次元の問い合わせは<a href="dynamic_rectangle_affine_sum.html">Dynamic Rectangle Affine Sum</a>などで扱います）。</p>
 <h2 id="最初の使い方">最初の使い方 <a class="heading-anchor" href="#最初の使い方" aria-label="この見出しへのリンク">#</a></h2>
@@ -70,6 +71,7 @@
 <pre><code class="language-sh">python3 verify/run_offline_query.py
 python3 verify/run_offline_query.py --sanitize
 node verify/visualizations/offline_query_model_test.js
+node verify/visualizations/offline_query_variants_model_test.js
 node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>offline_query/ の全ヘッダの単独 include・逆順 include・複数翻訳単位、4 使用例、4 ジャッジ形式、debug/release の独立オラクル比較を行います。</p>
@@ -80,12 +82,12 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 <li>20 万要素／状態／操作、CDQ の展開後 50 万イベント。独自座標型（既定構築・== 不要）と加法群型。</li>
 <li>ジャッジ形式は各 600 クエリを独立した Python 解と比較。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></li>
 </ul>
-<p>図解は配列・辺列・点・問い合わせ・操作列を編集し、戻る／次へ／再生できます。入力を反映するとバッチ全体から履歴を作り直します。モデルは 647 バッチ・53,519 スナップショットを素朴解と比較します。</p>
+<p>図解は配列・辺列・点・問い合わせ・操作列を編集し、戻る／次へ／再生できます。入力を反映するとバッチ全体から履歴を作り直します。基本の 4 件のモデルは 647 バッチ・53,364 スナップショットを、追加分 15 件のモデルは約 10,500 操作を素朴解と比較します（Kd 木の形は libstdc++ の nth_element と同じ手順で作り、C++ と一致させています）。</p>
 <p><a href="references.html">参考資料と設計判断</a> / <a href="../../../visualizations/index.html">すべての図解</a> / <a href="../README.html">カテゴリ一覧</a></p>
 <h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="offline_dynamic_connectivity.html">Offline Dynamic Connectivity</a> / <a href="../../../visualizations/advanced/index.html#connectivity">操作できる図解</a></li>
-<li><a href="mo_with_updates.html">Mo with Updates</a> / <a href="../../../visualizations/advanced/index.html#mo">操作できる図解</a></li>
+<li><a href="offline_dynamic_connectivity.html">Offline Dynamic Connectivity</a> / <a href="../../../visualizations/union_find/index.html#offline_dynamic_connectivity">操作できる図解</a></li>
+<li><a href="mo_with_updates.html">Mo with Updates</a> / <a href="../../../visualizations/offline_query/index.html#mo_with_updates">操作できる図解</a></li>
 </ul>
 <p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
 <h2 id="a項目の追加2026-10-17">A項目の追加（2026-10-17） <a class="heading-anchor" href="#a項目の追加2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
@@ -103,31 +105,31 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 <td>二次元BIT（座圧版）</td>
 <td><a href="../../../offline_query/compressed_fenwick_tree_2d.hpp">hpp</a></td>
 <td><a href="compressed_fenwick_tree_2d.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#compressed_fenwick_tree_2d">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#compressed_fenwick_tree_2d">操作</a></td>
 </tr>
 <tr>
 <td>Range Set</td>
 <td><a href="../../../offline_query/range_set.hpp">hpp</a></td>
 <td><a href="range_set.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#range_set">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#range_set">操作</a></td>
 </tr>
 <tr>
 <td>Offline RMQ</td>
 <td><a href="../../../offline_query/offline_rmq.hpp">hpp</a></td>
 <td><a href="offline_rmq.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#offline_rmq">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#offline_rmq">操作</a></td>
 </tr>
 <tr>
 <td>Rollback Mo</td>
 <td><a href="../../../offline_query/rollback_mo.hpp">hpp</a></td>
 <td><a href="rollback_mo.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#rollback_mo">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#rollback_mo">操作</a></td>
 </tr>
 <tr>
 <td>Mo on Tree</td>
 <td><a href="../../../offline_query/mo_on_tree.hpp">hpp</a></td>
 <td><a href="mo_on_tree.html">説明</a></td>
-<td><a href="../../../visualizations/a_priority/index.html#mo_on_tree">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#mo_on_tree">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -147,19 +149,19 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 <td>長方形加算・長方形和</td>
 <td><a href="../../../offline_query/rectangle_add_rectangle_sum.hpp">hpp</a></td>
 <td><a href="rectangle_add_rectangle_sum.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#rectangle_add_rectangle_sum">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#rectangle_add_rectangle_sum">操作</a></td>
 </tr>
 <tr>
 <td>長方形加算・点取得</td>
 <td><a href="../../../offline_query/rectangle_add_point_get.hpp">hpp</a></td>
 <td><a href="rectangle_add_point_get.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#rectangle_add_point_get">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#rectangle_add_point_get">操作</a></td>
 </tr>
 <tr>
 <td>Kd-Tree</td>
 <td><a href="../../../offline_query/kd_tree.hpp">hpp</a></td>
 <td><a href="kd_tree.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#kd_tree">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#kd_tree">操作</a></td>
 </tr>
 <tr>
 <td>Range Tree（共通入口）</td>
@@ -171,26 +173,26 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 <td>Hilbert Order Mo</td>
 <td><a href="../../../offline_query/hilbert_order_mo.hpp">hpp</a></td>
 <td><a href="hilbert_order_mo.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#hilbert_order_mo">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#hilbert_order_mo">操作</a></td>
 </tr>
 <tr>
 <td>Static Range Count Distinct</td>
 <td><a href="../../../offline_query/static_range_count_distinct.hpp">hpp</a></td>
 <td><a href="static_range_count_distinct.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#static_range_count_distinct">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#static_range_count_distinct">操作</a></td>
 </tr>
 <tr>
 <td>Dynamic Rectangle Affine Sum</td>
 <td><a href="../../../offline_query/dynamic_rectangle_affine_sum.hpp">hpp</a></td>
 <td><a href="dynamic_rectangle_affine_sum.html">説明・usage</a></td>
-<td><a href="../../../visualizations/b_1_6/index.html#dynamic_rectangle_affine_sum">操作</a></td>
+<td><a href="../../../visualizations/offline_query/index.html#dynamic_rectangle_affine_sum">操作</a></td>
 </tr>
 </tbody>
 </table></div>
 <p>検証: <code>python3 verify/run_b_1_6.py</code> / <code>--sanitize</code> / <code>make verify-b-1-6</code>。<a href="../b_1_6/README.html">対応範囲・検証</a> / <a href="../b_1_6/references.html">一次資料</a>。</p>
 <h2 id="d項目の追加2026-10-24">D項目の追加（2026-10-24） <a class="heading-anchor" href="#d項目の追加2026-10-24" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="segment_tree_over_time.html">D-09：Segment Tree over Time</a> / <a href="../../../visualizations/data_structure_extensions/index.html#segment_tree_over_time">図解</a></li>
+<li><a href="segment_tree_over_time.html">D-09：Segment Tree over Time</a> / <a href="../../../visualizations/offline_query/index.html#segment_tree_over_time">図解</a></li>
 </ul>
 <p><a href="../data_structure_extensions/README.html">共通の検証・共有設計</a>。<code>make verify-data-structure-extensions</code>。</p>
 <ul>

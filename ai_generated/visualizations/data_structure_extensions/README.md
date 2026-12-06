@@ -9,6 +9,10 @@
 > 静的クエリの 2 件（[static_range_mex](../static_query/index.html#static_range_mex)・[range_majority](../static_query/index.html#range_majority)）は、新しい UI の[静的クエリの図解](../static_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 
 > 平衡二分探索木・永続データ構造の 2 件（[double_ended_priority_queue](../ordered_structure/index.html#double_ended_priority_queue)・[persistent_leftist_heap](../ordered_structure/index.html#persistent_leftist_heap)）は、新しい UI の[平衡二分探索木・永続データ構造の図解](../ordered_structure/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+>
+> オフラインクエリ・二次元データ構造の 1 件（[segment_tree_over_time](../offline_query/index.html#segment_tree_over_time)）は、新しい UI の[オフラインクエリ・二次元データ構造の図解](../offline_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+>
+> このページの図解はすべて新しい UI のページへ移しました。`index.html` を開くと、モードごとの移動先の一覧を表示します（古い URL の `#モード名` 付きで開くと、そのまま移動先へ転送します）。
 
 9つのモードを選び、JSON の値・区間・操作列を変更できます。先頭/前/次/最後、再生、サンプルの復元に対応します。配列は32要素、操作は40個、時間軸は16時刻・16頂点まで。整数は原則 ±100万までの JavaScript の安全整数です。
 

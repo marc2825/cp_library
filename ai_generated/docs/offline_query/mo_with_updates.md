@@ -5,7 +5,7 @@ documentation_of: //offline_query/mo_with_updates.hpp
 
 # Mo with Updates
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#mo) / [実装](../../offline_query/mo_with_updates.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/offline_query/index.html#mo_with_updates) / [実装](../../offline_query/mo_with_updates.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

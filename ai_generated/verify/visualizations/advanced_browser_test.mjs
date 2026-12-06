@@ -49,8 +49,9 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='wavelet')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  await evaluate("document.getElementById('mode').value='mo';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Mo with Updates'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({a:[],ops:[]})");await click('run');await check("document.getElementById('play').disabled && document.getElementById('next').disabled");
+  // 空の入力でも 1 手順だけ出して再生ボタンを止める（Mo with Updates は offline_query へ移したので凸 Min-Plus Convolution で確かめる）。
+  await evaluate("document.getElementById('mode').value='minplus';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='凸 Min-Plus Convolution'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({a:[],b:[]})");await click('run');await check("document.getElementById('play').disabled && document.getElementById('next').disabled");
   assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}

@@ -2,7 +2,7 @@
 
 図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は [issue #20](https://github.com/marc2825/cp_library/issues/20) にあります。
 
-共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
+共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）・[オフラインクエリ・二次元データ構造](offline_query/index.html)（19 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
 
 ## 見本
 
@@ -56,6 +56,8 @@
 | 図解ごとの印（根・この版で作った節点など。class は root・mark） | `--line-strong` の太い実線の枠。意味は凡例に書く |
 | 赤黒木の赤い節点（class は red） | `--line-strong` の太い破線の枠。凡例に「点線の枠：赤の節点」と書く |
 | 二分木の空いた側（class は ghost） | 描かない。片方の子しかない節点でも、子が左右どちらかを位置で示すための見えない節点 |
+| 平面の点・長方形（`F.plane`） | いまの点は `--now` で塗り、値が変わった点は `--changed` の枠に加えて形を◇にする。長方形は同じ枠の決まりで、半開区間の上端・右端は格子線の 0.3 手前に引く（`closed` なら 0.3 先）。kd 木の分割線は `--changed` の破線 |
+| 区間の横棒の探索位置（`F.bars` の probe） | `--line-strong` の太い破線の枠で、地は塗らない。いま見ている区間（hot）は `--now` の枠と太字 |
 
 グラフの辺、木の枝、配列のセルにも同じ決まりを当てます。図解に固有の状態を足すときは、凡例に載せ、色以外の手がかりを必ず付けます。
 
@@ -147,7 +149,7 @@
 |---|---|
 | [assets/viewer.css](assets/viewer.css) | 配色変数・部品・3 列の配置（1180px 以下で 2 列、899px 以下で 1 列）・図の状態の印 |
 | [assets/viewer.js](assets/viewer.js) | 枠の組み立て、入力欄と操作列の編集、手順の再生、タイムライン、キー操作、URL、名前で開く、表示切替。`Viewer.start(page)` で始める |
-| [assets/figures.js](assets/figures.js) | 共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒） |
+| [assets/figures.js](assets/figures.js) | 共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒・平面の点と長方形） |
 | [assets/adapters.js](assets/adapters.js) | 旧ページの計算モデル（`build` / `trace`）を手順の列に変える。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める |
 | [assets/moved.js](assets/moved.js) | 新しいページへ移した図解の一覧。旧ページはそのモードを選択肢から外し、古い URL を転送する |
 | [assets/entries.js](assets/entries.js) | 「図解を名前で開く」の検索用データ。`tools/build_visualization_index.py` が `entries.json` から作る |
@@ -159,7 +161,7 @@
 1. 新しいページの `app.js` に定義を書きます。旧ページのモデルを使うなら `Adapters.batch` / `Adapters.trace` で包みます。最初の例は旧ページの見本と同じ入力にし、C++ で確かめた期待値（`verify/*/visualization_expected.json`）をそのまま使えるようにします。
 2. `assets/moved.js` に移したモードを足し、旧ページの `index.html` で `../assets/moved.js` を読みます。
 3. `entries.json` の `page` を新しいページに直し、`docs/` からのリンクを `grep` で探して直します。
-4. 新しいページの browser test を書き、旧ページの browser test は `moved.kept()` で移したモードを外します。
+4. 新しいページの browser test を書き、旧ページの browser test は `moved.kept()` で移したモードを外します。旧ページの図解がすべて移ったときは、旧ページは移動先の一覧（`#moved-notice`）だけを表示します。旧ページの test はその一覧のリンク先がすべてあることを確かめます。
 5. 図解ごとに、C++ の実装・解説と図を突き合わせ、違いを「図で省略していること」に書きます。
 
 ## 実装するときの注意

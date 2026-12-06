@@ -271,7 +271,7 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#persistent_stack')");
   await evaluate("document.getElementById('search-dialog').close()");
-  const redirects=Object.entries(moved.MOVED.ordered_structure).map(([page,list])=>[page,list[0]]).concat(Object.keys(moved.RENAMED.advanced).map(mode=>["advanced",mode]));
+  const redirects=Object.entries(moved.MOVED.ordered_structure).map(([page,list])=>[page,list[0]]).concat(Object.keys(moved.RENAMED.advanced).filter(mode=>(moved.MOVED.ordered_structure.advanced||[]).includes(mode)).map(mode=>["advanced",mode]));
   for(const [page,mode] of redirects){
     const target=moved.renamed(page,mode);
     await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});

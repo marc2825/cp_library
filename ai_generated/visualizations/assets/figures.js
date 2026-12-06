@@ -210,15 +210,84 @@
     el.append(block(title, h("div", {class: "graph", style: "overflow-x: auto"}, box)));
   }
 
-  /** 区間 [l, r) を横棒で並べる。 */
-  function bars(el, {intervals, title}) {
-    if (!intervals.length) return;
-    const lo = Math.min(...intervals.map(p => p[0])), hi = Math.max(...intervals.map(p => p[1])), cols = Math.max(1, hi - lo);
+  /** 区間 [l, r) を横棒で並べる。hot は強調する棒の番号、probe = [l, r] は調べている区間（破線の棒）。目盛りが 24 を超えると 5 の倍数だけ書く。 */
+  function bars(el, {intervals, title, hot = [], probe = null}) {
+    const all = probe ? [...intervals, probe] : intervals;
+    if (!all.length) return;
+    const lo = Math.min(...all.map(p => p[0])), hi = Math.max(...all.map(p => Math.max(p[0] + 1, p[1]))), cols = Math.max(1, hi - lo);
+    const tick = v => (cols <= 24 || v % 5 === 0 ? v : "");
+    const row = ([l, r], cls, label) => h("div", {class: "bar-row", style: `--cols: ${cols}`},
+      h("div", {class: `bar${cls}`, style: `grid-column: ${l - lo + 1} / span ${Math.max(1, r - l)}`}, label));
     el.append(block(title, h("div", {class: "bars"},
-      h("div", {class: "axis", style: `--cols: ${cols}`, "aria-hidden": "true"}, Array.from({length: cols}, (_, i) => h("span", {}, lo + i))),
-      intervals.map(([l, r]) => h("div", {class: "bar-row", style: `--cols: ${cols}`},
-        h("div", {class: "bar", style: `grid-column: ${l - lo + 1} / span ${Math.max(1, r - l)}`}, `[${l}, ${r})`))))));
+      h("div", {class: "axis", style: `--cols: ${cols}`, "aria-hidden": "true"}, Array.from({length: cols}, (_, i) => h("span", {}, tick(lo + i)))),
+      intervals.map((p, k) => row(p, hot.includes(k) ? " now" : "", `[${p[0]}, ${p[1]})`)),
+      probe && row(probe, " probe", `調べる [${probe[0]}, ${probe[1]})`))));
   }
 
-  root.Figures = {cell, levels, strip, grid, cards, table, graph, bars, block, svg, LEGEND};
+  /** 平面の点・長方形・直線。軸ごとに、値の幅が 16 以下なら実際の間隔、それより広ければ値の順に等間隔で並べ、目盛りに値を書く。
+   *  points[k] = {x, y, label, sub?, state?}（同じ位置の点は 1 つにまとめる）。
+   *  rects[k] = {l, d, r, u, label?, state?, closed?}：半開区間 [l, r) × [d, u)。辺を目盛りの少し手前に引くので、右と上の辺の上の点は外に見える。
+   *    辺が null ならその向きの端まで、closed なら r と u の目盛りも含む（x ≤ r・y ≤ u）。
+   *  lines[k] = {x} か {y}（と label）。state は now・changed・dashed。 */
+  function plane(el, {points = [], rects = [], lines = [], title, empty = "点がありません。"}) {
+    const finite = v => typeof v === "number" && Number.isFinite(v);
+    const axis = values => {
+      const list = [...new Set(values.filter(finite))].sort((a, b) => a - b);
+      if (!list.length) list.push(0);
+      // 実際の間隔で並べる軸は両側に 1 目盛り余白を足す（端まで伸びる長方形が端の外へ続くと分かるように）
+      const linear = list[list.length - 1] - list[0] <= 16, lo = list[0] - (linear ? 1 : 0), hi = list[list.length - 1] + (linear ? 1 : 0);
+      const ticks = linear ? Array.from({length: hi - lo + 1}, (_, i) => lo + i) : list;
+      return {ticks, linear, pos: v => (linear ? v - lo : list.indexOf(v))};
+    };
+    const X = axis([...points.map(p => p.x), ...rects.flatMap(q => [q.l, q.r]), ...lines.map(q => q.x)]);
+    const Y = axis([...points.map(p => p.y), ...rects.flatMap(q => [q.d, q.u]), ...lines.map(q => q.y)]);
+    if (!points.length && !rects.length) { el.append(block(title, h("p", {class: "figure-empty"}, empty))); return; }
+    const unit = 38, left = 44, top = 22, w = X.ticks.length * unit, hgt = Y.ticks.length * unit;
+    const px = i => left + (i + 0.5) * unit, py = i => top + hgt - (i + 0.5) * unit;
+    const box = svg("svg", {viewBox: `0 0 ${left + w + 70} ${top + hgt + 30}`, width: left + w + 70, height: top + hgt + 30, role: "img", "aria-label": title || "平面"});
+    box.append(svg("rect", {class: "frame", x: left, y: top, width: w, height: hgt}));
+    X.ticks.forEach((v, i) => { box.append(svg("line", {class: "grid-line", x1: px(i), y1: top, x2: px(i), y2: top + hgt})); box.append(svg("text", {class: "tick", x: px(i), y: top + hgt + 16, "text-anchor": "middle"}, v)); });
+    Y.ticks.forEach((v, i) => { box.append(svg("line", {class: "grid-line", x1: left, y1: py(i), x2: left + w, y2: py(i)})); box.append(svg("text", {class: "tick", x: left - 8, y: py(i) + 4, "text-anchor": "end"}, v)); });
+    box.append(svg("text", {class: "tick axis-name", x: left + w + 8, y: top + hgt + 16}, X.linear ? "x" : "x（値の順）"));
+    box.append(svg("text", {class: "tick axis-name", x: 2, y: top - 8}, Y.linear ? "y" : "y（値の順）"));
+    const rank = {dashed: 0, "": 1, changed: 2, now: 3};
+    const order = rects.map((q, k) => k).sort((a, b) => (rank[rects[a].state || ""] ?? 1) - (rank[rects[b].state || ""] ?? 1) || a - b);
+    for (const k of order) {
+      const q = rects[k], shift = 0.3;
+      const x0 = finite(q.l) ? X.pos(q.l) - shift : -0.5, x1 = finite(q.r) ? X.pos(q.r) + (q.closed ? shift : -shift) : X.ticks.length - 0.5;
+      const y0 = finite(q.d) ? Y.pos(q.d) - shift : -0.5, y1 = finite(q.u) ? Y.pos(q.u) + (q.closed ? shift : -shift) : Y.ticks.length - 0.5;
+      if (!(x0 < x1) || !(y0 < y1)) continue;
+      const a = left + (x0 + 0.5) * unit, b = top + hgt - (y1 + 0.5) * unit;
+      box.append(svg("rect", {class: `region ${q.state || ""}`.trim(), x: a, y: b, width: (x1 - x0) * unit, height: (y1 - y0) * unit, rx: 3}));
+      if (q.label) box.append(svg("text", {class: `region-label ${q.state || ""}`.trim(), x: a + 4, y: b + 13}, q.label));
+    }
+    for (const q of lines) {
+      if (finite(q.x)) {
+        const x = px(X.pos(q.x));
+        box.append(svg("line", {class: "cut", x1: x, y1: top - 6, x2: x, y2: top + hgt}));
+        if (q.label) box.append(svg("text", {class: "cut-label", x: x + 4, y: top - 8}, q.label));
+      } else if (finite(q.y)) {
+        const y = py(Y.pos(q.y));
+        box.append(svg("line", {class: "cut", x1: left, y1: y, x2: left + w + 6, y2: y}));
+        if (q.label) box.append(svg("text", {class: "cut-label", x: left + w + 8, y: y + 4}, q.label));
+      }
+    }
+    const groups = new Map();
+    for (const p of points) {
+      const key = `${p.x},${p.y}`, g = groups.get(key) || {x: p.x, y: p.y, labels: [], subs: [], states: []};
+      g.labels.push(text(p.label)); if (p.sub !== undefined && p.sub !== "") g.subs.push(text(p.sub)); g.states.push(p.state || "");
+      groups.set(key, g);
+    }
+    for (const g of groups.values()) {
+      const x = px(X.pos(g.x)), y = py(Y.pos(g.y)), state = g.states.includes("now") ? "now" : g.states.includes("changed") ? "changed" : "";
+      const node = svg("g", {class: `pt ${state}`.trim()});
+      node.append(state === "changed" ? svg("rect", {class: "mark", x: x - 6, y: y - 6, width: 12, height: 12, transform: `rotate(45 ${x} ${y})`}) : svg("circle", {class: "mark", cx: x, cy: y, r: state === "now" ? 7 : 6}));
+      node.append(svg("text", {class: "pt-label", x: x + 9, y: y - 6}, g.labels.join("・")));
+      if (g.subs.length) node.append(svg("text", {class: "pt-sub", x: x + 9, y: y + 12}, g.subs.join("・")));
+      box.append(node);
+    }
+    el.append(block(title, h("div", {class: "graph plane", style: "overflow-x: auto"}, box)));
+  }
+
+  root.Figures = {cell, levels, strip, grid, cards, table, graph, bars, plane, block, svg, LEGEND};
 })(typeof window !== "undefined" ? window : globalThis);

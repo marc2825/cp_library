@@ -9,6 +9,8 @@
 > 静的クエリの 3 件（[disjoint_sparse_table](../static_query/index.html#disjoint_sparse_table)・[binary_trie](../static_query/index.html#binary_trie)・[fast_set](../static_query/index.html#fast_set)）は、新しい UI の[静的クエリの図解](../static_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 
 > 平衡二分探索木・永続データ構造の 6 件（[treap](../ordered_structure/index.html#treap)・[rbst](../ordered_structure/index.html#rbst)・[ordered_set](../ordered_structure/index.html#ordered_set)・[lazy_reversible_treap](../ordered_structure/index.html#lazy_reversible_treap)・[persistent_stack](../ordered_structure/index.html#persistent_stack)・[persistent_queue](../ordered_structure/index.html#persistent_queue)）は、新しい UI の[平衡二分探索木・永続データ構造の図解](../ordered_structure/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+>
+> オフラインクエリ・二次元データ構造の 5 件（[compressed_fenwick_tree_2d](../offline_query/index.html#compressed_fenwick_tree_2d)・[range_set](../offline_query/index.html#range_set)・[offline_rmq](../offline_query/index.html#offline_rmq)・[rollback_mo](../offline_query/index.html#rollback_mo)・[mo_on_tree](../offline_query/index.html#mo_on_tree)）は、新しい UI の[オフラインクエリ・二次元データ構造の図解](../offline_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 
 各モードのサンプルが入力形式を示します。演算は区間和/アフィン変換、集合は数値の昇順、木上Moは頂点集合の例です。任意のC++コールバックを実行する画面ではありません。配列は原則16要素、操作40個、Grayは6bit、部分集合対はn<=5、順列はn<=10。FastSetは10000以下、商列挙は10000以下、二次元は8×8以下。入力と途中結果はJavaScriptの安全な整数の範囲に制限します。
 

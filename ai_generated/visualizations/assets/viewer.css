@@ -253,6 +253,26 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .bars { display: flex; flex-direction: column; gap: 8px; }
 .bar-row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0; position: relative; }
 .bar { height: 26px; border: 2px solid var(--changed); background: var(--changed-soft); border-radius: 5px; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.bar.now { border-color: var(--now); background: var(--now-soft); font-weight: 700; }
+.bar.probe { border: 2px dashed var(--line-strong); background: transparent; color: var(--muted); }
+.plane .frame { fill: none; stroke: var(--line); }
+.plane .grid-line { stroke: var(--line); stroke-width: 1; }
+.plane .tick { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.plane .region { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+.plane .region.dashed { stroke-dasharray: 5 4; }
+.plane .region.changed { fill: var(--changed-soft); fill-opacity: .55; stroke: var(--changed); stroke-width: 2; }
+.plane .region.now { fill: var(--now-soft); fill-opacity: .6; stroke: var(--now); stroke-width: 2.5; }
+.plane .region-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.plane .region-label.now { fill: var(--now); font-weight: 700; }
+.plane .region-label.changed { fill: var(--changed-ink); font-weight: 700; }
+.plane .cut { stroke: var(--changed); stroke-width: 2; stroke-dasharray: 6 4; }
+.plane .cut-label { fill: var(--changed-ink); font-size: 11px; font-family: var(--mono); font-weight: 700; }
+.plane .pt .mark { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+.plane .pt.now .mark { fill: var(--now); stroke: var(--now); }
+.plane .pt.changed .mark { fill: var(--changed-soft); stroke: var(--changed); stroke-width: 2.5; }
+.plane .pt-label { fill: var(--ink); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.plane .pt.now .pt-label { fill: var(--now); font-weight: 700; }
+.plane .pt-sub { fill: var(--muted); font-size: 10px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .figure-empty { margin: 0; color: var(--muted); }
 
 /* ---- 図解を名前で開く ------------------------------------------------------- */

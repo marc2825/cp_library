@@ -7,7 +7,7 @@ documentation_of: //offline_query/static_range_inversions.hpp
 
 既存のMo・FenwickTree・CoordinateCompressionを組み合わせた転倒数計算を、使用側から呼べる公開関数へ抽出しました。区間ごとの `i<j` かつ `compare(a[j],a[i])` を満たす組数を返します。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#static_range_inversions)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/offline_query/index.html#static_range_inversions)
 
 ## API・使用条件
 

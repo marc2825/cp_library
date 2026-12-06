@@ -1248,13 +1248,6 @@
    "summary": "候補と内部状態を追い、元頂点・辺で答えを確認します。"
   },
   {
-   "page": "data_structure_extensions",
-   "mode": "segment_tree_over_time",
-   "code": "D-09",
-   "title": "Segment Tree over Time",
-   "summary": "入力を変えて、区間・版・復元する状態を追います。"
-  },
-  {
    "page": "union_find",
    "mode": "ordinary",
    "title": "Union-Find と連結成分",
@@ -2457,42 +2450,6 @@
    "summary": "3.6のRangeSetを共有し、半開区間の和集合を動的に管理します。接している区間も統合します。"
   },
   {
-   "page": "b_1_6",
-   "mode": "rectangle_add_rectangle_sum",
-   "title": "長方形加算・長方形和",
-   "summary": "矩形の四隅に差分を置きます。各差分の係数(w,-wx,-wy,wxy)を疎な2D BITで集計し、原点からの積分をwXY-wxY-wyX+wxyとして計算します。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "rectangle_add_point_get",
-   "title": "長方形加算・点取得",
-   "summary": "四隅の差分を座圧2D BITに追加し、点以下の差分和で値を得ます。upper_boundを使うので座標に1を足す必要がありません。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "kd_tree",
-   "title": "Kd-Tree",
-   "summary": "x/yを交互に中央値分割した静的Kd木です。各部分木の閉じたbounding boxで検索を枝刈りし、矩形内の点IDと最近点を求めます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "hilbert_order_mo",
-   "title": "Hilbert Order Mo",
-   "summary": "問い合わせの左右端を平面の点と見なし、Hilbert曲線の順に処理します。近い区間を続けて処理し、現在区間の移動量を抑えます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "static_range_count_distinct",
-   "title": "Static Range Count Distinct",
-   "summary": "問い合わせを右端順に並べ、各値の最後の出現位置だけをBITへ1として残します。区間和はその区間に現れる値の種類数になります。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "dynamic_rectangle_affine_sum",
-   "title": "Dynamic Rectangle Affine Sum",
-   "summary": "lazy作用付きのKd木へオンラインで点を追加します。部分木のbounding boxが矩形に含まれるときは、和と要素数から一括してw←aw+bを適用します。"
-  },
-  {
    "page": "final_a",
    "mode": "suffix_automaton",
    "title": "Suffix Automaton",
@@ -2834,48 +2791,6 @@
    "mode": "permutation_rank",
    "title": "順列のランク・アンランク",
    "summary": "0..n-1の順列を辞書順の0始まり順位と相互変換。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "compressed_fenwick_tree_2d",
-   "title": "二次元BIT（座圧版）",
-   "summary": "更新点だけ登録する疎な二次元BIT。登録後の点加算と長方形和はオンライン。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "range_set",
-   "title": "Range Set",
-   "summary": "半開区間の動的な和集合。追加で併合、削除で分割。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "offline_rmq",
-   "title": "Offline RMQ",
-   "summary": "静的な全区間最小値問い合わせを右端順にまとめて処理。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "rollback_mo",
-   "title": "Rollback Mo",
-   "summary": "削除が難しく、状態を履歴位置まで戻せる区間集計。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "mo_on_tree",
-   "title": "Mo on Tree",
-   "summary": "森の頂点パスをEuler列の区間に写し、偶奇のtoggleで集計。"
-  },
-  {
-   "page": "advanced",
-   "mode": "connectivity",
-   "title": "Offline Dynamic Connectivity",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
-  },
-  {
-   "page": "advanced",
-   "mode": "mo",
-   "title": "Mo with Updates",
-   "summary": "候補・集約・履歴をステップごとに確認できます。"
   },
   {
    "page": "advanced",
@@ -3565,32 +3480,154 @@
   {
    "page": "offline_query",
    "mode": "mo",
-   "title": "Mo's Algorithm",
-   "summary": "処理順を並べ替え、区間の両端と頻度を少しずつ更新します。"
+   "title": "Mo's algorithm（区間の両端を少しずつ動かす）",
+   "summary": "区間の問い合わせを左端のブロック順に並べ替え、両端を 1 つずつ動かして異なる値の個数を数える様子を追います。",
+   "source": "offline_query/mo.hpp",
+   "doc": "docs/offline_query/mo.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "mo_with_updates",
+   "title": "Mo with Updates（点更新を挟む Mo）",
+   "summary": "点更新を挟む問い合わせを (l, r, 時刻) のブロック順に並べ、区間と時刻を少しずつ動かします。",
+   "source": "offline_query/mo_with_updates.hpp",
+   "doc": "docs/offline_query/mo_with_updates.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "rollback_mo",
+   "title": "Rollback Mo（削除の代わりに巻き戻す Mo）",
+   "summary": "最大のように消せない集計を、右端は伸ばすだけ、左端は snapshot から足して巻き戻す Mo で求めます。",
+   "source": "offline_query/rollback_mo.hpp",
+   "doc": "docs/offline_query/rollback_mo.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "hilbert_order_mo",
+   "title": "Hilbert Order Mo（Hilbert 曲線の順に区間を動かす）",
+   "summary": "区間 (l, r) を平面の点と見て Hilbert 曲線の順に処理し、端の移動を抑えます。",
+   "source": "offline_query/hilbert_order_mo.hpp",
+   "doc": "docs/offline_query/hilbert_order_mo.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "mo_on_tree",
+   "title": "Mo on Tree（木のパスを Euler 順の区間にする）",
+   "summary": "木のパスを Euler 列の区間に直し、出現回数の偶奇で頂点を出し入れして、LCA を答える間だけ足します。",
+   "source": "offline_query/mo_on_tree.hpp",
+   "doc": "docs/offline_query/mo_on_tree.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "static_range_inversions",
+   "title": "Static Range Inversions（区間の転倒数を Mo＋BIT で）",
+   "summary": "Mo で区間を動かしながら、BIT で区間の中の大小の個数を数えて転倒数を保ちます。",
+   "source": "offline_query/static_range_inversions.hpp",
+   "doc": "docs/offline_query/static_range_inversions.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "static_range_count_distinct",
+   "title": "Static Range Count Distinct（区間の異なる値の個数）",
+   "summary": "右端を伸ばし、各値の最後の出現位置だけを BIT に残して、区間に現れる値の種類数を数えます。",
+   "source": "offline_query/static_range_count_distinct.hpp",
+   "doc": "docs/offline_query/static_range_count_distinct.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "offline_rmq",
+   "title": "Offline RMQ（単調スタックと親リンク）",
+   "summary": "右端を伸ばしながら単調スタックから外れた位置を次の小さい位置へつなぎ、最小の位置を経路圧縮でたどります。",
+   "source": "offline_query/offline_rmq.hpp",
+   "doc": "docs/offline_query/offline_rmq.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "range_set",
+   "title": "Range Set（半開区間の集合）",
+   "summary": "半開区間の集合で、接する区間の併合と、またがる区間の分割を std::map の上で追います。",
+   "source": "offline_query/range_set.hpp",
+   "doc": "docs/offline_query/range_set.md"
   },
   {
    "page": "offline_query",
    "mode": "pbs",
-   "title": "並列二分探索",
-   "summary": "同じ mid の判定を共有し、初期成立と最後まで不成立も確かめます。",
+   "title": "並列二分探索（Parallel Binary Search）",
+   "summary": "問い合わせごとの二分探索を同じ mid でまとめ、更新の列を 1 回走査するたびに探索範囲を半分にします。",
    "source": "offline_query/parallel_binary_search.hpp",
    "doc": "docs/offline_query/parallel_binary_search.md"
   },
   {
    "page": "offline_query",
+   "mode": "segment_tree_over_time",
+   "title": "Segment Tree over Time（時間軸のセグメント木と巻き戻し）",
+   "summary": "有効期間 [l, r) の辺を時間軸のセグメント木に置き、DFS で apply と Rollback DSU の巻き戻しを繰り返します。",
+   "source": "offline_query/segment_tree_over_time.hpp",
+   "doc": "docs/offline_query/segment_tree_over_time.md"
+  },
+  {
+   "page": "offline_query",
    "mode": "sweep",
-   "title": "Sweep Line",
-   "summary": "x の走査線と y の BIT で、半開長方形の重みをまとめます。",
+   "title": "Sweep Line（静的な長方形和）",
+   "summary": "点を x の順に BIT へ入れ、長方形の右の境界で足して左の境界で引き、長方形の中の重みの和を求めます。",
    "source": "offline_query/sweep_line.hpp",
    "doc": "docs/offline_query/sweep_line.md"
   },
   {
    "page": "offline_query",
    "mode": "cdq",
-   "title": "CDQ Divide and Conquer",
-   "summary": "時刻を二分し、左の更新が右の問いへ与える寄与と巻き戻しを追います。",
+   "title": "CDQ 分割統治（点の追加と長方形和）",
+   "summary": "時刻の列を半分に分け、左の点の追加が右の問い合わせに与える寄与を走査線と BIT で数えます。",
    "source": "offline_query/cdq_rectangle_sum.hpp",
    "doc": "docs/offline_query/cdq_rectangle_sum.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "compressed_fenwick_tree_2d",
+   "title": "Compressed Fenwick Tree 2D（座標圧縮した 2 次元 BIT）",
+   "summary": "登録した点だけを持つ 2 次元 BIT で、x の Fenwick の各節点が受け持つ y の Fenwick をたどります。",
+   "source": "offline_query/compressed_fenwick_tree_2d.hpp",
+   "doc": "docs/offline_query/compressed_fenwick_tree_2d.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "rectangle_add_point_get",
+   "title": "Rectangle Add Point Get（長方形加算・点取得）",
+   "summary": "長方形への加算を四隅の差分にし、点の値を x 以下・y 以下の差分の和として求めます。",
+   "source": "offline_query/rectangle_add_point_get.hpp",
+   "doc": "docs/offline_query/rectangle_add_point_get.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "rectangle_add_rectangle_sum",
+   "title": "Rectangle Add Rectangle Sum（長方形加算・長方形和）",
+   "summary": "四隅に 4 つの係数を置き、原点からの和を xy の多項式で求めて長方形和にします。",
+   "source": "offline_query/rectangle_add_rectangle_sum.hpp",
+   "doc": "docs/offline_query/rectangle_add_rectangle_sum.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "orthogonal_range_query",
+   "title": "Orthogonal Range Query（多次元の直交範囲の和と個数）",
+   "summary": "多次元の点の重みの和と個数を、箱の 2^D 個の角の prefix の包除で求めます。",
+   "source": "offline_query/orthogonal_range_query.hpp",
+   "doc": "docs/offline_query/orthogonal_range_query.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "kd_tree",
+   "title": "Kd-Tree（静的な点の矩形報告と最近点）",
+   "summary": "x と y の中央で交互に分けた Kd 木で、長方形の中の点の報告と最近点の探索を、部分木の箱で枝刈りしながら行います。",
+   "source": "offline_query/kd_tree.hpp",
+   "doc": "docs/offline_query/kd_tree.md"
+  },
+  {
+   "page": "offline_query",
+   "mode": "dynamic_rectangle_affine_sum",
+   "title": "Dynamic Rectangle Affine Sum（点の追加・長方形の一次関数作用・長方形和）",
+   "summary": "点を足せる Kd 木に一次関数の遅延作用を持たせ、長方形への作用と長方形和、偏った部分木の作り直しを追います。",
+   "source": "offline_query/dynamic_rectangle_affine_sum.hpp",
+   "doc": "docs/offline_query/dynamic_rectangle_affine_sum.md"
   },
   {
    "page": "graph_basic",
@@ -4483,20 +4520,6 @@
    "mode": "local",
    "title": "局所探索",
    "summary": "最初の改善と最良改善を切り替え、局所最適まで進みます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "static_range_inversions",
-   "code": "D-27",
-   "title": "静的転倒数クエリ",
-   "summary": "区間ごとの転倒数を、Mo の順序と Fenwick Tree で数えます。"
-  },
-  {
-   "page": "data_structure_advanced",
-   "mode": "orthogonal_range_query",
-   "code": "D-33",
-   "title": "多次元直交範囲クエリ",
-   "summary": "固定次元の静的な点集合で、軸に平行な箱の中の重みの和と点の数を答えます。"
   },
   {
    "page": "tree_extensions",
