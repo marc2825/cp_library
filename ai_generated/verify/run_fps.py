@@ -1,22 +1,47 @@
 #!/usr/bin/env python3
-"""3.17 polynomial/FPS: standalone headers, independent algebra, protocols and large inputs."""
+"""3.17 polynomial/FPS: standalone headers, the 32 doc examples, independent algebra, protocols, large inputs and the 21 extension headers against naive oracles."""
 import argparse
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = 998244353
-EXAMPLES = {
-    'polynomial': '0 3 3 \n2 1 3 \n16 16 16 3 \n2 6 \n0 1 1 1 \n1 2 3 0 0 \n',
-    'inv': '1 1 1 1 1 1 \n', 'log': '0 1 8 6 4 \n', 'exp': '1 1 9 3 5 \n',
-    'pow': '0 0 0 8 12 6 1 \n', 'sqrt': '0 2 1 0 0 0 \n',
-    'division': '3 16 4 \n15 \n', 'multipoint_evaluation': '1 6 0 \n',
-    'interpolation': '1 2 3 \n', 'taylor_shift': '0 14 3 \n', 'bostan_mori': '4 \n4 \n',
-}
+
+
+def documented_examples():
+    """Each doc's single cpp block must be its example; return (example, the output shown in the doc)."""
+    pairs = []
+    for doc in sorted((ROOT/'docs/fps').glob('*.md')):
+        if doc.stem in ('README', 'references'):
+            continue
+        text = doc.read_text(encoding='utf-8')
+        blocks = re.findall(r'```cpp\n(.*?)```', text, re.S)
+        example = next(p for p in (ROOT/f'examples/fps/{doc.stem}{s}.cpp' for s in ('', '_b')) if p.exists())
+        assert len(blocks) == 1 and blocks[0] == example.read_text(encoding='utf-8'), f'{doc.stem}: doc block differs from {example.name}'
+        outputs = re.findall(r'^出力:\n\n```text\n(.*?)```', text, re.S | re.M)
+        assert len(outputs) == 1, f'{doc.stem}: the doc must show the example output once'
+        pairs.append((example, outputs[0]))
+    return pairs
+
+
+def check_links():
+    """Local links in the fps docs (outside code) must point at existing files."""
+    count = 0
+    for doc in sorted((ROOT/'docs/fps').glob('*.md')):
+        prose = re.sub(r'`[^`\n]*`', '', re.sub(r'```.*?```', '', doc.read_text(encoding='utf-8'), flags=re.S))
+        for target in re.findall(r'\]\(([^)\s]+)\)', prose):
+            target = target.split('#')[0]
+            if not target or re.match(r'[a-z]+:', target):
+                continue
+            assert (doc.parent/unquote(target)).exists(), (doc.name, target)
+            count += 1
+    return count
 
 
 def run(command, **kwargs):
@@ -329,16 +354,21 @@ def main():
         run(compiler+flags+runtime+[str(temp/'first.cpp'), str(temp/'second.cpp'), '-o', str(temp/'multi')])
         run([str(temp/'multi')])
         print('reverse/mixed includes and multiple translation units passed', flush=True)
-        for name, want in EXAMPLES.items():
-            actual = run([str(compile(ROOT/f'examples/fps/{name}.cpp'))])
-            assert actual == want, (name, actual, want)
+        print(f'{check_links()} local document links passed', flush=True)
+        examples = documented_examples()
+        for example, want in examples:
+            # Examples may end lines with a space; the docs show them without it.
+            actual = run([str(compile(example))])
+            assert [line.rstrip() for line in actual.splitlines()] == want.splitlines(), (example.name, actual, want)
+        print(f'{len(examples)} doc blocks equal their examples; {len(examples)} example outputs match the docs', flush=True)
         for source in sorted((ROOT/'verify/fps').glob('*.test.cpp')):
             protocol(source.name.removesuffix('.test.cpp'), compile(source))
-        print('11 examples; 10 judge wrappers / 480 independent protocol cases passed', flush=True)
+        print('10 judge wrappers / 480 independent protocol cases passed', flush=True)
         for suffix, extra in [('_debug', []), ('_release', ['-DNDEBUG'])]:
             count = arbitrary_precision(compile(ROOT/'verify/fps/query_driver.cpp', suffix, extra))
             print(f'{suffix[1:]}: {count} arbitrary-precision protocol queries passed', flush=True)
             print(run([str(compile(ROOT/'verify/fps/unit_test.cpp', suffix, extra))]), end='', flush=True)
+            print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/fps/random_test.cpp', suffix, extra))]), end='', flush=True)
 
 
 if __name__ == '__main__':

@@ -17,138 +17,275 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#選び方">選び方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#316320-b項目">3.16〜3.20 B項目</a></li><li class="toc-h2"><a href="#q追加項目2026-10-26">Q追加項目（2026-10-26）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#一覧">一覧</a></li><li class="toc-h3"><a href="#多項式の基本演算">多項式の基本演算</a></li><li class="toc-h3"><a href="#fps-の-newton-法係数の漸化式">FPS の Newton 法・係数の漸化式</a></li><li class="toc-h3"><a href="#係数の取り出し合成変数変換">係数の取り出し・合成・変数変換</a></li><li class="toc-h3"><a href="#多点評価補間部分分数">多点評価・補間・部分分数</a></li><li class="toc-h3"><a href="#有限体の多項式gcd終結式因数分解">有限体の多項式（GCD・終結式・因数分解）</a></li><li class="toc-h2"><a href="#規約">規約</a></li><li class="toc-h2"><a href="#選び方">選び方</a></li><li class="toc-h2"><a href="#検証">検証</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="317-多項式形式的冪級数fps">3.17 多項式・形式的冪級数（FPS）</h1>
-<p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
-<p>S・A項目を <code>fps/</code> にまとめています。全体の入口は <a href="../../../fps/all.hpp">all.hpp</a>。3.16のNTTを明示的に再利用し、外部ライブラリ・modintの実行依存はありません。C++17の標準ライブラリだけで使えます。</p>
+<p>多項式の四則演算・微積分、FPS の inv・log・exp・pow・sqrt と疎な FPS・オンライン FPS・多変数 FPS・微分方程式、合成と逆関数、Bostan–Mori・Power Projection、多点評価・補間・部分分数、有限体の多項式（GCD・終結式・因数分解・根）を <code>fps/</code> に 32 ページでまとめています。</p>
+<p>C++17・<code>namespace cp</code>。<a href="../../../fps/all.hpp">all.hpp</a>でまとめて、個別ヘッダでも使えます。3.16 の NTT を再利用し、外部ライブラリ・modint の実行依存はありません。</p>
+<p><a href="../../../visualizations/fps/index.html">操作できる図解：33 件</a> / <a href="../../../examples/fps/">使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
+<h2 id="一覧">一覧 <a class="heading-anchor" href="#一覧" aria-label="この見出しへのリンク">#</a></h2>
+<p>分け方は図解のメニューと同じです（図解は多項式の基本演算を「和・差・積」と「微分・積分・先頭 n 項」の 2 件に分けています）。</p>
+<h3 id="多項式の基本演算">多項式の基本演算 <a class="heading-anchor" href="#多項式の基本演算" aria-label="この見出しへのリンク">#</a></h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>優先度</th>
-<th>説明・usage・API</th>
-<th>ヘッダ</th>
-<th>操作できる解説</th>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>S</td>
-<td><a href="polynomial.html">多項式の基本演算・微積分・切り詰め</a></td>
-<td><a href="../../../fps/polynomial.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#polynomial">図解</a></td>
+<td>和・差・積・微積分・一点評価</td>
+<td><a href="polynomial.html">polynomial</a></td>
+<td>積は NTT（短い方が 32 以下なら素朴な積）。和・差・積は末尾 0 を残す</td>
 </tr>
 <tr>
-<td>A</td>
-<td><a href="inv.html">FPS逆数 inv</a></td>
-<td><a href="../../../fps/inv.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#inv">図解</a></td>
+<td>商と余り</td>
+<td><a href="division.html">polynomial_divmod / quotient / remainder</a></td>
+<td>末尾 0 を除く。b が零なら domain_error</td>
 </tr>
 <tr>
-<td>A</td>
-<td><a href="log.html">FPS対数 log</a></td>
-<td><a href="../../../fps/log.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#log">図解</a></td>
+<td>f(x + c)</td>
+<td><a href="taylor_shift.html">taylor_shift</a></td>
+<td>長さ n ≤ Mod。c は long long</td>
 </tr>
 <tr>
-<td>A</td>
-<td><a href="exp.html">FPS指数 exp</a></td>
-<td><a href="../../../fps/exp.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#exp">図解</a></td>
-</tr>
-<tr>
-<td>A</td>
-<td><a href="pow.html">FPS非負整数乗 pow</a></td>
-<td><a href="../../../fps/pow.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#pow">図解</a></td>
-</tr>
-<tr>
-<td>A</td>
-<td><a href="sqrt.html">FPS平方根 sqrt</a></td>
-<td><a href="../../../fps/sqrt.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#sqrt">図解</a></td>
-</tr>
-<tr>
-<td>A</td>
-<td><a href="division.html">多項式除算・剰余</a></td>
-<td><a href="../../../fps/division.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#division">図解</a></td>
-</tr>
-<tr>
-<td>A</td>
-<td><a href="multipoint_evaluation.html">多点評価</a></td>
-<td><a href="../../../fps/multipoint_evaluation.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#multipoint">図解</a></td>
-</tr>
-<tr>
-<td>A</td>
-<td><a href="interpolation.html">多項式補間</a></td>
-<td><a href="../../../fps/interpolation.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#interpolation">図解</a></td>
-</tr>
-<tr>
-<td>A</td>
-<td><a href="taylor_shift.html">Taylor Shift（多項式の平行移動）</a></td>
-<td><a href="../../../fps/taylor_shift.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#taylor">図解</a></td>
-</tr>
-<tr>
-<td>A</td>
-<td><a href="bostan_mori.html">Bostan–Mori・線形漸化式の第n項</a></td>
-<td><a href="../../../fps/bostan_mori.hpp">実装</a></td>
-<td><a href="../../../visualizations/fps/index.html#bostan">図解</a></td>
+<td>不定和分 S(x+1) − S(x) = f(x)</td>
+<td><a href="polynomial_prefix_sum.html">polynomial_prefix_sum</a></td>
+<td>S(0) = 0。次数 + 1 &lt; Mod、NTT なし</td>
 </tr>
 </tbody>
 </table></div>
-<p>基本演算の説明には加減乗・微分・積分・係数切り詰めに加え、末尾0除去と一点評価も含みます。<a href="../../../visualizations/fps/index.html#calculus">微積分・切り詰め専用の図解</a>もあります。</p>
-<h2 id="共通仕様">共通仕様 <a class="heading-anchor" href="#共通仕様" aria-label="この見出しへのリンク">#</a></h2>
+<h3 id="fps-の-newton-法係数の漸化式">FPS の Newton 法・係数の漸化式 <a class="heading-anchor" href="#fps-の-newton-法係数の漸化式" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1/f</td>
+<td><a href="inv.html">fps_inv</a></td>
+<td>f₀ ≠ 0。ちょうど n 項</td>
+</tr>
+<tr>
+<td>log f</td>
+<td><a href="log.html">fps_log</a></td>
+<td>f₀ = 1</td>
+</tr>
+<tr>
+<td>exp f</td>
+<td><a href="exp.html">fps_exp</a></td>
+<td>f₀ = 0</td>
+</tr>
+<tr>
+<td>f^k</td>
+<td><a href="pow.html">fps_pow</a></td>
+<td>k は uint64。0^0 = 1</td>
+</tr>
+<tr>
+<td>√f</td>
+<td><a href="sqrt.html">fps_sqrt</a></td>
+<td>平方根がなければ nullopt</td>
+</tr>
+<tr>
+<td>項の少ない f の inv・log・exp・pow</td>
+<td><a href="sparse_fps.html">sparse_fps_*</a></td>
+<td>O(nk)、NTT なし。log・exp・pow は精度 ≤ Mod</td>
+</tr>
+<tr>
+<td>a を 1 項ずつ受け取る inv・exp</td>
+<td><a href="online_fps.html">OnlineFPSInverse / OnlineFPSExp</a></td>
+<td>Relaxed 畳み込み。容量 terms ≤ fps_max_size</td>
+</tr>
+<tr>
+<td>f(g) = x となる g</td>
+<td><a href="compositional_inverse.html">fps_compositional_inverse</a></td>
+<td>f₀ = 0、f₁ ≠ 0</td>
+</tr>
+<tr>
+<td>y′ = a·y + b、y′ = Σ c_j·y^j</td>
+<td><a href="differential_equation.html">fps_solve_linear_ode / fps_solve_polynomial_ode</a></td>
+<td>y(0) を指定。ちょうど n 項</td>
+</tr>
+<tr>
+<td>F[x_0, …]/(x_i^s_i) の演算</td>
+<td><a href="multivariate_fps.html">MultivariateFPS</a></td>
+<td>積は ∏(2s_i − 1) ≤ ntt_max_size</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="係数の取り出し合成変数変換">係数の取り出し・合成・変数変換 <a class="heading-anchor" href="#係数の取り出し合成変数変換" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P/Q の第 k 項・線形漸化式の第 n 項</td>
+<td><a href="bostan_mori.html">bostan_mori / linear_recurrence_nth</a></td>
+<td>Q₀ ≠ 0。k は uint64</td>
+</tr>
+<tr>
+<td>Σ w_i [x^i] g^k（k &lt; count）</td>
+<td><a href="power_projection.html">power_projection</a></td>
+<td>n ≥ 2、count ≥ 2 なら 6n − 3 ≤ ntt_max_size</td>
+</tr>
+<tr>
+<td>f(g(x)) mod x^n（g₀ ≠ 0 も可）</td>
+<td><a href="composition.html">fps_compose</a></td>
+<td>baby-step/giant-step</td>
+</tr>
+<tr>
+<td>f(g(x)) mod x^n（g₀ = 0）</td>
+<td><a href="fast_composition.html">fps_compose_fast</a></td>
+<td>O(n log² n)。容量は power_projection と同じ</td>
+</tr>
+<tr>
+<td>f(x/(1 − cx))</td>
+<td><a href="fractional_linear_transform.html">fps_fractional_linear_transform</a></td>
+<td>O(n²)、NTT なし</td>
+</tr>
+<tr>
+<td>重みごとの部分集合の個数</td>
+<td><a href="sharp_p_subset_sum.html">sharp_p_subset_sum</a></td>
+<td>limit &lt; Mod かつ limit &lt; fps_max_size</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="多点評価補間部分分数">多点評価・補間・部分分数 <a class="heading-anchor" href="#多点評価補間部分分数" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多数の点での値</td>
+<td><a href="multipoint_evaluation.html">multipoint_evaluation</a></td>
+<td>点の数 &lt; fps_max_size。重複点も可</td>
+</tr>
+<tr>
+<td>点と値から係数</td>
+<td><a href="interpolation.html">polynomial_interpolation</a></td>
+<td>法で相異なる点</td>
+</tr>
+<tr>
+<td>積木を使い回す評価・補間</td>
+<td><a href="subproduct_tree.html">SubproductTree</a></td>
+<td>構築 1 回で評価・補間を繰り返す</td>
+</tr>
+<tr>
+<td>P/∏(x − r_i)^m_i の分解</td>
+<td><a href="partial_fraction.html">partial_fraction_decomposition</a></td>
+<td>相異なる根、Σm_i &lt; fps_max_size</td>
+</tr>
+<tr>
+<td>多項式行列の行列式・M(start + count − 1)…M(start)</td>
+<td><a href="polynomial_matrix.html">polynomial_matrix_*</a></td>
+<td>行列式は Bareiss（任意の素数）、値の積は多点評価</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="有限体の多項式gcd終結式因数分解">有限体の多項式（GCD・終結式・因数分解） <a class="heading-anchor" href="#有限体の多項式gcd終結式因数分解" aria-label="この見出しへのリンク">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>実装・説明</th>
+<th>条件・結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>monic な gcd</td>
+<td><a href="polynomial_gcd.html">polynomial_gcd</a></td>
+<td>入力の長さ ≤ fps_max_size</td>
+</tr>
+<tr>
+<td>拡張 GCD・剰余逆元</td>
+<td><a href="polynomial_extended_gcd.html">polynomial_extended_gcd / polynomial_mod_inverse</a></td>
+<td>NTT なし、小さい標数でも可</td>
+</tr>
+<tr>
+<td>a^k mod m</td>
+<td><a href="polynomial_mod_pow.html">polynomial_mod_pow</a></td>
+<td>k は uint64。m が零なら domain_error</td>
+</tr>
+<tr>
+<td>終結式・判別式</td>
+<td><a href="polynomial_resultant.html">polynomial_resultant / polynomial_discriminant</a></td>
+<td>NTT なし。判別式は標数が次数を割る場合も根の差積と一致</td>
+</tr>
+<tr>
+<td>因数分解（無平方・次数ごと・Cantor–Zassenhaus）</td>
+<td><a href="polynomial_factorization.html">polynomial_factorization</a></td>
+<td>seed で再現できる Las Vegas 法</td>
+</tr>
+<tr>
+<td>根の列挙</td>
+<td><a href="polynomial_roots.html">polynomial_roots</a></td>
+<td>gcd(f, x^p − x) の一次因子だけを分ける</td>
+</tr>
+<tr>
+<td>根の和・積の多項式</td>
+<td><a href="composed_polynomial.html">polynomial_composed_sum / product</a></td>
+<td>deg a·deg b &lt; fps_max_size</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="規約">規約 <a class="heading-anchor" href="#規約" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><code>namespace cp</code>。係数は昇冪順の <code>vector&lt;int&gt;</code>。全APIは入力不変で、係数・点を[0,Mod)へ正規化します。INT_MIN/MAXも扱います。標準整数のまま計算する多項式や浮動小数点FPSはこのカテゴリに含めません。</li>
-<li>関数テンプレートの既定値はMod=998244353、Root=3。微積分・加減算・切り詰め等はModだけを指定します。Modは2以上2×10^9以下の素数。乗算を使うAPIはRootが原始根であることもコンパイル時に検査します。<a href="../convolution/ntt.html">NTTの仕様</a>と同じです。例: <code>&lt;17,3&gt;</code>、<code>&lt;97,5&gt;</code>、<code>&lt;1224736769,3&gt;</code>。</li>
-<li><code>fps_max_size&lt;Mod,Root&gt;()</code> はconstexprの共通精度上限L。NTT容量Cに対しC/2（C=1のみL=1）です。既定で2^22、法17では8、法97では16。全長の積を計算してから切り詰めるNewton法に必要な作業容量を確保するため、NTT自体の容量より小さくしています。上限超過はlength_errorです。</li>
-<li>inv/log/exp/pow/sqrtは出力項数nを必須で指定し、正確にn項を返します。不足入力は0、n次以上は無視。n=0は代数条件を調べず成功した空列を返します。powの指数0は1、sqrtの不成立はnulloptです。</li>
-<li>基本演算とTaylor Shiftは末尾0を保持。除算の商・剰余は末尾0を除き、零多項式は空。補間は点数と同じ長さで返します。<code>fps_truncate</code> は不足分を0で補い、<code>polynomial_trim</code> は長さを縮めます。</li>
-<li>不正な代数条件はdomain_error、入力長の不一致はinvalid_argument。メモリ確保自体が不可能な場合は通常のbad_alloc等です。負の長さ・指数・項番号を符号なし引数へ渡さないでください。</li>
+<li>係数は定数項から昇冪順の <code>vector&lt;int&gt;</code>。全 API は入力を変えず、係数・点を [0, Mod) に直します（INT_MIN / INT_MAX も可）。</li>
+<li>NTT を使う API のテンプレート引数は <code>&lt;Mod, Root&gt;</code>（既定 998244353, 3）で、Root が原始根であることもコンパイル時に確かめます（<a href="../convolution/ntt.html">NTT の仕様</a>と同じ。例：<code>&lt;17,3&gt;</code>、<code>&lt;97,5&gt;</code>、<code>&lt;1224736769,3&gt;</code>）。和・差・微積分・切り詰め・一点評価、疎な FPS、一次分数変換、拡張 GCD・終結式・因数分解・根・不定和分、多項式行列の行列式は <code>&lt;Mod&gt;</code> だけで、NTT を使わず小さい標数でも動きます。Mod は 2 以上 2×10^9 以下の素数です。</li>
+<li><code>fps_max_size&lt;Mod,Root&gt;()</code> は精度の共通上限 L で、NTT の容量 C の半分です（既定 2^22、法 17 では 8、法 97 では 16）。全長の積を作ってから切り詰める Newton 法の作業容量のため、NTT 自体の容量より小さくしています。超えると length_error です。</li>
+<li>2 変数・多次元の積を 1 本の列に詰める power_projection・fps_compose_fast・MultivariateFPS は、L より短くても NTT の容量を超えることがあります（法 17・97 では n = 3〜6 程度）。条件は各ページにあります。</li>
+<li>inv・log・exp・pow・sqrt は出力項数 n を指定し、ちょうど n 項を返します。足りない入力は 0、n 次以上は無視、n = 0 は条件を調べず空です。</li>
+<li>和・差・積と Taylor Shift は末尾 0 を残し、除算・GCD などの多項式の結果は末尾 0 を除きます（零多項式は空）。<code>fps_truncate</code> は不足分を 0 で補い、<code>polynomial_trim</code> は長さを縮めます。</li>
+<li>例外：代数的な条件の違反は domain_error、長さ・容量の超過は length_error、入力の個数・形の不一致は invalid_argument です（部分分数の重複した根、DDF の入力、剰余逆元の定数の法も invalid_argument）。どの検査が先かは各ページにあります。</li>
 </ul>
 <h2 id="選び方">選び方 <a class="heading-anchor" href="#選び方" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>必要な処理</th>
-<th>使うAPI・注意</th>
+<th>使う API・注意</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>a+b / a−b / a*b</td>
-<td>polynomial_add / polynomial_subtract / polynomial_multiply</td>
-</tr>
-<tr>
-<td>a/bの低次n項</td>
-<td>a*fps_inv(b,n)をn項で切る。b₀≠0</td>
+<td>a/b の低次 n 項</td>
+<td>a·fps_inv(b, n) を n 項で切る。b₀ ≠ 0</td>
 </tr>
 <tr>
 <td>多項式としての商・余り</td>
-<td>polynomial_divmod。bが非零ならb₀=0も可</td>
+<td>polynomial_divmod。b が非零なら b₀ = 0 も可</td>
 </tr>
 <tr>
 <td>一点での値</td>
-<td>polynomial_evaluate。Horner法O(n)</td>
+<td>polynomial_evaluate。Horner 法 O(n)</td>
 </tr>
 <tr>
-<td>多数の任意の点</td>
-<td>multipoint_evaluation。重複点も可</td>
+<td>同じ点の集合で何度も評価・補間</td>
+<td>SubproductTree</td>
 </tr>
 <tr>
-<td>点と値から係数を復元</td>
-<td>polynomial_interpolation。法で異なる点が必要</td>
+<td>f(g(x))</td>
+<td>g₀ = 0 で長いなら fps_compose_fast、g₀ ≠ 0 や小さい法なら fps_compose</td>
 </tr>
 <tr>
-<td>f(x+c)</td>
-<td>taylor_shift。有限多項式の高次も寄与</td>
-</tr>
-<tr>
-<td>P/Qの遠い係数</td>
-<td>bostan_mori。uint64の項番号</td>
+<td>小さい法・長い入力の gcd</td>
+<td>polynomial_extended_gcd（NTT の容量の制限なし）</td>
 </tr>
 <tr>
 <td>既知の線形漸化式の遠い項</td>
@@ -156,45 +293,25 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="ローカル検証">ローカル検証 <a class="heading-anchor" href="#ローカル検証" aria-label="この見出しへのリンク">#</a></h2>
+<p>行列累乗・Kitamasa・Berlekamp–Massey による推定との比較は<a href="../linear_recurrence/README.html">3.18 線形漸化式・母関数</a>にまとめています。Bostan–Mori は両カテゴリの入口から同じ実装を使えます。</p>
+<h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">python3 verify/run_fps.py
 python3 verify/run_fps.py --sanitize
 node verify/visualizations/fps_model_test.js
+node verify/visualizations/fps_variants_model_test.js
 node verify/visualizations/fps_browser_test.mjs --browser /path/to/chromium
 </code></pre>
-<p><code>--compiler clang++</code>でコンパイラを変更できます。ASan/UBSanはdebug/releaseで実行します。この開発環境ではサンドボックス内のptrace制約を避けるため、ASan/UBSan/LeakSanitizerを有効にした同じ検証を、承認手順でサンドボックス外実行し成功しています。</p>
-<p>14ヘッダ、11使用例、10ジャッジ形式・480ケース、Python任意精度4,352クエリを検証します。逆数の係数漸化式、expの微分方程式、二分累乗、Horner、直接Lagrange、階乗を使わない平行移動、特性多項式の剰余と比較します。小さい系列の全探索、ランダム、65,536項、8,192点、4,096次の漸化式を含みます。詳細は各APIの検証範囲を参照してください。オンラインACは未確認です。</p>
-<p>図解は12モード。入力変更・戻る／次へ／再生・境界例に対応します。係数の表、Newton法の補正と確定精度、積木の構築／剰余／補間、Bostan–Moriの偶奇抽出を表示します。図の積と除算は定義式・筆算を使い、C++のNTTと反転による高速化は再現しません。</p>
-<p>行列累乗・Kitamasa・Berlekamp–Masseyによる推定との比較は<a href="../linear_recurrence/README.html">3.18 線形漸化式・母関数</a>にまとめています。Bostan–Moriは両カテゴリの入口から同じ実装を使えます。</p>
-<h2 id="316320-b項目">3.16〜3.20 B項目 <a class="heading-anchor" href="#316320-b項目" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>--compiler clang++</code> でコンパイラを変更できます。全図解モデルは <code>make verify-visualizations</code>。Python/npm の追加パッケージは不要です。</p>
+<p><code>fps/</code> の全 36 ヘッダ（all.hpp・detail を含む）の単独／逆順／混在 include と複数翻訳単位を検証します。32 個の解説のコードが使用例と同じであること、使用例 32 個の出力が解説の出力と同じであること、解説の中のリンク先があることも確かめます。</p>
+<p>基本の 11 件（polynomial・inv・log・exp・pow・sqrt・division・multipoint_evaluation・interpolation・taylor_shift・bostan_mori）は、10 ジャッジ形式・480 ケースと Python 任意精度 4,352 クエリを検証します。逆数の係数漸化式、exp の微分方程式、二分累乗、Horner、直接 Lagrange、階乗を使わない平行移動、特性多項式の剰余と比較します。小さい系列の全探索、ランダム、65,536 項、8,192 点、4,096 次の漸化式を含みます。</p>
+<p>ほかの 21 件は <a href="../../../verify/fps/random_test.cpp">random_test.cpp</a> で、素朴な別実装と乱択で比べます。</p>
 <ul>
-<li><a href="composition.html">FPS合成</a> / <a href="../../../visualizations/fps/index.html#composition">操作できる図解</a></li>
-<li><a href="compositional_inverse.html">FPS合成逆関数</a> / <a href="../../../visualizations/fps/index.html#compositional_inverse">操作できる図解</a></li>
-<li><a href="sparse_fps.html">Sparse FPS</a> / <a href="../../../visualizations/fps/index.html#sparse_fps">操作できる図解</a></li>
-<li><a href="online_fps.html">Online FPS</a> / <a href="../../../visualizations/fps/index.html#online_fps">操作できる図解</a></li>
-<li><a href="polynomial_gcd.html">Polynomial GCD</a> / <a href="../../../visualizations/fps/index.html#polynomial_gcd">操作できる図解</a></li>
-<li><a href="polynomial_mod_pow.html">Polynomial Mod Pow</a> / <a href="../../../visualizations/fps/index.html#polynomial_mod_pow">操作できる図解</a></li>
-<li><a href="subproduct_tree.html">Subproduct Tree</a> / <a href="../../../visualizations/fps/index.html#subproduct_tree">操作できる図解</a></li>
-<li><a href="partial_fraction.html">Partial Fraction Decomposition</a> / <a href="../../../visualizations/fps/index.html#partial_fraction">操作できる図解</a></li>
+<li>NTT を使う関数は法 17・97・998244353 で、fps_max_size・NTT の容量の境目をまたぐ長さを選び、投げる例外の種類まで確かめます。</li>
+<li>体の演算だけの関数は法 2・3・5・7 でも比べます。標数が次数を割る場合（微分で次数が落ちる、p 乗の因子）を含めます。</li>
+<li>終結式は Sylvester 行列の行列式、判別式は f′ の次数を n − 1 とみた Sylvester 行列、因数分解の因子は Rabin の既約判定、合成の和・積は各点での終結式、行列式は順列の和と比べます。</li>
 </ul>
-<p><a href="../b_16_20/README.html">全31項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code> / <code>make verify-b-16-20</code>。</p>
-<h2 id="q追加項目2026-10-26">Q追加項目（2026-10-26） <a class="heading-anchor" href="#q追加項目2026-10-26" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../polynomial_extensions/README.html">Q全31項目と検証</a>。既存APIを保持し、以下を追加しました。</p>
-<ul>
-<li>Q-01 <a href="polynomial_extended_gcd.html">多項式拡張GCD・剰余逆元</a> / <a href="../../../visualizations/fps/index.html#polynomial_extended_gcd">図解</a></li>
-<li>Q-02 <a href="polynomial_resultant.html">終結式・判別式</a> / <a href="../../../visualizations/fps/index.html#polynomial_resultant">図解</a></li>
-<li>Q-03 <a href="polynomial_factorization.html">有限体上の多項式因数分解</a> / <a href="../../../visualizations/fps/index.html#polynomial_factorization">図解</a></li>
-<li>Q-08 <a href="sharp_p_subset_sum.html">Sharp P Subset Sum</a> / <a href="../../../visualizations/fps/index.html#sharp_p_subset_sum">図解</a></li>
-<li>Q-09 <a href="polynomial_prefix_sum.html">多項式の不定和分</a> / <a href="../../../visualizations/fps/index.html#polynomial_prefix_sum">図解</a></li>
-<li>Q-27 <a href="power_projection.html">Power Projection</a> / <a href="../../../visualizations/fps/index.html#power_projection">図解</a></li>
-<li>Q-28 <a href="polynomial_roots.html">有限体の根の列挙</a> / <a href="../../../visualizations/fps/index.html#polynomial_roots">図解</a></li>
-<li>Q-29 <a href="fast_composition.html">高速FPS合成</a> / <a href="../../../visualizations/fps/index.html#fast_composition">図解</a></li>
-<li>Q-30 <a href="fractional_linear_transform.html">FPSの一次分数変数変換</a> / <a href="../../../visualizations/fps/index.html#fractional_linear_transform">図解</a></li>
-<li>Q-31 <a href="multivariate_fps.html">多変数FPS</a> / <a href="../../../visualizations/fps/index.html#multivariate_fps">図解</a></li>
-<li>Q-33 <a href="differential_equation.html">FPSの微分方程式</a> / <a href="../../../visualizations/fps/index.html#differential_equation">図解</a></li>
-<li>Q-24 <a href="polynomial_matrix.html">多項式行列式・評価行列Prefix Product</a> / <a href="../../../visualizations/fps/index.html#polynomial_matrix">図解</a></li>
-<li>Q-34 <a href="composed_polynomial.html">Composed Sum / Product</a> / <a href="../../../visualizations/fps/index.html#composed_polynomial">図解</a></li>
-</ul>
+<p>B 項目（3.16〜3.20）と Q 追加項目は、<a href="../b_16_20/README.html">b_16_20</a>・<a href="../polynomial_extensions/README.html">polynomial_extensions</a> の runner でも使用例と比較検証を確かめます。</p>
+<p><a href="../../../verify/run_fps.py">検証入口</a>：通常／ASan・UBSan、debug/release。オンライン AC は未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/fps/README.md">docs/fps/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

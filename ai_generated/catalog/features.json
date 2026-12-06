@@ -4747,7 +4747,7 @@
       "verification": "unknown",
       "source": "ai_generated/fps/all.hpp",
       "documentation": "ai_generated/docs/fps/README.md",
-      "description": "S・A項目を fps/ にまとめています。全体の入口は all.hpp。3.16のNTTを明示的に再利用し、外部ライブラリ・modintの実行依存はありません。C++17の標準ライブラリだけで使えます。",
+      "description": "多項式の四則演算・微積分、FPS の inv・log・exp・pow・sqrt と疎な FPS・オンライン FPS・多変数 FPS・微分方程式、合成と逆関数、Bostan–Mori・Power Projection、多点評価・補間・部分分数、有限体の多項式（GCD・終結式・因数分解・根）を fps/ に 32 ページでまとめています。",
       "keywords": [
         "fps",
         "形式的冪級数・多項式"
@@ -4789,7 +4789,7 @@
       "verification": "unknown",
       "source": "ai_generated/fps/composed_polynomial.hpp",
       "documentation": "ai_generated/docs/fps/composed_polynomial.md",
-      "description": "polynomial_composed_sum(a,b)、polynomial_composed_product(a,b)。",
+      "description": "polynomial_composed_sum<Mod,Root>(a,b)、polynomial_composed_product<Mod,Root>(a,b)。",
       "keywords": [
         "fps",
         "形式的冪級数・多項式"
@@ -4854,7 +4854,7 @@
       "verification": "unknown",
       "source": "ai_generated/fps/differential_equation.hpp",
       "documentation": "ai_generated/docs/fps/differential_equation.md",
-      "description": "fps_solve_linear_ode(a,b,initial,n)、fps_solve_polynomial_ode(coefficients,initial,n)。後者は y'=Σcoefficientsjy^j。",
+      "description": "fps_solve_linear_ode<Mod,Root>(a,b,int initial,size_t n) はy′=a(x)y+b(x)、fps_solve_polynomial_ode<Mod,Root>(coefficients,int initial,size_t n) はy′=Σ_j c_j(x)·y^j（c_j=coefficients[j]",
       "keywords": [
         "fps",
         "形式的冪級数・多項式"

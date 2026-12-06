@@ -7,13 +7,13 @@ documentation_of: //fps/polynomial_mod_pow.hpp
 
 多項式環の剰余として非負整数冪を計算します。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/fps/index.html#polynomial_mod_pow) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [B項目の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/fps/index.html#polynomial_mod_pow) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 
-`polynomial_mod_pow<Mod,Root>(a,uint64 exponent,modulus)`。法多項式は非零、定数法の結果は空。
+`polynomial_mod_pow<Mod,Root>(a,uint64 exponent,modulus)`。法多項式は非零（零は`domain_error`）、定数法の結果は空。
 
-二分累乗ごとに剰余を取ります。指数0でも法を検査。既存polynomial_divmodの有効長上限Lは全中間積にも適用されるので、安全な十分条件は|a|≤L、2D−1≤L、|modulus|≤L。出力はtrimされます。
+二分累乗ごとに剰余を取ります。指数0でも法を検査。既存polynomial_divmodの有効長上限Lは全中間積にも適用されるので、安全な十分条件は|a|≤L、2D−1≤L、|modulus|≤L（Dは法の次数）で、途中の長さが超えると`length_error`。出力はtrimされます。
 
 ## usage
 
@@ -42,6 +42,8 @@ int main() {
 
 ## 使用する問題・検証範囲
 
-[Pow of Formal Power Series](https://judge.yosupo.jp/problem/pow_of_formal_power_series)の法x^n版や、線形漸化式の特性多項式による還元。
+[Kth Term of Linearly Recurrent Sequence](https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence)のx^k mod 特性多項式（線形漸化式の還元）。
 
 小指数の繰り返し積と剰余、uint64最大指数、定数法を比較。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+
+`python3 verify/run_fps.py`でも、[素朴な別実装との乱択比較](../../verify/fps/random_test.cpp)（法17・97・998244353と容量の境目、例外の種類）を debug/release・ASan/UBSan で実行します。

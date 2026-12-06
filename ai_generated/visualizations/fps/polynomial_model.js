@@ -417,13 +417,15 @@
     if (!f.length) { value = 0n; emit("零多項式", "0 の多項式の判別式は 0 と決めています。", {}, [vars("結果", [["disc", "0"]])]); }
     else if (f.length <= 2) { value = 1n; emit("定数・1 次式", "定数と 1 次式の判別式は 1 と決めています。", {}, [vars("結果", [["disc", "1"]])]); }
     else {
-      const n = f.length - 1, d = derivative(f, F);
-      emit("微分", "f′ を求め、Res(f, f′) を計算します。", {}, [poly("f", f), poly("f′", d)]);
+      const n = f.length - 1, d = derivative(f, F), drop = d.length ? n - A.trim(d, F).length : 0, lc = f[f.length - 1];
+      emit("微分", drop && A.trim(d, F).length
+        ? `f′ を求め、Res(f, f′) を計算します。標数 ${F.p} が次数 ${n} を割るので f′ の次数が ${drop} 下がります。判別式は f′ の次数を形式的に n − 1 とみるので、あとで lc(f)^${drop} を掛けます。`
+        : "f′ を求め、Res(f, f′) を計算します。", {}, [poly("f", f), poly("f′", A.trim(d, F))]);
       const r = resultantCore(f, d, F, emit);
-      let v = r.value * inv(f[f.length - 1], F) % F.p;
+      let v = r.value * powmod(lc, BigInt(drop), F.p) % F.p * inv(lc, F) % F.p;
       if (n % 4 === 2 || n % 4 === 3) v = minus(v, F);
       value = v;
-      emit("判別式", `Res(f, f′) = ${r.value} を lc(f) = ${f[f.length - 1]} で割り、n = ${n} なので符号は ${n % 4 === 2 || n % 4 === 3 ? "−" : "+"} です。`, {},
+      emit("判別式", `Res(f, f′) = ${r.value}${drop && r.value ? ` に lc(f)^${drop} を掛けて` : " を"} lc(f) = ${lc} で割り、n = ${n} なので符号は ${n % 4 === 2 || n % 4 === 3 ? "−" : "+"} です。`, {},
         [vars("結果", [["Res(f, f′)", S(r.value)], ["disc(f)", S(value)]]), table("Euclid 型の計算", ["操作", "a", "b", "係数"], r.rows)]);
     }
     return {steps, answers: {}, result: {value: S(value)}, raw: S(value)};

@@ -22,12 +22,12 @@
 <p><a href="README.html">カテゴリ</a> / <a href="../polynomial_extensions/README.html">Q全31項目</a> / <a href="../../../fps/fast_composition.hpp">実装</a> / <a href="../../../visualizations/fps/index.html#fast_composition">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>fps_compose_fast&lt;Mod,Root&gt;(outer,inner,n)</code> → <code>outer(inner)</code> mod x^n。</p>
-<p>inner(0)=0。outerはn項まで参照。非零定数を持つ有限多項式合成は既存fps_composeを使う。内部パッキングのNTT容量も必要。</p>
-<p>C++17、namespace <code>cp</code>。係数列は昇冪です。多項式を正規化するAPIでは末尾0を除き、ゼロ多項式を空配列で返します。FPS・畳み込み・変換の出力長は各APIの精度や入力長に従います。通常のmod係数は負数を正規化して返します。個別ヘッダと所属カテゴリの <code>all.hpp</code> から利用できます。NTTを共有するAPIの既定は <code>Mod=998244353, Root=3</code>、元のNTTの素数・原始根・容量条件を引き継ぎます。64bit/GF/複素数の係数型と規約は上記の専用APIに従います。</p>
-<p>入力形状の不一致は <code>invalid_argument</code>、代数的な前提違反は <code>domain_error</code>、長さ・明示的予算超過は <code>length_error</code> です。NTT容量検査が先に行われる場合は代数的前提の検査より先に <code>length_error</code> となります。メモリ割当失敗は標準例外に従います。</p>
+<p>inner[0]≠0は<code>domain_error</code>（ほかの検査より先、n=0でも）。outerは先頭n項だけを参照し、outerが空ならn個の0を返します。inner[0]≠0の有限多項式の合成は<a href="composition.html">fps_compose</a>を使います。outerが空でなければn≤fps_max_size、さらにouterが2項以上かつn≥2なら最初の段の2変数の積（長さ6n−3）がntt_max_size以下である必要があり、超えると<code>length_error</code>（既定の法ではn≤1,398,101、法97ではn≤5、法17ではn≤3）。</p>
+<p>C++17、namespace <code>cp</code>。既定は <code>Mod=998244353, Root=3</code>（NTTの素数と原始根）。結果はちょうどn項です。</p>
+<p>例外は上の<code>domain_error</code>と<code>length_error</code>だけです。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>Power Projectionの各線形作用を逆順に転置するKinoshita–Li型の構成。既存BSGSを呼び直していない。</p>
-<p>O(n log² n)時間・O(n log n)領域。n≤NTT容量/8なら内部積容量を安全に満たす保守的目安。 ここで <code>M(n)</code> はNTT多項式積の時間です。実用上の上限は計算量・パディング・領域から判断してください。</p>
+<p>Power Projectionの各線形作用を逆順に転置するKinoshita–Li型の構成。</p>
+<p>O(n log² n)時間・O(n log n)領域。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../../examples/fps/fast_composition.cpp">コンパイルして動かすソース</a>。</p>
 <pre><code class="language-cpp">#include &quot;fps/fast_composition.hpp&quot;
@@ -45,7 +45,7 @@ int main() { print(cp::fps_compose_fast({1, 2, 3}, {0, 1, 2}, 6)); }
 </code></pre>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/composition_of_formal_power_series">Composition of Formal Power Series</a>。</p>
-<p><a href="../polynomial_extensions/README.html#%E6%A4%9C%E8%A8%BC">Qの比較検証</a>で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。</p>
+<p><a href="../polynomial_extensions/README.html#%E6%A4%9C%E8%A8%BC">Qの比較検証</a>で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。<code>python3 verify/run_fps.py</code>でも、<a href="../../../verify/fps/random_test.cpp">素朴な別実装との乱択比較</a>（法17・97・998244353と容量の境目、例外の種類）を debug/release・ASan/UBSan で実行します。</p>
 <p><a href="../polynomial_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/fps/index.html#fast_composition">図解</a>は C++ と同じ値・同じ例外の条件で動きます。図で省略していることは、図解の「図で省略していること」に書いています。</p>
 </main>
 </div>
