@@ -1,4 +1,5 @@
 ---
+title: オンライン集合関数畳み込み（Q-41）
 documentation_of: //set_function/online_subset_convolution.hpp
 ---
 
@@ -8,19 +9,17 @@ documentation_of: //set_function/online_subset_convolution.hpp
 
 ## API・使用条件
 
-`OnlineSubsetConvolution<Mod>(bits)`、`push(a_mask,b_mask)` → 当該maskのsubset convolution、`size()`、`max_size()`。
+`OnlineSubsetConvolution<Mod>(bits)` を作り、mask = 0, 1, 2, … の順に `push(a[mask], b[mask])` を呼ぶと、h[mask] = Σ_(T⊆mask) a[T]·b[mask∖T] を返します。いま push した a[mask]・b[mask] もその場で使います（mask ≠ ∅ なら、h[mask] は a[mask]·b[∅] + a[∅]·b[mask] を含みます）。次に渡す値は、それまでに返した値から決めてかまいません。`size()` は push した個数、`max_size()` は 2^bits です。
 
-maskの数値順に両列を入力。次入力が以前の出力に依存してよい。bits≤24、実メモリ制約も適用。満杯後pushはlength_error。コピー不可・move可。
+bits ≤ 24 で、25 以上はコンストラクタが length_error。2^bits 個を push した後の push は length_error で、状態は変わりません。Mod は素数です（合成数はコンパイルエラー）。コピーはできず、move はできます。
 
-C++17、namespace `cp`。係数列は昇冪です。多項式を正規化するAPIでは末尾0を除き、ゼロ多項式を空配列で返します。FPS・畳み込み・変換の出力長は各APIの精度や入力長に従います。通常のmod係数は負数を正規化して返します。個別ヘッダと所属カテゴリの `all.hpp` から利用できます。NTTを共有するAPIの既定は `Mod=998244353, Root=3`、元のNTTの素数・原始根・容量条件を引き継ぎます。64bit/GF/複素数の係数型と規約は上記の専用APIに従います。
-
-入力形状の不一致は `invalid_argument`、代数的な前提違反は `domain_error`、長さ・明示的予算超過は `length_error` です。NTT容量検査が先に行われる場合は代数的前提の検査より先に `length_error` となります。メモリ割当失敗は標準例外に従います。
+C++17、namespace `cp`。既定は `Mod=998244353`。入力は法で正規化します。
 
 ## 原理・計算量
 
-最上位bitで低半分と高半分に分割。高半分同士はdisjointでないため寄与せず、既知kernelと新入力の2つのonline積へ帰着。
+最上位のビットで前半（そのビットを含まない mask）と後半に分けます。前半は半分の大きさの同じ問題です。後半の mask では、h は「a の前半 × b の後半」と「a の後半 × b の前半」の和です（後半どうしは互いに素になりません）。前半を入れ終えた時点で a・b の前半は決まっているので、どちらも「片方が固定の online 畳み込み」になります。これも同じ分け方で再帰し、固定側の後半と入力の前半の積は、前半を入れ終えたときに部分集合畳み込みでまとめて求めます。
 
-全入力O(b³2^b)時間、O(b2^b)作業領域。最悪単一pushはblock確定のoffline畳み込みを伴う。 ここで `M(n)` はNTT多項式積の時間です。実用上の上限は計算量・パディング・領域から判断してください。
+2^b 個すべての push で O(b³2^b) 時間、作業領域 O(b2^b)。前半がそろった push では部分集合畳み込みを 1 回行うので、1 回の push の最悪は O(b²2^b) です。
 
 ## 使用例
 
@@ -54,6 +53,6 @@ int main() {
 
 逐次的な集合DP、入力が直前の答えに依存する問題。
 
-[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。
+[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。`python3 verify/run_set_function.py`（`--sanitize` 対応）でも、[素朴な別実装との乱択比較](../../verify/set_function/random_test.cpp)（法2・3・5・7・17・97・998244353・10^9+7。前の答えから次の入力を決める場合も、例外の種類も）を debug/release で実行します。
 
 [一次資料と設計判断](../polynomial_extensions/references.md)。図解は C++ と同じ手順・同じ例外の条件で小さい入力を追います。図で省いていることは、図解の「図で省略していること」に書いています。

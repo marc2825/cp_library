@@ -22,8 +22,9 @@
 <p>各非空ブロックの重みの積を、全てのラベルなし集合分割にわたって足します。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/set_function/index.html#set_partition">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>set_partition_sum&lt;Mod&gt;(weights)</code>→各集合の総和。<code>set_partition_by_blocks&lt;Mod&gt;(weights)</code>→[ブロック数][集合]。weights[0]は無視。</p>
-<p>空集合には0ブロックの分割が1つ。個数別では最小要素を含むブロックを選ぶことで順序の重複を除きます。個数別の版は小さいn向けで、SPS合成と同じ高速性は主張しません。</p>
+<p><code>set_partition_sum&lt;Mod&gt;(weights)</code> → 各集合 S について、S の集合分割すべての「ブロックの重みの積」の和。<code>set_partition_by_blocks&lt;Mod&gt;(weights)</code> → 同じ和をブロック数ごとに分けた [ブロック数][集合]（n + 1 行）。weights[∅] は使いません。空集合の分割は 0 ブロックの 1 通りです。</p>
+<p>weights の長さは N = 2^n（正の 2 冪）で、違えば invalid_argument。set_partition_sum は sps_exp を使うので Mod は素数（合成数はコンパイルエラー）。set_partition_by_blocks は加算と乗算だけなので、Mod は 1〜2·10^9 のどれでもかまいません（合成数・法 1 も可。法 1 ではすべて 0）。入力は法で正規化します。</p>
+<p>ブロック数別の版は、S の最小の要素を含むブロックを先に選んで、並べ方の重複を除きます。小さい n 向けで、SPS の exp と同じ速さは主張しません。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;
@@ -42,7 +43,7 @@ int main() {
 <p>総和はSPS expのO(n²2^n)時間・O(n2^n)領域。個数別はO(n3^n)時間・O(n2^n)領域。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/exp_of_set_power_series">Exp of Set Power Series</a>、重み付きBell・Stirling型の分割数え上げ。</p>
-<p>restricted-growth stringで独立に列挙した全分割と、ブロック数別の総和を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
+<p>restricted-growth stringで独立に列挙した全分割と、ブロック数別の総和を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。<code>python3 verify/run_set_function.py</code>（<code>--sanitize</code> 対応）でも、<a href="../../../verify/set_function/random_test.cpp">素朴な別実装との乱択比較</a>（法2・3・5・7・17・97・998244353・10^9+7。ブロック数別は法1・4・12・10^9・2·10^9でも。例外の種類も）を debug/release で実行します。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/set_function/set_partition.md">docs/set_function/set_partition.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

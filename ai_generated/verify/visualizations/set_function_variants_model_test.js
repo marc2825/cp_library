@@ -363,7 +363,7 @@ for (let trial = 0; trial < 60; ++trial) {
       for (let sub = others; ; sub = (sub - 1) & others) { walk(mask, others ^ sub, k + 1, prod * B(weights[sub | low])); if (!sub) break; }
     };
     for (let mask = 0; mask < n; ++mask) walk(mask, mask, 0, 1n);
-    const table = want.map((row, k) => row.map((v, s) => (k === 0 && s === 0 ? S(v) : S(md(v, p)))).join(" ")).join(" / ");
+    const table = want.map(row => row.map(v => S(md(v, p))).join(" ")).join(" / ");
     assert.equal(check("set_partition", {api: "by_blocks", weights, mod}).raw, table, "set partition by blocks");
     if (PRIMES.includes(mod)) {
       assert.equal(check("set_partition", {api: "sum", weights, mod}).raw, range(n).map(s => md(want.reduce((t, row) => t + row[s], 0n), p)).join(" "), "set partition sum");

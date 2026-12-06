@@ -29,15 +29,20 @@ int main() {
     std::cout &lt;&lt; '\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">5 16 22 60
+</code></pre>
 <p><a href="../../../examples/set_function/subset_convolution.cpp">実行できる使用例</a>。C++17、namespace cp。ライブラリルートをincludeパスに追加してください。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>subset_convolution(vector&lt;T&gt; a,vector&lt;T&gt; b)-&gt;vector&lt;T&gt;</code>。同じ正の2冪長2^kを要求、空・非2冪・長さ不一致はinvalid_argument。h[S]=Σ(T⊆S) a[T]<em>b[S\T]。入力不変。係数は環（T(0),+=,−=,</em>）、bool不可。標準整数の途中の加減乗算を検査し、超過はoverflow_error。最終結果が小さくても途中の超過で拒否する場合があります。mod型は素数法・合成数法どちらも可。符号なし整数はメビウスで負になる途中値も拒否。</p>
+<p><code>subset_convolution&lt;T&gt;(const vector&lt;T&gt;&amp; a, const vector&lt;T&gt;&amp; b) -&gt; vector&lt;T&gt;</code>。h[S] = Σ_(T⊆S) a[T]·b[S∖T]（互いに素な T と S∖T の積の和）。a と b は同じ長さ 2^k（正の 2 冪）。a の長さが 2 冪でなければ、次に b の長さが a と違えば invalid_argument。入力は書き換えません。</p>
+<p>係数は T(0)・+=・-=・* を持つ可換環です（bool は不可）。除算を使わないので、合成数の法の型（法 12 など）でも使えます。素数の法の int 配列なら <a href="fast_subset_convolution.html">subset_convolution_mod</a> が使えます。</p>
+<p>標準整数は途中の加減乗算を検査し、超えれば overflow_error です。要素数ごとの層のゼータ変換で値が大きくなるので、最終結果が収まっても拒否することがあります（例：M = LLONG_MAX、a = {0, M, M, 0}、b = {1, 0, 0, 0}。答えは a ですが、層のゼータで M + M を作ります）。符号なし整数も使えます（0 以上の入力なら、メビウス変換の途中も負になりません）。</p>
 <h2 id="計算量原理">計算量・原理 <a class="heading-anchor" href="#計算量原理" aria-label="この見出しへのリンク">#</a></h2>
 <p>O(k² 2^k)時間、O(k 2^k)領域。k=0（長さ1）も可。</p>
 <p>要素数rank別にゼータ変換し、rank方向に畳み込み、メビウス変換して|S|のrankだけを取り出します。|T|+|U|=|S|の条件により、T∪U=Sの組の重複部分を除外できます。OR畳み込みとは異なります。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://judge.yosupo.jp/problem/subset_convolution">関連問題</a>。関連問題は用途の例であり、このAPIだけでそのまま全て解けるという意味ではありません。特に動的連結性の関連問題は追加の成分和が必要です。</p>
-<p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
+<p><a href="https://judge.yosupo.jp/problem/subset_convolution">Library Checker Subset Convolution</a>。</p>
+<p><code>python3 verify/run_set_function.py</code>（<code>--sanitize</code> 対応）の<a href="../../../verify/set_function/random_test.cpp">乱択比較</a>で、定義どおりの和（long long・unsigned long long・法 12 の型）と比べ、長さの誤りと途中の超過の例外も確かめます。<code>python3 verify/run_advanced.py</code> でも、ジャッジ形式のラッパと素朴解を比べます。オンライン提出のACは未確認です。</p>
 <p>図解は C++ と同じ手順・同じ例外の条件で小さい入力を追います。図で省いていることは、図解の「図で省略していること」に書いています。</p>
 </main>
 </div>

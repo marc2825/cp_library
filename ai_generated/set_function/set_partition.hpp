@@ -1,6 +1,8 @@
 #pragma once
 #include <cstddef>
 #include <vector>
+#include "../linear_recurrence/detail/common.hpp"
+#include "detail/transform.hpp"
 #include "set_power_series.hpp"
 
 namespace cp {
@@ -14,7 +16,7 @@ template <int Mod = 998244353> std::vector<std::vector<int>> set_partition_by_bl
     using F = linear_recurrence_detail::Arithmetic<Mod>;
     set_function_detail::validate_size(weights.size());
     std::size_t bits = 0; for (auto n = weights.size(); n > 1; n >>= 1) ++bits;
-    std::vector<std::vector<int>> result(bits + 1, std::vector<int>(weights.size())); result[0][0] = 1;
+    std::vector<std::vector<int>> result(bits + 1, std::vector<int>(weights.size())); result[0][0] = F::norm(1);
     for (std::size_t mask = 1; mask < weights.size(); ++mask) {
         const auto bit = mask & (~mask + 1), rest = mask ^ bit;
         for (auto sub = rest;; sub = (sub - 1) & rest) {

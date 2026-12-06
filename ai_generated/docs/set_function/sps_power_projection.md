@@ -1,4 +1,5 @@
 ---
+title: SPS Power Projection（Q-40）
 documentation_of: //set_function/sps_power_projection.hpp
 ---
 
@@ -8,19 +9,17 @@ documentation_of: //set_function/sps_power_projection.hpp
 
 ## API・使用条件
 
-`sps_power_projection<Mod>(weights,f,count)`。
+`sps_power_projection<Mod>(weights, f, count)` → result[k] = Σ_S weights[S]·(f^k)[S]（k = 0, …, count − 1）。f^k は部分集合畳み込み（互いに素な集合の積）での k 乗で、f^0 は空集合だけが 1 の表です。
 
-長さは同じ正の2冪、b変数。fの空集合係数は非零でも可。小標数でも除算しない。
+weights と f は同じ長さ N = 2^b（正の 2 冪）。f の長さが 2 冪でなければ、次に weights の長さが f と違えば invalid_argument（この順に調べます）。count = 0 なら空を返します。f[∅] ≠ 0 でも使えます。除算を使わないので、小さい素数の法でも動きます。Mod は素数です（合成数はコンパイルエラー。部分集合畳み込みに素数体の型を使うため）。
 
-C++17、namespace `cp`。係数列は昇冪です。多項式を正規化するAPIでは末尾0を除き、ゼロ多項式を空配列で返します。FPS・畳み込み・変換の出力長は各APIの精度や入力長に従います。通常のmod係数は負数を正規化して返します。個別ヘッダと所属カテゴリの `all.hpp` から利用できます。NTTを共有するAPIの既定は `Mod=998244353, Root=3`、元のNTTの素数・原始根・容量条件を引き継ぎます。64bit/GF/複素数の係数型と規約は上記の専用APIに従います。
-
-入力形状の不一致は `invalid_argument`、代数的な前提違反は `domain_error`、長さ・明示的予算超過は `length_error` です。NTT容量検査が先に行われる場合は代数的前提の検査より先に `length_error` となります。メモリ割当失敗は標準例外に従います。
+C++17、namespace `cp`。既定は `Mod=998244353`。入力は法で正規化します。
 
 ## 原理・計算量
 
-空集合の定数を分離し、nilpotent部分のb乗までの内積を計算。二項変換で全kへ戻す。
+f = c + N（c = f[∅]、N は空集合の係数を 0 にした残り）と分けると、N^(b+1) = 0 なので f^k = Σ_(j≤b) C(k,j)·c^(k−j)·N^j です。先に moments[j] = Σ_S weights[S]·(N^j)[S]（j ≤ min(b, count − 1)）を部分集合畳み込みで求め、係数 C(k,j)·c^(k−j) の行は k ごとに (c + y) を掛けて更新します（二項係数で割りません）。
 
-O(b³2^b+b count)時間、O(b2^b+count)領域。 ここで `M(n)` はNTT多項式積の時間です。実用上の上限は計算量・パディング・領域から判断してください。
+O(b³2^b + b·count) 時間・O(b2^b + count) 領域。
 
 ## 使用例
 
@@ -48,6 +47,6 @@ int main() { print(cp::sps_power_projection({1, 1, 1, 1}, {0, 2, 3, 4}, 5)); }
 
 [Power Projection of Set Power Series](https://judge.yosupo.jp/problem/power_projection_of_set_power_series)。
 
-[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。
+[Qの比較検証](../polynomial_extensions/README.md#検証)で、通常のDebug/Release、libstdc++ debug mode、ASan/UBSanの対象にしています。使用例の出力・単独/重複include・全カテゴリ混在・複数翻訳単位・図解モデルの参照値を同じrunnerで確認します。数学的な比較対象と境界条件は検証索引に記載しています。オンライン提出ACは未確認です。`python3 verify/run_set_function.py`（`--sanitize` 対応）でも、[素朴な別実装との乱択比較](../../verify/set_function/random_test.cpp)（法2・3・5・7・17・97・998244353・10^9+7、例外の種類も）を debug/release で実行します。
 
 [一次資料と設計判断](../polynomial_extensions/references.md)。図解は C++ と同じ手順・同じ例外の条件で小さい入力を追います。図で省いていることは、図解の「図で省略していること」に書いています。

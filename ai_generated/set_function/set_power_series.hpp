@@ -2,6 +2,8 @@
 #include <cstddef>
 #include <stdexcept>
 #include <vector>
+#include "../linear_recurrence/detail/common.hpp"
+#include "detail/transform.hpp"
 #include "fast_subset_convolution.hpp"
 
 namespace cp {
