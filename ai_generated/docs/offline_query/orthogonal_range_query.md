@@ -7,7 +7,7 @@ documentation_of: //offline_query/orthogonal_range_query.hpp
 
 3次元以上を含む固定次元の静的点集合について、軸平行な半開box内の重み和と点数を答えます。D-35の疎な多次元Fenwick Treeを共有し、重みと個数を別々に構築します。重複座標の点は別々に数えます。
 
-[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/data_structure_advanced/index.html#orthogonal_range_query)
+[カテゴリ一覧](README.md) / [D-20〜D-35一覧](../data_structure_advanced/README.md) / [操作できる図解](../../visualizations/offline_query/index.html#orthogonal_range_query)
 
 ## API・使用条件
 

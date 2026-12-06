@@ -50,9 +50,12 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='treap')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
+  // range_set は offline_query の新しいページへ移した（同じ入力は offline_query_variants_model_test.js が確かめる）
+  if(moved.kept('a_priority','range_set')){
   await evaluate("document.getElementById('mode').value='range_set';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Range Set'");
   await evaluate("document.getElementById('input').value=JSON.stringify({ops:[['insert',1,8],['erase',3,5]]})");await click('run');
   assert.equal(await evaluate("document.getElementById('result').textContent"),JSON.stringify({intervals:[[1,3],[5,8]],answers:[]}));
+  }
   await evaluate("document.getElementById('mode').value='gray_code';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Gray Code'");
   await evaluate("document.getElementById('input').value=JSON.stringify({bits:64})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
   assert.deepEqual(errors,[]);console.log(`${algorithms.length} browser modes: input editing, history, play/pause, errors, mode switch, local links and 390px layout passed`);

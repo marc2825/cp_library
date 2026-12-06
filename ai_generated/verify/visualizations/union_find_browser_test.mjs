@@ -84,10 +84,12 @@ try {
   await desktop();
   await load("ordinary");
   const modes=await evaluate("Viewer.modes");
-  const movedCount=Object.values(moved.MOVED.union_find).flat().length;
+  // advanced#connectivity は b_1_6 から移した offline_dynamic_connectivity と同じ図解なので、移した先のモードは重ならない名前で数える
+  const movedIds=new Set(Object.entries(moved.MOVED.union_find).flatMap(([page,list])=>list.map(mode=>moved.renamed(page,mode))));
+  const movedCount=movedIds.size;
   assert.equal(modes.length,2+movedCount);
   const ids=new Set(modes.map(mode=>mode.id));
-  for(const list of Object.values(moved.MOVED.union_find)) for(const mode of list) assert.ok(ids.has(mode),`moved mode missing: ${mode}`);
+  for(const mode of movedIds) assert.ok(ids.has(mode),`moved mode missing: ${mode}`);
   const core={
     ordinary:{0:true,1:true,2:true,3:true,4:true,5:true,6:true,7:0},
     potential:{0:"Merged",1:"Merged",2:"Merged",3:"Merged",4:5,5:"AlreadyConsistent",6:"Contradiction",7:"nullopt（別の成分）"},
@@ -250,10 +252,10 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#potential')");
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,modesOnPage] of Object.entries(moved.MOVED.union_find)){
-    const mode=modesOnPage[0];
+  const redirects=Object.entries(moved.MOVED.union_find).map(([page,modesOnPage])=>[page,modesOnPage[0]]).concat([["advanced","connectivity"]]);
+  for(const [page,mode] of redirects){
     await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/union_find/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(mode)}`);
+    await waitFor(`location.pathname.endsWith('/union_find/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(moved.renamed(page,mode))}`);
   }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------

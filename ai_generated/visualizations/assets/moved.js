@@ -17,7 +17,8 @@
     union_find: {
       b_1_6: ["offline_dynamic_connectivity", "parallel_disjoint_set_union", "dynamic_disjoint_set_union", "additive_disjoint_set_union", "incremental_bridge_connectivity"],
       a_priority: ["partially_persistent_disjoint_set_union", "persistent_disjoint_set_union", "aggregate_disjoint_set_union", "bipartite_disjoint_set_union", "interval_disjoint_set_union", "merge_tree"],
-      advanced: ["rollback"],
+      // advanced#connectivity は offline_query/offline_dynamic_connectivity.hpp の図解で、union_find の同じ図解へ転送する
+      advanced: ["rollback", "connectivity"],
       data_structure_extensions: ["rollback_disjoint_set_union_with_data"],
       data_structure_advanced: ["group_potentialized_disjoint_set_union", "fully_dynamic_connectivity"],
     },
@@ -35,17 +36,28 @@
       data_structure_extensions: ["double_ended_priority_queue", "persistent_leftist_heap"],
       data_structure_advanced: ["rbst_segment_tree", "dynamic_bit_vector", "finger_tree", "partially_retroactive_priority_queue", "persistent_lazy_rbst"],
     },
+    offline_query: {
+      b_1_6: ["rectangle_add_rectangle_sum", "rectangle_add_point_get", "kd_tree", "hilbert_order_mo", "static_range_count_distinct", "dynamic_rectangle_affine_sum"],
+      a_priority: ["compressed_fenwick_tree_2d", "range_set", "offline_rmq", "rollback_mo", "mo_on_tree"],
+      advanced: ["mo"],
+      data_structure_extensions: ["segment_tree_over_time"],
+      data_structure_advanced: ["static_range_inversions", "orthogonal_range_query"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
-    advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap"},
+    advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap",
+      mo: "mo_with_updates", connectivity: "offline_dynamic_connectivity"},
   };
+  // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
+  const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
+    ordered_structure: "平衡二分探索木・永続データ構造", offline_query: "オフラインクエリ・二次元データ構造"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;
   }
   const api = {
-    MOVED, RENAMED,
+    MOVED, RENAMED, NAMES,
     /** 旧ページ page のモード mode を移した先のページ。移していなければ null。 */
     target(page, mode) { return (table[page] && table[page][mode]) || null; },
     /** 移した先でのモード名（名前を変えていなければ同じ）。 */

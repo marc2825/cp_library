@@ -49,7 +49,8 @@
         for(let t=0;t<=last;++t){
           if(t){const [u,v]=s.edges[t-1];s.parent[leader(u)]=leader(v);s.t=t;
             frame(`apply(${t-1}): 辺 ${u}–${v}`,`最初の ${t} 本を追加した状態です。時刻が同じ問い合わせは、この状態を共有します。`,{activeId:-1});}
-          for(const id of buckets[t]){
+          // C++ はバケツを連結リスト（head・next）で持つので、後から入れた問い合わせから調べる
+          for(const id of buckets[t].slice().reverse()){
             const [u,v]=s.queries[id],ok=leader(u)===leader(v);s.activeId=id;
             if(ok)s.high[id]=t;else s.low[id]=t;
             frame(`check(Q${id}) = ${ok}`,`${u} と ${v} は${ok?"連結":"未連結"}。${ok?"high":"low"} を ${t} に更新します。状態 0 も調べるため、同じ頂点の答えは 0 です。`);
@@ -69,6 +70,11 @@
         s.queries.forEach(([l,d,r,u],id)=>{if(l<r&&d<u){events.push({x:l,d,u,id,sign:-1},{x:r,d,u,id,sign:1});}});
         events.sort((a,b)=>a.x-b.x);
         const order=s.points.map((_,i)=>i).sort((i,j)=>s.points[i][0]-s.points[j][0]);let p=0;
+        if(!s.points.length||!s.queries.length){
+          s.finished=true;
+          frame("点か長方形がないので、すぐに 0 を返す","C++ も点か長方形が空なら、走査せずに 0 の列を返します。",{activeId:-1,activePoint:-1});
+          return {frames,answers:s.answers.slice()};
+        }
         frame("x 方向に走査し、y 方向を BIT で数える","長方形ごとに右境界の寄与を加え、左境界の寄与を引きます。空・逆向きの長方形は 0 です。");
         for(const e of events){
           s.cursor=e.x;s.activeId=e.id;s.range=[e.x,e.d,e.x,e.u];
@@ -119,6 +125,11 @@
             frame(`P${i} の更新を巻き戻す`,"入れた重みの逆元だけを加え、次の分割へ BIT の状態を持ち越しません。",{activePoint:i,activeId:-1});}
           const merged=order.slice(l,r).sort((a,b)=>events[a].x-events[b].x);order.splice(l,r-l,...merged);
           frame(`[${l}, ${r}) を x 順にマージ`,"要素は元の時刻区間の内側に留まります。更新と問い合わせの各組は、別々の半分に分かれる分割で一度だけ数えられます。",{activePoint:-1,activeId:-1,range:null,cursor:null});
+        }
+        if(!queries.length||!points.length){
+          s.finished=true;
+          frame("問い合わせか点がないので、すぐに 0 を返す","C++ も問い合わせか点がなければ、分割せずに 0 の列を返します。",{activeId:-1,activePoint:-1,range:null,cursor:null});
+          return {frames,answers:s.answers.slice()};
         }
         cdq(0,events.length,0);s.finished=true;
         frame("時刻を含む長方形和が確定","BIT は 0 に戻りました。図は分割・走査・巻き戻しを示す基本形です。",{activeId:-1,activePoint:-1,range:null,cursor:null});

@@ -5,7 +5,7 @@ documentation_of: //offline_query/offline_dynamic_connectivity.hpp
 
 # Offline Dynamic Connectivity
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#connectivity) / [実装](../../offline_query/offline_dynamic_connectivity.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/union_find/index.html#offline_dynamic_connectivity) / [実装](../../offline_query/offline_dynamic_connectivity.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

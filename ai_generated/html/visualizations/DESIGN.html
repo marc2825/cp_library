@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#見本">見本</a></li><li class="toc-h2"><a href="#画面の構成">画面の構成</a></li><li class="toc-h3"><a href="#狭い画面">狭い画面</a></li><li class="toc-h2"><a href="#状態の表し方">状態の表し方</a></li><li class="toc-h2"><a href="#配色変数">配色変数</a></li><li class="toc-h2"><a href="#文字">文字</a></li><li class="toc-h2"><a href="#操作">操作</a></li><li class="toc-h2"><a href="#入力">入力</a></li><li class="toc-h2"><a href="#文言">文言</a></li><li class="toc-h2"><a href="#任意の部品">任意の部品</a></li><li class="toc-h2"><a href="#実装の構成">実装の構成</a></li><li class="toc-h3"><a href="#分野を移すとき">分野を移すとき</a></li><li class="toc-h2"><a href="#実装するときの注意">実装するときの注意</a></li><li class="toc-h2"><a href="#採用しなかった案">採用しなかった案</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="図解-ui-の設計メモ">図解 UI の設計メモ</h1>
 <p>図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は <a href="https://github.com/marc2825/cp_library/issues/20">issue #20</a> にあります。</p>
-<p>共通の枠は <code>assets/</code> にあり、<a href="../../visualizations/range_query/index.html">区間クエリ</a>（28 件）・<a href="../../visualizations/union_find/index.html">Union-Find</a>（17 件）・<a href="../../visualizations/static_query/index.html">静的クエリ</a>（22 件）・<a href="../../visualizations/ordered_structure/index.html">平衡二分探索木・永続データ構造</a>（30 件）が移ったページです。ほかのページは分野ごとに順に移します（<a href="https://github.com/marc2825/cp_library/issues/22">issue #22</a>）。</p>
+<p>共通の枠は <code>assets/</code> にあり、<a href="../../visualizations/range_query/index.html">区間クエリ</a>（28 件）・<a href="../../visualizations/union_find/index.html">Union-Find</a>（17 件）・<a href="../../visualizations/static_query/index.html">静的クエリ</a>（22 件）・<a href="../../visualizations/ordered_structure/index.html">平衡二分探索木・永続データ構造</a>（30 件）・<a href="../../visualizations/offline_query/index.html">オフラインクエリ・二次元データ構造</a>（19 件）が移ったページです。ほかのページは分野ごとに順に移します（<a href="https://github.com/marc2825/cp_library/issues/22">issue #22</a>）。</p>
 <h2 id="見本">見本 <a class="heading-anchor" href="#見本" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../visualizations/design/mock.html">design/mock.html</a> をブラウザで開くと、Lazy Segtree の区間加算（手順 7 / 13）を例にした見本を確認できます。操作できない静止画です。色や寸法は下の配色変数を正とし、見本から写さないでください。</p>
 <p><img src="../../visualizations/design/mock.png" alt="新しい図解 UI の見本" /></p>
@@ -123,6 +123,14 @@
 <tr>
 <td>二分木の空いた側（class は ghost）</td>
 <td>描かない。片方の子しかない節点でも、子が左右どちらかを位置で示すための見えない節点</td>
+</tr>
+<tr>
+<td>平面の点・長方形（<code>F.plane</code>）</td>
+<td>いまの点は <code>--now</code> で塗り、値が変わった点は <code>--changed</code> の枠に加えて形を◇にする。長方形は同じ枠の決まりで、半開区間の上端・右端は格子線の 0.3 手前に引く（<code>closed</code> なら 0.3 先）。kd 木の分割線は <code>--changed</code> の破線</td>
+</tr>
+<tr>
+<td>区間の横棒の探索位置（<code>F.bars</code> の probe）</td>
+<td><code>--line-strong</code> の太い破線の枠で、地は塗らない。いま見ている区間（hot）は <code>--now</code> の枠と太字</td>
 </tr>
 </tbody>
 </table></div>
@@ -324,7 +332,7 @@
 </tr>
 <tr>
 <td><a href="../../visualizations/assets/figures.js">assets/figures.js</a></td>
-<td>共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒）</td>
+<td>共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒・平面の点と長方形）</td>
 </tr>
 <tr>
 <td><a href="../../visualizations/assets/adapters.js">assets/adapters.js</a></td>
@@ -346,7 +354,7 @@
 <li>新しいページの <code>app.js</code> に定義を書きます。旧ページのモデルを使うなら <code>Adapters.batch</code> / <code>Adapters.trace</code> で包みます。最初の例は旧ページの見本と同じ入力にし、C++ で確かめた期待値（<code>verify/*/visualization_expected.json</code>）をそのまま使えるようにします。</li>
 <li><code>assets/moved.js</code> に移したモードを足し、旧ページの <code>index.html</code> で <code>../assets/moved.js</code> を読みます。</li>
 <li><code>entries.json</code> の <code>page</code> を新しいページに直し、<code>docs/</code> からのリンクを <code>grep</code> で探して直します。</li>
-<li>新しいページの browser test を書き、旧ページの browser test は <code>moved.kept()</code> で移したモードを外します。</li>
+<li>新しいページの browser test を書き、旧ページの browser test は <code>moved.kept()</code> で移したモードを外します。旧ページの図解がすべて移ったときは、旧ページは移動先の一覧（<code>#moved-notice</code>）だけを表示します。旧ページの test はその一覧のリンク先がすべてあることを確かめます。</li>
 <li>図解ごとに、C++ の実装・解説と図を突き合わせ、違いを「図で省略していること」に書きます。</li>
 </ol>
 <h2 id="実装するときの注意">実装するときの注意 <a class="heading-anchor" href="#実装するときの注意" aria-label="この見出しへのリンク">#</a></h2>

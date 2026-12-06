@@ -67,6 +67,16 @@ try{
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
+  // すべて移したあとは、移した先の一覧を出す
+  if(!entries.length){
+    const modes=JSON.parse(fs.readFileSync(path.join(root,'verify/data_structure_advanced/manifest.json'),'utf8')).algorithms.map(e=>e.mode);
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/data_structure_advanced/index.html')).href});
+    await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+    assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),new Set(modes).size);
+    for(const href of await evaluate("[...document.querySelectorAll('#moved-list a')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await check('document.documentElement.scrollWidth<=391');
+  }
   assert.deepEqual(errors,[]);
   console.log(`advanced data structure browser: ${entries.length} modes, ${kept.length} edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
 }finally{

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量保存領域">計算量・保存領域</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題">使用する問題</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#参考資料設計">参考資料・設計</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../offline_query/orthogonal_range_query.hpp"><code>offline_query/orthogonal_range_query.hpp</code></a></p><h1 id="多次元直交範囲クエリd-33">多次元直交範囲クエリ（D-33）</h1>
 <p>3次元以上を含む固定次元の静的点集合について、軸平行な半開box内の重み和と点数を答えます。D-35の疎な多次元Fenwick Treeを共有し、重みと個数を別々に構築します。重複座標の点は別々に数えます。</p>
-<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/data_structure_advanced/index.html#orthogonal_range_query">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ一覧</a> / <a href="../data_structure_advanced/README.html">D-20〜D-35一覧</a> / <a href="../../../visualizations/offline_query/index.html#orthogonal_range_query">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>OrthogonalRangeQuery&lt;T,D,Coordinate=long long&gt;(points,weights)</code>、<code>(points={})</code> は各点重みT(1)。<code>sum(lower,upper)</code>, <code>count(lower,upper)</code>。点・境界は <code>array&lt;Coordinate,D&gt;</code>。</p>
 <p>Dは1..10。各軸でlower以上upper未満。空・逆向きboxは0。重みは可換加法群（<code>T(0)</code>・<code>+=</code>・二項の<code>-</code>が必要）、重み長の不一致はinvalid_argument。静的APIのため構築後の更新はなく、更新にはD-35を直接使います。</p>
