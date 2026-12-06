@@ -29,6 +29,9 @@
 <blockquote>
 <p>線形漸化式・母関数の 6 件（<a href="../../../visualizations/linear_recurrence/index.html#infer_nth">infer_nth</a>・<a href="../../../visualizations/linear_recurrence/index.html#p_recursive">p_recursive</a>・<a href="../../../visualizations/linear_recurrence/index.html#egf">egf</a>・<a href="../../../visualizations/linear_recurrence/index.html#coefficient_extraction">coefficient_extraction</a>・<a href="../../../visualizations/linear_recurrence/index.html#rational_generating_function">rational_generating_function</a>・<a href="../../../visualizations/linear_recurrence/index.html#polynomial_geometric_sum">polynomial_geometric_sum</a>）は、新しい UI の<a href="../../../visualizations/linear_recurrence/index.html">線形漸化式・母関数の図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
 </blockquote>
+<blockquote>
+<p>集合関数の 4 件（<a href="../../../visualizations/set_function/index.html#set_power_series">set_power_series</a>・<a href="../../../visualizations/set_function/index.html#sps_composition">sps_composition</a>・<a href="../../../visualizations/set_function/index.html#set_partition">set_partition</a>・<a href="../../../visualizations/set_function/index.html#fast_subset_convolution">fast_subset_convolution</a>）は、新しい UI の<a href="../../../visualizations/set_function/index.html">集合関数の図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
+</blockquote>
 <p>JSONの入力を変えて「入力を反映」を押し、最初・戻る・次へ・最後・再生で係数や内部状態を追います。表とセル図を連動させ、行列木では入力グラフも表示します。右下から個別のAPIへ辿れます。</p>
 <h2 id="図の範囲と簡略化">図の範囲と簡略化 <a class="heading-anchor" href="#図の範囲と簡略化" aria-label="この見出しへのリンク">#</a></h2>
 <p>全31項目に独立したモードがあります。modは101以下の素数、通常の係数は最大16項、観測は24項、集合関数は4変数まで、正方行列は4次までです。各モードは入力時に追加の形状・次数・零条件を検査します。入力係数は絶対値100万以下で正規化し、Numberの正確な整数範囲内で演算します。多項式剰余冪の指数は10進文字列でuint64まで、ビット操作にBigIntを使います。図の直接積はC++のNTT作業容量制約を再現しません。例えば法17のC++ FPS精度上限は8ですが、図ではより多い小入力を直接計算できます。</p>

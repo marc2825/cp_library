@@ -23,6 +23,9 @@
 <blockquote>
 <p>畳み込みの 3 件（<a href="../../../visualizations/convolution/index.html#karatsuba">karatsuba</a>・<a href="../../../visualizations/convolution/index.html#fwht">fwht</a>・<a href="../../../visualizations/convolution/index.html#bitwise_convolution">bitwise → bitwise_convolution</a>）は、新しい UI の<a href="../../../visualizations/convolution/index.html">畳み込みの図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
 </blockquote>
+<blockquote>
+<p>集合関数の 1 件（<a href="../../../visualizations/set_function/index.html#ranked_zeta_transform">ranked → ranked_zeta_transform</a>）は、新しい UI の<a href="../../../visualizations/set_function/index.html">集合関数の図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します（新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
+</blockquote>
 <p>8モードでJSON入力を変え、最初・前・次・最後・再生を操作できます。SVGの係数表・行列で読み取りと更新先を強調し、各段の説明と履歴表を表示します。外部通信・追加パッケージは不要です。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -73,7 +76,7 @@
 <li>集合変換は整数modulus=0または0〜101の法。AND/ORとRanked Zetaは合成数法も可、XORの逆は2の逆元が必要です。整数逆FWHTは割り切れを検査します。C++の整数型の超過例外は再現しません。</li>
 <li>行列は2〜101の素数法だけを扱います。実数epsilon・複素数・独自体型はC++ APIの説明とテストを参照してください。</li>
 <li>GF(2)はbitsetの列を0/1表として見せるモデルで、機械wordへのpackingは表示しません。XOR空間の整数追跡版はC++の専用検証で確認します。</li>
-<li>Ranked Zetaの逆APIはC++使用例で説明し、図解はrank層の順変換を追います。Subset Convolution全体の図解は<a href="../../../visualizations/advanced/index.html#subset">既存の図解</a>へ。</li>
+<li>Ranked Zetaの逆APIはC++使用例で説明し、図解はrank層の順変換を追います。Subset Convolution全体の図解は<a href="../../../visualizations/set_function/index.html#subset_convolution">集合関数の図解</a>へ。</li>
 </ul>
 <h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">node verify/visualizations/transform_a_model_test.js

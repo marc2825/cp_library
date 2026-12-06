@@ -7,7 +7,7 @@ documentation_of: //set_function/fast_subset_convolution.hpp
 
 既存のranked-zetaによる高速な部分集合畳み込みを共有し、intの素数mod配列向けの入口を加えます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#fast_subset_convolution) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/set_function/index.html#fast_subset_convolution) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

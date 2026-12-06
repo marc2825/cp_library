@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../set_function/ranked_zeta_transform.hpp"><code>set_function/ranked_zeta_transform.hpp</code></a></p><h1 id="ranked-zeta-transform">Ranked Zeta Transform</h1>
 <p>集合の要素数ごとに部分集合の和を保持する、再利用可能な公開APIです。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/transform_a/index.html#ranked">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/set_function/index.html#ranked_zeta_transform">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>ranked_zeta_transform&lt;T&gt;(const vector&lt;T&gt;&amp; f) -&gt; vector&lt;vector&lt;T&gt;&gt;</code>。入力長N=2^nは正、結果は[n+1][N]で、F[k][S]=Σ_(T⊆S,|T|=k)f[T]。入力は変更しません。</p>
 <p><code>ranked_mobius_transform&lt;T&gt;(vector&lt;vector&lt;T&gt;&gt;&amp; F)</code>は各rank層に部分集合メビウス変換をin-placeで適用します。元のf[S]は結果[popcount(S)][S]。rank方向の積等を行った一般の表にも使え、逆変換後に他rankが0であることは要求しません。rank数n+1・正の2冪N・全行の長さを変更前に検査し、違反はinvalid_argument。T(0)・+=、逆では-=を使い、標準整数の途中超過はoverflow_error。途中の算術例外では更新済みの行が残ります。</p>

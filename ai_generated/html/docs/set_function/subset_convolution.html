@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量原理">計算量・原理</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../set_function/subset_convolution.hpp"><code>set_function/subset_convolution.hpp</code></a></p><h1 id="subset-convolution">Subset Convolution</h1>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/advanced/index.html#subset">図解</a> / <a href="../../../set_function/subset_convolution.hpp">実装</a> / <a href="../advanced/references.html">一次資料・設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/set_function/index.html#subset_convolution">図解</a> / <a href="../../../set_function/subset_convolution.hpp">実装</a> / <a href="../advanced/references.html">一次資料・設計判断</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &quot;set_function/subset_convolution.hpp&quot;
@@ -38,7 +38,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/subset_convolution">関連問題</a>。関連問題は用途の例であり、このAPIだけでそのまま全て解けるという意味ではありません。特に動的連結性の関連問題は追加の成分和が必要です。</p>
 <p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
-<p>図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。<a href="../../visualizations/advanced/README.html">簡略化の範囲</a>を参照してください。</p>
+<p>図解は C++ と同じ手順・同じ例外の条件で小さい入力を追います。図で省いていることは、図解の「図で省略していること」に書いています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/set_function/subset_convolution.md">docs/set_function/subset_convolution.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

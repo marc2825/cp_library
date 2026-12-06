@@ -7,7 +7,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 一覧では分野別の目次、検索（日本語・英名・略称。ひらがな・全角も可）、A–Z 索引から各図解へ移動できます。`index.html?q=segtree` のように検索語を付けて開くこともできます。
 - 図解の「解説」「仕様・使い方」リンクは、Markdown を変換した [html/](../html/README.html) のページを開きます。元の `.md` は GitHub や VS Code で読むためのものです。
 - 一覧は [entries.json](entries.json) から生成します。図解を追加・変更したら `entries.json` を編集し、`make site` で一覧と `html/` を再生成、`make check-site` で最新か確認します。新しいページには `<script defer src="../assets/doc-links.js"></script>` を入れてください。
-- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したのは [Union-Find](union_find/index.html)・[区間クエリ](range_query/index.html)・[静的クエリ](static_query/index.html)・[平衡二分探索木・永続データ構造](ordered_structure/index.html)・[オフラインクエリ・二次元データ構造](offline_query/index.html)・[グラフの探索・最短路・全域木](graph_basic/index.html)・[グラフの連結性・分解](graph_connectivity/index.html)です。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
+- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したページの一覧も DESIGN.md にあります。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
 
 ## 更新メモ
 
@@ -15,7 +15,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。[12モードの図解](linear_algebra_extensions/index.html)。`make verify-linear-algebra-extensions`。
 
-[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ、線形漸化式・母関数の 4 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#holonomic)へ移しました）。`make verify-polynomial-extensions`。
+[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ、線形漸化式・母関数の 4 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#holonomic)へ、集合関数の 3 件は[集合関数の図解](set_function/index.html#sps_power_projection)へ移しました。旧ページは移した先の一覧を表示します）。`make verify-polynomial-extensions`。
 
 [D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。図解はすべて分野ごとのページへ移しました（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)、Rollback 付随情報は [Union-Find の図解](union_find/index.html#rollback_disjoint_set_union_with_data)、区間MEX・過半数は[静的クエリの図解](static_query/index.html#static_range_mex)、両端優先度付きキュー・永続 Leftist Heap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html#double_ended_priority_queue)、時間軸の Segment Tree は[オフラインクエリの図解](offline_query/index.html#segment_tree_over_time)。[旧ページ](data_structure_extensions/index.html)は移動先の一覧を表示します）。`make verify-data-structure-extensions`。
 
@@ -40,7 +40,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。
 
-[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ移しました。
+[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ移しました。
 
 [移した先の一覧](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ、Static Top Tree・Link-Cut Tree・Euler Tour Tree・動的全方位木 DP・木の同型判定・距離分布・Contour Query・動的直径は[木の図解](tree/index.html)へ、マージ過程の木は [Union-Find の図解](union_find/index.html#merge_tree)へ移しました。
 
@@ -50,7 +50,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
-[高度なアルゴリズムの追加：3モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Subset Convolution・AC・回文木を操作できます。任意 mod 畳み込み（CRT）は[畳み込みの図解](convolution/index.html#convolution_mod)へ、64bit の Miller–Rabin・Pollard–Rho は[高度な数論の図解](number_theory_convolution/index.html#primality)へ、Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
+[高度なアルゴリズムの追加：2モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。AC・回文木を操作できます。Subset Convolution は[集合関数の図解](set_function/index.html#subset_convolution)へ、任意 mod 畳み込み（CRT）は[畳み込みの図解](convolution/index.html#convolution_mod)へ、64bit の Miller–Rabin・Pollard–Rho は[高度な数論の図解](number_theory_convolution/index.html#primality)へ、Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -277,18 +277,16 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 行列累乗・Kitamasa・Berlekamp–Massey・Bostan–Mori の 4 件は `linear_recurrence/model.js`、移してきた 10 件は `linear_recurrence/variants_model.js` で計算します（多項式の演算は[多項式・形式的冪級数の図解](fps/index.html)の `polynomial_model.js` を共有します）。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。fps_max_size（法 17 なら 8、法 97 なら 16）を超える長さの例外、holonomic_nth の予算（budget）と多項式行列の積の容量の検査、Reeds–Sloane の素数冪ごとの計算と中国剰余定理も C++ のとおりです。C++ が速さのために使う NTT の積や、holonomic_nth のブロックごとの多項式行列と多点評価は、図では定義どおりの和や 1 項ずつの計算に置き換えています。置き換えと入力の上限は、各図解の「図で省略していること」に書いています。
 
-## 3.19 集合関数・Bitmask変換
+## 3.19 集合関数・Bitmask変換（16 件）
 
-- [Submask列挙](set_function/index.html#submask)
-- [Supermask列挙](set_function/index.html#supermask)
-- [SOS DP](set_function/index.html#sos)
-- [部分集合ゼータ変換](set_function/index.html#subset-zeta)
-- [部分集合メビウス変換](set_function/index.html#subset-mobius)
-- [上位集合ゼータ変換](set_function/index.html#superset-zeta)
-- [上位集合メビウス変換](set_function/index.html#superset-mobius)
-- [仕様・使用例・計算量・問題例](../docs/set_function/README.md)
+[集合関数の図解](set_function/index.html) / [API・usage・計算量・問題例](../docs/set_function/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 18 番目のページです。
 
-7モードで集合のビット列、次のmask、各ビット段階の表、読み取り元と更新先、注目する集合への寄与を追えます。整数・合成数法12・法1、min/max/ORのSOS、逆変換の減算と処理順、空集合の除外と64ビットの上限を操作できます。変換は4ビット、列挙は64ビット・自由なビット8個までの図です。
+- 部分集合・上位集合の列挙：[Submask の列挙](set_function/index.html#submask)、[Supermask の列挙](set_function/index.html#supermask)
+- ゼータ・メビウス変換：[SOS DP](set_function/index.html#sos)、[部分集合ゼータ変換](set_function/index.html#subset-zeta)、[部分集合メビウス変換](set_function/index.html#subset-mobius)、[上位集合ゼータ変換](set_function/index.html#superset-zeta)、[上位集合メビウス変換](set_function/index.html#superset-mobius)、[Ranked Zeta Transform](set_function/index.html#ranked_zeta_transform)
+- 部分集合畳み込み：[部分集合畳み込み](set_function/index.html#subset_convolution)、[素数 mod の部分集合畳み込み](set_function/index.html#fast_subset_convolution)、[交差の大きさ別の畳み込み](set_function/index.html#intersection_convolution)、[オンライン部分集合畳み込み](set_function/index.html#online_subset_convolution)
+- 集合冪級数（SPS）：[inv・exp・log](set_function/index.html#set_power_series)、[SPS の合成](set_function/index.html#sps_composition)、[集合分割](set_function/index.html#set_partition)、[SPS Power Projection](set_function/index.html#sps_power_projection)
+
+列挙と 5 つの変換の 7 件は `set_function/model.js`、移してきた 9 件は `set_function/variants_model.js` で計算します（mod の演算は[基本数論の図解](number_theory_basic/index.html)の `modular_model.js` を共有します）。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。長さが 2 冪でないときの invalid_argument、long long の途中の超過で投げる overflow_error、素数でない法を素数の法が要る API に渡したときのコンパイルエラー（static_assert）、SPS の inv・exp・log の f[∅] の条件（domain_error）、OnlineSubsetConvolution の 24 ビットを超える長さや満杯での push（length_error）も C++ のとおりです。表は 16 項（4 ビット）まで、列挙は自由なビット 8 個までにしています。C++ にこの上限はありません。
 
 ## 3.20 線形代数
 
@@ -415,6 +413,7 @@ node verify/visualizations/linear_recurrence_model_test.js
 node verify/visualizations/linear_recurrence_variants_model_test.js
 node verify/visualizations/linear_recurrence_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/set_function_model_test.js
+node verify/visualizations/set_function_variants_model_test.js
 node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/linear_algebra_model_test.js
 node verify/visualizations/linear_algebra_browser_test.mjs --browser /path/to/chromium
@@ -494,7 +493,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 ## 3.16〜3.20 A項目
 
-[操作できる図解](transform_a/index.html) / [範囲と教材モデルの違い](transform_a/README.md) / [実装と検証](../docs/transform_a/README.md)。Ranked Zeta、逆行列、GF(2)消去、空間の交差、特性多項式を追います。Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](convolution/index.html#karatsuba)へ移しました。
+[操作できる図解](transform_a/index.html) / [範囲と教材モデルの違い](transform_a/README.md) / [実装と検証](../docs/transform_a/README.md)。逆行列、GF(2)消去、空間の交差、特性多項式を追います。Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](set_function/index.html#ranked_zeta_transform)へ移しました。
 
 ## 3.21〜3.25 A項目
 

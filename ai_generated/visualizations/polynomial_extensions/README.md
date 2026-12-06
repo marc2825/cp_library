@@ -8,6 +8,10 @@
 
 > 線形漸化式・母関数の 4 件（[holonomic](../linear_recurrence/index.html#holonomic)・[reeds_sloane](../linear_recurrence/index.html#reeds_sloane)・[labelled → combinatorial_composition](../linear_recurrence/index.html#combinatorial_composition)・[recurrence_slice](../linear_recurrence/index.html#recurrence_slice)）は、新しい UI の[線形漸化式・母関数の図解](../linear_recurrence/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 集合関数の 3 件（[sps_projection → sps_power_projection](../set_function/index.html#sps_power_projection)・[online_subset → online_subset_convolution](../set_function/index.html#online_subset_convolution)・[intersection → intersection_convolution](../set_function/index.html#intersection_convolution)）は、新しい UI の[集合関数の図解](../set_function/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> これでこのページの図解はすべて分野ごとのページへ移りました。[このページ](index.html)は移した先の一覧を表示します。
+
 入力JSONを変更して実行し、前後移動・先頭/最後・再生で係数表を追います。外部通信・CDNなしでローカルHTMLから動きます。整数modはBigIntを経由し、uint64の入力は10進文字列です。通常は係数32個、集合表64個以下に制限しています。
 
 これは小規模の説明モデルです。FFT/NTTは直接DFT、mod2^64/GF畳み込みは定義の積、因数分解は小素数での試し割り、根は全走査、合成はHorner、Power Projectionは逐次冪、行列式は順列和、prefixとHolonomicは逐次評価、Reeds–Sloaneは最小長の全探索、集合演算は部分集合列挙を使います。C++のSIMD命令・乱択分割・高速block処理の実行トレースではありません。各ステップでその差を説明します。Holonomic図解は既知の式の生成を示し、推定APIはC++の比較テストで検証します。

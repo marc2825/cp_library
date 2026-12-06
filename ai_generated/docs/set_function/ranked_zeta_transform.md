@@ -7,7 +7,7 @@ documentation_of: //set_function/ranked_zeta_transform.hpp
 
 集合の要素数ごとに部分集合の和を保持する、再利用可能な公開APIです。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/transform_a/index.html#ranked) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/set_function/index.html#ranked_zeta_transform) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
 
 ## API・条件
 

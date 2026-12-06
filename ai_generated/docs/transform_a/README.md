@@ -2,7 +2,7 @@
 
 3.16〜3.20の不足9掲載箇所（8系統）を補完しました。対象のAは全29掲載箇所が実装済みです。3.17・3.18の既存APIは共有し、3.16と3.19の集合畳み込みも共通実装です。10公開ヘッダ・10個別説明・10使用例を用意しています。
 
-[操作できる図解](../../visualizations/transform_a/index.html)（Karatsuba・FWHT・AND/OR/XOR の 3 件は[畳み込みの図解](../../visualizations/convolution/index.html#karatsuba)へ移しました） / [一次資料](references.md)
+[操作できる図解](../../visualizations/transform_a/index.html)（Karatsuba・FWHT・AND/OR/XOR の 3 件は[畳み込みの図解](../../visualizations/convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](../../visualizations/set_function/index.html#ranked_zeta_transform)へ移しました） / [一次資料](references.md)
 
 | 項目 | 公開APIと内容 |
 |---|---|

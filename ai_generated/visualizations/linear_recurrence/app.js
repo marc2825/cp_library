@@ -194,7 +194,7 @@
       points: ["kitamasa_coefficients(c, start) で a[start] = Σ w[i]·a[i] の重みを求めます（O(d² log start)）。",
         "重みに X を掛けて X^d を c で書き直すと次の項の重みになるので、先頭 min(d, count) 項はそれで求めます。",
         "a[start + k] も同じ漸化式に従うので、その母関数は P/Q（Q = 1 − Σ c[j]x^(j+1)、P = 先頭 d 項·Q mod x^d）。fps_inv(Q, count) を掛けて残りを並べます。c の末尾が 0 でも使えます。",
-        "initial と c の長さが違う・空だと invalid_argument、start + count − 1 が uint64 を超える・max(count, d + 1) が fps_max_size を超えると length_error です（count = 0 でもこの検査をします）。"],
+        "initial と c の長さが違う・空だと invalid_argument、start + count − 1 が uint64 を超える・max(count, d + 1) が fps_max_size を超えると length_error です。count = 0 ならこれらの検査より先に空を返します。"],
       omissions: ["初期値と係数は 6 個まで、count は 16 までにしています。" + V_OMIT],
     }),
     variant("infer_nth", G_INFER, {
@@ -360,7 +360,7 @@
       ],
       points: ["f はラベルつきの成分の EGF を、すでに k! で割った x^k の係数で持ちます。成分は空でない（f[0] = 0）必要があり、違えば domain_error です（n = 0 でも先に調べます）。",
         "SET(f) = exp(f)、SEQ(f) = 1/(1 − f)、CYC(f) = −log(1 − f)。結果の x^k の係数に k! を掛けると、大きさ k の構造の数です。",
-        "n が fps_max_size を超えると length_error です。"],
+        "n が fps_max_size を超えると length_error です（f の先頭 n 項を取り出す前に調べます）。"],
       omissions: ["f は 12 項まで、n は 16 までにしています。" + V_OMIT],
     }),
   ];
