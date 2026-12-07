@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "exp.hpp"
 namespace cp {
 // Counts subsets by total weight through degree limit. Weight 0 multiplies every answer by 2.

@@ -1,5 +1,6 @@
 #pragma once
 // 説明: docs/combinatorics/bernoulli_numbers.md
+#include <cstddef>
 #include <stdexcept>
 #include <vector>
 #include "binomial.hpp"

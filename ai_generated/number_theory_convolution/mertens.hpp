@@ -1,5 +1,6 @@
 #pragma once
 // 説明: docs/number_theory_convolution/mertens.md
+#include <cstddef>
 #include <cstdint>
 #include <stdexcept>
 #include <unordered_map>

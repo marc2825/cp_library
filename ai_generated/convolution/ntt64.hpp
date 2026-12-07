@@ -2,8 +2,10 @@
 #include "detail/common.hpp"
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 namespace cp {
 // Goldilocks prime 2^64-2^32+1. GCC/Clang unsigned 128-bit multiplication, division-free reduction.

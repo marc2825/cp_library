@@ -1,5 +1,6 @@
 #pragma once
 #include <cstddef>
+#include <stdexcept>
 #include <vector>
 #include "inv.hpp"
 #include "polynomial.hpp"

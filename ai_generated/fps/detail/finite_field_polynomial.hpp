@@ -2,6 +2,9 @@
 #include "../../convolution/convolution_mod.hpp"
 #include "../polynomial.hpp"
 #include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 

@@ -1,5 +1,9 @@
 #pragma once
+#include <cstddef>
+#include <cstdint>
+#include <stdexcept>
 #include <type_traits>
+#include <utility>
 #include <vector>
 #include "prime_sum.hpp"
 #include "multiplicative_summatory.hpp"

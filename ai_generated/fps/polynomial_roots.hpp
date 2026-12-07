@@ -1,4 +1,8 @@
 #pragma once
+#include <algorithm>
+#include <cstdint>
+#include <stdexcept>
+#include <vector>
 #include "polynomial_factorization.hpp"
 namespace cp {
 // Distinct roots, sorted. Extract gcd(f,x^p-x); does not factor non-linear parts or scan the field.

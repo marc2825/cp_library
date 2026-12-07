@@ -1,4 +1,8 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "exp.hpp"
 #include "inv.hpp"
 #include "polynomial.hpp"

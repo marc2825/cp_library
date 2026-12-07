@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "ntt.hpp"
 namespace cp {
 // Natural-order transform of the zero-padded coefficients, from their length-n transform.

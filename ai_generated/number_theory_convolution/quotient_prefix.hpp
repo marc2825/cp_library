@@ -2,6 +2,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 #include "../basic_utility/integer_kth_root.hpp"
 #include "detail/arithmetic.hpp"

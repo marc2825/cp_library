@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "polynomial.hpp"
 namespace cp {
 // Return S with S(0)=0 and S(x+1)-S(x)=f(x). Degree(f)+1 < Mod.

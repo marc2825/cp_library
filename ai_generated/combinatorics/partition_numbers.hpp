@@ -1,4 +1,5 @@
 #pragma once
+#include <cstddef>
 #include <stdexcept>
 #include <vector>
 #include "detail/arithmetic.hpp"

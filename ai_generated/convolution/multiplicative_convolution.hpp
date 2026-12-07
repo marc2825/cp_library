@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "../fps/detail/common.hpp"
 namespace cp {
 // c[k]=sum_{ij mod p=k} a[i]b[j], prime index modulus p=a.size()=b.size().

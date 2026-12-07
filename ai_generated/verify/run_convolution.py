@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """3.16 convolution and fast transforms: the 5 core APIs, the 27 doc examples, and the 22 extension headers against naive oracles."""
+from include_check import check_includes
 import argparse
 import math
 import os
@@ -103,7 +104,8 @@ def main():
     headers=sorted(str(p.relative_to(ROOT))for p in (ROOT/'convolution').rglob('*.hpp'))
     for header in headers:
         for extra in [[],['-DNDEBUG']]:run(compiler+flags+extra+['-fsyntax-only','-x','c++','-'],input=f'#include "{header}"\n#include "{header}"\nint main(){{}}\n')
-    print(f'standalone headers (debug/release): {len(headers)} passed',flush=True)
+    check_includes(ROOT, headers)  # 使う std:: の名前の標準ヘッダを各ヘッダ自身が include する（#53）
+    print(f'standalone headers (debug/release) with their own standard includes: {len(headers)} passed',flush=True)
     for declaration in ['cp::ntt<15,2>(a);','cp::ntt<17,4>(a);','cp::ntt<1,1>(a);','cp::ntt<2000000011,2>(a);']:
         result=subprocess.run(compiler+flags+['-fsyntax-only','-x','c++','-'],input='#include "convolution/ntt.hpp"\nint main(){std::vector<int>a;'+declaration+'}\n',text=True,capture_output=True)
         assert result.returncode and 'static assertion failed' in result.stderr,(declaration,result.stderr)

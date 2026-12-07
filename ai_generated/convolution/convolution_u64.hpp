@@ -1,5 +1,7 @@
 #pragma once
 #include "convolution.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 namespace cp {

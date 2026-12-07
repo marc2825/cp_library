@@ -1,4 +1,9 @@
 #pragma once
+#include <cmath>
+#include <complex>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "fft.hpp"
 namespace cp {
 // Prime-length DFT via the multiplicative group modulo n and a cyclic convolution.
