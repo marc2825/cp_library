@@ -103,13 +103,17 @@ try {
   await desktop();
   await load("triangles");
   const modes=await evaluate("Viewer.modes");
-  // 旧 graph_combinatorics の 6 件と、旧ページから移した 17 件（極大クリークは model.js の列挙を使う）
-  const movedCount=Object.values(moved.MOVED.graph_combinatorics).flat().length;
-  assert.equal(movedCount,17);
-  assert.equal(modes.length,6+movedCount);
+  // 旧 graph_combinatorics の 6 件と、旧ページから移した 17 件（極大クリークは model.js の列挙を使う）。
+  // b_16_20#matrix_tree（linear_algebra/matrix_tree.hpp は graph_combinatorics/matrix_tree.hpp の転送）は、もとからある trees へ転送する
+  const CORE=["triangles","cliques","maximum","independent","coloring","trees"];
+  const redirects=Object.entries(moved.MOVED.graph_combinatorics).flatMap(([page,list])=>list.map(mode=>[page,mode,moved.renamed(page,mode)]));
+  const added=new Set(redirects.map(([,,renamed])=>renamed).filter(mode=>!CORE.includes(mode)));
+  assert.equal(redirects.length,18);
+  assert.equal(added.size,17);
+  assert.equal(modes.length,CORE.length+added.size);
   const ids=new Set(modes.map(mode=>mode.id));
-  for(const [page,list] of Object.entries(moved.MOVED.graph_combinatorics)) for(const mode of list) assert.ok(ids.has(mode),`moved mode missing: ${page}#${mode}`);
-  for(const mode of ["triangles","cliques","maximum","independent","coloring","trees"]) assert.ok(ids.has(mode),`old graph_combinatorics mode missing: ${mode}`);
+  for(const [page,mode,renamed] of redirects) assert.ok(ids.has(renamed),`moved mode missing: ${page}#${mode} → ${renamed}`);
+  for(const mode of CORE) assert.ok(ids.has(mode),`old graph_combinatorics mode missing: ${mode}`);
   // 最初の例（docs/graph_combinatorics/*.md の C++ の使用例と同じ入力）の結果。計算は graph_combinatorics_model_test.js・
   // graph_combinatorics_variants_model_test.js が C++ の出力・素朴な実装と比べる。ここは画面へのつなぎを確かめる
   const results={
@@ -237,10 +241,9 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#steiner_tree')");
   await evaluate("document.getElementById('search-dialog').close()");
-  const redirects=Object.entries(moved.MOVED.graph_combinatorics).flatMap(([page,list])=>list.map(mode=>[page,mode]));
-  for(const [page,mode] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/graph_combinatorics/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(mode)}`);
+  for(const [page,mode,renamed] of redirects){
+    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`?case=${page}-${mode}#${mode}`});
+    await waitFor(`location.pathname.endsWith('/graph_combinatorics/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
   }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
