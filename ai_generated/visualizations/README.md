@@ -11,7 +11,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 ## 更新メモ
 
-[S全11項目の図解](string_extensions/index.html)を追加しました。byte列・BWT・seaweed・borderリンク・回文の変化を操作できます。[API・検証](../docs/string_extensions/README.md)。
+[S全11項目の図解](string_extensions/index.html)を追加しました（11 件とも[文字列アルゴリズムの図解](string_algorithm/index.html#subsequence_automaton)へ移し、旧ページは移した先の一覧です）。byte列・BWT・seaweed・borderリンク・回文の変化を操作できます。[API・検証](../docs/string_extensions/README.md)。
 
 [L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。図解は 12 件とも[線形代数の図解](linear_algebra/index.html#determinant_any_mod)へ移しました（[旧ページ](linear_algebra_extensions/index.html)は移した先の一覧です）。`make verify-linear-algebra-extensions`。
 
@@ -38,7 +38,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
 
-[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。
+[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。
 
 [3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ、疎行列・ブラックボックス・Wiedemann・最小多項式・低ランク更新の 5 件は[線形代数の図解](linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です。
 
@@ -50,7 +50,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
-[高度なアルゴリズムの追加：2モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。AC・回文木を操作できます。Subset Convolution は[集合関数の図解](set_function/index.html#subset_convolution)へ、任意 mod 畳み込み（CRT）は[畳み込みの図解](convolution/index.html#convolution_mod)へ、64bit の Miller–Rabin・Pollard–Rho は[高度な数論の図解](number_theory_convolution/index.html#primality)へ、Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
+[高度なアルゴリズムの追加：2モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Aho–Corasick・回文木は[文字列アルゴリズムの図解](string_algorithm/index.html#aho_corasick)へ移しました。Subset Convolution は[集合関数の図解](set_function/index.html#subset_convolution)へ、任意 mod 畳み込み（CRT）は[畳み込みの図解](convolution/index.html#convolution_mod)へ、64bit の Miller–Rabin・Pollard–Rho は[高度な数論の図解](number_theory_convolution/index.html#primality)へ、Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -301,19 +301,18 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 基本の 5 件（行列・行列積・行列累乗・連立一次方程式・XOR 基底）は `linear_algebra/model.js`、移してきた 21 件のうち体（素数 mod・double）の上の 12 件は `linear_algebra/field_model.js`、整数・半環・組合せの 9 件は `linear_algebra/integer_model.js` で計算します（mod の演算は[基本数論の図解](number_theory_basic/index.html)の `modular_model.js` を共有します）。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。乱数を使う wiedemann_solve・characteristic_polynomial_fast は C++ と同じ std::mt19937_64 と libstdc++ の uniform_int_distribution で同じ乱数を引きます。形の違反の invalid_argument、long long の途中の超過で投げる overflow_error、素数でない法を素数の法が要る API に渡したときのコンパイルエラー（static_assert）、0 の逆元の domain_error、範囲外の格納項の out_of_range も C++ のとおりです。行列は 4×4〜8×8 まで（API ごとに違います）、GF(2) の多項式は 2^128 未満にしています。C++ にこの上限はありません。行列木定理（linear_algebra/matrix_tree.hpp は graph_combinatorics/matrix_tree.hpp の転送）は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)にあります。
 
-## 3.21 文字列アルゴリズム
+## 3.21 文字列アルゴリズム（32 件）
 
-- [Z Algorithm](string_algorithm/index.html#z)
-- [Prefix Function](string_algorithm/index.html#prefix)
-- [KMP](string_algorithm/index.html#kmp)
-- [Rolling Hash](string_algorithm/index.html#hash)
-- [Trie](string_algorithm/index.html#trie)
-- [Suffix Array](string_algorithm/index.html#suffix)
-- [LCP Array](string_algorithm/index.html#lcp)
-- [Manacher](string_algorithm/index.html#manacher)
-- [仕様・使用例・計算量・問題例](../docs/string_algorithm/README.md)
+[文字列アルゴリズムの図解](string_algorithm/index.html) / [API・usage・計算量・問題例](../docs/string_algorithm/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 20 番目のページです。
 
-8モードで先頭との一致区間、borderへの戻り先、重複する一致、prefix hashの減算とLCPの二分探索、Trieの重複数、suffixの順位の組、LCPの持越し、回文の鏡像を操作します。テキストはUTF-8のバイト列へ変換し、hexで00/FFも入力可能。S/Tは32バイト、pattern16バイト、Trieは16操作・60ノードまでです。
+- 照合・border：[Z Algorithm](string_algorithm/index.html#z)、[Prefix Function](string_algorithm/index.html#prefix)、[KMP 法](string_algorithm/index.html#kmp)、[Border Tree・周期](string_algorithm/index.html#border_tree)、[Online Z](string_algorithm/index.html#online_z)、[ワイルドカード照合](string_algorithm/index.html#wildcard_pattern_matching)
+- ハッシュ：[ローリングハッシュ](string_algorithm/index.html#hash)、[二次元ローリングハッシュ](string_algorithm/index.html#rolling_hash_2d)、[動的ローリングハッシュ](string_algorithm/index.html#dynamic_rolling_hash)
+- 接尾辞配列・索引：[接尾辞配列](string_algorithm/index.html#suffix)、[LCP 配列](string_algorithm/index.html#lcp)、[接尾辞木](string_algorithm/index.html#suffix_tree)、[BWT と逆 BWT](string_algorithm/index.html#burrows_wheeler)、[FM-index](string_algorithm/index.html#fm_index)、[LZ77 分解](string_algorithm/index.html#lempel_ziv)、[複数文字列の比較](string_algorithm/index.html#multi_string_compare)、[区間の周期](string_algorithm/index.html#substring_period)、[Runs の列挙](string_algorithm/index.html#runs_enumeration)
+- Trie・オートマトン：[Trie](string_algorithm/index.html#trie)、[Aho–Corasick](string_algorithm/index.html#aho_corasick)、[Suffix Automaton](string_algorithm/index.html#suffix_automaton)、[SAM の k 番目・全出現位置](string_algorithm/index.html#suffix_automaton_utilities)、[一般化 Suffix Automaton](string_algorithm/index.html#generalized_suffix_automaton)、[最長共通部分文字列](string_algorithm/index.html#longest_common_substring)、[部分列オートマトン](string_algorithm/index.html#subsequence_automaton)
+- 回文：[Manacher](string_algorithm/index.html#manacher)、[回文木](string_algorithm/index.html#eertree)、[両端回文木](string_algorithm/index.html#double_ended_eertree)、[最小回文分割](string_algorithm/index.html#palindrome_partition)
+- 語の性質・比較：[Lyndon 分解](string_algorithm/index.html#lyndon_factorization)、[最小巡回シフト](string_algorithm/index.html#minimum_rotation)、[Semi-local LCS](string_algorithm/index.html#semi_local_lcs)
+
+基本の 8 件（Z・Prefix Function・KMP・ローリングハッシュ・Trie・接尾辞配列・LCP 配列・Manacher）は `string_algorithm/model.js`、移してきた 24 件のうちオートマトン・回文木などの 9 件は `string_algorithm/automaton_model.js`、接尾辞配列を土台にする 9 件は `string_algorithm/index_model.js`、照合・ハッシュ・border の 6 件は `string_algorithm/matching_model.js` で計算します。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。文字は UTF-8 のバイト（0〜255、C++ の unsigned char）として扱います。区間や位置の範囲外の out_of_range、不正な base・sample_rate・法・周期の invalid_argument、空の両端回文木からの取り出しの out_of_range も C++ のとおりです。文字列は 6〜32 バイト程度まで（図解ごとに違います）にしています。C++ にこの上限はありません。
 
 ## 3.22 計算幾何
 
@@ -421,6 +420,7 @@ node verify/visualizations/linear_algebra_model_test.js
 node verify/visualizations/linear_algebra_variants_model_test.js
 node verify/visualizations/linear_algebra_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/string_algorithm_model_test.js
+node verify/visualizations/string_algorithm_variants_model_test.js
 node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/computational_geometry_model_test.js
 node verify/visualizations/computational_geometry_browser_test.mjs --browser /path/to/chromium
@@ -500,7 +500,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 ## 3.21〜3.25 A項目
 
-[10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。SAM・Lyndon・LCS・2Dハッシュ、nim積・周期Grundy、Zobrist・Tabu・Beam重複除去・差分スコアを追います。
+[10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。nim積・周期Grundy、Zobrist・Tabu・Beam重複除去・差分スコアを追います。SAM・Lyndon 分解・最長共通部分文字列・二次元ハッシュの 4 件は[文字列アルゴリズムの図解](string_algorithm/index.html#suffix_automaton)へ移しました。
 
 [3.12〜3.15 B の移した先の一覧](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ、約数の個数の和・φ の総和・Mertens・素数の個数（Lucy DP）・乗法的関数の和・平方因子なしの個数は[高度な数論の図解](number_theory_convolution/index.html)へ、Eulerian・Bernoulli・Narayana・Lagrange 反転・Stirling 変換・二項変換・階乗冪基底・標本点シフト・二項係数の累積和は[組合せ論の図解](combinatorics/index.html#eulerian_numbers)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 

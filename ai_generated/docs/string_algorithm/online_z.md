@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/online_z.hpp
 
 # Online Z（S-21）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/online_z.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#online_z)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/online_z.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#online_z)
 
 ## API・使用条件
 

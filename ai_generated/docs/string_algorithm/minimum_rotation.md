@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/minimum_rotation.hpp
 
 辞書順で最小の巡回シフトの開始位置を、二つの候補を進めて求めます。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#minimum_rotation) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#minimum_rotation) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

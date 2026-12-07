@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/double_ended_eertree.hpp
 
 # 両端回文木（S-20）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/double_ended_eertree.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#deque_eertree)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/double_ended_eertree.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#double_ended_eertree)
 
 ## API・使用条件
 

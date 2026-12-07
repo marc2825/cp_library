@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/substring_period.hpp
 
 # 区間の周期・反復回数（S-23）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/substring_period.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#period_queries)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/substring_period.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#substring_period)
 
 ## API・使用条件
 

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/multi_string_compare.hpp"><code>string_algorithm/multi_string_compare.hpp</code></a></p><h1 id="複数文字列の厳密比較">複数文字列の厳密比較</h1>
 <p>文字列ごとに異なる番兵を使う連結SAとLCP RMQから、任意のsubstring同士を衝突なしで比較します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#multi_string_compare">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/string_algorithm/index.html#multi_string_compare">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>MultiStringCompare(vector&lt;string&gt;)</code>、<code>size()</code>、<code>lcp(a,l,r,b,x,y)</code>、<code>compare(a,l,r,b,x,y)</code>→-1/0/1。</p>
 <p>byte値0..255に対して番兵は256以上の整数。LCPを各指定区間の長さで制限するため番兵をまたぎません。空文字列・空区間可。N&lt;INT_MAX、文字列数≤INT_MAX-256。id/区間違反は例外。</p>

@@ -95,50 +95,51 @@
 <pre><code class="language-sh">python3 verify/run_string_algorithm.py
 python3 verify/run_string_algorithm.py --sanitize
 node verify/visualizations/string_algorithm_model_test.js
+node verify/visualizations/string_algorithm_variants_model_test.js
 node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p><code>--compiler clang++</code>で切り替えられます。10ヘッダ、8使用例、8ジャッジ形式・512ケース。9,841三値文字列・180全バイト列で全配列・全区間の回文・ハッシュを定義から比較し、3,937 KMP組、48,000 Trie操作、6,000異なる文字列間の区間ハッシュ問い合わせを検証。Python任意精度4,126クエリ（うちTrie 2,880操作）、汎用整数列、0/FF・空・重複・base境界・入力拒否、20万文字の同一／交互列と深いTrie、比較回数の線形上限も含みます。通常・サニタイザのdebug/releaseを実行します。オンラインACは未確認です。</p>
-<p>図解は8モード。先頭一致区間、borderへの戻り、重複一致、二重ハッシュの各prefixと二分探索、Trieの重複数、suffix順位の倍増、LCPの持越し、回文の鏡像を操作できます。UTF-8とhexを切り替え、0/FFも入力可能。3,096入力・51,386スナップショット・16拒否条件を独立に検証します。</p>
+<p><a href="../../../visualizations/string_algorithm/index.html">図解</a>は、下の A・B・S の 24 件も含めて 32 モードです。基本の 8 モードは先頭一致区間、borderへの戻り、重複一致、二重ハッシュの各prefixと二分探索、Trieの重複数、suffix順位の倍増、LCPの持越し、回文の鏡像を操作できます。移してきた 24 件は C++ と同じ値・同じ例外の条件になるように作り、作業中に乱択入力 5 万件近くで C++ の出力と一致を確かめ、テストでは C++ の出力・ページの例と、部分文字列・回文の全列挙や LCS の DP などの素朴な計算と比べます。文字列は UTF-8 のバイト列として入力します（0x00・0xFF のような単独のバイトは入力できません。モデルのテストでは扱います）。基本の 8 モードのモデルは 3,096入力・51,386スナップショット・16拒否条件を独立に検証します。</p>
 <p>base=257では、バイト列<code>0d 81 93 6e fc 1f 73 22</code>と8個の<code>00</code>が二つの法で同時に衝突することも検証しています。係数差の多項式が両法の積に等しくなる例です。</p>
 <h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="aho_corasick.html">Aho–Corasick</a> / <a href="../../../visualizations/advanced/index.html#aho">操作できる図解</a></li>
-<li><a href="eertree.html">Eertree（回文木）</a> / <a href="../../../visualizations/advanced/index.html#eertree">操作できる図解</a></li>
+<li><a href="aho_corasick.html">Aho–Corasick</a> / <a href="../../../visualizations/string_algorithm/index.html#aho_corasick">操作できる図解</a></li>
+<li><a href="eertree.html">Eertree（回文木）</a> / <a href="../../../visualizations/string_algorithm/index.html#eertree">操作できる図解</a></li>
 </ul>
 <p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
 <h2 id="321325-a項目の補完">3.21〜3.25 A項目の補完 <a class="heading-anchor" href="#321325-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="suffix_automaton.html">Suffix Automaton</a> / <a href="../../../visualizations/final_a/index.html#suffix_automaton">操作できる図解</a></li>
-<li><a href="lyndon_factorization.html">Lyndon Factorization</a> / <a href="../../../visualizations/final_a/index.html#lyndon">操作できる図解</a></li>
-<li><a href="longest_common_substring.html">Longest Common Substring</a> / <a href="../../../visualizations/final_a/index.html#common_substring">操作できる図解</a></li>
-<li><a href="rolling_hash_2d.html">2D Rolling Hash</a> / <a href="../../../visualizations/final_a/index.html#hash_2d">操作できる図解</a></li>
+<li><a href="suffix_automaton.html">Suffix Automaton</a> / <a href="../../../visualizations/string_algorithm/index.html#suffix_automaton">操作できる図解</a></li>
+<li><a href="lyndon_factorization.html">Lyndon Factorization</a> / <a href="../../../visualizations/string_algorithm/index.html#lyndon_factorization">操作できる図解</a></li>
+<li><a href="longest_common_substring.html">Longest Common Substring</a> / <a href="../../../visualizations/string_algorithm/index.html#longest_common_substring">操作できる図解</a></li>
+<li><a href="rolling_hash_2d.html">2D Rolling Hash</a> / <a href="../../../visualizations/string_algorithm/index.html#rolling_hash_2d">操作できる図解</a></li>
 </ul>
 <p><a href="../final_a/README.html">追加APIの条件・検証一覧</a>。<code>python3 verify/run_final_a.py</code> / <code>--sanitize</code> / <code>make verify-final-a</code>。</p>
 <h2 id="321325-b項目">3.21〜3.25 B項目 <a class="heading-anchor" href="#321325-b項目" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="runs_enumeration.html">Runs Enumeration</a> / <a href="../../../visualizations/b_21_25/index.html#runs_enumeration">操作できる図解</a></li>
-<li><a href="suffix_tree.html">Suffix Tree（静的）</a> / <a href="../../../visualizations/b_21_25/index.html#suffix_tree">操作できる図解</a></li>
-<li><a href="wildcard_pattern_matching.html">Wildcard Pattern Matching</a> / <a href="../../../visualizations/b_21_25/index.html#wildcard_pattern_matching">操作できる図解</a></li>
-<li><a href="dynamic_rolling_hash.html">Dynamic Rolling Hash</a> / <a href="../../../visualizations/b_21_25/index.html#dynamic_rolling_hash">操作できる図解</a></li>
-<li><a href="minimum_rotation.html">文字列の最小巡回シフト</a> / <a href="../../../visualizations/b_21_25/index.html#minimum_rotation">操作できる図解</a></li>
-<li><a href="multi_string_compare.html">複数文字列の厳密比較</a> / <a href="../../../visualizations/b_21_25/index.html#multi_string_compare">操作できる図解</a></li>
-<li><a href="palindrome_partition.html">回文分割DP</a> / <a href="../../../visualizations/b_21_25/index.html#palindrome_partition">操作できる図解</a></li>
+<li><a href="runs_enumeration.html">Runs Enumeration</a> / <a href="../../../visualizations/string_algorithm/index.html#runs_enumeration">操作できる図解</a></li>
+<li><a href="suffix_tree.html">Suffix Tree（静的）</a> / <a href="../../../visualizations/string_algorithm/index.html#suffix_tree">操作できる図解</a></li>
+<li><a href="wildcard_pattern_matching.html">Wildcard Pattern Matching</a> / <a href="../../../visualizations/string_algorithm/index.html#wildcard_pattern_matching">操作できる図解</a></li>
+<li><a href="dynamic_rolling_hash.html">Dynamic Rolling Hash</a> / <a href="../../../visualizations/string_algorithm/index.html#dynamic_rolling_hash">操作できる図解</a></li>
+<li><a href="minimum_rotation.html">文字列の最小巡回シフト</a> / <a href="../../../visualizations/string_algorithm/index.html#minimum_rotation">操作できる図解</a></li>
+<li><a href="multi_string_compare.html">複数文字列の厳密比較</a> / <a href="../../../visualizations/string_algorithm/index.html#multi_string_compare">操作できる図解</a></li>
+<li><a href="palindrome_partition.html">回文分割DP</a> / <a href="../../../visualizations/string_algorithm/index.html#palindrome_partition">操作できる図解</a></li>
 </ul>
 <p><a href="../b_21_25/README.html">全28項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code> / <code>make verify-b-21-25</code>。</p>
 <h2 id="s追加項目全11件">S追加項目（全11件） <a class="heading-anchor" href="#s追加項目全11件" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../string_extensions/README.html">対応表・共通条件・検証</a> / <a href="../string_extensions/references.html">一次資料</a> / <a href="../../../visualizations/string_extensions/index.html">11モードの図解</a></p>
+<p><a href="../string_extensions/README.html">対応表・共通条件・検証</a> / <a href="../string_extensions/references.html">一次資料</a> / <a href="../../../visualizations/string_algorithm/index.html#subsequence_automaton">図解</a>（11 件とも文字列アルゴリズムの図解へ移しました）</p>
 <ul>
-<li><a href="subsequence_automaton.html">S-01 部分列オートマトン・異なる部分列数</a> / <a href="../../../visualizations/string_extensions/index.html#subsequence">図解</a></li>
-<li><a href="lempel_ziv.html">S-02 Lempel–Ziv（LZ77）分解</a> / <a href="../../../visualizations/string_extensions/index.html#lz77">図解</a></li>
-<li><a href="burrows_wheeler.html">S-03 BWT・逆BWT</a> / <a href="../../../visualizations/string_extensions/index.html#bwt">図解</a></li>
-<li><a href="fm_index.html">S-04 FM-index</a> / <a href="../../../visualizations/string_extensions/index.html#fm_index">図解</a></li>
-<li><a href="semi_local_lcs.html">S-05 Prefix-Substring / Semi-local LCS</a> / <a href="../../../visualizations/string_extensions/index.html#semi_local">図解</a></li>
-<li><a href="border_tree.html">S-06 Border Tree・全周期列挙</a> / <a href="../../../visualizations/string_extensions/index.html#borders">図解</a></li>
-<li><a href="suffix_automaton_utilities.html">S-07 SAMのk番目・全出現位置</a> / <a href="../../../visualizations/string_extensions/index.html#sam_utilities">図解</a></li>
-<li><a href="double_ended_eertree.html">S-20 両端回文木</a> / <a href="../../../visualizations/string_extensions/index.html#deque_eertree">図解</a></li>
-<li><a href="online_z.html">S-21 Online Z</a> / <a href="../../../visualizations/string_extensions/index.html#online_z">図解</a></li>
-<li><a href="generalized_suffix_automaton.html">S-22 Generalized Suffix Automaton</a> / <a href="../../../visualizations/string_extensions/index.html#generalized_sam">図解</a></li>
-<li><a href="substring_period.html">S-23 区間の周期・反復回数</a> / <a href="../../../visualizations/string_extensions/index.html#period_queries">図解</a></li>
+<li><a href="subsequence_automaton.html">S-01 部分列オートマトン・異なる部分列数</a> / <a href="../../../visualizations/string_algorithm/index.html#subsequence_automaton">図解</a></li>
+<li><a href="lempel_ziv.html">S-02 Lempel–Ziv（LZ77）分解</a> / <a href="../../../visualizations/string_algorithm/index.html#lempel_ziv">図解</a></li>
+<li><a href="burrows_wheeler.html">S-03 BWT・逆BWT</a> / <a href="../../../visualizations/string_algorithm/index.html#burrows_wheeler">図解</a></li>
+<li><a href="fm_index.html">S-04 FM-index</a> / <a href="../../../visualizations/string_algorithm/index.html#fm_index">図解</a></li>
+<li><a href="semi_local_lcs.html">S-05 Prefix-Substring / Semi-local LCS</a> / <a href="../../../visualizations/string_algorithm/index.html#semi_local_lcs">図解</a></li>
+<li><a href="border_tree.html">S-06 Border Tree・全周期列挙</a> / <a href="../../../visualizations/string_algorithm/index.html#border_tree">図解</a></li>
+<li><a href="suffix_automaton_utilities.html">S-07 SAMのk番目・全出現位置</a> / <a href="../../../visualizations/string_algorithm/index.html#suffix_automaton_utilities">図解</a></li>
+<li><a href="double_ended_eertree.html">S-20 両端回文木</a> / <a href="../../../visualizations/string_algorithm/index.html#double_ended_eertree">図解</a></li>
+<li><a href="online_z.html">S-21 Online Z</a> / <a href="../../../visualizations/string_algorithm/index.html#online_z">図解</a></li>
+<li><a href="generalized_suffix_automaton.html">S-22 Generalized Suffix Automaton</a> / <a href="../../../visualizations/string_algorithm/index.html#generalized_suffix_automaton">図解</a></li>
+<li><a href="substring_period.html">S-23 区間の周期・反復回数</a> / <a href="../../../visualizations/string_algorithm/index.html#substring_period">図解</a></li>
 </ul>
 </main>
 </div>

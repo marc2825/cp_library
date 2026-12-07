@@ -1,7 +1,8 @@
 (()=>{
 'use strict';
-const {specs,paths,build}=window.FinalAModels,$=id=>document.getElementById(id);let mode,frames=[],index=0,timer;
-for(const [key,[title]]of Object.entries(specs)){const option=document.createElement('option');option.value=key;option.textContent=title;$('mode').append(option);}
+const moved=window.MovedVisualizations;if(moved.redirect('final_a'))return;
+const {specs,paths,build}=window.FinalAModels,$=id=>document.getElementById(id);const first=Object.keys(specs).find(key=>moved.kept('final_a',key));let mode,frames=[],index=0,timer;
+for(const [key,[title]]of Object.entries(specs)){if(!moved.kept('final_a',key))continue;const option=document.createElement('option');option.value=key;option.textContent=title;$('mode').append(option);}
 function stop(){clearInterval(timer);timer=null;$('play').textContent='再生';}
 function svg(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;$('diagram').append(e);}
 function render(){
@@ -27,7 +28,7 @@ function render(){
  $('first').disabled=$('previous').disabled=index===0;$('finish').disabled=$('next').disabled=index===frames.length-1;$('play').disabled=frames.length<=1;
 }
 function run(){stop();try{const batch=build(mode,JSON.parse($('input').value));frames=batch.frames;index=0;$('result').textContent=JSON.stringify(batch.result);$('input-error').textContent='';render();}catch(e){$('input-error').textContent=e.message;}}
-function load(){stop();mode=Object.hasOwn(specs,location.hash.slice(1))?location.hash.slice(1):'suffix_automaton';$('mode').value=mode;$('title').textContent=specs[mode][0];$('intro').textContent=specs[mode][2];$('input').value=JSON.stringify(specs[mode][1],null,2);$('documentation').href=`../../docs/${paths[mode]}.md`;run();}
+function load(){if(moved.redirect('final_a'))return;stop();mode=Object.hasOwn(specs,location.hash.slice(1))&&moved.kept('final_a',location.hash.slice(1))?location.hash.slice(1):first;$('mode').value=mode;$('title').textContent=specs[mode][0];$('intro').textContent=specs[mode][2];$('input').value=JSON.stringify(specs[mode][1],null,2);$('documentation').href=`../../docs/${paths[mode]}.md`;run();}
 $('mode').addEventListener('change',()=>location.hash=$('mode').value);window.addEventListener('hashchange',load);$('run').addEventListener('click',run);$('sample').addEventListener('click',load);
 for(const[id,change]of [['first',()=>0],['previous',()=>Math.max(0,index-1)],['next',()=>Math.min(frames.length-1,index+1)],['finish',()=>frames.length-1]])$(id).addEventListener('click',()=>{stop();index=change();render();});
 $('play').addEventListener('click',()=>{if(timer){stop();return;}if(index===frames.length-1)index=0;$('play').textContent='停止';timer=setInterval(()=>{index++;render();if(index===frames.length-1)stop();},450);});load();

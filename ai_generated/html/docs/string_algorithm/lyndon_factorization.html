@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/lyndon_factorization.hpp"><code>string_algorithm/lyndon_factorization.hpp</code></a></p><h1 id="lyndon-factorization">Lyndon Factorization</h1>
 <p>文字列を、辞書順が非増加となるLyndon文字列の列へ一意に分解します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#lyndon">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/string_algorithm/index.html#lyndon_factorization">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>lyndon_factorization(string_view s) -&gt; vector&lt;pair&lt;int,int&gt;&gt;</code>。元の文字列の半開区間[l,r)を左から返します。空は空、同じ因子の繰返しは別の区間として残します。辞書順はunsigned byte順で、NUL・高位byteも可。入力不変。長さはINT_MAX以下で、超過はlength_error。</p>
 <p>Lyndon文字列は非空で、全ての非自明な巡回シフトより真に小さい文字列です。非増加順は因子列の辞書順であり、因子の長さ順ではありません。</p>

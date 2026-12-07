@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/generalized_suffix_automaton.hpp
 
 # Generalized Suffix Automaton（S-22）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/generalized_suffix_automaton.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#generalized_sam)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/generalized_suffix_automaton.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#generalized_suffix_automaton)
 
 ## API・使用条件
 

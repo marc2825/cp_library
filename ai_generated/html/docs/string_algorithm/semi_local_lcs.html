@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/semi_local_lcs.hpp"><code>string_algorithm/semi_local_lcs.hpp</code></a></p><h1 id="prefix-substring--semi-local-lcss-05">Prefix-Substring / Semi-local LCS（S-05）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/semi_local_lcs.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#semi_local">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/semi_local_lcs.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#semi_local_lcs">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SemiLocalLCS(a,b)</code>：string_substring(l,r)、substring_string(l,r)、prefix_suffix(prefix,start)、suffix_prefix(start,prefix)、seaweed()。<code>PrefixSubstringLCS(a,b,max_cells=4000000).query(prefix,l,r)</code>。</p>
 <p>通常LCSの長さを返す。引数順はA対Bで、空区間も可。SemiLocalは4種類の半局所比較を1つの置換で保持する。PrefixSubstringはAの各prefixについてBの全substringを扱い、(m+1)nセル（空Bではm+1）の予算を検査する。</p>

@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/subsequence_automaton.hpp
 
 # 部分列オートマトン・異なる部分列数（S-01）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/subsequence_automaton.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#subsequence)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/subsequence_automaton.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)
 
 ## API・使用条件
 

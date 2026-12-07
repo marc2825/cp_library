@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/suffix_automaton.hpp"><code>string_algorithm/suffix_automaton.hpp</code></a></p><h1 id="suffix-automaton">Suffix Automaton</h1>
 <p>任意のバイト列に1文字ずつ追加でき、部分文字列の所属・出現回数・初出位置・異なる部分文字列数を求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#suffix_automaton">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/string_algorithm/index.html#suffix_automaton">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SuffixAutomaton(string_view text={})</code>、<code>append(unsigned char)</code> / <code>append(string_view)</code>、<code>clear()</code>。<code>size()</code>は追加済み文字数、<code>state_count()</code>はrootとcloneを含む状態数です。文字はunsigned byteとして扱い、NUL・高位byteも使えます。</p>
 <p><code>contains(pattern)</code>、<code>first_occurrence(pattern) -&gt; optional&lt;int&gt;</code>、<code>count_occurrences(pattern) -&gt; uint64_t</code>、<code>distinct_substrings() -&gt; uint64_t</code>。空patternは所属し、初出0、出現数n+1。未出現はfalse / nullopt / 0です。重複する出現も数えます。</p>

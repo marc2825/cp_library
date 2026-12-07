@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/lyndon_factorization.hpp
 
 文字列を、辞書順が非増加となるLyndon文字列の列へ一意に分解します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#lyndon) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#lyndon_factorization) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/lempel_ziv.hpp"><code>string_algorithm/lempel_ziv.hpp</code></a></p><h1 id="lempelzivlz77分解s-02">Lempel–Ziv（LZ77）分解（S-02）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/lempel_ziv.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#lz77">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/lempel_ziv.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#lempel_ziv">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>lempel_ziv_factorization(text) → vector&lt;LZ77Factor&gt;</code>。<code>restore_lz77(factors,max_length=100000000)</code>。</p>
 <p>greedyな最長既出因子。sourceは絶対位置、−1ならliteralの1byte。sourceは因子の開始より前で、参照区間の重なりを許す。復元は先頭から1byteずつコピーする。同長のsourceはSA上の前後候補の小さい位置で、全候補中の最左とは限らない。</p>

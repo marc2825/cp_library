@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/double_ended_eertree.hpp"><code>string_algorithm/double_ended_eertree.hpp</code></a></p><h1 id="両端回文木s-20">両端回文木（S-20）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/double_ended_eertree.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#deque_eertree">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/double_ended_eertree.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#double_ended_eertree">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>DoubleEndedEertree(text={})</code>、push_front/back(byte)、pop_front/back()、distinct_count()、total_occurrences()、longest_prefix/suffix()、size/empty/text、allocated_nodes/clear。</p>
 <p>空回文は数えない。popは削除したbyteを返し、空dequeではout_of_range。現在文字列の相異なる回文数・出現総数・最長prefix/suffix長を返す。過去の回文nodeは再利用のためclearまで保持し、allocated_nodesは履歴を含む。</p>

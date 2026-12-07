@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/dynamic_rolling_hash.hpp
 
 点更新・挿入・削除・区間反転に対応する二重ハッシュです。既存ImplicitTreapの順方向・逆方向集約を共有します。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#dynamic_rolling_hash) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#dynamic_rolling_hash) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

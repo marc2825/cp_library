@@ -4,6 +4,23 @@
   const paths={beats:'range_query/segment_tree_beats',wavelet:'static_query/wavelet_matrix',rollback:'union_find/rollback_disjoint_set_union',connectivity:'offline_query/offline_dynamic_connectivity',mo:'offline_query/mo_with_updates',persistent:'ordered_structure/persistent_segment_tree','persistent-kth':'ordered_structure/persistent_order_statistics',treap:'ordered_structure/implicit_treap',virtual:'tree/virtual_tree',sack:'tree/dsu_on_tree',lct:'tree/link_cut_tree',lichao:'dp_optimization/li_chao_tree',monotone:'dp_optimization/monotone_minima',smawk:'dp_optimization/smawk',minplus:'dp_optimization/min_plus_convolution',primality:'number_theory_convolution/miller_rabin',rho:'number_theory_convolution/pollard_rho',subset:'set_function/subset_convolution',crt:'convolution/convolution_mod',aho:'string_algorithm/aho_corasick',eertree:'string_algorithm/eertree'};
   const moved=window.MovedVisualizations;
   if(moved.redirect('advanced'))return;
+  // すべての図解を分野ごとの新しいページへ移した。移した先の一覧だけを出す
+  const all=Object.entries(specs).map(([key,[title]])=>[key,title]);
+  if(!all.some(([key])=>moved.kept('advanced',key))){
+    const list=document.createElement('ul');list.id='moved-list';
+    for(const [key,title] of all){
+      const target=moved.target('advanced',key);if(!target)continue;
+      const item=document.createElement('li'),link=document.createElement('a');
+      link.href=`../${target}/index.html#${encodeURIComponent(moved.renamed('advanced',key))}`;link.textContent=title;
+      item.append(link,` → ${moved.NAMES[target]||target}`);list.append(item);
+    }
+    const notice=document.createElement('section');notice.className='controls card';notice.id='moved-notice';notice.style.marginTop='24px';
+    const heading=document.createElement('h2');heading.textContent='図解を移した先';
+    notice.append(heading,list);
+    document.querySelector('.intro').textContent=`このページの図解 ${all.length} 件は、分野ごとの新しい図解ページへ移しました。下の一覧から開けます。`;
+    document.querySelector('.workspace').replaceWith(notice);
+    return;
+  }
   const first=Object.keys(specs).find(key=>moved.kept('advanced',key));
   for(const [key,[title]]of Object.entries(specs)){if(!moved.kept('advanced',key))continue;const option=document.createElement('option');option.value=key;option.textContent=title;select.append(option);}
   let mode,frames=[],index=0,timer=null;

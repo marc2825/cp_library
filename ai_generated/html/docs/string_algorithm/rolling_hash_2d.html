@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/rolling_hash_2d.hpp"><code>string_algorithm/rolling_hash_2d.hpp</code></a></p><h1 id="2d-rolling-hash">2D Rolling Hash</h1>
 <p>長方形のbyteグリッドを前計算し、部分長方形のハッシュを定数時間で取得します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#hash_2d">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/string_algorithm/index.html#rolling_hash_2d">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>RollingHash2D(vector&lt;string&gt; grid={}, uint32_t row_base=911382323, uint32_t column_base=972663749)</code>。法は既存RollingHashと同じ1000000007/1000000009。baseは両方[257,1000000007)。高さ0なら幅0、幅0の行が複数あっても高さを保持します。全行同じ長さが必要です。</p>
 <p><code>height()</code> / <code>width()</code>、<code>row_base()</code> / <code>column_base()</code>、<code>get(top,bottom,left,right) -&gt; Hash</code>。Hashはarray&lt;uint32_t,2&gt;。引数は行区間[top,bottom)、列区間[left,right)の順で、空の長方形は{0,0}。</p>

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/fm_index.hpp"><code>string_algorithm/fm_index.hpp</code></a></p><h1 id="fm-indexs-04">FM-index（S-04）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/fm_index.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#fm_index">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/fm_index.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#fm_index">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>FMIndex(text={},sample_rate=32)</code>、<code>interval(pattern)</code>、<code>count(pattern)</code>、<code>locate(pattern)</code>、size/sample_rate。</p>
 <p>終端付きBWTの半開SA区間を返す。locateは重複を含む開始位置の昇順。空patternは全n+1境界。sample_rateは正。構築後は元テキスト・完全なSAを保持しない。9段のpacked rankを使用し、entropy圧縮やrun-length FM-indexは実装しない。</p>

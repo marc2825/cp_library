@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/longest_common_substring.hpp"><code>string_algorithm/longest_common_substring.hpp</code></a></p><h1 id="longest-common-substring">Longest Common Substring</h1>
 <p>二つの文字列に連続して現れる共通部分文字列の最長長と、両方での位置を返します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#common_substring">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/string_algorithm/index.html#longest_common_substring">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>longest_common_substring(string_view first, string_view second) -&gt; CommonSubstringResult</code>。結果はfirst_left、second_left、length、first_right()、second_right()。区間は半開です。同長ならsecond_leftが小さいもの、さらにfirst_leftが小さいものを選びます。空入力・一致なしは全て0。</p>
 <p>任意のbyteを扱い、終端文字を入力へ追加しません。入力不変。firstはSAMの長さ上限(INT_MAX−1)/2、secondはINT_MAX以下。既に構築済みなら<code>SuffixAutomaton::longest_common_substring(second)</code>を使えます。部分列のLCSとは別の問題です。</p>

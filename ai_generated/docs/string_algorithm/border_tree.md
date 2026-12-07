@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/border_tree.hpp
 
 # Border Tree・全周期列挙（S-06）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/border_tree.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#borders)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/border_tree.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#border_tree)
 
 ## API・使用条件
 

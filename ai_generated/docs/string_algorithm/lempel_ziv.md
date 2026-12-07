@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/lempel_ziv.hpp
 
 # Lempel–Ziv（LZ77）分解（S-02）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/lempel_ziv.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#lz77)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/lempel_ziv.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#lempel_ziv)
 
 ## API・使用条件
 

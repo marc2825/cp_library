@@ -131,13 +131,19 @@
       transform_a: ["inverse", "gf2", "intersection", "charpoly"],
       b_16_20: ["sparse_matrix", "black_box", "wiedemann", "minimal_polynomial", "low_rank_update"],
     },
+    string_algorithm: {
+      string_extensions: ["subsequence", "lz77", "bwt", "fm_index", "semi_local", "borders", "sam_utilities", "deque_eertree", "online_z", "generalized_sam", "period_queries"],
+      b_21_25: ["runs_enumeration", "suffix_tree", "wildcard_pattern_matching", "dynamic_rolling_hash", "minimum_rotation", "multi_string_compare", "palindrome_partition"],
+      final_a: ["suffix_automaton", "lyndon", "common_substring", "hash_2d"],
+      advanced: ["aho", "eertree"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
     advanced: {persistent: "persistent_segment_tree", "persistent-kth": "persistent_order_statistics", treap: "implicit_treap",
       mo: "mo_with_updates", connectivity: "offline_dynamic_connectivity", virtual: "virtual_tree", sack: "dsu_on_tree", lct: "link_cut_tree",
       lichao: "li_chao_tree", monotone: "monotone_minima", minplus: "min_plus_convolution", crt: "convolution_mod",
-      subset: "subset_convolution"},
+      subset: "subset_convolution", aho: "aho_corasick"},
     // graph_extensions#boruvka の例は値の xor を重みにした完全グラフ（xor_minimum_spanning_tree）だった
     graph_extensions: {boruvka: "xor_minimum_spanning_tree"},
     // polynomial_extensions#middle は convolution/fast_middle_product.hpp（NTT の中間積）の図解
@@ -162,6 +168,10 @@
       frobenius: "frobenius_normal_form", charpoly: "characteristic_polynomial_fast"},
     // b_16_20#matrix_tree は graph_combinatorics/matrix_tree.hpp（linear_algebra/matrix_tree.hpp はその転送）の図解
     b_16_20: {matrix_tree: "trees"},
+    // 図解の名前をヘッダの名前にそろえる（string_extensions の S-01〜S-23、final_a の 3 件）
+    string_extensions: {subsequence: "subsequence_automaton", lz77: "lempel_ziv", bwt: "burrows_wheeler", semi_local: "semi_local_lcs", borders: "border_tree",
+      sam_utilities: "suffix_automaton_utilities", deque_eertree: "double_ended_eertree", generalized_sam: "generalized_suffix_automaton", period_queries: "substring_period"},
+    final_a: {lyndon: "lyndon_factorization", common_substring: "longest_common_substring", hash_2d: "rolling_hash_2d"},
   };
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
@@ -170,7 +180,7 @@
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
     number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
     fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
-    linear_algebra: "線形代数"};
+    linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

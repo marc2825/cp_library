@@ -18,7 +18,7 @@
 
 [共通基盤 F-01〜F-07のAPI・使用例・検証](basic_utility/foundation.md) / [7モードの図解](../visualizations/foundation/index.html)。`make verify-foundation`。
 
-[3.21〜3.25 B全28項目のAPI・検証](b_21_25/README.md) / [28モードの図解](../visualizations/b_21_25/index.html)。`make verify-b-21-25`。
+[3.21〜3.25 B全28項目のAPI・検証](b_21_25/README.md) / [28モードの図解](../visualizations/b_21_25/index.html)（文字列の 7 件は[文字列アルゴリズムの図解](../visualizations/string_algorithm/index.html#runs_enumeration)へ移しました）。`make verify-b-21-25`。
 
 [3.16〜3.20 B全31項目のAPI・比較検証](b_16_20/README.md) / [図解](../visualizations/b_16_20/index.html)（31 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。`make verify-b-16-20`。
 
@@ -54,13 +54,13 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 3.16〜3.20のAは全29掲載箇所が実装済みです。[不足9掲載箇所の補完・検証](transform_a/README.md) / [追加の図解](../visualizations/transform_a/index.html)（Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](../visualizations/convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](../visualizations/set_function/index.html#ranked_zeta_transform)へ、逆行列・GF(2) 消去・空間の交差・特性多項式は[線形代数の図解](../visualizations/linear_algebra/index.html#inverse)へ移しました）。`make verify-transform-a` / `python3 verify/run_transform_a.py --sanitize`。
 
-3.21〜3.25のAは全25掲載箇所が実装済みです。[不足10項目の補完・検証](final_a/README.md) / [追加の10モード図解](../visualizations/final_a/index.html)。`make verify-final-a` / `python3 verify/run_final_a.py --sanitize`。
+3.21〜3.25のAは全25掲載箇所が実装済みです。[不足10項目の補完・検証](final_a/README.md) / [追加の10モード図解](../visualizations/final_a/index.html)（文字列の 4 件は[文字列アルゴリズムの図解](../visualizations/string_algorithm/index.html#suffix_automaton)へ移しました）。`make verify-final-a` / `python3 verify/run_final_a.py --sanitize`。
 
 [3.1〜3.6 B全43掲載箇所の整備・検証](b_1_6/README.md) / [35モードの図解](../visualizations/b_1_6/index.html)（セグメント木系の7件は[区間クエリの図解](../visualizations/range_query/index.html)）。
 
 ## カテゴリ索引
 
-[高度なアルゴリズム20項目：追加・既存実装の対応表](advanced/README.md) / [追加分の図解](../visualizations/advanced/index.html)
+[高度なアルゴリズム20項目：追加・既存実装の対応表](advanced/README.md) / [追加分の図解](../visualizations/advanced/index.html)（Aho–Corasick・回文木は[文字列アルゴリズムの図解](../visualizations/string_algorithm/index.html#aho_corasick)へ）
 
 - [3.1 基本ユーティリティ・探索](basic_utility/README.md)
 - [3.2 Union-Find・連結性管理](union_find/README.md)

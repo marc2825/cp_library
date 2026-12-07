@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/suffix_tree.hpp"><code>string_algorithm/suffix_tree.hpp</code></a></p><h1 id="suffix-tree静的">Suffix Tree（静的）</h1>
 <p>SAとLCPから圧縮suffix trieを構築します。入力の全byteを使い、特別な終端文字は要求しません。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#suffix_tree">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/string_algorithm/index.html#suffix_tree">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SuffixTree(text={})</code>、<code>size/text/nodes</code>、<code>contains(pattern)</code>、<code>occurrences(pattern)</code>。Nodeはparent,depth,begin,end,suffix_start,children。</p>
 <p>静的な実装で、Ukkonenによるオンライン構築ではありません。edgeラベルは保存したtextの[begin,end)。内部ノードでsuffixが終わる場合もsuffix_startを保持。根は空suffix Nを保持。空patternの出現は0..N、出現位置は昇順。長さ≤(INT_MAX-1)/2。nodes()の参照はオブジェクトの寿命内で有効。</p>

@@ -5,7 +5,7 @@ documentation_of: //string_algorithm/aho_corasick.hpp
 
 # Aho–Corasick
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#aho) / [実装](../../string_algorithm/aho_corasick.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/string_algorithm/index.html#aho_corasick) / [実装](../../string_algorithm/aho_corasick.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

@@ -2,6 +2,8 @@
 
 [28モードを開く](index.html) / [API・使用例・検証](../../docs/b_21_25/README.md) / [出典と設計判断](../../docs/b_21_25/references.md) / [全図解](../index.html)。ローカルHTMLを直接開けます。
 
+> 文字列アルゴリズムの 7 件（[runs_enumeration](../string_algorithm/index.html#runs_enumeration)・[suffix_tree](../string_algorithm/index.html#suffix_tree)・[wildcard_pattern_matching](../string_algorithm/index.html#wildcard_pattern_matching)・[dynamic_rolling_hash](../string_algorithm/index.html#dynamic_rolling_hash)・[minimum_rotation](../string_algorithm/index.html#minimum_rotation)・[multi_string_compare](../string_algorithm/index.html#multi_string_compare)・[palindrome_partition](../string_algorithm/index.html#palindrome_partition)）は、新しい UI の[文字列アルゴリズムの図解](../string_algorithm/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 JSON入力の変更、最初・戻る・次へ・最後・再生、サンプル復元に対応します。係数やDPのセル図に加えて、幾何の点・多角形・円、交換グラフやゲームの遷移を操作できます。
 
 ## 範囲と簡略化

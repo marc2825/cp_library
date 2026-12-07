@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/substring_period.hpp"><code>string_algorithm/substring_period.hpp</code></a></p><h1 id="区間の周期反復回数s-23">区間の周期・反復回数（S-23）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/substring_period.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#period_queries">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/substring_period.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#substring_period">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SubstringPeriodIndex(text={})</code>、is_period(l,r,p)、minimum_repetition_period(l,r)、repetition_count(l,r)。</p>
 <p>固定文字列の半開区間。period判定は1≤p≤長さで、長さを割り切らなくてもよい。最小反復周期は長さを割り切るperiodだけから選び、反復回数は長さ/周期。空区間の最小反復周期・回数は0。</p>

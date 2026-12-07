@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/online_z.hpp"><code>string_algorithm/online_z.hpp</code></a></p><h1 id="online-zs-21">Online Z（S-21）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/online_z.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#online_z">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/online_z.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#online_z">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>OnlineZ(text={})</code>、append(byte/string_view)、query(position)、values()、size()。</p>
 <p>query(i)は現在の先頭とsuffix iのLCP。先頭値は現在長、i=nは0。追記で以前のZ値が伸びる場合も再計算なしで問い合わせる。乱択hashは使わない。values()は全Z配列を実体化する。</p>
