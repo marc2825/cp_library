@@ -1,4 +1,8 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 #include "detail/integer_matrix.hpp"
 #include "detail/smith_reduction.hpp"
 #include "matrix_product.hpp"

@@ -21,6 +21,14 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+0 2
+1 0
+1 6
+```
+
 [動く使用例](../../examples/linear_algebra/xor_basis.cpp)。リポジトリのルートをincludeパスに追加します。C++17・namespace cpです。
 
 ## API・使用条件
@@ -30,7 +38,7 @@ int main() {
 | API | 意味 |
 |---|---|
 | insert(value) -> bool | 独立なら挿入してtrue。0や既存の空間内ならfalseで基底不変 |
-| rank() -> int | 張る空間の次元。最大64 |
+| rank() -> int | 張る空間の次元。最大でUIntのビット数（既定64） |
 | empty() / clear() | 基底が空か／初期状態へ戻す |
 | contains(value) -> bool | 空のXORも許し、valueが空間に含まれるか |
 | min_xor(seed=0) / max_xor(seed=0) -> UInt | seed XOR spanの値を符号なし数値順で最小／最大化 |
@@ -51,6 +59,6 @@ B=UIntのビット数として、挿入・所属判定・最小／最大・clear
 
 [AtCoder ABC141 F: Xor Sum 3](https://atcoder.jp/contests/abc141/tasks/abc141_f)の[ラッパ](../../verify/linear_algebra/xor_basis.test.cpp)で使用します。全体のXORをtotalとし、totalが0のビットだけを基底に入れると、答えはtotal+2*max_xor()になります。両側を空にしない分割を全列挙して比較します。
 
-[検証入口](../../verify/run_linear_algebra.py)は8ヘッダ、5使用例、4ジャッジ形式・256ケース、Pythonの独立検証1,361クエリを確認します。500長方形積、反復積との1,950比較、有限体5,915方程式の全解、実数160系、有理数・独自mod型・複素数、65,536個のint8積、37,449短いXOR系列・100個の64ビット系列、128変数の消去、32×32の巡回行列、100,000回の挿入を含みます。通常・ASan/UBSan/LeakSanitizer、debug/release、旧行列と3.18との混在includeも検証します。オンラインACは未確認です。
+[検証入口](../../verify/run_linear_algebra.py)は`linear_algebra/`以下の全ヘッダ（単独include・標準ヘッダのinclude漏れ・素数でない法のコンパイルエラー）、全27ページの使用例とその出力、4ジャッジ形式・256ケース、Pythonの独立検証1,361クエリ、A・B・Lの21 APIを素朴な別実装と比べる乱択テスト282,966検査を確認します。500長方形積、反復積との1,950比較、有限体5,915方程式の全解、実数160系、有理数・独自mod型・複素数、65,536個のint8積、37,449短いXOR系列・100個の64ビット系列、128変数の消去、32×32の巡回行列、100,000回の挿入を含みます。通常・ASan/UBSan/LeakSanitizer、debug/release、旧行列と3.18との混在includeも検証します。オンラインACは未確認です。
 
-図解は5モード。2,413入力・27,172スナップショットと17拒否条件を、内積の定義・反復積・行の同値性・解の全列挙・XORの部分集合から独立に確認します。ブラウザ操作・再生・入力拒否・描画範囲・390px表示も検証します。
+[図解](../../visualizations/linear_algebra/index.html)は全26モード。基本の5モードは2,413入力・27,172スナップショットと17拒否条件を、内積の定義・反復積・行の同値性・解の全列挙・XORの部分集合から独立に確認します。ブラウザ操作・再生・入力拒否・描画範囲・390px表示も検証します。

@@ -21,9 +21,9 @@
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/gf2_polynomial.hpp"><code>linear_algebra/gf2_polynomial.hpp</code></a></p><h1 id="gf2多項式l-08">GF(2)多項式（L-08）</h1>
 <p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/gf2_polynomial.hpp">実装</a> / <a href="../../../visualizations/linear_algebra/index.html#gf2_polynomial">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>GF2Polynomial(uint64_t)</code> / <code>GF2Polynomial(BigInt)</code>、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。<code>gf2_polynomial_gcd</code>、extended_gcd、inverse、power、is_irreducible。</p>
-<p>非負整数のbit iをx^iの係数にする。次数上限64には固定しない。零の次数は−1。割る多項式0はdomain_error。剰余逆元／冪の法は正次数、非unitの逆元はnullopt。Conway nimberとは基底が異なる。</p>
-<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です。</p>
+<p><code>GF2Polynomial(uint64_t)</code> / <code>GF2Polynomial(BigInt)</code>、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。<code>gf2_polynomial_gcd</code>、<code>gf2_polynomial_extended_gcd</code>、<code>gf2_polynomial_inverse</code>、<code>gf2_polynomial_power</code>、<code>gf2_polynomial_is_irreducible</code>。</p>
+<p>非負整数のbit iをx^iの係数にする。次数上限64には固定しない。零の次数は−1。割る多項式0はdomain_error。負のBigIntと次数1未満の法（逆元・冪）はinvalid_argument。非unitの逆元はnullopt。Conway nimberとは基底が異なる。</p>
+<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code>、標準整数の途中の超過は <code>overflow_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>多項式の加算はXOR、積はcarryなしshift/XOR。Euclid法・Bézout係数・Rabinの既約性判定まで同じ表現で扱う。</p>
 <p>積は片方の各bitに対するshift/XOR、除算は最高次数の消去。各shift/XORのコストは多倍長bit幅に依存。既約性はRabin条件を逐次二乗で確認する素朴実装。</p>
@@ -50,8 +50,8 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>二元符号、任意の二元拡大体の基底多項式、carryless演算。</p>
-<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例・図解との出力一致を検証します。オンラインACは未確認です。</p>
-<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。図解は小規模入力用の説明モデルで、<a href="../../visualizations/linear_algebra_extensions/README.html">C++との差と制限</a>を明記しています。</p>
+<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例の出力を検証します。<a href="../../../verify/linear_algebra/random_test.cpp">乱択テスト</a>は順列の展開・完全マッチングの列挙・全探索などの素朴な別実装と比べます。オンラインACは未確認です。</p>
+<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/linear_algebra/index.html#gf2_polynomial">図解</a>はC++と同じ値・同じ例外の条件になるよう作り、C++の出力と照合しています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_algebra/gf2_polynomial.md">docs/linear_algebra/gf2_polynomial.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

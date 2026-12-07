@@ -53,7 +53,8 @@ template <int Mod = 998244353, class Apply> std::vector<int> black_box_power_app
     using F = linear_recurrence_detail::Arithmetic<Mod>;
     if (v.size() != dimension) throw std::invalid_argument("black-box vector dimension mismatch");
     const auto m = linear_recurrence_detail::normalize<Mod>(annihilator);
-    if (m.size() < 2 || m.back() != 1) throw std::invalid_argument("annihilator must be monic and have positive degree");
+    // 法 1 ではどの値も 0 なので、monic は「最高次が 1 % Mod」と読む
+    if (m.size() < 2 || m.back() != 1 % Mod) throw std::invalid_argument("annihilator must be monic and have positive degree");
     const auto degree = m.size() - 1; std::vector<int> recurrence(degree);
     for (std::size_t i = 0; i < degree; ++i) recurrence[i] = F::sub(0, m[degree - 1 - i]);
     const auto weights = kitamasa_coefficients<Mod>(recurrence, exponent);

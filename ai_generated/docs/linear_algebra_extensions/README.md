@@ -38,6 +38,7 @@ node verify/visualizations/linear_algebra_extensions_browser_test.mjs --browser 
 - [有限体](../../verify/linear_algebra_extensions/finite_test.cpp)：16,384組のGF(2)多項式の積・除算・Bézout係数、510既約性判定を試し割りと照合。64bitを超える積、F8/F9/F25等の全乗算表、逆元、Frobenius則を確認。F2の全3×3行列・F3の全2×2行列を含む673行列で相似変換・companion形・因子の割切りを検証します。
 - [行列演算](../../verify/linear_algebra_extensions/matrix_test.cpp)：512個のPermanentを全単射で、100組のPfaffian/Hafnianを完全マッチングで比較。180半環行列を辺数別DP、独自非可換半環を文字列の結合で比較。300小標数行列と256×256の高速特性多項式、非cyclic入力のfallbackを確認します。
 - 全12ヘッダの単独・重複include、全カテゴリのall.hpp混在、2翻訳単位、12使用例を確認。Python有理数消去による48行列式と、集合DPによる24特性多項式を独立比較します。1つのLibrary Checker形式ラッパはローカル検証です。
-- 図解は12の実C++参照値、独立した順列・全解・直接積のモデル検証、入力編集・前後移動・再生・エラー復帰・390pxのブラウザ検証を用意しています。
+- [図解](../../visualizations/linear_algebra/index.html#determinant_any_mod)は12件とも線形代数の図解へ移しました。C++と同じ値・同じ例外の条件になるよう作り、[linear_algebra_variants_model_test.js](../../verify/visualizations/linear_algebra_variants_model_test.js)がC++の出力・ページの例・素朴な別実装と比べます。旧ページのモデル（`visualizations/linear_algebra_extensions/model.js`）の検証は記録として残しています。
+- [乱択テスト](../../verify/linear_algebra/random_test.cpp)（`verify/run_linear_algebra.py` が実行）は、12ヘッダを含むA・B・Lの21 APIを順列の展開・完全マッチングの列挙・全探索などと比べます。
 
 実行記録の保存先と集計方法は[検証台帳の使い方](../development_records/verification.md)を参照してください。

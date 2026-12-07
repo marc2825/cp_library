@@ -23,7 +23,7 @@
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>determinant_any_mod(Matrix&lt;T&gt;, uint64_t modulus) → uint64_t</code>。TはBigIntへ正確に変換できる整数型。</p>
 <p>正方行列、法は1〜UINT64_MAX。負係数・非unit・合成数法に対応。0×0は1 mod modulus。法0はinvalid_argument。</p>
-<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です。</p>
+<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code>、標準整数の途中の超過は <code>overflow_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です（determinant_any_modは引数・戻り値がuint64でも内部でBigIntを使います）。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>代表元のEuclid除算で行を消去する。行操作の係数は整数なので、法の非unitを逆元にしない。</p>
 <p>O(n³ log modulus)回の固定幅演算、O(n²)領域。入力のBigInt正規化のビット計算量は別。</p>
@@ -48,8 +48,8 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>合成数modのMatrix Tree、整数行列式の剰余。</p>
-<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例・図解との出力一致を検証します。オンラインACは未確認です。</p>
-<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。図解は小規模入力用の説明モデルで、<a href="../../visualizations/linear_algebra_extensions/README.html">C++との差と制限</a>を明記しています。</p>
+<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例の出力を検証します。<a href="../../../verify/linear_algebra/random_test.cpp">乱択テスト</a>は順列の展開・完全マッチングの列挙・全探索などの素朴な別実装と比べます。オンラインACは未確認です。</p>
+<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/linear_algebra/index.html#determinant_any_mod">図解</a>はC++と同じ値・同じ例外の条件になるよう作り、C++の出力と照合しています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_algebra/determinant_any_mod.md">docs/linear_algebra/determinant_any_mod.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

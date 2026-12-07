@@ -36,6 +36,11 @@ int main() {
     std::cout &lt;&lt; '\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">58 64
+139 154
+-2 -2
+</code></pre>
 <p><a href="../../../examples/linear_algebra/matrix_product.cpp">動く使用例</a>。リポジトリのルートをincludeパスに追加します。C++17・namespace cpです。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>matrix_multiply(const Matrix&lt;T&gt;&amp; A,const Matrix&lt;T&gt;&amp; B) -&gt; Matrix&lt;T&gt;</code>、同じ処理を<code>A*B</code>でも呼べます。Aがn×k、Bがk×mのときn×mを返し、入力は変更しません。内側の次元が違えばinvalid_argument。n×0と0×mの積はn×mの零行列です。</p>
@@ -47,8 +52,8 @@ int main() {
 <p>行列積の順序を入れ替えると結果が変わり、形によっては逆の積を定義できません。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/matrix_product">Library Checker Matrix Product</a>の<a href="../../../verify/linear_algebra/matrix_product.test.cpp">ラッパ</a>でmod998244353の積を使用します。独立な行と列の内積で全出力を比較します。</p>
-<p><a href="../../../verify/run_linear_algebra.py">検証入口</a>は8ヘッダ、5使用例、4ジャッジ形式・256ケース、Pythonの独立検証1,361クエリを確認します。500長方形積、反復積との1,950比較、有限体5,915方程式の全解、実数160系、有理数・独自mod型・複素数、65,536個のint8積、37,449短いXOR系列・100個の64ビット系列、128変数の消去、32×32の巡回行列、100,000回の挿入を含みます。通常・ASan/UBSan/LeakSanitizer、debug/release、旧行列と3.18との混在includeも検証します。オンラインACは未確認です。</p>
-<p>図解は5モード。2,413入力・27,172スナップショットと17拒否条件を、内積の定義・反復積・行の同値性・解の全列挙・XORの部分集合から独立に確認します。ブラウザ操作・再生・入力拒否・描画範囲・390px表示も検証します。</p>
+<p><a href="../../../verify/run_linear_algebra.py">検証入口</a>は<code>linear_algebra/</code>以下の全ヘッダ（単独include・標準ヘッダのinclude漏れ・素数でない法のコンパイルエラー）、全27ページの使用例とその出力、4ジャッジ形式・256ケース、Pythonの独立検証1,361クエリ、A・B・Lの21 APIを素朴な別実装と比べる乱択テスト282,966検査を確認します。500長方形積、反復積との1,950比較、有限体5,915方程式の全解、実数160系、有理数・独自mod型・複素数、65,536個のint8積、37,449短いXOR系列・100個の64ビット系列、128変数の消去、32×32の巡回行列、100,000回の挿入を含みます。通常・ASan/UBSan/LeakSanitizer、debug/release、旧行列と3.18との混在includeも検証します。オンラインACは未確認です。</p>
+<p><a href="../../../visualizations/linear_algebra/index.html">図解</a>は全26モード。基本の5モードは2,413入力・27,172スナップショットと17拒否条件を、内積の定義・反復積・行の同値性・解の全列挙・XORの部分集合から独立に確認します。ブラウザ操作・再生・入力拒否・描画範囲・390px表示も検証します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_algebra/matrix_product.md">docs/linear_algebra/matrix_product.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

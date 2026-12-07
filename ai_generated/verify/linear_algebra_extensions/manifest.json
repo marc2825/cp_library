@@ -61,7 +61,7 @@
       "doc": "linear_algebra/semiring_matrix.md",
       "example": "linear_algebra/semiring_matrix.cpp",
       "api": "`semiring_matrix_product(a,b,policy)`、`semiring_matrix_power(a,exponent,policy)`。`MinPlusSemiring<T>`、`MaxPlusSemiring<T>`、`BooleanSemiring`。",
-      "condition": "policyがvalue_type/zero/one/add/multiplyを与える。積は次元一致、冪は正方・uint64指数。Tropicalはoptional<T>のnulloptが無限遠、有限値の和は既存の超過検査を使用。Booleanはuint8_tで0/非0を判定する。",
+      "condition": "policyがvalue_type/zero/one/add/multiplyを与える。積は次元一致、冪は正方・uint64指数。Tropicalはoptional<T>のnulloptが無限遠、有限値の和は既存の超過検査を使用し、超えればoverflow_error。Booleanはuint8_tで0/非0を判定する。",
       "complexity": "r×kとk×cの積はO(rkc)半環演算。n次正方の累乗はO(n³ log(exponent+1))、O(n²)領域。",
       "principle": "零元と単位元を明示し、加算・乗算を置き換える。Tropicalでは辺の重みを足し、経路の候補からmin/maxを選ぶ。",
       "sample": {
@@ -221,8 +221,8 @@
       "header": "linear_algebra/gf2_polynomial.hpp",
       "doc": "linear_algebra/gf2_polynomial.md",
       "example": "linear_algebra/gf2_polynomial.cpp",
-      "api": "`GF2Polynomial(uint64_t)` / `GF2Polynomial(BigInt)`、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。`gf2_polynomial_gcd`、extended_gcd、inverse、power、is_irreducible。",
-      "condition": "非負整数のbit iをx^iの係数にする。次数上限64には固定しない。零の次数は−1。割る多項式0はdomain_error。剰余逆元／冪の法は正次数、非unitの逆元はnullopt。Conway nimberとは基底が異なる。",
+      "api": "`GF2Polynomial(uint64_t)` / `GF2Polynomial(BigInt)`、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。`gf2_polynomial_gcd`、`gf2_polynomial_extended_gcd`、`gf2_polynomial_inverse`、`gf2_polynomial_power`、`gf2_polynomial_is_irreducible`。",
+      "condition": "非負整数のbit iをx^iの係数にする。次数上限64には固定しない。零の次数は−1。割る多項式0はdomain_error。負のBigIntと次数1未満の法（逆元・冪）はinvalid_argument。非unitの逆元はnullopt。Conway nimberとは基底が異なる。",
       "complexity": "積は片方の各bitに対するshift/XOR、除算は最高次数の消去。各shift/XORのコストは多倍長bit幅に依存。既約性はRabin条件を逐次二乗で確認する素朴実装。",
       "principle": "多項式の加算はXOR、積はcarryなしshift/XOR。Euclid法・Bézout係数・Rabinの既約性判定まで同じ表現で扱う。",
       "sample": {
@@ -241,7 +241,7 @@
       "example": "linear_algebra/finite_extension_field.cpp",
       "api": "`FiniteExtensionField<Mod>(modulus)`、element/zero/one/add/subtract/multiply/inverse/divide/power、degree/modulus。`finite_field_polynomial_is_irreducible<Mod>(f)`。",
       "condition": "Modは素数2〜2×10^9。法多項式をmonicにし、正次数・既約性を決定的に検査。Elementは昇冪vector<int>で出力は次数dの固定長。別基底のElementを混ぜないことは呼出側の責任。大域的な法の状態は持たない。0の逆元はdomain_error。",
-      "complexity": "素朴剰余除算により積O(d²)、逆元は保守的にO(d³)体演算。Rabin検査はO(d³ log Mod)、要素O(d)。NTT根を要求しないQの有限体多項式演算を共有。",
+      "complexity": "素朴剰余除算により積O(d²)、逆元は保守的にO(d³)体演算。Rabin検査はO(d³ log Mod)、要素O(d)。NTT根を要求しない有限体の多項式演算（fps/polynomial_extended_gcd.hpp）を共有。",
       "principle": "F_p[x]/(f)の剰余類。fの既約性をFrobeniusとgcdで確かめ、逆元は多項式拡張Euclid法で求める。",
       "sample": {
         "prime": 3,
@@ -297,7 +297,7 @@
       "doc": "linear_algebra/hafnian.md",
       "example": "linear_algebra/hafnian.cpp",
       "api": "`hafnian(Matrix<T>, max_dimension=22) → T`。",
-      "condition": "対称行列を検査し、対角成分は使用しない。空は1、奇数次は0。可換環T、BigInt・StaticModInt等に対応。標準整数は途中値の超過を検査する。",
+      "condition": "対称行列を検査し、対角成分は使用しない。空は1、奇数次は0。可換環T、BigInt・StaticModInt等に対応。標準整数は途中値の超過を検査し、超えればoverflow_error。",
       "complexity": "O(n 2^n)環演算、O(2^n)個の係数。既定n≤22。Permanentと異なり指数領域が必要。",
       "principle": "未使用頂点集合の最小頂点を、その集合の他の各頂点と組にするDP。各完全マッチングを一度ずつ数える。",
       "sample": {

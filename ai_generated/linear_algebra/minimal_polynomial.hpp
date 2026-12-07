@@ -1,9 +1,10 @@
 #pragma once
 #include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 #include "black_box.hpp"
 #include "matrix.hpp"
-#include <utility>
 
 namespace cp {
 namespace linear_algebra_detail {

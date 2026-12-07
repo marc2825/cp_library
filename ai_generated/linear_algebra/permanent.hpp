@@ -1,8 +1,11 @@
 #pragma once
 #include "detail/arithmetic.hpp"
 #include "matrix.hpp"
+#include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <stdexcept>
+#include <vector>
 
 namespace cp {
 // Ryser in Gray order, O(n 2^n) ring operations, O(n) storage. Use BigInt for exact integers.

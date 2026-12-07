@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <utility>
+#include <vector>
 #include "detail/integer_matrix.hpp"
 
 namespace cp {

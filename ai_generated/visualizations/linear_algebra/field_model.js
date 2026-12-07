@@ -876,7 +876,8 @@
     const v0 = readVector(input, "v", "v", {max: 5}), e = count(input, "exponent", "exponent", 0, U64_MAX, 10);
     if (v0.length !== n) thrown("invalid_argument", `v の長さ ${v0.length} が dimension = ${n} と違います（black-box vector dimension mismatch）`);
     const m = ann.map(F.norm);
-    if (m.length < 2 || m[m.length - 1] !== 1n) thrown("invalid_argument", "消去多項式がモニックで次数 1 以上ではありません（annihilator must be monic and have positive degree）");
+    // 法 1 ではどの値も 0 なので、monic は「最高次が 1 % Mod」と読む（C++ と同じ）
+    if (m.length < 2 || m[m.length - 1] !== F.norm(1n)) thrown("invalid_argument", "消去多項式がモニックで次数 1 以上ではありません（annihilator must be monic and have positive degree）");
     const degree = m.length - 1, rec = range(0, degree).map(i => F.sub(0n, m[degree - 1 - i])), w = kitamasaCoefficients(F, rec, e);
     emit("x^e mod m(x) の係数（Kitamasa）", `m(A)v = 0 なら A^e v = Σ w_i A^i v（w = x^e mod m の係数）です。kitamasa_coefficients で w を O(d² log e) で求めます。`,
       {e: S(e), degree}, [matGrid("A", a, S), strip("m（昇冪）", m.map(S)), strip("w", w.map(S))]);

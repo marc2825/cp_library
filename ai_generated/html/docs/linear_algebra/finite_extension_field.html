@@ -23,10 +23,10 @@
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>FiniteExtensionField&lt;Mod&gt;(modulus)</code>、element/zero/one/add/subtract/multiply/inverse/divide/power、degree/modulus。<code>finite_field_polynomial_is_irreducible&lt;Mod&gt;(f)</code>。</p>
 <p>Modは素数2〜2×10^9。法多項式をmonicにし、正次数・既約性を決定的に検査。Elementは昇冪vector<int>で出力は次数dの固定長。別基底のElementを混ぜないことは呼出側の責任。大域的な法の状態は持たない。0の逆元はdomain_error。</p>
-<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です。</p>
+<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code>、標準整数の途中の超過は <code>overflow_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>F_p[x]/(f)の剰余類。fの既約性をFrobeniusとgcdで確かめ、逆元は多項式拡張Euclid法で求める。</p>
-<p>素朴剰余除算により積O(d²)、逆元は保守的にO(d³)体演算。Rabin検査はO(d³ log Mod)、要素O(d)。NTT根を要求しないQの有限体多項式演算を共有。</p>
+<p>素朴剰余除算により積O(d²)、逆元は保守的にO(d³)体演算。Rabin検査はO(d³ log Mod)、要素O(d)。NTT根を要求しない<a href="../fps/polynomial_extended_gcd.html">有限体の多項式演算（多項式の拡張 Euclid）</a>を共有。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../../examples/linear_algebra/finite_extension_field.cpp">実行するソース</a>。</p>
 <pre><code class="language-cpp">#include &quot;linear_algebra/finite_extension_field.hpp&quot;
@@ -50,8 +50,8 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>任意の既約多項式を指定する有限体演算、符号理論、有限体上の計数。</p>
-<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例・図解との出力一致を検証します。オンラインACは未確認です。</p>
-<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。図解は小規模入力用の説明モデルで、<a href="../../visualizations/linear_algebra_extensions/README.html">C++との差と制限</a>を明記しています。</p>
+<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例の出力を検証します。<a href="../../../verify/linear_algebra/random_test.cpp">乱択テスト</a>は順列の展開・完全マッチングの列挙・全探索などの素朴な別実装と比べます。オンラインACは未確認です。</p>
+<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/linear_algebra/index.html#finite_extension_field">図解</a>はC++と同じ値・同じ例外の条件になるよう作り、C++の出力と照合しています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_algebra/finite_extension_field.md">docs/linear_algebra/finite_extension_field.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

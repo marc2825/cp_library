@@ -1,4 +1,9 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 #include "../fps/detail/finite_field_polynomial.hpp"
 #include "detail/smith_reduction.hpp"
 #include "inverse.hpp"

@@ -30,6 +30,10 @@ int main() {
     std::cout &lt;&lt; cp::matrix_power(a, 0)(1, 1) &lt;&lt; '\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">89 55
+1
+</code></pre>
 <p><a href="../../../examples/linear_algebra/matrix_power.cpp">動く使用例</a>。リポジトリのルートをincludeパスに追加します。C++17・namespace cpです。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>matrix_power(Matrix&lt;T&gt; A,uint64_t exponent) -&gt; Matrix&lt;T&gt;</code> は正方行列Aの累乗を返します。入力は値としてコピーし、呼出し元の行列は変わりません。非正方は指数0でもinvalid_argument。0×0も扱い、指数0は同じ次元の単位行列です。</p>
@@ -40,8 +44,8 @@ int main() {
 <p>3.18の<a href="../linear_recurrence/matrix_recurrence.html">matrix_power_mod / matrix_power_apply</a>はvector&lt;vector<int>&gt;を受け取る既存APIです。新しいMatrix<T>のAPIとは名前・型を分け、旧行列のグローバル関数はリポジトリ直下の <code>depricated/matrix/matrix_basic.hpp</code> に保存しています。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/pow_of_matrix">Library Checker Pow of Matrix</a>の<a href="../../../verify/linear_algebra/matrix_power.test.cpp">ラッパ</a>で使用します。小さい指数の反復積と、巨大指数の巡回置換を直接の添字計算で比較します。</p>
-<p><a href="../../../verify/run_linear_algebra.py">検証入口</a>は8ヘッダ、5使用例、4ジャッジ形式・256ケース、Pythonの独立検証1,361クエリを確認します。500長方形積、反復積との1,950比較、有限体5,915方程式の全解、実数160系、有理数・独自mod型・複素数、65,536個のint8積、37,449短いXOR系列・100個の64ビット系列、128変数の消去、32×32の巡回行列、100,000回の挿入を含みます。通常・ASan/UBSan/LeakSanitizer、debug/release、旧行列と3.18との混在includeも検証します。オンラインACは未確認です。</p>
-<p>図解は5モード。2,413入力・27,172スナップショットと17拒否条件を、内積の定義・反復積・行の同値性・解の全列挙・XORの部分集合から独立に確認します。ブラウザ操作・再生・入力拒否・描画範囲・390px表示も検証します。</p>
+<p><a href="../../../verify/run_linear_algebra.py">検証入口</a>は<code>linear_algebra/</code>以下の全ヘッダ（単独include・標準ヘッダのinclude漏れ・素数でない法のコンパイルエラー）、全27ページの使用例とその出力、4ジャッジ形式・256ケース、Pythonの独立検証1,361クエリ、A・B・Lの21 APIを素朴な別実装と比べる乱択テスト282,966検査を確認します。500長方形積、反復積との1,950比較、有限体5,915方程式の全解、実数160系、有理数・独自mod型・複素数、65,536個のint8積、37,449短いXOR系列・100個の64ビット系列、128変数の消去、32×32の巡回行列、100,000回の挿入を含みます。通常・ASan/UBSan/LeakSanitizer、debug/release、旧行列と3.18との混在includeも検証します。オンラインACは未確認です。</p>
+<p><a href="../../../visualizations/linear_algebra/index.html">図解</a>は全26モード。基本の5モードは2,413入力・27,172スナップショットと17拒否条件を、内積の定義・反復積・行の同値性・解の全列挙・XORの部分集合から独立に確認します。ブラウザ操作・再生・入力拒否・描画範囲・390px表示も検証します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_algebra/matrix_power.md">docs/linear_algebra/matrix_power.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

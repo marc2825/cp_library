@@ -46,7 +46,7 @@ pivot列を昇順で選び、pivotを持つ他の行へ行全体をXORします�
 
 ## 計算量
 
-m行・v変数・階数r・W=ceil((Bits+1)/word)として、入力検査O(m Bits)、pivot探索O(mv)、消去O(mrW)。全基底の構築O((v-r)(W+r))を加えます。領域O((m+v-r)W)。 型の加減乗除をO(1)として数えます。独自型ではその演算費用を掛けます。
+m行・v変数・階数r・W=ceil((Bits+1)/word)として、入力検査O(m Bits)、pivot探索O(mv)、消去O(mrW)。全基底の構築O((v-r)(W+r))を加えます。領域O((m+v-r)W)。 
 
 ## 使用する問題と検証
 

@@ -9531,7 +9531,7 @@
       "api_summary": "`FiniteExtensionField<Mod>(modulus)`、element/zero/one/add/subtract/multiply/inverse/divide/power、degree/modulus。`finite_field_polynomial_is_irreducible<Mod>(f)`。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
-      "complexity": "素朴剰余除算により積O(d²)、逆元は保守的にO(d³)体演算。Rabin検査はO(d³ log Mod)、要素O(d)。NTT根を要求しないQの有限体多項式演算を共有。",
+      "complexity": "素朴剰余除算により積O(d²)、逆元は保守的にO(d³)体演算。Rabin検査はO(d³ log Mod)、要素O(d)。NTT根を要求しない有限体の多項式演算（fps/polynomial_extended_gcd.hpp）を共有。",
       "constraints": "Modは素数2〜2×10^9。法多項式をmonicにし、正次数・既約性を決定的に検査。Elementは昇冪vector<int>で出力は次数dの固定長。別基底のElementを混ぜないことは呼出側の責任。大域的な法の状態は持たない。0の逆元はdomain_error。"
     },
     {
@@ -9610,17 +9610,17 @@
       "verification": "unknown",
       "source": "ai_generated/linear_algebra/gf2_polynomial.hpp",
       "documentation": "ai_generated/docs/linear_algebra/gf2_polynomial.md",
-      "description": "GF2Polynomial(uint64_t) / GF2Polynomial(BigInt)、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。gf2_polynomial_gcd、extended_gcd、inverse、power、is_irreducible",
+      "description": "GF2Polynomial(uint64_t) / GF2Polynomial(BigInt)、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。gf2_polynomial_gcd、gf2_polynomial_extended_gcd、gf2_polynomia",
       "keywords": [
         "linear_algebra",
         "線形代数"
       ],
       "public_api": [],
-      "api_summary": "`GF2Polynomial(uint64_t)` / `GF2Polynomial(BigInt)`、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。`gf2_polynomial_gcd`、extended_gcd、inverse、power、is_irreducible。",
+      "api_summary": "`GF2Polynomial(uint64_t)` / `GF2Polynomial(BigInt)`、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。`gf2_polynomial_gcd`、`gf2_polynomial_extended_gcd`、`gf2_polynomial_inverse`、`gf2_polynomial_power`、`gf2_polynomial_is_irreducible`。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "積は片方の各bitに対するshift/XOR、除算は最高次数の消去。各shift/XORのコストは多倍長bit幅に依存。既約性はRabin条件を逐次二乗で確認する素朴実装。",
-      "constraints": "非負整数のbit iをx^iの係数にする。次数上限64には固定しない。零の次数は−1。割る多項式0はdomain_error。剰余逆元／冪の法は正次数、非unitの逆元はnullopt。Conway nimberとは基底が異なる。"
+      "constraints": "非負整数のbit iをx^iの係数にする。次数上限64には固定しない。零の次数は−1。割る多項式0はdomain_error。負のBigIntと次数1未満の法（逆元・冪）はinvalid_argument。非unitの逆元はnullopt。Conway nimberとは基底が異なる。"
     },
     {
       "id": "ai_generated.linear_algebra.hafnian",
@@ -9643,7 +9643,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(n 2^n)環演算、O(2^n)個の係数。既定n≤22。Permanentと異なり指数領域が必要。",
-      "constraints": "対称行列を検査し、対角成分は使用しない。空は1、奇数次は0。可換環T、BigInt・StaticModInt等に対応。標準整数は途中値の超過を検査する。"
+      "constraints": "対称行列を検査し、対角成分は使用しない。空は1、奇数次は0。可換環T、BigInt・StaticModInt等に対応。標準整数は途中値の超過を検査し、超えればoverflow_error。"
     },
     {
       "id": "ai_generated.linear_algebra.hermite_normal_form",
@@ -9882,7 +9882,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "r×kとk×cの積はO(rkc)半環演算。n次正方の累乗はO(n³ log(exponent+1))、O(n²)領域。",
-      "constraints": "policyがvalue_type/zero/one/add/multiplyを与える。積は次元一致、冪は正方・uint64指数。Tropicalはoptional<T>のnulloptが無限遠、有限値の和は既存の超過検査を使用。Booleanはuint8_tで0/非0を判定する。"
+      "constraints": "policyがvalue_type/zero/one/add/multiplyを与える。積は次元一致、冪は正方・uint64指数。Tropicalはoptional<T>のnulloptが無限遠、有限値の和は既存の超過検査を使用し、超えればoverflow_error。Booleanはuint8_tで0/非0を判定する。"
     },
     {
       "id": "ai_generated.linear_algebra.smith_normal_form",

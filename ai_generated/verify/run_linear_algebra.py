@@ -1,22 +1,73 @@
 #!/usr/bin/env python3
-"""3.20 matrix arithmetic, Gauss-Jordan and XOR bases; no extra packages."""
+"""3.20 linear algebra: matrices, Gauss-Jordan, XOR bases and the A/B/L extension headers; no extra packages."""
 import argparse
 import itertools
 import math
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import unquote
 ROOT=Path(__file__).resolve().parents[1]
-EXAMPLES={
-    'matrix':'2 3\n6 1\n',
-    'matrix_product':'58 64 \n139 154 \n-2 -2 \n',
-    'matrix_power':'89 55\n1\n',
-    'gauss_jordan':'1 2 \n1 2\n4 0 0 \n5 1 0 \n4 0 1 \n',
-    'xor_basis':'0 2\n1 0\n1 6\n',
+# Standard headers a linear_algebra header must include itself when it names these (no reliance on transitive includes).
+STANDARD={
+    'algorithm':r'std::(min|max|swap_ranges|copy_n|copy|fill|reverse|sort|find|count|all_of|any_of|none_of|equal|lower_bound)\b',
+    'bitset':r'std::bitset\b',
+    'cmath':r'std::(abs|fabs|isfinite|isnan|sqrt)\b',
+    'cstddef':r'std::(size_t|ptrdiff_t)\b',
+    'cstdint':r'std::u?int(8|16|32|64)_t\b',
+    'limits':r'std::numeric_limits\b',
+    'numeric':r'std::(gcd|lcm|accumulate|iota)\b',
+    'optional':r'std::(optional|nullopt)\b',
+    'random':r'std::(mt19937_64|mt19937|uniform_int_distribution)\b',
+    'stdexcept':r'std::(invalid_argument|domain_error|length_error|overflow_error|out_of_range|logic_error)\b',
+    'type_traits':r'std::(is_same_v|is_integral_v|is_signed_v|is_floating_point_v|enable_if_t|conditional_t|make_unsigned_t)\b',
+    'utility':r'std::(move|pair|swap|exchange)\b',
+    'vector':r'std::vector\b',
 }
+# APIs that need a prime modulus (PrimeField or Arithmetic::inverse): a composite one must not compile.
+PRIME_ONLY=[
+    'cp::matrix_inverse_mod<12>(cp::Matrix<int>{{1}});','cp::gauss_jordan_mod<12>(cp::Matrix<int>{{1}},std::vector<int>{1});',
+    'cp::linear_space_intersection_mod<12>(cp::Matrix<int>{{1}},cp::Matrix<int>{{1}});','cp::characteristic_polynomial_mod<12>(cp::Matrix<int>{{1}});',
+    'cp::characteristic_polynomial_fast<12>(cp::Matrix<int>{{1}});','cp::matrix_minimal_polynomial_mod<12>(cp::Matrix<int>{{1}});',
+    'cp::frobenius_normal_form<12>(cp::Matrix<int>{{1}});','cp::pfaffian_mod<12>(cp::Matrix<int>{{0}});',
+    'auto f=[](const std::vector<int>&x){return x;};cp::black_box_solve<12>(1,f,std::vector<int>{1},std::vector<int>{1,1});',
+    'auto f=[](const std::vector<int>&x){return x;};cp::wiedemann_solve<12>(1,f,std::vector<int>{1});',
+    'auto f=[](const std::vector<int>&x){return x;};cp::wiedemann_polynomial<12>(1,f,std::vector<int>{1},std::vector<int>{1});',
+    'cp::low_rank_inverse_update_mod<12>(cp::Matrix<int>{{1}},cp::Matrix<int>{{1}},cp::Matrix<int>{{1}});',
+    'cp::low_rank_determinant_ratio_mod<12>(cp::Matrix<int>{{1}},cp::Matrix<int>{{1}},cp::Matrix<int>{{1}});',
+    'cp::FiniteExtensionField<12> field(std::vector<int>{1,1});',
+]
+def check_includes(headers):
+    """Each header includes the standard headers for the std:: names it uses."""
+    for header in headers:
+        text=(ROOT/header).read_text(encoding='utf-8');code=re.sub(r'//[^\n]*','',text)
+        for name,pattern in STANDARD.items():
+            if re.search(pattern,code):assert f'#include <{name}>' in text,f'{header}: uses {pattern} without #include <{name}>'
+def documented_examples():
+    """Each doc's single cpp block must be its example; return (example, the output shown in the doc)."""
+    pairs=[]
+    for doc in sorted((ROOT/'docs/linear_algebra').glob('*.md')):
+        if doc.stem in ('README','references'):continue
+        text=doc.read_text(encoding='utf-8');blocks=re.findall(r'```cpp\n(.*?)```',text,re.S)
+        example=next(p for p in (ROOT/f'examples/linear_algebra/{doc.stem}{s}.cpp' for s in ('','_b')) if p.exists())
+        assert len(blocks)==1 and blocks[0]==example.read_text(encoding='utf-8'),f'{doc.stem}: doc block differs from {example.name}'
+        outputs=re.findall(r'^出力:\n\n```text\n(.*?)```',text,re.S|re.M);assert len(outputs)==1,f'{doc.stem}: the doc must show the example output once'
+        pairs.append((example,outputs[0]))
+    return pairs
+def check_links():
+    """Local links in the linear_algebra docs (outside code) must point at existing files."""
+    count=0
+    for doc in sorted((ROOT/'docs/linear_algebra').glob('*.md')):
+        prose=re.sub(r'`[^`\n]*`','',re.sub(r'```.*?```','',doc.read_text(encoding='utf-8'),flags=re.S))
+        for target in re.findall(r'\]\(([^)\s]+)\)',prose):
+            target=target.split('#')[0]
+            if not target or re.match(r'[a-z]+:',target):continue
+            assert (doc.parent/unquote(target)).exists(),(doc.name,target);count+=1
+    return count
 def run(command,**kwargs):
     r=subprocess.run(command,text=True,capture_output=True,**kwargs)
     if r.returncode:raise RuntimeError(f'{shlex.join(map(str,command))}\n{r.stdout}{r.stderr}')
@@ -158,7 +209,11 @@ def main():
     headers=sorted(str(p.relative_to(ROOT))for p in (ROOT/'linear_algebra').rglob('*.hpp'))
     for header in headers:
         for extra in [[],['-DNDEBUG']]:run(compiler+flags+extra+['-fsyntax-only','-x','c++','-'],input=f'#include "{header}"\n#include "{header}"\nint main(){{}}\n')
-    print(f'{len(headers)} standalone headers debug/release passed',flush=True)
+    for declaration in PRIME_ONLY:
+        result=subprocess.run(compiler+flags+['-fsyntax-only','-x','c++','-'],input='#include "linear_algebra/all.hpp"\nint main(){'+declaration+'}\n',text=True,capture_output=True)
+        assert result.returncode and 'static assertion failed' in result.stderr,declaration
+    check_includes(headers)
+    print(f'{len(headers)} standalone headers (debug/release) with their own standard includes; {len(PRIME_ONLY)} prime-only calls with modulus 12 rejected at compile time',flush=True)
     with tempfile.TemporaryDirectory(prefix='cp-linear-algebra-')as directory:
         temp=Path(directory)
         def compile(source,suffix='',extra=()):
@@ -166,10 +221,17 @@ def main():
         includes=''.join(f'#include "{h}"\n'for h in reversed(headers))+'#include "linear_recurrence/all.hpp"\n#include "set_function/all.hpp"\n'
         (temp/'one.cpp').write_text(includes+'int one(){return cp::matrix_power(cp::Matrix<int>{{1}},0)(0,0)-1;}\n');(temp/'two.cpp').write_text('#include "linear_recurrence/all.hpp"\n'+includes+'int one();int main(){return one();}\n')
         run(compiler+flags+runtime+[str(temp/'one.cpp'),str(temp/'two.cpp'),'-o',str(temp/'multi')]);run([str(temp/'multi')])
-        for name,want in EXAMPLES.items():assert run([str(compile(ROOT/f'examples/linear_algebra/{name}.cpp'))])==want,name
+        print('mixed recurrence/set-function includes and multiple TUs passed',flush=True)
+        print(f'{check_links()} local document links passed',flush=True)
+        examples=documented_examples()
+        for example,want in examples:
+            # Examples may end lines with a space; the docs show them without it.
+            actual=run([str(compile(example))]);assert [line.rstrip() for line in actual.splitlines()]==want.splitlines(),(example.name,actual,want)
+        print(f'{len(examples)} doc blocks equal their examples; {len(examples)} example outputs match the docs',flush=True)
         for source in sorted((ROOT/'verify/linear_algebra').glob('*.test.cpp')):protocols(source.name.removesuffix('.test.cpp'),compile(source))
-        print('mixed recurrence/set-function includes, multiple TUs, 5 examples, 4 judge wrappers / 256 cases passed',flush=True)
+        print('4 judge wrappers / 256 cases passed',flush=True)
         for suffix,extra in [('_debug',[]),('_release',['-DNDEBUG'])]:
             count=arbitrary_precision(compile(ROOT/'verify/linear_algebra/query_driver.cpp',suffix,extra));print(f'{suffix[1:]}: {count} Python arbitrary-precision cases / permutation minors / XOR subsets passed',flush=True)
             print(run([str(compile(ROOT/'verify/linear_algebra/unit_test.cpp',suffix,extra))]),end='',flush=True)
+            print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/linear_algebra/random_test.cpp',suffix,extra))]),end='',flush=True)
 if __name__=='__main__':main()

@@ -1,7 +1,10 @@
 #pragma once
 #include "detail/arithmetic.hpp"
 #include "matrix.hpp"
+#include <cstddef>
 #include <limits>
+#include <stdexcept>
+#include <vector>
 
 namespace cp {
 // Symmetric matrix; diagonal ignored. Sum over perfect matchings, O(n 2^n) time / O(2^n) storage.

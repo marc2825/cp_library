@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/sparse_matrix.hpp"><code>linear_algebra/sparse_matrix.hpp</code></a></p><h1 id="sparse-matrix">Sparse Matrix</h1>
 <p>CSR形式で行列を保存し、行列・ベクトル積だけで計算するアルゴリズムへ接続します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#sparse_matrix">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#sparse_matrix">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SparseMatrix&lt;T&gt;(rows,cols,vector&lt;Entry&gt;{row,column,value})</code>。<code>rows/cols/nonzeros/row_offsets/column_indices/values</code>、<code>multiply(x)</code>。<code>sparse_matrix_vector_multiply_mod&lt;Mod&gt;(SparseMatrix&lt;int&gt;,x)</code>。</p>
 <p>重複座標と零は別項として保持、nonzerosは実際の格納数。添字範囲外out_of_range、ベクトル次元違反invalid_argument。generic版は標準整数の途中超過と浮動小数点の非有限値を検査。mod版は法1・合成数も可。</p>
@@ -42,7 +42,7 @@ int main() {
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>構築O(rows+nnz)、積O(rows+cols+nnz)時間、保存O(rows+nnz)、積の出力・正規化O(rows+cols)。</p>
 <h2 id="使用する問題検証範囲">使用する問題・検証範囲 <a class="heading-anchor" href="#使用する問題検証範囲" aria-label="この見出しへのリンク">#</a></h2>
-<p>疎グラフの状態遷移、Wiedemann、<a href="https://judge.yosupo.jp/problem/sparse_matrix_determinant">Sparse Matrix Determinant</a>の疎な積部品。行列式APIをこの項目には含めません。</p>
+<p>疎グラフの状態遷移、Wiedemann、<a href="https://judge.yosupo.jp/problem/sparse_matrix_det">Sparse Matrix Determinant</a>の疎な積部品。行列式APIをこの項目には含めません。</p>
 <p>密行列の直接積、重複・負値・長方形・空・整数超過を比較。 <code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code>。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。</p>
 </main>
 </div>
