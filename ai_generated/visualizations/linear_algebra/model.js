@@ -19,7 +19,7 @@ function parse(raw){
  const list=(s,size,name)=>{const a=String(s||'').trim()?String(s).trim().split(/[\s,]+/).map(scalar):[];if(a.length!==size)throw Error(`${name}は${size}項が必要です。`);return a;};
  const a=matrix(rows,inner,real?0:0n),values=list(raw.a,rows*inner,'A');for(let i=0;i<rows;++i)for(let j=0;j<inner;++j)a.data[i][j]=values[i*inner+j];
  let b=null,rhs=[];if(mode==='product'){b=matrix(inner,cols);const entries=list(raw.b,inner*cols,'B');for(let i=0;i<inner;++i)for(let j=0;j<cols;++j)b.data[i][j]=entries[i*cols+j];}if(mode==='gauss')rhs=list(raw.rhs,rows,'b');
- const epsilon=Number(raw.epsilon);if(real&&(!Number.isFinite(epsilon)||epsilon<=0))throw Error('epsilonは正の有限値にします。');
+ const epsilon=Number(raw.epsilon);if(real&&(!Number.isFinite(epsilon)||epsilon<=0))throw Error('epsilonは正の有限値にします（C++ は invalid_argument を投げます）。');
  return {mode,rows,cols,inner,a,b,rhs,real,p,epsilon,exponent:mode==='power'?integer(raw.exponent,'指数',0n,(1n<<64n)-1n):0n};
 }
 function run(raw){
@@ -34,7 +34,7 @@ function run(raw){
   const result=c.operation==='contains'?value===0n:value;emit('問い合わせの完了',c.operation==='contains'?'最小の剰余が0なら、seedは基底の張る空間に含まれます。':'大きいpivotを確定すると、より下のビットではその選択を覆せません。',state({value,phase:'query',stage:'done',result}));return {config:c,frames,result};
  }
  const zero=c.real?0:0n,one=c.real?1:norm(1n,c.p);
- const checked=x=>{if(c.real){if(!Number.isFinite(x))throw Error('途中の演算が非有限値になりました。');return x;}x=norm(x,c.p);if(!c.p&&(x<MIN||x>MAX))throw Error('途中の積・加減算がlong longの範囲を超えます。');return x;};
+ const checked=x=>{if(c.real){if(!Number.isFinite(x))throw Error('途中の演算が非有限値になりました（C++ は overflow_error を投げます）。');return x;}x=norm(x,c.p);if(!c.p&&(x<MIN||x>MAX))throw Error('途中の積・加減算がlong longの範囲を超えます（C++ は overflow_error を投げます）。');return x;};
  const add=(a,b)=>checked(a+b),sub=(a,b)=>checked(a-b),mul=(a,b)=>checked(a*b),identity=n=>{const a=matrix(n,n,zero);for(let i=0;i<n;++i)a.data[i][i]=one;return a;};
  function product(a,b){const out=matrix(a.rows,b.cols,zero);for(let i=0;i<a.rows;++i)for(let j=0;j<b.cols;++j)for(let k=0;k<a.cols;++k)out.data[i][j]=add(out.data[i][j],mul(a.data[i][k],b.data[k][j]));return out;}
  if(mode==='matrix'){
@@ -56,16 +56,16 @@ function run(raw){
  const pow=(a,e)=>{let r=1n;for(;e;e>>=1n,a=a*a%c.p)if(e&1n)r=r*a%c.p;return r;};
  const divide=(a,b)=>c.real?checked(a/b):mul(a,pow(b,c.p-2n));
  const iszero=x=>c.real?Math.abs(x)<=c.epsilon:x===0n;
- const r=matrix(c.rows,c.cols+1,zero),transform=identity(c.rows),pivots=[];
+ const r=matrix(c.rows,c.cols+1,zero),pivots=[];
  for(let i=0;i<c.rows;++i)r.data[i]=[...c.a.data[i],c.rhs[i]];
- const state=extra=>({r,transform,pivots,rank:pivots.length,...extra});emit('拡大係数行列 [A|b]','右辺にも同じ行基本変形を適用して、同じ方程式系を保ちます。',state({stage:'input'}));
+ const state=extra=>({r,pivots,rank:pivots.length,...extra});emit('拡大係数行列 [A|b]','右辺にも同じ行基本変形を適用して、同じ方程式系を保ちます。',state({stage:'input'}));
  for(let col=0;col<c.cols&&pivots.length<c.rows;++col){const row=pivots.length;let pivot=row;if(c.real){for(let i=row+1;i<c.rows;++i)if(Math.abs(r.data[i][col])>Math.abs(r.data[pivot][col]))pivot=i;}else while(pivot<c.rows&&iszero(r.data[pivot][col]))pivot++;
   if(pivot===c.rows||iszero(r.data[pivot][col])){for(let i=row;i<c.rows;++i)r.data[i][col]=zero;emit(`列${col}は自由変数の候補`,'使えるpivotがないため、この列を飛ばします。',state({col,row,stage:'skip'}));continue;}
   emit(`列${col}のpivotを選ぶ`,c.real?'残っている行から、絶対値が最大の係数を選びます。':'残っている行から、0でない係数を選びます。',state({col,row,pivot,stage:'pivot'}));
-  if(pivot!==row){[r.data[pivot],r.data[row]]=[r.data[row],r.data[pivot]];[transform.data[pivot],transform.data[row]]=[transform.data[row],transform.data[pivot]];emit('行を交換','式の順番を入れ替えて、pivotを処理行へ置きます。',state({col,row,pivot,stage:'swap'}));}
-  const divisor=r.data[row][col];for(let j=col+1;j<=c.cols;++j)r.data[row][j]=divide(r.data[row][j],divisor);for(let j=0;j<c.rows;++j)transform.data[row][j]=divide(transform.data[row][j],divisor);r.data[row][col]=one;pivots.push(col);
+  if(pivot!==row){[r.data[pivot],r.data[row]]=[r.data[row],r.data[pivot]];emit('行を交換','式の順番を入れ替えて、pivotを処理行へ置きます。',state({col,row,pivot,stage:'swap'}));}
+  const divisor=r.data[row][col];for(let j=col+1;j<=c.cols;++j)r.data[row][j]=divide(r.data[row][j],divisor);r.data[row][col]=one;pivots.push(col);
   emit('pivotを1に正規化','pivotの係数で、式全体を割ります。',state({col,row,divisor,stage:'normalize'}));
-  for(let i=0;i<c.rows;++i)if(i!==row){const factor=r.data[i][col];for(let j=col+1;j<=c.cols;++j)r.data[i][j]=sub(r.data[i][j],mul(factor,r.data[row][j]));for(let j=0;j<c.rows;++j)transform.data[i][j]=sub(transform.data[i][j],mul(factor,transform.data[row][j]));r.data[i][col]=zero;emit(`行${i}からpivot行を引く`,'係数factor倍のpivot行を引き、この列を0にします。',state({col,row,target:i,factor,stage:'eliminate'}));}
+  for(let i=0;i<c.rows;++i)if(i!==row){const factor=r.data[i][col];for(let j=col+1;j<=c.cols;++j)r.data[i][j]=sub(r.data[i][j],mul(factor,r.data[row][j]));r.data[i][col]=zero;emit(`行${i}からpivot行を引く`,'係数factor倍のpivot行を引き、この列を0にします。',state({col,row,target:i,factor,stage:'eliminate'}));}
   emit(`列${col}の消去が完了`,'このpivot列は、pivot行が1、それ以外の行が0になりました。',state({col,row,stage:'complete'}));
  }
  let status='unique',particular=[],basis=[];for(let i=pivots.length;i<c.rows;++i)if(!iszero(r.data[i][c.cols]))status='none';

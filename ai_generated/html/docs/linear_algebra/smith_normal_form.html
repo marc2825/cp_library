@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/smith_normal_form.hpp"><code>linear_algebra/smith_normal_form.hpp</code></a></p><h1 id="smith標準形整数合同線形系l-06">Smith標準形・整数／合同線形系（L-06）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/smith_normal_form.hpp">実装</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#smith">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/smith_normal_form.hpp">実装</a> / <a href="../../../visualizations/linear_algebra/index.html#smith_normal_form">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>smith_normal_form(a)</code>はdiagonal/left/right/rank。<code>solve_integer_system(a,b)</code>はsolvable/particular/kernel_basis。<code>solve_congruence_system(a,b,modulus)</code>はsolvable/particular/generators/orders。</p>
 <p>長方形・0次元を保持。D=UAV、非零d_iは正でd_i|d_(i+1)、U/Vは整数unimodular。整数解はparticular+整数係数のkernel_basis。合同解は正のBigInt法mに対し各生成元係数0≤t_i&lt;orders[i]の直積で重複なく全剰余解を表す。不能ならsolvable=false。</p>

@@ -258,10 +258,9 @@ try {
     await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
     await waitFor(`location.pathname.endsWith('/set_function/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
   }
-  // 移していない transform_a#intersection（線形空間の交差）は転送しない
-  await command("Page.navigate",{url:pathToFileURL(path.join(root,"visualizations/transform_a/index.html")).href+"?case=kept#intersection"});
-  await waitFor("document.readyState==='complete' && document.getElementById('mode')?.value==='intersection'");
-  await check("location.pathname.endsWith('/transform_a/index.html')");
+  // transform_a#intersection（線形空間の交差）は線形代数のページへ移したので、そちらへ転送する
+  await command("Page.navigate",{url:pathToFileURL(path.join(root,"visualizations/transform_a/index.html")).href+"?case=moved#intersection"});
+  await waitFor("location.pathname.endsWith('/linear_algebra/index.html') && !!window.Viewer && Viewer.current.mode==='space_intersection'");
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("submask");

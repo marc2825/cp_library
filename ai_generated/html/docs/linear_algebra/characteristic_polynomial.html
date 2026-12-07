@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/characteristic_polynomial.hpp"><code>linear_algebra/characteristic_polynomial.hpp</code></a></p><h1 id="特性多項式">特性多項式</h1>
 <p>正方行列Aに対しdet(xI−A)を求めます。標数が小さい素数体にも使えます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/transform_a/index.html#charpoly">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/linear_algebra/index.html#characteristic_polynomial">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>characteristic_polynomial&lt;T&gt;(Matrix&lt;T&gt; A) -&gt; vector&lt;T&gt;</code>は除算できる体型用で、通常の整数除算はコンパイル時に拒否します。<code>characteristic_polynomial_mod&lt;Mod=998244353&gt;(const Matrix&lt;int&gt;&amp; A)</code>は素数Mod=2〜2×10^9のint版。合成数法は拒否します。</p>
 <p>入力は正方行列で、違反はinvalid_argument。返り値は定数項から昇冪順のn+1係数、最高次は1、0×0では{1}。入力不変です。実数では最大絶対値pivotを使いますがepsilonによる0への切捨てはせず、数値的安定性・相対精度を保証しません。非有限入力はinvalid_argument、非有限の途中値はoverflow_error。独自型の演算条件は利用者が管理します。</p>

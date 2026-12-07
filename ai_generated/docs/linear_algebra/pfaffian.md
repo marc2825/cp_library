@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/pfaffian.hpp
 
 # Pfaffian（L-04）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/pfaffian.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#pfaffian)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/pfaffian.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#pfaffian)
 
 ## API・条件
 

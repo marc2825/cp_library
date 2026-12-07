@@ -7,7 +7,7 @@ documentation_of: //linear_algebra/gf2_gauss.hpp
 
 std::bitsetのXORで複数列をまとめて消去し、二値方程式の解空間を返します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/transform_a/index.html#gf2) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#gf2_gauss) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
 
 ## API・条件
 

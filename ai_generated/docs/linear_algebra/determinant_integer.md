@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/determinant_integer.hpp
 
 # 整数行列の厳密行列式（L-02）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/determinant_integer.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#det_integer)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/determinant_integer.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#determinant_integer)
 
 ## API・条件
 

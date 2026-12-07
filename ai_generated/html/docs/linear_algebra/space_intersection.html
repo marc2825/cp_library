@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/space_intersection.hpp"><code>linear_algebra/space_intersection.hpp</code></a></p><h1 id="線形空間の交差">線形空間の交差</h1>
 <p>行が生成する二つの線形空間の共通部分の基底を求めます。GF(2)のXOR基底にも対応します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/transform_a/index.html#intersection">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/linear_algebra/index.html#space_intersection">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>linear_space_intersection&lt;T&gt;(const Matrix&lt;T&gt;&amp; U, const Matrix&lt;T&gt;&amp; V) -&gt; Matrix&lt;T&gt;</code>。各行が生成ベクトル、列数dがambient dimension。重複・従属・0行も可。結果の各行は交差空間の独立な基底で、順序や値の標準形は保証しません。空の空間も0×dで形を保持します。列数不一致はinvalid_argument。</p>
 <p>体型専用で通常の整数除算は拒否。実数版は第3引数epsilon（既定1e-10、正・有限）と既存Gauss–Jordanの数値的な階数判定を使い、悪条件で厳密な交差を保証しません。<code>linear_space_intersection_mod&lt;Mod=998244353&gt;(U,V)</code>は素数法のint入出力。入力不変です。</p>

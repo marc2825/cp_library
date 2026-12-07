@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/semiring_matrix.hpp
 
 # 半環行列（L-03）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/semiring_matrix.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#semiring)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/semiring_matrix.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#semiring_matrix)
 
 ## API・条件
 

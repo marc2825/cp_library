@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/permanent.hpp"><code>linear_algebra/permanent.hpp</code></a></p><h1 id="permanentl-05">Permanent（L-05）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/permanent.hpp">実装</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#permanent">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/permanent.hpp">実装</a> / <a href="../../../visualizations/linear_algebra/index.html#permanent">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>permanent(Matrix&lt;T&gt;, max_dimension=24) → T</code>。</p>
 <p>可換環の係数型。正方行列、空は1。整数の厳密値にはBigInt、剰余にはStaticModInt等を使う。標準整数は途中の加減乗算を検査するため、最終値が収まってもoverflow_errorになる場合がある。</p>

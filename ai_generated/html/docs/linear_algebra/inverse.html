@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/inverse.hpp"><code>linear_algebra/inverse.hpp</code></a></p><h1 id="逆行列">逆行列</h1>
 <p>行基本変形で逆行列を求め、特異な場合はnulloptを返します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/transform_a/index.html#inverse">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/linear_algebra/index.html#inverse">操作できる図解</a> / <a href="../transform_a/README.html">補完一覧・検証</a> / <a href="../transform_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>matrix_inverse&lt;T&gt;(const Matrix&lt;T&gt;&amp; A) -&gt; optional&lt;Matrix&lt;T&gt;&gt;</code>は体型T用。通常の整数除算はコンパイル時に拒否します。実数版は第2引数epsilon（既定1e-10、正・有限）を持ち、絶対値最大pivotと絶対epsilonを使います。</p>
 <p><code>matrix_inverse_mod&lt;Mod=998244353&gt;(const Matrix&lt;int&gt;&amp; A)</code>は素数Mod=2〜2×10^9。int係数を正規化しintで返します。合成数法はコンパイル時拒否。全版正方行列が必要で違反はinvalid_argument。0×0は逆を持ちます。入力不変。実数の非有限入力はinvalid_argument、非有限の途中値はoverflow_error。独自型の演算条件は利用者が管理します。実数の判定はスケール・悪条件に影響され、数学的な階数や精度を保証しません。</p>

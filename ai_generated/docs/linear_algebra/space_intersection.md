@@ -7,7 +7,7 @@ documentation_of: //linear_algebra/space_intersection.hpp
 
 行が生成する二つの線形空間の共通部分の基底を求めます。GF(2)のXOR基底にも対応します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/transform_a/index.html#intersection) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#space_intersection) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
 
 ## API・条件
 

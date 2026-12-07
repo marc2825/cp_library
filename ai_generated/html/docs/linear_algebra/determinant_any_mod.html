@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/determinant_any_mod.hpp"><code>linear_algebra/determinant_any_mod.hpp</code></a></p><h1 id="任意modの行列式l-01">任意modの行列式（L-01）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/determinant_any_mod.hpp">実装</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#det_mod">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/determinant_any_mod.hpp">実装</a> / <a href="../../../visualizations/linear_algebra/index.html#determinant_any_mod">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>determinant_any_mod(Matrix&lt;T&gt;, uint64_t modulus) → uint64_t</code>。TはBigIntへ正確に変換できる整数型。</p>
 <p>正方行列、法は1〜UINT64_MAX。負係数・非unit・合成数法に対応。0×0は1 mod modulus。法0はinvalid_argument。</p>

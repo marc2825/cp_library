@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/frobenius_normal_form.hpp"><code>linear_algebra/frobenius_normal_form.hpp</code></a></p><h1 id="frobenius標準形l-20">Frobenius標準形（L-20）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/frobenius_normal_form.hpp">実装</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#frobenius">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/frobenius_normal_form.hpp">実装</a> / <a href="../../../visualizations/linear_algebra/index.html#frobenius_normal_form">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>frobenius_normal_form&lt;Mod&gt;(a) → {form,basis,inverse_basis,invariant_factors}</code>。</p>
 <p>素数体の正方行列。AP=PF、basis=P、inverse_basis=P^-1。不変因子は正次数monicで順に割り切り、Fはそのcompanion blockを並べる。0次元は空行列・空因子列。</p>

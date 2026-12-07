@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/permanent.hpp
 
 # Permanent（L-05）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/permanent.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#permanent)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/permanent.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#permanent)
 
 ## API・条件
 

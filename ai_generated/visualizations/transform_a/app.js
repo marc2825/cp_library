@@ -1,7 +1,25 @@
 (()=>{
 'use strict';
 const moved=window.MovedVisualizations;if(moved.redirect('transform_a'))return;
-const {specs,paths,build}=window.TransformAModels,$=id=>document.getElementById(id);const first=Object.keys(specs).find(key=>moved.kept('transform_a',key));let mode,frames=[],index=0,timer;
+const {specs,paths,build}=window.TransformAModels,$=id=>document.getElementById(id);
+// すべての図解を分野ごとの新しいページへ移した。移した先の一覧だけを出す
+const all=Object.entries(specs).map(([key,[title]])=>[key,title]);
+if(!all.some(([key])=>moved.kept('transform_a',key))){
+  const list=document.createElement('ul');list.id='moved-list';
+  for(const [key,title] of all){
+    const target=moved.target('transform_a',key);if(!target)continue;
+    const item=document.createElement('li'),link=document.createElement('a');
+    link.href=`../${target}/index.html#${encodeURIComponent(moved.renamed('transform_a',key))}`;link.textContent=title;
+    item.append(link,` → ${moved.NAMES[target]||target}`);list.append(item);
+  }
+  const notice=document.createElement('section');notice.className='controls card';notice.id='moved-notice';notice.style.marginTop='24px';
+  const heading=document.createElement('h2');heading.textContent='図解を移した先';
+  notice.append(heading,list);
+  document.querySelector('.intro').textContent=`このページの図解 ${all.length} 件は、分野ごとの新しい図解ページへ移しました。下の一覧から開けます。`;
+  document.querySelector('.workspace').replaceWith(notice);
+  return;
+}
+const first=Object.keys(specs).find(key=>moved.kept('transform_a',key));let mode,frames=[],index=0,timer;
 for(const [key,[title]]of Object.entries(specs)){if(!moved.kept('transform_a',key))continue;const option=document.createElement('option');option.value=key;option.textContent=title;$('mode').append(option);}
 function stop(){clearInterval(timer);timer=null;$('play').textContent='再生';}
 function svg(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;$('diagram').append(e);}

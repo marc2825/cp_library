@@ -77,43 +77,44 @@
 <pre><code class="language-sh">python3 verify/run_linear_algebra.py
 python3 verify/run_linear_algebra.py --sanitize
 node verify/visualizations/linear_algebra_model_test.js
+node verify/visualizations/linear_algebra_variants_model_test.js
 node verify/visualizations/linear_algebra_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p><code>--compiler clang++</code>で切り替えられます。8ヘッダ、5使用例、4ジャッジ形式・256ケース、Python任意精度1,361クエリ。500長方形積・1,950反復累乗比較、有限体5,915系の解の全列挙、実数160系・有理数・複素数・法1・合成数法、65,536 int8積、37,449 XOR系列・100全幅系列を確認します。128変数の消去、256自由変数の出力、32×32巡回行列のuint64最大乗、64個の独立pivotと100,000回の挿入、整数超過と非有限値を含みます。通常・サニタイザのdebug/releaseを実行します。オンラインACは未確認です。</p>
-<p>図解は5モードで、各次元5まで、XOR入力12個まで。行優先の保存と転置、内積の各項と部分和、二分累乗の不変条件、pivot・行交換・正規化・消去、特解と零空間、64ビットの基底を操作できます。2,413入力・27,172スナップショット・17拒否条件を独立に検証します。</p>
+<p><a href="../../../visualizations/linear_algebra/index.html">図解</a>は、下の A・B・L の 21 件も含めて 26 モードです（行列木定理は<a href="../../../visualizations/graph_combinatorics/index.html#trees">グラフの組合せ構造の図解</a>）。行優先の保存と転置、内積の各項と部分和、二分累乗の不変条件、pivot・行交換・正規化・消去、特解と零空間、64ビットの基底に加え、逆行列・行列式・Pfaffian・標準形・特性多項式・ブラックボックス法の途中の行列や列を一段ずつ追えます。基本の 5 件は 2,413入力・27,172スナップショット・17拒否条件を独立に検証します。移してきた 21 件は C++ と同じ値・同じ例外の条件になるように作り、作業中に乱択入力 4 万件以上で C++ の出力と一致を確かめ、テストでは C++ の出力・ページの例と、順列の展開・完全マッチングの列挙・全探索などの素朴な計算と比べます。</p>
 <h2 id="316320-a項目の補完">3.16〜3.20 A項目の補完 <a class="heading-anchor" href="#316320-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="inverse.html">逆行列</a> / <a href="../../../visualizations/transform_a/index.html#inverse">操作できる図解</a></li>
-<li><a href="gf2_gauss.html">GF(2)上のBitset Gauss</a> / <a href="../../../visualizations/transform_a/index.html#gf2">操作できる図解</a></li>
-<li><a href="space_intersection.html">線形空間の交差</a> / <a href="../../../visualizations/transform_a/index.html#intersection">操作できる図解</a></li>
-<li><a href="characteristic_polynomial.html">特性多項式</a> / <a href="../../../visualizations/transform_a/index.html#charpoly">操作できる図解</a></li>
+<li><a href="inverse.html">逆行列</a> / <a href="../../../visualizations/linear_algebra/index.html#inverse">操作できる図解</a></li>
+<li><a href="gf2_gauss.html">GF(2)上のBitset Gauss</a> / <a href="../../../visualizations/linear_algebra/index.html#gf2_gauss">操作できる図解</a></li>
+<li><a href="space_intersection.html">線形空間の交差</a> / <a href="../../../visualizations/linear_algebra/index.html#space_intersection">操作できる図解</a></li>
+<li><a href="characteristic_polynomial.html">特性多項式</a> / <a href="../../../visualizations/linear_algebra/index.html#characteristic_polynomial">操作できる図解</a></li>
 </ul>
 <p><a href="../transform_a/README.html">追加分のAPI条件・使用例・検証範囲</a>。<code>python3 verify/run_transform_a.py</code> / <code>--sanitize</code> / <code>make verify-transform-a</code>。</p>
 <h2 id="316320-b項目">3.16〜3.20 B項目 <a class="heading-anchor" href="#316320-b項目" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="sparse_matrix.html">Sparse Matrix</a> / <a href="../../../visualizations/b_16_20/index.html#sparse_matrix">操作できる図解</a></li>
-<li><a href="black_box.html">Black-Box Linear Algebra</a> / <a href="../../../visualizations/b_16_20/index.html#black_box">操作できる図解</a></li>
-<li><a href="wiedemann.html">Wiedemann Algorithm</a> / <a href="../../../visualizations/b_16_20/index.html#wiedemann">操作できる図解</a></li>
-<li><a href="minimal_polynomial.html">行列の最小多項式</a> / <a href="../../../visualizations/b_16_20/index.html#minimal_polynomial">操作できる図解</a></li>
-<li><a href="matrix_tree.html">Matrix Tree Theorem（共通入口）</a> / <a href="../../../visualizations/b_16_20/index.html#matrix_tree">操作できる図解</a></li>
-<li><a href="low_rank_update.html">Low-Rank Update</a> / <a href="../../../visualizations/b_16_20/index.html#low_rank_update">操作できる図解</a></li>
+<li><a href="sparse_matrix.html">Sparse Matrix</a> / <a href="../../../visualizations/linear_algebra/index.html#sparse_matrix">操作できる図解</a></li>
+<li><a href="black_box.html">Black-Box Linear Algebra</a> / <a href="../../../visualizations/linear_algebra/index.html#black_box">操作できる図解</a></li>
+<li><a href="wiedemann.html">Wiedemann Algorithm</a> / <a href="../../../visualizations/linear_algebra/index.html#wiedemann">操作できる図解</a></li>
+<li><a href="minimal_polynomial.html">行列の最小多項式</a> / <a href="../../../visualizations/linear_algebra/index.html#minimal_polynomial">操作できる図解</a></li>
+<li><a href="matrix_tree.html">Matrix Tree Theorem（共通入口）</a> / <a href="../../../visualizations/graph_combinatorics/index.html#trees">操作できる図解</a></li>
+<li><a href="low_rank_update.html">Low-Rank Update</a> / <a href="../../../visualizations/linear_algebra/index.html#low_rank_update">操作できる図解</a></li>
 </ul>
 <p><a href="../b_16_20/README.html">全31項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_16_20.py</code> / <code>--sanitize</code> / <code>make verify-b-16-20</code>。</p>
 <h2 id="l全11項目の追加">L全11項目の追加 <a class="heading-anchor" href="#l全11項目の追加" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../linear_algebra_extensions/README.html">12公開ヘッダ・API条件・検証</a>。既存Matrixと体演算を共有します。</p>
 <ul>
-<li>L-01 <a href="determinant_any_mod.html">任意modの行列式</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#det_mod">図解</a></li>
-<li>L-02 <a href="determinant_integer.html">整数行列の厳密行列式</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#det_integer">図解</a></li>
-<li>L-03 <a href="semiring_matrix.html">半環行列</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#semiring">図解</a></li>
-<li>L-04 <a href="pfaffian.html">Pfaffian</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#pfaffian">図解</a></li>
-<li>L-05 <a href="permanent.html">Permanent</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#permanent">図解</a></li>
-<li>L-06 <a href="smith_normal_form.html">Smith標準形・整数／合同線形系</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#smith">図解</a></li>
-<li>L-07 <a href="hermite_normal_form.html">Hermite標準形</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#hermite">図解</a></li>
-<li>L-08 <a href="gf2_polynomial.html">GF(2)多項式</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#gf2">図解</a></li>
-<li>L-08 <a href="finite_extension_field.html">汎用拡大有限体</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#extension">図解</a></li>
-<li>L-20 <a href="frobenius_normal_form.html">Frobenius標準形</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#frobenius">図解</a></li>
-<li>L-21 <a href="hafnian.html">Hafnian</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#hafnian">図解</a></li>
-<li>L-22 <a href="characteristic_polynomial_fast.html">高速経路付き特性多項式</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#charpoly">図解</a></li>
+<li>L-01 <a href="determinant_any_mod.html">任意modの行列式</a> / <a href="../../../visualizations/linear_algebra/index.html#determinant_any_mod">図解</a></li>
+<li>L-02 <a href="determinant_integer.html">整数行列の厳密行列式</a> / <a href="../../../visualizations/linear_algebra/index.html#determinant_integer">図解</a></li>
+<li>L-03 <a href="semiring_matrix.html">半環行列</a> / <a href="../../../visualizations/linear_algebra/index.html#semiring_matrix">図解</a></li>
+<li>L-04 <a href="pfaffian.html">Pfaffian</a> / <a href="../../../visualizations/linear_algebra/index.html#pfaffian">図解</a></li>
+<li>L-05 <a href="permanent.html">Permanent</a> / <a href="../../../visualizations/linear_algebra/index.html#permanent">図解</a></li>
+<li>L-06 <a href="smith_normal_form.html">Smith標準形・整数／合同線形系</a> / <a href="../../../visualizations/linear_algebra/index.html#smith_normal_form">図解</a></li>
+<li>L-07 <a href="hermite_normal_form.html">Hermite標準形</a> / <a href="../../../visualizations/linear_algebra/index.html#hermite_normal_form">図解</a></li>
+<li>L-08 <a href="gf2_polynomial.html">GF(2)多項式</a> / <a href="../../../visualizations/linear_algebra/index.html#gf2_polynomial">図解</a></li>
+<li>L-08 <a href="finite_extension_field.html">汎用拡大有限体</a> / <a href="../../../visualizations/linear_algebra/index.html#finite_extension_field">図解</a></li>
+<li>L-20 <a href="frobenius_normal_form.html">Frobenius標準形</a> / <a href="../../../visualizations/linear_algebra/index.html#frobenius_normal_form">図解</a></li>
+<li>L-21 <a href="hafnian.html">Hafnian</a> / <a href="../../../visualizations/linear_algebra/index.html#hafnian">図解</a></li>
+<li>L-22 <a href="characteristic_polynomial_fast.html">高速経路付き特性多項式</a> / <a href="../../../visualizations/linear_algebra/index.html#characteristic_polynomial_fast">図解</a></li>
 </ul>
 </main>
 </div>

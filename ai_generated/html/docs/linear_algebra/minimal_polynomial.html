@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/minimal_polynomial.hpp"><code>linear_algebra/minimal_polynomial.hpp</code></a></p><h1 id="行列の最小多項式">行列の最小多項式</h1>
 <p>行列全体を消去する最小次数のmonic多項式を決定的に求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#minimal_polynomial">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#minimal_polynomial">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>matrix_minimal_polynomial_mod&lt;Mod&gt;(Matrix&lt;int&gt;)</code>→昇冪係数。正方行列・素数法、原始根やNTT容量に依存しません。</p>
 <p>標準基底e_jそれぞれについてKrylov列を係数履歴付きで消去し、得た最小多項式のlcmを取ります。次数nに到達すれば終了。0×0は{1}。高速Frobenius標準形や確率的推定とは別の、検証しやすい決定的実装です。</p>

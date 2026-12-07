@@ -68,6 +68,7 @@
       graph_extensions: ["minimum_edge_cover", "degree_sequence", "dag_maximum_antichain", "vizing_edge_coloring", "min_cost_disjoint_paths"],
       graph_advanced: ["connected_graph_count", "strongly_connected_graph_count", "euler_circuit_count", "graph_isomorphism", "series_parallel_decomposition"],
       b_7_11: ["chromatic_polynomial", "count_four_cycles", "maximal_clique_enumeration", "steiner_tree", "dag_minimum_path_cover", "disjoint_paths", "graph_isomorphism_filter"],
+      b_16_20: ["matrix_tree"],
     },
     tree: {
       graph_a: ["tree_hash"],
@@ -124,6 +125,12 @@
       transform_a: ["ranked"],
       advanced: ["subset"],
     },
+    linear_algebra: {
+      linear_algebra_extensions: ["det_mod", "det_integer", "semiring", "pfaffian", "permanent", "smith", "hermite", "gf2", "extension", "frobenius",
+        "hafnian", "charpoly"],
+      transform_a: ["inverse", "gf2", "intersection", "charpoly"],
+      b_16_20: ["sparse_matrix", "black_box", "wiedemann", "minimal_polynomial", "low_rank_update"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -146,8 +153,15 @@
       labelled: "combinatorial_composition",
       // ここから set_function。図解の名前をヘッダの名前にそろえる
       sps_projection: "sps_power_projection", online_subset: "online_subset_convolution", intersection: "intersection_convolution"},
-    // transform_a#intersection（線形空間の交差）は移していないので名前もそのまま
-    transform_a: {bitwise: "bitwise_convolution", ranked: "ranked_zeta_transform"},
+    // transform_a の gf2 / charpoly は linear_algebra_extensions の同じ名前とは別のヘッダ（gf2_gauss / characteristic_polynomial）
+    transform_a: {bitwise: "bitwise_convolution", ranked: "ranked_zeta_transform",
+      gf2: "gf2_gauss", intersection: "space_intersection", charpoly: "characteristic_polynomial"},
+    // linear_algebra_extensions#charpoly は linear_algebra/characteristic_polynomial_fast.hpp の図解
+    linear_algebra_extensions: {det_mod: "determinant_any_mod", det_integer: "determinant_integer", semiring: "semiring_matrix",
+      smith: "smith_normal_form", hermite: "hermite_normal_form", gf2: "gf2_polynomial", extension: "finite_extension_field",
+      frobenius: "frobenius_normal_form", charpoly: "characteristic_polynomial_fast"},
+    // b_16_20#matrix_tree は graph_combinatorics/matrix_tree.hpp（linear_algebra/matrix_tree.hpp はその転送）の図解
+    b_16_20: {matrix_tree: "trees"},
   };
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
@@ -155,7 +169,8 @@
     graph_basic: "グラフの探索・最短路・全域木", graph_connectivity: "グラフの連結性・分解", graph_flow: "フロー・マッチング",
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
     number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
-    fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数"};
+    fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
+    linear_algebra: "線形代数"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

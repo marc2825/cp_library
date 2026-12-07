@@ -1,23 +1,23 @@
 # 線形代数・専門的代数 L全11項目
 
-[一次資料](references.md) / [12モードの図解](../../visualizations/linear_algebra_extensions/index.html)
+[一次資料](references.md) / [図解](../../visualizations/linear_algebra/index.html#determinant_any_mod)（12 件とも新しい UI の線形代数の図解へ移しました。名前はヘッダの名前にそろえています）
 
 L-01〜L-08・L-20〜L-22の全11項目。L-08はGF(2)多項式と汎用拡大体の2ヘッダに分け、合計12公開ヘッダ・12使用例・12図解を追加しています。既存Matrix・BigInt・体演算・多項式Euclid・BM・Hessenbergの部品を共有します。
 
 | ID | API・説明・使用例 | ヘッダ | 図解 |
 |---|---|---|---|
-| L-01 | [任意modの行列式](../linear_algebra/determinant_any_mod.md) | [determinant_any_mod.hpp](../../linear_algebra/determinant_any_mod.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#det_mod) |
-| L-02 | [整数行列の厳密行列式](../linear_algebra/determinant_integer.md) | [determinant_integer.hpp](../../linear_algebra/determinant_integer.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#det_integer) |
-| L-03 | [半環行列](../linear_algebra/semiring_matrix.md) | [semiring_matrix.hpp](../../linear_algebra/semiring_matrix.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#semiring) |
-| L-04 | [Pfaffian](../linear_algebra/pfaffian.md) | [pfaffian.hpp](../../linear_algebra/pfaffian.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#pfaffian) |
-| L-05 | [Permanent](../linear_algebra/permanent.md) | [permanent.hpp](../../linear_algebra/permanent.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#permanent) |
-| L-06 | [Smith標準形・整数／合同線形系](../linear_algebra/smith_normal_form.md) | [smith_normal_form.hpp](../../linear_algebra/smith_normal_form.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#smith) |
-| L-07 | [Hermite標準形](../linear_algebra/hermite_normal_form.md) | [hermite_normal_form.hpp](../../linear_algebra/hermite_normal_form.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#hermite) |
-| L-08 | [GF(2)多項式](../linear_algebra/gf2_polynomial.md) | [gf2_polynomial.hpp](../../linear_algebra/gf2_polynomial.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#gf2) |
-| L-08 | [汎用拡大有限体](../linear_algebra/finite_extension_field.md) | [finite_extension_field.hpp](../../linear_algebra/finite_extension_field.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#extension) |
-| L-20 | [Frobenius標準形](../linear_algebra/frobenius_normal_form.md) | [frobenius_normal_form.hpp](../../linear_algebra/frobenius_normal_form.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#frobenius) |
-| L-21 | [Hafnian](../linear_algebra/hafnian.md) | [hafnian.hpp](../../linear_algebra/hafnian.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#hafnian) |
-| L-22 | [高速経路付き特性多項式](../linear_algebra/characteristic_polynomial_fast.md) | [characteristic_polynomial_fast.hpp](../../linear_algebra/characteristic_polynomial_fast.hpp) | [図解](../../visualizations/linear_algebra_extensions/index.html#charpoly) |
+| L-01 | [任意modの行列式](../linear_algebra/determinant_any_mod.md) | [determinant_any_mod.hpp](../../linear_algebra/determinant_any_mod.hpp) | [図解](../../visualizations/linear_algebra/index.html#determinant_any_mod) |
+| L-02 | [整数行列の厳密行列式](../linear_algebra/determinant_integer.md) | [determinant_integer.hpp](../../linear_algebra/determinant_integer.hpp) | [図解](../../visualizations/linear_algebra/index.html#determinant_integer) |
+| L-03 | [半環行列](../linear_algebra/semiring_matrix.md) | [semiring_matrix.hpp](../../linear_algebra/semiring_matrix.hpp) | [図解](../../visualizations/linear_algebra/index.html#semiring_matrix) |
+| L-04 | [Pfaffian](../linear_algebra/pfaffian.md) | [pfaffian.hpp](../../linear_algebra/pfaffian.hpp) | [図解](../../visualizations/linear_algebra/index.html#pfaffian) |
+| L-05 | [Permanent](../linear_algebra/permanent.md) | [permanent.hpp](../../linear_algebra/permanent.hpp) | [図解](../../visualizations/linear_algebra/index.html#permanent) |
+| L-06 | [Smith標準形・整数／合同線形系](../linear_algebra/smith_normal_form.md) | [smith_normal_form.hpp](../../linear_algebra/smith_normal_form.hpp) | [図解](../../visualizations/linear_algebra/index.html#smith_normal_form) |
+| L-07 | [Hermite標準形](../linear_algebra/hermite_normal_form.md) | [hermite_normal_form.hpp](../../linear_algebra/hermite_normal_form.hpp) | [図解](../../visualizations/linear_algebra/index.html#hermite_normal_form) |
+| L-08 | [GF(2)多項式](../linear_algebra/gf2_polynomial.md) | [gf2_polynomial.hpp](../../linear_algebra/gf2_polynomial.hpp) | [図解](../../visualizations/linear_algebra/index.html#gf2_polynomial) |
+| L-08 | [汎用拡大有限体](../linear_algebra/finite_extension_field.md) | [finite_extension_field.hpp](../../linear_algebra/finite_extension_field.hpp) | [図解](../../visualizations/linear_algebra/index.html#finite_extension_field) |
+| L-20 | [Frobenius標準形](../linear_algebra/frobenius_normal_form.md) | [frobenius_normal_form.hpp](../../linear_algebra/frobenius_normal_form.hpp) | [図解](../../visualizations/linear_algebra/index.html#frobenius_normal_form) |
+| L-21 | [Hafnian](../linear_algebra/hafnian.md) | [hafnian.hpp](../../linear_algebra/hafnian.hpp) | [図解](../../visualizations/linear_algebra/index.html#hafnian) |
+| L-22 | [高速経路付き特性多項式](../linear_algebra/characteristic_polynomial_fast.md) | [characteristic_polynomial_fast.hpp](../../linear_algebra/characteristic_polynomial_fast.hpp) | [図解](../../visualizations/linear_algebra/index.html#characteristic_polynomial_fast) |
 
 整数標準形は変換行列まで返し、整数解の格子基底と、一般の正整数法に対する全剰余解の生成元・位数を公開します。Frobenius形は不変因子だけでなく実際の相似基底とその逆も返します。
 

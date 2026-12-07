@@ -4,11 +4,14 @@ let seed=320020,inputs=0,snapshots=0,rejections=0;
 const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
 const norm=(x,p)=>p?(x%p+p)%p:x;
 function dot(a,b,p,real=false){const c={rows:a.rows,cols:b.cols,data:[]};for(let i=0;i<a.rows;++i){const row=[];for(let j=0;j<b.cols;++j){let sum=real?0:0n;for(let k=0;k<a.cols;++k)sum+=a.data[i][k]*b.data[k][j];row.push(real?sum:norm(sum,p));}c.data.push(row);}return c;}
+// 素数 p での階数（行基本変形の途中の行列が元の拡大行列と同じ行空間を持つことを、rank(r) = rank([A|b]) = rank(両方を縦に並べたもの) で確かめる）
+function rankMod(rows,p){const a=rows.map(r=>r.map(x=>norm(x,p)));let rank=0;const cols=a.length?a[0].length:0;const inv=x=>{let r=1n,b=x,e=p-2n;while(e>0n){if(e&1n)r=r*b%p;b=b*b%p;e>>=1n;}return r;};
+ for(let c=0;c<cols&&rank<a.length;++c){const piv=a.findIndex((r,i)=>i>=rank&&r[c]!==0n);if(piv<0)continue;[a[rank],a[piv]]=[a[piv],a[rank]];const iv=inv(a[rank][c]);for(let i=0;i<a.length;++i)if(i!==rank&&a[i][c]){const f=a[i][c]*iv%p;a[i]=a[i].map((x,k)=>norm(x-f*a[rank][k],p));}rank++;}
+ return rank;}
 function identity(n,p,real=false){return {rows:n,cols:n,data:Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>real?Number(i===j):norm(BigInt(i===j),p)))};}
 function power(a,k,p){let result=identity(a.rows,p);for(let i=0n;i<k;++i)result=dot(result,a,p);return result;}
 function span(a){let s=new Set([0n]);for(const x of a){const next=new Set(s);for(const y of s)next.add(x^y);s=next;}return [...s].sort((a,b)=>a<b?-1:a>b?1:0);}
 function assignments(n,p){const out=[];for(let code=0;code<Number(p)**n;++code){let value=code;out.push(Array.from({length:n},()=>{const x=BigInt(value%Number(p));value=Math.floor(value/Number(p));return x;}));}return out;}
-function close(a,b){assert.equal(a.rows,b.rows);assert.equal(a.cols,b.cols);for(let i=0;i<a.rows;++i)for(let j=0;j<a.cols;++j)if(typeof a.data[i][j]==='number')assert.ok(Math.abs(a.data[i][j]-b.data[i][j])<1e-7,`${a.data[i][j]} != ${b.data[i][j]}`);else assert.equal(a.data[i][j],b.data[i][j]);}
 function check(raw,cycle=false){const d=M.run(raw),c=d.config;inputs++;snapshots+=d.frames.length;
  if(c.mode==='matrix'){
   const t={rows:c.a.cols,cols:c.a.rows,data:Array.from({length:c.a.cols},(_,j)=>Array.from({length:c.a.rows},(_,i)=>c.a.data[i][j]))};assert.deepEqual(d.result,t);
@@ -20,7 +23,7 @@ function check(raw,cycle=false){const d=M.run(raw),c=d.config;inputs++;snapshots
   const expected=k=>cycle?{rows:c.rows,cols:c.rows,data:Array.from({length:c.rows},(_,i)=>Array.from({length:c.rows},(_,j)=>norm(BigInt((j-i+c.rows)%c.rows===Number(k%BigInt(c.rows))),c.p)))}:power(c.a,k,c.p);
   assert.deepEqual(d.result,expected(c.exponent));for(const f of d.frames){assert.equal(f.used+f.weight*f.remaining,c.exponent);assert.deepEqual(f.acc,expected(f.used));assert.deepEqual(f.base,expected(f.weight));}
  }else if(c.mode==='gauss'){
-  const augmented={rows:c.rows,cols:c.cols+1,data:c.a.data.map((row,i)=>[...row,c.rhs[i]])};for(const f of d.frames)close(f.r,dot(f.transform,augmented,c.p,c.real));
+  const augmented={rows:c.rows,cols:c.cols+1,data:c.a.data.map((row,i)=>[...row,c.rhs[i]])};if(!c.real){const rank=rankMod(augmented.data,c.p);for(const f of d.frames){assert.equal(rankMod(f.r.data,c.p),rank);assert.equal(rankMod([...f.r.data,...augmented.data],c.p),rank);}}
   const r=d.result;
   if(!c.real&&c.p<=17n){const all=assignments(c.cols,c.p),fits=x=>c.a.data.every((row,i)=>norm(row.reduce((s,a,j)=>s+a*x[j],0n)-c.rhs[i],c.p)===0n),solutions=all.filter(fits),zero=all.filter(x=>c.a.data.every(row=>norm(row.reduce((s,a,j)=>s+a*x[j],0n),c.p)===0n));
    let nullity=0;for(let count=zero.length;count>1;count/=Number(c.p))nullity++;assert.equal(r.rank,c.cols-nullity);assert.equal(r.status,!solutions.length?'none':solutions.length===1?'unique':'multiple');

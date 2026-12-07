@@ -10,6 +10,10 @@
 
 > 集合関数の 4 件（[set_power_series](../set_function/index.html#set_power_series)・[sps_composition](../set_function/index.html#sps_composition)・[set_partition](../set_function/index.html#set_partition)・[fast_subset_convolution](../set_function/index.html#fast_subset_convolution)）は、新しい UI の[集合関数の図解](../set_function/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 線形代数の 5 件（[sparse_matrix](../linear_algebra/index.html#sparse_matrix)・[black_box](../linear_algebra/index.html#black_box)・[wiedemann](../linear_algebra/index.html#wiedemann)・[minimal_polynomial](../linear_algebra/index.html#minimal_polynomial)・[low_rank_update](../linear_algebra/index.html#low_rank_update)）は、新しい UI の[線形代数の図解](../linear_algebra/index.html)へ移しました。行列木定理の [matrix_tree → trees](../graph_combinatorics/index.html#trees) は、グラフの組合せ構造の図解の全域木の数へ移しました（linear_algebra/matrix_tree.hpp は graph_combinatorics/matrix_tree.hpp の転送です）。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> これでこのページの図解はすべて分野ごとのページへ移りました。[このページ](index.html)は移した先の一覧を表示します。
+
 JSONの入力を変えて「入力を反映」を押し、最初・戻る・次へ・最後・再生で係数や内部状態を追います。表とセル図を連動させ、行列木では入力グラフも表示します。右下から個別のAPIへ辿れます。
 
 ## 図の範囲と簡略化

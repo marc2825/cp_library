@@ -450,90 +450,6 @@
    "summary": "SA/LCPの厳密LCEでずらした2区間を比較する。区間長を素因数分解し、周期を各素因数で割っても一致する間だけ縮める。"
   },
   {
-   "page": "linear_algebra_extensions",
-   "mode": "det_mod",
-   "code": "L-01",
-   "title": "任意modの行列式",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "det_integer",
-   "code": "L-02",
-   "title": "整数行列の厳密行列式",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "semiring",
-   "code": "L-03",
-   "title": "半環行列",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "pfaffian",
-   "code": "L-04",
-   "title": "Pfaffian",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "permanent",
-   "code": "L-05",
-   "title": "Permanent",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "smith",
-   "code": "L-06",
-   "title": "Smith標準形・整数／合同線形系",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "hermite",
-   "code": "L-07",
-   "title": "Hermite標準形",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "gf2",
-   "code": "L-08",
-   "title": "GF(2)多項式",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "extension",
-   "code": "L-08",
-   "title": "汎用拡大有限体",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "frobenius",
-   "code": "L-20",
-   "title": "Frobenius標準形",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "hafnian",
-   "code": "L-21",
-   "title": "Hafnian",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
-   "page": "linear_algebra_extensions",
-   "mode": "charpoly",
-   "code": "L-22",
-   "title": "高速経路付き特性多項式",
-   "summary": "入力を変えて、行列・係数と計算の途中を追います。"
-  },
-  {
    "page": "linear_recurrence",
    "mode": "matrix",
    "title": "行列累乗 linear_recurrence_matrix / matrix_power_apply",
@@ -1195,42 +1111,6 @@
    "summary": "近傍ごとの重みを管理して選択し、採用数・最良改善数を記録します。SAへ直接接続する版も提供します。"
   },
   {
-   "page": "b_16_20",
-   "mode": "sparse_matrix",
-   "title": "Sparse Matrix",
-   "summary": "CSR形式で行列を保存し、行列・ベクトル積だけで計算するアルゴリズムへ接続します。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "black_box",
-   "title": "Black-Box Linear Algebra",
-   "summary": "行列を保存せず、固定の線形作用apply(x)=A*xだけを受け取ってKrylov列・冪作用・候補解を求めます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "wiedemann",
-   "title": "Wiedemann Algorithm",
-   "summary": "スカラー射影u^T A^i vにBMを適用し、多項式と検証済み候補解を得ます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "minimal_polynomial",
-   "title": "行列の最小多項式",
-   "summary": "行列全体を消去する最小次数のmonic多項式を決定的に求めます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "matrix_tree",
-   "title": "Matrix Tree Theorem（共通入口）",
-   "summary": "3.10の行列木定理を共有し、無向多重グラフの全域木を数えます。"
-  },
-  {
-   "page": "b_16_20",
-   "mode": "low_rank_update",
-   "title": "Low-Rank Update",
-   "summary": "既知の逆行列A^-1から、A+U V^Tの逆と行列式の比を小さい核行列で求めます。"
-  },
-  {
    "page": "b_1_6",
    "mode": "fractional_cascading",
    "title": "Fractional Cascading",
@@ -1331,30 +1211,6 @@
    "mode": "incremental",
    "title": "スコア差分更新とapply/undo",
    "summary": "Moveだけを提案し、スコア差分とin-placeの状態更新・巻き戻しで探索します。"
-  },
-  {
-   "page": "transform_a",
-   "mode": "inverse",
-   "title": "逆行列",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "transform_a",
-   "mode": "gf2",
-   "title": "GF(2)上のBitset Gauss",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "transform_a",
-   "mode": "intersection",
-   "title": "線形空間の交差",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
-  },
-  {
-   "page": "transform_a",
-   "mode": "charpoly",
-   "title": "特性多項式",
-   "summary": "係数列・変換・行操作の内部状態を入力から追います。"
   },
   {
    "page": "a_priority",
@@ -4816,32 +4672,210 @@
   {
    "page": "linear_algebra",
    "mode": "matrix",
-   "title": "Matrix",
-   "summary": "長方形の形、行優先の保存順と転置を追います。"
+   "title": "行列 Matrix（転置・単位行列）",
+   "summary": "行優先で値を持つ長方形の行列を作り、転置と単位行列、形の検査を追います。",
+   "source": "linear_algebra/matrix.hpp",
+   "doc": "docs/linear_algebra/matrix.md"
   },
   {
    "page": "linear_algebra",
    "mode": "product",
-   "title": "行列積",
-   "summary": "行と列を対応させ、内積の各項を部分和に足します。"
+   "title": "行列積 matrix_multiply / operator*",
+   "summary": "左の行 i と右の列 j の内積を 1 項ずつ足して、積の各成分を作ります。",
+   "source": "linear_algebra/matrix_product.hpp",
+   "doc": "docs/linear_algebra/matrix_product.md"
   },
   {
    "page": "linear_algebra",
    "mode": "power",
-   "title": "行列累乗",
-   "summary": "2冪の行列を二乗し、指数のビットで積に取り込みます。"
+   "title": "行列累乗 matrix_power",
+   "summary": "A, A², A⁴, … を二乗で作り、指数の立っているビットの分だけ答えに掛けます。",
+   "source": "linear_algebra/matrix_power.hpp",
+   "doc": "docs/linear_algebra/matrix_power.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "semiring_matrix",
+   "title": "半環の行列 semiring_matrix_power / product",
+   "summary": "行列積の和と積を (min, +)・(max, +)・(OR, AND) に置き換えて、積と累乗を求めます。",
+   "source": "linear_algebra/semiring_matrix.hpp",
+   "doc": "docs/linear_algebra/semiring_matrix.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "sparse_matrix",
+   "title": "疎行列 SparseMatrix（CSR）",
+   "summary": "非零成分だけを行ごとの CSR に詰め、y = Ax を非零の個数に比例する手間で求めます。",
+   "source": "linear_algebra/sparse_matrix.hpp",
+   "doc": "docs/linear_algebra/sparse_matrix.md"
   },
   {
    "page": "linear_algebra",
    "mode": "gauss",
-   "title": "Gauss–Jordan",
-   "summary": "pivot・行交換・消去から、特解と零空間を求めます。"
+   "title": "連立一次方程式 gauss_jordan / gauss_jordan_mod",
+   "summary": "pivot の選択・行交換・消去を追い、階数・特解・零空間の基底を求めます。",
+   "source": "linear_algebra/gauss_jordan.hpp",
+   "doc": "docs/linear_algebra/gauss_jordan.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "inverse",
+   "title": "逆行列 matrix_inverse / matrix_inverse_mod",
+   "summary": "[A | I] を Gauss–Jordan 消去で [I | A⁻¹] にします。正則でなければ nullopt です。",
+   "source": "linear_algebra/inverse.hpp",
+   "doc": "docs/linear_algebra/inverse.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "gf2_gauss",
+   "title": "GF(2) の連立方程式 gf2_gauss_jordan / gf2_rank",
+   "summary": "bitset の行を xor で消去し、GF(2) 上の連立方程式の特解・零空間の基底・階数を求めます。",
+   "source": "linear_algebra/gf2_gauss.hpp",
+   "doc": "docs/linear_algebra/gf2_gauss.md"
   },
   {
    "page": "linear_algebra",
    "mode": "xor",
-   "title": "XOR基底",
-   "summary": "最上位ビットを消し、独立性と数値順の候補を判定します。"
+   "title": "XOR 基底 XorBasis",
+   "summary": "最上位ビットごとに基底を持ち、独立性の判定・最大値・k 番目に小さい値を求めます。",
+   "source": "linear_algebra/xor_basis.hpp",
+   "doc": "docs/linear_algebra/xor_basis.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "space_intersection",
+   "title": "部分空間の交差 linear_space_intersection / xor_space_intersection",
+   "summary": "Σ α_i u_i = Σ β_i v_i となる係数を零空間として求め、二つの部分空間の交差の基底を作ります。",
+   "source": "linear_algebra/space_intersection.hpp",
+   "doc": "docs/linear_algebra/space_intersection.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "low_rank_update",
+   "title": "低ランク更新 low_rank_inverse_update_mod",
+   "summary": "A⁻¹ から A + UVᵀ の逆行列を Woodbury の公式で求め、行列式の比も返します。",
+   "source": "linear_algebra/low_rank_update.hpp",
+   "doc": "docs/linear_algebra/low_rank_update.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "determinant_any_mod",
+   "title": "任意の法の行列式 determinant_any_mod",
+   "summary": "素数でない法でも、行どうしの互除法で消去して行列式を求めます。",
+   "source": "linear_algebra/determinant_any_mod.hpp",
+   "doc": "docs/linear_algebra/determinant_any_mod.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "determinant_integer",
+   "title": "整数の行列式 determinant_integer（Bareiss）",
+   "summary": "Bareiss 法の割り切れる除算で、途中の値を小さく保ったまま整数の行列式を求めます。",
+   "source": "linear_algebra/determinant_integer.hpp",
+   "doc": "docs/linear_algebra/determinant_integer.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "pfaffian",
+   "title": "Pfaffian pfaffian_mod",
+   "summary": "交代行列の行と列を同時に入れ替えて消去し、Pf(A)（Pf(A)² = det A）を mod p で求めます。",
+   "source": "linear_algebra/pfaffian.hpp",
+   "doc": "docs/linear_algebra/pfaffian.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "permanent",
+   "title": "パーマネント permanent（Ryser 法）",
+   "summary": "Ryser の包除公式で、符号を付けない行列式（パーマネント）を O(2ⁿ n) で求めます。",
+   "source": "linear_algebra/permanent.hpp",
+   "doc": "docs/linear_algebra/permanent.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "hafnian",
+   "title": "ハフニアン hafnian",
+   "summary": "最小の頂点の相手を決める部分集合 DP で、完全マッチングの重みの和を求めます。",
+   "source": "linear_algebra/hafnian.hpp",
+   "doc": "docs/linear_algebra/hafnian.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "characteristic_polynomial",
+   "title": "特性多項式 characteristic_polynomial（Hessenberg 法）",
+   "summary": "相似変換で上 Hessenberg 形にし、漸化式で det(xI − A) の係数を求めます。",
+   "source": "linear_algebra/characteristic_polynomial.hpp",
+   "doc": "docs/linear_algebra/characteristic_polynomial.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "characteristic_polynomial_fast",
+   "title": "特性多項式の Krylov 法 characteristic_polynomial_fast",
+   "summary": "乱択した初期ベクトルの Krylov 列から特性多項式を求め、失敗したら Hessenberg 法に戻ります。",
+   "source": "linear_algebra/characteristic_polynomial_fast.hpp",
+   "doc": "docs/linear_algebra/characteristic_polynomial_fast.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "minimal_polynomial",
+   "title": "最小多項式 matrix_minimal_polynomial_mod",
+   "summary": "単位ベクトルごとの Krylov 列が従属になる式を求め、その lcm で最小多項式を作ります。",
+   "source": "linear_algebra/minimal_polynomial.hpp",
+   "doc": "docs/linear_algebra/minimal_polynomial.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "frobenius_normal_form",
+   "title": "Frobenius 標準形 frobenius_normal_form",
+   "summary": "不変因子のコンパニオン行列を並べた標準形と、基底変換の行列・逆行列を求めます。",
+   "source": "linear_algebra/frobenius_normal_form.hpp",
+   "doc": "docs/linear_algebra/frobenius_normal_form.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "smith_normal_form",
+   "title": "Smith 標準形 smith_normal_form / solve_integer_system",
+   "summary": "行と列の整数基本変形で対角化し、整数係数・合同式の連立方程式も解きます。",
+   "source": "linear_algebra/smith_normal_form.hpp",
+   "doc": "docs/linear_algebra/smith_normal_form.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "hermite_normal_form",
+   "title": "Hermite 標準形 hermite_normal_form",
+   "summary": "列ごとに行の互除法で pivot を作って正にし、上の成分を 0 以上 pivot 未満にそろえます。",
+   "source": "linear_algebra/hermite_normal_form.hpp",
+   "doc": "docs/linear_algebra/hermite_normal_form.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "black_box",
+   "title": "ブラックボックス線形代数 black_box_*",
+   "summary": "行列を x ↦ Ax の関数としてだけ使い、累乗の作用・連立方程式・Krylov 列を求めます。",
+   "source": "linear_algebra/black_box.hpp",
+   "doc": "docs/linear_algebra/black_box.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "wiedemann",
+   "title": "Wiedemann 法 wiedemann_solve / wiedemann_polynomial",
+   "summary": "Krylov 列に Berlekamp–Massey を使って最小多項式を求め、Ax = b を行列ベクトル積だけで解きます。",
+   "source": "linear_algebra/wiedemann.hpp",
+   "doc": "docs/linear_algebra/wiedemann.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "gf2_polynomial",
+   "title": "GF(2) の多項式 GF2Polynomial",
+   "summary": "係数を bit に詰めた GF(2) の多項式で、積・割り算・gcd・逆元・累乗・既約判定を求めます。",
+   "source": "linear_algebra/gf2_polynomial.hpp",
+   "doc": "docs/linear_algebra/gf2_polynomial.md"
+  },
+  {
+   "page": "linear_algebra",
+   "mode": "finite_extension_field",
+   "title": "有限体の拡大 FiniteExtensionField",
+   "summary": "既約多項式で割った余りとして GF(pᵏ) の元を表し、四則演算と累乗を求めます。",
+   "source": "linear_algebra/finite_extension_field.hpp",
+   "doc": "docs/linear_algebra/finite_extension_field.md"
   },
   {
    "page": "string_algorithm",

@@ -7,7 +7,7 @@ documentation_of: //linear_algebra/characteristic_polynomial.hpp
 
 正方行列Aに対しdet(xI−A)を求めます。標数が小さい素数体にも使えます。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/transform_a/index.html#charpoly) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#characteristic_polynomial) / [補完一覧・検証](../transform_a/README.md) / [一次資料](../transform_a/references.md)
 
 ## API・条件
 

@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/frobenius_normal_form.hpp
 
 # Frobenius標準形（L-20）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/frobenius_normal_form.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#frobenius)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/frobenius_normal_form.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#frobenius_normal_form)
 
 ## API・条件
 

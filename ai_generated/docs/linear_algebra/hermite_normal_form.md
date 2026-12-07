@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/hermite_normal_form.hpp
 
 # Hermite標準形（L-07）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/hermite_normal_form.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#hermite)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/hermite_normal_form.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#hermite_normal_form)
 
 ## API・条件
 
