@@ -2,7 +2,13 @@
 #include "../linear_recurrence/berlekamp_massey.hpp"
 #include "characteristic_polynomial.hpp"
 #include "detail/strassen.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
 #include <random>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 
 namespace cp {
 struct FastCharacteristicPolynomialOptions {

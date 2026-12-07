@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/low_rank_update.hpp"><code>linear_algebra/low_rank_update.hpp</code></a></p><h1 id="low-rank-update">Low-Rank Update</h1>
 <p>既知の逆行列A^-1から、A+U V^Tの逆と行列式の比を小さい核行列で求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#low_rank_update">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#low_rank_update">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>low_rank_inverse_update_mod&lt;Mod&gt;(inverse,U,V)</code>→optional&lt;Matrix<int>&gt;。<code>low_rank_determinant_ratio_mod&lt;Mod&gt;(inverse,U,V)</code>→int。素数法、inverseはn×n、U,Vは同じn×k。</p>
 <p>inverseが実際のA^-1であることは利用者の前提。I+V^T A^-1 Uを作りWoodbury式を適用。更新後が特異なら逆はnullopt、比は0。k=0は変更なしで比1、n=0にも対応。次元違反invalid_argument。</p>

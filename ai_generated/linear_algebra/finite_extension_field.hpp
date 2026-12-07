@@ -1,4 +1,10 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 #include "../fps/polynomial_extended_gcd.hpp"
 
 namespace cp {

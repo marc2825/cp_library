@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/wiedemann.hpp"><code>linear_algebra/wiedemann.hpp</code></a></p><h1 id="wiedemann-algorithm">Wiedemann Algorithm</h1>
 <p>スカラー射影u^T A^i vにBMを適用し、多項式と検証済み候補解を得ます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#wiedemann">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">B項目一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#wiedemann">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>wiedemann_polynomial&lt;Mod&gt;(n,apply,left,right)</code>、<code>wiedemann_solve&lt;Mod&gt;(n,apply,b,attempts=8,seed=20261018)</code>→optional&lt;vector<int>&gt;。素数法。</p>
 <p>射影多項式は行列全体の最小多項式とは限りません。2n項を生成するため固定の線形作用という前提下ではスカラー列の最小多項式になります。ランダム射影は固定seedで再現可能。求解は全候補の残差を検証し、成功した値だけ返します。試行を使い切ったnulloptは非可解性の証明ではなく、特異行列や射影失敗も含みます。零右辺は零解。</p>

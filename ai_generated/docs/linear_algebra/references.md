@@ -16,4 +16,4 @@ Matrixは行優先の配列に次元を別に保持し、0×mを失わない設�
 
 実数のGauss–Jordanは絶対epsilonと最大絶対値pivotを使う数値的な解法で、任意のスケール・悪条件で正しい階数や高精度を保証するものではありません。厳密な整数除算や合成数法の一般の方程式には使わず、必要なら適切な体や別の解法を選びます。CP-Algorithmsの文章はCC BY-SA 4.0。今回外部コードは取り込んでいません。オンラインACは未確認です。
 
-3.16〜3.20のA補完については[追加の一次資料・設計判断](../transform_a/references.md)を参照してください。
+3.16〜3.20のA補完については[追加の一次資料・設計判断](../transform_a/references.md)、B項目は[B全31項目の一次資料](../b_16_20/references.md)、L全11項目は[Lの一次資料と設計判断](../linear_algebra_extensions/references.md)を参照してください。

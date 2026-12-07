@@ -1,4 +1,7 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <utility>
 #include "../matrix.hpp"
 
 namespace cp {

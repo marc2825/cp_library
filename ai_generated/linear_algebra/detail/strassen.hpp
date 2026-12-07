@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "../detail/prime_field.hpp"
 #include "../matrix.hpp"
 

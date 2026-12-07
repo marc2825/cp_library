@@ -1,6 +1,9 @@
 #pragma once
 #include "detail/integer_matrix.hpp"
+#include <cstddef>
 #include <cstdint>
+#include <stdexcept>
+#include <utility>
 
 namespace cp {
 // Euclidean elimination without dividing by nonunits. Any positive uint64 modulus, including 1.

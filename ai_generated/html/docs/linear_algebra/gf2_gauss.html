@@ -44,7 +44,7 @@ int main() {
 <h2 id="原理">原理 <a class="heading-anchor" href="#原理" aria-label="この見出しへのリンク">#</a></h2>
 <p>pivot列を昇順で選び、pivotを持つ他の行へ行全体をXORします。GF(2)では非0が1なので除算は不要です。自由列ごとにその変数を1にして、pivot列を消去行から復元すると零空間の基底を得ます。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>m行・v変数・階数r・W=ceil((Bits+1)/word)として、入力検査O(m Bits)、pivot探索O(mv)、消去O(mrW)。全基底の構築O((v-r)(W+r))を加えます。領域O((m+v-r)W)。 型の加減乗除をO(1)として数えます。独自型ではその演算費用を掛けます。</p>
+<p>m行・v変数・階数r・W=ceil((Bits+1)/word)として、入力検査O(m Bits)、pivot探索O(mv)、消去O(mrW)。全基底の構築O((v-r)(W+r))を加えます。領域O((m+v-r)W)。</p>
 <h2 id="使用する問題と検証">使用する問題と検証 <a class="heading-anchor" href="#使用する問題と検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2">Library Checker System of Linear Equations Mod 2</a>。</p>
 <p><code>python3 verify/run_transform_a.py</code>（<code>--sanitize</code>対応）で単独include・複数翻訳単位・このusageと出力・独立した定義との比較・境界と例外を確認します。各項目の具体的な検証範囲は<a href="../transform_a/README.html">補完一覧</a>へ。オンラインACは未確認です。</p>

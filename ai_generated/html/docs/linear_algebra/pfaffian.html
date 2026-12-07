@@ -23,7 +23,7 @@
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>pfaffian_mod&lt;Mod=998244353&gt;(Matrix&lt;int&gt;) → int</code>。</p>
 <p>Modは2〜2×10^9の素数。対角0かつA[i,j]+A[j,i]=0を検査する。標数2も対応。奇数次は0、0次は1。</p>
-<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です。</p>
+<p>C++17、namespace <code>cp</code>。行列は既存の <code>Matrix&lt;T&gt;</code> を共有し、添字は0始まりです。個別ヘッダと <code>linear_algebra/all.hpp</code> から利用できます。形状・入力規約の違反は <code>invalid_argument</code>、0除算は <code>domain_error</code>、明示予算・容量超過は <code>length_error</code>、標準整数の途中の超過は <code>overflow_error</code> です。独自の係数型を渡すAPIでは、その型の環演算の条件も満たしてください。BigIntを使うAPIはBoostヘッダが必要です。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>行・列を同時に交換し、2×2の交代pivotを取り出す。交換の符号とSchur補元を更新する。</p>
 <p>O(n³)体演算、O(n²)領域。</p>
@@ -48,8 +48,8 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>交代行列、符号付き完全マッチング和、Pf(A)²=det(A)。</p>
-<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例・図解との出力一致を検証します。オンラインACは未確認です。</p>
-<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。図解は小規模入力用の説明モデルで、<a href="../../visualizations/linear_algebra_extensions/README.html">C++との差と制限</a>を明記しています。</p>
+<p><a href="../linear_algebra_extensions/README.html#%E6%A4%9C%E8%A8%BC">独立比較の検証一覧</a>で、通常・libstdc++ debug mode・ASan/UBSanのDebug/NDEBUG、全カテゴリ混在・複数翻訳単位・使用例の出力を検証します。<a href="../../../verify/linear_algebra/random_test.cpp">乱択テスト</a>は順列の展開・完全マッチングの列挙・全探索などの素朴な別実装と比べます。オンラインACは未確認です。</p>
+<p><a href="../linear_algebra_extensions/references.html">一次資料と設計判断</a>。<a href="../../../visualizations/linear_algebra/index.html#pfaffian">図解</a>はC++と同じ値・同じ例外の条件になるよう作り、C++の出力と照合しています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/linear_algebra/pfaffian.md">docs/linear_algebra/pfaffian.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

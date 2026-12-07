@@ -75,6 +75,9 @@ const same = (x, y) => x === y || (tokens(x).length === tokens(y).length &&
 // sparse_matrix は「offsets | columns | values | y」、smith は「D | L | R | rank」、integer / congruence は「解けるか | particular | 零空間 | (orders)」、
 // hermite は「form | left | pivots」、low_rank_update は「更新後の逆行列 | 行列式の比」、finite_extension_field は「monic にした法 | 結果」。
 const CPP = [
+  // 法 1 の black_box_power_apply（#3 の精査で直した：monic を「最高次が 1 % Mod」と読み、零ベクトルを返す）
+  ["black_box",{"op":"power","mod":"1","a":[["1","2"],["3","4"]],"v":["1","1"],"exponent":"5","annihilator":["-2","-5","1"]},"0 0"],
+  ["black_box",{"op":"power","mod":"12","a":[["1","2"],["3","4"]],"v":["1","1"],"exponent":"5","annihilator":["-2","-5","1"]},"11 7"],
   ["inverse",{"mod":"1000000007","epsilon":"0","a":[["-3"]]},"666666671"],
   ["inverse",{"mod":"2","epsilon":"0","a":[["0","3","2147483647","2"],["0","3","2147483647","2"],["-2","-1","2","170029548"],["3","-3","1","-1"]]},"nullopt"],
   ["inverse",{"mod":"double","epsilon":"1e-300","a":[["1"]]},"1"],

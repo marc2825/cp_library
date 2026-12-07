@@ -1,8 +1,11 @@
 #pragma once
 #include "detail/arithmetic.hpp"
 #include "matrix.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <stdexcept>
 
 namespace cp {
 // Policy supplies value_type, zero(), one(), add(a,b), multiply(a,b).

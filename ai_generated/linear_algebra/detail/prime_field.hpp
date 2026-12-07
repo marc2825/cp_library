@@ -6,7 +6,7 @@ namespace cp { namespace linear_algebra_detail {
 // 素数法の連立方程式用。整数だけのAPIへ変換する内部型。
 template <int Mod> struct PrimeField {
     using R = linear_recurrence_detail::Arithmetic<Mod>;
-    static_assert(linear_recurrence_detail::prime(Mod), "Gauss-Jordan modulus must be prime");
+    static_assert(linear_recurrence_detail::prime(Mod), "PrimeField requires a prime modulus");
     int value;
     PrimeField(long long x = 0) : value(R::norm(x)) {}
     PrimeField& operator+=(const PrimeField& other) { value = R::add(value, other.value); return *this; }

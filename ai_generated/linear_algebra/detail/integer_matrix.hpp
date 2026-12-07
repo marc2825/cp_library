@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include "../../basic_utility/big_integer.hpp"
 #include "../matrix.hpp"
 
