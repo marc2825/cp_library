@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createRequire as requireFrom} from 'node:module';
+
+// 新しい UI のページへ移した図解は、旧ページの選択肢から外れる（visualizations/assets/moved.js）。構文解析の 3 件は parsing のページへ移した。
+const moved=requireFrom(import.meta.url)('../../visualizations/assets/moved.js');
 
 const browserIndex=process.argv.indexOf('--browser');
 if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
@@ -29,7 +33,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/search_parsing_extensions/manifest.json'),'utf8')).algorithms;
+  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/search_parsing_extensions/manifest.json'),'utf8')).algorithms.filter(e=>moved.kept('search_parsing_extensions',e.mode));
   const expected=JSON.parse(fs.readFileSync(path.join(root,'verify/search_parsing_extensions/visualization_expected.json'),'utf8'));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   for(const {mode} of entries){
@@ -53,14 +57,19 @@ try{
   }
   const changes={undo_manager:x=>x.rollback=false,index_set:x=>x.operations.push(['insert',5]),tsp_neighborhood:x=>x.last=2,fast_annealing_acceptance:x=>x.loss=2,delta_beam_search:x=>x.width=1,chokudai_search:x=>x.max_expansions=2,parallel_search:x=>x.seed=17,distribution_sampling:x=>x.weights=[2,1,5],expression_parser:x=>x.expression='2^3^2',automata:x=>x.accepting=[1],regex_nfa:x=>x.pattern='a*b?'};
   const {createRequire}=await import('node:module');const require=createRequire(import.meta.url),model=require('../../visualizations/search_parsing_extensions/model.js');
-  const edited=model.modes.map(m=>{const input=structuredClone(m.sample);changes[m.id](input);return [m.id,input,model.trace(m.id,input).result];});
+  const edited=model.modes.filter(m=>moved.kept('search_parsing_extensions',m.id)).map(m=>{const input=structuredClone(m.sample);changes[m.id](input);return [m.id,input,model.trace(m.id,input).result];});
   for(const [mode,input,want] of edited){
     await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
   assert.deepEqual(errors,[]);
-  console.log('search/parsing browser: 11 modes, 11 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
+  // 選択肢は移していないモードだけで、既定はその先頭
+  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/search_parsing_extensions/index.html')).href+'?case=kept'});
+  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),entries.map(e=>e.mode));
+  assert.equal(await evaluate("document.getElementById('mode').value"),entries[0].mode);
+  console.log(`search/parsing browser: ${entries.length} modes (moved modes left out), ${edited.length} edited inputs, editable input, navigation, autoplay, errors, kept options, local links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

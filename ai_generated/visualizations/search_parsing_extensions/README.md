@@ -2,6 +2,8 @@
 
 [開く](index.html) / [API・検証](../../docs/search_parsing_extensions/README.md) / [図解一覧](../index.html)
 
+> 構文解析の 3 件（[expression_parser](../parsing/index.html#expression_parser)・[automata](../parsing/index.html#automata)・[regex_nfa](../parsing/index.html#regex_nfa)）は、新しい UI の[構文解析の図解](../parsing/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 E全8項目・X全3項目の11モードです。JSONを編集し、履歴・差分・候補・queue・重み・式・受理条件の変化を追います。前後移動、先頭/最後、自動再生、エラーからの復帰を使えます。表には履歴、頂点、候補順位、ASTの子とspan、NFA辺・部分集合・同値類を表示します。線図は頂点位置と辺を示し、遷移記号と向きは表で確認します。
 
 Undoは配列要素の変更、TSPは16頂点の全距離再計算、Beam/Chokudaiは整数状態への加算と二乗距離評価です。C++は一般のState/Move/callbackを受けます。並列図解はrun別の固定seedを順に進める説明モデルで、JavaScript上でthreadを起動しません。C++の実装とテストはstd::threadで同時実行します。

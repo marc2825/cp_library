@@ -5,7 +5,7 @@ documentation_of: //parsing/regex_nfa.hpp
 
 # X-03 正規表現からNFA・Thompson構成
 
-[一覧](README.md) / [ヘッダ](../../parsing/regex_nfa.hpp) / [実行例](../../examples/search_parsing_extensions/regex_nfa.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#regex_nfa) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../parsing/regex_nfa.hpp) / [実行例](../../examples/search_parsing_extensions/regex_nfa.cpp) / [操作できる図解](../../visualizations/parsing/index.html#regex_nfa) / [出典](references.md)
 
 連接・選択・繰返しをε辺で結び、入力を読むごとに到達可能な状態集合を進める。
 

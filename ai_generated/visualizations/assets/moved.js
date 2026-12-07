@@ -137,6 +137,9 @@
       final_a: ["suffix_automaton", "lyndon", "common_substring", "hash_2d"],
       advanced: ["aho", "eertree"],
     },
+    parsing: {
+      search_parsing_extensions: ["expression_parser", "automata", "regex_nfa"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -180,7 +183,7 @@
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
     number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
     fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
-    linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム"};
+    linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム", parsing: "構文解析"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

@@ -58,27 +58,6 @@
    "summary": "Alias列を大小の重みで埋める。非復元抽出は指数時計、連続分布は逆関数とBox–Muller変換を使う。"
   },
   {
-   "page": "search_parsing_extensions",
-   "mode": "expression_parser",
-   "code": "X-01",
-   "title": "再帰下降parser・構文木",
-   "summary": "優先順位に従って再帰下降し、子を先に格納した構文木を反復的に評価する。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "automata",
-   "code": "X-02",
-   "title": "DFA/NFAの共通操作",
-   "summary": "ε閉包の集合をDFA状態にし、受理と遷移先の同値類で分割を細かくして最小化する。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "regex_nfa",
-   "code": "X-03",
-   "title": "正規表現からNFA・Thompson構成",
-   "summary": "連接・選択・繰返しをε辺で結び、入力を読むごとに到達可能な状態集合を進める。"
-  },
-  {
    "page": "optimization_extensions",
    "mode": "linear_program",
    "code": "O-01",
@@ -4977,6 +4956,30 @@
    "summary": "格子で海草（seaweed）を交差させ、出口の置換から 4 種類の部分文字列の LCS を求めます。",
    "source": "string_algorithm/semi_local_lcs.hpp",
    "doc": "docs/string_algorithm/semi_local_lcs.md"
+  },
+  {
+   "page": "parsing",
+   "mode": "expression_parser",
+   "title": "式の構文解析と評価 parse_expression / evaluate_integer_expression",
+   "summary": "優先順位の山登りの再帰下降で構文木を帰りがけ順に作り、BigInt で値を畳みます。誤りは ParseError の種類と位置で返します。",
+   "source": "parsing/expression_parser.hpp",
+   "doc": "docs/search_parsing_extensions/expression_parser.md"
+  },
+  {
+   "page": "parsing",
+   "mode": "automata",
+   "title": "DFA・NFA の操作 DFA / NFA / determinize / minimize_dfa",
+   "summary": "DFA の受理・補集合・最小化、2 つの DFA の積、NFA の部分集合構成、桁 DP による整数の数え上げを追います。",
+   "source": "parsing/automata.hpp",
+   "doc": "docs/search_parsing_extensions/automata.md"
+  },
+  {
+   "page": "parsing",
+   "mode": "regex_nfa",
+   "title": "正規表現から NFA regex_to_nfa / regex_full_match",
+   "summary": "Thompson 構成で正規表現の断片を ε 遷移でつなぎ、状態の集合を進めて全体一致を判定します。",
+   "source": "parsing/regex_nfa.hpp",
+   "doc": "docs/search_parsing_extensions/regex_nfa.md"
   },
   {
    "page": "computational_geometry",
