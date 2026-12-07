@@ -2,7 +2,11 @@
 #include "automata.hpp"
 #include "parse_error.hpp"
 #include <array>
+#include <cstddef>
 #include <functional>
+#include <stdexcept>
+#include <string>
+#include <vector>
 namespace cp {
 // Byte regex: literals, escapes, ., classes/ranges, concatenation, |, (), *, +, ?.
 // Full-match semantics; empty alternatives denote epsilon. No backreferences or counted repetition.

@@ -2,9 +2,14 @@
 #include "../dp_optimization/digit_dp.hpp"
 #include <algorithm>
 #include <climits>
+#include <cstddef>
 #include <map>
 #include <numeric>
 #include <queue>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
 namespace cp {
 class DFA {
     int alphabet_, start_;

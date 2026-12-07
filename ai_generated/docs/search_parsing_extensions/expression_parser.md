@@ -31,7 +31,7 @@ ParseError::kind()/position()で失敗分類と0始まりバイト位置を確�
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "parsing/expression_parser.hpp"
@@ -51,4 +51,4 @@ int main() {
 
 ## 検証
 
-[共通の検証手順・独立比較](README.md#検証)を使用します。図解の参照値はこのC++使用例の出力と一致させています。オンラインジャッジへの提出結果ではありません。
+[共通の検証手順・独立比較](README.md#検証)を使用します。[図解](../../visualizations/parsing/index.html#expression_parser)はC++と同じ値・同じ例外（ParseErrorの種類と位置）になるように作り、C++の出力と照合しています。[乱択テスト](../../verify/parsing/random_test.cpp)（`python3 verify/run_parsing.py`）は素朴な別実装と比べます。オンラインジャッジへの提出結果ではありません。

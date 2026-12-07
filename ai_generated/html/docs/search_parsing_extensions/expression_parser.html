@@ -32,7 +32,7 @@
 <p>入力長L・ノードNで構文解析O(L)、領域O(L+N)、再帰上限は既定256。評価は反復O(N)回の値演算と保存。BigInt演算のbit成長は別。</p>
 <p>問題例・用途: 整数式の評価、構文木を用いる独自の評価器・式変換。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
-<p>C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。</p>
+<p>C++17、namespace cp。</p>
 <pre><code class="language-cpp">#include &quot;parsing/expression_parser.hpp&quot;
 #include &lt;iostream&gt;
 using namespace cp;
@@ -45,7 +45,7 @@ int main() {
 <pre><code class="language-text">11
 </code></pre>
 <h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="README.html#%E6%A4%9C%E8%A8%BC">共通の検証手順・独立比較</a>を使用します。図解の参照値はこのC++使用例の出力と一致させています。オンラインジャッジへの提出結果ではありません。</p>
+<p><a href="README.html#%E6%A4%9C%E8%A8%BC">共通の検証手順・独立比較</a>を使用します。<a href="../../../visualizations/parsing/index.html#expression_parser">図解</a>はC++と同じ値・同じ例外（ParseErrorの種類と位置）になるように作り、C++の出力と照合しています。<a href="../../../verify/parsing/random_test.cpp">乱択テスト</a>（<code>python3 verify/run_parsing.py</code>）は素朴な別実装と比べます。オンラインジャッジへの提出結果ではありません。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/search_parsing_extensions/expression_parser.md">docs/search_parsing_extensions/expression_parser.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
