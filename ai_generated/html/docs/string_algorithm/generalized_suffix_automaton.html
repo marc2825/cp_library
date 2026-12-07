@@ -21,7 +21,7 @@
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/generalized_suffix_automaton.hpp"><code>string_algorithm/generalized_suffix_automaton.hpp</code></a></p><h1 id="generalized-suffix-automatons-22">Generalized Suffix Automaton（S-22）</h1>
 <p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/generalized_suffix_automaton.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#generalized_suffix_automaton">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>GeneralizedSuffixAutomaton(documents={})</code>、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。</p>
+<p><code>GeneralizedSuffixAutomaton(documents={})</code>、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。文書が0件のとき、containsは空patternでもfalseです。</p>
 <p>文書を追加可能。重複文書は別ID。出現は(document,position)昇順。空patternは各文書の全境界、文書0件なら0。内部の区切り256はbyte queryから見えず、文書をまたぐ部分文字列は数えない。union言語の最小DFAを保証するAPIではない。</p>
 <p>C++17、namespace <code>cp</code>。入力はbyte列、添字は0始まり・半開区間です。UTF-8の文字単位には変換しません。0を含む入力は長さ付きstring/string_viewで渡してください。入力長はintの範囲内、BWT/LCEはINT_MAX未満、SAMは状態数を含めてintに収まる範囲です。形状・法・予算等の違反はinvalid_argument/out_of_range/length_errorで拒否します。各ヘッダとstring_algorithm/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
@@ -51,7 +51,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>複数文書に含まれる部分文字列の検索、文書別の全出現、unionの相異なる部分文字列数。</p>
 <p><a href="../string_extensions/README.html#%E6%A4%9C%E8%A8%BC">比較検証一覧</a>。独立した全探索・動的計画法、通常/debug mode/sanitizerのDebug/NDEBUG、全カテゴリ混在・2翻訳単位・使用例を確認します。オンラインACは未確認です。</p>
-<p><a href="../string_extensions/references.html">一次資料・設計判断</a> / <a href="../../visualizations/string_extensions/README.html">図解の対応範囲</a>。</p>
+<p><a href="../string_extensions/references.html">一次資料・設計判断</a> / <a href="../../../visualizations/string_algorithm/index.html#generalized_suffix_automaton">図解</a>。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/string_algorithm/generalized_suffix_automaton.md">docs/string_algorithm/generalized_suffix_automaton.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

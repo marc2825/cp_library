@@ -14628,7 +14628,7 @@
       "verification": "unknown",
       "source": "ai_generated/string_algorithm/all.hpp",
       "documentation": "ai_generated/docs/string_algorithm/README.md",
-      "description": "S項目をstring_algorithm/へまとめています。all.hppが入口です。旧string/のファイルは保持し、新しいAPIはnamespace cpに置きます。",
+      "description": "S項目をstring_algorithm/へまとめています。all.hppが入口です。旧版はリポジトリ直下のdepricated/string/に保存し、新しいAPIはnamespace cpに置きます。",
       "keywords": [
         "string",
         "string_algorithm",
@@ -14784,7 +14784,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "構築O(n log n)、count/intervalはO(9|pattern|)。k件のlocateはO(9|pattern|+9k·min(sample_rate,n+1)+k log k)。保持領域はO(n log257+(n/sample_rate+1)log n) bitと固定アルファベット表。構築時はO(n) word。",
-      "constraints": "終端付きBWTの半開SA区間を返す。locateは重複を含む開始位置の昇順。空patternは全n+1境界。sample_rateは正。構築後は元テキスト・完全なSAを保持しない。9段のpacked rankを使用し、entropy圧縮やrun-length FM-indexは実装しない。"
+      "constraints": "終端付きBWTの半開SA区間を返す。locateは重複を含む開始位置の昇順。空patternは全n+1境界。sample_rateは正（0以下はinvalid_argument）。構築後は元テキスト・完全なSAを保持しない。9段のpacked rankを使用し、entropy圧縮やrun-length FM-indexは実装しない。"
     },
     {
       "id": "ai_generated.string_algorithm.generalized_suffix_automaton",
@@ -14797,7 +14797,7 @@
       "verification": "unknown",
       "source": "ai_generated/string_algorithm/generalized_suffix_automaton.hpp",
       "documentation": "ai_generated/docs/string_algorithm/generalized_suffix_automaton.md",
-      "description": "GeneralizedSuffixAutomaton(documents={})、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。",
+      "description": "GeneralizedSuffixAutomaton(documents={})、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。文書が0件",
       "keywords": [
         "string",
         "string_algorithm",
@@ -14805,7 +14805,7 @@
         "文字列アルゴリズム"
       ],
       "public_api": [],
-      "api_summary": "`GeneralizedSuffixAutomaton(documents={})`、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。",
+      "api_summary": "`GeneralizedSuffixAutomaton(documents={})`、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。文書が0件のとき、containsは空patternでもfalseです。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "N=総byte長＋文書数。構築O(N log257)、O(N)領域。追記後の最初の索引queryはO(N log N)でcache再構築。countはO(|p|log257+log N)、位置・文書列挙はO(|p|log257+log N+k log k)、k番目O(256·出力長)。",
@@ -15185,7 +15185,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "構築O(256n)時間・領域、照合O(|pattern|)、next O(1)。個数のみはO(n+256)時間・O(256)領域。",
-      "constraints": "状態は消費したprefix長。nextは遷移後の長さ、失敗は−1。matchは最左の添字列をoptionalで返す。空patternは成功。個数は空部分列を既定で含み、正のuint64法（1も可）を指定する。"
+      "constraints": "状態は消費したprefix長。nextは遷移後の長さ、失敗は−1。matchは最左の添字列をoptionalで返す。空patternは成功。個数は空部分列を既定で含み、正のuint64法（1も可、0はinvalid_argument）を指定する。"
     },
     {
       "id": "ai_generated.string_algorithm.substring_period",

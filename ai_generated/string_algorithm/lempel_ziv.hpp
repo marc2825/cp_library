@@ -1,7 +1,13 @@
 #pragma once
 #include "detail/lce.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <iterator>
 #include <set>
+#include <stdexcept>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace cp {
 struct LZ77Factor {

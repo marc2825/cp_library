@@ -45,4 +45,4 @@ int main() {
 
 [Suffix Array](https://judge.yosupo.jp/problem/suffixarray)、複数の部分文字列の出現位置列挙。
 
-全二値列の全substringとKMP、任意byteのランダムsubstring、圧縮辺・親深さ・空suffixを比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+全二値列の全substringとKMP、任意byteのランダムsubstring、圧縮辺・親深さ・空suffixを比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

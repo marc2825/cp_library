@@ -1,6 +1,7 @@
 #pragma once
 #include <algorithm>
 #include <climits>
+#include <cstddef>
 #include <string_view>
 #include <vector>
 #include "detail/common.hpp"

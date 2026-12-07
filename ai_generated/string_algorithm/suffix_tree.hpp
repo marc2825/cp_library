@@ -1,7 +1,9 @@
 #pragma once
 #include <algorithm>
 #include <climits>
+#include <cstddef>
 #include <map>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>

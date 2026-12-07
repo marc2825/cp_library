@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#321325-a項目の補完">3.21〜3.25 A項目の補完</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li><li class="toc-h2"><a href="#s追加項目全11件">S追加項目（全11件）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="321-文字列アルゴリズム">3.21 文字列アルゴリズム</h1>
 <p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
-<p>S項目を<code>string_algorithm/</code>へまとめています。<a href="../../../string_algorithm/all.hpp">all.hpp</a>が入口です。旧<code>string/</code>のファイルは保持し、新しいAPIはnamespace cpに置きます。</p>
+<p>S項目を<code>string_algorithm/</code>へまとめています。<a href="../../../string_algorithm/all.hpp">all.hpp</a>が入口です。旧版はリポジトリ直下の<code>depricated/string/</code>に保存し、新しいAPIはnamespace cpに置きます。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -98,7 +98,7 @@ node verify/visualizations/string_algorithm_model_test.js
 node verify/visualizations/string_algorithm_variants_model_test.js
 node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/chromium
 </code></pre>
-<p><code>--compiler clang++</code>で切り替えられます。10ヘッダ、8使用例、8ジャッジ形式・512ケース。9,841三値文字列・180全バイト列で全配列・全区間の回文・ハッシュを定義から比較し、3,937 KMP組、48,000 Trie操作、6,000異なる文字列間の区間ハッシュ問い合わせを検証。Python任意精度4,126クエリ（うちTrie 2,880操作）、汎用整数列、0/FF・空・重複・base境界・入力拒否、20万文字の同一／交互列と深いTrie、比較回数の線形上限も含みます。通常・サニタイザのdebug/releaseを実行します。オンラインACは未確認です。</p>
+<p><code>--compiler clang++</code>で切り替えられます。<code>string_algorithm/</code>以下の全37ヘッダ（単独include・標準ヘッダのinclude漏れ）、全32ページの使用例とその出力、24 APIの乱択テスト324,379検査、8ジャッジ形式・512ケース。9,841三値文字列・180全バイト列で全配列・全区間の回文・ハッシュを定義から比較し、3,937 KMP組、48,000 Trie操作、6,000異なる文字列間の区間ハッシュ問い合わせを検証。Python任意精度4,126クエリ（うちTrie 2,880操作）、汎用整数列、0/FF・空・重複・base境界・入力拒否、20万文字の同一／交互列と深いTrie、比較回数の線形上限も含みます。通常・サニタイザのdebug/releaseを実行します。オンラインACは未確認です。</p>
 <p><a href="../../../visualizations/string_algorithm/index.html">図解</a>は、下の A・B・S の 24 件も含めて 32 モードです。基本の 8 モードは先頭一致区間、borderへの戻り、重複一致、二重ハッシュの各prefixと二分探索、Trieの重複数、suffix順位の倍増、LCPの持越し、回文の鏡像を操作できます。移してきた 24 件は C++ と同じ値・同じ例外の条件になるように作り、作業中に乱択入力 5 万件近くで C++ の出力と一致を確かめ、テストでは C++ の出力・ページの例と、部分文字列・回文の全列挙や LCS の DP などの素朴な計算と比べます。文字列は UTF-8 のバイト列として入力します（0x00・0xFF のような単独のバイトは入力できません。モデルのテストでは扱います）。基本の 8 モードのモデルは 3,096入力・51,386スナップショット・16拒否条件を独立に検証します。</p>
 <p>base=257では、バイト列<code>0d 81 93 6e fc 1f 73 22</code>と8個の<code>00</code>が二つの法で同時に衝突することも検証しています。係数差の多項式が両法の積に等しくなる例です。</p>
 <h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>

@@ -8,7 +8,7 @@ documentation_of: //string_algorithm/generalized_suffix_automaton.hpp
 
 ## API・使用条件
 
-`GeneralizedSuffixAutomaton(documents={})`、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。
+`GeneralizedSuffixAutomaton(documents={})`、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。文書が0件のとき、containsは空patternでもfalseです。
 
 文書を追加可能。重複文書は別ID。出現は(document,position)昇順。空patternは各文書の全境界、文書0件なら0。内部の区切り256はbyte queryから見えず、文書をまたぐ部分文字列は数えない。union言語の最小DFAを保証するAPIではない。
 
@@ -54,4 +54,4 @@ int main() {
 
 [比較検証一覧](../string_extensions/README.md#検証)。独立した全探索・動的計画法、通常/debug mode/sanitizerのDebug/NDEBUG、全カテゴリ混在・2翻訳単位・使用例を確認します。オンラインACは未確認です。
 
-[一次資料・設計判断](../string_extensions/references.md) / [図解の対応範囲](../../visualizations/string_extensions/README.md)。
+[一次資料・設計判断](../string_extensions/references.md) / [図解](../../visualizations/string_algorithm/index.html#generalized_suffix_automaton)。

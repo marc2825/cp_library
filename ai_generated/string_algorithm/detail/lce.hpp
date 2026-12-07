@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <climits>
 #include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 #include "../suffix_array.hpp"
 #include "../lcp_array.hpp"

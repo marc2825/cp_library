@@ -1,6 +1,9 @@
 #pragma once
 #include "detail/lce.hpp"
 #include <cstdint>
+#include <stdexcept>
+#include <string_view>
+#include <vector>
 
 namespace cp {
 // Exact static substring period queries. Repetition periods must divide the interval length.

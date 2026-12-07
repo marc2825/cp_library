@@ -1,9 +1,14 @@
 #pragma once
 #include "detail/common.hpp"
+#include <cstddef>
 #include <cstdint>
 #include <deque>
+#include <limits>
 #include <map>
+#include <stdexcept>
 #include <string>
+#include <string_view>
+#include <utility>
 #include <vector>
 
 namespace cp {

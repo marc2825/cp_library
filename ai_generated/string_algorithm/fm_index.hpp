@@ -2,7 +2,14 @@
 #include "../static_query/succinct_bit_vector.hpp"
 #include "burrows_wheeler.hpp"
 #include "detail/bwt_rank.hpp"
+#include <algorithm>
+#include <array>
+#include <cstddef>
 #include <numeric>
+#include <stdexcept>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 namespace cp {
 // Packed BWT rank plus suffix positions sampled by text coordinate. No full SA/text retained.

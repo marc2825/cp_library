@@ -1,9 +1,16 @@
 #pragma once
 #include "detail/common.hpp"
 #include "detail/sam_index.hpp"
+#include <cstddef>
+#include <cstdint>
+#include <limits>
 #include <map>
 #include <optional>
+#include <stdexcept>
 #include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 namespace cp {
 // A SAM over documents separated by a private symbol 256. Queries traverse byte edges only.

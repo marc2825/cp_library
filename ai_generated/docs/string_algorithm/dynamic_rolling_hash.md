@@ -13,7 +13,7 @@ documentation_of: //string_algorithm/dynamic_rolling_hash.hpp
 
 `DynamicRollingHash(text={},base=RollingHash::default_base,seed=...)`、`insert/erase/set`、`reverse(l,r)`、`get(l,r)`、`equal(other,l,r,a,b)`、`lcp(other,l,r,a,b)`、`str/clear/size/base`。
 
-byte+1、既存RollingHashと同じ法・base条件・Hash型。baseの異なる比較は拒否。各公開添字は例外で検査。Hashに長さやbaseは含まれません。衝突はあり、厳密な等値判定ではありません。削除したノードはclearまで保持し、累積挿入数<INT_MAX-1。問い合わせもTreapを分割・結合するため非constです。
+byte+1、既存RollingHashと同じ法・base条件・Hash型。baseの異なる比較は拒否。各公開添字は例外で検査。Hashに長さやbaseは含まれません。衝突はあり、厳密な等値判定ではありません。削除したノードはclearまで保持し、累積挿入数≤INT_MAX−1。問い合わせもTreapを分割・結合するため非constです。
 
 ## usage
 
@@ -45,4 +45,4 @@ zbxa
 
 動的文字列の部分列比較・回文候補検査。衝突を許容できる用途で使います。
 
-7000回の挿入・削除・更新・反転をstd::stringと比較。各区間を既存静的ハッシュとも照合。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+7000回の挿入・削除・更新・反転をstd::stringと比較。各区間を既存静的ハッシュとも照合。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

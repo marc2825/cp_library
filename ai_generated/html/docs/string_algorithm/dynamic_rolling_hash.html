@@ -23,7 +23,7 @@
 <p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/string_algorithm/index.html#dynamic_rolling_hash">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>DynamicRollingHash(text={},base=RollingHash::default_base,seed=...)</code>、<code>insert/erase/set</code>、<code>reverse(l,r)</code>、<code>get(l,r)</code>、<code>equal(other,l,r,a,b)</code>、<code>lcp(other,l,r,a,b)</code>、<code>str/clear/size/base</code>。</p>
-<p>byte+1、既存RollingHashと同じ法・base条件・Hash型。baseの異なる比較は拒否。各公開添字は例外で検査。Hashに長さやbaseは含まれません。衝突はあり、厳密な等値判定ではありません。削除したノードはclearまで保持し、累積挿入数&lt;INT_MAX-1。問い合わせもTreapを分割・結合するため非constです。</p>
+<p>byte+1、既存RollingHashと同じ法・base条件・Hash型。baseの異なる比較は拒否。各公開添字は例外で検査。Hashに長さやbaseは含まれません。衝突はあり、厳密な等値判定ではありません。削除したノードはclearまで保持し、累積挿入数≤INT_MAX−1。問い合わせもTreapを分割・結合するため非constです。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;
@@ -43,7 +43,7 @@ int main() {
 <p>構築O(N log N)期待、各編集と取得O(log N)期待、LCP O(log²N)期待、str O(N)。保存はclear以降の挿入回数Aに対してO(A)。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>動的文字列の部分列比較・回文候補検査。衝突を許容できる用途で使います。</p>
-<p>7000回の挿入・削除・更新・反転をstd::stringと比較。各区間を既存静的ハッシュとも照合。 <code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code>。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。</p>
+<p>7000回の挿入・削除・更新・反転をstd::stringと比較。各区間を既存静的ハッシュとも照合。 <code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code>。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/string_algorithm/dynamic_rolling_hash.md">docs/string_algorithm/dynamic_rolling_hash.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

@@ -58,4 +58,4 @@ int main() {
 
 [比較検証一覧](../string_extensions/README.md#検証)。独立した全探索・動的計画法、通常/debug mode/sanitizerのDebug/NDEBUG、全カテゴリ混在・2翻訳単位・使用例を確認します。オンラインACは未確認です。
 
-[一次資料・設計判断](../string_extensions/references.md) / [図解の対応範囲](../../visualizations/string_extensions/README.md)。
+[一次資料・設計判断](../string_extensions/references.md) / [図解](../../visualizations/string_algorithm/index.html#lempel_ziv)。

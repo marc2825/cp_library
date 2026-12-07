@@ -1,7 +1,13 @@
 #pragma once
 #include "detail/sam_index.hpp"
 #include "suffix_automaton.hpp"
+#include <cstddef>
+#include <cstdint>
+#include <numeric>
+#include <optional>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace cp {
 // Static companion index. Keeps the existing online SAM API unchanged.

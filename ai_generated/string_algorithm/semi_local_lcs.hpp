@@ -1,8 +1,14 @@
 #pragma once
 #include "../static_query/detail/seaweed_rank.hpp"
 #include "detail/common.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <limits>
 #include <numeric>
+#include <stdexcept>
 #include <string_view>
+#include <utility>
+#include <vector>
 
 namespace cp {
 namespace string_algorithm_detail {
