@@ -24,16 +24,16 @@
 <h2 id="apiと条件">APIと条件 <a class="heading-anchor" href="#apiと条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>DFA・NFA、determinize、minimize_dfa、dfa_product、complement_dfa、dfa_digit_count。</p>
 <p>記号は[0,alphabet)。DFAの−1遷移は拒否、NFAの−1記号はε。最小化は到達状態と補完sinkを対象にし、元状態mapを返す。決定化と積は状態数予算超過でlength_error。桁DPは既存digit_dpを共用。</p>
-<p>DFA/NFA(states,alphabet,start=0)は1状態以上・alphabet≥0を要求します。add_state/set_start/set_accepting、DFA::set_transition(from,symbol,to)、NFA::add_transition(from,symbol,to)で構築します。DFAの欠けた遷移と状態−1は拒否sink、NFAのsymbol=−1はε辺です。NFA::advance(active,symbol)は前後のε閉包も計算し、昇順・重複なし集合を返します。</p>
+<p>DFA/NFA(states,alphabet,start=0)は1状態以上・alphabet≥0を要求します（違反はinvalid_argument、状態・記号の範囲外はout_of_range）。add_state/set_start/set_accepting、DFA::set_transition(from,symbol,to)、NFA::add_transition(from,symbol,to)で構築します。DFAの欠けた遷移と状態−1は拒否sink、NFAのsymbol=−1はε辺です。NFA::advance(active,symbol)は前後のε閉包も計算し、昇順・重複なし集合を返します。</p>
 <p>determinize(nfa,max_states=1000000)はautomatonとsubsets、dfa_product(a,b,operation,max_states)はautomatonとstates（元状態のpair）を返します。積のoperationはAutomatonBoolean::intersection/unite/difference/symmetric_difference。alphabetは一致が必要。到達可能な状態だけを生成し、上限超過でlength_errorです。空集合も拒否sinkとして明示します。</p>
 <p>complete_dfa/complement_dfaは必要ならsinkを足して補完・受理反転。minimize_dfaはMoore分割法で、automaton/original_to_state/blocksを返します。未到達元状態のmapは−1、blocksには追加sinkのID（元の状態数）が含まれる場合があります。HopcroftのO(n log n)ではありません。</p>
 <p>NFA受理は長さLでO((L+1)(n+m+n log n))、決定化は最大K≤2^nとしてO(Kσ(n+m+n log n+n log(K+1)))程度です。最小化はO(σn² log(n+1))、積は到達pair数Pに対しO(σP log(P+1))。σ=0でも状態処理の費用があるため式のσはmax(1,σ)と解釈します。</p>
-<p>dfa_digit_count<Count>(upper,dfa,canonical=true)はalphabet=10のDFAで0..upper（両端含む）を数えます。既定は先行0を読まず、整数0だけ文字0を1個読みます。falseならupperと同桁数まで0埋めした文字列を判定します。既存digit_dpを共有し、O(10×桁数×状態数)、Countのoverflow/剰余型は利用側で選びます。</p>
+<p>dfa_digit_count<Count>(upper,dfa,canonical=true)はalphabet=10のDFAで0..upper（両端含む）を数えます。既定は先行0を読まず、整数0だけ文字0を1個読みます。falseならupperと同桁数まで0埋めした文字列を判定します。既存digit_dpを共有し、O(10×桁数×状態数)、整数のCountでは超過をoverflow_errorで拒否します（剰余型なども選べます）。</p>
 <h2 id="計算量用途">計算量・用途 <a class="heading-anchor" href="#計算量用途" aria-label="この見出しへのリンク">#</a></h2>
 <p>DFA受理O(L)、NFA受理は各文字でε閉包。Moore最小化は最悪O(σn² log(n+1))、領域O(σn)。決定化は最大2^n状態、積は最大(n+1)(m+1)状態。詳細は個別説明。</p>
 <p>問題例・用途: 禁止パターンの受理条件、言語の積・補集合、桁DPの条件構築。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
-<p>C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。</p>
+<p>C++17、namespace cp。</p>
 <pre><code class="language-cpp">#include &quot;parsing/automata.hpp&quot;
 #include &lt;iostream&gt;
 using namespace cp;
@@ -60,7 +60,7 @@ int main() {
 0 0 1 0 1
 </code></pre>
 <h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="README.html#%E6%A4%9C%E8%A8%BC">共通の検証手順・独立比較</a>を使用します。図解の参照値はこのC++使用例の出力と一致させています。オンラインジャッジへの提出結果ではありません。</p>
+<p><a href="README.html#%E6%A4%9C%E8%A8%BC">共通の検証手順・独立比較</a>を使用します。<a href="../../../visualizations/parsing/index.html#automata">図解</a>はC++と同じ値・同じ例外（ParseErrorの種類と位置）になるように作り、C++の出力と照合しています。<a href="../../../verify/parsing/random_test.cpp">乱択テスト</a>（<code>python3 verify/run_parsing.py</code>）は素朴な別実装と比べます。オンラインジャッジへの提出結果ではありません。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/search_parsing_extensions/automata.md">docs/search_parsing_extensions/automata.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

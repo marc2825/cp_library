@@ -22,6 +22,13 @@
 <p><a href="../README.html">カテゴリ索引</a> / <a href="../../../parsing/all.hpp">all.hpp</a></p>
 <p><a href="../search_parsing_extensions/README.html">X全3項目のAPI・使用例・独立比較・図解</a>を追加しました。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は<a href="../../../visualizations/parsing/index.html">構文解析の図解</a>（3 件）へ移しました。</p>
 <p>旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。<a href="../search_parsing_extensions/expression_parser.html">移行と対応文法</a>を参照してください。</p>
+<h2 id="ローカル検証">ローカル検証 <a class="heading-anchor" href="#ローカル検証" aria-label="この見出しへのリンク">#</a></h2>
+<pre><code class="language-sh">python3 verify/run_parsing.py
+python3 verify/run_parsing.py --sanitize
+node verify/visualizations/parsing_model_test.js
+node verify/visualizations/parsing_browser_test.mjs --browser /path/to/chromium
+</code></pre>
+<p>parsing/ の全ヘッダの単独 include と標準ヘッダの include 漏れ、3 件の解説のコード・出力と使用例の一致、リンクを検査し、<a href="../../../verify/parsing/random_test.cpp">乱択テスト</a>で式（乱択した木の直接の評価・結合の向き・ParseError の種類と位置）、DFA/NFA（長さ 6 までの全語での言語・Myhill–Nerode による最小状態数・桁 DP の直接の数え上げ）、正規表現（std::regex との全体一致）を素朴な別実装と比べます。E/X をまとめた検証は<a href="../search_parsing_extensions/README.html">search_parsing_extensions</a>にもあります。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/parsing/README.md">docs/parsing/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

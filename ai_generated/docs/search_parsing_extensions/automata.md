@@ -15,7 +15,7 @@ DFA・NFA、determinize、minimize_dfa、dfa_product、complement_dfa、dfa_digi
 
 記号は[0,alphabet)。DFAの−1遷移は拒否、NFAの−1記号はε。最小化は到達状態と補完sinkを対象にし、元状態mapを返す。決定化と積は状態数予算超過でlength_error。桁DPは既存digit_dpを共用。
 
-DFA/NFA(states,alphabet,start=0)は1状態以上・alphabet≥0を要求します。add_state/set_start/set_accepting、DFA::set_transition(from,symbol,to)、NFA::add_transition(from,symbol,to)で構築します。DFAの欠けた遷移と状態−1は拒否sink、NFAのsymbol=−1はε辺です。NFA::advance(active,symbol)は前後のε閉包も計算し、昇順・重複なし集合を返します。
+DFA/NFA(states,alphabet,start=0)は1状態以上・alphabet≥0を要求します（違反はinvalid_argument、状態・記号の範囲外はout_of_range）。add_state/set_start/set_accepting、DFA::set_transition(from,symbol,to)、NFA::add_transition(from,symbol,to)で構築します。DFAの欠けた遷移と状態−1は拒否sink、NFAのsymbol=−1はε辺です。NFA::advance(active,symbol)は前後のε閉包も計算し、昇順・重複なし集合を返します。
 
 determinize(nfa,max_states=1000000)はautomatonとsubsets、dfa_product(a,b,operation,max_states)はautomatonとstates（元状態のpair）を返します。積のoperationはAutomatonBoolean::intersection/unite/difference/symmetric_difference。alphabetは一致が必要。到達可能な状態だけを生成し、上限超過でlength_errorです。空集合も拒否sinkとして明示します。
 
@@ -23,7 +23,7 @@ complete_dfa/complement_dfaは必要ならsinkを足して補完・受理反転�
 
 NFA受理は長さLでO((L+1)(n+m+n log n))、決定化は最大K≤2^nとしてO(Kσ(n+m+n log n+n log(K+1)))程度です。最小化はO(σn² log(n+1))、積は到達pair数Pに対しO(σP log(P+1))。σ=0でも状態処理の費用があるため式のσはmax(1,σ)と解釈します。
 
-dfa_digit_count<Count>(upper,dfa,canonical=true)はalphabet=10のDFAで0..upper（両端含む）を数えます。既定は先行0を読まず、整数0だけ文字0を1個読みます。falseならupperと同桁数まで0埋めした文字列を判定します。既存digit_dpを共有し、O(10×桁数×状態数)、Countのoverflow/剰余型は利用側で選びます。
+dfa_digit_count<Count>(upper,dfa,canonical=true)はalphabet=10のDFAで0..upper（両端含む）を数えます。既定は先行0を読まず、整数0だけ文字0を1個読みます。falseならupperと同桁数まで0埋めした文字列を判定します。既存digit_dpを共有し、O(10×桁数×状態数)、整数のCountでは超過をoverflow_errorで拒否します（剰余型なども選べます）。
 
 ## 計算量・用途
 
@@ -33,7 +33,7 @@ DFA受理O(L)、NFA受理は各文字でε閉包。Moore最小化は最悪O(σn�
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "parsing/automata.hpp"
@@ -67,4 +67,4 @@ int main() {
 
 ## 検証
 
-[共通の検証手順・独立比較](README.md#検証)を使用します。図解の参照値はこのC++使用例の出力と一致させています。オンラインジャッジへの提出結果ではありません。
+[共通の検証手順・独立比較](README.md#検証)を使用します。[図解](../../visualizations/parsing/index.html#automata)はC++と同じ値・同じ例外（ParseErrorの種類と位置）になるように作り、C++の出力と照合しています。[乱択テスト](../../verify/parsing/random_test.cpp)（`python3 verify/run_parsing.py`）は素朴な別実装と比べます。オンラインジャッジへの提出結果ではありません。

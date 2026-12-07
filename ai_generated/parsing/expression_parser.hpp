@@ -2,9 +2,14 @@
 #include "../basic_utility/big_integer.hpp"
 #include "parse_error.hpp"
 #include <climits>
+#include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <map>
+#include <stdexcept>
+#include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 namespace cp {
 enum class ExpressionKind { integer, identifier, unary, binary, group };
