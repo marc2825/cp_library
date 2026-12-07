@@ -1,4 +1,9 @@
 #pragma once
+#include <cstddef>
+#include <cstdint>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 #include "../convolution/multidimensional_convolution.hpp"
 #include "polynomial.hpp"
 namespace cp {

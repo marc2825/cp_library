@@ -1,4 +1,5 @@
 #pragma once
+#include <vector>
 #include "detail/common.hpp"
 
 namespace cp {

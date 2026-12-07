@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <stdexcept>
 #include <type_traits>
+#include <utility>
 #include <vector>
 #include "detail/common.hpp"
 

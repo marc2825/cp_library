@@ -1,4 +1,6 @@
 #pragma once
+#include <cstddef>
+#include <vector>
 #include "polynomial.hpp"
 namespace cp {
 // f(x/(1-c*x)) mod x^n. Inverse is obtained by replacing c with -c. O(n^2), no division.

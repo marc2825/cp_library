@@ -1,5 +1,6 @@
 #pragma once
 // 説明: docs/number_theory_convolution/multiplicative_function_sum.md
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 #include "../number_theory_basic/smallest_prime_factor.hpp"

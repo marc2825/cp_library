@@ -1,6 +1,9 @@
 #pragma once
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 #include "../convolution/convolution_mod.hpp"
 #include "../number_theory_basic/detail/advanced_arithmetic.hpp"

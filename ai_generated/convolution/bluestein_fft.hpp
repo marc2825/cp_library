@@ -1,4 +1,9 @@
 #pragma once
+#include <cmath>
+#include <complex>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "fft.hpp"
 namespace cp {
 // Arbitrary length, same positive-sign convention as fft. O(n log n).

@@ -1,4 +1,6 @@
 #pragma once
+#include <cstdint>
+#include <stdexcept>
 #include "quotient_prefix.hpp"
 
 namespace cp {

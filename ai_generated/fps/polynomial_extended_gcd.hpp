@@ -1,6 +1,9 @@
 #pragma once
 #include "detail/finite_field_polynomial.hpp"
 #include <optional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp {
 struct PolynomialExtendedGCD {
     std::vector<int> gcd, first, second;

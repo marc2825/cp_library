@@ -1,7 +1,12 @@
 #pragma once
 #include "detail/finite_field_polynomial.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp {
 struct PolynomialFactor {
     std::vector<int> polynomial;

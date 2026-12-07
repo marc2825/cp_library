@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "../fps/detail/common.hpp"
 namespace cp {
 // Fixed-kernel linear map x -> (kernel*x)[0:output_size], and its matrix transpose.

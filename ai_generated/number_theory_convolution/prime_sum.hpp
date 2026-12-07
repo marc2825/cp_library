@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include "quotient_prefix.hpp"
 #include "../basic_utility/big_integer.hpp"
 

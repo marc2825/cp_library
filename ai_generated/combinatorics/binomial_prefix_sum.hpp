@@ -1,6 +1,7 @@
 #pragma once
 // 説明: docs/combinatorics/binomial_prefix_sum.md
 #include <algorithm>
+#include <cstddef>
 #include <stdexcept>
 #include <vector>
 #include "binomial.hpp"

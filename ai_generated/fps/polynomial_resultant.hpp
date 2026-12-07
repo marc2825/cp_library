@@ -1,4 +1,6 @@
 #pragma once
+#include <utility>
+#include <vector>
 #include "detail/finite_field_polynomial.hpp"
 namespace cp {
 // Zero input -> 0; two nonzero constants -> 1.

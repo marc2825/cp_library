@@ -1,4 +1,8 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "power_projection.hpp"
 namespace cp {
 // Truncated formal-series composition, g(0)=0. O(n log^2 n), O(n log n) retained plans.

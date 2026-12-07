@@ -1,5 +1,6 @@
 #pragma once
 // 説明: docs/number_theory_convolution/summatory_totient.md
+#include <cstddef>
 #include <cstdint>
 #include <stdexcept>
 #include <unordered_map>

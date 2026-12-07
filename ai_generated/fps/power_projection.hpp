@@ -1,4 +1,8 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <utility>
+#include <vector>
 #include "../convolution/fast_middle_product.hpp"
 #include "inv.hpp"
 namespace cp {

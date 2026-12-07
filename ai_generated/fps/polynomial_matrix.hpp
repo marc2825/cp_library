@@ -2,8 +2,14 @@
 #include "detail/finite_field_polynomial.hpp"
 #include "subproduct_tree.hpp"
 #include "taylor_shift.hpp"
+#include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <functional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp {
 using PolynomialMatrix = std::vector<std::vector<std::vector<int>>>;
 namespace polynomial_matrix_detail {

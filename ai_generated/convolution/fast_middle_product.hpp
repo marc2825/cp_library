@@ -1,4 +1,8 @@
 #pragma once
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 #include "../fps/detail/common.hpp"
 namespace cp {
 // h[k]=sum_i a[k+i]b[i]. A cyclic product of size ceil_pow2(|a|) suffices: wrap occurs below |b|-1.

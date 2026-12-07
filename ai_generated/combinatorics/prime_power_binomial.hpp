@@ -1,5 +1,8 @@
 #pragma once
+#include <cstddef>
 #include <cstdint>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 #include "../number_theory_basic/detail/advanced_arithmetic.hpp"
 #include "../number_theory_convolution/pollard_rho.hpp"

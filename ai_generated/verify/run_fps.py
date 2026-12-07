@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """3.17 polynomial/FPS: standalone headers, the 32 doc examples, independent algebra, protocols, large inputs and the 21 extension headers against naive oracles."""
+from include_check import check_includes
 import argparse
 import os
 from pathlib import Path
@@ -341,7 +342,8 @@ def main():
     for h in headers:
         for extra in [[], ['-DNDEBUG']]:
             run(compiler+flags+extra+['-fsyntax-only', '-x', 'c++', '-'], input=f'#include "{h}"\n#include "{h}"\nint main(){{}}\n')
-    print(f'{len(headers)} standalone headers in debug/release passed', flush=True)
+    check_includes(ROOT, headers)  # 使う std:: の名前の標準ヘッダを各ヘッダ自身が include する（#53）
+    print(f'{len(headers)} standalone headers in debug/release with their own standard includes passed', flush=True)
     with tempfile.TemporaryDirectory(prefix='cp-fps-') as directory:
         temp = Path(directory)
         def compile(source, suffix='', extra=()):

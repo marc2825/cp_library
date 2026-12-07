@@ -1,4 +1,6 @@
 #pragma once
+#include <cstddef>
+#include <vector>
 #include "multidimensional_convolution.hpp"
 namespace cp {
 // Tensor on Z/s[0] x ... x Z/s[d-1], row-major. Arbitrary positive axis lengths.

@@ -1,5 +1,6 @@
 #pragma once
 // 説明: docs/combinatorics/eulerian_numbers.md
+#include <cstddef>
 #include <stdexcept>
 #include <vector>
 #include "detail/arithmetic.hpp"
