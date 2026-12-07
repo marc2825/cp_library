@@ -18,4 +18,4 @@
 
 固定baseでのハッシュ一致は厳密な文字列一致を保証しません。二つの法でも独立一様な衝突確率を無条件には主張せず、検証済みの入力で衝突しなかった事実と保証を区別します。CP-Algorithmsの文章はCC BY-SA 4.0。今回外部コードは取り込んでいません。オンラインACは未確認です。
 
-3.21〜3.25のA補完については[追加の一次資料・設計判断](../final_a/references.md)を参照してください。
+3.21〜3.25のA補完については[追加の一次資料・設計判断](../final_a/references.md)、B項目は[B全28項目の一次資料](../b_21_25/references.md)、S追加は[S全11項目の一次資料](../string_extensions/references.md)、Aho–Corasick・回文木は[高度なアルゴリズムの一次資料](../advanced/references.md)を参照してください。

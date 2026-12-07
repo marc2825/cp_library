@@ -1,4 +1,6 @@
 #pragma once
+#include <string_view>
+#include <vector>
 #include "border_tree.hpp"
 #include "z_algorithm.hpp"
 

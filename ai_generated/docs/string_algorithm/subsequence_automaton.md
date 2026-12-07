@@ -10,7 +10,7 @@ documentation_of: //string_algorithm/subsequence_automaton.hpp
 
 `SubsequenceAutomaton(text)`、`next(state,byte)`、`match(pattern,start=0)`、`contains`。`distinct_subsequences(text,modulus,include_empty=true)`。
 
-状態は消費したprefix長。nextは遷移後の長さ、失敗は−1。matchは最左の添字列をoptionalで返す。空patternは成功。個数は空部分列を既定で含み、正のuint64法（1も可）を指定する。
+状態は消費したprefix長。nextは遷移後の長さ、失敗は−1。matchは最左の添字列をoptionalで返す。空patternは成功。個数は空部分列を既定で含み、正のuint64法（1も可、0はinvalid_argument）を指定する。
 
 C++17、namespace `cp`。入力はbyte列、添字は0始まり・半開区間です。UTF-8の文字単位には変換しません。0を含む入力は長さ付きstring/string_viewで渡してください。入力長はintの範囲内、BWT/LCEはINT_MAX未満、SAMは状態数を含めてintに収まる範囲です。形状・法・予算等の違反はinvalid_argument/out_of_range/length_errorで拒否します。各ヘッダとstring_algorithm/all.hppから利用できます。
 
@@ -54,4 +54,4 @@ int main() {
 
 [比較検証一覧](../string_extensions/README.md#検証)。独立した全探索・動的計画法、通常/debug mode/sanitizerのDebug/NDEBUG、全カテゴリ混在・2翻訳単位・使用例を確認します。オンラインACは未確認です。
 
-[一次資料・設計判断](../string_extensions/references.md) / [図解の対応範囲](../../visualizations/string_extensions/README.md)。
+[一次資料・設計判断](../string_extensions/references.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)。

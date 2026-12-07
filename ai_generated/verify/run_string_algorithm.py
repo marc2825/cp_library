@@ -1,24 +1,65 @@
 #!/usr/bin/env python3
-"""3.21 string algorithms: direct byte/vector oracles, judge protocols and sanitizers."""
+"""3.21 string algorithms: all 32 headers, direct byte/vector oracles, judge protocols, docs and sanitizers."""
 import argparse
 from collections import Counter
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import unquote
 ROOT=Path(__file__).resolve().parents[1]
-EXAMPLES={
- 'z_algorithm':'12 1 0 0 3 1 0 0 2 2 1 0 \n',
- 'prefix_function':'0 0 1 2 3 0 1 \n',
- 'kmp':'0 2 4 \n0 1 2 \n',
- 'rolling_hash':'1\n4\n1\n',
- 'trie':'4 2 3\n1 0 1\n',
- 'suffix_array':'5 3 1 0 4 2 \n',
- 'lcp_array':'1 3 0 0 2 \n',
- 'manacher':'1 1 1 1 1 2 1 \n0 0 2 0 2 0 0 \n1 0\n',
+# Standard headers a string_algorithm header must include itself when it names these (no reliance on transitive includes).
+STANDARD={
+ 'algorithm':r'std::(min|max|swap_ranges|copy|fill|reverse|sort|stable_sort|unique|lower_bound|upper_bound|find|count|equal|all_of|any_of)\b',
+ 'array':r'std::array\b',
+ 'climits':r'\b(INT_MAX|INT_MIN|CHAR_BIT)\b',
+ 'cstddef':r'std::(size_t|ptrdiff_t)\b',
+ 'cstdint':r'std::u?int(8|16|32|64)_t\b',
+ 'deque':r'std::deque\b',
+ 'iterator':r'std::(prev|next|advance|distance)\b',
+ 'limits':r'std::numeric_limits\b',
+ 'map':r'std::map\b',
+ 'numeric':r'std::(iota|accumulate|gcd|lcm)\b',
+ 'optional':r'std::(optional|nullopt)\b',
+ 'queue':r'std::queue\b',
+ 'set':r'std::set\b',
+ 'stdexcept':r'std::(invalid_argument|domain_error|length_error|out_of_range|overflow_error|logic_error)\b',
+ 'string':r'std::(string|to_string)\b(?!_view)',
+ 'string_view':r'std::string_view\b',
+ 'tuple':r'std::(tie|tuple)\b',
+ 'utility':r'std::(move|pair|swap|exchange)\b',
+ 'vector':r'std::vector\b',
 }
+def check_includes(headers):
+ """Each header includes the standard headers for the std:: names it uses."""
+ for header in headers:
+  text=(ROOT/header).read_text(encoding='utf-8');code=re.sub(r'//[^\n]*','',text)
+  for name,pattern in STANDARD.items():
+   if re.search(pattern,code):assert f'#include <{name}>' in text,f'{header}: uses {pattern} without #include <{name}>'
+def documented_examples():
+ """Each doc's single cpp block must be its example; return (example, the output shown in the doc)."""
+ pairs=[]
+ for doc in sorted((ROOT/'docs/string_algorithm').glob('*.md')):
+  if doc.stem in ('README','references'):continue
+  text=doc.read_text(encoding='utf-8');blocks=re.findall(r'```cpp\n(.*?)```',text,re.S)
+  example=next(p for p in (ROOT/f'examples/string_algorithm/{doc.stem}{s}.cpp' for s in ('','_b')) if p.exists())
+  assert len(blocks)==1 and blocks[0]==example.read_text(encoding='utf-8'),f'{doc.stem}: doc block differs from {example.name}'
+  outputs=re.findall(r'^出力:\n\n```text\n(.*?)```',text,re.S|re.M);assert len(outputs)==1,f'{doc.stem}: the doc must show the example output once'
+  pairs.append((example,outputs[0]))
+ return pairs
+def check_links():
+ """Local links in the string_algorithm docs (outside code) must point at existing files."""
+ count=0
+ for doc in sorted((ROOT/'docs/string_algorithm').glob('*.md')):
+  prose=re.sub(r'`[^`\n]*`','',re.sub(r'```.*?```','',doc.read_text(encoding='utf-8'),flags=re.S))
+  for target in re.findall(r'\]\(([^)\s]+)\)',prose):
+   target=target.split('#')[0]
+   if not target or re.match(r'[a-z]+:',target):continue
+   assert (doc.parent/unquote(target)).exists(),(doc.name,target);count+=1
+ return count
 def run(command,**kwargs):
  r=subprocess.run(command,text=True,capture_output=True,**kwargs)
  if r.returncode:raise RuntimeError(f'{shlex.join(map(str,command))}\n{r.stdout}{r.stderr}')
@@ -101,18 +142,23 @@ def main():
  headers=sorted(str(p.relative_to(ROOT))for p in (ROOT/'string_algorithm').rglob('*.hpp'))
  for header in headers:
   for extra in [[],['-DNDEBUG']]:run(compiler+flags+extra+['-fsyntax-only','-x','c++','-'],input=f'#include "{header}"\n#include "{header}"\nint main(){{}}\n')
- print(f'{len(headers)} standalone headers (debug/release) passed',flush=True)
+ check_includes(headers)
+ print(f'{len(headers)} standalone headers (debug/release) with their own standard includes passed',flush=True)
  with tempfile.TemporaryDirectory(prefix='cp-string-algorithm-')as directory:
   temp=Path(directory)
   def compile(source,suffix='',extra=()):
    binary=temp/(source.stem+suffix);run(compiler+flags+list(extra)+runtime+[str(source),'-o',str(binary)]);return binary
   includes=''.join(f'#include "{h}"\n'for h in reversed(headers))+'#include "linear_algebra/all.hpp"\n#include "set_function/all.hpp"\n#include "dp_optimization/all.hpp"\n'
   (temp/'one.cpp').write_text(includes+'int one(){return cp::z_algorithm("abc")[0]-3;}\n');(temp/'two.cpp').write_text('#include "dp_optimization/all.hpp"\n'+includes+'int one();int main(){cp::RollingHash h("x");return one()+h.size()-1;}\n');run(compiler+flags+runtime+[str(temp/'one.cpp'),str(temp/'two.cpp'),'-o',str(temp/'multi')]);run([str(temp/'multi')])
-  for name,want in EXAMPLES.items():
-   got=run([str(compile(ROOT/f'examples/string_algorithm/{name}.cpp'))]);assert got==want,(name,got,want)
+  print(f'{check_links()} local document links passed',flush=True)
+  examples=documented_examples()
+  for example,want in examples:
+   # Examples may end lines with a space; the docs show them without it.
+   actual=run([str(compile(example))]);assert [line.rstrip() for line in actual.splitlines()]==want.splitlines(),(example.name,actual,want)
   for source in sorted((ROOT/'verify/string_algorithm').glob('*.test.cpp')):protocol(source.name.removesuffix('.test.cpp'),compile(source))
-  print('mixed includes, multiple TUs, 8 examples, 8 judge wrappers / 512 cases passed',flush=True)
+  print(f'mixed includes, multiple TUs, {len(examples)} doc blocks equal their examples and outputs, 8 judge wrappers / 512 cases passed',flush=True)
   for suffix,extra in [('_debug',[]),('_release',['-DNDEBUG'])]:
    count,trie=arbitrary_precision(compile(ROOT/'verify/string_algorithm/query_driver.cpp',suffix,extra));print(f'{suffix[1:]}: {count} Python byte/vector/hash protocol cases including {trie} trie operations passed',flush=True)
    print(run([str(compile(ROOT/'verify/string_algorithm/unit_test.cpp',suffix,extra))]),end='',flush=True)
+   print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/string_algorithm/random_test.cpp',suffix,extra))]),end='',flush=True)
 if __name__=='__main__':main()

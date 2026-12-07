@@ -44,4 +44,4 @@ int main() {
 
 多数の文字列のsubstringソート、厳密な共通prefixの問い合わせ。
 
-空・NUL・FFを含む複数文字列の全区間対を、unsigned byteの直接比較と照合。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+空・NUL・FFを含む複数文字列の全区間対を、unsigned byteの直接比較と照合。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

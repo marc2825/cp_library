@@ -1,8 +1,13 @@
 #pragma once
 #include "suffix_array.hpp"
 #include <array>
+#include <cstddef>
 #include <cstdint>
+#include <limits>
+#include <stdexcept>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace cp {
 // Virtual terminator 0, bytes 0..255 encoded as 1..256. Exactly n+1 symbols, including empty text.

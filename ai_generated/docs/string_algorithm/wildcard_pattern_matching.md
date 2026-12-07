@@ -44,4 +44,4 @@ L=切上げ2冪(|text|+|pattern|-1)としてO(L log L)時間・O(L)領域。3本
 
 [Wildcard Pattern Matching](https://judge.yosupo.jp/problem/wildcard_pattern_matching)。
 
-両側のwildcard・任意byte・空patternを直接全照合と比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+両側のwildcard・任意byte・空patternを直接全照合と比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

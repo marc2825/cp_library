@@ -13,7 +13,7 @@
         "modulus": "1000000007"
       },
       "api": "`SubsequenceAutomaton(text)`、`next(state,byte)`、`match(pattern,start=0)`、`contains`。`distinct_subsequences(text,modulus,include_empty=true)`。",
-      "condition": "状態は消費したprefix長。nextは遷移後の長さ、失敗は−1。matchは最左の添字列をoptionalで返す。空patternは成功。個数は空部分列を既定で含み、正のuint64法（1も可）を指定する。",
+      "condition": "状態は消費したprefix長。nextは遷移後の長さ、失敗は−1。matchは最左の添字列をoptionalで返す。空patternは成功。個数は空部分列を既定で含み、正のuint64法（1も可、0はinvalid_argument）を指定する。",
       "complexity": "構築O(256n)時間・領域、照合O(|pattern|)、next O(1)。個数のみはO(n+256)時間・O(256)領域。",
       "principle": "各byteの次の出現位置へ進む。同じ文字の前回追加前の個数を記録し、重複した部分列を2倍した総数から引く。",
       "problem": "部分列の存在判定、最左埋込み、異なる部分列の数え上げ。",
@@ -66,7 +66,7 @@
         "sample_rate": 3
       },
       "api": "`FMIndex(text={},sample_rate=32)`、`interval(pattern)`、`count(pattern)`、`locate(pattern)`、size/sample_rate。",
-      "condition": "終端付きBWTの半開SA区間を返す。locateは重複を含む開始位置の昇順。空patternは全n+1境界。sample_rateは正。構築後は元テキスト・完全なSAを保持しない。9段のpacked rankを使用し、entropy圧縮やrun-length FM-indexは実装しない。",
+      "condition": "終端付きBWTの半開SA区間を返す。locateは重複を含む開始位置の昇順。空patternは全n+1境界。sample_rateは正（0以下はinvalid_argument）。構築後は元テキスト・完全なSAを保持しない。9段のpacked rankを使用し、entropy圧縮やrun-length FM-indexは実装しない。",
       "complexity": "構築O(n log n)、count/intervalはO(9|pattern|)。k件のlocateはO(9|pattern|+9k·min(sample_rate,n+1)+k log k)。保持領域はO(n log257+(n/sample_rate+1)log n) bitと固定アルファベット表。構築時はO(n) word。",
       "principle": "patternを後ろから読み、C[c]+rank_cで候補区間を狭める。位置はLFを辿ってテキスト座標で間引いたSA標本へ戻る。",
       "problem": "静的な全文検索、出現数と全出現位置の取得。",
@@ -204,7 +204,7 @@
         ],
         "pattern": "ana"
       },
-      "api": "`GeneralizedSuffixAutomaton(documents={})`、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。",
+      "api": "`GeneralizedSuffixAutomaton(documents={})`、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。文書が0件のとき、containsは空patternでもfalseです。",
       "condition": "文書を追加可能。重複文書は別ID。出現は(document,position)昇順。空patternは各文書の全境界、文書0件なら0。内部の区切り256はbyte queryから見えず、文書をまたぐ部分文字列は数えない。union言語の最小DFAを保証するAPIではない。",
       "complexity": "N=総byte長＋文書数。構築O(N log257)、O(N)領域。追記後の最初の索引queryはO(N log N)でcache再構築。countはO(|p|log257+log N)、位置・文書列挙はO(|p|log257+log N+k log k)、k番目O(256·出力長)。",
       "principle": "私有separatorで文書を区切ったSAMを作り、byte遷移だけのDAGとsuffix link木の索引を共有する。出現位置を文書座標に戻す。",

@@ -20,6 +20,13 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+0 2 4
+0 1 2
+```
+
 [動く使用例](../../examples/string_algorithm/kmp.cpp)。リポジトリのルートをincludeパスに追加します。C++17・namespace cp。[共通仕様](README.md#共通仕様)も参照してください。
 
 ## API・使用条件
@@ -38,6 +45,6 @@ patternのPrefix Functionを作り、本文位置iと一致済み長jを保持�
 
 [AOJ ALDS1_14_B String Search](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=ALDS1_14_B)の[ラッパ](../../verify/string_algorithm/kmp.test.cpp)。各本文位置でpatternを直接比較し、空・長さ超過・一致なし・重複を検証します。
 
-[検証入口](../../verify/run_string_algorithm.py)は10ヘッダ（内部補助・all含む）、8使用例、8ジャッジ形式・512ケースを確認します。9,841三値文字列・180全バイト列、3,937 KMP組、120 Trie履歴・48,000操作、300組のハッシュ・6,000区間問い合わせ、Python独立検証4,126クエリ（うちTrie 2,880操作）を定義式と照合。0/FF・UTF-8のバイト・空・重複・符号付き整数の極値・base境界・入力拒否、20万文字の同一／交互列・深いTrieと比較回数の線形上限を含みます。
+[検証入口](../../verify/run_string_algorithm.py)は`string_algorithm/`以下の全37ヘッダ（単独include・標準ヘッダのinclude漏れ）、全32ページの使用例とその出力、8ジャッジ形式・512ケース、24 APIを素朴な別実装と比べる乱択テスト324,379検査を確認します。9,841三値文字列・180全バイト列、3,937 KMP組、120 Trie履歴・48,000操作、300組のハッシュ・6,000区間問い合わせ、Python独立検証4,126クエリ（うちTrie 2,880操作）を定義式と照合。0/FF・UTF-8のバイト・空・重複・符号付き整数の極値・base境界・入力拒否、20万文字の同一／交互列・深いTrieと比較回数の線形上限を含みます。
 
-通常・ASan/UBSan/LeakSanitizerのdebug/releaseを実行します。図解は8モード、3,096入力・51,386スナップショット、16拒否条件とブラウザ操作を確認します。オンラインACは未確認です。ハッシュに衝突が存在しないことを主張する検証ではありません。
+通常・ASan/UBSan/LeakSanitizerのdebug/releaseを実行します。図解は全32モード。基本の8モードのモデルは3,096入力・51,386スナップショット・16拒否条件、移した24モードはC++の出力・素朴解と比べ、ブラウザ操作も確認します。オンラインACは未確認です。ハッシュに衝突が存在しないことを主張する検証ではありません。

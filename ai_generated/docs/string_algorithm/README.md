@@ -2,7 +2,7 @@
 
 [ライブラリ一覧](../../README.md) / [全図解](../../visualizations/index.html) / [一次資料・設計判断](references.md)
 
-S項目を`string_algorithm/`へまとめています。[all.hpp](../../string_algorithm/all.hpp)が入口です。旧`string/`のファイルは保持し、新しいAPIはnamespace cpに置きます。
+S項目を`string_algorithm/`へまとめています。[all.hpp](../../string_algorithm/all.hpp)が入口です。旧版はリポジトリ直下の`depricated/string/`に保存し、新しいAPIはnamespace cpに置きます。
 
 | S項目 | API・usage | 意味・条件 | 図解 |
 |---|---|---|---|
@@ -35,7 +35,7 @@ node verify/visualizations/string_algorithm_variants_model_test.js
 node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/chromium
 ```
 
-`--compiler clang++`で切り替えられます。10ヘッダ、8使用例、8ジャッジ形式・512ケース。9,841三値文字列・180全バイト列で全配列・全区間の回文・ハッシュを定義から比較し、3,937 KMP組、48,000 Trie操作、6,000異なる文字列間の区間ハッシュ問い合わせを検証。Python任意精度4,126クエリ（うちTrie 2,880操作）、汎用整数列、0/FF・空・重複・base境界・入力拒否、20万文字の同一／交互列と深いTrie、比較回数の線形上限も含みます。通常・サニタイザのdebug/releaseを実行します。オンラインACは未確認です。
+`--compiler clang++`で切り替えられます。`string_algorithm/`以下の全37ヘッダ（単独include・標準ヘッダのinclude漏れ）、全32ページの使用例とその出力、24 APIの乱択テスト324,379検査、8ジャッジ形式・512ケース。9,841三値文字列・180全バイト列で全配列・全区間の回文・ハッシュを定義から比較し、3,937 KMP組、48,000 Trie操作、6,000異なる文字列間の区間ハッシュ問い合わせを検証。Python任意精度4,126クエリ（うちTrie 2,880操作）、汎用整数列、0/FF・空・重複・base境界・入力拒否、20万文字の同一／交互列と深いTrie、比較回数の線形上限も含みます。通常・サニタイザのdebug/releaseを実行します。オンラインACは未確認です。
 
 [図解](../../visualizations/string_algorithm/index.html)は、下の A・B・S の 24 件も含めて 32 モードです。基本の 8 モードは先頭一致区間、borderへの戻り、重複一致、二重ハッシュの各prefixと二分探索、Trieの重複数、suffix順位の倍増、LCPの持越し、回文の鏡像を操作できます。移してきた 24 件は C++ と同じ値・同じ例外の条件になるように作り、作業中に乱択入力 5 万件近くで C++ の出力と一致を確かめ、テストでは C++ の出力・ページの例と、部分文字列・回文の全列挙や LCS の DP などの素朴な計算と比べます。文字列は UTF-8 のバイト列として入力します（0x00・0xFF のような単独のバイトは入力できません。モデルのテストでは扱います）。基本の 8 モードのモデルは 3,096入力・51,386スナップショット・16拒否条件を独立に検証します。
 

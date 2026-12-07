@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <cstddef>
 #include <string_view>
 #include "detail/common.hpp"
 namespace cp {
