@@ -1,8 +1,12 @@
 (function () {
   'use strict';
+  const moved=window.MovedVisualizations;
+  if(moved.redirect('search_parsing_extensions'))return;
   const model=window.SearchParsingModel,$=id=>document.getElementById(id);
+  // 新しい UI のページへ移したモードは選択肢から外す（構文解析の 3 件は parsing のページへ）
+  const first=model.modes.find(mode=>moved.kept('search_parsing_extensions',mode.id)).id;
   let state=null,index=0,timer=null;
-  for(const mode of model.modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
+  for(const mode of model.modes){if(!moved.kept('search_parsing_extensions',mode.id))continue;const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}
   function render(){
     if(!state)return;
@@ -66,6 +70,6 @@
     if(index===state.steps.length-1)index=0;render();$('play').textContent='停止';
     timer=setInterval(()=>{index=Math.min(index+1,state.steps.length-1);render();if(index===state.steps.length-1)stop();},650);
   });
-  function fromHash(){const id=location.hash.slice(1);$('mode').value=model.modes.some(x=>x.id===id)?id:model.modes[0].id;select();}
+  function fromHash(){if(moved.redirect('search_parsing_extensions'))return;const id=location.hash.slice(1);$('mode').value=model.modes.some(x=>x.id===id)&&moved.kept('search_parsing_extensions',id)?id:first;select();}
   window.addEventListener('hashchange',fromHash);window.addEventListener('resize',()=>{if(state)drawState(state.steps[index]);});fromHash();
 })();

@@ -5,7 +5,7 @@ documentation_of: //parsing/automata.hpp
 
 # X-02 DFA/NFAの共通操作
 
-[一覧](README.md) / [ヘッダ](../../parsing/automata.hpp) / [実行例](../../examples/search_parsing_extensions/automata.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#automata) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../parsing/automata.hpp) / [実行例](../../examples/search_parsing_extensions/automata.cpp) / [操作できる図解](../../visualizations/parsing/index.html#automata) / [出典](references.md)
 
 ε閉包の集合をDFA状態にし、受理と遷移先の同値類で分割を細かくして最小化する。
 

@@ -314,6 +314,14 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 基本の 8 件（Z・Prefix Function・KMP・ローリングハッシュ・Trie・接尾辞配列・LCP 配列・Manacher）は `string_algorithm/model.js`、移してきた 24 件のうちオートマトン・回文木などの 9 件は `string_algorithm/automaton_model.js`、接尾辞配列を土台にする 9 件は `string_algorithm/index_model.js`、照合・ハッシュ・border の 6 件は `string_algorithm/matching_model.js` で計算します。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。文字は UTF-8 のバイト（0〜255、C++ の unsigned char）として扱います。区間や位置の範囲外の out_of_range、不正な base・sample_rate・法・周期の invalid_argument、空の両端回文木からの取り出しの out_of_range も C++ のとおりです。文字列は 6〜32 バイト程度まで（図解ごとに違います）にしています。C++ にこの上限はありません。
 
+## 構文解析（3 件）
+
+[構文解析の図解](parsing/index.html) / [API・usage・計算量](../docs/parsing/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 21 番目のページです。
+
+- 構文解析・オートマトン：[式の構文解析と評価](parsing/index.html#expression_parser)、[DFA・NFA の操作](parsing/index.html#automata)、[正規表現から NFA](parsing/index.html#regex_nfa)
+
+3 件とも `parsing/model.js` で計算します（search_parsing_extensions から移しました）。C++ と同じ節点の番号・状態の番号・同じ例外の条件（ParseError の種類とバイト位置を含む）になるように作り、C++ の出力と比べています。式は 40 バイト、正規表現は 24 バイト、DFA は 12 状態までにしています。C++ にこの上限はありません。
+
 ## 3.22 計算幾何
 
 - [Point / Vector・CCW](computational_geometry/index.html#vectors)
@@ -422,6 +430,8 @@ node verify/visualizations/linear_algebra_browser_test.mjs --browser /path/to/ch
 node verify/visualizations/string_algorithm_model_test.js
 node verify/visualizations/string_algorithm_variants_model_test.js
 node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/chromium
+node verify/visualizations/parsing_model_test.js
+node verify/visualizations/parsing_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/computational_geometry_model_test.js
 node verify/visualizations/computational_geometry_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/combinatorial_optimization_model_test.js
@@ -532,4 +542,4 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 [O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。
 
-[E全8項目・X全3項目の11モード図解](search_parsing_extensions/README.md)：履歴と差分、深さ別queue、run別乱数、Alias、ASTとε閉包・決定化・最小化。
+[E全8項目・X全3項目の11モード図解](search_parsing_extensions/README.md)：履歴と差分、深さ別queue、run別乱数、Alias。X の 3 件（式の構文解析・DFA/NFA・正規表現から NFA）は[構文解析の図解](parsing/index.html)へ移しました。
