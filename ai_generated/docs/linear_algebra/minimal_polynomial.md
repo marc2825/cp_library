@@ -7,7 +7,7 @@ documentation_of: //linear_algebra/minimal_polynomial.hpp
 
 行列全体を消去する最小次数のmonic多項式を決定的に求めます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#minimal_polynomial) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#minimal_polynomial) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

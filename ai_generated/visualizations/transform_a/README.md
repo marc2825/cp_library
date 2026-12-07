@@ -6,6 +6,10 @@
 
 > 集合関数の 1 件（[ranked → ranked_zeta_transform](../set_function/index.html#ranked_zeta_transform)）は、新しい UI の[集合関数の図解](../set_function/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 線形代数の 4 件（[inverse](../linear_algebra/index.html#inverse)・[gf2 → gf2_gauss](../linear_algebra/index.html#gf2_gauss)・[intersection → space_intersection](../linear_algebra/index.html#space_intersection)・[charpoly → characteristic_polynomial](../linear_algebra/index.html#characteristic_polynomial)）は、新しい UI の[線形代数の図解](../linear_algebra/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
+> これでこのページの図解はすべて分野ごとのページへ移りました。[このページ](index.html)は移した先の一覧を表示します。
+
 8モードでJSON入力を変え、最初・前・次・最後・再生を操作できます。SVGの係数表・行列で読み取りと更新先を強調し、各段の説明と履歴表を表示します。外部通信・追加パッケージは不要です。
 
 | モード | 追跡する内部状態 |

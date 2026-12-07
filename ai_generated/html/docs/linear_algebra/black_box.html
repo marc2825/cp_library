@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/black_box.hpp"><code>linear_algebra/black_box.hpp</code></a></p><h1 id="black-box-linear-algebra">Black-Box Linear Algebra</h1>
 <p>行列を保存せず、固定の線形作用apply(x)=A*xだけを受け取ってKrylov列・冪作用・候補解を求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/b_16_20/index.html#black_box">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_algebra/index.html#black_box">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>black_box_krylov_sequence&lt;Mod&gt;(n,apply,left,right,count)</code>、<code>black_box_power_apply&lt;Mod&gt;(n,apply,v,uint64 exponent,annihilator)</code>、<code>black_box_solve&lt;Mod&gt;(n,apply,b,annihilator)</code>。多項式は昇冪monic正次数。</p>
 <p>全入力ベクトルとcallbackの出力次元を検査。callbackは同じ線形写像を表し、入力を変更しないこと。powerはm(A)v=0を検証し、違えばdomain_error。solveはm[0]≠0から候補を作り、必ずA*x=bを確認。nulloptは解なしの証明ではありません。solveは素数法、Krylov/powerは合成数法も使えます。</p>

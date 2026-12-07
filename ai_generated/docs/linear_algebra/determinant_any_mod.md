@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/determinant_any_mod.hpp
 
 # 任意modの行列式（L-01）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/determinant_any_mod.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#det_mod)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/determinant_any_mod.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#determinant_any_mod)
 
 ## API・条件
 

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/semiring_matrix.hpp"><code>linear_algebra/semiring_matrix.hpp</code></a></p><h1 id="半環行列l-03">半環行列（L-03）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/semiring_matrix.hpp">実装</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#semiring">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/semiring_matrix.hpp">実装</a> / <a href="../../../visualizations/linear_algebra/index.html#semiring_matrix">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>semiring_matrix_product(a,b,policy)</code>、<code>semiring_matrix_power(a,exponent,policy)</code>。<code>MinPlusSemiring&lt;T&gt;</code>、<code>MaxPlusSemiring&lt;T&gt;</code>、<code>BooleanSemiring</code>。</p>
 <p>policyがvalue_type/zero/one/add/multiplyを与える。積は次元一致、冪は正方・uint64指数。Tropicalはoptional<T>のnulloptが無限遠、有限値の和は既存の超過検査を使用。Booleanはuint8_tで0/非0を判定する。</p>

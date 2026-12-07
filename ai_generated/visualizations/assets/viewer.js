@@ -93,7 +93,7 @@
     if (value === undefined || value === null) return "";
     if (type === "numbers" || type === "strings") return value.join(" ");
     if (type === "lines") return value.map(item => (Array.isArray(item) ? item.join(" ") : item)).join("\n");
-    if (type === "rows") return value.map(row => row.join(" ")).join("\n");
+    if (type === "rows" || type === "matrix") return value.map(row => row.join(" ")).join("\n");
     if (type === "json") return JSON.stringify(value);
     return String(value);
   }
@@ -120,6 +120,8 @@
     }
     if (field.type === "strings") return raw ? raw.split(/[\s,]+/) : [];
     if (field.type === "rows") return raw ? raw.split(/\n|;/).map(line => line.trim()).filter(Boolean).map(line => line.split(/[\s,]+/).map(token)) : [];
+    // 行列：rows と同じく 1 行が 1 つの行。値は文字列のまま渡す（long long や多倍長の値を Number に丸めない）
+    if (field.type === "matrix") return raw ? raw.split(/\n|;/).map(line => line.trim()).filter(Boolean).map(line => line.split(/[\s,]+/)) : [];
     try { return JSON.parse(raw); } catch { throw new Error(`${name}の書き方が読めません。例の形に合わせてください。`); }
   }
   const opLine = op => op.join(" ");
@@ -339,7 +341,7 @@
             field.options.map(([value, label]) => h("option", {value}, label))),
           field.hint && h("span", {class: "hint", id: `field-${field.key}-hint`}, field.hint));
       }
-      const multi = field.type === "rows" || field.type === "json" || field.type === "lines";
+      const multi = field.type === "rows" || field.type === "matrix" || field.type === "json" || field.type === "lines";
       const control = h(multi ? "textarea" : "input", {class: multi ? "textarea" : "input", id: `field-${field.key}`,
         type: multi ? null : "text", rows: multi ? 4 : null, spellcheck: "false", autocomplete: "off",
         inputmode: field.type === "number" ? "numeric" : null, "aria-describedby": field.hint ? `field-${field.key}-hint` : null,

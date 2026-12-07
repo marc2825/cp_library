@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_algebra/gf2_polynomial.hpp"><code>linear_algebra/gf2_polynomial.hpp</code></a></p><h1 id="gf2多項式l-08">GF(2)多項式（L-08）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/gf2_polynomial.hpp">実装</a> / <a href="../../../visualizations/linear_algebra_extensions/index.html#gf2">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../linear_algebra_extensions/README.html">L全11項目</a> / <a href="../../../linear_algebra/gf2_polynomial.hpp">実装</a> / <a href="../../../visualizations/linear_algebra/index.html#gf2_polynomial">操作できる図解</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>GF2Polynomial(uint64_t)</code> / <code>GF2Polynomial(BigInt)</code>、bits/degree/coefficient/coefficients/from_coefficients、+・−・*・/・%・divmod。<code>gf2_polynomial_gcd</code>、extended_gcd、inverse、power、is_irreducible。</p>
 <p>非負整数のbit iをx^iの係数にする。次数上限64には固定しない。零の次数は−1。割る多項式0はdomain_error。剰余逆元／冪の法は正次数、非unitの逆元はnullopt。Conway nimberとは基底が異なる。</p>

@@ -7,7 +7,7 @@ documentation_of: //linear_algebra/low_rank_update.hpp
 
 既知の逆行列A^-1から、A+U V^Tの逆と行列式の比を小さい核行列で求めます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#low_rank_update) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#low_rank_update) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 

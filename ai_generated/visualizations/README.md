@@ -13,7 +13,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [S全11項目の図解](string_extensions/index.html)を追加しました。byte列・BWT・seaweed・borderリンク・回文の変化を操作できます。[API・検証](../docs/string_extensions/README.md)。
 
-[L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。[12モードの図解](linear_algebra_extensions/index.html)。`make verify-linear-algebra-extensions`。
+[L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。図解は 12 件とも[線形代数の図解](linear_algebra/index.html#determinant_any_mod)へ移しました（[旧ページ](linear_algebra_extensions/index.html)は移した先の一覧です）。`make verify-linear-algebra-extensions`。
 
 [Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ、線形漸化式・母関数の 4 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#holonomic)へ、集合関数の 3 件は[集合関数の図解](set_function/index.html#sps_power_projection)へ移しました。旧ページは移した先の一覧を表示します）。`make verify-polynomial-extensions`。
 
@@ -40,7 +40,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。
 
-[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ移しました。
+[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ、疎行列・ブラックボックス・Wiedemann・最小多項式・低ランク更新の 5 件は[線形代数の図解](linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です。
 
 [移した先の一覧](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ、Static Top Tree・Link-Cut Tree・Euler Tour Tree・動的全方位木 DP・木の同型判定・距離分布・Contour Query・動的直径は[木の図解](tree/index.html)へ、マージ過程の木は [Union-Find の図解](union_find/index.html#merge_tree)へ移しました。
 
@@ -288,16 +288,18 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 列挙と 5 つの変換の 7 件は `set_function/model.js`、移してきた 9 件は `set_function/variants_model.js` で計算します（mod の演算は[基本数論の図解](number_theory_basic/index.html)の `modular_model.js` を共有します）。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。長さが 2 冪でないときの invalid_argument、long long の途中の超過で投げる overflow_error、素数でない法を素数の法が要る API に渡したときのコンパイルエラー（static_assert）、SPS の inv・exp・log の f[∅] の条件（domain_error）、OnlineSubsetConvolution の 24 ビットを超える長さや満杯での push（length_error）も C++ のとおりです。表は 16 項（4 ビット）まで、列挙は自由なビット 8 個までにしています。C++ にこの上限はありません。
 
-## 3.20 線形代数
+## 3.20 線形代数（26 件）
 
-- [Matrix](linear_algebra/index.html#matrix)
-- [行列積](linear_algebra/index.html#product)
-- [行列累乗](linear_algebra/index.html#power)
-- [Gauss–Jordan](linear_algebra/index.html#gauss)
-- [XOR基底](linear_algebra/index.html#xor)
-- [仕様・使用例・計算量・問題例](../docs/linear_algebra/README.md)
+[線形代数の図解](linear_algebra/index.html) / [API・usage・計算量・問題例](../docs/linear_algebra/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 19 番目のページです。
 
-5モードで次元・係数・指数・seedを変更できます。行優先と転置、内積の部分和、累乗の不変条件、pivot・行交換・正規化・消去、特解と零空間、XORの従属判定とmin/maxを表示します。各次元5、XOR入力12個まで。実数のepsilon、素数法・合成数法・法1の使える場面、0行／0列、uint64の最大指数と最上位ビットを操作できます。
+- 行列と演算：[行列（転置・単位行列）](linear_algebra/index.html#matrix)、[行列積](linear_algebra/index.html#product)、[行列累乗](linear_algebra/index.html#power)、[半環の行列](linear_algebra/index.html#semiring_matrix)、[疎行列（CSR）](linear_algebra/index.html#sparse_matrix)
+- 連立一次方程式・逆行列・部分空間：[連立一次方程式](linear_algebra/index.html#gauss)、[逆行列](linear_algebra/index.html#inverse)、[GF(2) の連立方程式](linear_algebra/index.html#gf2_gauss)、[XOR 基底](linear_algebra/index.html#xor)、[部分空間の交差](linear_algebra/index.html#space_intersection)、[低ランク更新](linear_algebra/index.html#low_rank_update)
+- 行列式・Pfaffian・パーマネント：[任意の法の行列式](linear_algebra/index.html#determinant_any_mod)、[整数の行列式（Bareiss）](linear_algebra/index.html#determinant_integer)、[Pfaffian](linear_algebra/index.html#pfaffian)、[パーマネント（Ryser）](linear_algebra/index.html#permanent)、[ハフニアン](linear_algebra/index.html#hafnian)
+- 特性多項式・最小多項式・標準形：[特性多項式（Hessenberg）](linear_algebra/index.html#characteristic_polynomial)、[特性多項式の Krylov 法](linear_algebra/index.html#characteristic_polynomial_fast)、[最小多項式](linear_algebra/index.html#minimal_polynomial)、[Frobenius 標準形](linear_algebra/index.html#frobenius_normal_form)、[Smith 標準形・整数／合同式の連立方程式](linear_algebra/index.html#smith_normal_form)、[Hermite 標準形](linear_algebra/index.html#hermite_normal_form)
+- ブラックボックス線形代数：[ブラックボックス線形代数](linear_algebra/index.html#black_box)、[Wiedemann 法](linear_algebra/index.html#wiedemann)
+- 有限体の多項式：[GF(2) の多項式](linear_algebra/index.html#gf2_polynomial)、[有限体の拡大](linear_algebra/index.html#finite_extension_field)
+
+基本の 5 件（行列・行列積・行列累乗・連立一次方程式・XOR 基底）は `linear_algebra/model.js`、移してきた 21 件のうち体（素数 mod・double）の上の 12 件は `linear_algebra/field_model.js`、整数・半環・組合せの 9 件は `linear_algebra/integer_model.js` で計算します（mod の演算は[基本数論の図解](number_theory_basic/index.html)の `modular_model.js` を共有します）。どれも C++ と同じ値・同じ例外の条件になるように作り、C++ の出力と比べています。乱数を使う wiedemann_solve・characteristic_polynomial_fast は C++ と同じ std::mt19937_64 と libstdc++ の uniform_int_distribution で同じ乱数を引きます。形の違反の invalid_argument、long long の途中の超過で投げる overflow_error、素数でない法を素数の法が要る API に渡したときのコンパイルエラー（static_assert）、0 の逆元の domain_error、範囲外の格納項の out_of_range も C++ のとおりです。行列は 4×4〜8×8 まで（API ごとに違います）、GF(2) の多項式は 2^128 未満にしています。C++ にこの上限はありません。行列木定理（linear_algebra/matrix_tree.hpp は graph_combinatorics/matrix_tree.hpp の転送）は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)にあります。
 
 ## 3.21 文字列アルゴリズム
 
@@ -416,6 +418,7 @@ node verify/visualizations/set_function_model_test.js
 node verify/visualizations/set_function_variants_model_test.js
 node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/linear_algebra_model_test.js
+node verify/visualizations/linear_algebra_variants_model_test.js
 node verify/visualizations/linear_algebra_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/string_algorithm_model_test.js
 node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/chromium
@@ -493,7 +496,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 ## 3.16〜3.20 A項目
 
-[操作できる図解](transform_a/index.html) / [範囲と教材モデルの違い](transform_a/README.md) / [実装と検証](../docs/transform_a/README.md)。逆行列、GF(2)消去、空間の交差、特性多項式を追います。Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](set_function/index.html#ranked_zeta_transform)へ移しました。
+[操作できる図解](transform_a/index.html) / [範囲と教材モデルの違い](transform_a/README.md) / [実装と検証](../docs/transform_a/README.md)。Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](set_function/index.html#ranked_zeta_transform)へ、逆行列・GF(2) 消去・空間の交差・特性多項式は[線形代数の図解](linear_algebra/index.html#inverse)へ移しました。8 件とも移したので、旧ページは移した先の一覧です。
 
 ## 3.21〜3.25 A項目
 

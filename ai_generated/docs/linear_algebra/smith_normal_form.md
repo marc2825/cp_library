@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/smith_normal_form.hpp
 
 # Smith標準形・整数／合同線形系（L-06）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/smith_normal_form.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#smith)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/smith_normal_form.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#smith_normal_form)
 
 ## API・条件
 

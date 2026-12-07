@@ -1,6 +1,24 @@
 (function () {
   'use strict';
+  const moved=window.MovedVisualizations;
+  if(moved.redirect('linear_algebra_extensions'))return;
   const model=window.LinearAlgebraExtensionsModel,$=id=>document.getElementById(id);
+  // すべての図解を分野ごとの新しいページへ移した。移した先の一覧だけを出す
+  if(!model.modes.some(mode=>moved.kept('linear_algebra_extensions',mode.id))){
+    const list=document.createElement('ul');list.id='moved-list';
+    for(const mode of model.modes){
+      const target=moved.target('linear_algebra_extensions',mode.id);if(!target)continue;
+      const item=document.createElement('li'),link=document.createElement('a');
+      link.href=`../${target}/index.html#${encodeURIComponent(moved.renamed('linear_algebra_extensions',mode.id))}`;link.textContent=mode.title;
+      item.append(link,` → ${moved.NAMES[target]||target}`);list.append(item);
+    }
+    const notice=document.createElement('section');notice.className='controls';notice.id='moved-notice';
+    const heading=document.createElement('h2');heading.textContent='図解を移した先';
+    notice.append(heading,list);
+    document.querySelector('.intro').textContent=`このページの図解 ${model.modes.length} 件は、分野ごとの新しい図解ページへ移しました。下の一覧から開けます。`;
+    document.querySelector('.layout').replaceWith(notice);
+    return;
+  }
   let state=null,index=0,timer=null;
   for(const mode of model.modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}

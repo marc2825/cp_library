@@ -4,7 +4,7 @@ documentation_of: //linear_algebra/characteristic_polynomial_fast.hpp
 
 # 高速経路付き特性多項式（L-22）
 
-[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/characteristic_polynomial_fast.hpp) / [操作できる図解](../../visualizations/linear_algebra_extensions/index.html#charpoly)
+[カテゴリ](README.md) / [L全11項目](../linear_algebra_extensions/README.md) / [実装](../../linear_algebra/characteristic_polynomial_fast.hpp) / [操作できる図解](../../visualizations/linear_algebra/index.html#characteristic_polynomial_fast)
 
 ## API・条件
 

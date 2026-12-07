@@ -7,7 +7,7 @@ documentation_of: //linear_algebra/black_box.hpp
 
 行列を保存せず、固定の線形作用apply(x)=A*xだけを受け取ってKrylov列・冪作用・候補解を求めます。
 
-[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/b_16_20/index.html#black_box) / [一次資料と設計判断](../b_16_20/references.md)
+[カテゴリ索引](README.md) / [今回の一覧](../b_16_20/README.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#black_box) / [一次資料と設計判断](../b_16_20/references.md)
 
 ## API・使用条件
 
