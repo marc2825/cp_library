@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/generalized_suffix_automaton.hpp"><code>string_algorithm/generalized_suffix_automaton.hpp</code></a></p><h1 id="generalized-suffix-automatons-22">Generalized Suffix Automaton（S-22）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/generalized_suffix_automaton.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#generalized_sam">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/generalized_suffix_automaton.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#generalized_suffix_automaton">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>GeneralizedSuffixAutomaton(documents={})</code>、add_document、contains/count_occurrences/occurrences/containing_documents、distinct_substrings/kth_substring、document_count/state_count。</p>
 <p>文書を追加可能。重複文書は別ID。出現は(document,position)昇順。空patternは各文書の全境界、文書0件なら0。内部の区切り256はbyte queryから見えず、文書をまたぐ部分文字列は数えない。union言語の最小DFAを保証するAPIではない。</p>

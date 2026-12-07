@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/runs_enumeration.hpp
 
 最小周期pを持ち、長さが2p以上で左右へ延長できない連続区間をすべて列挙します。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#runs_enumeration) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#runs_enumeration) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

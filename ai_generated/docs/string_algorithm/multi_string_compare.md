@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/multi_string_compare.hpp
 
 文字列ごとに異なる番兵を使う連結SAとLCP RMQから、任意のsubstring同士を衝突なしで比較します。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#multi_string_compare) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#multi_string_compare) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

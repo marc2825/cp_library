@@ -1,22 +1,22 @@
 # 文字列・圧縮索引 S全11項目
 
-[一次資料](references.md) / [11モードの図解](../../visualizations/string_extensions/index.html)
+[一次資料](references.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)（11 件とも新しい UI の文字列アルゴリズムの図解へ移しました。名前はヘッダの名前にそろえています）
 
 S-01〜S-07・S-20〜S-23の全11項目を11公開ヘッダ・11使用例・11図解で整備しています。全byte・空文字列・半開区間を共通規約にし、既存のSA/LCP、SuffixAutomaton、Z Algorithm、SuccinctBitVectorを共有します。
 
 | ID | API・条件・説明 | ヘッダ | 図解 |
 |---|---|---|---|
-| S-01 | [部分列オートマトン・異なる部分列数](../string_algorithm/subsequence_automaton.md) | [subsequence_automaton.hpp](../../string_algorithm/subsequence_automaton.hpp) | [図解](../../visualizations/string_extensions/index.html#subsequence) |
-| S-02 | [Lempel–Ziv（LZ77）分解](../string_algorithm/lempel_ziv.md) | [lempel_ziv.hpp](../../string_algorithm/lempel_ziv.hpp) | [図解](../../visualizations/string_extensions/index.html#lz77) |
-| S-03 | [BWT・逆BWT](../string_algorithm/burrows_wheeler.md) | [burrows_wheeler.hpp](../../string_algorithm/burrows_wheeler.hpp) | [図解](../../visualizations/string_extensions/index.html#bwt) |
-| S-04 | [FM-index](../string_algorithm/fm_index.md) | [fm_index.hpp](../../string_algorithm/fm_index.hpp) | [図解](../../visualizations/string_extensions/index.html#fm_index) |
-| S-05 | [Prefix-Substring / Semi-local LCS](../string_algorithm/semi_local_lcs.md) | [semi_local_lcs.hpp](../../string_algorithm/semi_local_lcs.hpp) | [図解](../../visualizations/string_extensions/index.html#semi_local) |
-| S-06 | [Border Tree・全周期列挙](../string_algorithm/border_tree.md) | [border_tree.hpp](../../string_algorithm/border_tree.hpp) | [図解](../../visualizations/string_extensions/index.html#borders) |
-| S-07 | [SAMのk番目・全出現位置](../string_algorithm/suffix_automaton_utilities.md) | [suffix_automaton_utilities.hpp](../../string_algorithm/suffix_automaton_utilities.hpp) | [図解](../../visualizations/string_extensions/index.html#sam_utilities) |
-| S-20 | [両端回文木](../string_algorithm/double_ended_eertree.md) | [double_ended_eertree.hpp](../../string_algorithm/double_ended_eertree.hpp) | [図解](../../visualizations/string_extensions/index.html#deque_eertree) |
-| S-21 | [Online Z](../string_algorithm/online_z.md) | [online_z.hpp](../../string_algorithm/online_z.hpp) | [図解](../../visualizations/string_extensions/index.html#online_z) |
-| S-22 | [Generalized Suffix Automaton](../string_algorithm/generalized_suffix_automaton.md) | [generalized_suffix_automaton.hpp](../../string_algorithm/generalized_suffix_automaton.hpp) | [図解](../../visualizations/string_extensions/index.html#generalized_sam) |
-| S-23 | [区間の周期・反復回数](../string_algorithm/substring_period.md) | [substring_period.hpp](../../string_algorithm/substring_period.hpp) | [図解](../../visualizations/string_extensions/index.html#period_queries) |
+| S-01 | [部分列オートマトン・異なる部分列数](../string_algorithm/subsequence_automaton.md) | [subsequence_automaton.hpp](../../string_algorithm/subsequence_automaton.hpp) | [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton) |
+| S-02 | [Lempel–Ziv（LZ77）分解](../string_algorithm/lempel_ziv.md) | [lempel_ziv.hpp](../../string_algorithm/lempel_ziv.hpp) | [図解](../../visualizations/string_algorithm/index.html#lempel_ziv) |
+| S-03 | [BWT・逆BWT](../string_algorithm/burrows_wheeler.md) | [burrows_wheeler.hpp](../../string_algorithm/burrows_wheeler.hpp) | [図解](../../visualizations/string_algorithm/index.html#burrows_wheeler) |
+| S-04 | [FM-index](../string_algorithm/fm_index.md) | [fm_index.hpp](../../string_algorithm/fm_index.hpp) | [図解](../../visualizations/string_algorithm/index.html#fm_index) |
+| S-05 | [Prefix-Substring / Semi-local LCS](../string_algorithm/semi_local_lcs.md) | [semi_local_lcs.hpp](../../string_algorithm/semi_local_lcs.hpp) | [図解](../../visualizations/string_algorithm/index.html#semi_local_lcs) |
+| S-06 | [Border Tree・全周期列挙](../string_algorithm/border_tree.md) | [border_tree.hpp](../../string_algorithm/border_tree.hpp) | [図解](../../visualizations/string_algorithm/index.html#border_tree) |
+| S-07 | [SAMのk番目・全出現位置](../string_algorithm/suffix_automaton_utilities.md) | [suffix_automaton_utilities.hpp](../../string_algorithm/suffix_automaton_utilities.hpp) | [図解](../../visualizations/string_algorithm/index.html#suffix_automaton_utilities) |
+| S-20 | [両端回文木](../string_algorithm/double_ended_eertree.md) | [double_ended_eertree.hpp](../../string_algorithm/double_ended_eertree.hpp) | [図解](../../visualizations/string_algorithm/index.html#double_ended_eertree) |
+| S-21 | [Online Z](../string_algorithm/online_z.md) | [online_z.hpp](../../string_algorithm/online_z.hpp) | [図解](../../visualizations/string_algorithm/index.html#online_z) |
+| S-22 | [Generalized Suffix Automaton](../string_algorithm/generalized_suffix_automaton.md) | [generalized_suffix_automaton.hpp](../../string_algorithm/generalized_suffix_automaton.hpp) | [図解](../../visualizations/string_algorithm/index.html#generalized_suffix_automaton) |
+| S-23 | [区間の周期・反復回数](../string_algorithm/substring_period.md) | [substring_period.hpp](../../string_algorithm/substring_period.hpp) | [図解](../../visualizations/string_algorithm/index.html#substring_period) |
 
 半局所LCSと既存Static Range LISはseaweedの範囲計数を共通化しました。既存LISの分割統治・unit-Monge積は保持しています。BWTは終端を仮想記号にしてbyte 0も扱い、FM-indexはpacked rankと座標で間引いたSA標本を保存します。
 

@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/suffix_automaton_utilities.hpp"><code>string_algorithm/suffix_automaton_utilities.hpp</code></a></p><h1 id="samのk番目全出現位置s-07">SAMのk番目・全出現位置（S-07）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/suffix_automaton_utilities.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#sam_utilities">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/suffix_automaton_utilities.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#suffix_automaton_utilities">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SuffixAutomatonUtilities(text={})</code>、kth_substring(k)、occurrences(pattern)、distinct_substrings()、automaton()。</p>
 <p>既存SuffixAutomatonに添える静的索引。kは0始まり、空部分文字列を除きunsigned-byte辞書順。範囲外はnullopt。出現位置は昇順、空patternは全境界。既存のオンラインSAMは変更しない。</p>

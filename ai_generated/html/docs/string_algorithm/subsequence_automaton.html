@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/subsequence_automaton.hpp"><code>string_algorithm/subsequence_automaton.hpp</code></a></p><h1 id="部分列オートマトン異なる部分列数s-01">部分列オートマトン・異なる部分列数（S-01）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/subsequence_automaton.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#subsequence">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/subsequence_automaton.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#subsequence_automaton">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>SubsequenceAutomaton(text)</code>、<code>next(state,byte)</code>、<code>match(pattern,start=0)</code>、<code>contains</code>。<code>distinct_subsequences(text,modulus,include_empty=true)</code>。</p>
 <p>状態は消費したprefix長。nextは遷移後の長さ、失敗は−1。matchは最左の添字列をoptionalで返す。空patternは成功。個数は空部分列を既定で含み、正のuint64法（1も可）を指定する。</p>

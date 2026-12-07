@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/suffix_automaton_utilities.hpp
 
 # SAMのk番目・全出現位置（S-07）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/suffix_automaton_utilities.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#sam_utilities)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/suffix_automaton_utilities.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#suffix_automaton_utilities)
 
 ## API・使用条件
 

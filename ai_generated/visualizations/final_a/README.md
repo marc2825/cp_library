@@ -2,6 +2,8 @@
 
 [図解を開く](index.html) / [全図解](../index.html) / [API・検証一覧](../../docs/final_a/README.md) / [一次資料](../../docs/final_a/references.md)
 
+> 文字列アルゴリズムの 4 件（[suffix_automaton](../string_algorithm/index.html#suffix_automaton)・[lyndon → lyndon_factorization](../string_algorithm/index.html#lyndon_factorization)・[common_substring → longest_common_substring](../string_algorithm/index.html#longest_common_substring)・[hash_2d → rolling_hash_2d](../string_algorithm/index.html#rolling_hash_2d)）は、新しい UI の[文字列アルゴリズムの図解](../string_algorithm/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 10モードでJSON入力を変え、最初・前・次・最後・再生を操作できます。SVGの状態遷移・suffix link・係数表・期限・スコアを表示し、各手順の理由と内部状態を確認できます。外部通信・追加パッケージは不要です。
 
 | モード | 追跡する状態 |

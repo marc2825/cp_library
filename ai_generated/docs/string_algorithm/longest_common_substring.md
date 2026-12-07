@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/longest_common_substring.hpp
 
 二つの文字列に連続して現れる共通部分文字列の最長長と、両方での位置を返します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#common_substring) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#longest_common_substring) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

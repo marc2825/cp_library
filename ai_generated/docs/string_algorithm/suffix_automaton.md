@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/suffix_automaton.hpp
 
 任意のバイト列に1文字ずつ追加でき、部分文字列の所属・出現回数・初出位置・異なる部分文字列数を求めます。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#suffix_automaton) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#suffix_automaton) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

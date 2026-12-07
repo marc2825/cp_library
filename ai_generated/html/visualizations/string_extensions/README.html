@@ -20,6 +20,12 @@
 <main id="content" class="markdown-body">
 <h1 id="文字列圧縮索引-sの図解11モード">文字列・圧縮索引 Sの図解（11モード）</h1>
 <p><a href="../../../visualizations/string_extensions/index.html">開く</a> / <a href="../../docs/string_extensions/README.html">API・検証</a> / <a href="../README.html">全図解</a></p>
+<blockquote>
+<p>文字列アルゴリズムの 11 件（<a href="../../../visualizations/string_algorithm/index.html#subsequence_automaton">subsequence → subsequence_automaton</a>・<a href="../../../visualizations/string_algorithm/index.html#lempel_ziv">lz77 → lempel_ziv</a>・<a href="../../../visualizations/string_algorithm/index.html#burrows_wheeler">bwt → burrows_wheeler</a>・<a href="../../../visualizations/string_algorithm/index.html#fm_index">fm_index</a>・<a href="../../../visualizations/string_algorithm/index.html#semi_local_lcs">semi_local → semi_local_lcs</a>・<a href="../../../visualizations/string_algorithm/index.html#border_tree">borders → border_tree</a>・<a href="../../../visualizations/string_algorithm/index.html#suffix_automaton_utilities">sam_utilities → suffix_automaton_utilities</a>・<a href="../../../visualizations/string_algorithm/index.html#double_ended_eertree">deque_eertree → double_ended_eertree</a>・<a href="../../../visualizations/string_algorithm/index.html#online_z">online_z</a>・<a href="../../../visualizations/string_algorithm/index.html#generalized_suffix_automaton">generalized_sam → generalized_suffix_automaton</a>・<a href="../../../visualizations/string_algorithm/index.html#substring_period">period_queries → substring_period</a>）は、新しい UI の<a href="../../../visualizations/string_algorithm/index.html">文字列アルゴリズムの図解</a>へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
+</blockquote>
+<blockquote>
+<p>これでこのページの図解はすべて分野ごとのページへ移りました。<a href="../../../visualizations/string_extensions/index.html">このページ</a>は移した先の一覧を表示します。</p>
+</blockquote>
 <p>JSONを編集し、文字の遷移・候補区間・回文・周期を前後移動・再生で確認できます。文字列はUTF-8 byte列、数値配列は0〜255を直接指定します。文字数ではなくbyte位置を扱い、図にはhexも表示します。外部通信・CDNは不要です。</p>
 <p>一般の文字列は48byte以下、BWT/FMは24byte以下、LCSは各16byte以下、SAMは各24byte・文書合計48byte以下です。両端操作は80回以下で、追加値は1byte（整数も可）。非ASCIIの部分文字列の結果はhexで表示します。</p>
 <p>BWTの整列、FMの区間縮小、seaweedの交換、SAMの状態生成を追います。図解のrankは直接計数、回文は全区間の直接列挙、Zは直接比較、SAMのk番目は部分文字列集合を使う小規模な説明モデルです。C++のpacked rank、surface更新、ancestor探索、経路数の飛越しとは実行手順が異なります。LCSのサンプルでは複数のqueryに同じ境界値を使うため、A/B双方に入る境界を指定します。</p>

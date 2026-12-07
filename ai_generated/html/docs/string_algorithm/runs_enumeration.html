@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/runs_enumeration.hpp"><code>string_algorithm/runs_enumeration.hpp</code></a></p><h1 id="runs-enumeration">Runs Enumeration</h1>
 <p>最小周期pを持ち、長さが2p以上で左右へ延長できない連続区間をすべて列挙します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#runs_enumeration">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/string_algorithm/index.html#runs_enumeration">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>runs_enumeration(string_view)</code>→<code>vector&lt;StringRun&gt;{period,left,right}</code>。unsigned byte、0始まり半開区間、長さ&lt;INT_MAX。</p>
 <p>正順・逆順の文字順それぞれで次にsuffix順位が小さい位置を求め、Lyndon根をLCE/LCSで延ばします。空・1byteは空。出力は(period,left,right)の辞書順で重複を除去。UTF-8の文字単位には変換しません。</p>

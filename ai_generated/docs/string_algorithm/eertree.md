@@ -5,7 +5,7 @@ documentation_of: //string_algorithm/eertree.hpp
 
 # Eertree（回文木）
 
-[カテゴリ索引](README.md) / [図解](../../visualizations/advanced/index.html#eertree) / [実装](../../string_algorithm/eertree.hpp) / [一次資料・設計判断](../advanced/references.md)
+[カテゴリ索引](README.md) / [図解](../../visualizations/string_algorithm/index.html#eertree) / [実装](../../string_algorithm/eertree.hpp) / [一次資料・設計判断](../advanced/references.md)
 
 ## usage
 

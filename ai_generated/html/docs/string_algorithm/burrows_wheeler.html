@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/burrows_wheeler.hpp"><code>string_algorithm/burrows_wheeler.hpp</code></a></p><h1 id="bwt逆bwts-03">BWT・逆BWT（S-03）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/burrows_wheeler.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#bwt">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/burrows_wheeler.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#burrows_wheeler">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>burrows_wheeler_transform(text) → BurrowsWheelerTransform{last,primary}</code>。<code>inverse_burrows_wheeler(bwt) → string</code>。</p>
 <p>byteを1〜256に写し、仮想終端0を追加する。lastはuint16_tのn+1要素、primaryは元文字列の行。空文字列もlast={0},primary=0。0/FFを含む全byteに対応する。逆変換は終端数・primary・LFの単一巡回を検査する。</p>

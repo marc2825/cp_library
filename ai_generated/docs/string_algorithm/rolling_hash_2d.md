@@ -7,7 +7,7 @@ documentation_of: //string_algorithm/rolling_hash_2d.hpp
 
 長方形のbyteグリッドを前計算し、部分長方形のハッシュを定数時間で取得します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#hash_2d) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#rolling_hash_2d) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

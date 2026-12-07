@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/palindrome_partition.hpp"><code>string_algorithm/palindrome_partition.hpp</code></a></p><h1 id="回文分割dp">回文分割DP</h1>
 <p>全prefixの最小回文分割数と、全文について実際の回文区間を復元します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#palindrome_partition">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/string_algorithm/index.html#palindrome_partition">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>palindrome_partition(text)</code>→<code>{prefix_minimum,intervals}</code>。prefix_minimumはN+1項、先頭0。intervalsは半開区間。</p>
 <p>suffix linkで同じ差分を持つ回文をまとめます。最小値の起点も保持して分割を復元。空はprefix_minimum={0}と空の分割。N≤INT_MAX-2。最適分割の辞書順最小は保証しません。</p>

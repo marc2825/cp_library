@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../string_algorithm/border_tree.hpp"><code>string_algorithm/border_tree.hpp</code></a></p><h1 id="border-tree全周期列挙s-06">Border Tree・全周期列挙（S-06）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/border_tree.hpp">実装</a> / <a href="../../../visualizations/string_extensions/index.html#borders">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../string_extensions/README.html">S全11項目</a> / <a href="../../../string_algorithm/border_tree.hpp">実装</a> / <a href="../../../visualizations/string_algorithm/index.html#border_tree">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>BorderTree(text={})</code>、append(byte/string_view)、parent(length)、is_border(border,prefix)、borders(prefix,include_self=false,include_empty=false)、periods(prefix)、prefix_occurrences()。<code>string_periods(text)</code>。</p>
 <p>頂点kは長さkのprefix。親は最長の真のborder。bordersとperiodsは昇順。periodは長さを割り切る必要がない。空prefixのperiodsは空。空prefixの出現数はn+1。追記後にも全APIを利用できる。</p>

@@ -4,7 +4,7 @@ documentation_of: //string_algorithm/semi_local_lcs.hpp
 
 # Prefix-Substring / Semi-local LCS（S-05）
 
-[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/semi_local_lcs.hpp) / [操作できる図解](../../visualizations/string_extensions/index.html#semi_local)
+[カテゴリ](README.md) / [S全11項目](../string_extensions/README.md) / [実装](../../string_algorithm/semi_local_lcs.hpp) / [操作できる図解](../../visualizations/string_algorithm/index.html#semi_local_lcs)
 
 ## API・使用条件
 
