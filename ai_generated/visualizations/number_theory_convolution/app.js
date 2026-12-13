@@ -71,7 +71,7 @@
     return input => {
       const {config, frames} = M.run({...input, mode, focus: 12});
       const end = frames[frames.length - 1], out = end.output.slice(1), conv = CONV.includes(mode);
-      const steps = frames.map((f, i) => ({title: f.title, detail: f.description, op: i ? 0 : -1,
+      const steps = frames.map((f, i) => ({title: f.title, detail: f.description, line: f.line, calls: f.calls, op: i ? 0 : -1,
         state: {phase: f.phase, ...(f.p ? {p: f.p} : {}), ...(f.k ? {k: f.k} : {})}, panels: corePanels(mode, f, config.n)}));
       const result = {values: out.length ? out.join(" ") : "（空）"};
       if (!conv) result.zero = String(end.output[0]);
@@ -79,7 +79,7 @@
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: CORE_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: CORE_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   function variant(model, id, menuGroup, def) {
     return {legend: NT_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name || id), source: code(def.name || id),
@@ -112,7 +112,8 @@
       ],
       points: [CORE_POINTS_TRANSFORM, "k を小さい順に回すので、f[k] はすでに p の小さい冪の分を含んでいて、f[k·p^e] へ順に伝わります。",
         "添字 0 は変換に使わず、値もそのまま残ります。上限 N が int に収まらない長さは length_error。", CORE_POINTS_OVERFLOW],
-      omissions: ["要素は 12 個までにしています。"],
+      omissions: ["要素は 12 個までにしています。",
+        "擬似コードの ps は PrimeSieve で求めた n 以下の素数です。「素数 p の処理が完了」には対応する行がないので塗りません。"],
     }),
     core("divisor-mobius", G_TRANS, {
       name: "divisor_mobius_transform", title: "約数メビウス変換（約数ゼータ変換の逆）", keywords: "divisor mobius transform 約数 メビウス変換 逆変換 μ 包除",
@@ -127,7 +128,8 @@
       ],
       points: ["ゼータ変換の各更新は「足す」だけなので、同じ更新を逆の順に「引く」と元に戻ります。素数も k も逆順にたどります。",
         "結果は f[n] = Σ_{d|n} μ(n/d)·F[d] です。μ は平方因子があれば 0、なければ素因数の個数で符号が決まります。", CORE_POINTS_TRANSFORM, CORE_POINTS_OVERFLOW],
-      omissions: ["要素は 12 個までにしています。"],
+      omissions: ["要素は 12 個までにしています。",
+        "擬似コードの ps は PrimeSieve で求めた n 以下の素数です。「素数 p の処理が完了」には対応する行がないので塗りません。"],
     }),
     core("multiple-zeta", G_TRANS, {
       name: "multiple_zeta_transform", title: "倍数ゼータ変換 F[n] = Σ_{n|m} f[m]", keywords: "multiple zeta transform 倍数 ゼータ変換 倍数和 gcd",
@@ -140,7 +142,8 @@
         {name: "端の値でもあふれない入力", input: {a: ["9223372036854775807", "-9223372036854775808", "1"], zero: "99", modulus: "0"}},
       ],
       points: ["上限 N より大きい倍数は数えません。GCD 畳み込みの最初の段です。", "k を大きい順に回すので、f[k·p] はすでに p の大きい冪の分を含んでいます。", CORE_POINTS_TRANSFORM],
-      omissions: ["要素は 12 個までにしています。"],
+      omissions: ["要素は 12 個までにしています。",
+        "擬似コードの ps は PrimeSieve で求めた n 以下の素数です。「素数 p の処理が完了」には対応する行がないので塗りません。"],
     }),
     core("multiple-mobius", G_TRANS, {
       name: "multiple_mobius_transform", title: "倍数メビウス変換（倍数ゼータ変換の逆）", keywords: "multiple mobius transform 倍数 メビウス変換 逆変換 gcd ちょうど",
@@ -153,7 +156,8 @@
         {name: "端の値（ちょうど −2^63 に届く）", input: {a: ["-1", "9223372036854775807", "0"], zero: "0", modulus: "0"}},
       ],
       points: ["「GCD が n の倍数」の集計から「GCD がちょうど n」へ戻すときに使います。", "結果は f[n] = Σ_{kn≤N} μ(k)·F[kn] です。", CORE_POINTS_TRANSFORM, CORE_POINTS_OVERFLOW],
-      omissions: ["要素は 12 個までにしています。"],
+      omissions: ["要素は 12 個までにしています。",
+        "擬似コードの ps は PrimeSieve で求めた n 以下の素数です。「素数 p の処理が完了」には対応する行がないので塗りません。"],
     }),
     core("dirichlet", G_CONV, {
       name: "dirichlet_convolution", title: "Dirichlet 畳み込み c[n] = Σ_{ij=n} a[i]·b[j]", keywords: "dirichlet convolution ディリクレ畳み込み 乗法的関数 約数",
@@ -169,7 +173,8 @@
       points: ["組の数は Σ_i N/i = O(N log N) です。出力の長さは長い方の入力と同じで、N を超える積は捨てます。",
         "1 * 1 = τ（約数の個数）、id * 1 = σ（約数の和）、μ * 1 = ε のように、乗法的関数の関係を表の計算で確かめられます。",
         "long long では、各積 a[i]·b[j] と足した後の値が範囲を超えると overflow_error です。"],
-      omissions: ["要素は 12 個までにしています。"],
+      omissions: ["要素は 12 個までにしています。",
+        "擬似コードの a・b の添字 0 は使いません（C++ も 1 から回します）。N は結果の上限で、N を超える積は break で飛ばします。"],
     }),
     core("gcd", G_CONV, {
       name: "gcd_convolution", title: "GCD 畳み込み c[k] = Σ_{gcd(i,j)=k} a[i]·b[j]", keywords: "gcd convolution 最大公約数 畳み込み 倍数ゼータ メビウス",
@@ -184,7 +189,8 @@
       points: ["倍数ゼータ変換後の A'[k]·B'[k] は「i も j も k の倍数」の組、つまり GCD が k の倍数の組の和です。倍数メビウス変換で GCD がちょうど k に分けます。",
         "変換 3 回と要素積で O(N log log N)。逆元や除算は使わないので、合成数の法でも動きます。",
         "小さい GCD にも大きい添字の組が寄与するので、必要な出力が小さくても入力を先に切ってはいけません。"],
-      omissions: ["要素は 12 個までにしています。"],
+      omissions: ["要素は 12 個までにしています。",
+        "擬似コードの「倍数ゼータ」「倍数メビウス」は、倍数ゼータ変換・倍数メビウス変換（multiple_zeta_transform などと同じ更新）です。中の手順では、呼び出しの行を塗り「呼び出し中：倍数ゼータ(f)」のように出します。"],
     }),
     core("lcm", G_CONV, {
       name: "lcm_convolution", title: "LCM 畳み込み c[k] = Σ_{lcm(i,j)=k} a[i]·b[j]", keywords: "lcm convolution 最小公倍数 畳み込み 約数ゼータ メビウス",
@@ -198,7 +204,8 @@
       ],
       points: ["約数ゼータ変換後の A'[k]·B'[k] は「i も j も k の約数」の組、つまり LCM が k の約数の組の和です。約数メビウス変換で LCM がちょうど k に分けます。",
         "N を超える LCM は出力しません（その組は数えません）。O(N log log N) です。", CORE_POINTS_OVERFLOW],
-      omissions: ["要素は 12 個までにしています。"],
+      omissions: ["要素は 12 個までにしています。",
+        "擬似コードの「約数ゼータ」「約数メビウス」は、約数ゼータ変換・約数メビウス変換（divisor_zeta_transform などと同じ更新）です。中の手順では、呼び出しの行を塗り「呼び出し中：約数ゼータ(f)」のように出します。"],
     }),
   ];
 

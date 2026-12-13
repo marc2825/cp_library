@@ -228,6 +228,25 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{values:"9223372036854775806 -9223372036854775807 -9223372036854775806"});
 
+  // ---- 擬似コード：変換 4 件は最初と「素数 p の処理が完了」のほか、Dirichlet 畳み込みは最初のほか、GCD・LCM 畳み込みは「変換後の値を掛ける」のほかで行を塗る ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  const callsText="(document.getElementById('code-calls').hidden?'':document.getElementById('code-calls').textContent)";
+  for(const [mode,count,last,skip] of [["divisor-zeta",5,"5","^(正の添字を用意する|素数 \\d+ の処理が完了)"],["divisor-mobius",5,"5","^(正の添字を用意する|素数 \\d+ の処理が完了)"],
+    ["multiple-zeta",5,"5","^(正の添字を用意する|素数 \\d+ の処理が完了)"],["multiple-mobius",5,"5","^(正の添字を用意する|素数 \\d+ の処理が完了)"],["dirichlet",6,"6","^正の添字を用意する"],["gcd",6,"6","^変換後の値を掛ける"],["lcm",6,"6","^変換後の値を掛ける"]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count}`);
+    await check(`(()=>{for(let i=0;i<Viewer.current.steps;i++){if(i)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+      const title=document.getElementById('step-title').textContent,lit=!!document.querySelector('#code li.now');if(lit===/${skip}/.test(title))return false;}return true;})()`);
+    await check(`${nowLines}==='${last}' && ${callsText}===''`);
+  }
+  // GCD 畳み込みの 2 手順目からは f の倍数ゼータ変換の中
+  await load("gcd");
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='2' && ${callsText}==='呼び出し中：倍数ゼータ(f)'`);
+  for(const mode of ["dirichlet_inverse","multiplicative_function_sum"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("divisor-zeta");
   await key("k",{ctrl:true});
