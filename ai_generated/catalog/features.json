@@ -1006,7 +1006,7 @@
       "verification": "unknown",
       "source": "ai_generated/combinatorial_optimization/all.hpp",
       "documentation": "ai_generated/docs/combinatorial_optimization/README.md",
-      "description": "追加のO全8項目（LP・マトロイド・劣モジュラ最適化・整数計画）は追加API・使用例・検証にまとめています。追加の厳密有理APIとall.hppにはBoostヘッダが必要です。",
+      "description": "追加のO全8項目（LP・マトロイド・劣モジュラ最適化・整数計画）は追加API・使用例・検証にまとめています。追加のAPI（linear_program.hpp は浮動型で使うときも BigRational を include します）とall.hppにはBoostヘッダが必要です。",
       "keywords": [
         "combinatorial_optimization",
         "組合せ最適化"
@@ -1192,7 +1192,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "探索ノードNでN回の有理Simplex。最悪指数時間。境界と有理演算のbit成長は別途必要。",
-      "constraints": "承認済み範囲。BigRational係数、BigInt整数上下限。LP緩和・分枝とも厳密。最適・実行不能・ノード/LP予算超過。"
+      "constraints": "対象範囲。BigRational係数、BigInt整数上下限。LP緩和・分枝とも厳密。最適・実行不能・ノード/LP予算超過。"
     },
     {
       "id": "ai_generated.combinatorial_optimization.linear_matroid_parity",
@@ -1411,7 +1411,7 @@
       "api_summary": "weighted_matroid_intersection(weights,first,second)。各要素数の最大重み解by_sizeと全体の最良解。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
-      "complexity": "r回の増加につきO(n²)oracle呼出しとO(n³)Bellman–Ford。集合構築込みO((r+1)(n+1)²(F+n+1))時間、結果込みO((n+1)²)領域。",
+      "complexity": "各増加と最後の探索につきO(n²)oracle呼出しとO(n³)Bellman–Ford。集合構築込みO((r+1)(n+1)²(F+n+1))時間、結果込みO((n+1)²)領域。",
       "constraints": "long long重み、負値可。既存のGraphicMatroid・PartitionMatroidをそのまま渡せる。総和・経路費用は検査付き128bit。"
     },
     {
@@ -5648,7 +5648,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "次数dで基本の積・除算・GCDはO(d²)有理演算規模。係数のbit成長と結果次数に依存する。",
-      "constraints": "承認済みの部分体Q(ω)。任意精度有理係数の分子/分母多項式。順序数・nimberの演算とは異なり、全ての超現実数は表せない。"
+      "constraints": "部分体Q(ω)。任意精度有理係数の分子/分母多項式。順序数・nimberの演算とは異なり、全ての超現実数は表せない。"
     },
     {
       "id": "ai_generated.game_theory.partizan_game",

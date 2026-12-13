@@ -11,7 +11,7 @@ LP緩和の目的値を上界とし、分数の変数をfloor/ceilで分けて�
 
 ## API・条件
 
-ユーザー承認済みの範囲は、有限の整数上下限がある線形計画です。係数A,b,cはBigRational、lower/upperはBigInt。c·xを最大化し、A·x≤b、lower≤x≤upper、全成分整数を要求します。下限は負でも構いません。
+対象は、有限の整数上下限がある線形計画です。係数A,b,cはBigRational、lower/upperはBigInt。c·xを最大化し、A·x≤b、lower≤x≤upper、全成分整数を要求します。下限は負でも構いません。
 
 各探索ノードでx=lower+zとして非負変数へ移し、[厳密Simplex](linear_program.md)で連続緩和を解きます。緩和が実行不能なら枝を捨て、目的上界が既存整数解以下なら打ち切ります。分数の変数を見つけたらxⱼ≤floor(v)とxⱼ≥ceil(v)へ分岐します。負の分数にも数学的なfloor/ceilを使います。深さ優先探索は明示stackで行います。
 

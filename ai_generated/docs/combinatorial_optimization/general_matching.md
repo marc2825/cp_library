@@ -30,11 +30,19 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+2
+0 1
+2 3
+```
+
 [実行できる使用例](../../examples/combinatorial_optimization/general_matching.cpp)。
 
 ## 計算量・数値の条件
 
-O(V³+E) 時間・O(V+E) 領域。nは行数、mは列数（全行を割り当てるときn≤m）、Vは頂点数、Eは登録辺数です。費用のある新実装はGCC/Clangの検査付き128ビット演算を使用します。返す総費用はlong longまたはCostに収まる必要があり、超過はoverflow_errorです。[共通仕様](README.md#共通仕様)を参照してください。
+O(V³+E) 時間・O(V+E) 領域。Vは頂点数、Eは登録辺数です。費用を扱わず、このヘッダは標準C++17のみで使えます。[共通仕様](README.md#共通仕様)を参照してください。
 
 ## 問題・検証
 

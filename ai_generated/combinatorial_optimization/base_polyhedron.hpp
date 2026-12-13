@@ -2,7 +2,10 @@
 #include "../basic_utility/big_rational.hpp"
 #include <algorithm>
 #include <climits>
+#include <cstddef>
 #include <numeric>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 namespace cp {
 struct BasePolyhedronResult {

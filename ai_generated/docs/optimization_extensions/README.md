@@ -20,9 +20,9 @@ O-01〜O-04・O-20〜O-23の8項目とB-20を整備しました。O-05〜O-19、
 
 入力配列は保持し、返す解は独立した値です。次元・負のサイズ・非有限入力などはinvalid_argument、明示上限はlength_error、0除算はdomain_error。oracleからの例外は伝播します。マトロイド公理や劣モジュラ性は呼び出し側の条件で、全公理の検査はしません。oracleへ渡す要素は0始まり・重複なしで、順序に依存してはいけません。
 
-BigRationalを使う厳密LP・低次元LP・基多面体・劣モジュラ最小化・整数計画・Q(ω)にはBoostヘッダが必要です。Simplexは浮動型も選べますが、epsilonによる分類を厳密証明とは扱いません。重み付き交差は既存の検査付き128bit、分数計画はYのlong double許容誤差を使います。
+BigRationalを使う厳密LP・低次元LP・基多面体・劣モジュラ最小化・整数計画・Q(ω)にはBoostヘッダが必要です。linear_program.hppは浮動型で使う場合もBigRationalをincludeするため、Boostが必要です。Simplexは浮動型も選べますが、epsilonによる分類を厳密証明とは扱いません。重み付き交差は既存の検査付き128bit、分数計画は数値解析カテゴリのlong double許容誤差を使います。
 
-既存のGraphicMatroid・PartitionMatroid・Gauss–Jordan・BigRational・PartizanOutcomeを共有します。有理多項式の共通処理は[basic_utility/detail/rational_polynomial.hpp](../../basic_utility/detail/rational_polynomial.hpp)へ抽出し、Yの[Sturm実根分離](../numerical_analysis/polynomial_roots.md)とQ(ω)が同じ除算・GCDを使います。
+既存のGraphicMatroid・PartitionMatroid・Gauss–Jordan・BigRational・PartizanOutcomeを共有します。有理多項式の共通処理は[basic_utility/detail/rational_polynomial.hpp](../../basic_utility/detail/rational_polynomial.hpp)へ抽出し、数値解析カテゴリの[Sturm実根分離](../numerical_analysis/polynomial_roots.md)とQ(ω)が同じ除算・GCDを使います。
 
 低次元LPの基底列挙は固定次元dで制約数mのO(m^(d+1))規模です。Simplex、cutting-planeによる一般劣モジュラ最小化、整数計画には指数時間の最悪ケースがあります。予算終了・候補解・証明済みの最適解を区別するAPIです。回数予算は任意精度演算のbit成長やcallbackの実行時間を制限しません。
 

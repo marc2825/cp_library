@@ -1,5 +1,6 @@
 #pragma once
 #include <climits>
+#include <cstddef>
 #include <stdexcept>
 #include <utility>
 #include <vector>

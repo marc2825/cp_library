@@ -219,7 +219,7 @@
       "summary": "二つのマトロイドに共通な独立集合の最大要素数を、交換グラフの最短増加路で求めます。",
       "api": "`matroid_intersection(n,first,second)`→`{selected,oracle_calls}`。oracleは異なる要素IDのvector<int>を受けるbool関数。",
       "cost": "最大共通rank r、要素数n、独立性判定費用QとしてO(r n² Q+r²n²)の保守的時間上界、O(n)作業領域。各oracle引数の構築費用も含む。",
-      "notes": "oracleは真のマトロイドを表し、入力不変・純粋な判定であること。空集合の独立性は確認しますが、交換公理の検査は行いません。0始まり、n≥0、非重み付き。重み付き交差はCに保持。selectedは昇順。",
+      "notes": "oracleは真のマトロイドを表し、入力不変・純粋な判定であること。空集合の独立性は確認しますが、交換公理の検査は行いません。0始まり、n≥0、非重み付き。重み付き版はweighted_matroid_intersection.hpp。selectedは昇順。",
       "problem": "色ごとの容量を満たす最大森、共通独立集合、二部マッチングのマトロイド表現。",
       "output": "2\n",
       "test": "全subsetのGraphic×Partition共通独立性と最大サイズを比較。"
@@ -261,7 +261,7 @@
       "summary": "マトロイドの重み付き貪欲法と、別問題である一般グラフの重み付き独立集合の両方を提供します。",
       "api": "`maximum_weight_matroid_independent_set(weights,oracle)`、`maximum_weight_independent_set(Graph<T>,weights)`→`{weight,selected}`。weightはOptimizationWide。",
       "cost": "マトロイド版O(n log n+n Q+n²)時間、一般グラフ版は64頂点までの厳密分枝限定で最悪O(2^n poly(n))時間。領域はいずれもO(n²)以内の保守的上界。",
-      "notes": "重みはlong long。空集合を許し、負・零の重みは選びません。マトロイド版は真の独立性オラクルが必要。グラフ版は無向・最大64頂点で、自己辺の頂点は除外、平行辺は統合。既存の重みなし版とoverloadを共存させます。",
+      "notes": "重みはlong long。空集合を許し、負・零の重みは選びません。マトロイド版は真の独立性オラクルが必要。グラフ版は無向・最大64頂点で、自己辺の頂点は除外、平行辺は統合。既存の重みなし版maximum_independent_set(graph)とは別名の関数です。",
       "problem": "[Maximum Independent Set](https://judge.yosupo.jp/problem/maximum_independent_set)の重み付き拡張、1マトロイドの重み付き選択。",
       "output": "8\n",
       "test": "両版を全subsetと比較。64頂点の空グラフ、負重み・自己辺も検証。",

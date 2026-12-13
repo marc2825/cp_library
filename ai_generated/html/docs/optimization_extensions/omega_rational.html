@@ -22,12 +22,12 @@
 <p><a href="README.html">カテゴリ</a> / <a href="../../../game_theory/omega_rational.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#omega_rational">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>ωを全ての有理定数より大きい正数とし、既約有理関数の最高次係数で符号を決める。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
-<p>ユーザー承認済みのQ(ω)を <code>OmegaRational</code> で表します。ωは全ての有理定数より大きい正の超現実数です。係数が任意精度有理数である多項式p,qを使い、p(ω)/q(ω)を有限データで保持します。qは非零。係数は昇べき順で、末尾0の削除・多項式GCDによる約分・分母最高次係数1への正規化を行います。</p>
+<p>Q(ω)を <code>OmegaRational</code> で表します。ωは全ての有理定数より大きい正の超現実数です。係数が任意精度有理数である多項式p,qを使い、p(ω)/q(ω)を有限データで保持します。qは非零。係数は昇べき順で、末尾0の削除・多項式GCDによる約分・分母最高次係数1への正規化を行います。</p>
 <p>有理定数の構築、omega()、infinitesimal()=1/ω、加減乗除、六つの比較、sign()、bool変換を公開します。numerator()/denominator()で正規化した係数列、to_string()でwを使った表示を得られます。0除算はdomain_errorです。コピーは値を保持し、move元は0へ戻します。自分自身への代入や演算も可能です。</p>
 <p>分母をmonicへ揃えると、符号は分子の最高次係数の符号です。従って例えばω&gt;10^100、0&lt;1/ω&lt;1/10^100、(ω²−1)/(ω−1)=ω+1を厳密に扱えます。</p>
 <p>is_finite()は分子次数≤分母次数、is_infinitesimal()は分子次数&lt;分母次数（0も含む）です。standard_part()は有限値なら有理数の標準部分、無限大の大きさならnullopt。outcome()は数として正ならleft_wins、負ならright_wins、0ならprevious_winsを返し、既存PartizanOutcomeと共有します。この部分体の数はfuzzyではありません。</p>
 <p>一般の{L|R}の無限選択肢を生成・列挙するAPIではありません。√ω、ω^ω、任意の無限級数、非数のゲーム値は表せません。通常の超現実数の和・積なので可換です。順序数の加法やnim-sum/nim-productとは異なります。有限short gameの既存<a href="../game_theory/partizan_game.html">PartizanGameArena</a>は保持しています。</p>
-<p>有理多項式のtrim・除算・GCDはYのSturm実根分離から共通部品へ抽出しました。任意精度係数・次数の成長は呼び出し側で管理してください。</p>
+<p>有理多項式のtrim・除算・GCDは数値解析カテゴリのSturm実根分離から共通部品へ抽出しました。任意精度係数・次数の成長は呼び出し側で管理してください。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>次数dで基本の積・除算・GCDはO(d²)有理演算規模。係数のbit成長と結果次数に依存する。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>

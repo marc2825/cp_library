@@ -1,10 +1,12 @@
 #pragma once
 #include <algorithm>
 #include <climits>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <numeric>
 #include <stdexcept>
+#include <utility>
 #include <vector>
 #include "detail/arithmetic.hpp"
 #include "../graph/graph.hpp"

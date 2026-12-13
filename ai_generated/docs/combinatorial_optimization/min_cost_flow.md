@@ -18,11 +18,11 @@ documentation_of: //combinatorial_optimization/min_cost_flow.hpp
 
 負費用がある初回正流量では、仮想始点から全頂点へ到達するBellman–Fordでpotentialを計算します。**正容量辺に負閉路がある入力は、非連結成分も含めdomain_errorで拒否**します。負閉路を使って循環流を改善するアルゴリズムは含みません。拒否時点まで送流を変更しません。初回に負費用の残余辺がなければこの処理はO(V+E)です。
 
-以後はreduced cost `cost+h[from]−h[to]`を非負に保ち、Dijkstraで増加路を選びます。逆辺を通って以前の選択を取り消せます。s,tが有効で異なること、容量・limitの非負を検査します。負のサイズ・容量・limitと同一端点はinvalid_argument、頂点・辺IDの範囲外はout_of_rangeです。
+以後はreduced cost `cost+h[from]−h[to]`を非負に保ち、Dijkstraで増加路を選びます。逆辺を通って以前の選択を取り消せます。s,tが有効で異なること、容量・limitの非負を検査します。負のサイズ・容量・limitと同一端点はinvalid_argument、頂点・辺IDの範囲外はout_of_range、辺数がintの範囲を超えるとlength_errorです。
 
 Costの範囲を超える追加費用、または内部128ビットの超過はoverflow_error。**各増加後の今回の費用がCostに収まること**が条件で、最終費用だけが収まっても途中超過は拒否します。現在の増加路は算術検査後に反映しますが、同じ呼出しの前の成功した増加は巻き戻しません。Capの上限は今回の追加流量に適用されます。
 
-到達不能を確かめる最後の探索もあるため、探索回数は最大A+1です。初期化のO(V+VE)は初回正送流時だけ必要です。Aは一回のrunの増加回数で、整数容量ではA≤今回流量Fです。容量の大きさに依存するため、強多項式時間の保証はありません。flowは折れ点列を保存せず、slopeは追加でO(A)の結果領域を使います。
+到達不能を確かめる最後の探索もあるため、探索回数は最大A+1です。初期化（負の費用の辺があればBellman–FordでO(V(V+E))、負閉路を見つけたらdomain_error）は初回正送流時だけ必要です。Aは一回のrunの増加回数で、整数容量ではA≤今回流量Fです。容量の大きさに依存するため、強多項式時間の保証はありません。flowは折れ点列を保存せず、slopeは追加でO(A)の結果領域を使います。
 
 ## usage
 
@@ -43,11 +43,19 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+1 2
+2 7
+0:0 2:4 3:9
+```
+
 [実行できる使用例](../../examples/combinatorial_optimization/min_cost_flow.cpp)。
 
 ## 計算量・数値の条件
 
-初期化 O(V+VE)、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E)。nは行数、mは列数（全行を割り当てるときn≤m）、Vは頂点数、Eは登録辺数です。費用のある新実装はGCC/Clangの検査付き128ビット演算を使用します。返す総費用はlong longまたはCostに収まる必要があり、超過はoverflow_errorです。[共通仕様](README.md#共通仕様)を参照してください。
+初期化 O(V(V+E))（負の費用の辺があるときの Bellman–Ford。なければ O(V+E)）、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E)。Vは頂点数、Eは登録辺数です。途中の計算はGCC/Clangの検査付き128ビット演算を使います。返す総費用はCostに収まる必要があり、超過はoverflow_errorです。[共通仕様](README.md#共通仕様)を参照してください。
 
 ## 問題・検証
 

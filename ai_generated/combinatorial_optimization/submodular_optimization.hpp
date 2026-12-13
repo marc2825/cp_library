@@ -1,7 +1,12 @@
 #pragma once
 #include "base_polyhedron.hpp"
 #include "linear_program.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <optional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp {
 enum class SubmodularStatus { optimal, iteration_limit, lp_limit };
 struct SubmodularOptions {

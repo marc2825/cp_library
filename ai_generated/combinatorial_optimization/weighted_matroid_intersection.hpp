@@ -1,6 +1,10 @@
 #pragma once
 #include "detail/arithmetic.hpp"
+#include <algorithm>
 #include <climits>
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 namespace cp {
 struct WeightedMatroidSet {

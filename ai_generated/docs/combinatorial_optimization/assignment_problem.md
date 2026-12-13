@@ -8,7 +8,7 @@ documentation_of: //combinatorial_optimization/assignment_problem.hpp
 
 `AssignmentProblem(rows,columns)`は全セルを禁止として作ります。`set_cost(i,j,long long)`で許可・上書き、`forbid(i,j)`で禁止へ戻し、`cost(i,j)`でoptionalの値を取得します。`rows()`と`columns()`は次元です。禁止辺付き行列を受けるコンストラクタもあります。
 
-`solve(AssignmentObjective::minimize)`は最小費用、`solve(AssignmentObjective::maximize)`は最大重みのAssignmentResultをoptionalで返します。既定はminimize。呼ぶたびに現在の入力から再計算し、以前の結果は独立した値です。負の次元・不明なenumはinvalid_argument、セル範囲外はout_of_rangeです。
+`solve(AssignmentObjective::minimize)`は最小費用、`solve(AssignmentObjective::maximize)`は最大重みのAssignmentResultをoptionalで返します。既定はminimize。呼ぶたびに現在の入力から再計算し、以前の結果は独立した値です。負の次元・不明なenumはinvalid_argument、次元がINT_MAXならlength_error、行列から作るときに行の長さが異なればinvalid_argument、セル範囲外はout_of_rangeです。
 
 **両目的とも全行の割当が必須**です。最大化で全重みが負でも、空の選択にはしません。仕事の数が作業者より多ければ解なし。未割当を許すには、その意味に合う費用を持つダミー列を利用者が追加します。最大化は内部の128ビットで符号反転するのでLLONG_MIN入力も扱います。
 
@@ -35,11 +35,19 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+9
+15
+0
+```
+
 [実行できる使用例](../../examples/combinatorial_optimization/assignment_problem.cpp)。
 
 ## 計算量・数値の条件
 
-構築 O(nm)・set/forbid/cost O(1)・solve O(n²m+n+m) 時間。nは行数、mは列数（全行を割り当てるときn≤m）、Vは頂点数、Eは登録辺数です。費用のある新実装はGCC/Clangの検査付き128ビット演算を使用します。返す総費用はlong longまたはCostに収まる必要があり、超過はoverflow_errorです。[共通仕様](README.md#共通仕様)を参照してください。
+構築 O(nm)・set/forbid/cost O(1)・solve O(n²m+n+m) 時間。nは行数、mは列数（全行を割り当てるときn≤m）です。途中の計算はGCC/Clangの検査付き128ビット演算を使います。返す総費用はlong longに収まる必要があり、超過はoverflow_errorです。[共通仕様](README.md#共通仕様)を参照してください。
 
 ## 問題・検証
 
