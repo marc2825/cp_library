@@ -113,7 +113,7 @@
       const out = M.run(coreInput(mode, input)), c = out.config;
       const steps = out.frames.map((f, i) => ({title: f.title, detail: f.description, op: i ? 0 : -1,
         state: mode === "trie" ? {words: S(f.nodes[0].passed)} : mode === "hash" ? {low: f.low === undefined ? "—" : S(f.low), high: f.high === undefined ? "—" : S(f.high)} : {i: f.i === undefined ? "—" : S(f.i)},
-        panels: corePanels(mode, f, c)}));
+        panels: corePanels(mode, f, c), line: f.line, calls: f.calls}));
       const r = out.result;
       if (mode === "manacher") return {steps, answers: {}, result: {odd: list(r.odd), even: list(r.even), palindrome: S(r.palindrome)}};
       if (mode === "hash") return {steps, answers: {}, result: {hash: r.hash.join(" "), other_hash: r.otherHash.join(" "), equal: S(r.equal), lcp: S(r.lcp)}};
@@ -122,7 +122,7 @@
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels, code: M.code[id]};
   }
   function variant(id, menuGroup, def) {
     const model = SA && SA.MODES.includes(id) ? SA : SI && SI.MODES.includes(id) ? SI : SM;

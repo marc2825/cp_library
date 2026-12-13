@@ -8,7 +8,19 @@ const palindrome=a=>eq(a,[...a].reverse());
 function direct(a){const n=a.length,z=a.map((_,i)=>common(a,a.slice(i))),p=a.map((_,i)=>{let answer=0;for(let k=1;k<=i;++k)if(eq(a.slice(0,k),a.slice(i+1-k,i+1)))answer=k;return answer;}),sa=Array.from({length:n},(_,i)=>i).sort((i,j)=>lex(a.slice(i),a.slice(j))),lcp=sa.slice(1).map((j,i)=>common(a.slice(sa[i]),a.slice(j))),odd=a.map((_,i)=>{let k=1;while(k<=i&&k<n-i&&palindrome(a.slice(i-k,i+k+1)))k++;return k;}),even=a.map((_,i)=>{let k=0;while(k<i&&k<n-i&&palindrome(a.slice(i-k-1,i+k+1)))k++;return k;});return {z,p,sa,lcp,odd,even};}
 const hash=(a,base)=>M.MOD.map(p=>a.reduce((sum,x,i)=>(sum+BigInt(x+1)*(base**BigInt(a.length-i-1)%p))%p,0n));
 function trieAnswers(operations){let bag=new Map();const result=[];for(const {op,word}of operations){const key=word.join(','),before=bag.get(key)||0;let value=0;if(op==='+'){value=before+1;bag.set(key,value);}else if(op==='-'){value=Number(before>0);bag.set(key,before-value);}else if(op==='?')value=before;else if(op==='^'){for(const [k,n]of bag)if(eq((k?k.split(',').map(Number):[]).slice(0,word.length),word))value+=n;}else bag=new Map();result.push({op,word,value});}return result;}
-function check(raw){const d=M.run(raw),c=d.config;inputs++;snapshots+=d.frames.length;const truth=c.s?direct(c.s):null;
+// 擬似コードの行：擬似コードのある図解では、どの手順も範囲内の行を指す。KMP の中の prefix_function の手順だけが呼び出し中の経路を持つ
+const hit={};
+function lines(c,frames){
+ const code=M.code[c.mode];
+ if(!code){assert.ok(frames.every(f=>f.line===undefined&&f.calls===undefined),`${c.mode}: no pseudo-code`);return;}
+ hit[c.mode]??=new Set();
+ for(const f of frames){
+  for(const line of [].concat(f.line)){assert.ok(Number.isInteger(line)&&line>=1&&line<=code.length,`${c.mode}: line ${f.line} for "${f.title}"`);hit[c.mode].add(line);}
+  assert.equal(f.calls,c.mode==='kmp'&&f.phase==='prefix'&&c.pattern.length?'kmp_search(s, p) → prefix_function(p)':undefined);
+  assert.equal(f.matched,undefined);
+ }
+}
+function check(raw){const d=M.run(raw),c=d.config;inputs++;snapshots+=d.frames.length;const truth=c.s?direct(c.s):null;lines(c,d.frames);
  if(c.mode==='trie'){
   const answers=trieAnswers(c.operations);assert.deepEqual(d.result.answers,answers);
   for(const f of d.frames){assert.deepEqual(f.answers,answers.slice(0,f.answers.length));let bag=new Map();for(const {op,word}of c.operations.slice(0,f.answers.length)){const key=word.join(',');if(op==='+')bag.set(key,(bag.get(key)||0)+1);if(op==='-'&&(bag.get(key)||0)>0)bag.set(key,bag.get(key)-1);if(op==='!')bag=new Map();}
@@ -45,4 +57,13 @@ for(const mode of M.MODES){check(M.scenario(mode,'empty'));check(M.scenario(mode
 for(const [mode,change,message]of [
  ['z',{s:'a'.repeat(33)},'32バイト'],['z',{s:'あ'.repeat(11)},'32バイト'],['kmp',{pattern:'a'.repeat(17)},'16バイト'],['z',{format:'hex',s:'f'},'hex'],['z',{format:'hex',s:'gg'},'hex'],['hash',{base:'256'},'base'],['hash',{base:'1000000007'},'base'],['hash',{left:'-1'},'非負'],['hash',{left:'5',right:'4'},'l≤r'],['hash',{right:'12'},'範囲外'],['hash',{otherRight:'6'},'範囲外'],['manacher',{right:'8'},'範囲外'],['trie',{operations:'+ aaaaaaaaa'},'8バイト'],['trie',{operations:'bad'},'操作'],['trie',{operations:Array(17).fill('+ a').join('\n')},'16件'],['trie',{operations:Array.from({length:16},(_,i)=>'+ '+String.fromCharCode(65+i).repeat(8)).join('\n')},'60ノード']
 ]){assert.throws(()=>M.run({...M.defaults(mode),...change}),e=>e.message.includes(message));rejections++;}
-console.log(`string algorithm model: ${inputs} inputs / ${snapshots} snapshots / ${rejections} rejections; direct prefixes/borders/matches/suffixes/radii, polynomial sums, trie dictionaries and every completed/intermediate state passed`);
+// 塗らない行（for の行。LCP の最後の順位の suffix は手順を作らないので 4・5 行目も）のほかは、どの行も一度は塗られる
+const unused={z:[2],prefix:[2],kmp:[],suffix:[2],lcp:[3,4,5]};
+for(const mode of Object.keys(M.code)){
+ const code=M.code[mode];assert.ok(code.length>=8&&code.length<=15,`${mode}: ${code.length} lines`);
+ assert.deepEqual(code.map((_,i)=>i+1).filter(line=>!hit[mode].has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+ assert.deepEqual(unused[mode].filter(line=>hit[mode].has(line)),[],`${mode}: unused lines highlighted`);
+}
+// KMP（abab から ab）：一致した位置の処理済みは 11 行目（len を border へ戻す）、一致しない位置は 4 行目（次の i へ）
+{const f=M.run({...M.defaults('kmp'),s:'abab',pattern:'ab'}).frames.filter(x=>x.stage==='complete'&&x.phase==='search');assert.deepEqual(f.map(x=>x.line),[4,11,4,11]);}
+console.log(`string algorithm model: ${inputs} inputs / ${snapshots} snapshots / ${rejections} rejections; direct prefixes/borders/matches/suffixes/radii, polynomial sums, trie dictionaries, every completed/intermediate state and pseudo-code lines passed`);

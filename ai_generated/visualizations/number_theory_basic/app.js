@@ -90,14 +90,14 @@
     return input => {
       const {frames} = M.run({...input, mode});
       const end = frames[frames.length - 1];
-      const steps = frames.map((f, i) => ({title: f.title, detail: f.description, op: i ? 0 : -1, state: coreState(mode, f), panels: corePanels(mode, f)}));
+      const steps = frames.map((f, i) => ({title: f.title, detail: f.description, op: i ? 0 : -1, state: coreState(mode, f), panels: corePanels(mode, f), line: f.line}));
       const result = {result: end.result};
       if (end.extra) result.detail = end.extra;
       return {steps, answers: {}, result};
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: NT_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: NT_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels, code: M.code[id]};
   }
   function variant(model, id, menuGroup, def) {
     return {legend: NT_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name || id), source: def.source || code(def.name || id),
@@ -139,10 +139,10 @@
         {name: "(0, 0) は {0, 0, 0}", input: {a: "0", b: "0"}},
         {name: "−2^63 と 2^63 − 1", input: {a: "-9223372036854775808", b: "9223372036854775807"}},
       ],
-      points: ["r₀ = |a|, r₁ = |b| と係数 (1, 0), (0, 1) から始め、余りと同じ式で係数を更新するので、どの段でも a·x + b·y = 余りが成り立ちます（符号は最後に a, b の符号で反転）。",
+      points: ["r₀ = |a|, r₁ = |b| と係数 (±1, 0), (0, ±1)（± は a, b の符号）から始め、余りと同じ式で係数を更新するので、どの段でも a·x + b·y = 余りが成り立ちます。",
         "余りが 0 になった段の係数は使わないので計算せずに止めます。こうすると |LLONG_MIN| のような long long に入らない係数を作りません。",
         "返す係数は |x| ≤ |b|/g、|y| ≤ |a|/g 程度に収まりますが、最小の解であるとは限りません。(0, 0) は {0, 0, 0}。"],
-      omissions: ["図では係数を多倍長整数で表示します（C++ と同じ値です）。"],
+      omissions: ["図では係数を多倍長整数で表示します（C++ と同じ値です）。", "図と擬似コードは係数を最初から a, b の符号付きで持ちます。C++ は |a|, |b| の係数 (1, 0), (0, 1) で計算し、最後に a, b の符号で反転します（返す値は同じです）。"],
     }),
     core("inverse", G_GCD, {
       name: "mod_inverse", title: "mod 逆元", keywords: "mod inverse モジュラ逆元 逆数 拡張ユークリッド 合成数法",
@@ -158,7 +158,7 @@
       points: ["a·x ≡ 1 (mod m) ⇔ a·x + m·y = 1 なので、拡張 Euclid で gcd(a, m) = 1 のときの x が逆元です。法が素数でなくても使えます。",
         "gcd ≠ 1 なら逆元はなく nullopt。法 1 では 0 を返します（どの整数も 0 と合同）。",
         "Fermat の小定理 a^(p−2) と違い、法が素数でなくてよく、O(log m) です。"],
-      omissions: ["図では係数を多倍長整数で表示します（C++ と同じ値です）。"],
+      omissions: ["図では係数を多倍長整数で表示します（C++ と同じ値です）。", "図と擬似コードは a の係数を最初から a の符号付きで持ちます。C++ は |a| で計算して最後に符号を反転します（返す値は同じです）。"],
     }),
     core("pow", G_POW, {
       name: "mod_pow", title: "mod 累乗（二分累乗）", keywords: "mod pow modpow 累乗 繰り返し二乗法 二分累乗 binary exponentiation",

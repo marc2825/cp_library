@@ -10,8 +10,17 @@ function product(fs){return fs.reduce((p,[v,e])=>p*B(v)**B(e),1n);}
 function slowGcd(a,b){if(!a&&!b)return 0n;const limit=Number(a>b?a:b);let g=1;for(let d=1;d<=limit;++d)if(a%B(d)===0n&&b%B(d)===0n)g=d;return B(g);}
 // 反復乗算と、剰余列の周期で巨大指数も確認する。繰り返し二乗は使わない。
 function power(a,e,m){a=(a%m+m)%m;let x=1n%m,step=0n;const seen=new Map(),values=[];while(step<e){if(seen.has(x)){const begin=seen.get(x),period=step-begin;return values[Number(begin+(e-begin)%period)];}seen.set(x,step);values.push(x);x=x*a%m;++step;}return x;}
+// 擬似コードの行：初期状態のほかはどの手順も範囲内の行を指す（spf で分解しない query = 0 の結果だけは行がない）。塗った行を集めて最後に確かめる
+const hit={};
+function lines(c,frames){
+ const code=M.code[c.mode];hit[c.mode]??=new Set();
+ frames.forEach((f,i)=>{
+  if(f.line===undefined||f.line===null){assert.ok(i===0||c.mode==='spf'&&c.query===0&&i===frames.length-1,`${c.mode}: no line for "${f.title}"`);return;}
+  for(const line of [].concat(f.line)){assert.ok(Number.isInteger(line)&&line>=1&&line<=code.length,`${c.mode}: line ${f.line} for "${f.title}"`);hit[c.mode].add(line);}
+ });
+}
 function check(input,known){
- const {config:c,frames}=M.run(input);++batches;snapshots+=frames.length;assert.ok(frames.length>=2);const end=frames.at(-1);assert.equal(end.phase,'完了');
+ const {config:c,frames}=M.run(input);++batches;snapshots+=frames.length;assert.ok(frames.length>=2);const end=frames.at(-1);assert.equal(end.phase,'完了');lines(c,frames);
  if(['gcd','extended','inverse'].includes(c.mode)){
   const a=B(c.a),b=B(c.mode==='inverse'?c.modulus:c.b),g=known?.g??slowGcd(abs(a),abs(b));
   for(const f of frames){assert.equal(a*B(f.x0)+b*B(f.y0),B(f.r0));if(f.x1!==null)assert.equal(a*B(f.x1)+b*B(f.y1),B(f.r1));else assert.equal(B(f.r1),0n);assert.ok(B(f.r0)>=0n&&B(f.r1)>=0n);
@@ -71,4 +80,14 @@ check(M.scenario('inverse','boundary'),{g:1n,inverse:String(MAX-1n)});check(M.sc
 for(const mode of ['sieve','spf','factor','divisors'])check(M.scenario(mode,'boundary'));
 for(const input of [{mode:'pow',a:1,exponent:-1,modulus:5},{mode:'inverse',a:1,modulus:0},{mode:'gcd',a:'',b:1},{mode:'gcd',a:'9223372036854775808',b:1},{mode:'gcd',a:Number(MAX),b:1},{mode:'sieve',limit:101},{mode:'spf',limit:5,query:6},{mode:'factor',n:0},{mode:'divisors',n:10001},{mode:'?' }])assert.throws(()=>M.run(input));
 for(const mode of M.MODES){const batch=check(M.defaults(mode)),again=M.run(M.defaults(mode)),end=JSON.stringify(batch.frames.at(-1));batch.frames[0].description='mutated';for(const key of ['table','history','bits','factors','small'])if(Array.isArray(batch.frames[0][key]))batch.frames[0][key].push('mutated');assert.equal(JSON.stringify(batch.frames.at(-1)),end);assert.deepEqual(again,M.run(M.defaults(mode)));}
-console.log(`number theory models: ${batches} batches / ${snapshots} snapshots; independent divisors/primes/factors, modular cycles, Bezout identities, SPF uniqueness, 64-bit boundaries and snapshot independence passed`);
+// 塗らない行（関数の見出し・while と for の行・条件だけの if）のほかは、どの行も一度は塗られる
+const unused={gcd:[1,3,6],extended:[4,6],inverse:[4,6],pow:[1,3,4],sieve:[3,4],spf:[2,5,9],factor:[1],divisors:[1]};
+for(const mode of M.MODES){
+ const code=M.code[mode];assert.ok(code.length>=6&&code.length<=15,`${mode}: ${code.length} lines`);
+ assert.deepEqual(code.map((_,i)=>i+1).filter(line=>!hit[mode].has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+ assert.deepEqual(unused[mode].filter(line=>hit[mode].has(line)),[],`${mode}: unused lines highlighted`);
+}
+// 互除法の 1 回：割り切れないときは係数の更新（9〜11 行目）、割り切れたときは break（7・8 行目）。二分累乗は奇数のビットだけ掛ける（5 行目）
+{const f=M.run({mode:'extended',a:'240',b:'46'}).frames;assert.deepEqual(f.slice(1,-1).map(x=>x.line),[[5,9,10,11],[5,9,10,11],[5,9,10,11],[5,9,10,11],[5,7,8]]);}  // 240→46→10→6→4→2、4 は 2 で割り切れる
+{const f=M.run({mode:'pow',a:'3',exponent:'5',modulus:'1000'}).frames;assert.deepEqual(f.map(x=>x.line),[2,[5,6,7],[6,7],[5,6],8]);}
+console.log(`number theory models: ${batches} batches / ${snapshots} snapshots; independent divisors/primes/factors, modular cycles, Bezout identities, SPF uniqueness, 64-bit boundaries, snapshot independence and pseudo-code lines passed`);

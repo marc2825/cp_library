@@ -246,6 +246,20 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,results.hash);
 
+  // ---- 擬似コード：中心の 5 件は、どの手順でも行を塗り、最後の手順は return の行。KMP の前半は prefix_function の中 ----------
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  for(const [mode,count] of [["z",13],["prefix",9],["kmp",12],["suffix",8],["lcp",12]]){
+    await load(mode);
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count}`);
+    await check(`(()=>{for(let i=0;i<Viewer.current.steps;i++){if(!document.querySelector('#code li.now'))return false;document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));}return true;})()`);
+    await key("End");
+    await check(`${nowLines}==='${count}'`);
+  }
+  await load("kmp");
+  await check(`${nowLines}==='2' && document.getElementById('code-calls').textContent==='呼び出し中：kmp_search(s, p) → prefix_function(p)'`);
+  await load("manacher");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("z");
   await key("k",{ctrl:true});
@@ -269,7 +283,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`string_algorithm browser: ${modes.length} modes with every example and step, strips/grids/tables, 32 edited inputs, input errors, search and 390px layout passed`);
+  console.log(`string_algorithm browser: ${modes.length} modes with every example and step, strips/grids/tables, pseudo-code lines of 5 core modes, 32 edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

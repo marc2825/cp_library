@@ -243,6 +243,15 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{result:"6"});
 
+  // ---- 擬似コード：中心の 8 件は、どの手順でも塗った行がモデルの行と同じ。ほかの図解には欄を出さない -------------
+  for(const mode of ["gcd","extended","inverse","pow","sieve","spf","factor","divisors"]){
+    await load(mode);
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===NumberTheoryModel.code[${JSON.stringify(mode)}].length`);
+    await check(`(()=>{const frames=NumberTheoryModel.run({...Viewer.current.input,mode:${JSON.stringify(mode)}}).frames;if(frames.length!==Viewer.current.steps)return false;const now=()=>[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join();for(let i=0;i<frames.length;i++){if(now()!==[].concat(frames[i].line??[]).join())return false;document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));}return true;})()`);
+  }
+  await load("mod_sqrt");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("gcd");
   await key("k",{ctrl:true});
@@ -261,7 +270,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`number_theory_basic browser: ${modes.length} modes with every example and step, strips/grids/tables/details, edited inputs, input errors, search and 390px layout passed`);
+  console.log(`number_theory_basic browser: ${modes.length} modes with every example and step, strips/grids/tables/details, pseudo-code lines of 8 core modes, edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

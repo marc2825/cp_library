@@ -337,12 +337,18 @@
 <h3 id="擬似コードの付け方">擬似コードの付け方 <a class="heading-anchor" href="#擬似コードの付け方" aria-label="この見出しへのリンク">#</a></h3>
 <ul>
 <li>モードに <code>code</code>（行の配列。字下げは空白 2 つ）を持たせ、手順に <code>line</code>（1 始まりの行番号か、その配列）を持たせます。再帰や入れ子の呼び出しの中の手順には <code>calls</code>（「merge(0, 4) → leader(0)」のような経路）を持たせます。初期状態のように対応する行がない手順は <code>line</code> を持たせず、どの行も塗りません。</li>
-<li>擬似コードと行の対応は計算モデル（<code>model.js</code> など）に置き、C++ の実装の処理の順に合わせます。C++ がループなら擬似コードもループ、再帰なら再帰で書きます。</li>
+<li>擬似コードと行の対応は計算モデル（<code>model.js</code> など）に置き、C++ の実装の処理の順に合わせます。C++ がループなら擬似コードもループ、再帰なら再帰で書きます。図と C++ で値の持ち方が違うとき（拡張 Euclid の係数の符号など）は図に合わせ、違いを「図で省略していること」に書きます。</li>
 <li>1 行は半角 30 文字（全角は 2 文字）までにします。右の欄の幅で折り返さずに読める長さです。長い行は折り返して字下げの位置にそろえますが、なるべく行を分けます。</li>
 <li>関数の見出しや for の行のように、それだけでは何も起きない行は塗らなくてかまいません。model test では、初期状態のほかのすべての手順が範囲内の行を指すことと、塗らないと決めた行のほかはどの行も一度は塗られることを確かめます。</li>
 <li>欄を「たたむ」と、図解をまたいで覚えます（localStorage の <code>cp-visualizations-code</code>）。</li>
 </ul>
-<p>いま擬似コードがある図解：Union-Find と連結成分、重み付き Union-Find、BFS、0-1 BFS、Dijkstra。</p>
+<p>いま擬似コードがある図解：</p>
+<ul>
+<li>Union-Find：Union-Find と連結成分、重み付き Union-Find</li>
+<li>グラフの探索・最短路：BFS、0-1 BFS、Dijkstra</li>
+<li>基本数論：GCD・LCM（互除法）、拡張 Euclid の互除法、mod 逆元、mod 累乗（二分累乗）、エラトステネスの篩、最小素因数（SPF）の線形篩、素因数分解（試し割り）、約数の列挙</li>
+<li>文字列：Z Algorithm、Prefix Function、KMP 法、接尾辞配列、LCP 配列（Kasai）</li>
+</ul>
 <h2 id="実装の構成">実装の構成 <a class="heading-anchor" href="#実装の構成" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
