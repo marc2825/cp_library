@@ -1,30 +1,6 @@
-/* 図解ページの共通の枠（visualizations/DESIGN.md）。色はすべて下の変数から取り、各ページや JS に直書きしない。 */
-:root {
-  color-scheme: light;
-  --bg: #eef0f3; --surface: #ffffff; --surface-2: #f3f4f6; --ink: #171c24; --muted: #55606e;
-  --line: #d5dae1; --line-strong: #7f8a9b; --now: #1d4ed8; --on-now: #ffffff; --now-soft: #e3ecfd;
-  --changed: #c2570c; --changed-soft: #fdebd3; --changed-ink: #8a4104; --caption-bg: #171c24; --caption-ink: #ffffff;
-  --ring: #b9cdfa; --error: #b42318; --error-soft: #fdecea;
-  --sans: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
-  --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-  --radius: 10px; --control: 44px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #12161c; --surface: #1a2029; --surface-2: #222a35; --ink: #e8edf2; --muted: #a3b1c2;
-    --line: #303a48; --line-strong: #7a889c; --now: #7ab8ff; --on-now: #0b1420; --now-soft: #16304f;
-    --changed: #f5c261; --changed-soft: #3a2f17; --changed-ink: #f5c261; --caption-bg: #222a35; --caption-ink: #e8edf2;
-    --ring: #2c5282; --error: #ff9b8f; --error-soft: #3b1d1a;
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #12161c; --surface: #1a2029; --surface-2: #222a35; --ink: #e8edf2; --muted: #a3b1c2;
-  --line: #303a48; --line-strong: #7a889c; --now: #7ab8ff; --on-now: #0b1420; --now-soft: #16304f;
-  --changed: #f5c261; --changed-soft: #3a2f17; --changed-ink: #f5c261; --caption-bg: #222a35; --caption-ink: #e8edf2;
-  --ring: #2c5282; --error: #ff9b8f; --error-soft: #3b1d1a;
-}
+/* 図解ページの共通の枠（visualizations/DESIGN.md）。色はすべて palette.css の変数から取り、各ページや JS に直書きしない。 */
+@import url("palette.css");
+:root { --radius: 10px; --control: 44px; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }

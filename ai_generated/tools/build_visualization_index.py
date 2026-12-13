@@ -236,7 +236,9 @@ def render_entry(item: dict) -> str:
     if item["doc"]:
         links.append(f'<a class="entry-link" href="{esc(doc_href(item["doc"]))}">解説</a>')
     if item["source"]:
-        links.append(f'<a class="entry-link" href="../{esc(item["source"])}">実装</a>')
+        # 図解ページ（viewer.js）のリンクと同じ文言にする
+        language = "Python" if item["source"].endswith(".py") else "C++"
+        links.append(f'<a class="entry-link" href="../{esc(item["source"])}">{language} 実装</a>')
     return (f'<li class="entry" data-terms="{esc(item["terms"])}">'
             f'<h4 class="entry-title"><a class="entry-open" href="{esc(href(item))}">{esc(item["title"])}</a></h4>'
             f'<p class="entry-summary">{esc(item["summary"])}</p>'
@@ -313,16 +315,14 @@ def render(catalog: Catalog) -> str:
 <div class="masthead-inner">
 <nav class="topnav" aria-label="サイト内リンク">
 <a class="brand" href="../html/README.html">cp_library</a>
-<ul><li><a href="../html/docs/README.html">ドキュメント</a></li><li><a href="../html/FEATURES.html">機能一覧</a></li><li><a href="#az-index">A–Z 索引</a></li></ul>
+<ul><li><a href="../html/docs/README.html">ドキュメント</a></li><li><a href="../html/FEATURES.html">機能一覧</a></li><li><a href="#az-index">A–Z 索引</a></li><li><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></li></ul>
 </nav>
-<p class="eyebrow">ALGORITHM NOTEBOOK</p>
-<h1>アルゴリズムを、動かして理解する。</h1>
-<p class="lede">入力や操作を変えて、内部状態を1ステップずつ観察できる図解の一覧です。分野から辿るか、名前・英名・略称で検索してください。</p>
-<dl class="figures"><div><dt>図解</dt><dd>{len(catalog.items)}</dd></div><div><dt>分野</dt><dd>{len(categories)}</dd></div><div><dt>索引語</dt><dd>{term_count}</dd></div></dl>
+<h1>図解一覧</h1>
+<p class="lede">入力や操作を変えて、内部状態を 1 手順ずつ追える図解 <strong>{len(catalog.items)}</strong> 件の一覧です（<strong>{len(categories)}</strong> 分野、索引語 <strong>{term_count}</strong>）。分野から辿るか、名前・英名・略称で検索してください。</p>
 <ol class="steps">
 <li><strong>探す</strong>分野の目次・検索・A–Z 索引から図解を選ぶ</li>
-<li><strong>動かす</strong>入力を変え、「次へ」「再生」で状態の変化を追う</li>
-<li><strong>読む</strong>「解説」で API・計算量・使用例、「実装」でコードを見る</li>
+<li><strong>動かす</strong>入力を変え、「次へ」「再生」（← → キー・Space）で状態の変化を追う</li>
+<li><strong>読む</strong>「解説」で API・計算量・使用例を、「C++ 実装」でコードを読む</li>
 </ol>
 </div>
 </header>

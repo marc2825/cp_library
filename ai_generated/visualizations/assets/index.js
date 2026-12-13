@@ -1,4 +1,4 @@
-// 図解一覧の検索・表示切替・目次の現在位置。JS が無くても一覧と索引はそのまま読める。
+// 図解一覧の検索・表示切替（カードとリスト、ライトとダーク）・目次の現在位置。JS が無くても一覧と索引はそのまま読める。
 (() => {
   "use strict";
 
@@ -8,6 +8,20 @@
     get(key) { try { return window.localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { window.localStorage.setItem(key, value); } catch { /* 保存できなくても動く */ } },
   };
+
+  // ライト／ダークの切替。図解ページ（viewer.js）・ドキュメント HTML（docs.js）と同じ保存先と文言を使う
+  const THEME_KEY = "cp-visualizations-theme";
+  const root = document.documentElement;
+  const applyTheme = theme => { if (theme === "light" || theme === "dark") root.dataset.theme = theme; else delete root.dataset.theme; };
+  const darkNow = () => (root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+  applyTheme(storage.get(THEME_KEY));
+  const themeButton = $("#theme-toggle");
+  if (themeButton) {
+    const label = () => { themeButton.textContent = darkNow() ? "ライト表示にする" : "ダーク表示にする"; };
+    themeButton.addEventListener("click", () => { const next = darkNow() ? "light" : "dark"; applyTheme(next); storage.set(THEME_KEY, next); label(); });
+    label();
+    themeButton.hidden = false;
+  }
 
   // 全角・半角、大文字・小文字、ひらがな・カタカナ、区切り記号の違いを無視して比べる
   const normalize = text => text.normalize("NFKC").toLowerCase()

@@ -33,7 +33,9 @@ except ImportError:  # pragma: no cover - 実行環境の案内
 ROOT = Path(__file__).resolve().parents[1]
 OUT = "html"
 ASSET_SOURCES = Path(__file__).resolve().parent / "docs_html"
-ASSETS = ("docs.css", "docs.js")
+# html/assets/ へ複写するファイルと元の場所。配色変数は図解ページと共有する（visualizations/DESIGN.md「配色変数」）。
+ASSETS = {"docs.css": ASSET_SOURCES / "docs.css", "docs.js": ASSET_SOURCES / "docs.js",
+          "palette.css": ROOT / "visualizations" / "assets" / "palette.css"}
 SKIP_DIRS = {".git", ".venv", "__pycache__", "node_modules", "build", OUT, ".stress-failures"}
 SKIP_PATHS = {".competitive-verifier", "verification/evidence"}
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
@@ -378,7 +380,7 @@ class Converter:
 <header class="site-header">
 <div class="site-header-inner">
 <nav class="breadcrumb" aria-label="現在の場所">{'<span class="sep" aria-hidden="true">/</span>'.join(crumbs)}</nav>
-<nav class="site-links" aria-label="サイト内リンク"><a href="{to(self.output_path("docs/README.md"))}">ドキュメント</a><a href="{to("visualizations/index.html")}">図解一覧</a><a href="{to(self.output_path("FEATURES.md"))}">機能一覧</a></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="{to(self.output_path("docs/README.md"))}">ドキュメント</a><a href="{to("visualizations/index.html")}">図解一覧</a><a href="{to(self.output_path("FEATURES.md"))}">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
 </div>
 </header>
 <div class="page{' has-toc' if toc else ''}">
@@ -392,8 +394,8 @@ class Converter:
 
     def outputs(self) -> dict[str, bytes]:
         result = {self.output_path(source): self.convert(source).encode("utf-8") for source in self.sources}
-        for name in ASSETS:
-            result[posixpath.join(OUT, "assets", name)] = (ASSET_SOURCES / name).read_bytes()
+        for name, source in ASSETS.items():
+            result[posixpath.join(OUT, "assets", name)] = source.read_bytes()
         return result
 
 

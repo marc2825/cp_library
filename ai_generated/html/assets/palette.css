@@ -1,0 +1,27 @@
+/* 配色変数と文字の指定（visualizations/DESIGN.md の「配色変数」「文字」）。図解ページ（viewer.css）・図解一覧（index.css）・
+ * ドキュメント HTML（tools/build_docs_html.py が html/assets/ へ複写し、docs.css が読む）で共有する。色はここだけで決める。 */
+:root {
+  color-scheme: light;
+  --bg: #eef0f3; --surface: #ffffff; --surface-2: #f3f4f6; --ink: #171c24; --muted: #55606e;
+  --line: #d5dae1; --line-strong: #7f8a9b; --now: #1d4ed8; --on-now: #ffffff; --now-soft: #e3ecfd;
+  --changed: #c2570c; --changed-soft: #fdebd3; --changed-ink: #8a4104; --caption-bg: #171c24; --caption-ink: #ffffff;
+  --ring: #b9cdfa; --error: #b42318; --error-soft: #fdecea;
+  --sans: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12161c; --surface: #1a2029; --surface-2: #222a35; --ink: #e8edf2; --muted: #a3b1c2;
+    --line: #303a48; --line-strong: #7a889c; --now: #7ab8ff; --on-now: #0b1420; --now-soft: #16304f;
+    --changed: #f5c261; --changed-soft: #3a2f17; --changed-ink: #f5c261; --caption-bg: #222a35; --caption-ink: #e8edf2;
+    --ring: #2c5282; --error: #ff9b8f; --error-soft: #3b1d1a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12161c; --surface: #1a2029; --surface-2: #222a35; --ink: #e8edf2; --muted: #a3b1c2;
+  --line: #303a48; --line-strong: #7a889c; --now: #7ab8ff; --on-now: #0b1420; --now-soft: #16304f;
+  --changed: #f5c261; --changed-soft: #3a2f17; --changed-ink: #f5c261; --caption-bg: #222a35; --caption-ink: #e8edf2;
+  --ring: #2c5282; --error: #ff9b8f; --error-soft: #3b1d1a;
+}

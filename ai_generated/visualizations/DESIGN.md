@@ -68,7 +68,7 @@
 
 ## 配色変数
 
-共通の CSS に次の変数を置き、各ページの CSS や JS に色を直書きしません。`prefers-color-scheme` に従い、ヘッダーの表示切替で上書きできるようにします（一覧ページと同じ `data-theme` 方式）。
+次の変数を [assets/palette.css](assets/palette.css) に置き、各ページの CSS や JS に色を直書きしません。図解ページ（`viewer.css`）・図解一覧（`index.css`）・ドキュメント HTML（`html/assets/docs.css`。`tools/build_docs_html.py` が `palette.css` を `html/assets/` へ複写します）が同じファイルを読みます。`prefers-color-scheme` に従い、ヘッダーの表示切替（`data-theme`）で上書きできます。切り替えた表示は 3 種類のページで共通の保存先（`localStorage` の `cp-visualizations-theme`）に残るので、どのページで切り替えても引き継がれます。
 
 | 変数 | 役割 | ライト | ダーク |
 |---|---|---|---|
@@ -152,7 +152,8 @@
 
 | ファイル | 役割 |
 |---|---|
-| [assets/viewer.css](assets/viewer.css) | 配色変数・部品・3 列の配置（1180px 以下で 2 列、899px 以下で 1 列）・図の状態の印 |
+| [assets/palette.css](assets/palette.css) | 配色変数と文字の指定。図解ページ・図解一覧・ドキュメント HTML で共有する |
+| [assets/viewer.css](assets/viewer.css) | 部品・3 列の配置（1180px 以下で 2 列、899px 以下で 1 列）・図の状態の印 |
 | [assets/viewer.js](assets/viewer.js) | 枠の組み立て、入力欄と操作列の編集、手順の再生、タイムライン、キー操作、URL、名前で開く、表示切替。`Viewer.start(page)` で始める |
 | [assets/figures.js](assets/figures.js) | 共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒・平面の点と長方形） |
 | [assets/adapters.js](assets/adapters.js) | 旧ページの計算モデル（`range_query/legacy/*/model.js` の `build` / `trace`）を手順の列に変える。区間クエリのページだけが使う。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める |
