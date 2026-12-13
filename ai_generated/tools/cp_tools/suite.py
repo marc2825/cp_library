@@ -109,8 +109,11 @@ def main(argv=None):
     if args.jobs < 0:
         parser.error("--jobs must be nonnegative")
     jobs = args.jobs or os.cpu_count() or 1
-    compiler = compiler_command(args.compiler, args.stdlib_debug)
-    preflight(compiler, args.stdlib_debug)
+    try:
+        compiler = compiler_command(args.compiler, args.stdlib_debug)
+        preflight(compiler, args.stdlib_debug)
+    except ValueError as exc:
+        parser.error(str(exc))
 
     def one(name):
         return run_one(name, available[name], compiler, stdlib_debug=args.stdlib_debug,

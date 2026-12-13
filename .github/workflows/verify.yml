@@ -66,10 +66,12 @@ jobs:
         include:
           - shard: 1
             runners: geometry_extensions linear_algebra_extensions optimization_extensions graph_extensions tree_extensions range_query union_find
+          # b_16_20 / final_a (shard 2) and b_21_25 / transform_a (shard 3) were added by the tools review (#3);
+          # locally they take 90-160 s each under stdlib-debug.
           - shard: 2
-            runners: number_theory_extensions graph_advanced data_structure_extensions search_parsing_extensions combinatorics_extensions static_query
+            runners: number_theory_extensions graph_advanced b_16_20 data_structure_extensions search_parsing_extensions final_a combinatorics_extensions static_query
           - shard: 3
-            runners: polynomial_extensions data_structure_advanced dp_extensions utility_search string_extensions
+            runners: polynomial_extensions b_21_25 data_structure_advanced dp_extensions transform_a utility_search string_extensions
           # issue #3: runners reviewed per category (basic_utility, ...)
           - shard: 4
             runners: b_1_6 a_priority foundation_tools foundation basic_utility big_integer foundation_structures computational_geometry numerical_analysis

@@ -99,7 +99,8 @@ class Bundler:
                 if local is not None:
                     # Conditional occurrences get guards but do not suppress a
                     # later unconditional expansion (the first may be #if 0).
-                    replacement = self.expand(local, unconditional and depth == 0)
+                    # A whole-file guard's own #ifndef does not make its body conditional.
+                    replacement = self.expand(local, unconditional and depth == int(whole_guard))
                 elif include[1] == '"':
                     raise BundleError(f"missing quoted include {include[2]!r} in {path}")
             if replacement is not None:

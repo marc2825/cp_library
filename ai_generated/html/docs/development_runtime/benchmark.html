@@ -33,10 +33,10 @@ python3 -m tools.cp_tools.benchmark --config examples/development_runtime/benchm
 <li><code>configurations</code>: 一意なname（英数字/_/-）とsolver argvの配列。solverのstdinへ保存入力を渡し、stdoutを解答として保存します。</li>
 <li><code>scorer</code>: <code>{input}</code>と<code>{output}</code>の絶対ファイルパスを受け取るargv。stdinは空です。solverの正常終了後だけ実行します。</li>
 <li>solver/scorerのargvには <code>{seed}</code>、<code>{input}</code>、<code>{output}</code>、<code>{workdir}</code> を使えます。workdirはそのケースの保存ディレクトリです。コマンドのcwdは全て設定のcwd（設定ファイル基準）なので、一時ファイルが必要ならworkdir配下を使ってください。</li>
-<li><code>score_stream</code>: stdoutまたはstderr、<code>score_regex</code>: capture groupが1つの正規表現。出力全体で正確に1一致が必要です。欠落・重複・非有限値は失敗。scoreはPython floatです。</li>
+<li><code>score_stream</code>: stdout（既定）またはstderr、<code>score_regex</code>: capture groupが1つの正規表現（既定 <code>Score\s*=\s*([-+0-9.eE]+)</code>）。出力全体で正確に1一致が必要です。欠落・重複・非有限値は失敗。scoreはPython floatです。</li>
 <li><code>goal</code>: maximize（既定）/minimize、<code>timeout</code>: 各プロセスのwall-clock秒数（既定2）。</li>
 </ul>
-<p>shellは使いません。環境変数は親から継承します。<code>--jobs</code> が生成器・solver/scorerの同時実行数上限です。生成フェーズの完了後に各設定×seedを実行し、結果は設定順・指定seed順に保持します。workerはthreadですが計算本体は外部プロセスです。</p>
+<p>shellは使いません。環境変数は親から継承します。<code>--seeds</code> は既定で0〜9です。<code>--jobs</code>（既定1）が生成器・solver/scorerの同時実行数上限です。生成フェーズの完了後に各設定×seedを実行し、結果は設定順・指定seed順に保持します。workerはthreadですが計算本体は外部プロセスです。</p>
 <h2 id="保存再現集計">保存・再現・集計 <a class="heading-anchor" href="#保存再現集計" aria-label="この見出しへのリンク">#</a></h2>
 <p>未指定なら <code>build/benchmark/run-...</code>、<code>--output DIR</code> ならその新規ディレクトリへ保存します。run.jsonは設定とseed列、summary.jsonは各設定の成功/失敗数・平均・中央値・最小/最大・比較対象可否・最良名です。caseごとにinput.txt、各段階のstdout/stderr、case.json（実行argv・終了コード・timeout・時間・score）を保存します。</p>
 <p>平均・中央値等は成功ケースだけから計算しますが、<strong>最良設定の候補は指定した全seedが成功した設定だけ</strong>です。失敗を0点に置換しません。同点は設定記載順です。途中のfloat合計のoverflowを避けるため、平均と中央値の計算には正確な有理数を使って最後にfloatへ戻します。公式の相対スコア・順位計算とは別の、各ケースの生スコアの集計です。</p>

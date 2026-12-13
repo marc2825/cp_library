@@ -84,7 +84,7 @@ Pythonでは頻度指定の配列、周期・交互列、等差・等比数列�
 | alternating | — | 最大2種類を交互に配置 |
 
 整数・配列のmodeにリストを渡すと、呼び出しごとに1モードを選びます。全組合せが実現可能とは限らず、
-uniqueとall_equalの矛盾などはエラーにします。文字列固有モードとの混合リストは未対応です。
+uniqueとall_equalの矛盾などはエラーにします。`random_string` のmodeは単一のモード名だけで、リストは受け付けません。
 
 ## 文字列
 
@@ -224,7 +224,7 @@ seedは従来どおり下位64bitを使います。同一バージョン・同�
 ```sh
 make verify-generation
 python3 tools/cplib.py catalog --check
-python3 verify/generation/benchmark.py
+python3 verify/generation/benchmark.py --out build/generation-benchmark.json
 ```
 
 [独立した性質検査](../../verify/generation/test_generation.py) で、BFSによる連結・到達可能性、

@@ -239,6 +239,20 @@ class Bundle(unittest.TestCase):
         source = self.put("main.cpp", '#include <iostream>\n#include "guard.hpp"\n#include "guard.hpp"\nint main(){int x=0;\n#define ITEM(a) x+=a;\n#include "repeat.hpp"\n#include "repeat.hpp"\nstd::cout<<x;}\n')
         self.compile_run(source, "6")
 
+    def test_whole_guard_body_is_unconditional(self):
+        # The guard's own #ifndef is not a condition: inner.hpp reached through outer.hpp is not expanded again.
+        self.put("inner.hpp", '#ifndef INNER\n#define INNER\nstruct Inner { int x = 4; };\n#endif\n')
+        self.put("outer.hpp", '#ifndef OUTER\n#define OUTER\n#include "inner.hpp"\n#ifdef EXTRA\n#include "extra.hpp"\n#endif\n#endif\n')
+        self.put("extra.hpp", '#pragma once\nconstexpr int extra = 3;\n')
+        source = self.put("main.cpp", '#include <iostream>\n#include "outer.hpp"\n#include "inner.hpp"\n#include "extra.hpp"\nint main(){std::cout<<Inner{}.x+extra;}\n')
+        flat = bundle(source, [self.root])
+        self.assertEqual(flat.count("struct Inner"), 1)
+        self.assertIn("// already included: inner.hpp", flat)
+        # extra.hpp sits inside #ifdef EXTRA, so the later include must still expand it.
+        self.assertEqual(flat.count("constexpr int extra"), 2)
+        self.compile_run(source, "7")
+        self.compile_run(source, "7", ["-DEXTRA"])
+
     def test_errors_and_splicing(self):
         self.put("a.hpp", '#include "a.hpp"\n')
         for source in ['#include "missing.hpp"', '#include HEADER', '#include "a.hpp"']:

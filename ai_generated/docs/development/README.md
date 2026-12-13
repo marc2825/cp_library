@@ -31,7 +31,7 @@ node verify/visualizations/development_model_test.js
 node verify/visualizations/development_browser_test.mjs --browser /path/to/chromium
 ```
 
-通常検証は標準Python・g++・Boostヘッダで動きます。バンドラの元ファイルと展開後ファイルをDebug/Releaseでコンパイルし、同一入力の出力を比較します。5組の実プログラム、80 seedのC++ DSU対Python探索、生成器の連結性・閉路・幾何条件、異常終了・失敗保存・再実行・timeout・POSIX子プロセス終了を確認します。サニタイザはC++実行にASan/UBSanを付けます。
+通常検証は標準Python・g++・Boostヘッダで動きます。バンドラの元ファイルと展開後ファイルをDebug/Releaseでコンパイルし、同一入力の出力を比較します。5組の実プログラム、バンドラの乱択300構成とGCCの前処理結果の一致、80 seedのC++ DSU対Python探索、生成器の連結性・閉路・幾何条件、異常終了・失敗保存・再実行・timeout・POSIX子プロセス終了を確認します。サニタイザはC++実行にASan/UBSanを付けます。
 
 固定版verifier自体の接続確認は、[依存](../../.competitive-verifier/requirements.txt)を入れた仮想環境で `python verify/run_development.py --with-verifier` を実行します。未コミットの追加も検査できるよう、一時ディレクトリに必要なファイルだけをGit snapshotとしてコピーします。実リポジトリのindexは変更しません。standaloneの実行・文書生成・3オンライン問題の設定と依存解決までを検査し、テストケースのダウンロードは行いません。
 

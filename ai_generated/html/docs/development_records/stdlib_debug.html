@@ -63,7 +63,7 @@ python3 -m tools.cp_tools.suite --stdlib-debug --sanitize --runners union_find
 </tr>
 </tbody>
 </table></div>
-<p>debug modeはlibstdc++を必要とし、実行前に実コンパイル・起動でマクロと標準ライブラリを検査します。libc++向けの設定を提供したものではありません。<code>NDEBUG</code>とは独立しており、既存runnerがDebug/Release双方を試す場合は両方に適用します。<code>--compiler</code> からdebug用マクロを別指定することは避け、launcherの選択を使います。</p>
+<p>debug modeはlibstdc++を必要とし、実行前に実コンパイル・起動でマクロと標準ライブラリを検査します。libc++向けの設定を提供したものではありません。<code>NDEBUG</code>とは独立しており、既存runnerがDebug/Release双方を試す場合は両方に適用します。<code>--compiler</code> に <code>_GLIBCXX_DEBUG</code> などのdebug用マクロを含めるとエラー（終了コード2）にし、launcherの <code>--stdlib-debug</code> で選ばせます。</p>
 <p>libstdc++ debug modeは標準コンテナのサイズや動作を変えます。コンテナを渡し合う翻訳単位は同じ設定でコンパイルする必要があります。この入口はrunnerのコンパイラコマンド全体へフラグを付け、新しく一時バイナリを作ります。事前に作った異なる設定のオブジェクトとの混在は対象外です。バックトレース用の追加ライブラリは要求しません。</p>
 <p><code>--timeout</code> はrunner単位の秒数（既定1800秒）、<code>--output</code> はstdout/stderrの保存先、<code>--evidence</code> は実行記録の保存先を変更します。0終了かつ実行中にソースが変化しなかった場合に成功を記録します。失敗があるとlauncherは1を返し、残る指定runnerの実行を続けます。timeoutや中断時はPOSIXでprocess groupを終了します。</p>
 <p>対象選択はrunner単位です。ASan/UBSan、標準コンテナの検査、独立した素朴解との比較はそれぞれ異なる不具合を検出するため、既存の通常・サニタイザ検証と組み合わせて使います。オンラインジャッジ用のcompetitive-verifier設定にはこのモードを強制しません。</p>

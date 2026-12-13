@@ -32,8 +32,9 @@
 <h2 id="ciの範囲">CIの範囲 <a class="heading-anchor" href="#ciの範囲" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../../../.github/workflows/verify.yml">workflow</a>はpush・pull request・手動実行で動きます。</p>
 <ul>
-<li>local job: 開発ツールのテスト、図解モデル、既存graph/treeの回帰検証。</li>
-<li>suite job: 各カテゴリのrunnerをstdlib-debugで実行。3台に分割し、各台でも <code>--jobs 0</code> で並列実行します。分割はCIでの実測時間で均等にしています。</li>
+<li>local job: 開発ツール（<code>make verify-development</code>・<code>verify-generation</code>・<code>verify-development-runtime</code>・<code>verify-development-records</code>・<code>verify-provenance</code>）、機能カタログの検査、図解のモデルテストすべて、<code>make check-site</code>（生成済みHTMLと図解一覧が最新か）。<code>run_graph_tree.py</code>・<code>run_advanced.py</code>・<code>run_dp_optimization.py</code> もここで通常のビルドで実行します（後の2件はstdlib-debugでは時間がかかりすぎるため）。</li>
+<li>browser job: 図解ページすべてのブラウザテスト（<code>make verify-visualizations-browser</code>）。</li>
+<li>suite job: カテゴリごとのrunnerをstdlib-debugで実行。7台に分割し、各台でも <code>--jobs 0</code> で並列実行します。分割はCIでの実測時間で均等にしています。<code>verify/run_*.py</code> の62件のうち、ここに入らない7件（開発ツールの4件とgraph_tree・advanced・dp_optimization）はlocal jobで動かします。</li>
 <li>report job: suite jobの実行記録を集めて <code>make verification-report</code> を生成し、artifactとして保存。</li>
 <li>online job: <a href="../../../.competitive-verifier/targets.json">targets.json</a>のUnion-Find、Point Add Range Sum、Suffix Arrayと、FastIO/BigInt/RollbackArrayのstandalone smoke。</li>
 <li><code>build/verifier/resolved.json</code>、<code>result.json</code>、<code>docs/</code>をartifactとして保存。検証失敗も終了コードへ反映し、古い成功結果は再利用しません。</li>

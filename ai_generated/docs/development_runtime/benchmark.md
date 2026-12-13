@@ -25,10 +25,10 @@ python3 -m tools.cp_tools.benchmark --config examples/development_runtime/benchm
 - `configurations`: 一意なname（英数字/_/-）とsolver argvの配列。solverのstdinへ保存入力を渡し、stdoutを解答として保存します。
 - `scorer`: `{input}`と`{output}`の絶対ファイルパスを受け取るargv。stdinは空です。solverの正常終了後だけ実行します。
 - solver/scorerのargvには `{seed}`、`{input}`、`{output}`、`{workdir}` を使えます。workdirはそのケースの保存ディレクトリです。コマンドのcwdは全て設定のcwd（設定ファイル基準）なので、一時ファイルが必要ならworkdir配下を使ってください。
-- `score_stream`: stdoutまたはstderr、`score_regex`: capture groupが1つの正規表現。出力全体で正確に1一致が必要です。欠落・重複・非有限値は失敗。scoreはPython floatです。
+- `score_stream`: stdout（既定）またはstderr、`score_regex`: capture groupが1つの正規表現（既定 `Score\s*=\s*([-+0-9.eE]+)`）。出力全体で正確に1一致が必要です。欠落・重複・非有限値は失敗。scoreはPython floatです。
 - `goal`: maximize（既定）/minimize、`timeout`: 各プロセスのwall-clock秒数（既定2）。
 
-shellは使いません。環境変数は親から継承します。`--jobs` が生成器・solver/scorerの同時実行数上限です。生成フェーズの完了後に各設定×seedを実行し、結果は設定順・指定seed順に保持します。workerはthreadですが計算本体は外部プロセスです。
+shellは使いません。環境変数は親から継承します。`--seeds` は既定で0〜9です。`--jobs`（既定1）が生成器・solver/scorerの同時実行数上限です。生成フェーズの完了後に各設定×seedを実行し、結果は設定順・指定seed順に保持します。workerはthreadですが計算本体は外部プロセスです。
 
 ## 保存・再現・集計
 

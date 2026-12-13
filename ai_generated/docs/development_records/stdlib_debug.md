@@ -24,7 +24,7 @@ python3 -m tools.cp_tools.suite --stdlib-debug --sanitize --runners union_find
 | `--sanitize` | sanitize | 各runnerの既存ASan/UBSan設定 |
 | 両方 | stdlib-debug-sanitize | debug modeと既存サニタイザ設定 |
 
-debug modeはlibstdc++を必要とし、実行前に実コンパイル・起動でマクロと標準ライブラリを検査します。libc++向けの設定を提供したものではありません。`NDEBUG`とは独立しており、既存runnerがDebug/Release双方を試す場合は両方に適用します。`--compiler` からdebug用マクロを別指定することは避け、launcherの選択を使います。
+debug modeはlibstdc++を必要とし、実行前に実コンパイル・起動でマクロと標準ライブラリを検査します。libc++向けの設定を提供したものではありません。`NDEBUG`とは独立しており、既存runnerがDebug/Release双方を試す場合は両方に適用します。`--compiler` に `_GLIBCXX_DEBUG` などのdebug用マクロを含めるとエラー（終了コード2）にし、launcherの `--stdlib-debug` で選ばせます。
 
 libstdc++ debug modeは標準コンテナのサイズや動作を変えます。コンテナを渡し合う翻訳単位は同じ設定でコンパイルする必要があります。この入口はrunnerのコンパイラコマンド全体へフラグを付け、新しく一時バイナリを作ります。事前に作った異なる設定のオブジェクトとの混在は対象外です。バックトレース用の追加ライブラリは要求しません。
 
