@@ -182,17 +182,20 @@
         for (const e of g.adj[v]) { if (removed[e.to] || e.to === localParent[v]) continue; localParent[e.to] = v; order.push(e.to); }
       }
       for (let i = order.length - 1; i >= 0; i--) if (localParent[order[i]] !== -1) size[localParent[order[i]]] += size[order[i]];
-      const total = order.length;
-      let center = start;
+      const total = order.length, largestOf = [];
+      let center = -1;
+      // C++ は最初に条件を満たした頂点で打ち切る。図のために残りの頂点の値も求めるが、選ぶ重心は同じ
       for (const v of order) {
         let largest = total - size[v];
         for (const e of g.adj[v]) if (!removed[e.to] && localParent[e.to] === v) largest = Math.max(largest, size[e.to]);
-        if (largest <= Math.floor(total / 2)) { center = v; break; }
+        largestOf.push(largest);
+        if (center === -1 && largest <= Math.floor(total / 2)) center = v;
       }
+      if (center === -1) center = start;
       parent[center] = previous; level[center] = previous === -1 ? 0 : level[previous] + 1; componentSize[center] = total;
       if (previous === -1) roots.push(center);
       removed[center] = true;
-      onCenter(center, order.slice(), previous);
+      onCenter(center, order.slice(), previous, {size: order.map(v => size[v]), largest: largestOf});
       for (const e of g.adj[center]) if (!removed[e.to]) tasks.push([e.to, center]);
     }
     return {parent, level, componentSize, roots};
@@ -1001,7 +1004,131 @@
     return {steps, answers, result: {nodes: tt.nodes.length}, raw: {answers}};
   }
 
-  const MODELS = {virtual_tree: virtualTree, dsu_on_tree: dsuOnTree, tree_hash: treeHash, tree_center: treeCenter, prufer_code: pruferCode,
+  // ---- HL 分解（heavy_light_decomposition.hpp）-------------------------------------------
+  // pos は重い子を先にたどる順。部分木は pos の 1 区間、パスは O(log n) 個の区間（PathSegment）になる
+  function heavyLightDecompositionMode(input) {
+    const g = readTree(input, {minN: 1}), n = g.n, r = integer(input.root, 0, n - 1, "根 root ");
+    const ops = readOps(input, {path: ["int", "int"], path_edges: ["int", "int"], lca: ["int", "int"], subtree: ["int"]}, 10);
+    const answers = {}, cpp = {}, h = heavyLight(g, r), t = h.tree;
+    const heavyEdges = range(0, n).filter(v => t.parent[v] !== -1 && h.heavy[t.parent[v]] === v).map(v => t.parentEdge[v]);
+    let stage = 0, built = 0, pending = [], marked = null;
+    const segText = s => `${interval([s.l, s.r])}${s.reversed ? "（逆順）" : ""}`;
+    const covered = segs => new Set(segs.flatMap(s => range(s.l, s.r)));
+    const {steps, emit} = recorder(({active = []}) => {
+      const placed = new Set(h.at.slice(0, built));
+      const sub = range(0, n).map(v => (stage < 2 ? `size ${t.size[v]}` : placed.has(v) ? `pos ${h.pos[v]}` : ""));
+      const states = h.at.map((_, i) => (i >= built ? "later" : marked ? (marked.has(i) ? "mark" : "outside") : ""));
+      return {state: {subtree_size: t.size, heavy: stage >= 1 ? h.heavy : "—", head: range(0, n).map(v => (placed.has(v) ? h.head[v] : "—")),
+        pos: range(0, n).map(v => (placed.has(v) ? h.pos[v] : "—")), stack: stage === 2 && built < n ? pending : "—"},
+        panels: [treePanel(`根 ${r} の木（太線は重い辺、太枠は heavy path の先頭。頂点の下は${stage < 2 ? "部分木の大きさ" : " pos"}）`, g, t, {mark: stage >= 1 ? heavyEdges : [], sub, active,
+          classes: range(0, n).map(v => (placed.has(v) && h.head[v] === v ? "root" : ""))}),
+          strip("vertex_at（pos の順。heavy path は連続した区間。印は答えの区間）", h.at.slice(), {states, labels: h.at.map((_, i) => i)})]};
+    });
+    emit(`RootedTree(g, ${r})`, `根 ${r} から DFS して、各頂点の部分木の大きさを求めます${t.roots.length > 1 ? `（森なので、残りの成分は頂点 ${t.roots.slice(1).join(", ")} を根にします）` : ""}。`, -1);
+    stage = 1;
+    emit("heavy[v]：部分木が最も大きい子", "各頂点の子のうち、部分木が真に大きい最初の子（隣接リストの順）を重い子にします。太線が重い辺で、重い辺だけをたどる道が heavy path です。根から葉までのパスが通る軽い辺は O(log n) 本です。", -1);
+    stage = 2;
+    const order = [];
+    heavyLight(g, r, (v, stack) => order.push({v, stack}));
+    for (const {v, stack} of order) {
+      built++; pending = stack;
+      emit(`pos[${v}] = ${h.pos[v]}`, `スタックから ${v} を取り出して次の位置に置きます（head[${v}] = ${h.head[v]}${h.head[v] === v ? "：新しい heavy path の先頭" : ""}）。軽い子を先に積み、重い子を最後に積むので、次は重い子が続きます。`, -1, {active: [v]});
+    }
+    ops.forEach(([name, a, b], k) => {
+      integer(a, 0, n - 1, `${k + 1} 番目の操作の頂点 `);
+      if (b !== undefined) integer(b, 0, n - 1, `${k + 1} 番目の操作の頂点 `);
+      marked = null;
+      if (name === "subtree") {
+        const l = h.pos[a], rr = l + t.size[a];
+        marked = new Set(range(l, rr)); answers[k] = interval([l, rr]); cpp[k] = `${l},${rr}`;
+        emit(`subtree_interval(${a}) = ${answers[k]}`, `${a} の部分木は pos の連続区間 [pos[${a}], pos[${a}] + size[${a}]) = ${answers[k]} です（頂点 ${set(h.at.slice(l, rr).sort((x, y) => x - y))}）。`, k, {active: [a]});
+        return;
+      }
+      const call = name === "lca" ? `lca(${a}, ${b})` : `path_segments(${a}, ${b}${name === "path_edges" ? ", true" : ""})`;
+      if (t.component[a] !== t.component[b]) {
+        if (name === "lca") { answers[k] = -1; cpp[k] = "-1"; emit(`${call} = −1`, `${a} と ${b} は別の成分なので −1 を返します。`, k, {active: [a, b]}); }
+        else { answers[k] = "例外 assert（別の成分）"; cpp[k] = "ERR"; emit(`${call}：別の成分`, "u と v が別の成分です。C++ は assert(tree.same_component(u, v)) で止まります（NDEBUG では未定義の動作）。", k, {active: [a, b]}); }
+        return;
+      }
+      let u = a, v = b;
+      const left = [], right = [];
+      while (h.head[u] !== h.head[v]) {
+        if (name === "lca") {
+          if (t.depth[h.head[u]] < t.depth[h.head[v]]) [u, v] = [v, u];
+          const from = u; u = t.parent[h.head[u]];
+          emit(`${from} → ${u}`, `head が違います。head が深い側の ${from} を、heavy path の先頭 ${h.head[from]} の親 ${u} へ上げます。`, k, {active: [u, v]});
+        } else if (t.depth[h.head[u]] >= t.depth[h.head[v]]) {
+          const seg = {l: h.pos[h.head[u]], r: h.pos[u] + 1, reversed: true}, from = u;
+          left.push(seg); u = t.parent[h.head[u]]; marked = covered([...left, ...right]);
+          emit(`u 側の区間 ${segText(seg)}`, `head が深い u 側（${from}）の heavy path の区間 [pos[${h.head[from]}], pos[${from}] + 1) を取り、u を ${u === -1 ? "−1" : u} へ上げます。u から v へ進む向きでは pos が減る向きなので逆順です。`, k, {active: [u, v].filter(x => x >= 0)});
+        } else {
+          const seg = {l: h.pos[h.head[v]], r: h.pos[v] + 1, reversed: false}, from = v;
+          right.push(seg); v = t.parent[h.head[v]]; marked = covered([...left, ...right]);
+          emit(`v 側の区間 ${segText(seg)}`, `head が深い v 側（${from}）の heavy path の区間 [pos[${h.head[from]}], pos[${from}] + 1) を取り、v を ${v} へ上げます。v 側の区間は最後に逆の順で並べます。`, k, {active: [u, v]});
+        }
+      }
+      if (name === "lca") {
+        const w = t.depth[u] < t.depth[v] ? u : v;
+        answers[k] = w; cpp[k] = String(w);
+        emit(`${call} = ${w}`, `同じ heavy path に入ったので、浅い方の ${w} が LCA です。`, k, {active: [w]});
+        return;
+      }
+      const l = Math.min(h.pos[u], h.pos[v]) + (name === "path_edges" ? 1 : 0), rr = Math.max(h.pos[u], h.pos[v]) + 1;
+      if (l < rr) left.push({l, r: rr, reversed: h.pos[u] > h.pos[v]});
+      const segs = [...left, ...right.slice().reverse()];
+      marked = covered(segs);
+      const walk = segs.flatMap(s => (s.reversed ? range(s.l, s.r).reverse() : range(s.l, s.r)).map(i => h.at[i]));
+      answers[k] = segs.map(segText).join(" ") || "なし";
+      cpp[k] = segs.map(s => `${s.l},${s.r},${s.reversed ? 1 : 0}`).join(" ");
+      const lcaNote = name === "path_edges" ? `辺の値は子の位置に置くので、LCA ${h.pos[u] < h.pos[v] ? u : v} の位置は除きます。` : "";
+      emit(`${call} = ${answers[k]}`, `同じ heavy path に入ったので、${u} と ${v} の間の区間を足し、v 側の区間を逆の順で後ろにつなげます。${lcaNote}区間を順にたどると ${walk.length ? walk.join(" → ") : "（空）"} です${name === "path_edges" ? "（頂点は、その頂点と親を結ぶ辺を表します）" : ""}。`, k, {active: [a, b]});
+    });
+    return {steps, answers, result: {pos: vec(h.pos), head: vec(h.head), heavy: vec(h.heavy)}, raw: {pos: h.pos, head: h.head, heavy: h.heavy, answers: cpp}};
+  }
+
+  // ---- 重心分解（centroid_decomposition.hpp）---------------------------------------------
+  // タスク (start, 親の重心) をスタックから取り出し、成分を BFS で集めて重心を選び、取り除いて分ける
+  function centroidDecompositionMode(input) {
+    const g = readTree(input, {minN: 1}), n = g.n, t = rootedTree(g, 0), events = [];
+    const cd = centroidDecomposition(g, (center, order, previous, info) => events.push({center, order, previous, ...info}));
+    const decided = new Set(), removed = new Set(), tasks = t.roots.map(x => [x, -1]);
+    let current = null, phase = "";
+    const {steps, emit} = recorder(() => {
+      const inComponent = new Map((current ? current.order : []).map((v, i) => [v, i]));
+      const sub = range(0, n).map(v => (decided.has(v) ? `level ${cd.level[v]}` : inComponent.has(v)
+        ? (phase === "collect" ? `size ${current.size[inComponent.get(v)]}` : `残り ${current.largest[inComponent.get(v)]}`) : ""));
+      const cut = range(0, g.edges.length).filter(id => removed.has(g.edges[id][0]) || removed.has(g.edges[id][1]));
+      const g2 = {n, weighted: false, edges: range(0, n).filter(v => decided.has(v) && cd.parent[v] !== -1).map(v => [cd.parent[v], v, 1])};
+      g2.adj = adjacency(g2);
+      const firstRoot = cd.roots.find(x => decided.has(x));
+      const t2 = rootedTree(g2, firstRoot === undefined ? 0 : firstRoot);
+      return {state: {parent: range(0, n).map(v => (decided.has(v) ? cd.parent[v] : "—")), level: range(0, n).map(v => (decided.has(v) ? cd.level[v] : "—")),
+        component_size: range(0, n).map(v => (decided.has(v) ? cd.componentSize[v] : "—")), roots: cd.roots.filter(x => decided.has(x)), tasks: tasks.map(([s, p]) => `(${s}, ${p})`)},
+        panels: [treePanel("元の木（点線は取り除いた重心につながる辺、太枠は重心。頂点の下は成分内の値と、重心の level）", g, t, {dashed: cut, sub, edgeLabel: () => "",
+          active: current ? (phase === "collect" ? current.order : [current.center]) : [], classes: range(0, n).map(v => (decided.has(v) ? "root" : ""))}),
+          treePanel("重心分解木（parent が親。まだ重心になっていない頂点は「未定」）", g2, t2, {edgeLabel: () => "", sub: range(0, n).map(v => (decided.has(v) ? `level ${cd.level[v]}` : "未定")),
+            active: current && phase === "center" ? [current.center] : []}),
+          strip("tasks（(start, 親の重心) のスタック。右端から取り出す）", tasks.map(([s, p]) => `(${s}, ${p})`))]};
+    });
+    emit("CentroidDecomposition(g)", `成分ごとの根 ${list(t.roots)} について、タスク (根, −1) を積みます。`);
+    for (const ev of events) {
+      const [start, previous] = tasks.pop(), total = ev.order.length;
+      if (start !== ev.order[0] || previous !== ev.previous) fail("重心分解のタスクの順が C++ と合いません。");
+      current = ev; phase = "collect";
+      emit(`成分を集める（start ${start}${previous === -1 ? "" : `、親の重心 ${previous}`}）`, `タスク (${start}, ${previous}) を取り出し、取り除いていない頂点だけを BFS でたどって成分 ${set(ev.order.slice().sort((x, y) => x - y))}（${total} 頂点）を集めます。start を根にした部分木の大きさ size を、BFS の逆順に足して求めます。`);
+      decided.add(ev.center); removed.add(ev.center); phase = "center";
+      const pushed = g.adj[ev.center].filter(e => !removed.has(e.to)).map(e => [e.to, ev.center]);
+      tasks.push(...pushed);
+      emit(`重心 ${ev.center}（level ${cd.level[ev.center]}）`, `各頂点 v を取り除いたときに残る最大の部分 max(total − size[v], 子の size) を求め、BFS の順で最初に ⌊${total} / 2⌋ = ${Math.floor(total / 2)} 以下になった ${ev.center} を重心にします。parent = ${ev.previous}、level = ${cd.level[ev.center]}、component_size = ${total}。${pushed.length ? `${ev.center} を取り除いてできる成分ごとに、タスク ${pushed.map(([s, p]) => `(${s}, ${p})`).join("・")} を積みます。` : "隣はすべて取り除き済みなので、新しいタスクはありません。"}`);
+    }
+    current = null;
+    const depth = Math.max(...cd.level) + 1;
+    emit(`完成（重心分解木の段数 ${depth}）`, `どの頂点もちょうど 1 回重心になります。成分の大きさが毎回半分以下になるので、段数は ⌊log₂ n⌋ + 1 以下です（n = ${n} なら ${Math.floor(Math.log2(n)) + 1} 以下）。v の祖先の重心を parent でたどると O(log n) 個です。`);
+    return {steps, answers: {}, result: {parent: vec(cd.parent), level: vec(cd.level), component_size: vec(cd.componentSize), roots: vec(cd.roots)},
+      raw: {parent: cd.parent, level: cd.level, component_size: cd.componentSize, roots: cd.roots}};
+  }
+
+  const MODELS = {heavy_light_decomposition: heavyLightDecompositionMode, centroid_decomposition: centroidDecompositionMode, virtual_tree: virtualTree, dsu_on_tree: dsuOnTree, tree_hash: treeHash, tree_center: treeCenter, prufer_code: pruferCode,
     rerooted_subtree: rerootedSubtree, tree_isomorphism: treeIsomorphism, tree_distance_distribution: treeDistanceDistribution, contour_query: contourQuery,
     static_top_tree: staticTopTreeMode, dynamic_rerooting: dynamicRerooting, dynamic_tree_diameter: dynamicTreeDiameter};
   function run(id, input) {

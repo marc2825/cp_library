@@ -357,6 +357,8 @@ window.VisualizationEntries = [
 {"title":"木 DP（独立集合の数）","page":"tree","mode":"dp","category":"木アルゴリズム","terms":"dp tree dp Tree DP の基本テンプレート tree 木アルゴリズム"},
 {"title":"全方位木 DP（距離の和）","page":"tree","mode":"rerooting","category":"木アルゴリズム","terms":"rerooting 全方位木DP（Rerooting） tree 木アルゴリズム"},
 {"title":"DSU on Tree（部分木ごとの色の種類数）","page":"tree","mode":"dsu_on_tree","category":"木アルゴリズム","terms":"dsu on tree 木アルゴリズム：DSU on Tree DSU Union-Find tree 木アルゴリズム 素集合データ構造 連結性"},
+{"title":"HL 分解（heavy path と pos の区間）","page":"tree","mode":"heavy_light_decomposition","category":"木アルゴリズム","terms":"heavy light decomposition HL 分解（Heavy-Light Decomposition） tree 木アルゴリズム"},
+{"title":"重心分解（重心を取り除いて成分を分ける）","page":"tree","mode":"centroid_decomposition","category":"木アルゴリズム","terms":"centroid decomposition 木の重心・重心分解 tree 木アルゴリズム"},
 {"title":"根を変えたときの部分木（HLD の区間）","page":"tree","mode":"rerooted_subtree","category":"木アルゴリズム","terms":"rerooted subtree 根変更時の部分木 tree 木アルゴリズム"},
 {"title":"Contour Query（距離帯の和・距離帯への加算）","page":"tree","mode":"contour_query","category":"木アルゴリズム","terms":"contour query 木アルゴリズム：Contour Query tree 木アルゴリズム"},
 {"title":"木の距離分布（重心分解と畳み込み）","page":"tree","mode":"tree_distance_distribution","category":"木アルゴリズム","terms":"tree distance distribution 木の距離分布 tree 木アルゴリズム"},
