@@ -246,6 +246,25 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{inverse:"nullopt（逆行列が無い）"});
 
+  // ---- 擬似コード：行列累乗・連立一次方程式はどの手順でも行を塗る。XOR 基底は入力と「基底の構築が完了」のほかで塗り、insert・max_xor の呼び出しを出す ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  for(const [mode,count,last] of [["power",6,"6"],["gauss",14,"13,14"],["xor",14,"13"]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count}`);
+    await check(`(()=>{for(let i=0;i<Viewer.current.steps;i++){if(i)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+      const title=document.getElementById('step-title').textContent,lit=!!document.querySelector('#code li.now');
+      if(lit===('${mode}'==='xor'&&/^(ビットベクトルとして読む|基底の構築が完了)/.test(title)))return false;}return true;})()`);
+    await check(`${nowLines}==='${last}'`);
+  }
+  // C++ の使用例は 3, 5, 6 を入れて max_xor(0)。2 手順目は insert(3) の始め
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='1' && document.getElementById('code-calls').textContent==='呼び出し中：insert(3)'`);
+  await key("End");
+  await check(`document.getElementById('code-calls').textContent==='呼び出し中：max_xor(0)'`);
+  for(const mode of ["matrix","product"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("matrix");
   await key("k",{ctrl:true});
@@ -276,7 +295,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`linear_algebra browser: ${modes.length} modes with every example and step, matrix grids/strips/tables, 26 edited inputs, input errors, search and 390px layout passed`);
+  console.log(`linear_algebra browser: ${modes.length} modes with every example and step, matrix grids/strips/tables, pseudo-code lines, 26 edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

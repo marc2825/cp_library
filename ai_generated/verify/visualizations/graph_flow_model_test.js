@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {trace}=require('../../visualizations/graph_flow/model.js');
+const M=require('../../visualizations/graph_flow/model.js');const {trace}=M;
 let batches=0,frames=0,seed=390039;
 const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);};
 function cut(n,edges,s,t){let best=Infinity;for(let mask=0;mask<2**n;++mask)if((mask>>s&1)&&!(mask>>t&1)){let value=0;for(const[u,v,c]of edges)if((mask>>u&1)&&!(mask>>v&1))value+=c;best=Math.min(best,value);}return best;}
@@ -32,4 +32,28 @@ for(let trial=0;trial<180;++trial){const n=2+random(7),source=random(n),sink=(so
   const leftSize=random(7),rightSize=random(7),matchingEdges=leftSize&&rightSize?Array.from({length:random(19)},()=>[random(leftSize),random(rightSize)]):[];matchingCheck({leftSize,rightSize,edges:matchingEdges});}
 for(const input of [{n:2,source:0,sink:0,edges:[]},{n:2,source:0,sink:1,edges:[[0,2,1]]},{n:2,source:0,sink:1,edges:[[0,1,-1]]},{n:2,source:0,sink:1,edges:[],limit:-1}])assert.throws(()=>trace('dinic',input));
 assert.throws(()=>trace('matching',{leftSize:0,rightSize:1,edges:[[0,0]]}));
-console.log(`flow model: ${batches} batches / ${frames} snapshots; cut enumeration, matching subset DP, feasible flows, residual reachability, reverse paths and snapshots passed`);
+// 擬似コードの行（Dinic）：初期状態と min_cut の手順のほかは、どの手順も題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる
+{
+  const rules=[[/^第 \d+ 段階: BFS/,[2]],[/の level = \d+$/,[2]],[/^終点へ到達できない/,[3]],[/^レベルが一つ増える辺/,[4]],[/^増加路が見つかった/,[8]],[/流して残余容量を更新$/,[9,16]],
+    [/から先へ進めない$/,null],[/^増加路を伸ばす/,[10,14]],[/^残余辺で始点側/,undefined],[/を始点側へ$/,undefined],[/^(最大流と最小カットが確定|流量上限で停止)/,undefined]];
+  // while の見出しと path を作り直す行、return（いつも min_cut の手順が続く）
+  const unused=[1,5,6,7,17],hit=new Set();
+  let x=1013904223;const rand=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  for(let trial=0;trial<300;++trial){
+    const n=2+rand(5),edges=[];for(let i=0,m=rand(10);i<m;++i)edges.push([rand(n),rand(n),rand(5)]);
+    const source=rand(n);let sink=rand(n-1);if(sink>=source)++sink;
+    const input={n,source,sink,edges,limit:rand(3)?null:rand(6)};
+    const {frames}=M.trace("dinic",input);
+    assert.equal(frames[0].line,undefined);
+    for(const f of frames.slice(1)){
+      const rule=rules.find(([re])=>re.test(f.title));assert.ok(rule,`no rule for "${f.title}"`);
+      // 始点から先へ進めないときは、親がないので流せずに段階を終える（15 行目）
+      const want=rule[1]===null?(Number(f.title.match(/^(\d+)/)[1])===source?[10,11,12,15]:[10,11,12,13]):rule[1];
+      assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),want,f.title);
+      [].concat(f.line??[]).forEach(line=>{assert.ok(line>=1&&line<=M.code.dinic.length);hit.add(line);});
+    }
+  }
+  assert.deepEqual(M.code.dinic.map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unused.includes(line)),[]);
+  for(const mode of ["cut","matching"])assert.ok(M.trace(mode,mode==="cut"?{n:3,source:0,sink:2,edges:[[0,1,1],[1,2,1]]}:{leftSize:2,rightSize:2,edges:[[0,0],[1,0],[1,1]]}).frames.every(f=>!("line" in f)),mode);
+}
+console.log(`flow model: ${batches} batches / ${frames} snapshots; cut enumeration, matching subset DP, feasible flows, residual reachability, reverse paths, snapshots and Dinic pseudo-code lines passed`);

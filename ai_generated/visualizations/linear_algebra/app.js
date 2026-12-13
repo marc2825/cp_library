@@ -127,7 +127,7 @@
       const steps = out.frames.map((f, i) => ({title: f.title, detail: f.description, op: i ? 0 : -1,
         state: mode === "xor" ? {rank: String(f.rank), 段階: STAGES[f.stage] || f.stage} : mode === "power" ? {used: String(f.used), remaining: String(f.remaining)}
           : mode === "gauss" ? {rank: String(f.rank), 段階: STAGES[f.stage] || f.stage} : {段階: STAGES[f.stage] || f.stage},
-        panels: corePanels(mode, f, c)}));
+        panels: corePanels(mode, f, c), line: f.line, calls: f.calls}));
       const r = out.result;
       if (mode === "xor") return {steps, answers: {}, result: {value: String(r)}};
       if (mode === "gauss") return {steps, answers: {}, result: {status: {none: "no_solution（解なし）", unique: "unique（一意）", multiple: "multiple（自由変数あり）"}[r.status],
@@ -136,7 +136,7 @@
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   function variant(id, menuGroup, def) {
     const model = def.integer ? LI : LF;
@@ -233,7 +233,7 @@
         "double は残りの行で絶対値が最大の値を pivot にし（部分ピボット選択）、|x| ≤ epsilon を 0 とみなします。mod 版（PrimeField）は最初の 0 でない値を選びます。",
         "status は no_solution・unique・multiple。解があれば particular（自由変数を 0 にした解）と nullspace_basis（自由変数を 1 つずつ 1 にした零空間の基底）を返します。",
         "b の長さが行数と違う・epsilon が正の有限値でない・値が有限でないと invalid_argument。整数型は static_assert でコンパイルエラーです（gauss_jordan_mod を使う）。"],
-      omissions: [CORE_OMIT],
+      omissions: [CORE_OMIT, "擬似コードの n は A の行数、m は列数です。pivot は、double なら残りの行で絶対値が最大の係数、mod なら最初の 0 でない係数を選びます。"],
     }),
     core("xor", G_SOLVE, {
       name: "xor_basis", title: "XOR 基底 XorBasis", keywords: "xor basis 線形基底 GF(2) max_xor min_xor contains 掃き出し",

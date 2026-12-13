@@ -235,6 +235,20 @@ try {
   await set("#op-kind","set_enabled");await set("#op-arg-0",9);await set("#op-arg-1",1);await click("#op-add");
   await check("document.getElementById('add-error').textContent.includes('辺の番号') && Viewer.current.input.ops.length===6");
 
+  // ---- 擬似コード：Dinic は最初の手順と、最小カットを調べる手順・流量上限で止まる手順のほかで行を塗る。最小カット・マッチングには付けない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  await load("dinic");
+  await key("Home");
+  await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===17`);
+  await check(`(()=>{for(let i=0;i<Viewer.current.steps;i++){if(i)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+    const title=document.getElementById('step-title').textContent,lit=!!document.querySelector('#code li.now');
+    if(lit===/^(残余ネットワークを用意|残余辺で始点側|最大流と最小カットが確定|流量上限で停止|.+ を始点側へ)/.test(title))return false;}return true;})()`);
+  // 最初の例は流量上限で止まる。最後の手順は塗らず、そこから戻って最初に塗られるのは流して total を足す 9・16 行目
+  await key("End");
+  await check(`${nowLines}===''`);
+  await check(`(()=>{for(let i=0;i<Viewer.current.steps&&!document.querySelector('#code li.now');i++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true,cancelable:true}));return ${nowLines}==='9,16';})()`);
+  for(const mode of ["cut","matching"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("dinic");
   await key("k",{ctrl:true});
