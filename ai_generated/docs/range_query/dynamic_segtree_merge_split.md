@@ -5,7 +5,7 @@ documentation_of: //range_query/dynamic_segtree.hpp
 
 # Dynamic Segtree merge/split（D-07）
 
-既存 DynamicSegtree に、座標域を保持する split と、重複点の結合規約を指定できる merge を追加しました。コピー後に別々の更新を行えます。
+DynamicSegtree の、座標域を保持する split と、重複点の結合規約を指定できる merge です。コピー後に別々の更新を行えます。
 
 ## API・使用条件
 

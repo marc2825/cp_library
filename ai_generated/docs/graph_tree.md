@@ -254,4 +254,4 @@ python3 verify/run_graph_tree.py --sanitize --stress
 
 ## F-15のグリッド共通化
 
-[グリッドユーティリティ](basic_utility/grid.md)に4／8近傍・境界・回転・転置を追加しました。既存grid_bfsは方向と境界判定を共有し、矩形・非空盤面の始点・距離型に収まるセル数を例外で検査します。探索と有効入力の結果は従来どおりです。`make verify-foundation-tools`で全3×3盤面を比較します。
+[グリッドユーティリティ](basic_utility/grid.md)に4／8近傍・境界・回転・転置があります。grid_bfsは方向と境界判定を共有し、矩形・非空盤面の始点・距離型に収まるセル数を例外で検査します。`make verify-foundation-tools`で全3×3盤面を比較します。

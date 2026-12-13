@@ -341,7 +341,7 @@ C++ ヘッダの <code>partially_tested</code> は、検証入口の実行記録
 </tr>
 <tr>
 <td>safe integer / 安全な整数演算 / basic_utility / 基本ユーティリティ</td>
-<td>数学的な結果が型の範囲に収まるかを確認し、オーバーフローによる未定義動作を避ける共通APIです。カテゴリ内の既存detailを一括置換せず、利用者が明示的に選べる公開部品を追加しました。</td>
+<td>数学的な結果が型の範囲に収まるかを確認し、オーバーフローによる未定義動作を避ける共通APIです。各カテゴリ内部の検査はそのままで、利用者が明示的に選んで使う公開部品です。</td>
 <td>ai_generated / implemented / partially_tested</td>
 <td><a href="../basic_utility/safe_integer.hpp">Source</a></td>
 <td><a href="docs/basic_utility/safe_integer.html">Docs</a></td>
@@ -5315,7 +5315,7 @@ C++ ヘッダの <code>partially_tested</code> は、検証入口の実行記録
 <tbody>
 <tr>
 <td>all / 構文解析：all / parsing / 構文解析</td>
-<td>旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。</td>
+<td>追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。</td>
 <td>ai_generated / implemented / partially_tested</td>
 <td><a href="../parsing/all.hpp">Source</a></td>
 <td><a href="docs/parsing/README.html">Docs</a></td>
@@ -5336,21 +5336,21 @@ C++ ヘッダの <code>partially_tested</code> は、検証入口の実行記録
 </tr>
 <tr>
 <td>parse error / 構文解析：parse_error / parsing / 構文解析</td>
-<td>旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。</td>
+<td>追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。</td>
 <td>ai_generated / implemented / partially_tested</td>
 <td><a href="../parsing/parse_error.hpp">Source</a></td>
 <td><a href="docs/parsing/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>parse tree / 構文解析：parse_tree / parsing / 構文解析</td>
-<td>旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。</td>
+<td>追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../parsing/parse_tree.hpp">Source</a></td>
 <td><a href="docs/parsing/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>parsing template / 構文解析：parsing_template / parsing / 構文解析</td>
-<td>旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。</td>
+<td>追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../parsing/parsing_template.hpp">Source</a></td>
 <td><a href="docs/parsing/README.html">Docs</a></td>
@@ -6820,7 +6820,7 @@ C++ ヘッダの <code>partially_tested</code> は、検証入口の実行記録
 </tr>
 <tr>
 <td>rollback disjoint set union with data / 素集合データ構造：DSU callback / Rollback data / DSU / Union-Find / union_find / 素集合データ構造 / 連結性</td>
-<td>通常 DSU と Rollback DSU に併合 callback を追加し、任意の付随情報を同時に巻き戻すラッパーを用意しました。付随情報は成分集約だけに限定しません。</td>
+<td>通常 DSU と Rollback DSU の併合 callback と、任意の付随情報を同時に巻き戻すラッパーです。付随情報は成分集約だけに限定しません。</td>
 <td>ai_generated / implemented / partially_tested</td>
 <td><a href="../union_find/rollback_disjoint_set_union_with_data.hpp">Source</a></td>
 <td><a href="docs/union_find/rollback_disjoint_set_union_with_data.html">Docs</a></td>

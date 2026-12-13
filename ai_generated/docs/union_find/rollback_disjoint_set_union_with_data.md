@@ -5,7 +5,7 @@ documentation_of: //union_find/rollback_disjoint_set_union_with_data.hpp
 
 # DSU callback / Rollback data（D-10）
 
-通常 DSU と Rollback DSU に併合 callback を追加し、任意の付随情報を同時に巻き戻すラッパーを用意しました。付随情報は成分集約だけに限定しません。
+通常 DSU と Rollback DSU の併合 callback と、任意の付随情報を同時に巻き戻すラッパーです。付随情報は成分集約だけに限定しません。
 
 ## API・使用条件
 

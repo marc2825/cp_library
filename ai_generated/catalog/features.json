@@ -822,7 +822,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/basic_utility/safe_integer.hpp",
       "documentation": "ai_generated/docs/basic_utility/safe_integer.md",
-      "description": "数学的な結果が型の範囲に収まるかを確認し、オーバーフローによる未定義動作を避ける共通APIです。カテゴリ内の既存detailを一括置換せず、利用者が明示的に選べる公開部品を追加しました。",
+      "description": "数学的な結果が型の範囲に収まるかを確認し、オーバーフローによる未定義動作を避ける共通APIです。各カテゴリ内部の検査はそのままで、利用者が明示的に選んで使う公開部品です。",
       "keywords": [
         "basic_utility",
         "基本ユーティリティ"
@@ -12946,7 +12946,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/parsing/all.hpp",
       "documentation": "ai_generated/docs/parsing/README.md",
-      "description": "旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。",
+      "description": "追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。",
       "keywords": [
         "parsing",
         "構文解析"
@@ -13013,7 +13013,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/parsing/parse_error.hpp",
       "documentation": "ai_generated/docs/parsing/README.md",
-      "description": "旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。",
+      "description": "追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。",
       "keywords": [
         "parsing",
         "構文解析"
@@ -13034,7 +13034,7 @@
       "verification": "unknown",
       "source": "ai_generated/parsing/parse_tree.hpp",
       "documentation": "ai_generated/docs/parsing/README.md",
-      "description": "旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。",
+      "description": "追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。",
       "keywords": [
         "parsing",
         "構文解析"
@@ -13055,7 +13055,7 @@
       "verification": "unknown",
       "source": "ai_generated/parsing/parsing_template.hpp",
       "documentation": "ai_generated/docs/parsing/README.md",
-      "description": "旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。移行と対応文法を参照してください。",
+      "description": "追加項目 X（3 項目）のAPI・使用例・独立比較はヒューリスティック探索E・構文解析Xにあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は構文解析の図解（3 件）にあります。",
       "keywords": [
         "parsing",
         "構文解析"
@@ -16522,7 +16522,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/union_find/rollback_disjoint_set_union_with_data.hpp",
       "documentation": "ai_generated/docs/union_find/rollback_disjoint_set_union_with_data.md",
-      "description": "通常 DSU と Rollback DSU に併合 callback を追加し、任意の付随情報を同時に巻き戻すラッパーを用意しました。付随情報は成分集約だけに限定しません。",
+      "description": "通常 DSU と Rollback DSU の併合 callback と、任意の付随情報を同時に巻き戻すラッパーです。付随情報は成分集約だけに限定しません。",
       "keywords": [
         "DSU",
         "Union-Find",

@@ -39,4 +39,4 @@ leader/same/mergeはO(log n)、undoはO(1)、rollbackは取り消す回数に比
 
 図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。
 
-2026-10-24にmerge(u,v,callback)と[任意Dataを同時に戻すラッパー](rollback_disjoint_set_union_with_data.md)を追加しました。元クラスのsnapshotは引き続き履歴長です。
+merge(u,v,callback)と、[任意Dataを同時に戻すラッパー](rollback_disjoint_set_union_with_data.md)もあります。このクラスのsnapshotは履歴長です。

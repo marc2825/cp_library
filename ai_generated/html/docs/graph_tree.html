@@ -350,7 +350,7 @@ python3 verify/run_graph_tree.py --sanitize --stress
 <p>検証はローカルで完結します。最短路と経路復元、負閉路の影響、全域森の部分集合全探索、頂点・辺の除去による橋/関節点判定、二重連結成分の全探索、木のパス列との LCA/HLD 比較、直径・重心・重心分解の性質を確認します。外部ジャッジへの再提出は行っていません。</p>
 <p><a href="../../examples/graph_shortest_path.cpp">最短路</a>、<a href="../../examples/tree_queries.cpp">LCA・距離</a>、<a href="../../examples/tree_hld.cpp">順序を持つHLD</a> の使用例もコンパイル・実行します。</p>
 <h2 id="f-15のグリッド共通化">F-15のグリッド共通化 <a class="heading-anchor" href="#f-15のグリッド共通化" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="basic_utility/grid.html">グリッドユーティリティ</a>に4／8近傍・境界・回転・転置を追加しました。既存grid_bfsは方向と境界判定を共有し、矩形・非空盤面の始点・距離型に収まるセル数を例外で検査します。探索と有効入力の結果は従来どおりです。<code>make verify-foundation-tools</code>で全3×3盤面を比較します。</p>
+<p><a href="basic_utility/grid.html">グリッドユーティリティ</a>に4／8近傍・境界・回転・転置があります。grid_bfsは方向と境界判定を共有し、矩形・非空盤面の始点・距離型に収まるセル数を例外で検査します。<code>make verify-foundation-tools</code>で全3×3盤面を比較します。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../docs/graph_tree.md">docs/graph_tree.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

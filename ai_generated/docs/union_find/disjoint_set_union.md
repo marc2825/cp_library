@@ -72,4 +72,4 @@ auto groups = dsu.groups();     // {{0,1,2},{3},{4}}
 
 [ジャッジ形式のプログラム](../../verify/union_find/unionfind.test.cpp) も用意しています。ローカルでの検証と外部ジャッジの AC は区別し、外部への提出はまだ行っていません。
 
-2026-10-24にmerge(u,v,callback)を追加しました。[呼出し順・例外・付随情報の契約](rollback_disjoint_set_union_with_data.md)。旧2引数mergeは保持します。
+merge(u,v,callback)は、異なる成分を併合する直前にcallback(残る根,吸収される根)を呼びます（[呼出し順・例外・付随情報の契約](rollback_disjoint_set_union_with_data.md)）。2引数のmergeもそのまま使えます。
