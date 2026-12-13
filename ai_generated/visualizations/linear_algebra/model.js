@@ -3,6 +3,28 @@
 const MODES=['matrix','product','power','gauss','xor'],MIN=-(1n<<63n),MAX=(1n<<63n)-1n;
 const norm=(x,p)=>p?(x%p+p)%p:x;
 const matrix=(rows,cols,value=0n)=>({rows,cols,data:Array.from({length:rows},()=>Array(cols).fill(value))});
+// 擬似コード（linear_algebra/matrix_power.hpp・gauss_jordan.hpp・xor_basis.hpp に沿う）。frame.line はこの行番号（1 始まり）、frame.calls は呼び出し中の関数
+// 行列積は C++ が i, k, j の順に足し、図は C(i, j) ごとに k を回すので、処理の順が合わず擬似コードを付けない
+const CODE={
+ power:['result ← I','for (; e > 0; e ← e / 2):','  if e が奇数:','    result ← result × base','  if e > 1: base ← base × base','return result'],
+ gauss:['r ← [A | b]; rank ← 0','for col（rank < n の間）:','  pivot ← 行 rank.. から選ぶ','  if pivot がない:','    残りを 0 にして continue','  row ← rank','  if pivot ≠ row: 行を交換','  行 row を r[row][col] で割る','  for i ≠ row:','    行 i −= r[i][col] × 行 row','  pivots += col; rank += 1',
+  'if 残りの行の右辺 ≠ 0: 解なし','特解: x[pivots[i]] ← r[i][m]','自由列ごとに零空間の基底を作る'],
+ xor:['insert(x):','  for x の立つ bit（上から）:','    if pivots[bit] ≠ 0:','      x ← x xor pivots[bit]','    else:','      pivots[bit] ← x','      rank += 1; return true','  return false','min_xor(seed)・max_xor(seed):','  for bit ← 63 .. 0:','    y ← seed xor pivots[bit]','    seed ← min か max(seed, y)','  return seed','contains(x) = min_xor(x) = 0'],
+};
+// 手順の段階 → 行（転置と行列積は持たない）。XOR 基底の「基底の構築が完了」は対応する行がないので塗らない
+function lineOf(c,s){
+ if(c.mode==='power')return {input:1,select:[3,4],square:5,done:6}[s.stage];
+ if(c.mode==='gauss')return {input:1,pivot:3,skip:[4,5],swap:7,normalize:8,eliminate:10,complete:11,done:s.result&&s.result.status==='none'?12:[13,14]}[s.stage];
+ if(c.mode==='xor'){
+  if(s.phase==='query')return {start:9,query:[11,12],done:c.operation==='contains'?14:13}[s.stage];
+  return {start:1,reduce:[3,4],insert:[5,6,7],dependent:8}[s.stage];
+ }
+}
+function callOf(c,s){
+ if(c.mode!=='xor')return null;
+ if(s.phase==='query'){const name=c.operation==='max'?'max_xor':'min_xor';return c.operation==='contains'?`contains(${c.seed})${s.stage==='done'?'':` → min_xor(${c.seed})`}`:`${name}(${c.seed})`;}
+ return s.inputIndex===undefined?null:`insert(${c.vectors[s.inputIndex]})`;
+}
 function defaults(mode){return {mode,rows:'2',inner:'3',cols:mode==='gauss'?'3':'3',a:mode==='power'?'1 1\n1 0':mode==='gauss'?'1 2 3\n2 4 6':'1 2 3\n4 5 6',b:'7 8 9\n10 11 12\n13 14 15',rhs:'4 8',exponent:'10',modulus:mode==='gauss'?'real':'integer',epsilon:'1e-10',vectors:'3 5 6',seed:'1',operation:'max'};}
 function scenario(mode,type){const c=defaults(mode);if(type==='zero'){c.a=Array(mode==='power'?4:6).fill('0').join(' ');c.rhs='0 0';c.vectors='0 0';}if(type==='empty'){c.rows='0';c.inner='0';c.cols='3';c.a='';c.b='';c.rhs='';c.vectors='';}if(type==='unique'){c.cols='2';c.a='1 1\n2 -1';c.rhs='3 0';}if(type==='inconsistent'){c.rhs='4 9';}if(type==='swap'){c.cols='2';c.a='0 1\n1 1';c.rhs='2 3';}if(type==='tiny'){c.cols='2';c.a='0.00000000000000000001 1\n1 1';c.rhs='2 3';}if(type==='mod17'){c.modulus='17';c.rhs='4 8';}if(type==='mod12')c.modulus='12';if(type==='mod1')c.modulus='1';if(type==='one'){c.rows='1';c.inner='1';c.cols='1';c.a='7';c.b='2';c.rhs='3';c.vectors='7';}if(type==='exponent-zero')c.exponent='0';if(type==='huge'){c.a='0 1\n1 0';c.exponent='18446744073709551615';}if(type==='overflow'){c.rows='1';c.inner='1';c.cols='1';c.a='9223372036854775807';c.b='2';c.exponent='2';}if(type==='highest'){c.vectors='9223372036854775808 1 9223372036854775809';c.seed='18446744073709551615';}if(type==='dependent'){c.vectors='3 5 6 0 3';c.operation='contains';c.seed='6';}if(type==='outside'){c.operation='contains';c.seed='1';}return c;}
 function parse(raw){
@@ -23,7 +45,8 @@ function parse(raw){
  return {mode,rows,cols,inner,a,b,rhs,real,p,epsilon,exponent:mode==='power'?integer(raw.exponent,'指数',0n,(1n<<64n)-1n):0n};
 }
 function run(raw){
- const c=parse(raw),{mode}=c,frames=[];const emit=(title,description,state={})=>frames.push(structuredClone({title,description,result:null,...state}));
+ const c=parse(raw),{mode}=c,frames=[];
+ const emit=(title,description,state={})=>{const line=lineOf(c,state),calls=line?callOf(c,state):null;frames.push(structuredClone({title,description,result:null,...state,...(line?{line}:{}),...(calls?{calls}:{})}));};
  if(mode==='xor'){
   const pivots=Array(64).fill(0n);let rank=0;const prefix=[];
   const state=(extra={})=>({pivots,rank,prefix,phase:'insert',...extra});emit('ビットベクトルとして読む','XORはGF(2)の加算です。最上位の1が同じなら、その基底で消せます。',state());
@@ -72,5 +95,5 @@ function run(raw){
  if(status!=='none'){status=pivots.length===c.cols?'unique':'multiple';particular=Array(c.cols).fill(zero);for(let i=0;i<pivots.length;++i)particular[pivots[i]]=r.data[i][c.cols];for(let col=0;col<c.cols;++col)if(!pivots.includes(col)){const v=Array(c.cols).fill(zero);v[col]=one;for(let i=0;i<pivots.length;++i)v[pivots[i]]=sub(zero,r.data[i][col]);basis.push(v);}}
  const result={status,particular,basis,rank:pivots.length,pivots};emit('解空間を読み取る',status==='none'?'左辺が0で右辺が0でない行があり、矛盾しています。':status==='unique'?'全ての変数にpivotがあり、解は一意です。':'自由変数を0にした特解と、各自由変数を1にした零空間の基底を返します。',state({stage:'done',result}));return {config:c,frames,result:structuredClone(result)};
 }
-const api={MODES,defaults,scenario,parse,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LinearAlgebraModel=api;
+const api={MODES,defaults,scenario,parse,run,code:CODE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LinearAlgebraModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

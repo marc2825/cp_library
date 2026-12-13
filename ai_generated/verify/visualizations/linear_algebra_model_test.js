@@ -52,4 +52,32 @@ for(const operation of ['min','max','contains'])check({...M.scenario('xor','high
 for(const [mode,change,message]of [
  ['matrix',{rows:'6'},'範囲外'],['matrix',{cols:'-1'},'範囲外'],['matrix',{a:'1 2'},'6項'],['product',{b:'1 2'},'9項'],['matrix',{a:'1 2 3 4 5 NaN'},'整数'],['power',{exponent:'-1'},'範囲外'],['power',{exponent:'18446744073709551616'},'範囲外'],['power',{rows:'1',a:'9223372036854775807',exponent:'2'},'long long'],['product',{rows:'1',inner:'1',cols:'1',a:'9223372036854775807',b:'2'},'long long'],['gauss',{rhs:'1'},'2項'],['gauss',{modulus:'12'},'素数'],['gauss',{epsilon:'0'},'epsilon'],['gauss',{a:'1 2 3 4 5 Infinity'},'有限'],['gauss',{rows:'1',cols:'1',a:'1e-100',rhs:'1e300',epsilon:'1e-110'},'非有限'],['xor',{vectors:'-1'},'範囲外'],['xor',{vectors:Array(13).fill('1').join(' ')},'12個'],['xor',{seed:'18446744073709551616'},'範囲外']
 ]){assert.throws(()=>M.run({...M.defaults(mode),...change}),e=>e.message.includes(message));rejections++;}
-console.log(`linear algebra model: ${inputs} inputs / ${snapshots} snapshots / ${rejections} rejections; direct dot prefixes/transposes/repeated powers, row-equivalence and complete solution sets, XOR subset spaces and greedy cosets passed`);
+// 擬似コードの行（行列累乗・連立一次方程式・XOR 基底）：手順の題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる。転置と行列積は行を持たない
+{
+  const rules={
+    power:[[/^単位行列から始める/,[1]],[/を採用$/,[3,4]],[/乗へ二乗$/,[5]],[/^累乗の完了/,[6]]],
+    gauss:[[/^拡大係数行列/,[1]],[/のpivotを選ぶ$/,[3]],[/は自由変数の候補$/,[4,5]],[/^行を交換/,[7]],[/^pivotを1に正規化/,[8]],[/からpivot行を引く$/,[10]],[/の消去が完了$/,[11]],[/^解空間を読み取る/,f=>f.result.status==='none'?[12]:[13,14]]],
+    xor:[[/^ビットベクトルとして読む/,undefined],[/を挿入$/,[1]],[/をXORで消去$/,[3,4]],[/を新しいpivotにする$/,[5,6,7]],[/^従属なベクトル/,[8]],[/^基底の構築が完了/,undefined],[/^seedから問い合わせる/,[9]],[/の候補を比較$/,[11,12]],[/^問い合わせの完了/,(f,raw)=>raw.operation==='contains'?[14]:[13]]],
+  };
+  // for の見出しと、手順にならない row ← rank・for i ≠ row の行
+  const unused={power:[2],gauss:[2,6,9],xor:[2,10]},hit={power:new Set(),gauss:new Set(),xor:new Set()};
+  let x=521288629;const rand=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  const inputs=mode=>{
+    if(mode==='power'){const n=1+rand(3);return {...M.defaults(mode),rows:String(n),a:Array.from({length:n*n},()=>rand(3)-1).join(' '),exponent:String(rand(20)),modulus:'integer'};}
+    if(mode==='gauss'){const n=rand(4),m=rand(4);return {...M.defaults(mode),rows:String(n),cols:String(m),a:Array.from({length:n*m},()=>rand(5)-2).join(' '),rhs:Array.from({length:n},()=>rand(5)-2).join(' '),modulus:['real','17','998244353'][rand(3)]};}
+    return {...M.defaults(mode),vectors:Array.from({length:rand(5)},()=>rand(16)).join(' '),seed:String(rand(16)),operation:['min','max','contains'][rand(3)]};
+  };
+  for(const mode of Object.keys(rules))for(let trial=0;trial<200;++trial){
+    const raw=inputs(mode);
+    for(const f of M.run(raw).frames){
+      const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+      const want=typeof rule[1]==='function'?rule[1](f,raw):rule[1];
+      assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),want,`${mode}: "${f.title}"`);
+      [].concat(f.line??[]).forEach(line=>{assert.ok(line>=1&&line<=M.code[mode].length);hit[mode].add(line);});
+      if(mode==='xor'&&f.line!==undefined)assert.match(f.calls,Math.max(...[].concat(f.line))<=8?/^insert\(\d+\)$/:raw.operation==='contains'?/^contains\(\d+\)( → min_xor\(\d+\))?$/:/^(min|max)_xor\(\d+\)$/);
+    }
+  }
+  for(const mode of Object.keys(rules))assert.deepEqual(M.code[mode].map((_,i)=>i+1).filter(line=>!hit[mode].has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+  for(const mode of ['matrix','product'])assert.ok(M.run(M.defaults(mode)).frames.every(f=>!('line' in f)),mode);
+}
+console.log(`linear algebra model: ${inputs} inputs / ${snapshots} snapshots / ${rejections} rejections; direct dot prefixes/transposes/repeated powers, row-equivalence and complete solution sets, XOR subset spaces, greedy cosets and pseudo-code lines passed`);

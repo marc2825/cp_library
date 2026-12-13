@@ -164,9 +164,11 @@
 - 静的クエリ：Sparse Table、単調スタック、スライド窓の最小値
 - グラフの探索・最短路・全域木：BFS、DFS（DFS 森）、閉路の検出・復元、トポロジカルソート、0-1 BFS、Dijkstra、Bellman–Ford、Warshall–Floyd、Kruskal、Prim
 - グラフの連結性：連結成分、二部グラフ判定、強連結成分（Kosaraju 法）
+- フロー・マッチング：Dinic 法（最大流）
 - 木：LCA（ダブリング）、ダブリング（k 回先の遷移）
 - 基本数論：GCD・LCM（互除法）、拡張 Euclid の互除法、mod 逆元、mod 累乗（二分累乗）、エラトステネスの篩、最小素因数（SPF）の線形篩、素因数分解（試し割り）、約数の列挙
 - 集合関数：Submask の列挙、Supermask の列挙、SOS DP、部分集合・上位集合のゼータ変換とメビウス変換
+- 線形代数：行列累乗、連立一次方程式（Gauss–Jordan）、XOR 基底
 - 文字列：Z Algorithm、Prefix Function、KMP 法、接尾辞配列、LCP 配列（Kasai）
 
 ## 実装の構成

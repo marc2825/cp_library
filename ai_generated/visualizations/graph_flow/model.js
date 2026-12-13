@@ -2,9 +2,16 @@
   "use strict";
   const clone=x=>JSON.parse(JSON.stringify(x));
   const integer=(v,min,label)=>{if(!Number.isSafeInteger(v)||v<min)throw new Error(`${label}の範囲が不正です。`);};
+  // 擬似コード（graph_flow/dinic.hpp の max_flow に沿う。増加路は再帰でなくスタックで探す）。frame.line はこの行番号（1 始まり）
+  const CODE={
+    dinic:["while total < limit:","  BFS で level を付ける","  if level[t] = −1: break","  next ← 0","  while total < limit:","    vertices ← [s]; path ← []","    while vertices が空でない:","      if 末尾 v = t:","        path に流して break","      使える辺まで next[v]++",
+      "      if 辺が尽きた:","        v を外し level[v] ← −1","        親の next を 1 進める","      else: 辺を path に積む","    if 流せなかった: break","    total += pushed","return total"],
+  };
   function trace(mode,input){
     if(!["dinic","cut","matching"].includes(mode))throw new Error("未知のモードです。");
-    const frames=[],s=clone(input),frame=(title,detail,extra={})=>{Object.assign(s,extra,{title,detail});frames.push(clone(s));};
+    // 行は Dinic のモードだけが持つ（最小カットは同じ手順を通るが、擬似コードを持たない）。最後の始点側 S の探索は min_cut(s) なので塗らない。
+    // 始点から先へ進めないときは、親がないので 13 行目の代わりに、流せずに段階を終える 15 行目を塗る
+    const frames=[],s=clone(input),frame=(title,detail,extra={},line=null)=>{Object.assign(s,extra,{title,detail});delete s.line;if(CODE[mode]&&line!==null)s.line=line;frames.push(clone(s));};
     s.mode=mode;s.phase="initial";s.round=0;s.work=[];s.path=[];s.delta=0;s.head=0;
     if(mode!=="matching"){
       integer(s.n,2,"頂点数");integer(s.source,0,"始点");integer(s.sink,0,"終点");
@@ -19,26 +26,26 @@
       frame("残余ネットワークを用意", "元辺ごとに正方向 c−f と逆方向 f の残余容量を持ちます。逆辺は、既に流した分を取り消すための辺です。");
       while(s.total<limit){
         ++s.round;s.level.fill(-1);s.level[s.source]=0;s.work=[s.source];s.path=[];s.phase="bfs";s.head=0;
-        frame(`第 ${s.round} 段階: BFS`,"残余容量が正の辺を辿り、始点からの辺数を level に記録します。");
+        frame(`第 ${s.round} 段階: BFS`,"残余容量が正の辺を辿り、始点からの辺数を level に記録します。",{},2);
         for(let head=0;head<s.work.length;++head){s.head=head;const v=s.work[head];
-          for(const id of adj[v])if(residual(id)>0&&s.level[arcs[id].to]<0){const to=arcs[id].to;s.level[to]=s.level[v]+1;s.work.push(to);frame(`${to} の level = ${s.level[to]}`,`残余辺 #${id>>1}${id%2?" の逆向き":""} で発見しました。`,{activeArc:id});}
+          for(const id of adj[v])if(residual(id)>0&&s.level[arcs[id].to]<0){const to=arcs[id].to;s.level[to]=s.level[v]+1;s.work.push(to);frame(`${to} の level = ${s.level[to]}`,`残余辺 #${id>>1}${id%2?" の逆向き":""} で発見しました。`,{activeArc:id},2);}
         }
         s.work=[];s.activeArc=-1;
-        if(s.level[s.sink]<0){frame("終点へ到達できない","残余ネットワークに増加路がなく、現在の流れが最大です。");break;}
+        if(s.level[s.sink]<0){frame("終点へ到達できない","残余ネットワークに増加路がなく、現在の流れが最大です。",{},3);break;}
         s.next.fill(0);s.phase="dfs";
-        frame("レベルが一つ増える辺だけを使う",`終点の level は ${s.level[s.sink]}。current arc は次に調べる隣接辺の位置です。`);
+        frame("レベルが一つ増える辺だけを使う",`終点の level は ${s.level[s.sink]}。current arc は次に調べる隣接辺の位置です。`,{},4);
         while(s.total<limit){
           const vertices=[s.source],path=[],bottleneck=[limit-s.total];let pushed=0;
           while(vertices.length){
             const v=vertices[vertices.length-1];s.work=vertices.slice();s.path=path.slice();
-            if(v===s.sink){pushed=bottleneck[bottleneck.length-1];s.delta=pushed;frame("増加路が見つかった",`経路上の最小残余容量と残りの流量上限から ${pushed} 流せます。`,{phase:"path"});
+            if(v===s.sink){pushed=bottleneck[bottleneck.length-1];s.delta=pushed;frame("増加路が見つかった",`経路上の最小残余容量と残りの流量上限から ${pushed} 流せます。`,{phase:"path"},8);
               for(const id of path)s.flows[id>>1]+=id%2?-pushed:pushed;
-              s.total+=pushed;s.phase="augment";frame(`${pushed} 流して残余容量を更新`,`累計 ${s.total}。正方向なら f を増やし、逆方向なら f を減らします。`);s.phase="dfs";break;
+              s.total+=pushed;s.phase="augment";frame(`${pushed} 流して残余容量を更新`,`累計 ${s.total}。正方向なら f を増やし、逆方向なら f を減らします。`,{},[9,16]);s.phase="dfs";break;
             }
             while(s.next[v]<adj[v].length){const id=adj[v][s.next[v]];if(residual(id)>0&&s.level[arcs[id].to]===s.level[v]+1)break;++s.next[v];}
             if(s.next[v]===adj[v].length){s.level[v]=-1;vertices.pop();bottleneck.pop();if(path.length){path.pop();++s.next[vertices[vertices.length-1]];}
-              s.work=vertices.slice();s.path=path.slice();frame(`${v} から先へ進めない`,"この段階で使える枝が尽きた頂点を外し、親の次の候補へ進みます。",{delta:0});
-            }else{const id=adj[v][s.next[v]];path.push(id);vertices.push(arcs[id].to);bottleneck.push(Math.min(bottleneck[bottleneck.length-1],residual(id)));s.work=vertices.slice();s.path=path.slice();frame("増加路を伸ばす",`辺 #${id>>1}${id%2?" を逆向きに":" を正方向に"}辿ります。`,{activeArc:id,delta:0});}
+              s.work=vertices.slice();s.path=path.slice();frame(`${v} から先へ進めない`,"この段階で使える枝が尽きた頂点を外し、親の次の候補へ進みます。",{delta:0},v===s.source?[10,11,12,15]:[10,11,12,13]);
+            }else{const id=adj[v][s.next[v]];path.push(id);vertices.push(arcs[id].to);bottleneck.push(Math.min(bottleneck[bottleneck.length-1],residual(id)));s.work=vertices.slice();s.path=path.slice();frame("増加路を伸ばす",`辺 #${id>>1}${id%2?" を逆向きに":" を正方向に"}辿ります。`,{activeArc:id,delta:0},[10,14]);}
           }
           if(!pushed)break;
         }
@@ -88,5 +95,5 @@
     }
     return {frames,state:clone(s)};
   }
-  return {trace};
+  return {trace,code:CODE};
 });

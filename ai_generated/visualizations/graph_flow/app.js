@@ -131,11 +131,11 @@
     return input => {
       const data = readCore(mode, input), {frames, state} = M.trace(mode, data);
       const columns = mode === "matching" || !VM ? undefined : VM.layers(data.n, data.edges, data.source, data.sink);
-      return {steps: frames.map(s => ({title: s.title, detail: s.detail, op: 0, state: coreState(mode, s), panels: corePanels(mode, s, data, columns)})), answers: {}, result: coreResult(mode, state)};
+      return {steps: frames.map(s => ({title: s.title, detail: s.detail, op: 0, state: coreState(mode, s), panels: corePanels(mode, s, data, columns), line: s.line})), answers: {}, result: coreResult(mode, state)};
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: GRAPH_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: GRAPH_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   const NETWORK_EDGES = rowsField("edges", "辺：u v 容量（有向。1 行に 1 本。辺番号は上から 0, 1, …）", "0〜12 本。容量は 0〜99。自己ループ・多重辺・逆向きの辺も置けます。");
   const net = (n, source, sink, edges, more = {}) => ({n, source, sink, edges, ...more});
@@ -157,7 +157,8 @@
         "各段階で、残余辺の BFS で始点からの層 level を付けます。終点に届かなければ終わりです。届けば level がちょうど 1 増える辺だけを DFS でたどり、流せなくなるまで増加路を流します。",
         "current arc（next[v]）は、その段階で使い切った辺を二度と調べないための位置です。先へ進めない頂点は level を −1 にして外します。",
         "limit を渡すと、累計がそこに達した時点で止めます（そのときの到達範囲は最小カットとは限りません）。時間 O(V²E)。"],
-      omissions: ["頂点は 7 個、辺は 12 本、容量は 99 までにしています。", "C++ は再帰しない DFS で同じ順に辺を調べます。図はその手順を 1 辺ずつ見せます。"],
+      omissions: ["頂点は 7 個、辺は 12 本、容量は 99 までにしています。", "C++ は再帰しない DFS で同じ順に辺を調べます。図はその手順を 1 辺ずつ見せます。",
+        "擬似コードは max_flow だけです。最後の「残余辺で始点側 S を調べる」からの手順は min_cut(s) の中なので、行を塗りません。"],
     }),
     core("cut", G_CUT, {
       name: "min_cut", title: "最小カットの復元（minimum_cut）", keywords: "min cut 最小カット minimum_cut 残余 到達 source side S T 最大流最小カット定理",
