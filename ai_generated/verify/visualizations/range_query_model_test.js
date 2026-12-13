@@ -34,6 +34,31 @@ for(const mode of M.modes)for(let round=0;round<100;++round){
     s=result.state;
   }
 }
+// 擬似コードの行（Fenwick Tree）：操作の最初の手順のほかはどれも範囲内の行を指し、見出し・初期化・ループの行と sum(r) の return のほかはどの行も一度は塗られる
+{
+  const unused=[1,4,5,7,10,12,13],hit=new Set(),want={add:2,set:9,sum:8};
+  let s=M.create("fenwick",[3,1,4,1,5,9,2,6]);const a=[3,1,4,1,5,9,2,6];
+  for(let step=0;step<400;++step){
+    const n=a.length,l=random(n+1),r=l+random(n-l+1),p=random(n),kind=random(4),x=random(11);
+    const op=kind===0?{type:"add",p,x}:kind===1?{type:"set",p,x}:kind===2?{type:"lower",w:random(60)-2}:{type:"sum",l,r};
+    if(kind===0)a[p]+=x;else if(kind===1)a[p]=x;
+    const {frames,state}=M.run(s,op);s=state;
+    assert.equal(frames[0].line,undefined);
+    for(const f of frames.slice(1)){
+      const lines=[].concat(f.line);
+      for(const line of lines){assert.ok(Number.isInteger(line)&&line>=1&&line<=M.code.fenwick.length,JSON.stringify({op,title:f.title}));hit.add(line);}
+      assert.ok(f.calls.startsWith(op.type==="lower"?"lower_bound(":`${op.type}(`),f.calls);
+      if(/^BIT\[/.test(f.title))assert.deepEqual(lines,[3]);
+      if(/^BIT prefix/.test(f.title))assert.deepEqual(lines,[6]),assert.match(f.calls,/^sum\(\d+, \d+\) → sum\(\d+\)$/);
+    }
+    const last=[].concat(frames.at(-1).line);
+    assert.deepEqual(last,op.type==="lower"?[op.w<=0?11:17]:[want[op.type]]);
+  }
+  assert.deepEqual(M.code.fenwick.map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unused.includes(line)),[]);
+  const set=M.run(M.create("fenwick",[3,0,2,5,1]),{type:"set",p:1,x:4}).frames;
+  // n = 5 なので i = 2, 4 の 2 回だけ足す
+  assert.deepEqual(set.slice(1).map(f=>f.calls),["set(1, 4) → add(1, 4)","set(1, 4) → add(1, 4)","set(1, 4)"]);
+}
 assert.throws(()=>M.run(M.create("fenwick",[1,-1]),{type:"lower",w:1}),/非負/);
 assert.throws(()=>M.run(M.create("lazy",[1,2]),{type:"apply",l:2,r:1,a:1,b:2}),/l ≤ r/);
 assert.throws(()=>M.run(M.create("dual",[1]),{type:"get",p:1}),/添字/);
@@ -41,4 +66,4 @@ assert.throws(()=>M.run(M.create("lazy",[100]),{type:"apply",l:0,r:1,a:Number.MA
 assert.equal(M.run(M.create("fenwick",[0,0,4,0,2]),{type:"lower",w:5}).result,4);
 assert.deepEqual(M.compose({a:0,b:2},{a:1,b:5}),{a:0,b:2});
 assert.deepEqual(M.compose({a:1,b:5},{a:0,b:2}),{a:0,b:7});
-console.log("range visualization model: 500 seeded sequences / 50000 operations, 5 modes, snapshots, bounds and composition passed");
+console.log("range visualization model: 500 seeded sequences / 50000 operations, 5 modes, snapshots, bounds, composition and Fenwick pseudo-code lines passed");

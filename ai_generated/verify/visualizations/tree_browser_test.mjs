@@ -270,6 +270,20 @@ try {
   assert.equal(await errorsShown(),"");
   assert.equal((await current()).result.jump,2);
 
+  // ---- 擬似コード：LCA とダブリングは、どの手順でも計算モデルの行と同じ行を塗る。根付き木には欄を出さない ----------------------
+  for(const [mode,count] of [["lca",17],["lifting",9]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count}`);
+    await check(`(()=>{const input=Viewer.current.input,frames=TreeModel.run({...input,mode:'${mode}',k:String(input.k??'0')}).frames;if(frames.length!==Viewer.current.steps)return false;
+      for(let i=0;i<frames.length;i++){if(i)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+        const now=[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join(),calls=document.getElementById('code-calls');
+        if(now!==[].concat(frames[i].line).join()||calls.textContent!==(frames[i].calls?'呼び出し中：'+frames[i].calls:''))return false;}
+      return true;})()`);
+  }
+  await load("rooted");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("rooted");
   await key("k",{ctrl:true});
@@ -288,7 +302,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`tree browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, rooted drawing/tours/tables/dashed edges/removed leaves, input errors, search and 390px layout passed`);
+  console.log(`tree browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, rooted drawing/tours/tables/dashed edges/removed leaves, LCA/lifting pseudo-code lines, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

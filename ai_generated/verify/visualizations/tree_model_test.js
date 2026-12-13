@@ -107,4 +107,33 @@ for(const input of [
   {mode:'lifting',n:2,next:[1]},{mode:'lifting',n:2,next:[0,2]}])assert.throws(()=>Model.run(input));
 const trace=check({mode:'rerooting',n:4,edges:[[0,1,2],[1,2,-1],[1,3,4]]});
 const before=JSON.stringify(trace.frames.slice(0,-1));trace.frames.at(-1).values[0].count=12345;assert.equal(JSON.stringify(trace.frames.slice(0,-1)),before);
-console.log(`tree model: ${batches} batches / ${snapshots} snapshots; BFS distances, recursive tours, subset coloring, every directed message/prefix/suffix, 64-bit cycles and snapshot independence passed`);
+// 擬似コードの行（LCA・ダブリング）：どの手順も題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる。ほかのモードの手順は行を持たない
+{
+  const rules={
+    lca:[[/^親と深さを準備/,[1]],[/^祖先表/,[3,4]],[/^別の成分/,[6]],[/^深さを揃える/,[16]],[/^異なる祖先/,[11,12]],[/^LCA とパスを確定/,null]],
+    lifting:[[/^1回先を登録/,[1]],[/回先を構築$/,[3,4]],[/回進む$/,[7]],[/^移動完了/,[9]]],
+  };
+  // for の見出し・関数の見出し・手順にならない行（深い方を u にする、kth の呼び出しと return など）
+  const unused={lca:[2,5,7,8,10,14,15,17],lifting:[2,5,6,8]},hit={lca:new Set(),lifting:new Set()};
+  // 上の線形合同法は下位ビットの周期が短く、同じ深さの別の枝にある 2 頂点がほとんど出ないので、ここでは xorshift を使う
+  let x=88172645;const random=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  for(let trial=0;trial<300;++trial){
+    const n=1+random(10),edges=[];for(let v=1;v<n;++v)if(random(5))edges.push([v,random(v),random(5)]);
+    const s=random(n),t=random(n);
+    for(const mode of ['lca','lifting']){
+      const input=mode==='lca'?{mode,n,edges,root:random(n),s,t,k:'0'}:{mode,n,next:Array.from({length:n},()=>random(n+1)-1),s,k:String(random(40))};
+      const frames=Model.run(input).frames;
+      for(const f of frames){
+        const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+        // LCA が s か t なら、深さを揃えた時点で 2 頂点が一致して 9 行目で返る
+        const want=rule[1]||[f.result===s||f.result===t?9:13];
+        const lines=[].concat(f.line);assert.deepEqual(lines,want,`${mode}: "${f.title}"`);lines.forEach(x=>hit[mode].add(x));
+        if(mode==='lca'&&f.line!==1&&!/^祖先表/.test(f.title))assert.ok(f.calls.startsWith(`lca(${s}, ${t})`)&&(f.line!==16||/ → kth\(\d+, \d+\)$/.test(f.calls)),f.calls);
+        if(mode==='lifting'&&(f.line===7||f.line===9))assert.equal(f.calls,`jump(${s}, ${input.k})`);
+      }
+    }
+  }
+  for(const mode of ['lca','lifting'])assert.deepEqual(Model.code[mode].map((_,i)=>i+1).filter(x=>!hit[mode].has(x)&&!unused[mode].includes(x)),[],`${mode}: lines never highlighted`);
+  for(const mode of ['rooted','euler','diameter','rerooting','dp'])assert.ok(Model.run({mode,n:3,edges:[[0,1,1],[1,2,1]]}).frames.every(f=>!('line' in f)&&!('calls' in f)),mode);
+}
+console.log(`tree model: ${batches} batches / ${snapshots} snapshots; BFS distances, recursive tours, subset coloring, every directed message/prefix/suffix, 64-bit cycles, snapshot independence and LCA/lifting pseudo-code lines passed`);

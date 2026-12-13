@@ -59,7 +59,7 @@
         if (args.some(x => !Number.isSafeInteger(x) || Math.abs(x) > 1000000)) throw new Error("引数は −1000000〜1000000 の整数にしてください。");
         const out = M.run(s, CORE[id][name](...args));
         out.frames.slice(1).forEach((frame, i, list) => steps.push({title: frame.title, detail: frame.detail, op: k, state: coreState(frame.state),
-          s: frame.state, active: frame.active, last: i === list.length - 1}));
+          s: frame.state, active: frame.active, last: i === list.length - 1, line: frame.line, calls: frame.calls}));
         if (out.result !== null) answers[k] = out.result;
         s = out.state;
       } catch (error) { throw new Error(`${k + 1} 番目の操作（${op.join(" ")}）：${error.message}`); }
@@ -139,6 +139,7 @@
   const coreModes = [
     core("fenwick", {
       title: "Fenwick Tree と lower_bound", keywords: "BIT 累積和 二分探索 lowbit", doc: docs("fenwick_tree"), source: code("fenwick_tree"),
+      code: M.code.fenwick,
       stageNote: "BIT[k] の幅は lowbit(k)。同じ段のブロックは重ならない",
       ops: {add: {label: "一点加算", args: [P, X]}, set: {label: "一点代入", args: [P, X]}, sum: {label: "区間和", args: [L, R], query: true},
         lower_bound: {label: "累積和の探索", args: [["w", "目標 w"]], query: true, hint: "sum(0, i + 1) ≥ w となる最小の i を返します。全要素が非負のときに使えます。"}},
@@ -149,7 +150,7 @@
       ],
       legend: [LEGEND.now, LEGEND.changed],
       points: ["BIT[k] は区間 [k − lowbit(k), k) の和を持ちます。", "加算は k += lowbit(k) で上へ、prefix 和は k −= lowbit(k) で左へ進みます。", "lower_bound(w) は大きな幅から順に、目標未満のブロックを飛ばします。"],
-      omissions: ["図は整数の和だけを扱います。C++ は T(0)・+=・引き算を持つ型 T を受け取ります。", "lower_bound は、図では全要素が非負のときだけ実行できます。C++ は非負を前提とし、検査はしません。", "get(p)・size() は図の操作にありません。右の「配列の値」で代わりに確かめられます。"],
+      omissions: ["図は整数の和だけを扱います。C++ は T(0)・+=・引き算を持つ型 T を受け取ります。", "lower_bound は、図では全要素が非負のときだけ実行できます。C++ は非負を前提とし、検査はしません。", "get(p)・size() は図の操作にありません。右の「配列の値」で代わりに確かめられます。", "擬似コードの get(p) は sum(p, p + 1) です。図の一点代入は、この差分を計算してから add の手順を見せます。"],
     }),
     core("segtree", {
       title: "Segtree", keywords: "セグ木 区間和 区間の集約 モノイド", doc: docs("segtree"), source: code("segtree"),
