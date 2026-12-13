@@ -75,15 +75,27 @@ const lineOf={
   bfs:[[/^始点 \d+ を追加/,[1]],[/^頂点 \d+ を取り出す/,[3]],[/訪問済み/,[5]],[/緩和する/,[6,7,8]],[/^探索が完了/,[2]],[/経路|parent\[|反転/,[9]]],
   "zero-one":[[/^始点 \d+ を追加/,[1]],[/^古い候補/,[4]],[/^頂点 \d+ を取り出す/,[3]],[/緩和する/,null],[/更新しない/,[6,7]],[/^探索が完了/,[2]],[/経路|parent\[|反転/,[12]]],
   dijkstra:[[/^始点 \d+ を追加/,[1]],[/^古い候補/,[4]],[/^頂点 \d+ を取り出す/,[3]],[/緩和する/,[8,9,10]],[/更新しない/,[6,7]],[/^探索が完了/,[2]],[/経路|parent\[|反転/,[11]]],
+  dfs:[[/^根 \d+ から開始/,[3,4]],[/から戻る$/,[7,8]],[/^未訪問の \d+ へ進む/,[9,11,12]],[/は訪問済み$/,[9,10]],[/^全成分の DFS が完了/,[13]],[/経路|parent\[|反転/,[14]]],
+  cycle:[[/^根 \d+ から開始/,[3]],[/から戻る$/,[6,7,8]],[/^親辺/,[9,10,11]],[/^未訪問の \d+ へ進む/,[9,12,13,14]],[/は訪問済み$/,[9]],[/^探索中の祖先へ戻る辺を発見/,[9,15,16]],[/^閉路はありません/,[17]]],
+  topological:[[/^入次数 0 の頂点を集める/,[1,2]],[/を順序へ追加$/,[4]],[/^入次数\[\d+\] → /,f=>f.title.endsWith("→ 0")?[6,7,8]:[6]],[/^トポロジカル順序が完成/,[10]],[/nullopt/,[9]]],
+  // 早期終了したときは、そこで return する（9 行目）。負閉路を調べ終えたら 15 行目の return
+  bellman:[[/^緩和 \d+ 周目/,[2,3]],[/: 緩和する/,[5,6,7,8]],[/: 更新しない/,[5]],[/^更新がないため早期終了/,[9]],[/^さらに改善する辺/,[11,12,13]],[/^影響を \d+ へ伝播/,[14]],
+    [/^負閉路の影響範囲を確定/,(f,frames)=>frames.some(x=>x.title.startsWith("更新がない"))?[9]:[15]],[/経路|parent\[|反転/,[16]]],
+  floyd:[[/^対角を 0/,[1,2,3]],[/^中継頂点 k=/,[4,5]],[/= −∞$/,[7,8,9]],[/を -?\d+ へ更新$/,[10,12,13]],[/^全点対の距離/,[14]],[/経路|parent\[|反転/,[15]]],
+  kruskal:[[/^辺を重み順にソート/,[1,2]],[/を採用$/,[4,6,7]],[/を除外$/,[4,5]],[/^最小全域森が完成/,[8]]],
+  prim:[[/^成分の根 \d+ を追加/,[3,4]],[/^古い辺候補/,[6,7]],[/^辺 #\d+ で頂点 \d+ を追加/,[8,9,10,11]],[/^最小全域森が完成/,[12]]],
 };
-const unusedLines={bfs:[4],"zero-one":[5],dijkstra:[5]};
+// for・while の見出しや、成り立たないと何もしない if は塗らない。Floyd–Warshall は更新しない組を手順にしないので、11 行目（continue）も塗らない
+const unusedLines={bfs:[4],"zero-one":[5],dijkstra:[5],dfs:[1,2,5,6],cycle:[1,2,4,5],topological:[3,5],bellman:[1,4,10],floyd:[6,11],kruskal:[3],prim:[1,2,5]};
 for(const mode of Object.keys(lineOf)){
   const code=M.code[mode],hit=new Set();
-  assert.ok(code.length>=9&&code.length<=15,`${mode}: ${code.length} lines`);
+  assert.ok(code.length>=8&&code.length<=17,`${mode}: ${code.length} lines`);
   for(let trial=0;trial<200;++trial){
     const n=1+random(7),edges=[];
-    for(let i=0,m=random(11);i<m;++i)edges.push([random(n),random(n),mode==="bfs"?random(13)-6:mode==="zero-one"?random(2):random(9)]);
-    const g={n,directed:!!random(2),edges,source:random(n),target:random(n),scope:false};
+    const weight=()=>mode==="zero-one"?random(2):mode==="dijkstra"?random(9):random(13)-4;
+    for(let i=0,m=random(11);i<m;++i)edges.push([random(n),random(n),weight()]);
+    const directed=mode==="topological"?true:mode==="kruskal"||mode==="prim"?false:!!random(2);
+    const g={n,directed,edges,source:random(n),target:random(n),scope:mode==="cycle"&&!random(3)};
     const {frames}=run(mode,g);
     assert.equal(frames[0].line,null,`${mode}: the initial frame has no line`);
     for(const f of frames.slice(1)){
@@ -92,11 +104,11 @@ for(const mode of Object.keys(lineOf)){
       const rule=lineOf[mode].find(([re])=>re.test(f.title));
       assert.ok(rule,`${mode}: no rule for "${f.title}"`);
       // 0-1 BFS の緩和は、重み 0 なら push_front（10 行目）、重み 1 なら push_back（11 行目）
-      const want=rule[1]||[8,9,g.edges[Number(f.title.match(/#(\d+)/)[1])][2]===0?10:11];
+      const want=typeof rule[1]==="function"?rule[1](f,frames):rule[1]||[8,9,g.edges[Number(f.title.match(/#(\d+)/)[1])][2]===0?10:11];
       assert.deepEqual(lines,want,`${mode}: "${f.title}"`);
     }
   }
   const missing=code.map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unusedLines[mode].includes(line));
   assert.deepEqual(missing,[],`${mode}: lines never highlighted`);
 }
-console.log(`graph model: ${batches} batches / ${snapshots} snapshots, bounded-walk/BFS/DFS/subset oracles, cycles, negative influence, restored paths and parallel edges, pseudo-code lines of BFS/0-1 BFS/Dijkstra passed`);
+console.log(`graph model: ${batches} batches / ${snapshots} snapshots, bounded-walk/BFS/DFS/subset oracles, cycles, negative influence, restored paths and parallel edges, pseudo-code lines of all 10 core modes passed`);

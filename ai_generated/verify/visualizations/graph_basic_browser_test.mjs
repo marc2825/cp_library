@@ -263,7 +263,7 @@ try {
   // 0 → 1 → 2 → 1 → …：1 回目で閉路 {1, 2} に入り、残り 2^64 − 2 回は偶数なので 1
   assert.equal(state.answers[2],1);
 
-  // ---- 擬似コード：BFS・0-1 BFS・Dijkstra は手順の行を塗る（行の対応そのものは model test で確かめる）。ほかの図解には欄を出さない ----
+  // ---- 擬似コード：中心の 10 件は手順の行を塗る（行の対応そのものは model test で確かめる）。移してきた図解には欄を出さない ----
   const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
   const seek=async re=>{for(let i=0;i<300;++i){if(await evaluate(`${re}.test(document.getElementById('step-title').textContent)`))return;await key("ArrowRight");}throw new Error(`no step ${re}`);};
   for(const [mode,count,relax,last] of [["bfs",9,"6,7,8","9"],["zero-one",12,null,"12"],["dijkstra",11,"8,9,10","11"]]){
@@ -281,7 +281,17 @@ try {
   await click('[data-example="1"]');
   await seek("/^古い候補/");
   await check(`${nowLines}==='4'`);
-  await load("dfs");
+  // DFS からあとの 7 件も、初期状態のほかはどの手順でも行を塗る。最後の手順は経路の復元か return の行（閉路の検出は閉路を返す行）
+  for(const [mode,count,first,last] of [["dfs",14,"3,4","14"],["cycle",17,"3","9,15,16"],["topological",10,"1,2","10"],["bellman",16,"2,3","16"],["floyd",15,"1,2,3","15"],["kruskal",8,"1,2","8"],["prim",12,"3,4","12"]]){
+    await load(mode);
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count} && ${nowLines}===''`);
+    await key("ArrowRight");
+    await check(`${nowLines}==='${first}'`);
+    await check(`(()=>{for(let i=1;i<Viewer.current.steps;i++){if(!document.querySelector('#code li.now'))return false;document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));}return true;})()`);
+    await key("End");
+    await check(`${nowLines}==='${last}'`);
+  }
+  await load("dial_shortest_path");
   await check("document.getElementById('code-section').hidden");
 
   // ---- 名前で開く（名前の変わった graph_extensions#boruvka も） -----------------------------------------
@@ -302,7 +312,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`graph_basic browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/self-loops/stacked labels/marked edges, plane segments, segment-tree bars, pseudo-code lines of BFS/0-1 BFS/Dijkstra, input errors, search and 390px layout passed`);
+  console.log(`graph_basic browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/self-loops/stacked labels/marked edges, plane segments, segment-tree bars, pseudo-code lines of the 10 core modes, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

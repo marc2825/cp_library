@@ -219,6 +219,7 @@
       fields: [nField(8), kindField, edgesField("0〜12 本。重みは使いません。", "辺：u v（1 行に 1 本。辺番号は上から 0, 1, …）"),
         vertexField("source", "最初の根 first_root", "0 以上 n 未満。この頂点の成分を先に回り、残りは番号の小さい頂点から。"), targetField],
       stageNote: "スタックの一番上の頂点の、次の辺を 1 本だけ見る", resultLabels: {preorder: "preorder", postorder: "postorder", vertex_path: "vertex_path(t)", edge_path: "edge_path(t)"},
+      code: M.code["dfs"],
       run: coreRun("dfs", {wmin: -999, wmax: 999}),
       examples: [
         {name: "C++ の使用例", input: g(5, true, [[0, 1], [1, 2], [0, 2], [3, 4]], {source: 0, target: 2})},
@@ -236,6 +237,7 @@
         {key: "scope", label: "調べる範囲（start）", type: "choice", options: [["all", "グラフ全体（start = −1）"], ["source", "始点から届く範囲だけ"]]},
         vertexField("source", "始点 start（範囲を限るとき）", "0 以上 n 未満。")],
       stageNote: "探索中（state 1）の頂点へ戻る辺があれば閉路", resultLabels: {vertices: "vertices", edges: "edges（vertices[i] → vertices[i+1] の辺番号）", cycle: "戻り値"},
+      code: M.code["cycle"],
       run: coreRun("cycle", {wmin: -999, wmax: 999}),
       examples: [
         {name: "C++ の使用例（無向の多重辺）", input: g(2, false, [[0, 1], [0, 1]], {scope: "all", source: 0})},
@@ -252,6 +254,7 @@
       name: "topological_sort", title: "トポロジカルソート（Kahn 法）", keywords: "topological sort トポロジカルソート kahn 入次数 dag 閉路 nullopt",
       fields: [nField(8), edgesField("0〜12 本。有向グラフだけです。", "有向辺：u v（u を v より前に並べる。1 行に 1 本）")],
       stageNote: "入次数 0 の頂点を取り出し、出辺の先の入次数を 1 減らす", resultLabels: {order: "戻り値"},
+      code: M.code["topological"],
       run: coreRun("topological", {kind: "directed", wmin: -999, wmax: 999}),
       examples: [
         {name: "C++ の使用例", input: {n: 3, edges: [[0, 1], [1, 2]]}},
@@ -301,6 +304,7 @@
       name: "bellman_ford", title: "Bellman–Ford", keywords: "bellman ford ベルマンフォード 負辺 負閉路 negative cycle 緩和",
       fields: [nField(8), kindField, edgesField("0〜12 本。重みは −99〜99。"), sourceField, targetField],
       stageNote: "全辺を辺番号順に緩和する周を、更新がなくなるか V − 1 周まで繰り返す", resultLabels: {dist: "dist（−∞ は negative_cycle）", vertex_path: "vertex_path(t)", edge_path: "edge_path(t)"},
+      code: M.code["bellman"],
       run: coreRun("bellman", {minN: 1}),
       examples: [
         {name: "C++ の使用例（負の自己ループ）", input: g(4, true, [[0, 1, 2], [1, 1, -1], [1, 2, 3]], {source: 0, target: 2})},
@@ -334,6 +338,7 @@
       fields: [nField(7), kindField, edgesField("0〜12 本。重みは −99〜99。"),
         vertexField("source", "経路を見る始点 s", "0 以上 n 未満（結果の行 result[s]）。"), targetField],
       stageNote: "中継してよい頂点を k まで増やし、全組の dist[i][j] を比べる", resultLabels: {vertex_path: "result[s].vertex_path(t)", edge_path: "result[s].edge_path(t)"},
+      code: M.code["floyd"],
       run: coreRun("floyd", {maxN: 7}),
       examples: [
         {name: "C++ の使用例", input: g(3, true, [[0, 1, 4], [1, 2, -2], [0, 2, 9]], {source: 0, target: 2})},
@@ -343,12 +348,13 @@
         "dist[k][k] < 0（k を通る負閉路がある）か、すでに −∞ の組を経由するなら、i → k → j は −∞ にします。C++ はそこで値を足さずに −∞ と印を付けるので、値があふれません。",
         "result[s] は始点 s の ShortestPathResult です。−∞ の組の経路は復元できません。",
         "時間 O(V³)、メモリ O(V²)。"],
-      omissions: ["頂点は 7 個、辺は 12 本までにしています。図は更新があったマスごとに 1 手順です。"],
+      omissions: ["擬似コードでは、dist の表を d、parent の表を par と短く書いています。", "頂点は 7 個、辺は 12 本までにしています。図は更新があったマスごとに 1 手順です。"],
     }),
     core("kruskal", "全域木", {
       name: "kruskal", title: "Kruskal（最小全域森）", keywords: "kruskal クラスカル 最小全域木 mst union find 最小全域森",
       fields: [nField(8), edgesField("0〜12 本。無向グラフだけ。重みは −99〜99。")],
       stageNote: "重みの小さい辺から、両端が別の成分なら採用する", resultLabels: {cost: "cost", edges: "edges（採用した辺番号）", component_count: "component_count"},
+      code: M.code["kruskal"],
       run: coreRun("kruskal", {kind: "undirected"}),
       examples: [
         {name: "C++ の使用例（非連結）", input: {n: 4, edges: [[0, 1, 4], [0, 2, 1], [1, 2, 2]]}},
@@ -364,6 +370,7 @@
       name: "prim", title: "Prim（最小全域森）", keywords: "prim プリム 最小全域木 mst 優先度付きキュー 最小全域森",
       fields: [nField(8), edgesField("0〜12 本。無向グラフだけ。重みは −99〜99。")],
       stageNote: "木の頂点から外へ出る辺のうち、最小の候補で木を広げる", resultLabels: {cost: "cost", edges: "edges（採用した順の辺番号）", component_count: "component_count"},
+      code: M.code["prim"],
       run: coreRun("prim", {kind: "undirected"}),
       examples: [
         {name: "C++ の使用例（非連結）", input: {n: 4, edges: [[0, 1, 4], [0, 2, 1], [1, 2, 2]]}},

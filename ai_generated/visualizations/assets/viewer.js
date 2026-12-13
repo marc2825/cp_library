@@ -11,7 +11,7 @@
  *   answerHeads?: [操作の列名, 答えの列名]（既定は「問い合わせ」「答え」。query の操作の答えを表にする）,
  *   run(input) → {steps: [step], answers?: {opIndex: value}, result?},
  *   draw(element, step, previousStep, context), aux?(element, step, previousStep, context) → 見出し | null,
- *   code?: [擬似コードの行, ...]（10〜15 行。字下げは空白。用意できた図解だけが持つ）
+ *   code?: [擬似コードの行, ...]（6〜17 行。字下げは空白。用意できた図解だけが持つ）
  * }
  * step = {title, detail, op（-1 は初期状態）, state?: {名前: 値}, line?: いま実行している行（1 始まり）か行の配列, calls?: 呼び出し中の経路（再帰するもの）}
  */
