@@ -13,7 +13,7 @@ documentation_of: //combinatorial_optimization/linear_matroid_parity.hpp
 
 `LinearMatroidPairs=vector<pair<vector<int>,vector<int>>>`。`linear_matroid_parity_exact<Mod>(pairs)`、`linear_matroid_parity<Mod>(pairs,trials=4,seed=20261018)`→pair添字列。Modは素数。
 
-全ベクトルの次元は同じ。厳密版は小規模向け。代数版はΣxᵢ(uᵢvᵢᵀ−vᵢuᵢᵀ)のrankと削除テストを使うMonte Carlo法で、最大性に確率的な失敗があります。返す集合の独立性は必ず検査し、無限再試行をしません。小さい体での成功確率を保証せず、厳密性が必要ならexactを使います。
+全ベクトルの次元は同じ（違えばinvalid_argument）。trials=0もinvalid_argumentです。厳密版は小規模向け。代数版はΣxᵢ(uᵢvᵢᵀ−vᵢuᵢᵀ)のrankと削除テストを使うMonte Carlo法で、最大性に確率的な失敗があります。返す集合の独立性は必ず検査し、無限再試行をしません。小さい体での成功確率を保証せず、厳密性が必要ならexactを使います。
 
 ## usage
 

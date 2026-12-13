@@ -1,7 +1,11 @@
 #pragma once
 #include "../linear_algebra/gauss_jordan.hpp"
 #include "linear_program.hpp"
+#include <algorithm>
 #include <array>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
 namespace cp {
 struct LowDimensionalLPOptions {
     std::size_t max_bases = 100000;

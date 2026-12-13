@@ -27,7 +27,7 @@ free版では上のAᵀdual≥c/≥0がそれぞれ等式となり、primal/ray�
 
 `LinearProgramResult<T>` は status、has_primal、value、primal、dual、ray、pivots を持ちます。意味のない証明ベクトルは空です。Phase Iでの予算終了時は元の制約を満たすとは限らないためhas_primal=false。Phase IIの途中ならtrueです。
 
-既定max_pivots=100000、epsilon=1e−12。BigRationalでは比較が厳密なのでepsilonは判定に使いません。浮動版のepsilonは絶対値で、入力のスケーリング・条件数に注意が必要です。数値的なoptimal/infeasible/unboundedを厳密証明とは扱わず、原入力への残差を確認してください。小さい係数を0と扱うことで分類が変わる場合もあります。
+既定max_pivots=100000、epsilon=1e−12。BigRationalでは比較が厳密なのでepsilonは判定に使いませんが、どの型でも負・非有限のepsilonはinvalid_argumentです。浮動版のepsilonは絶対値で、入力のスケーリング・条件数に注意が必要です。数値的なoptimal/infeasible/unboundedを厳密証明とは扱わず、原入力への残差を確認してください。小さい係数を0と扱うことで分類が変わる場合もあります。
 
 負の右辺には人工変数を置き、人工変数の総和を0にしてから元の目的へ移ります。実行不能判定に巨大な有限ペナルティを使いません。入る変数と比率同値で出る変数は添字の小さいものを選ぶBland規則です。厳密演算では循環を防ぎますが、指数回のpivotを要する入力があります。
 

@@ -153,7 +153,7 @@
       "example": "optimization_extensions/weighted_matroid_intersection.cpp",
       "api": "weighted_matroid_intersection(weights,first,second)。各要素数の最大重み解by_sizeと全体の最良解。",
       "condition": "long long重み、負値可。既存のGraphicMatroid・PartitionMatroidをそのまま渡せる。総和・経路費用は検査付き128bit。",
-      "complexity": "r回の増加につきO(n²)oracle呼出しとO(n³)Bellman–Ford。集合構築込みO((r+1)(n+1)²(F+n+1))時間、結果込みO((n+1)²)領域。",
+      "complexity": "各増加と最後の探索につきO(n²)oracle呼出しとO(n³)Bellman–Ford。集合構築込みO((r+1)(n+1)²(F+n+1))時間、結果込みO((n+1)²)領域。",
       "principle": "追加要素に−w、削除要素に+wの費用を置き、費用・辺数の順で最短の増加路を選ぶ。",
       "sample": {
         "groups1": [
@@ -260,7 +260,7 @@
       "doc": "optimization_extensions/integer_program.md",
       "example": "optimization_extensions/integer_program.cpp",
       "api": "bounded_integer_program(A,b,c,lower,upper,options)。",
-      "condition": "承認済み範囲。BigRational係数、BigInt整数上下限。LP緩和・分枝とも厳密。最適・実行不能・ノード/LP予算超過。",
+      "condition": "対象範囲。BigRational係数、BigInt整数上下限。LP緩和・分枝とも厳密。最適・実行不能・ノード/LP予算超過。",
       "complexity": "探索ノードNでN回の有理Simplex。最悪指数時間。境界と有理演算のbit成長は別途必要。",
       "principle": "LP緩和の目的値を上界とし、分数の変数をfloor/ceilで分けて探索する。",
       "sample": {
@@ -297,7 +297,7 @@
       "doc": "optimization_extensions/omega_rational.md",
       "example": "optimization_extensions/omega_rational.cpp",
       "api": "OmegaRational(p,q)、omega()/infinitesimal()、四則・比較・standard_part()/outcome()。",
-      "condition": "承認済みの部分体Q(ω)。任意精度有理係数の分子/分母多項式。順序数・nimberの演算とは異なり、全ての超現実数は表せない。",
+      "condition": "部分体Q(ω)。任意精度有理係数の分子/分母多項式。順序数・nimberの演算とは異なり、全ての超現実数は表せない。",
       "complexity": "次数dで基本の積・除算・GCDはO(d²)有理演算規模。係数のbit成長と結果次数に依存する。",
       "principle": "ωを全ての有理定数より大きい正数とし、既約有理関数の最高次係数で符号を決める。",
       "sample": {

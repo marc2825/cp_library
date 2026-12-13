@@ -1,6 +1,11 @@
 #pragma once
 #include "../numerical_analysis/common.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <limits>
 #include <optional>
+#include <stdexcept>
 #include <vector>
 namespace cp {
 struct FractionalPoint {

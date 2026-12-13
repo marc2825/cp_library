@@ -13,7 +13,7 @@ documentation_of: //combinatorial_optimization/matroid_intersection.hpp
 
 `matroid_intersection(n,first,second)`→`{selected,oracle_calls}`。oracleは異なる要素IDのvector<int>を受けるbool関数。
 
-oracleは真のマトロイドを表し、入力不変・純粋な判定であること。空集合の独立性は確認しますが、交換公理の検査は行いません。0始まり、n≥0、非重み付き。重み付き交差はCに保持。selectedは昇順。
+oracleは真のマトロイドを表し、入力不変・純粋な判定であること。空集合の独立性は確認しますが、交換公理の検査は行いません。0始まり、n≥0、非重み付き。重み付き版は[重み付きマトロイド交差](../optimization_extensions/weighted_matroid_intersection.md)を使います。selectedは昇順。
 
 ## usage
 

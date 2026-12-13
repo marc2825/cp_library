@@ -22,7 +22,7 @@
 <p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/integer_program.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#integer_program">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>LP緩和の目的値を上界とし、分数の変数をfloor/ceilで分けて探索する。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
-<p>ユーザー承認済みの範囲は、有限の整数上下限がある線形計画です。係数A,b,cはBigRational、lower/upperはBigInt。c·xを最大化し、A·x≤b、lower≤x≤upper、全成分整数を要求します。下限は負でも構いません。</p>
+<p>対象は、有限の整数上下限がある線形計画です。係数A,b,cはBigRational、lower/upperはBigInt。c·xを最大化し、A·x≤b、lower≤x≤upper、全成分整数を要求します。下限は負でも構いません。</p>
 <p>各探索ノードでx=lower+zとして非負変数へ移し、<a href="linear_program.html">厳密Simplex</a>で連続緩和を解きます。緩和が実行不能なら枝を捨て、目的上界が既存整数解以下なら打ち切ります。分数の変数を見つけたらxⱼ≤floor(v)とxⱼ≥ceil(v)へ分岐します。負の分数にも数学的なfloor/ceilを使います。深さ優先探索は明示stackで行います。</p>
 <p>IntegerProgramOptionsはmax_nodes（既定10000）とsimplex。結果はstatus/has_solution/value/solution/upper_bound/nodes。statusはoptimal/infeasible/node_limit/lp_limit。has_solution=falseのvalueは意味を持ちません。upper_boundは未探索部分も含む上界で、根の緩和すら完了していない場合などはnulloptです。予算終了時の候補を最適解とは扱いません。optimalならupper_bound=valueです。</p>
 <p>lower&gt;upperの成分があればinfeasible。空変数系も扱います。ノード予算は緩和LPを解いた回数で、上界による枝刈りは数えません。LP自身も予算で停止できます。一般の混合整数計画・無限上下限・カット生成や商用ソルバ並みの性能は対象外です。</p>

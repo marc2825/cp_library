@@ -13,7 +13,7 @@ documentation_of: //combinatorial_optimization/maximum_weight_independent_set.hp
 
 `maximum_weight_matroid_independent_set(weights,oracle)`、`maximum_weight_independent_set(Graph<T>,weights)`→`{weight,selected}`。weightはOptimizationWide。
 
-重みはlong long。空集合を許し、負・零の重みは選びません。マトロイド版は真の独立性オラクルが必要。グラフ版は無向・最大64頂点で、自己辺の頂点は除外、平行辺は統合。既存の重みなし版とoverloadを共存させます。
+重みはlong long。空集合を許し、負・零の重みは選びません。マトロイド版は真の独立性オラクルが必要。グラフ版は無向・最大64頂点で、自己辺の頂点は除外、平行辺は統合。既存の重みなし版`maximum_independent_set(graph)`とは別名の関数として共存します。マトロイド版はオラクルが空集合を拒むとinvalid_argument、要素数がINT_MAXを超えるとlength_error、グラフ版は有向・65頂点以上・重みの個数が頂点数と違うとinvalid_argumentです。
 
 ## usage
 

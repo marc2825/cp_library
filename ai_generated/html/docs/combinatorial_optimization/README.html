@@ -19,9 +19,9 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#選び方">選び方</a></li><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="323-組合せ最適化マトロイド">3.23 組合せ最適化・マトロイド</h1>
-<p>追加のO全8項目（LP・マトロイド・劣モジュラ最適化・整数計画）は<a href="../optimization_extensions/README.html">追加API・使用例・検証</a>にまとめています。追加の厳密有理APIとall.hppにはBoostヘッダが必要です。</p>
+<p>追加のO全8項目（LP・マトロイド・劣モジュラ最適化・整数計画）は<a href="../optimization_extensions/README.html">追加API・使用例・検証</a>にまとめています。追加のAPI（linear_program.hpp は浮動型で使うときも BigRational を include します）とall.hppにはBoostヘッダが必要です。</p>
 <p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
-<p>指定されたHungarian Algorithm、最大マッチング、最小費用流、Assignment Problemを独立カテゴリへまとめています。入口は<a href="../../../combinatorial_optimization/all.hpp">all.hpp</a>。C++17、namespace cpです。</p>
+<p>Hungarian Algorithm、最大マッチング、最小費用流、Assignment Problemをまとめています。入口は<a href="../../../combinatorial_optimization/all.hpp">all.hpp</a>。C++17、namespace cpです。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -53,7 +53,7 @@
 </tr>
 <tr>
 <td><a href="min_cost_flow.html">最小費用流</a></td>
-<td>初期化 O(V+VE)、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E)</td>
+<td>初期化 O(V(V+E))（負の費用の辺があるとき）、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E)</td>
 <td><a href="../../../visualizations/combinatorial_optimization/index.html#min_cost_flow">操作</a></td>
 </tr>
 </tbody>

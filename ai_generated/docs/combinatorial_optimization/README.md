@@ -1,10 +1,10 @@
 # 3.23 組合せ最適化・マトロイド
 
-追加のO全8項目（LP・マトロイド・劣モジュラ最適化・整数計画）は[追加API・使用例・検証](../optimization_extensions/README.md)にまとめています。追加の厳密有理APIとall.hppにはBoostヘッダが必要です。
+追加のO全8項目（LP・マトロイド・劣モジュラ最適化・整数計画）は[追加API・使用例・検証](../optimization_extensions/README.md)にまとめています。追加のAPI（linear_program.hpp は浮動型で使うときも BigRational を include します）とall.hppにはBoostヘッダが必要です。
 
 [ライブラリ一覧](../../README.md) / [全図解](../../visualizations/index.html) / [一次資料・設計判断](references.md)
 
-指定されたHungarian Algorithm、最大マッチング、最小費用流、Assignment Problemを独立カテゴリへまとめています。入口は[all.hpp](../../combinatorial_optimization/all.hpp)。C++17、namespace cpです。
+Hungarian Algorithm、最大マッチング、最小費用流、Assignment Problemをまとめています。入口は[all.hpp](../../combinatorial_optimization/all.hpp)。C++17、namespace cpです。
 
 | API・usage | 計算量 | 図解 |
 |---|---|---|
@@ -12,7 +12,7 @@
 | [Assignment Problem](assignment_problem.md) | 構築 O(nm)・set/forbid/cost O(1)・solve O(n²m+n+m) 時間 | [操作](../../visualizations/combinatorial_optimization/index.html#assignment_problem) |
 | [一般グラフの最大マッチング（Blossom）](general_matching.md) | O(V³+E) 時間・O(V+E) 領域 | [操作](../../visualizations/combinatorial_optimization/index.html#general_matching) |
 | [二部最大マッチング（共通API）](bipartite_matching.md) | O((V+E)√(V+1)) 時間・O(V+E) 領域 | [操作](../../visualizations/graph_flow/index.html#matching) |
-| [最小費用流](min_cost_flow.md) | 初期化 O(V+VE)、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E) | [操作](../../visualizations/combinatorial_optimization/index.html#min_cost_flow) |
+| [最小費用流](min_cost_flow.md) | 初期化 O(V(V+E))（負の費用の辺があるとき）、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E) | [操作](../../visualizations/combinatorial_optimization/index.html#min_cost_flow) |
 
 ## 選び方
 

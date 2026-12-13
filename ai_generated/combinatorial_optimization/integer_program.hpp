@@ -1,6 +1,10 @@
 #pragma once
 #include "linear_program.hpp"
+#include <cstddef>
 #include <optional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp {
 enum class IntegerProgramStatus { optimal, infeasible, node_limit, lp_limit };
 struct IntegerProgramOptions {

@@ -1,4 +1,5 @@
 #pragma once
+#include <limits>
 #include <optional>
 #include <stdexcept>
 #include <utility>
