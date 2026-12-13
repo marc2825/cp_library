@@ -43,7 +43,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://www.spoj.com/problems/ADAUNIQ/">SPOJ ADAUNIQ</a>（一点更新と、区間内でちょうど1回現れる値の個数）は、頻度配列を持つ add/remove と、更新前後の値を保持する apply/undo を利用側で書けばこの API で扱えます（提出は未確認）。</p>
 <p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>で、n≤40・300操作の一点代入と区間の種類数を100回生成し、block=0/1/7 について各時点の配列から直接数えた値と比較し、n=0の空区間でも answer が1回呼ばれることを確認します。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
-<p>図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。<a href="../../visualizations/advanced/README.html">簡略化の範囲</a>を参照してください。</p>
+<p>図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/offline_query/mo_with_updates.md">docs/offline_query/mo_with_updates.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

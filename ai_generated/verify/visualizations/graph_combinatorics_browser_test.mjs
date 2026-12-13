@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 // 旧ページの C++ で確かめた期待値（C++ のブリッジが書く visualization_expected.json）。新しいページの最初の例は C++ の使用例と同じ入力。
 const expected={};
 for (const page of ["graph_extensions","graph_advanced"]) {
@@ -104,7 +104,7 @@ try {
   await load("triangles");
   const modes=await evaluate("Viewer.modes");
   // 旧 graph_combinatorics の 6 件と、旧ページから移した 17 件（極大クリークは model.js の列挙を使う）。
-  // b_16_20#matrix_tree（linear_algebra/matrix_tree.hpp は graph_combinatorics/matrix_tree.hpp の転送）は、もとからある trees へ転送する
+  // b_16_20#matrix_tree（linear_algebra/matrix_tree.hpp は graph_combinatorics/matrix_tree.hpp の転送）は、もとからある trees へ移した
   const CORE=["triangles","cliques","maximum","independent","coloring","trees"];
   const redirects=Object.entries(moved.MOVED.graph_combinatorics).flatMap(([page,list])=>list.map(mode=>[page,mode,moved.renamed(page,mode)]));
   const added=new Set(redirects.map(([,,renamed])=>renamed).filter(mode=>!CORE.includes(mode)));
@@ -233,7 +233,7 @@ try {
   assert.equal(await errorsShown(),"");
   assert.equal((await current()).result.edges.split(" ").length,6);
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("triangles");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -241,10 +241,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#steiner_tree')");
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,mode,renamed] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`?case=${page}-${mode}#${mode}`});
-    await waitFor(`location.pathname.endsWith('/graph_combinatorics/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("steiner_tree");
@@ -255,7 +251,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`graph_combinatorics browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, bipartite sides/split networks/tables/decomposition trees, input errors, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`graph_combinatorics browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, bipartite sides/split networks/tables/decomposition trees, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

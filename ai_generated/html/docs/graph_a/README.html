@@ -26,12 +26,10 @@
 <li><a href="../graph_flow/README.html">3.9 フロー・最適化</a></li>
 <li><a href="../graph_combinatorics/README.html">3.10 組合せグラフ</a></li>
 <li><a href="../tree/README.html">3.11 木</a></li>
-<li><a href="../../../visualizations/graph_a/index.html">図解</a>（14 モードとも分野ごとの新しいページへ移しました。旧ページは移した先の一覧を出します） / <a href="references.html">一次資料・問題例</a></li>
+<li>図解は 14 モードとも分野ごとのページへ移しました（<a href="../../../visualizations/index.html">図解の一覧</a>） / <a href="references.html">一次資料・問題例</a></li>
 </ul>
 <pre><code class="language-sh">python3 verify/run_graph_a.py
 python3 verify/run_graph_a.py --sanitize
-node verify/visualizations/graph_a_model_test.js
-node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>16公開ヘッダ（共通結果型・共有入口2本を含む）の単独/重複include（debug/release）、逆順/全26カテゴリ混在、複数翻訳単位、16使用例とMarkdown usageの一致、6ジャッジ形式×24ケースを確認します。差分検証5本をdebug/releaseで実行し、<code>--sanitize</code>はASan/UBSanを有効にします。</p>
 <ul>

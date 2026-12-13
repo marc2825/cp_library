@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const pageUrl=pathToFileURL(path.join(root,"visualizations/development/index.html")).href;
 // 最初の例の結果は、同じモデルを Node.js で動かした値と比べる（モデルと Python・C++ の一致は development_model_test.js で確かめる）
 const require=createRequire(import.meta.url),V="../../visualizations/";
@@ -92,7 +92,7 @@ try {
   const modes=await evaluate("Viewer.modes");
   assert.equal(modes.length,7);
   assert.deepEqual(modes.map(m=>m.id),nodePage.modes.map(m=>m.id));
-  // 旧 development の 4 件は同じフォルダの新しいページになった。development_runtime の 3 件を転送する
+  // 旧 development の 4 件は同じフォルダの新しいページになった。development_runtime の 3 件を移した
   const redirects=Object.entries(moved.MOVED.development).flatMap(([page,list])=>list.map(mode=>[page,mode,moved.renamed(page,mode),"development"]));
   assert.equal(redirects.length,3);
   for(const mode of modes){
@@ -160,7 +160,7 @@ try {
     assert.deepEqual((await current()).result,was);
   }
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("random");
   await key("k",{ctrl:true});
   for(const [word,mode] of [["SplitMix64","random"],["差分テスト","stress"],["pragma","bundle"],["oj-resolve","ci"],["CP_DEBUG","debug"],["インタラクティブ","interactive"],["中央値","benchmark"]]){
@@ -169,13 +169,9 @@ try {
     await check(`[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#${mode}')`);
   }
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,mode,renamed,target] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`?case=${mode}#${mode}`});
-    await waitFor(`location.pathname.endsWith('/${target}/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
-  }
 
   assert.deepEqual(errors,[]);
-  console.log(`development browser: ${modes.length} modes with every example and step, edited inputs, error messages, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`development browser: ${modes.length} modes with every example and step, edited inputs, error messages, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

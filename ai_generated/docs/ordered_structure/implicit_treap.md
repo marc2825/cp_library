@@ -42,4 +42,4 @@ int main() {
 
 [追加分の検証入口](../../verify/run_advanced.py)で、3万回の insert/erase/reverse/set/move と文字列連結（非可換）の`prod`・`to_vector`・`all_prod`を`vector`と比較し、コピーの独立性・`clear`も確認します（`verify/advanced/structures_test.cpp`の`treap()`）。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。

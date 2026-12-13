@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const pageUrl=pathToFileURL(path.join(root,"visualizations/linear_algebra/index.html")).href;
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),"cp-visualization-"));
 const browser=spawn(process.argv[browserIndex+1],["--headless","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--disable-breakpad","--remote-debugging-port=0",`--user-data-dir=${temporary}`,"about:blank"],{stdio:["ignore","ignore","pipe"]});
@@ -246,7 +246,7 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{inverse:"nullopt（逆行列が無い）"});
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("matrix");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -259,19 +259,13 @@ try {
   }
   await evaluate("document.getElementById('search-dialog').close()");
   // 名前の変わったモード（linear_algebra_extensions#det_mod → determinant_any_mod、transform_a#gf2 → gf2_gauss など）は新しい名前へ。
-  // 同じ名前の gf2・charpoly が旧ページごとに別のヘッダを指すので、ページごとに転送先が違う
+  // 同じ名前の gf2・charpoly が旧ページごとに別のヘッダを指すので、ページごとに移した先の名前が違う
   assert.ok(redirects.some(([page,mode,renamed])=>page==="transform_a" && mode==="gf2" && renamed==="gf2_gauss"));
   assert.ok(redirects.some(([page,mode,renamed])=>page==="linear_algebra_extensions" && mode==="gf2" && renamed==="gf2_polynomial"));
   assert.ok(redirects.some(([page,mode,renamed])=>page==="transform_a" && mode==="charpoly" && renamed==="characteristic_polynomial"));
   assert.ok(redirects.some(([page,mode,renamed])=>page==="linear_algebra_extensions" && mode==="charpoly" && renamed==="characteristic_polynomial_fast"));
-  for(const [page,mode,renamed] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`?case=${page}-${mode}#${mode}`});
-    await waitFor(`location.pathname.endsWith('/linear_algebra/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
-  }
-  // 行列木定理は graph_combinatorics の全域木の数へ
+  // 行列木定理は graph_combinatorics の全域木の数へ移した
   assert.equal(moved.target("b_16_20","matrix_tree"),"graph_combinatorics");
-  await command("Page.navigate",{url:pathToFileURL(path.join(root,"visualizations/b_16_20/index.html")).href+"?case=tree#matrix_tree"});
-  await waitFor("location.pathname.endsWith('/graph_combinatorics/index.html') && !!window.Viewer && Viewer.current.mode==='trees'");
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("frobenius_normal_form");
@@ -282,7 +276,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`linear_algebra browser: ${modes.length} modes with every example and step, matrix grids/strips/tables, 26 edited inputs, input errors, search, ${redirects.length + 1} redirects and 390px layout passed`);
+  console.log(`linear_algebra browser: ${modes.length} modes with every example and step, matrix grids/strips/tables, 26 edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

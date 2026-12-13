@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const pageUrl=pathToFileURL(path.join(root,"visualizations/set_function/index.html")).href;
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),"cp-visualization-"));
 const browser=spawn(process.argv[browserIndex+1],["--headless","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--disable-breakpad","--remote-debugging-port=0",`--user-data-dir=${temporary}`,"about:blank"],{stdio:["ignore","ignore","pipe"]});
@@ -240,7 +240,7 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{values:"1 2 3 11"});
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("submask");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -254,13 +254,8 @@ try {
   // 名前の変わったモード（transform_a#ranked → ranked_zeta_transform など）は新しい名前へ
   assert.ok(redirects.some(([page,mode,renamed])=>page==="transform_a" && mode==="ranked" && renamed==="ranked_zeta_transform"));
   assert.ok(redirects.some(([page,mode,renamed])=>page==="advanced" && mode==="subset" && renamed==="subset_convolution"));
-  for(const [page,mode,renamed] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/set_function/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
-  }
-  // transform_a#intersection（線形空間の交差）は線形代数のページへ移したので、そちらへ転送する
-  await command("Page.navigate",{url:pathToFileURL(path.join(root,"visualizations/transform_a/index.html")).href+"?case=moved#intersection"});
-  await waitFor("location.pathname.endsWith('/linear_algebra/index.html') && !!window.Viewer && Viewer.current.mode==='space_intersection'");
+  // transform_a#intersection（線形空間の交差）は線形代数のページへ移した
+  assert.equal(moved.target("transform_a","intersection"),"linear_algebra");
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("submask");
@@ -271,7 +266,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`set_function browser: ${modes.length} modes with every example and step, stage grids/strips/tables, 17 edited inputs, input errors, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`set_function browser: ${modes.length} modes with every example and step, stage grids/strips/tables, 17 edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

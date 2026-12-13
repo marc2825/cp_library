@@ -1,6 +1,6 @@
 # 3.1〜3.6 B項目
 
-43掲載箇所を対象に、各カテゴリの公開ヘッダ・個別説明・動く使用例を揃えました。同じRange Treeの3.3／3.6を含む掲載単位の件数です。[図解](../../visualizations/b_1_6/index.html)（35 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です） / [一次資料](references.md)。
+43掲載箇所を対象に、各カテゴリの公開ヘッダ・個別説明・動く使用例を揃えました。同じRange Treeの3.3／3.6を含む掲載単位の件数です。図解は 35 件とも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)） / [一次資料](references.md)。
 
 ## 対応範囲
 
@@ -24,7 +24,6 @@ python3 verify/run_b_1_6.py
 python3 verify/run_b_1_6.py --sanitize
 make verify-b-1-6
 node verify/visualizations/b_1_6_model_test.js
-node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium
 ```
 
 43公開入口の単独・重複includeをdebug/releaseで確認します。逆順include、全カテゴリall.hppを混在させる複数翻訳単位、43使用例と説明中のコードの一致、4本のC++比較検証と、4ジャッジ形式×24バッチの独立したPython解との比較を実施します。比較テストのCHECKはNDEBUGでも有効です。`--sanitize`はASan/UBSanを有効にして同じ使用例・比較検証を実行します。
@@ -40,4 +39,4 @@ node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium
 
 ## 図解と実装の関係
 
-図解は分野ごとのページへ移し、各ページのモデルテストで C++ の出力と比べます（旧ページは移した先の一覧です）。
+図解は分野ごとのページへ移し、各ページのモデルテストで C++ の出力と比べます。

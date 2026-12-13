@@ -28,8 +28,7 @@ def check_links():
     from verify.run_development import links
     links()
     import re
-    paths = list((ROOT / "docs/development_runtime").glob("*.md")) + [ROOT / "docs/basic_utility/debug.md",
-             ROOT / "visualizations/development_runtime/README.md"]
+    paths = list((ROOT / "docs/development_runtime").glob("*.md")) + [ROOT / "docs/basic_utility/debug.md"]
     count = 0
     for path in paths:
         text = re.sub(r'```.*?```|`[^`]*`', '', path.read_text(), flags=re.S)

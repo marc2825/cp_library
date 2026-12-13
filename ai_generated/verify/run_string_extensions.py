@@ -24,7 +24,7 @@ def run(command, **kwargs):
 def links(entries):
     names = ['README.md', 'docs/README.md', 'docs/string_algorithm/README.md',
              'docs/string_extensions/README.md', 'docs/string_extensions/references.md',
-             'visualizations/README.md', 'visualizations/string_extensions/README.md']
+             'visualizations/README.md']
     names += ['docs/' + e['doc'] for e in entries]
     count = 0
     for name in names:

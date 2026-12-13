@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {specs,build}=require('../../visualizations/advanced/model.js');
+const {specs,build}=require('../../visualizations/range_query/legacy/advanced/model.js');
 let state=20261017;const random=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state%n;};
 const arr=n=>Array.from({length:n},()=>random(11)-5);
 let batches=0,frames=0;

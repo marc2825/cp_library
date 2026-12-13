@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 // 旧ページの C++ で確かめた期待値（C++ のブリッジが書く visualization_expected.json）。新しいページの最初の例は C++ の使用例と同じ入力。
 const expected={};
 for (const page of ["graph_extensions","graph_advanced"]) {
@@ -102,7 +102,7 @@ try {
   await load("bfs");
   const modes=await evaluate("Viewer.modes");
   // 旧 graph_basic の 11 件、旧ページから移した 24 件（graph_extensions#boruvka は xor_minimum_spanning_tree に）、新しく足した boruvka。
-  // b_21_25#manhattan_mst は b_7_11 から移した manhattan_mst への転送なので、転送先の数で数える
+  // b_21_25#manhattan_mst は b_7_11 から移した manhattan_mst と同じ図解なので、移した先の数で数える
   const movedCount=new Set(Object.entries(moved.MOVED.graph_basic).flatMap(([page,list])=>list.map(mode=>moved.renamed(page,mode)))).size;
   assert.equal(modes.length,11+movedCount+1);
   const ids=new Set(modes.map(mode=>mode.id));
@@ -263,7 +263,7 @@ try {
   // 0 → 1 → 2 → 1 → …：1 回目で閉路 {1, 2} に入り、残り 2^64 − 2 回は偶数なので 1
   assert.equal(state.answers[2],1);
 
-  // ---- 名前で開く・旧 URL の転送（名前の変わった graph_extensions#boruvka も） -----------------------------------------
+  // ---- 名前で開く（名前の変わった graph_extensions#boruvka も） -----------------------------------------
   await load("bfs");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -271,12 +271,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#manhattan_mst')");
   await evaluate("document.getElementById('search-dialog').close()");
-  const redirects=[...Object.entries(moved.MOVED.graph_basic).map(([page,list])=>[page,list[0]]),["graph_extensions","boruvka"]];
-  for(const [page,mode] of redirects){
-    const target=moved.renamed(page,mode);
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/graph_basic/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(target)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("dijkstra");
@@ -287,7 +281,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`graph_basic browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/self-loops/stacked labels/marked edges, plane segments, segment-tree bars, input errors, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`graph_basic browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/self-loops/stacked labels/marked edges, plane segments, segment-tree bars, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

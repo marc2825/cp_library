@@ -16,8 +16,6 @@
 ```sh
 make verify-foundation-tools
 python3 verify/run_foundation_tools.py --sanitize
-node verify/visualizations/foundation_tools_model_test.js
-node verify/visualizations/foundation_tools_browser_test.mjs --browser /path/to/chromium
 ```
 
 6新規ヘッダと共通化したGrid BFSの単独・重複include、全カテゴリall.hpp、複数翻訳単位、6使用例を検証します。

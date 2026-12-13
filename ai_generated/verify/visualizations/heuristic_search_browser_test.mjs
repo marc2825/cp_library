@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const pageUrl=pathToFileURL(path.join(root,"visualizations/heuristic_search/index.html")).href;
 // 最初の例の結果は、同じモデルを Node.js で動かした値と比べる（モデルと C++ の一致は heuristic_search_model_test.js で確かめる）
 const require=createRequire(import.meta.url),V="../../visualizations/";
@@ -165,7 +165,7 @@ try {
     assert.deepEqual((await current()).result,was);
   }
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("simulated_annealing");
   await key("k",{ctrl:true});
   for(const [word,mode] of [["splitmix64","random"],["alias","distribution_sampling"],["置換表","zobrist_hash"],["2-opt","tsp_neighborhood"],["タブー","tabu_search"],
@@ -175,13 +175,16 @@ try {
     await check(`[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#${mode}')`);
   }
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,mode,renamed,target] of redirects){
+  // このページの古いモード名（app.js の OLD）は、同じページの新しい名前に読み替える。旧ページは削除したので、このページの分だけ確かめる
+  const ownOld=redirects.filter(([page])=>page==="heuristic_search");
+  assert.ok(ownOld.length>0);
+  for(const [page,mode,renamed,target] of ownOld){
     await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`?case=${mode}#${mode}`});
     await waitFor(`location.pathname.endsWith('/${target}/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
   }
 
   assert.deepEqual(errors,[]);
-  console.log(`heuristic search browser: ${modes.length} modes with every example and step, edited inputs, error messages, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`heuristic search browser: ${modes.length} modes with every example and step, edited inputs, error messages, search, ${ownOld.length} old mode names and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

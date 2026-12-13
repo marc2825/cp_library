@@ -111,8 +111,6 @@
 python3 -m tools.cp_tools.suite --runners graph_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners graph_extensions
-node verify/visualizations/graph_extensions_model_test.js
-node verify/visualizations/graph_extensions_browser_test.mjs --browser /path/to/chromium
 python3 -m tools.cp_tools.provenance
 </code></pre>
 <p>runnerは<code>--compiler</code>、<code>--sanitize</code>、<code>--links-only</code>対応。15公開ヘッダと拡張したLCTの単独・重複include、全カテゴリ混在2翻訳単位、説明と同一の15使用例、図解のC++参照出力を検査します。C++比較検証はDebug/NDEBUG両方で実行します。</p>
@@ -123,10 +121,10 @@ python3 -m tools.cp_tools.provenance
 <li>160区間辺グラフを完全展開して全点対距離を比較。MSTは22,100個の挿入prefixをKruskalと比較し、全64bitのXOR完全グラフも照合。</li>
 <li>1,000グラフ×辺素/頂点素×k=0..3の8,000条件を全単純パスの組合せと比較。零費用・逆向き辺・平行辺・復元したパスの費用と素性を確認。</li>
 <li>5万頂点の長いグラフ、LCT追加・ノード再利用、4,096頂点XOR-MST、空・孤立・非連結・loop・不正入力・整数の極値を確認。</li>
-<li>図解は15モードとも分野ごとの新しいページ（<a href="../../../visualizations/graph_basic/index.html">探索・最短路・全域木</a>・<a href="../../../visualizations/graph_connectivity/index.html">連結性・分解</a>・<a href="../../../visualizations/graph_flow/index.html">フロー・マッチング</a>・<a href="../../../visualizations/graph_combinatorics/index.html">組合せ構造・数え上げ</a>）へ移しました。旧ページは移した先の一覧を出し、旧 URL を転送します。</li>
+<li>図解は15モードとも分野ごとの新しいページ（<a href="../../../visualizations/graph_basic/index.html">探索・最短路・全域木</a>・<a href="../../../visualizations/graph_connectivity/index.html">連結性・分解</a>・<a href="../../../visualizations/graph_flow/index.html">フロー・マッチング</a>・<a href="../../../visualizations/graph_combinatorics/index.html">組合せ構造・数え上げ</a>）へ移しました。</li>
 </ul>
 <p>G-15は非負整数費用で、指定本数の総費用を最小化します。負費用一般の単純パス最適化へは拡張しません。G-05は仮想st辺を許す仕様、G-03は一般/二部のloopなし、G-10は連結な1閉路グラフです。型・空入力・返却値の詳細は各ページを参照してください。</p>
-<p><a href="references.html">一次資料・ライセンス</a> / <a href="../../visualizations/graph_extensions/README.html">図解のモデル範囲</a>。オンラインACは未確認です。</p>
+<p><a href="references.html">一次資料・ライセンス</a>。オンラインACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/graph_extensions/README.md">docs/graph_extensions/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

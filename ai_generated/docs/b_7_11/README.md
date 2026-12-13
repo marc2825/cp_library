@@ -1,6 +1,6 @@
 # 3.7〜3.11 B項目
 
-対象36掲載箇所を整備しました。[図解](../../visualizations/b_7_11/index.html)（36 モードとも分野ごとの新しいページへ移しました。旧ページは移した先の一覧を出します） / [一次資料と設計判断](references.md)。35個の新しい公開ヘッダと既存Link-Cut Treeを入口とし、36個別説明・36実行例を用意しています。極大クリークと木のマージ履歴は既存実体へのforward入口で、アルゴリズムを複製しません。
+対象36掲載箇所を整備しました。図解は 36 モードとも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)） / [一次資料と設計判断](references.md)。35個の新しい公開ヘッダと既存Link-Cut Treeを入口とし、36個別説明・36実行例を用意しています。極大クリークと木のマージ履歴は既存実体へのforward入口で、アルゴリズムを複製しません。
 
 ## 対応範囲
 
@@ -22,8 +22,6 @@
 python3 verify/run_b_7_11.py
 python3 verify/run_b_7_11.py --sanitize
 make verify-b-7-11
-node verify/visualizations/b_7_11_model_test.js
-node verify/visualizations/b_7_11_browser_test.mjs --browser /path/to/chromium
 ```
 
 36公開入口の単独・重複includeをdebug/releaseで確認します。全カテゴリall.hppと逆順includeの複数翻訳単位、36使用例と文書中usage、以下の独立比較テスト、3ジャッジ形式×24入力をdebug/releaseで検証します。CHECKはNDEBUGでも有効です。--sanitizeはASan/UBSanを付けて同じ実行対象を検証します。

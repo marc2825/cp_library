@@ -44,8 +44,6 @@
 python3 verify/run_math_a.py
 python3 verify/run_math_a.py --sanitize
 make verify-math-a
-node verify/visualizations/math_a_model_test.js
-node verify/visualizations/math_a_browser_test.mjs --browser /path/to/chromium
 ```
 
 18公開入口の単独・重複include（debug/release）、全カテゴリ混在の逆順includeと複数翻訳単位、18の使用例と説明中の完全一致、8ジャッジ形式プログラム各24ケースを検証します。C++の独立した差分検証は分割/区間DPの素朴解・復元・CHTとLi Chaoの二乗遷移・離散凸WQS・凸関数の全整数格子、互いに素な個数・約数のμ和・CRT/Garner全探索・床の直接和・原始根の位数、順列cycle・集合/整数分割・完全順列・彩色軌道の全列挙を使います。Python任意精度でもfloor_sum/CRT/Garnerの5,000ケースを比較します。

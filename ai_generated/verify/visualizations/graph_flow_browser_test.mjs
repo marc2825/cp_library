@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 // 旧ページの C++ で確かめた期待値（C++ のブリッジが書く visualization_expected.json）。新しいページの最初の例は C++ の使用例と同じ入力。
 const expected={};
 for (const page of ["graph_extensions","graph_advanced"]) {
@@ -235,7 +235,7 @@ try {
   await set("#op-kind","set_enabled");await set("#op-arg-0",9);await set("#op-arg-1",1);await click("#op-add");
   await check("document.getElementById('add-error').textContent.includes('辺の番号') && Viewer.current.input.ops.length===6");
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("dinic");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -243,11 +243,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#general_weighted_matching')");
   await evaluate("document.getElementById('search-dialog').close()");
-  const redirects=Object.entries(moved.MOVED.graph_flow).flatMap(([page,list])=>list.map(mode=>[page,mode]));
-  for(const [page,mode] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/graph_flow/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(mode)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("dinic");
@@ -258,7 +253,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`graph_flow browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, flow-network columns/flow labels/cuts/bipartite sides/blossoms, input errors, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`graph_flow browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, flow-network columns/flow labels/cuts/bipartite sides/blossoms, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

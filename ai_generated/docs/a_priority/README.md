@@ -8,13 +8,12 @@
 - [3.4 静的クエリ・整数集合](../static_query/README.md)
 - [3.5 平衡木・永続構造](../ordered_structure/README.md)
 - [3.6 オフライン・二次元](../offline_query/README.md)
-- [図解](../../visualizations/a_priority/index.html)（27 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です） / [一次資料・問題例・設計判断](references.md)
+- 図解は 27 件とも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)） / [一次資料・問題例・設計判断](references.md)
 
 ```sh
 python3 verify/run_a_priority.py
 python3 verify/run_a_priority.py --sanitize
 node verify/visualizations/a_priority_model_test.js
-node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium
 ```
 
 C++17・警告をエラーとして、33ヘッダの単独/重複include（debug/release）、逆順/6カテゴリ混在include、複数翻訳単位のリンク、33使用例とMarkdown usageの一致、6ジャッジ形式×24バッチ×300操作を確認します。5本の差分検証をdebug/releaseで実行します。`--sanitize`はASan/UBSan付きで同じ実行検証を行います。

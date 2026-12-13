@@ -1,6 +1,6 @@
 # O/Bの一次資料と設計判断
 
-[カテゴリ](README.md) / [図解](../../visualizations/optimization_extensions/README.md)
+[カテゴリ](README.md)
 
 数式・APIの確認に使用した一次資料です。外部の実装コードは新規移植せず、既存の任意精度・行列・独立性oracleを共有しました。
 

@@ -1,6 +1,6 @@
 # 3.16〜3.20 B項目
 
-対象全31掲載箇所を整備しました。[図解](../../visualizations/b_16_20/index.html)（畳み込みの 7 件は[畳み込みの図解](../../visualizations/convolution/index.html#relaxed_convolution)へ、多項式・形式的冪級数の 8 件は[多項式・形式的冪級数の図解](../../visualizations/fps/index.html#composition)へ、線形漸化式・母関数の 6 件は[線形漸化式・母関数の図解](../../visualizations/linear_recurrence/index.html#infer_nth)へ、集合関数の 4 件は[集合関数の図解](../../visualizations/set_function/index.html#set_power_series)へ、線形代数の 5 件は[線形代数の図解](../../visualizations/linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](../../visualizations/graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です） / [一次資料と設計判断](references.md)。既存のGCD/LCM・Min-Plus・BMと第N項・Matrix Tree・Subset Convolutionは共通利用し、公開入口と不足機能を補っています。
+対象全31掲載箇所を整備しました。図解（畳み込みの 7 件は[畳み込みの図解](../../visualizations/convolution/index.html#relaxed_convolution)へ、多項式・形式的冪級数の 8 件は[多項式・形式的冪級数の図解](../../visualizations/fps/index.html#composition)へ、線形漸化式・母関数の 6 件は[線形漸化式・母関数の図解](../../visualizations/linear_recurrence/index.html#infer_nth)へ、集合関数の 4 件は[集合関数の図解](../../visualizations/set_function/index.html#set_power_series)へ、線形代数の 5 件は[線形代数の図解](../../visualizations/linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](../../visualizations/graph_combinatorics/index.html#trees)へ移しました。31 件すべてです） / [一次資料と設計判断](references.md)。既存のGCD/LCM・Min-Plus・BMと第N項・Matrix Tree・Subset Convolutionは共通利用し、公開入口と不足機能を補っています。
 
 | カテゴリ | B掲載数 | 主な対応 |
 |---|---:|---|
@@ -59,8 +59,6 @@ python3 verify/run_b_16_20.py
 python3 verify/run_b_16_20.py --sanitize
 python3 verify/run_b_16_20.py --links-only
 make verify-b-16-20
-node verify/visualizations/b_16_20_model_test.js
-node verify/visualizations/b_16_20_browser_test.mjs --browser /path/to/chromium
 ```
 
 31公開入口の単独・重複include（debug/release）、全カテゴリall.hppを混在させる複数翻訳単位、31使用例と文書usageの一致を検証します。CHECKはNDEBUGでも有効。--sanitizeはASan/UBSan/LeakSanitizerです。
@@ -70,4 +68,4 @@ node verify/visualizations/b_16_20_browser_test.mjs --browser /path/to/chromium
 - [集合・代数比較](../../verify/b_16_20/set_algebra_test.cpp)：restricted-growth stringで全分割を独立列挙、全submask積、標数2/3のSPS、CSRと密行列、射影列の消去、法3で低次数monic多項式を全探索、密行列逆と置換和の行列式によるWoodbury比較。
 - [ジャッジ形式](../../verify/b_16_20/)：Convolution、Composition of FPS、Exp of SPS、Online Exp of FPS。各24入力をPython整数の定義から生成し、debug/releaseで比較します。
 
-オンライン提出・ACと、全ジャッジ最大制約での時間内完了は未確認です。図解の簡略化は[図解README](../../visualizations/b_16_20/README.md)へ記載しています。
+オンライン提出・ACと、全ジャッジ最大制約での時間内完了は未確認です。

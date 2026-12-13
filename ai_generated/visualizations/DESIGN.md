@@ -155,19 +155,19 @@
 | [assets/viewer.css](assets/viewer.css) | 配色変数・部品・3 列の配置（1180px 以下で 2 列、899px 以下で 1 列）・図の状態の印 |
 | [assets/viewer.js](assets/viewer.js) | 枠の組み立て、入力欄と操作列の編集、手順の再生、タイムライン、キー操作、URL、名前で開く、表示切替。`Viewer.start(page)` で始める |
 | [assets/figures.js](assets/figures.js) | 共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒・平面の点と長方形） |
-| [assets/adapters.js](assets/adapters.js) | 旧ページの計算モデル（`build` / `trace`）を手順の列に変える。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める |
-| [assets/moved.js](assets/moved.js) | 新しいページへ移した図解の一覧。旧ページはそのモードを選択肢から外し、古い URL を転送する |
+| [assets/adapters.js](assets/adapters.js) | 旧ページの計算モデル（`range_query/legacy/*/model.js` の `build` / `trace`）を手順の列に変える。区間クエリのページだけが使う。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める |
 | [assets/entries.js](assets/entries.js) | 「図解を名前で開く」の検索用データ。`tools/build_visualization_index.py` が `entries.json` から作る |
 
 各ページの `app.js` は図解ごとの定義（入力欄、操作、例、押さえること、図で省略していること、図の描き方）だけを持ちます。定義の項目は `viewer.js` の先頭にまとめています。
 
-### 分野を移すとき
+### 図解を足すとき
 
-1. 新しいページの `app.js` に定義を書きます。旧ページのモデルを使うなら `Adapters.batch` / `Adapters.trace` で包みます。最初の例は旧ページの見本と同じ入力にし、C++ で確かめた期待値（`verify/*/visualization_expected.json`）をそのまま使えるようにします。
-2. `assets/moved.js` に移したモードを足し、旧ページの `index.html` で `../assets/moved.js` を読みます。
-3. `entries.json` の `page` を新しいページに直し、`docs/` からのリンクを `grep` で探して直します。
-4. 新しいページの browser test を書き、旧ページの browser test は `moved.kept()` で移したモードを外します。旧ページの図解がすべて移ったときは、旧ページは移動先の一覧（`#moved-notice`）だけを表示します。旧ページの test はその一覧のリンク先がすべてあることを確かめます。
-5. 図解ごとに、C++ の実装・解説と図を突き合わせ、違いを「図で省略していること」に書きます。
+作業単位ごとのページから分野ごとのページへの移行（issue #22）は終わり、旧ページは削除しました。図解を足すときは次の順に進めます。
+
+1. 分野のページの `app.js` に定義を書きます。例の入力は、C++ で確かめた期待値（`verify/*/visualization_expected.json` や C++ ドライバの出力）と比べられるものにします。
+2. `entries.json` に項目を足し、`docs/` の説明から図解へリンクします。
+3. そのページの model test と browser test に、例・手順・入力の誤りの確認を足します。
+4. C++ の実装・解説と図を突き合わせ、違いを「図で省略していること」に書きます。
 
 ## 実装するときの注意
 

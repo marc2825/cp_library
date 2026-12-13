@@ -1,6 +1,6 @@
 # 畳み込み・多項式・母関数 Q全31項目
 
-[一次資料](references.md) / [図解](../../visualizations/polynomial_extensions/index.html)（31 モードとも分野ごとの新しいページへ移しました。旧ページは移した先の一覧を出します）
+[一次資料](references.md) / 図解は 31 モードとも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)）
 
 Q-01〜Q-09、Q-20〜Q-31、Q-33〜Q-42の31項目。Q-10〜Q-19とQ-32は欠番です。実装は既存の `convolution/`、`fps/`、`linear_recurrence/`、`set_function/` に置き、通常NTT・任意mod畳み込み・FPS・Kitamasa・集合畳み込みを共有します。
 
@@ -49,8 +49,6 @@ make verify-polynomial-extensions
 python3 -m tools.cp_tools.suite --runners polynomial_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners polynomial_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners polynomial_extensions
-node verify/visualizations/polynomial_extensions_model_test.js
-node verify/visualizations/polynomial_extensions_browser_test.mjs --browser /path/to/chromium
 ```
 
 - [代数](../../verify/polynomial_extensions/algebra_test.cpp): F2/F3/F5の1,656多項式を全列挙し、因子の積・試し割り既約性・全根を照合。Bézout恒等式、Sylvester行列式、離散差分、根の対からのcomposed演算、行列式の順列和と直接prefix積を比較します。
@@ -58,6 +56,6 @@ node verify/visualizations/polynomial_extensions_browser_test.mjs --browser /pat
 - [FPS](../../verify/polynomial_extensions/fps_test.cpp): 220組の通常合成・Power Projection、部分和の全mask列挙、矩形商環の直接積と幾何級数、ODEの残差と初期値、8,192項の高速合成を別のFPS冪と照合します。
 - [漸化式・集合](../../verify/polynomial_extensions/sequence_set_test.cpp): 法4/6/8/9の12,977列を全探索しReeds–Sloaneの最小次数を検査。階乗10万番目、巨大開始位置からの1万項、推定式の未使用項への適合、出力依存のonline入力、交差サイズを直接列挙で確認。12変数の全online出力も確認します。
 - 全31公開ヘッダの単独・重複include、全カテゴリのall.hpp混在と2翻訳単位、31使用例と図解の出力を確認します。チェックはNDEBUGでも無効になりません。
-- 図解は31サンプル、150ランダムバッチ・60集合比較・不正入力を検証。ブラウザでは全モード、31変更入力、前後移動・再生・エラー復帰・390px表示を確認します。
+- 旧ページと、そこにあった図解モデル・テストは #22 の仕上げで削除しました。図解は移した先の各ページのテストで確かめます。
 
 実行記録の保存先と集計方法は[検証台帳の使い方](../development_records/verification.md)を参照してください。

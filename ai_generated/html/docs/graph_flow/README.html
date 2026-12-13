@@ -110,7 +110,7 @@ node verify/visualizations/graph_flow_variants_model_test.js
 node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単独 include（debug/release）、逆順 include、他カテゴリとの混在、複数翻訳単位、3 使用例、3 ジャッジ形式・192 ケースを確認します。C++ は 738 容量割当と 689 二部グラフの全探索、700 組のランダムケースを独立した全カット列挙・部分集合 DP と比較します。流量保存則、残余到達性、各辺の上限、上限停止／再開、リセット、容量型の極値も検証します。20 万頂点のフロー経路と 20 万左頂点の長い交互路を含みます。<strong>オンライン AC 済みという意味ではありません。</strong></p>
-<p>図解は <a href="../../../visualizations/graph_flow/index.html">フロー・マッチング</a> の 1 ページに 18 件をまとめています。図解のモデルは作業中に C++ で出した値（131 件。作業中は 18 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（2,320 回・14,914 手順と、カット・マッチング・流れ・選び方の全探索）と比較し、ブラウザでは 18 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
+<p>図解は <a href="../../../visualizations/graph_flow/index.html">フロー・マッチング</a> の 1 ページに 18 件をまとめています。図解のモデルは作業中に C++ で出した値（131 件。作業中は 18 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（2,320 回・14,914 手順と、カット・マッチング・流れ・選び方の全探索）と比較し、ブラウザでは 18 件のすべての例・手順、入力の誤り、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">図解一覧</a></p>
 <h2 id="a項目の補完">A項目の補完 <a class="heading-anchor" href="#a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>

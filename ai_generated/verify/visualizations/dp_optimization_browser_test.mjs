@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const renamed=(page,mode)=>moved.RENAMED[page]?.[mode]||mode;
 // 旧 dp_extensions の C++ の使用例の出力（C++ のブリッジが書く visualization_expected.json）。新しいページの最初の例は C++ の使用例と同じ入力。
 const expected=JSON.parse(fs.readFileSync(path.join(root,"verify/dp_extensions/visualization_expected.json"),"utf8"));
@@ -284,7 +284,7 @@ try {
   assert.equal(await errorsShown(),"");
   assert.equal((await current()).result.cost,12);
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("lis");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -292,10 +292,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#slope_trick')");
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,mode,id] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/dp_optimization/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(id)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("monge_shortest_path_k_edges");
@@ -306,7 +302,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`dp_optimization browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, tables/strips/levels/graphs/details, edited inputs, input errors, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`dp_optimization browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, tables/strips/levels/graphs/details, edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

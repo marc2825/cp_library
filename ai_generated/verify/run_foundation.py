@@ -74,7 +74,7 @@ def compare(binary):
 
 def links(entries):
     paths = [ROOT / p for p in ['README.md','docs/README.md','docs/basic_utility/README.md','docs/basic_utility/foundation.md','docs/basic_utility/references.md',
-                                'visualizations/README.md','visualizations/foundation/README.md']]
+                                'visualizations/README.md']]
     paths += [ROOT / 'docs' / e['doc'] for e in entries]
     checked = 0
     for path in paths:

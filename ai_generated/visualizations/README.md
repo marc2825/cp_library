@@ -7,17 +7,17 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 一覧では分野別の目次、検索（日本語・英名・略称。ひらがな・全角も可）、A–Z 索引から各図解へ移動できます。`index.html?q=segtree` のように検索語を付けて開くこともできます。
 - 図解の「解説」「仕様・使い方」リンクは、Markdown を変換した [html/](../html/README.html) のページを開きます。元の `.md` は GitHub や VS Code で読むためのものです。
 - 一覧は [entries.json](entries.json) から生成します。図解を追加・変更したら `entries.json` を編集し、`make site` で一覧と `html/` を再生成、`make check-site` で最新か確認します。新しいページには `<script defer src="../assets/doc-links.js"></script>` を入れてください。
-- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。新しい UI に移したページの一覧も DESIGN.md にあります。ほかのページは分野ごとに順に移します（issue #22）。移した図解の古い URL は新しいページへ転送します（[assets/moved.js](assets/moved.js)）。
+- 図解 UI の共通仕様は [DESIGN.md](DESIGN.md)（[見本](design/mock.html)）にあります。図解はすべて分野ごとのページにあります（issue #22）。作業単位ごとの旧ページは削除したので、旧 URL は開けません（下の「ページ別の説明」）。
 
 ## 更新メモ
 
-[S全11項目の図解](string_extensions/index.html)を追加しました（11 件とも[文字列アルゴリズムの図解](string_algorithm/index.html#subsequence_automaton)へ移し、旧ページは移した先の一覧です）。byte列・BWT・seaweed・borderリンク・回文の変化を操作できます。[API・検証](../docs/string_extensions/README.md)。
+S全11項目の図解を追加しました（11 件とも[文字列アルゴリズムの図解](string_algorithm/index.html#subsequence_automaton)へ移しました）。byte列・BWT・seaweed・borderリンク・回文の変化を操作できます。[API・検証](../docs/string_extensions/README.md)。
 
-[L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。図解は 12 件とも[線形代数の図解](linear_algebra/index.html#determinant_any_mod)へ移しました（[旧ページ](linear_algebra_extensions/index.html)は移した先の一覧です）。`make verify-linear-algebra-extensions`。
+[L全11項目の実装・API・検証](../docs/linear_algebra_extensions/README.md)を追加しました。整数標準形・合同線形系・半環・拡大体・Frobenius形。図解は 12 件とも[線形代数の図解](linear_algebra/index.html#determinant_any_mod)へ移しました。`make verify-linear-algebra-extensions`。
 
-[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。[図解](polynomial_extensions/index.html)（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ、線形漸化式・母関数の 4 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#holonomic)へ、集合関数の 3 件は[集合関数の図解](set_function/index.html#sps_power_projection)へ移しました。旧ページは移した先の一覧を表示します）。`make verify-polynomial-extensions`。
+[Q全31項目の実装・API・検証](../docs/polynomial_extensions/README.md)を追加しました。有限体多項式、64bit/AVX2変換、高速合成、母関数、オンライン集合演算。図解（畳み込み・変換の 11 件は[畳み込みの図解](convolution/index.html#convolution_u64)へ、多項式・形式的冪級数の 13 件は[多項式・形式的冪級数の図解](fps/index.html#polynomial_extended_gcd)へ、線形漸化式・母関数の 4 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#holonomic)へ、集合関数の 3 件は[集合関数の図解](set_function/index.html#sps_power_projection)へ移しました）。`make verify-polynomial-extensions`。
 
-[D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。図解はすべて分野ごとのページへ移しました（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)、Rollback 付随情報は [Union-Find の図解](union_find/index.html#rollback_disjoint_set_union_with_data)、区間MEX・過半数は[静的クエリの図解](static_query/index.html#static_range_mex)、両端優先度付きキュー・永続 Leftist Heap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html#double_ended_priority_queue)、時間軸の Segment Tree は[オフラインクエリの図解](offline_query/index.html#segment_tree_over_time)。[旧ページ](data_structure_extensions/index.html)は移動先の一覧を表示します）。`make verify-data-structure-extensions`。
+[D-02〜D-10の9項目](../docs/data_structure_extensions/README.md)を追加しました。区間MEX・過半数・更新付き頻度、永続heap、動的セグ木merge/split、時間軸とRollback付随情報。図解はすべて分野ごとのページへ移しました（更新付き頻度・merge/split・Segment Tree Cover は[区間クエリの図解](range_query/index.html)、Rollback 付随情報は [Union-Find の図解](union_find/index.html#rollback_disjoint_set_union_with_data)、区間MEX・過半数は[静的クエリの図解](static_query/index.html#static_range_mex)、両端優先度付きキュー・永続 Leftist Heap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html#double_ended_priority_queue)、時間軸の Segment Tree は[オフラインクエリの図解](offline_query/index.html#segment_tree_over_time)）。`make verify-data-structure-extensions`。
 
 [D-01：SWAG Deque](../docs/static_query/swag_deque.md)を追加しました。両端push/popと順序を保つ全体積。[半分ずつの再構築を追う図解](static_query/index.html#swag_deque)。`make verify-static-query`。
 
@@ -26,31 +26,11 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 ## ページ別の説明
 
-[実行・観察ツール V-05〜V-07 の移した先の一覧](development_runtime/index.html) / [図の範囲・検証](development_runtime/README.md) / [API・使用例](../docs/development_runtime/README.md)。3 件（デバッグ出力・対話型のローカルジャッジ・複数 seed のスコア比較）とも[開発補助・テスト・検証の図解](development/index.html#debug)へ移したので、旧ページは移した先の一覧です。
+作業単位ごとの旧ページ 31 件（a_priority・graph_a・math_a・transform_a・final_a・b_1_6・b_7_11・b_12_15・b_16_20・b_21_25・advanced・foundation・foundation_structures・foundation_tools・big_integer・development_runtime・data_structure_extensions・data_structure_advanced・utility_search・tree_extensions・graph_extensions・graph_advanced・dp_extensions・number_theory_extensions・combinatorics_extensions・polynomial_extensions・linear_algebra_extensions・string_extensions・geometry_extensions・optimization_extensions・search_parsing_extensions）は、図解をすべて分野ごとのページへ移したあと、#22 の仕上げで削除しました。旧ページの URL は開けません。どの項目がどのページにあるかは、[図解一覧](index.html)の検索か、docs/ にある各作業単位の説明で確かめられます。区間クエリのページだけは、旧ページの計算モデル 6 つを `range_query/legacy/` に残して使っています（下の「3.3 区間クエリ」）。
 
 [開発・検証基盤 V-01〜V-04](development/index.html) / [API・使用例](../docs/development/README.md)。4 件（CI・差分テスト・seed 付き生成・include 展開）は同じフォルダの新しいページにしました（下の「3.27 開発補助・テスト・検証」）。
 
-[F-12〜F-17 の移した先の一覧](foundation_tools/index.html) / [図の範囲・検証](foundation_tools/README.md) / [API・使用例](../docs/foundation_tools/README.md)。6 件（有理数・Arena・ビット演算・グリッド・巻き戻せる配列・基数ソート）とも[基本ユーティリティの図解](basic_utility/index.html#big_rational)へ移したので、旧ページは移した先の一覧です。
-
-[F-11：多倍長整数の移した先の一覧](big_integer/index.html) / [図の範囲・検証](big_integer/README.md) / [API・使用例](../docs/basic_utility/big_integer.md)。4 つのモードは[基本ユーティリティの図解](basic_utility/index.html#big_integer)の 1 件にまとめたので、旧ページは移した先の一覧です。
-
-[共通基盤 F-08〜F-10 の移した先の一覧](foundation_structures/index.html) / [図の範囲・検証](foundation_structures/README.md) / [API・使用例](../docs/foundation_structures/README.md)。SeededHash と Hash Map は[基本ユーティリティの図解](basic_utility/index.html#seeded_hash)へ移しました。CSR の辺配置は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#csr_graph)にあります。F-10 の Monoid と多項式作用は[区間クエリの図解](range_query/index.html#monoid_catalog)にあります。旧ページは移した先の一覧です。
-
-[共通基盤 F-01〜F-07 の移した先の一覧](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。7 件（modint・高速剰余・高速入出力・整数境界）とも[基本ユーティリティの図解](basic_utility/index.html#static_modint)へ移したので、旧ページは移した先の一覧です。
-
-[3.21〜3.25 B の移した先の一覧](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。28 件とも分野ごとのページへ移したので、旧ページは移した先の一覧です。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。マトロイド交差・グラフ的マトロイド・分割マトロイド・最大重み独立集合・線形マトロイドパリティの 5 件は[組合せ最適化の図解](combinatorial_optimization/index.html#matroid_intersection)へ、nimber・グラフゲーム・partizan game の 3 件は[ゲーム理論の図解](game_theory/index.html#nimber)へ移しました。
-
-[3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ、疎行列・ブラックボックス・Wiedemann・最小多項式・低ランク更新の 5 件は[線形代数の図解](linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です。
-
-[移した先の一覧](b_7_11/index.html) / [モデルの範囲と検証](b_7_11/README.md) / [公開API](../docs/b_7_11/README.md)。Directed MST・Manhattan MST・最短有向／無向閉路・MST の感度解析・2 番目の全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、支配木・3 重辺連結成分・サボテン分解・弦グラフ・木幅 2 以下の木分解・Incremental SCC・DAG の到達可能性は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Push-Relabel・Stoer–Wagner・DM 分解・二部グラフの辺彩色・最大重み二部マッチング・最小費用 b-フロー・最小費用循環流は[フロー・マッチングの図解](graph_flow/index.html)へ、彩色多項式・C4 の個数・極大クリーク列挙・Steiner 木・DAG の最小パス被覆・辺素／頂点素なパス・グラフ同型の簡易判定は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ、Static Top Tree・Link-Cut Tree・Euler Tour Tree・動的全方位木 DP・木の同型判定・距離分布・Contour Query・動的直径は[木の図解](tree/index.html)へ、マージ過程の木は [Union-Find の図解](union_find/index.html#merge_tree)へ移しました。
-
 [すべての解説を開く](index.html)
-
-[3.1〜3.6 B の移した先の一覧](b_1_6/index.html) / [モデルの範囲と簡略化](b_1_6/README.md) / [公開API・使用例・検証](../docs/b_1_6/README.md)。42 件とも分野ごとのページへ移したので、旧ページは移した先の一覧です。Stern–Brocot 木・分数の二分探索・非単調探索・平方分割・Fractional Cascading・Range Set の 6 件は[基本ユーティリティの図解](basic_utility/index.html#stern_brocot_tree)へ、整数の k 乗根は[基本数論の図解](number_theory_basic/index.html#integer_kth_root)へ、セグメント木系の7件（Sparse・Rollback・Persistent Lazy・Sortable・Range Tree・Fractional Cascading・2D Dual）は[区間クエリの図解](range_query/index.html)へ、DSU の5件（Offline Dynamic Connectivity・Parallel・動的・加算・Incremental Bridge）は [Union-Find の図解](union_find/index.html)へ、Wavelet 系・Trie・Bitset などの8件（重み付き Wavelet Matrix・Wavelet Tree・永続 Binary Trie・Priority Sum・Dynamic Bitset・Succinct Bit Vector・Linear RMQ・Sqrt Tree）は[静的クエリの図解](static_query/index.html)へ、平衡木・heap の9件（Splay Tree・赤黒木・重み平衡木・Lazy Balanced BST・永続平衡 BST・Skew Heap・Leftist Heap・Radix Heap・削除できる優先度付きキュー）は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、二次元の長方形・Kd 木・Hilbert Mo などの6件（Rectangle Add Rectangle Sum・Rectangle Add Point Get・Kd Tree・Hilbert Order Mo・静的区間種類数・動的長方形 Affine）は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html)へ移しました。
-
-検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
-
-[高度なアルゴリズムの追加：2モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Aho–Corasick・回文木は[文字列アルゴリズムの図解](string_algorithm/index.html#aho_corasick)へ移しました。Subset Convolution は[集合関数の図解](set_function/index.html#subset_convolution)へ、任意 mod 畳み込み（CRT）は[畳み込みの図解](convolution/index.html#convolution_mod)へ、64bit の Miller–Rabin・Pollard–Rho は[高度な数論の図解](number_theory_convolution/index.html#primality)へ、Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
 
@@ -64,7 +44,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 区間・列・データ構造：[区間の集合 RangeSet](basic_utility/index.html#range_set)、[区間の併合と分割](basic_utility/index.html#interval_operations)、[循環列](basic_utility/index.html#cyclic_sequence)、[Fractional Cascading](basic_utility/index.html#fractional_cascading)、[平方分割](basic_utility/index.html#sqrt_decomposition)、[順列木](basic_utility/index.html#permutation_tree)、[過去を編集できる操作列](basic_utility/index.html#retroactive_operations)、[巻き戻せる配列](basic_utility/index.html#rollback_array)、[動的 MEX](basic_utility/index.html#dynamic_mex)、[安定な基数ソート](basic_utility/index.html#radix_sort)
 - ハッシュ・メモリ・入出力：[seed を明示するハッシュ](basic_utility/index.html#seeded_hash)、[開番地法のハッシュ表 HashMap](basic_utility/index.html#hash_map)、[集合と多重集合のハッシュ](basic_utility/index.html#collection_hash)、[型付き Arena](basic_utility/index.html#arena)、[グリッドの道具](basic_utility/index.html#grid)、[高速入出力](basic_utility/index.html#fast_io)
 
-剰余と多倍長の 9 件は `basic_utility/modint_model.js`、ビット・列挙の 10 件は `enumeration_model.js`、探索の 8 件は `search_model.js`、区間・列・データ構造の 10 件は `structure_model.js`、ハッシュ・メモリ・入出力の 6 件は `memory_model.js` で計算します（入力の読み取りと例外の表し方は `common_model.js` に共通化）。foundation の 7 件、foundation_structures の 2 件、foundation_tools の 6 件、big_integer の 4 モード（1 件にまとめました）、a_priority の 6 件、b_1_6 の 6 件、utility_search の 14 件を移し、long double の二進の値と有理数を新しく加えました。整数の k 乗根と商の列挙は同じヘッダの図解が[基本数論の図解](number_theory_basic/index.html#integer_kth_root)にあるので、そちらへ転送します。どれも C++ ドライバとの乱択の突き合わせで、値・順序・例外の種類が一致することを確かめています。HashMap は for_each で回るスロットの順まで、FastScanner は strtod の丸め・ERANGE・128 ビット整数まで C++ と一致します。long double は `numerical_analysis/long_double.js` を使います。C++ で debug assert になる入力（倍数の列挙の step 0、逆向きの区間など）は、図解では入力エラーとして示します。
+剰余と多倍長の 9 件は `basic_utility/modint_model.js`、ビット・列挙の 10 件は `enumeration_model.js`、探索の 8 件は `search_model.js`、区間・列・データ構造の 10 件は `structure_model.js`、ハッシュ・メモリ・入出力の 6 件は `memory_model.js` で計算します（入力の読み取りと例外の表し方は `common_model.js` に共通化）。foundation の 7 件、foundation_structures の 2 件、foundation_tools の 6 件、big_integer の 4 モード（1 件にまとめました）、a_priority の 6 件、b_1_6 の 6 件、utility_search の 14 件を移し、long double の二進の値と有理数を新しく加えました。整数の k 乗根と商の列挙は同じヘッダの図解が[基本数論の図解](number_theory_basic/index.html#integer_kth_root)にあります。どれも C++ ドライバとの乱択の突き合わせで、値・順序・例外の種類が一致することを確かめています。HashMap は for_each で回るスロットの順まで、FastScanner は strtod の丸め・ERANGE・128 ビット整数まで C++ と一致します。long double は `numerical_analysis/long_double.js` を使います。C++ で debug assert になる入力（倍数の列挙の step 0、逆向きの区間など）は、図解では入力エラーとして示します。
 
 ## 3.2 Union-Find（素集合データ構造 17 件）
 
@@ -78,7 +58,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 図の線は DSU 内部の親ポインタで、入力グラフの辺そのものではありません。Fully Dynamic Connectivity だけはグラフと全域森を、Incremental Bridge Connectivity は橋でつないだブロック（二重辺連結成分）の森を描きます。変化の欄は C++ のメンバー名（par・siz・parent_・offset_ など）で出します。
 
-基本の 2 件は `union_find_model.js`、派生の 15 件は `union_find/variants_model.js` で計算し、C++ と同じ併合の向き・経路圧縮の有無・返り値で動かします。`union_find_model_test.js` と `union_find_variants_model_test.js` が素朴な実装と比べます。派生の 15 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します。
+基本の 2 件は `union_find_model.js`、派生の 15 件は `union_find/variants_model.js` で計算し、C++ と同じ併合の向き・経路圧縮の有無・返り値で動かします。`union_find_model_test.js` と `union_find_variants_model_test.js` が素朴な実装と比べます。派生の 15 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したものです。
 
 以降のカテゴリを追加するときは、`index.html` と該当する `docs/` の両方からリンクします。
 
@@ -94,7 +74,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 左の欄で初期値と操作列を編集し（1 件ずつ追加・削除、またはテキストでまとめて編集）、中央の図・説明・再生バーで 1 手順ずつ追います。タイムラインの目盛りは操作ごとにまとまり、値が変わった手順に印が付きます。右の欄には、その手順で変わった値、問い合わせの答え、押さえること、図で省略していることが出ます。入力は URL（`#モード&input=…`）に残るので、リンクで共有できます。
 
-基本の 5 件は再帰的な区間分解で描き、C++ の反復実装の各命令との対応は意図していません。全モードの結果を素朴配列と比較します（`range_query_model_test.js`）。そのほかの 23 件は各ページのモデル（`b_1_6/model.js` など）をそのまま使い、旧ページの URL（例：`b_1_6/index.html#range_tree`）はこのページへ転送します。
+基本の 5 件は再帰的な区間分解で描き、C++ の反復実装の各命令との対応は意図していません。全モードの結果を素朴配列と比較します（`range_query_model_test.js`）。そのほかの 23 件は旧ページのモデル（`legacy/b_1_6/model.js` など。旧ページを削除したときこのフォルダの `legacy/` へ移しました）をそのまま使います。
 
 ## 3.4 静的クエリ・順序統計・集合管理（22 件）
 
@@ -106,7 +86,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 整数の集合：Fast Set、Dynamic Bitset、Binary Trie、永続 Binary Trie、Priority Sum
 - 区間の統計：区間 mex（D-03）、区間の過半数（D-04）、区間の最頻値（D-25）、区間 LIS（D-26）
 
-基本の 6 件（Sparse Table・単調スタック・単調キュー・スライド窓・SWAG・SWAG Deque）は `static_query/model.js`、残りの 16 件は `static_query/variants_model.js` で計算し、C++ と同じ手順・返り値で動かします。`static_query_model_test.js` と `static_query_variants_model_test.js` が素朴な実装と比べ、区間 mex・過半数・最頻値・LIS は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。16 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します。語の幅（C++ は 64 bit）やブロック幅など、図のために変えたところは各図解の「図で省略していること」に書いています。
+基本の 6 件（Sparse Table・単調スタック・単調キュー・スライド窓・SWAG・SWAG Deque）は `static_query/model.js`、残りの 16 件は `static_query/variants_model.js` で計算し、C++ と同じ手順・返り値で動かします。`static_query_model_test.js` と `static_query_variants_model_test.js` が素朴な実装と比べ、区間 mex・過半数・最頻値・LIS は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。16 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したものです。語の幅（C++ は 64 bit）やブロック幅など、図のために変えたところは各図解の「図で省略していること」に書いています。
 
 ## 3.5 平衡二分探索木・永続データ構造（30 件）
 
@@ -118,7 +98,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 永続データ構造：[永続 Stack](ordered_structure/index.html#persistent_stack)、永続 Queue、[永続セグメント木](ordered_structure/index.html#persistent_segment_tree)、永続 k 番目、永続平衡 BST
 - ヒープ・優先度付きキュー：[Leftist Heap](ordered_structure/index.html#leftist_heap)、Skew Heap、永続 Leftist Heap（D-06）、[Radix Heap](ordered_structure/index.html#radix_heap)、削除できる優先度付きキュー、両端優先度付きキュー（D-02）、[部分的に遡及可能な優先度付きキュー（D-31）](ordered_structure/index.html#partially_retroactive_priority_queue)
 
-標準コンテナの 5 件は `ordered_structure/model.js`、残りの 25 件は `ordered_structure/variants_model.js` で計算します。木の形は C++ と同じ乱数（splitmix64）と同じ手順で作るので、優先度・赤黒の色・遅延の印・永続の共有まで C++ と節点ごとに一致します。`ordered_structure_model_test.js` と `ordered_structure_variants_model_test.js` が素朴な実装と比べ、RBST セグ木・永続 Lazy RBST・Finger Tree・動的 bit 列・Retroactive PQ・両端優先度付きキュー・永続 Leftist Heap は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。25 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します（advanced の `#persistent`・`#persistent-kth`・`#treap` は `#persistent_segment_tree`・`#persistent_order_statistics`・`#implicit_treap` へ）。標準コンテナの図は論理的な並びと比較の概念で、実装依存の木の形は再現していません。図のために入力の大きさを絞ったところは各図解の「図で省略していること」に書いています。
+標準コンテナの 5 件は `ordered_structure/model.js`、残りの 25 件は `ordered_structure/variants_model.js` で計算します。木の形は C++ と同じ乱数（splitmix64）と同じ手順で作るので、優先度・赤黒の色・遅延の印・永続の共有まで C++ と節点ごとに一致します。`ordered_structure_model_test.js` と `ordered_structure_variants_model_test.js` が素朴な実装と比べ、RBST セグ木・永続 Lazy RBST・Finger Tree・動的 bit 列・Retroactive PQ・両端優先度付きキュー・永続 Leftist Heap は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。25 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したものです。標準コンテナの図は論理的な並びと比較の概念で、実装依存の木の形は再現していません。図のために入力の大きさを絞ったところは各図解の「図で省略していること」に書いています。
 
 ## 3.6 オフラインクエリ・二次元データ構造（19 件）
 
@@ -130,7 +110,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 - 二次元の点と長方形：[Sweep Line](offline_query/index.html#sweep)、[CDQ](offline_query/index.html#cdq)、[座標圧縮 2D BIT](offline_query/index.html#compressed_fenwick_tree_2d)、長方形加算・点取得、長方形加算・長方形和、多次元直交範囲（D-33）
 - kd 木：[Kd-Tree](offline_query/index.html#kd_tree)、[Dynamic Rectangle Affine Sum](offline_query/index.html#dynamic_rectangle_affine_sum)
 
-Mo・並列二分探索・Sweep Line・CDQ の 4 件は `offline_query/model.js`、残りの 15 件は `offline_query/variants_model.js` で計算します。Kd 木の形は libstdc++ の `std::nth_element`（introselect）と同じ手順で作るので、同じ座標の点があっても C++ と節点ごとに一致します。点と長方形は共通の平面の図（`F.plane`）に描き、長方形は半開区間なので辺を目盛りの少し手前に引きます（右と上の辺の上の点は外に見える）。`offline_query_model_test.js` と `offline_query_variants_model_test.js` が素朴な実装と比べ、時間軸のセグメント木・静的転倒数・多次元直交範囲は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。15 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したもので、旧ページの URL はこのページへ転送します（advanced の `#mo` は `#mo_with_updates` へ。advanced の `#connectivity` は [Union-Find のページ](union_find/index.html#offline_dynamic_connectivity) へ）。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+Mo・並列二分探索・Sweep Line・CDQ の 4 件は `offline_query/model.js`、残りの 15 件は `offline_query/variants_model.js` で計算します。Kd 木の形は libstdc++ の `std::nth_element`（introselect）と同じ手順で作るので、同じ座標の点があっても C++ と節点ごとに一致します。点と長方形は共通の平面の図（`F.plane`）に描き、長方形は半開区間なので辺を目盛りの少し手前に引きます（右と上の辺の上の点は外に見える）。`offline_query_model_test.js` と `offline_query_variants_model_test.js` が素朴な実装と比べ、時間軸のセグメント木・静的転倒数・多次元直交範囲は C++ のブリッジの出力（`verify/*/visualization_expected.json`）とも比べます。15 件は旧ページ（b_1_6・a_priority・advanced・data_structure_extensions・data_structure_advanced）から移したものです。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
 
 ## 3.7 グラフの探索・最短路・全域木（36 件）
 
@@ -143,7 +123,7 @@ Mo・並列二分探索・Sweep Line・CDQ の 4 件は `offline_query/model.js`
 - 全域木：[Kruskal](graph_basic/index.html#kruskal)、[Prim](graph_basic/index.html#prim)、[Borůvka](graph_basic/index.html#boruvka)、[XOR 最小全域木](graph_basic/index.html#xor_minimum_spanning_tree)、[Incremental MSF](graph_basic/index.html#incremental_msf)、[最小有向全域木（Chu–Liu/Edmonds）](graph_basic/index.html#directed_mst)、[Manhattan MST](graph_basic/index.html#manhattan_mst)、[MST の感度解析](graph_basic/index.html#mst_sensitivity)、[2 番目に軽い全域木](graph_basic/index.html#second_best_mst)、[最小直径全域木](graph_basic/index.html#minimum_diameter_spanning_tree)
 - グラフの表現：[CSR](graph_basic/index.html#csr_graph)、[Segment Tree Graph](graph_basic/index.html#segment_tree_graph)
 
-BFS〜経路復元の 11 件は `graph_basic/model.js`、残りの 25 件は `graph_basic/variants_model.js` で計算します。25 件は C++ の手順（Bellman–Ford の緩和の順、Karp の分数の比較、Eppstein の永続 leftist heap、Chu–Liu の縮約、Manhattan の 4 方向スイープ、HLD のパス分割、線分木の節点の作り方など）をそのままたどるので、同じ入力なら返す閉路・経路・選ぶ辺まで C++ と一致します。`graph_basic_variants_model_test.js` は作業中に C++ で出した 126 件の出力と比べ、Bellman–Ford・単純路と閉路の全列挙・全域木の全列挙・Kruskal・区間の辺を展開したグラフの最短路とも乱択で比べます。グラフの図は頂点を円周に並べ、自己ループは頂点の外側に輪を描き、同じ 2 頂点を結ぶ辺の重みは真ん中に 1 行ずつ重ねて書きます。Manhattan MST は平面の図に候補の辺を線分で描きます。25 件のうち 24 件は旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11・foundation_structures）から移したもので、旧ページの URL はこのページへ転送します（graph_extensions の `#boruvka` の例は値の xor を重みにした完全グラフだったので `#xor_minimum_spanning_tree` へ）。Borůvka 法そのものの図解（`#boruvka`）は新しく足しました。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+BFS〜経路復元の 11 件は `graph_basic/model.js`、残りの 25 件は `graph_basic/variants_model.js` で計算します。25 件は C++ の手順（Bellman–Ford の緩和の順、Karp の分数の比較、Eppstein の永続 leftist heap、Chu–Liu の縮約、Manhattan の 4 方向スイープ、HLD のパス分割、線分木の節点の作り方など）をそのままたどるので、同じ入力なら返す閉路・経路・選ぶ辺まで C++ と一致します。`graph_basic_variants_model_test.js` は作業中に C++ で出した 126 件の出力と比べ、Bellman–Ford・単純路と閉路の全列挙・全域木の全列挙・Kruskal・区間の辺を展開したグラフの最短路とも乱択で比べます。グラフの図は頂点を円周に並べ、自己ループは頂点の外側に輪を描き、同じ 2 頂点を結ぶ辺の重みは真ん中に 1 行ずつ重ねて書きます。Manhattan MST は平面の図に候補の辺を線分で描きます。25 件のうち 24 件は旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11・foundation_structures）から移したものです。Borůvka 法そのものの図解（`#boruvka`）は新しく足しました。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
 
 頂点数・向き・辺・重み・始点・終点を変更できます。基本／非連結／負閉路／多重辺等の例を選び、入力から履歴を再生成します。全 11 モードで戻る／次へ／再生が可能です。最短路モードは「経路復元へ」で親の逆走査へ移動できます。DFS は全成分の dfs_forest、優先度付きキューは取り出し順の候補列で示します。C++ の各命令や内部ヒープ形状との一致は意図していません。
 
@@ -156,7 +136,7 @@ BFS〜経路復元の 11 件は `graph_basic/model.js`、残りの 25 件は `gr
 - 橋・関節点・ブロック：[Lowlink](graph_connectivity/index.html#lowlink)、[橋](graph_connectivity/index.html#bridges)、[関節点](graph_connectivity/index.html#articulation)、[Block-Cut Tree](graph_connectivity/index.html#block_cut_tree)、[3 重辺連結成分](graph_connectivity/index.html#three_edge_connected_components)、[サボテン分解](graph_connectivity/index.html#cactus_decomposition)、[単閉路グラフの分解](graph_connectivity/index.html#unicyclic_decomposition)
 - 分解と特別なグラフ：[st-numbering](graph_connectivity/index.html#st_numbering)、[SPQR Tree](graph_connectivity/index.html#spqr_tree)、[弦グラフ](graph_connectivity/index.html#chordal_graph)、[木幅 2 以下の木分解](graph_connectivity/index.html#tree_decomposition_width_2)、[木分解（厳密な DP・min-fill）](graph_connectivity/index.html#tree_decomposition)、[Cograph の標準形](graph_connectivity/index.html#cograph_canonical_form)
 
-連結成分・二部グラフ・SCC・縮約・Lowlink・橋・関節点の 7 件は `graph_connectivity/model.js`、残りの 15 件は `graph_connectivity/variants_model.js` で計算します。どちらも C++ の手順（スタックで取り出した順に成分へ加える連結成分、Kosaraju の 2 回の探索、Hierholzer 法、Lengauer–Tarjan の link・eval、path absorption、Maximum Cardinality Search、消去順序の部分集合 DP、cotree の子の並べ方など）をたどるので、同じ入力なら返す成分の順・辺番号・木の形・文字列まで C++ と一致します。`graph_connectivity_variants_model_test.js` は作業中に C++ で出した 141 件の出力と比べ、単純閉路・カット・順列・支配の定義・誘導部分グラフの全探索や 2-SAT の全割当とも乱択で比べます。15 件はすべて旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11）から移したもので、旧ページの URL はこのページへ転送します。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+連結成分・二部グラフ・SCC・縮約・Lowlink・橋・関節点の 7 件は `graph_connectivity/model.js`、残りの 15 件は `graph_connectivity/variants_model.js` で計算します。どちらも C++ の手順（スタックで取り出した順に成分へ加える連結成分、Kosaraju の 2 回の探索、Hierholzer 法、Lengauer–Tarjan の link・eval、path absorption、Maximum Cardinality Search、消去順序の部分集合 DP、cotree の子の並べ方など）をたどるので、同じ入力なら返す成分の順・辺番号・木の形・文字列まで C++ と一致します。`graph_connectivity_variants_model_test.js` は作業中に C++ で出した 141 件の出力と比べ、単純閉路・カット・順列・支配の定義・誘導部分グラフの全探索や 2-SAT の全割当とも乱択で比べます。15 件はすべて旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11）から移したものです。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
 
 SCC は逆グラフでの 2 回目の探索まで追え、縮約では重複辺をまとめるか残すかを選べます。Lowlink／橋／関節点では辺 ID または頂点を仮に削除して成分数の増減を確認できます。そのとき ord/low は元のグラフの値、色分けと成分一覧は削除後です。二部グラフの衝突辺は説明用で、奇閉路全体の復元ではありません。
 
@@ -169,7 +149,7 @@ SCC は逆グラフでの 2 回目の探索まで追え、縮約では重複辺�
 - マッチング・被覆：[二部最大マッチング（Hopcroft–Karp）](graph_flow/index.html#matching)、[最小頂点被覆・最大独立集合](graph_flow/index.html#bipartite_vertex_cover)、[Dulmage–Mendelsohn 分解](graph_flow/index.html#dulmage_mendelsohn)、[二部グラフの辺彩色](graph_flow/index.html#bipartite_edge_coloring)、[最大重み二部マッチング](graph_flow/index.html#maximum_weight_bipartite_matching)、[Rank-Maximal マッチング](graph_flow/index.html#rank_maximal_matching)、[一般グラフの最大重みマッチング（重み付き Blossom）](graph_flow/index.html#general_weighted_matching)
 - 費用・下限つきの流れ：[最小費用 b-フロー（逐次最短路）](graph_flow/index.html#min_cost_b_flow)、[最小費用循環流](graph_flow/index.html#min_cost_circulation)、[最小費用 b-フロー（コストスケーリング）](graph_flow/index.html#cost_scaling_b_flow)、[下限つきの流れ](graph_flow/index.html#lower_bound_flow)
 
-Dinic・最小カット・二部最大マッチングの 3 件は `graph_flow/model.js`、残りの 15 件は `graph_flow/variants_model.js` で計算します。どちらも C++ の手順（Dinic の層と current arc、FIFO の push・relabel、Gusfield 法の親の付け替え、Hopcroft–Karp の最短交互路、ハンガリアン法のポテンシャル、Boost の重み付き Blossom の双対の更新、ε を半分ずつ下げるコストスケーリングなど）をたどるので、同じ入力なら流量・辺番号・ポテンシャル・組の並びまで C++ と一致します。`graph_flow_variants_model_test.js` は作業中に C++ で出した 131 件の出力と比べ、カット・マッチング・流れ・選び方の全探索とも乱択で比べます。最小費用の 3 件は被約費用の相補性も確かめます。15 件はすべて旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11）から移したもので、旧ページの URL はこのページへ転送します。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+Dinic・最小カット・二部最大マッチングの 3 件は `graph_flow/model.js`、残りの 15 件は `graph_flow/variants_model.js` で計算します。どちらも C++ の手順（Dinic の層と current arc、FIFO の push・relabel、Gusfield 法の親の付け替え、Hopcroft–Karp の最短交互路、ハンガリアン法のポテンシャル、Boost の重み付き Blossom の双対の更新、ε を半分ずつ下げるコストスケーリングなど）をたどるので、同じ入力なら流量・辺番号・ポテンシャル・組の並びまで C++ と一致します。`graph_flow_variants_model_test.js` は作業中に C++ で出した 131 件の出力と比べ、カット・マッチング・流れ・選び方の全探索とも乱択で比べます。最小費用の 3 件は被約費用の相補性も確かめます。15 件はすべて旧ページ（graph_a・graph_extensions・graph_advanced・b_7_11）から移したものです。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
 
 Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごとに頂点を列に並べ、二部グラフは左右 2 列に並べます。Dinic は流量の上限 limit を指定でき、残余辺で終点に届く間は最小カットを未確定と表示します。最小カットは常に流し切ります。Project Selection と DynamicUnitFlow は操作列で、条件や辺を足しながら答えの変化を追えます。
 
@@ -183,7 +163,7 @@ Dinic・最小カット・Push-Relabel の図は始点からの BFS の層ごと
 - パス・被覆・木：[辺素・頂点素なパス](graph_combinatorics/index.html#disjoint_paths)、[費用最小の辺素・頂点素なパス](graph_combinatorics/index.html#min_cost_disjoint_paths)、[最小 Steiner 木（Dreyfus–Wagner）](graph_combinatorics/index.html#steiner_tree)、[DAG の最小パス被覆](graph_combinatorics/index.html#dag_minimum_path_cover)、[DAG の最大反鎖（Dilworth）](graph_combinatorics/index.html#dag_maximum_antichain)、[最小辺被覆](graph_combinatorics/index.html#minimum_edge_cover)
 - 同型・構造・次数列：[グラフ同型の簡易判定（1-WL）](graph_combinatorics/index.html#graph_isomorphism_filter)、[グラフの厳密な同型判定](graph_combinatorics/index.html#graph_isomorphism)、[二端子直並列グラフの分解](graph_combinatorics/index.html#series_parallel_decomposition)、[次数列の判定と構成（Erdős–Gallai・Havel–Hakimi）](graph_combinatorics/index.html#degree_sequence)
 
-三角形・クリーク・極大クリーク・最大クリーク・最大独立集合・彩色数・行列木定理の 7 件は `graph_combinatorics/model.js`、残りの 16 件は `graph_combinatorics/variants_model.js` で計算します。辺素・頂点素なパス（Dinic）と、最小パス被覆・最大反鎖・二部グラフの最小辺被覆（Hopcroft–Karp）は、フロー・マッチングのページの `graph_flow/variants_model.js` を使います。どちらも C++ の手順（(次数, 番号) の向き、Bron–Kerbosch の pivot、部分集合 DP、素数 mod の行列式、Dreyfus–Wagner の併合と Dijkstra、Edmonds の花、KACTL の fan と交互路、ポテンシャル付きの最小費用流、1-WL の色の辞書、直並列の縮約のキューなど）をたどるので、同じ入力なら列挙の順・辺番号・色・分解木の節の番号まで C++ と一致します。`graph_combinatorics_variants_model_test.js` は作業中に C++ で出した 138 件の出力と比べ、彩色・閉路・辺部分集合・パスの組・頂点置換・グラフの全列挙とも乱択で比べます。移した 17 件は旧ページ（graph_extensions・graph_advanced・b_7_11）から移したもので、旧ページの URL はこのページへ転送します。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
+三角形・クリーク・極大クリーク・最大クリーク・最大独立集合・彩色数・行列木定理の 7 件は `graph_combinatorics/model.js`、残りの 16 件は `graph_combinatorics/variants_model.js` で計算します。辺素・頂点素なパス（Dinic）と、最小パス被覆・最大反鎖・二部グラフの最小辺被覆（Hopcroft–Karp）は、フロー・マッチングのページの `graph_flow/variants_model.js` を使います。どちらも C++ の手順（(次数, 番号) の向き、Bron–Kerbosch の pivot、部分集合 DP、素数 mod の行列式、Dreyfus–Wagner の併合と Dijkstra、Edmonds の花、KACTL の fan と交互路、ポテンシャル付きの最小費用流、1-WL の色の辞書、直並列の縮約のキューなど）をたどるので、同じ入力なら列挙の順・辺番号・色・分解木の節の番号まで C++ と一致します。`graph_combinatorics_variants_model_test.js` は作業中に C++ で出した 138 件の出力と比べ、彩色・閉路・辺部分集合・パスの組・頂点置換・グラフの全列挙とも乱択で比べます。移した 17 件は旧ページ（graph_extensions・graph_advanced・b_7_11）から移したものです。図のために入力の大きさを絞ったところは、各図解の「図で省略していること」に書いています。
 
 二部グラフ（最小パス被覆・最大反鎖の左右、二部グラフの最小辺被覆）は左右 2 列に、頂点を入口・出口に分けた網（素なパスの 2 件）は頂点ごとの列に、ほかのグラフは円に並べます。行列式を使う 2 件（行列木定理・BEST 定理）は消去の各段の行列を、数え上げの 2 件は漸化式の表を、Steiner 木は terminal の部分集合ごとの dp の表を出します。
 
@@ -345,7 +325,7 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 - 点集合・平面分割：[最近点対](computational_geometry/index.html#closest)、[Delaunay 三角形分割](computational_geometry/index.html#delaunay)、[Voronoi 図](computational_geometry/index.html#voronoi)、[線分の arrangement](computational_geometry/index.html#segment_arrangement)、[平面埋め込みの面](computational_geometry/index.html#planar_embedding)
 - 長方形の和集合：[長方形の和集合の面積](computational_geometry/index.html#rectangle_area)、[長方形の和集合の周長](computational_geometry/index.html#rectangle_perimeter)、[原点を角とする長方形の和集合](computational_geometry/index.html#origin_rectangle_union)
 
-基本の 12 件（点とベクトル・線分の交差・直線の交点・射影と距離・凸包・偏角ソート・凸多角形の包含と切断・回転キャリパー・面積・点と多角形・最近点対）は `computational_geometry/model.js` で計算し、`core_model.js` で手順と図に直します。exact（BigInt の有理数）と floating（double と EPS）を切り替えられます。geometry_extensions の 22 件と b_21_25 の 7 件を移した 29 件は、円の 7 件を `circle_model.js`、凸包・凸多角形の 8 件を `hull_model.js`、長方形と格子点の 5 件を `region_model.js`、平面分割の 6 件を `structure_model.js`、動的凸包・頑健な判定・三次元の凸包を `misc_model.js` で計算します（共通の計算は `kernel.js`）。どれも C++ ドライバとの乱択の突き合わせで、値と例外の種類が一致することを確かめています。floating の C++ は long double、図は double です。exact の C++ は 64 ビット整数と 128 ビットの有理数なので、図では座標を小さくしてあふれない範囲にしています。b_21_25#manhattan_mst は計算幾何からの共通入口で同じ関数なので、[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ転送します。
+基本の 12 件（点とベクトル・線分の交差・直線の交点・射影と距離・凸包・偏角ソート・凸多角形の包含と切断・回転キャリパー・面積・点と多角形・最近点対）は `computational_geometry/model.js` で計算し、`core_model.js` で手順と図に直します。exact（BigInt の有理数）と floating（double と EPS）を切り替えられます。geometry_extensions の 22 件と b_21_25 の 7 件を移した 29 件は、円の 7 件を `circle_model.js`、凸包・凸多角形の 8 件を `hull_model.js`、長方形と格子点の 5 件を `region_model.js`、平面分割の 6 件を `structure_model.js`、動的凸包・頑健な判定・三次元の凸包を `misc_model.js` で計算します（共通の計算は `kernel.js`）。どれも C++ ドライバとの乱択の突き合わせで、値と例外の種類が一致することを確かめています。floating の C++ は long double、図は double です。exact の C++ は 64 ビット整数と 128 ビットの有理数なので、図では座標を小さくしてあふれない範囲にしています。manhattan_mst は計算幾何からの共通入口で同じ関数なので、図解は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)にあります。
 
 ## 3.23 組合せ最適化（17 件）
 
@@ -479,9 +459,9 @@ node verify/visualizations/development_browser_test.mjs --browser /path/to/chrom
 
 モデルの状態は独立した BFS オラクルと比較します。ブラウザ検証は Node.js 22 以降と、必要な OS ライブラリが揃った Chromium で実行できます。追加の npm パッケージは不要です。
 
-3.1 のモデル（`basic_utility_model_test.js`）は、C++ ドライバで記録した出力 387 件（43 件すべて）に一致することを確かめ、BigInt での剰余・多倍長整数・有理数、Gray 符号・部分集合の組・倍数・整数の分割の総当たり、順列の番号、最大部分配列・半分全列挙・しゃくとり法の総当たり、区間の集合・動的 MEX・循環列・平方分割・基数ソートの素朴な実装、HashMap と辞書、集合のハッシュと多重集合の一致、Arena の値と容量、グリッドの回転、整数の読み取りと乱択で比べます（5,449 件）。ページの例 157 件、入力の誤り 32 件、どの手順にも図があることも確かめます。ブラウザでは 43 件のすべての例と手順、入力の変更 13 件、誤りの表示、名前で開く検索、旧ページからの転送 47 件と 390px 幅を確かめます。
+3.1 のモデル（`basic_utility_model_test.js`）は、C++ ドライバで記録した出力 387 件（43 件すべて）に一致することを確かめ、BigInt での剰余・多倍長整数・有理数、Gray 符号・部分集合の組・倍数・整数の分割の総当たり、順列の番号、最大部分配列・半分全列挙・しゃくとり法の総当たり、区間の集合・動的 MEX・循環列・平方分割・基数ソートの素朴な実装、HashMap と辞書、集合のハッシュと多重集合の一致、Arena の値と容量、グリッドの回転、整数の読み取りと乱択で比べます（5,449 件）。ページの例 157 件、入力の誤り 32 件、どの手順にも図があることも確かめます。ブラウザでは 43 件のすべての例と手順、入力の変更 13 件、誤りの表示、名前で開く検索、390px 幅を確かめます。
 
-3.27 のモデル（`development_model_test.js`）は、Python と C++ を実際に動かして記録した結果 405 件（7 件すべて）と、`run_development.py` が random_data.py と照合している 200 件に一致することを確かめ、生成したグラフの形（木・森の成分の数・無向グラフの制約・DAG・凸多角形）、差分テストの判定、SHA-256（node:crypto）、分数から double への最近接の丸め、%g の書式、Python の float()・repr と乱択で比べます（11,668 件）。ページの例 61 件、入力の誤り 51 件、どの手順にも図があることも確かめます。ブラウザでは 7 件のすべての例と手順、入力の変更 8 件、誤りの表示、名前で開く検索、旧ページからの転送 3 件と 390px 幅を確かめます。
+3.27 のモデル（`development_model_test.js`）は、Python と C++ を実際に動かして記録した結果 405 件（7 件すべて）と、`run_development.py` が random_data.py と照合している 200 件に一致することを確かめ、生成したグラフの形（木・森の成分の数・無向グラフの制約・DAG・凸多角形）、差分テストの判定、SHA-256（node:crypto）、分数から double への最近接の丸め、%g の書式、Python の float()・repr と乱択で比べます（11,668 件）。ページの例 61 件、入力の誤り 51 件、どの手順にも図があることも確かめます。ブラウザでは 7 件のすべての例と手順、入力の変更 8 件、誤りの表示、名前で開く検索、390px 幅を確かめます。
 
 3.3 のモデルは 500 個の系列・50,000 操作を独立した素朴配列と比較します。各ブラウザ検証に `--screenshot /tmp/visualization.png` を付けると、デスクトップとモバイルの画像を保存できます。
 
@@ -528,57 +508,3 @@ node verify/visualizations/development_browser_test.mjs --browser /path/to/chrom
 3.24のモデルは5,366入力・93,244スナップショット・3,057合法勝ち手・19拒否条件を検証。完全ゲーム木・集合のmex・積ゲーム・到達性による閉路判定を独立オラクルにし、XOR接頭辞・入次数・mexの記録・独立和・勝ち手適用・スナップショット独立性も確認します。
 
 3.25のモデルは26,367入力・110,981スナップショット・25拒否条件を検証。独立した64ビット演算・時刻計算・近傍歩行・採否判定・候補の逐次選択と比較し、同点順・重複・最良解保持・フレームの独立性を確認します。ブラウザでは5モード、64ビット境界と棄却、期限ちょうど／0秒、SAの悪化採用／拒否／再現、候補枯渇、局所探索の両モード、入力拒否・再生・リンク・SVG範囲と390px幅を検証します。
-
-## 3.1〜3.6 A項目の補完
-
-[移した先の一覧](a_priority/index.html)（循環列・区間の併合と分割・倍数の列挙・Gray 符号・部分集合の組・順列の番号は[基本ユーティリティの図解](basic_utility/index.html#cyclic_sequence)へ、商の列挙は[基本数論の図解](number_theory_basic/index.html#quotient_enumeration)へ、Dynamic Segtree・Dynamic Lazy・Add/Assign/Affine・二次元 Fenwick／Segtree は[区間クエリの図解](range_query/index.html)へ、Union-Find の6件は [Union-Find の図解](union_find/index.html)へ、Disjoint Sparse Table・Binary Trie・Fast Set は[静的クエリの図解](static_query/index.html)へ、Treap・RBST・Ordered Set・Lazy Reversible Treap・永続 Stack・永続 Queue は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、圧縮二次元 Fenwick・Range Set・Offline RMQ・Rollback Mo・木上の Mo は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html)へ移しました） / [図の範囲・実装との差](a_priority/README.md) / [API・検証](../docs/a_priority/README.md)。モデル検証は `node verify/visualizations/a_priority_model_test.js`、ブラウザ検証は `node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium`。
-
-## 3.7〜3.11 A項目の補完
-
-[移した先の一覧](graph_a/index.html) / [図の範囲とC++との差](graph_a/README.md) / [APIと検証](../docs/graph_a/README.md)。Radix Heap Dijkstra・Dial・DAG の最短路・Johnson・K-th Shortest Path／Walk・補グラフの BFS・Functional Graph は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、Block-Cut Tree・2-SAT・Euler 路は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、下限つきの流れ・Project Selection は[フロー・マッチングの図解](graph_flow/index.html)へ、木のハッシュは[木の図解](tree/index.html#tree_hash)へ移しました。モデル: `node verify/visualizations/graph_a_model_test.js`、ブラウザ: `node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium`。
-
-## 3.12〜3.15 A項目の補完
-
-[移した先の一覧](math_a/index.html) / [図の範囲・数値・簡略化](math_a/README.md) / [実装・使用例・検証](../docs/math_a/README.md)
-
-D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、φ/μ・CRT/Garner・floor_sum・原始根は[基本数論の図解](number_theory_basic/index.html)へ、Stirling/Bell/分割/Montmort・Burnside/Pólya は[組合せ論の図解](combinatorics/index.html#stirling)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
-
-## 3.16〜3.20 A項目
-
-[操作できる図解](transform_a/index.html) / [範囲と教材モデルの違い](transform_a/README.md) / [実装と検証](../docs/transform_a/README.md)。Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](set_function/index.html#ranked_zeta_transform)へ、逆行列・GF(2) 消去・空間の交差・特性多項式は[線形代数の図解](linear_algebra/index.html#inverse)へ移しました。8 件とも移したので、旧ページは移した先の一覧です。
-
-## 3.21〜3.25 A項目
-
-[移した先の一覧](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。SAM・Lyndon 分解・最長共通部分文字列・二次元ハッシュの 4 件は[文字列アルゴリズムの図解](string_algorithm/index.html#suffix_automaton)へ、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](game_theory/index.html#nim_product)へ、Zobrist hash・tabu search・重複を除くビームサーチ・差分評価の 4 件は[探索・ヒューリスティックの図解](heuristic_search/index.html#zobrist_hash)へ移しました。10 件とも移したので、旧ページは移した先の一覧です。
-
-[3.12〜3.15 B の移した先の一覧](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ、約数の個数の和・φ の総和・Mertens・素数の個数（Lucy DP）・乗法的関数の和・平方因子なしの個数は[高度な数論の図解](number_theory_convolution/index.html)へ、Eulerian・Bernoulli・Narayana・Lagrange 反転・Stirling 変換・二項変換・階乗冪基底・標本点シフト・二項係数の累積和は[組合せ論の図解](combinatorics/index.html#eulerian_numbers)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
-
-- [D-20〜D-35](data_structure_advanced/index.html)：図解はすべて分野ごとのページへ移しました（旧ページは移動先の一覧を表示します）。Inversions・多次元 box は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html#static_range_inversions)へ、RBST セグ木・動的 bit 列・Finger Tree・Retroactive PQ・永続 lazy RBST は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、Kinetic・除算Beats・動的Wavelet・最近傍・多次元Fenwickは[区間クエリの図解](range_query/index.html)へ、非可換DSU・動的連結は [Union-Find の図解](union_find/index.html)へ、区間最頻値・区間 LIS は[静的クエリの図解](static_query/index.html#static_range_mode)へ移しました。
-
-## 木の追加項目 T全7項目
-
-[移した先の一覧](tree_extensions/index.html) / [対応範囲](tree_extensions/README.md)。木の中心・Prüfer Code・根を変えたときの部分木・Dynamic Top Tree・Lazy Top Tree・動的な部分木の集約・完全動的木 DP は、7 件とも[木の図解](tree/index.html)へ移しました。旧ページは移した先の一覧を出し、旧 URL を転送します。
-
-## グラフの追加項目 G-01〜G-15
-
-[移した先の一覧](graph_extensions/index.html) / [入力・モデルの範囲](graph_extensions/README.md) / [APIと検証](../docs/graph_extensions/README.md)。区間辺グラフ・最小平均閉路・Borůvka（XOR-MST）・Incremental MSF・差分制約・負閉路は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、st-numbering・単閉路グラフの分解は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Gomory–Hu 木・二部グラフの最小頂点被覆は[フロー・マッチングの図解](graph_flow/index.html)へ、最小辺被覆・次数列・DAG の最大反鎖・Vizing の辺彩色・最小費用の素なパスは[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
-
-## グラフの残り G-16・G-20〜G-33
-
-[移した先の一覧](graph_advanced/index.html) / [モデルの範囲](graph_advanced/README.md) / [APIと検証](../docs/graph_advanced/README.md)。少種類重みの最短路・Shortest Nonzero Path・最小直径全域木は[グラフの探索・最短路・全域木の図解](graph_basic/index.html)へ、SPQR Tree・木分解・Cograph の標準形は[グラフの連結性・分解の図解](graph_connectivity/index.html)へ、Rank-Maximal マッチング・コストスケーリング・DynamicUnitFlow・一般グラフの最大重みマッチングは[フロー・マッチングの図解](graph_flow/index.html)へ、連結グラフ・強連結グラフの数・Euler 閉路の数・厳密な同型判定・二端子直並列グラフの分解は[グラフの組合せ構造・数え上げの図解](graph_combinatorics/index.html)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
-
-[P全14項目のAPI・検証](../docs/dp_extensions/README.md)を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。図解はすべて[動的計画法・DP最適化の図解](dp_optimization/index.html)へ移しました（[旧ページ](dp_extensions/index.html)は移した先の一覧を出します）。`make verify-dp-extensions`。
-
-[N全19項目のAPI・検証](../docs/number_theory_extensions/README.md)を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。図解はすべて分野ごとのページへ移しました（[旧ページ](number_theory_extensions/index.html)は移した先の一覧を出します。区間篩・位数・多項式Floor Sum・Batch Inversion・再利用BSGS・mod根・Gaussian整数・連分数・Pell・二平方数和・重み付きmod和・一次式modの最小値の 12 件は[基本数論の図解](number_theory_basic/index.html)へ、商prefixの積・Dirichlet逆元・素数和・Min_25・乗法的関数の総和の 5 件は[高度な数論の図解](number_theory_convolution/index.html)へ、巨大二項係数・巨大階乗の 2 件は[組合せ論の図解](combinatorics/index.html#prime_power_binomial)へ）。`make verify-number-theory-extensions`。
-
-## 組合せ C全8項目（2026-10-26）
-
-[C全8項目のAPI・検証](../docs/combinatorics_extensions/README.md)。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。図解 8 件はすべて[組合せ論の図解](combinatorics/index.html#q_binomial)へ移しました（[旧ページ](combinatorics_extensions/index.html)は移した先の一覧を出します）。`make verify-combinatorics-extensions`。
-
-[H全22項目の幾何図解](geometry_extensions/README.md)：矩形・円・平面グラフ・有理領域・Delaunay/Voronoi・動的凸包・3D。22 件とも[計算幾何の図解](computational_geometry/index.html#rectangle_area)へ移し、旧ページは移した先の一覧です。
-
-Y 全 5 項目の数値解析の図解 11 件（求根・積分・補償和・実根分離・三重対角）は、新しい共通 UI の[数値解析の図解](numerical_analysis/index.html)に作り直しました（「3.26 数値解析」）。
-
-[O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。O の 8 件は[組合せ最適化の図解](combinatorial_optimization/index.html#linear_program)へ、B-20（Q(ω)）は[ゲーム理論の図解](game_theory/index.html#omega_rational)へ移したので、旧ページは移した先の一覧だけを出します。
-
-[E全8項目・X全3項目の図解](search_parsing_extensions/README.md)：E の 8 件は[探索・ヒューリスティックの図解](heuristic_search/index.html#undo_manager)へ、X の 3 件（式の構文解析・DFA/NFA・正規表現から NFA）は[構文解析の図解](parsing/index.html)へ移したので、旧ページは移した先の一覧だけを出します。

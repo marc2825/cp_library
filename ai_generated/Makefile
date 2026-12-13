@@ -340,7 +340,6 @@ verify-string-extensions:
 .PHONY: verify-geometry-extensions
 verify-geometry-extensions:
 	python3 verify/run_geometry_extensions.py
-	node verify/visualizations/geometry_extensions_model_test.js
 
 .PHONY: verify-numerical-analysis
 verify-numerical-analysis:
@@ -350,12 +349,10 @@ verify-numerical-analysis:
 .PHONY: verify-optimization-extensions
 verify-optimization-extensions:
 	python3 verify/run_optimization_extensions.py
-	node verify/visualizations/optimization_extensions_model_test.js
 
 .PHONY: verify-search-parsing-extensions
 verify-search-parsing-extensions:
 	python3 verify/run_search_parsing_extensions.py
-	node verify/visualizations/search_parsing_extensions_model_test.js
 
 .PHONY: verify-contest-usage
 verify-contest-usage:

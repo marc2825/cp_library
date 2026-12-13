@@ -6,7 +6,7 @@
 python3 -m tools.cp_tools.provenance --output build/catalog/provenance.json
 ```
 
-明示的に移植・帰属の記録があるものを一元管理します。ACLのSegtree/LazySegtree、KACTLのManhattan MSTとVizingの辺彩色、Luzhiled（ei1333）の三重辺連結成分とTop Tree、noshi91のLARSCH、iwiwiのRadix Heap、hitonanodeのPermutation Tree、tko919の静的区間LIS、Boostの重み付き一般マッチング（移植）と多倍長整数（外部依存）を11レコードとして登録しています。対象はヘッダ14ファイルと図解のモデル1ファイル（`visualizations/graph_extensions/model.js`）です。コードの帰属コメントと既存のreferences.mdは保持します。
+明示的に移植・帰属の記録があるものを一元管理します。ACLのSegtree/LazySegtree、KACTLのManhattan MSTとVizingの辺彩色、Luzhiled（ei1333）の三重辺連結成分とTop Tree、noshi91のLARSCH、iwiwiのRadix Heap、hitonanodeのPermutation Tree、tko919の静的区間LIS、Boostの重み付き一般マッチング（移植）と多倍長整数（外部依存）を11レコードとして登録しています。対象はヘッダ14ファイルと図解のモデル1ファイル（`visualizations/graph_combinatorics/variants_model.js`）です。コードの帰属コメントと既存のreferences.mdは保持します。
 
 | フィールド | 意味 |
 |---|---|

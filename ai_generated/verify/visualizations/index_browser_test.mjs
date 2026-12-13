@@ -144,7 +144,7 @@ try {
   await evaluate("document.getElementById('doc-link').setAttribute('href','../../docs/union_find/README.md')");
   await wait(50);
   await check("document.getElementById('doc-link').href.endsWith('/html/docs/union_find/README.html')");
-  await load(fileURL("visualizations/a_priority/index.html"), "document.querySelectorAll('a[href]').length>2");
+  await load(fileURL("visualizations/range_query/index.html"), "document.querySelectorAll('a[href]').length>2");
   await check("![...document.querySelectorAll('a[href]')].some(a => /\\.md([?#]|$)/.test(a.href))");
   await checkLocalLinks();
 
