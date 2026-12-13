@@ -11,8 +11,8 @@
 | 一意な遷移を k 回適用 | `binary_lifting.hpp` / `BinaryLifting` | [説明](binary_lifting.md) | [図解](../../visualizations/tree/index.html#lifting) |
 | 子から親への基本の木DP | `tree_dp.hpp` / `tree_dp` | [説明](tree_dp.md) | [図解](../../visualizations/tree/index.html#dp) |
 | 全ての頂点を根とした木DP | `rerooting.hpp` / `rerooting` | [説明](rerooting.md) | [図解](../../visualizations/tree/index.html#rerooting) |
-| パス・部分木を区間に分け、セグメント木などで更新・集約する | `heavy_light_decomposition.hpp` / `HeavyLightDecomposition<T>` | [説明](heavy_light_decomposition.md) | — |
-| 木の重心・重心分解（距離に関する集計） | `centroid_decomposition.hpp` / `tree_centroids`・`CentroidDecomposition<T>` | [説明](centroid_decomposition.md) | — |
+| パス・部分木を区間に分け、セグメント木などで更新・集約する | `heavy_light_decomposition.hpp` / `HeavyLightDecomposition<T>` | [説明](heavy_light_decomposition.md) | [図解](../../visualizations/tree/index.html#heavy_light_decomposition) |
+| 木の重心・重心分解（距離に関する集計） | `centroid_decomposition.hpp` / `tree_centroids`・`CentroidDecomposition<T>` | [説明](centroid_decomposition.md) | [図解](../../visualizations/tree/index.html#centroid_decomposition) |
 
 HLD・重心分解とほかの前計算の選び方は[グラフ・木のガイド](../graph_tree.md#木の前計算を選ぶ)にまとめています。旧 `graph_theory/Tree/tree_template.hpp` も利用できます。
 

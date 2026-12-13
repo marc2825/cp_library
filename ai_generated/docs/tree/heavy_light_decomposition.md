@@ -7,7 +7,7 @@ documentation_of: //tree/heavy_light_decomposition.hpp
 
 木の頂点を一列に並べ直し、部分木を 1 個の区間、パスを O(log N) 個の区間に分けます。セグメント木や Fenwick Tree と組み合わせて、パス・部分木への更新や集約を O(log² N) などで処理します。
 
-[カテゴリ索引](README.md) / [実装](../../tree/heavy_light_decomposition.hpp) / [グラフ・木ガイドの HLD の節](../graph_tree.md#hld-と区間の向き)
+[カテゴリ索引](README.md) / [実装](../../tree/heavy_light_decomposition.hpp) / [図解：pos の振り方とパスの区間](../../visualizations/tree/index.html#heavy_light_decomposition) / [グラフ・木ガイドの HLD の節](../graph_tree.md#hld-と区間の向き)
 
 ## usage
 

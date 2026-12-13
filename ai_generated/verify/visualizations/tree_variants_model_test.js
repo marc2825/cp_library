@@ -1,5 +1,5 @@
 "use strict";
-// 木（tree）ページの図解のうち、tree/variants_model.js（静的な 12 件）と tree/dynamic_model.js（動的な 6 件）の検査。
+// 木（tree）ページの図解のうち、tree/variants_model.js（静的な 14 件）と tree/dynamic_model.js（動的な 6 件）の検査。
 // 1. C++ の記録（FIXTURES）：tree/*.hpp を compile して同じ入力で動かした出力と、JS のモデルの結果が一致する
 //    （動的な木は各操作の答えに加え、最後の内部構造：splay・treap の子と親、反転の印、rake 用 splay の節点の使い回しまで）。
 //    tree/model.js（根付き木・LCA・オイラーツアー・直径・全方位木 DP・ダブリング・木 DP）の 7 件も同じく C++ と比べる。
@@ -50,6 +50,16 @@ function check(id, input, res) {
 // ---- C++ の記録 -------------------------------------------------------------------------
 // [図解, 入力, C++ の出力]。出力の形は asCpp と同じ（"ERR" は C++ が例外を投げた入力）
 const FIXTURES = [
+  ["heavy_light_decomposition", {"n":5,"edges":[[0,1],[1,2],[1,3],[3,4]],"root":0,"ops":[["path",0,4],["subtree",1],["path",2,4],["lca",2,4],["path_edges",2,4]]}, "0 1 4 2 3|0 0 2 0 0|1 3 -1 4 -1|0,4,0|1,5|4,5,1 1,4,0|1|4,5,1 2,4,0"],
+  ["heavy_light_decomposition", {"n":8,"edges":[[0,1],[0,2],[1,3],[1,4],[2,5],[4,6],[4,7]],"root":0,"ops":[["path",3,7],["path_edges",3,7],["lca",3,7],["subtree",1]]}, "0 1 6 5 2 7 3 4|0 0 2 3 0 2 0 7|1 4 5 -1 6 -1 -1 -1|5,6,1 1,3,0 4,5,0|5,6,1 2,3,0 4,5,0|1|1,6"],
+  ["heavy_light_decomposition", {"n":6,"edges":[[0,1],[1,2],[3,4],[4,5]],"root":3,"ops":[["lca",1,4],["path",2,0],["path_edges",5,3],["path",2,3]]}, "3 4 5 0 1 2|0 0 0 3 3 3|1 2 -1 4 5 -1|-1|3,6,1|1,3,1|ERR"],
+  ["heavy_light_decomposition", {"n":9,"edges":[[6,4],[2,4],[3,1],[6,7],[2,0],[2,5],[8,6],[0,1]],"root":4,"ops":[["path",0,8],["path_edges",1,5],["lca",7,3],["subtree",6]]}, "2 3 1 4 0 5 6 7 8|4 4 4 4 4 5 6 6 8|1 3 0 -1 2 -1 7 -1 -1|0,3,1 6,7,0 8,9,0|2,4,1 5,6,0|4|6,9"],
+  ["heavy_light_decomposition", {"n":1,"edges":[],"root":0,"ops":[["path",0,0],["path_edges",0,0],["lca",0,0]]}, "0|0|-1|0,1,0||0"],
+  ["centroid_decomposition", {"n":7,"edges":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]}, "1 3 1 -1 5 3 5|2 1 2 0 2 1 2|1 3 1 7 1 3 1|3"],
+  ["centroid_decomposition", {"n":8,"edges":[[0,1],[0,2],[1,3],[1,4],[2,5],[4,6],[4,7]]}, "2 -1 1 1 1 2 4 4|2 0 1 1 1 2 2 2|1 8 3 1 3 1 1 1|1"],
+  ["centroid_decomposition", {"n":6,"edges":[[0,1],[1,2],[3,4],[4,5]]}, "1 -1 1 4 -1 4|1 0 1 1 0 1|1 3 1 1 3 1|4 1"],
+  ["centroid_decomposition", {"n":9,"edges":[[6,4],[2,4],[3,1],[6,7],[2,0],[2,5],[8,6],[0,1]]}, "1 2 -1 1 6 2 2 6 6|2 1 0 2 2 1 1 2 2|1 3 9 1 1 1 4 1 1|2"],
+  ["centroid_decomposition", {"n":1,"edges":[]}, "-1|0|1|0"],
   ["virtual_tree", {"n":5,"edges":[[0,1],[1,2],[1,3],[3,4]],"root":0,"important":[2,4,4]}, "1 2 4|-1 0 0|0|0 1 2|0 1 1"],
   ["dsu_on_tree", {"n":4,"edges":[[0,1],[0,2],[1,3]],"root":0,"colors":[]}, "4 2 1 1|5|5"],
   ["tree_hash", {"n":3,"edges":[[0,1],[0,2]],"root":0,"kind":"rooted"}, "3,637281608,419749840 1,1,1 1,1,1|1 0 0|-1 0 0|0"],
@@ -234,6 +244,8 @@ function asCpp(mode, x) {
     case "tree_center": return x.kind === "weighted" ? [join(raw.vertices), raw.vertex_radius, raw.radius_twice, raw.vertex, raw.edge_id, raw.from, raw.to, raw.offset_twice].join("|") : `${raw.radius}|${join(raw.vertices)}`;
     case "prufer_code": return x.kind === "encode" ? join(raw.code) : raw.edges.map(([u, v]) => `${u}-${v}`).join(" ");
     case "rerooted_subtree": return [join(raw.pos), join(raw.head), ...x.ops.map((_, k) => errText(raw.answers[k]))].join("|");
+    case "heavy_light_decomposition": return [join(raw.pos), join(raw.head), join(raw.heavy), ...x.ops.map((_, k) => raw.answers[k])].join("|");
+    case "centroid_decomposition": return [raw.parent, raw.level, raw.component_size, raw.roots].map(join).join("|");
     case "tree_isomorphism": return `${raw.isomorphic}|${join(raw.mapping)}`;
     case "tree_distance_distribution": return join(raw.answer);
     case "contour_query": case "dynamic_rerooting": return opAnswers(raw.answers);
@@ -279,6 +291,46 @@ const canon = (adj, v, p) => `(${adj[v].filter(([u]) => u !== p).map(([u]) => ca
 const permutations = n => (n === 0 ? [[]] : permutations(n - 1).flatMap(p => range(0, n).map(i => [...p.slice(0, i), n - 1, ...p.slice(i)])));
 let oracleRuns = 0;
 const ORACLES = {
+  heavy_light_decomposition() {
+    const n = 1 + random(10), edges = forest(n), root = random(n), adj = adjOf(n, edges), rootOf = forestRoots(adj, root);
+    const names = ["path", "path_edges", "lca", "subtree"];
+    const ops = range(0, 1 + random(5)).map(() => { const name = names[random(4)]; return name === "subtree" ? [name, random(n)] : [name, random(n), random(n)]; });
+    const raw = check("heavy_light_decomposition", {ops}, V.run("heavy_light_decomposition", {n, edges, root, ops})).raw, at = [];
+    raw.pos.forEach((p, v) => { at[p] = v; });
+    assert.deepEqual([...at].sort((a, b) => a - b), range(0, n), "pos は順列");
+    const {parent, dist} = (() => { const parent = Array(n).fill(-1), dist = Array(n).fill(0); for (const r of new Set(rootOf)) { const b = bfs(adj, r); b.order.forEach(v => { parent[v] = b.parent[v]; dist[v] = b.dist[v]; }); } return {parent, dist}; })();
+    // heavy path：重い子は pos が親の次。軽い辺の数は log2(n) 以下
+    range(0, n).forEach(v => { if (raw.heavy[v] !== -1) { assert.equal(parent[raw.heavy[v]], v); assert.equal(raw.pos[raw.heavy[v]], raw.pos[v] + 1); } });
+    range(0, n).forEach(v => { let light = 0; for (let x = v; parent[x] !== -1; x = parent[x]) if (raw.heavy[parent[x]] !== x) light++; assert.ok(2 ** light <= n, "軽い辺は log n 本以下"); });
+    ops.forEach(([name, u, v], k) => {
+      const answer = raw.answers[k];
+      if (name === "subtree") { const [l, r] = answer.split(",").map(Number); assert.deepEqual(at.slice(l, r).sort((a, b) => a - b), subtreeOf(adj, rootOf[u], u).sort((a, b) => a - b)); return; }
+      const path = rootOf[u] === rootOf[v] ? pathOf(adj, u, v) : null;
+      if (name === "lca") { assert.equal(Number(answer), path ? path.reduce((best, x) => (dist[x] < dist[best] ? x : best), path[0]) : -1); return; }
+      if (!path) { assert.equal(answer, "ERR"); return; }
+      const segs = answer ? answer.split(" ").map(s => s.split(",").map(Number)) : [];
+      const walk = segs.flatMap(([l, r, rev]) => (rev ? range(l, r).reverse() : range(l, r)).map(i => at[i]));
+      const top = path.reduce((best, x) => (dist[x] < dist[best] ? x : best), path[0]);
+      assert.deepEqual(walk, name === "path" ? path : path.filter(x => x !== top), "u から v への順");
+      segs.forEach(([l, r]) => assert.ok(l < r, "空の区間は返さない"));
+    });
+  },
+  centroid_decomposition() {
+    const n = 1 + random(10), edges = forest(n), adj = adjOf(n, edges);
+    const raw = check("centroid_decomposition", {}, V.run("centroid_decomposition", {n, edges})).raw;
+    // 重心分解木の祖先：自分より level が小さい重心を取り除くと、自分の成分は親の重心の成分の一部
+    const componentOf = (c) => { const removed = new Set(); for (let x = raw.parent[c]; x !== -1; x = raw.parent[x]) removed.add(x);
+      const seen = new Set([c]), q = [c]; for (let i = 0; i < q.length; i++) for (const [to] of adj[q[i]]) if (!removed.has(to) && !seen.has(to)) { seen.add(to); q.push(to); } return [...seen]; };
+    range(0, n).forEach(c => {
+      const comp = componentOf(c);
+      assert.equal(raw.component_size[c], comp.length, "component_size は成分の大きさ");
+      const parts = adj[c].filter(([to]) => comp.includes(to)).map(([to]) => { const seen = new Set([c, to]), q = [to]; for (let i = 0; i < q.length; i++) for (const [x] of adj[q[i]]) if (comp.includes(x) && !seen.has(x)) { seen.add(x); q.push(x); } return seen.size - 1; });
+      assert.ok(parts.every(s => 2 * s <= comp.length), "重心：残る部分は半分以下");
+      assert.equal(raw.level[c], raw.parent[c] === -1 ? 0 : raw.level[raw.parent[c]] + 1);
+      assert.ok(2 ** raw.level[c] <= n, "段数は log2(n) + 1 以下");
+    });
+    assert.deepEqual([...raw.roots].sort((a, b) => a - b), range(0, n).filter(c => raw.parent[c] === -1));
+  },
   virtual_tree() {
     const n = 1 + random(10), edges = forest(n), root = random(n), important = range(0, random(7)).map(() => random(n));
     const res = check("virtual_tree", {n, edges, root, important}, V.run("virtual_tree", {n, edges, root, important})), raw = res.raw, adj = adjOf(n, edges), rootOf = forestRoots(adj, root);
@@ -513,6 +565,16 @@ for (const id of [...V.ids, ...D.ids]) {
 
 // ---- docs の使用例 ------------------------------------------------------------------------
 const DOCS = [
+  ["heavy_light_decomposition", {n: 5, edges: [[0, 1], [1, 2], [1, 3], [3, 4]], root: 0, ops: [["path", 0, 4], ["subtree", 1], ["path", 2, 4], ["lca", 2, 4]]}, r => {
+    const value = [5, 1, 4, 2, 3], at = []; r.raw.pos.forEach((p, v) => { at[p] = v; });
+    const sum = a => a.split(" ").filter(Boolean).reduce((s, x) => { const [l, rr] = x.split(",").map(Number); return s + at.slice(l, rr).reduce((t, v) => t + value[v], 0); }, 0);
+    assert.deepEqual([sum(r.raw.answers[0]), sum(r.raw.answers[1]), r.answers[3]], [11, 10, 1]);
+  }],
+  ["centroid_decomposition", {n: 7, edges: range(0, 6).map(v => [v, v + 1])}, r => {
+    assert.deepEqual([r.raw.roots[0], r.raw.component_size[r.raw.roots[0]]], [3, 7]);
+    const chain = []; for (let c = 6; c !== -1; c = r.raw.parent[c]) chain.push(`${c}:${r.raw.level[c]}`);
+    assert.equal(chain.join(" "), "6:2 5:1 3:0");
+  }],
   ["virtual_tree", {n: 5, edges: [[0, 1], [1, 2], [1, 3], [3, 4]], root: 0, important: [2, 4, 4]}, r => assert.equal(r.raw.vertices.map((v, i) => `${v}:${r.raw.parent[i]}`).join(" "), "1:-1 2:0 4:0")],
   ["dsu_on_tree", {n: 4, edges: [[0, 1], [0, 2], [1, 3]], root: 0, colors: []}, r => assert.deepEqual(r.raw.answer, [4, 2, 1, 1])],
   ["tree_hash", {n: 3, edges: [[0, 1], [0, 2]], root: 0, kind: "rooted"}, r => assert.deepEqual(r.raw.hash[1], r.raw.hash[2])],
@@ -547,6 +609,10 @@ for (const [id, input, test] of DOCS) { try { test(check(id, input, run(id)(inpu
 
 // ---- 誤った入力・C++ が例外を投げる入力 ---------------------------------------------------
 const ERRORS = [
+  ["heavy_light_decomposition", {n: 0, edges: [], root: 0, ops: []}], ["heavy_light_decomposition", {n: 3, edges: [[0, 1], [1, 2], [2, 0]], root: 0, ops: []}],
+  ["heavy_light_decomposition", {n: 3, edges: [[0, 1]], root: 3, ops: []}], ["heavy_light_decomposition", {n: 3, edges: [[0, 1]], root: 0, ops: [["path", 0, 3]]}],
+  ["heavy_light_decomposition", {n: 3, edges: [[0, 1]], root: 0, ops: [["subtree", 0, 1]]}], ["heavy_light_decomposition", {n: 11, edges: [], root: 0, ops: []}],
+  ["centroid_decomposition", {n: 0, edges: []}], ["centroid_decomposition", {n: 3, edges: [[0, 1], [1, 2], [2, 0]]}], ["centroid_decomposition", {n: 2, edges: [[0, 0]]}],
   ["virtual_tree", {n: 0, edges: [], root: 0, important: []}], ["virtual_tree", {n: 3, edges: [[0, 1], [1, 2], [2, 0]], root: 0, important: [1]}],
   ["virtual_tree", {n: 3, edges: [[0, 1]], root: 3, important: []}], ["virtual_tree", {n: 3, edges: [[0, 1]], root: 0, important: [3]}],
   ["dsu_on_tree", {n: 3, edges: [[0, 1]], root: 0, colors: [1, 2]}], ["dsu_on_tree", {n: 2, edges: [[0, 0]], root: 0, colors: []}],
