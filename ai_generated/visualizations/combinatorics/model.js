@@ -29,34 +29,38 @@ function scenario(mode,kind){const c=defaults(mode);if(kind==='basic')return c;
  else if(kind==='zero-types'){c.n=0;c.k=4;}
  else throw new Error('未対応の例です。');return c;
 }
+// 擬似コード：C++ の処理の順に合わせる。手順の line はこの配列の 1 始まりの行番号
+const CODE={factorial:['fact[0] ← 1 mod m','for i ← 1 to max_n:','  fact[i] ← fact[i−1]·i mod m','inv ← fact[max_n] の逆元','if 逆元がない: domain_error','finv[max_n] ← inv','for i ← max_n down to 1:','  finv[i−1] ← finv[i]·i mod m','return fact[n], finv[n]'],
+ inclusion:['result ← 0','for mask ← s to 2^m − 1:','  v ← intersection(mask)','  if popcount(mask) が奇数:','    result += σ·v','  else: result −= σ·v','return result']};
 function inverse(a,m){let r0=a,r1=m,x0=1n,x1=0n;while(r1){const q=r0/r1;[r0,r1]=[r1,r0%r1];[x0,x1]=[x1,x0-q*x1];}return r0===1n?(x0%m+m)%m:null;}
 function run(input){const c=normalize(input),m=BigInt(c.modulus),reduce=x=>m?(x%m+m)%m:x,frames=[],fact=[],invfact=[],pascal=[],terms=[];let phase='初期',stage='initial',i=null,selection=[],expression='',accumulator=null;
  const save=(title,description,more={})=>frames.push(clone({title,description,phase,stage,i,fact,invfact,pascal,terms,selection,expression,accumulator,result:'未確定',done:false,checkpoint:false,...more}));
+ const L=line=>CODE[c.mode]?{line}:{};
  if(c.mode==='inclusion'){
   const weights=Array(c.universe).fill(0);let sum=0n;phase='包除';stage='inclusion';
-  save('共通部分を数える',c.target==='union'?'空でない集合の選び方（mask = 1, 2, …）を順に見ます。選んだ集合の共通部分の大きさを、奇数個なら足し、偶数個なら引きます。':'mask = 0（何も選ばない＝全体集合）から始め、偶数個なら足し、奇数個なら引きます。',{weights,intersection:[],mask:null,sum,checkpoint:true});
+  save('共通部分を数える',c.target==='union'?'空でない集合の選び方（mask = 1, 2, …）を順に見ます。選んだ集合の共通部分の大きさを、奇数個なら足し、偶数個なら引きます。':'mask = 0（何も選ばない＝全体集合）から始め、偶数個なら足し、奇数個なら引きます。',{weights,intersection:[],mask:null,sum,checkpoint:true,...L(1)});
   for(let mask=c.target==='union'?1:0;mask<(1<<c.sets.length);++mask){let bitCount=0;for(let bits=mask;bits;bits&=bits-1)++bitCount;const sign=(bitCount%2===1)===(c.target==='union')?1:-1;
    const intersection=Array.from({length:c.universe},(_,x)=>x).filter(x=>c.sets.every((set,j)=>!(mask>>j&1)||set.includes(x)));
    for(const x of intersection)weights[x]+=sign;sum=reduce(sum+BigInt(sign*intersection.length));terms.push({mask,bitCount,sign,count:intersection.length,contribution:BigInt(sign*intersection.length),sum});
-   save(`mask = ${mask}：${sign>0?'足す':'引く'}`,`${bitCount} 個の集合の共通部分は ${intersection.length} 要素。${sign>0?'+':'−'}${intersection.length} で累計は ${sum} です。`,{mask,intersection,weights,sum,sign});
+   save(`mask = ${mask}：${sign>0?'足す':'引く'}`,`${bitCount} 個の集合の共通部分は ${intersection.length} 要素。${sign>0?'+':'−'}${intersection.length} で累計は ${sum} です。`,{mask,intersection,weights,sum,sign,...L(bitCount%2?[3,5]:[3,6])});
   }
-  phase='完了';stage='done';save('結果','各要素の係数（その要素を何回数えたか）が、求める範囲の要素なら 1、それ以外なら 0 になりました。',{done:true,checkpoint:true,result:String(sum),weights,sum,intersection:[],mask:null});return {config:c,frames};
+  phase='完了';stage='done';save('結果','各要素の係数（その要素を何回数えたか）が、求める範囲の要素なら 1、それ以外なら 0 になりました。',{done:true,checkpoint:true,result:String(sum),weights,sum,intersection:[],mask:null,...L(7)});return {config:c,frames};
  }
  const {bound,n,k}=c;
  save('前計算を用意する',`0〜${bound} の表を作ります。法は ${m} です。`,{checkpoint:true});
  if(c.backend==='factorial'){
-  stage='factorial';phase='階乗';fact.push(1n%m);invfact.push(...Array(bound+1).fill(null));i=0;save('0! = 1','空の積は 1 です（法 1 では 0）。',{checkpoint:true});
-  for(i=1;i<=bound;++i){fact.push(fact[i-1]*BigInt(i)%m);save(`${i}! を作る`,`${fact[i-1]} × ${i} mod ${m} = ${fact[i]}`);}
+  stage='factorial';phase='階乗';fact.push(1n%m);invfact.push(...Array(bound+1).fill(null));i=0;save('0! = 1','空の積は 1 です（法 1 では 0）。',{checkpoint:true,...L(1)});
+  for(i=1;i<=bound;++i){fact.push(fact[i-1]*BigInt(i)%m);save(`${i}! を作る`,`${fact[i-1]} × ${i} mod ${m} = ${fact[i]}`,L(3));}
   stage='inverse-anchor';phase='逆元';i=bound;const anchor=inverse(fact[bound],m);
-  if(anchor===null){if(c.mode!=='factorial')throw new Error(`${bound}! = ${fact[bound]} は mod ${m} で逆元を持ちません。上限か法を変えるか、Pascal の三角形を選んでください（C++ は domain_error を投げます）。`);stage='done';phase='逆元なし';save('階乗だけは使えます',`factorials() は使えますが、${bound}! が mod ${m} で逆元を持たないので、FactorialTable の構築は domain_error で拒否されます。`,{done:true,checkpoint:true,result:String(fact[n]),inverseAvailable:false});return {config:c,frames};}
-  invfact[bound]=anchor;save('最後の階乗の逆元を 1 回だけ求める',`${fact[bound]} × ${anchor} ≡ 1 (mod ${m})`,{checkpoint:true});stage='inverse-factorial';phase='逆階乗';
-  for(i=bound;i>0;--i){invfact[i-1]=invfact[i]*BigInt(i)%m;save(`1/${i-1}! を作る`,`1/(${i-1})! = 1/${i}! × ${i} = ${invfact[i]} × ${i} mod ${m} = ${invfact[i-1]}`);}
+  if(anchor===null){if(c.mode!=='factorial')throw new Error(`${bound}! = ${fact[bound]} は mod ${m} で逆元を持ちません。上限か法を変えるか、Pascal の三角形を選んでください（C++ は domain_error を投げます）。`);stage='done';phase='逆元なし';save('階乗だけは使えます',`factorials() は使えますが、${bound}! が mod ${m} で逆元を持たないので、FactorialTable の構築は domain_error で拒否されます。`,{done:true,checkpoint:true,result:String(fact[n]),inverseAvailable:false,...L([4,5])});return {config:c,frames};}
+  invfact[bound]=anchor;save('最後の階乗の逆元を 1 回だけ求める',`${fact[bound]} × ${anchor} ≡ 1 (mod ${m})`,{checkpoint:true,...L([4,6])});stage='inverse-factorial';phase='逆階乗';
+  for(i=bound;i>0;--i){invfact[i-1]=invfact[i]*BigInt(i)%m;save(`1/${i-1}! を作る`,`1/(${i-1})! = 1/${i}! × ${i} = ${invfact[i]} × ${i} mod ${m} = ${invfact[i-1]}`,L(8));}
  }else{
   stage='pascal';phase='Pascal';for(i=0;i<=bound;++i){const row=Array(i+1).fill(1n%m);for(let j=1;j<i;++j)row[j]=(pascal[i-1][j-1]+pascal[i-1][j])%m;pascal.push(row);save(`Pascal の三角形の ${i} 行目`,'端は 1、内側は C(n−1, k−1) + C(n−1, k)。足し算だけなので、合成数の法でも使えます。',{checkpoint:true});}
  }
  i=null;stage='query';phase='問い合わせ';
  const choose=(top,r)=>{if(top<0||r<0||r>top)return 0n;if(top>bound)throw new Error(`二項係数の n = ${top} が前計算の上限 ${bound} を超えています（C++ は out_of_range を投げます）。`);return c.backend==='pascal'?pascal[top][r]:fact[top]*invfact[r]%m*invfact[top-r]%m;};
- const finish=(value,description)=>{stage='done';phase='完了';save('結果',description,{done:true,checkpoint:true,result:String(value)});return {config:c,frames};};
+ const finish=(value,description)=>{stage='done';phase='完了';save('結果',description,{done:true,checkpoint:true,result:String(value),...L(9)});return {config:c,frames};};
  if(c.mode==='factorial'){selection=[n];return finish(fact[n],`${n}! ≡ ${fact[n]}、1/${n}! ≡ ${invfact[n]} (mod ${m}) です。`);}
  if(c.mode==='catalan'){
   if(n<0)return finish(0n,'n < 0 は 0 です。');if(n>Math.floor(bound/2))throw new Error(`Catalan 数は 2n = ${2*n} まで前計算が必要です（C++ は out_of_range を投げます）。`);
@@ -75,5 +79,5 @@ function run(input){const c=normalize(input),m=BigInt(c.modulus),reduce=x=>m?(x%
  for(const factor of factors){accumulator=accumulator*factor.value%m;terms.push(factor);save(`${factor.label} を掛ける`,`${factor.value} を掛けて mod ${m} をとります。いまの積は ${accumulator} です。`,{checkpoint:terms.length===1});}
  return finish(accumulator,expression);
 }
-const api={MODES,normalize,defaults,scenario,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.CombinatoricsModel=api;
+const api={MODES,normalize,defaults,scenario,run,code:CODE};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.CombinatoricsModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

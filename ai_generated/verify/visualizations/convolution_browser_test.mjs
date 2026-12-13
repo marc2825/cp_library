@@ -253,6 +253,36 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{a:"1 1"});
 
+  // ---- 擬似コード：NTT・FFT は最初・ビット反転の完了・各長さの合成の完了・最後のほかで行を塗る。畳み込みは ntt の中も呼び出しの行を塗り、呼び出しを出す ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  const calls="document.getElementById('code-calls')";
+  for(const [mode,count] of [["ntt",16],["fft-real",16],["fft-complex",16],["convolution",10]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count} && ${nowLines}===''`);
+    await check(`(()=>{for(let i=1;i<Viewer.current.steps;i++){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+      const title=document.getElementById('step-title').textContent,lit=!!document.querySelector('#code li.now');
+      if(lit===(/(ビット反転の完了|の合成を完了|^計算の完了)$/.test(title)&&!('${mode}'==='convolution'&&/^[ABC]: /.test(title))))return false;}return true;})()`);
+  }
+  // NTT の 2 手順目は順変換の開始、3 手順目はビット反転の交換
+  await load("ntt");
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='1' && ${calls}.hidden`);
+  await key("ArrowRight");
+  await check(`${nowLines}==='3,4'`);
+  // 畳み込みは 0 埋めの次から ntt(A) の中。最後から戻ると、長さを切る 10 行目
+  await load("convolution");
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='2,3,4,5'`);
+  await key("ArrowRight");
+  await check(`${nowLines}==='6' && !${calls}.hidden && ${calls}.textContent==='呼び出し中：ntt(A)'`);
+  await key("End");
+  await key("ArrowLeft");
+  await check(`${nowLines}==='10' && ${calls}.hidden`);
+  for(const mode of ["integer","convolution-fft"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("ntt");
   await key("k",{ctrl:true});

@@ -87,7 +87,7 @@
     return input => {
       const {config, frames} = M.run({...input, mode, ...(mode === "inclusion" ? {modulus: "0"} : {})});
       const end = frames[frames.length - 1];
-      const steps = frames.map((f, i) => ({title: f.title, detail: f.description, op: i ? 0 : -1,
+      const steps = frames.map((f, i) => ({title: f.title, detail: f.description, line: f.line, op: i ? 0 : -1,
         state: {phase: f.phase, ...(f.i !== null && f.i !== undefined ? {i: f.i} : {}), ...(f.mask !== null && f.mask !== undefined ? {mask: f.mask} : {})},
         panels: corePanels(mode, f, config)}));
       const result = {value: String(end.result)};
@@ -96,7 +96,7 @@
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: CORE_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: CORE_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   function variant(model, id, menuGroup, def) {
     return {legend: CB_LEGEND, answerHeads: ["操作", "値"], ...def, id, menuGroup, doc: docs(def.name || id), source: code(def.name || id),
@@ -135,7 +135,7 @@
       points: [CORE_POINTS_TABLE,
         "max_n! が法と互いに素でないと（素数の法 p で max_n ≥ p など）逆元が無く、FactorialTable の構築は domain_error です。逆元が要らない factorials() だけなら使えます。",
         "掛け算は 64 ビットを超えないよう安全な mod 乗算で行うので、2^63 − 1 までの法で使えます。", CORE_POINTS_RANGE],
-      omissions: CORE_OMIT,
+      omissions: [...CORE_OMIT, "擬似コードの finv は逆階乗 1/i! の表です。逆元は拡張 Euclid の互除法で 1 回だけ求めます。"],
     }),
     core("binomial", G_BINOM, {
       name: "binomial", title: "二項係数 C(n, k)", keywords: "binomial coefficient nCk PascalBinomial 二項係数 パスカル",
@@ -231,7 +231,8 @@
         "要素ごとに見ると、j 個の集合に入る要素は Σ_{i≥1} (−1)^(i+1) C(j, i) = 1 回だけ数えられます（係数の列がそれを示します）。",
         "C++ は mask を 1（補集合は 0）から 2^m − 1 まで増やしながら、選んだ集合の共通部分の大きさをコールバックで受け取ります。2^m 項なので m は小さくします。",
         "途中の和は負にもなるので符号つき整数か mod 型を使います。long long では途中の和があふれると overflow_error です。"],
-      omissions: ["集合は 6 個、全体集合は 12 要素まで。値は long long（法なし）で数えます。"],
+      omissions: ["集合は 6 個、全体集合は 12 要素まで。値は long long（法なし）で数えます。",
+        "擬似コードの s と σ は、和集合（inclusion_exclusion_union）なら 1 と 1、補集合（inclusion_exclusion_complement）なら 0 と −1 です。intersection(mask) は、mask で選んだ集合の共通部分の大きさを返すコールバックです。"],
     }),
   ];
 

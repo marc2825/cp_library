@@ -2,6 +2,16 @@
 'use strict';
 const MODES=['lis','lcs','edit','zero-one','unbounded','bounded','bitset','interval','digit','subset','rectangle','grid'];
 const copy=x=>JSON.parse(JSON.stringify(x));
+// 擬似コード：C++ の処理の順に合わせる。手順の line はこの配列の 1 始まりの行番号
+const KNAP=dir=>['dp[0] ← 0（他は未到達）','for (wt, v) in items:',dir,'    if dp[w − wt] に到達済み:','      c ← dp[w − wt] + v','      dp[w] ← max(dp[w], c)','return dp'];
+const CODE={
+ lis:['tails ← []; prev ← [−1, …]','for i ← 0 to n − 1:','  p ← lower_bound(tails, a[i])','  if p > 0:','    prev[i] ← tails[p − 1]','  len[i] ← p + 1','  tails[p] ← i（末尾なら追加）','v ← tails の最後','while v ≠ −1:','  indices に v を足す','  v ← prev[v]','indices を反転して返す'],
+ lcs:['dp ← (n+1)×(m+1) の 0','for i ← 0 to n − 1:','  for j ← 0 to m − 1:','    dp[i+1][j+1] ← max(上, 左)','    if a[i] = b[j]:','      dp[i][j] + 1 と比べる','i ← n; j ← m','while i > 0 and j > 0:','  if 一致して対角から来た:','    一致を記録; i−−; j−−','  else if 上 ≥ 左: i−−','  else: j−−','matches を反転して返す'],
+ edit:['dp[i][0] ← i; dp[0][j] ← j','for i ← 0 to n − 1:','  for j ← 0 to m − 1:','    c ← a[i] = b[j] ? 0 : 1','    dp[i+1][j+1] ← min(','      対角 dp[i][j] + c,','      上 dp[i][j+1] + 1,','      左 dp[i+1][j] + 1)','i ← n; j ← m','while i > 0 or j > 0:','  if 対角から来た:','    Keep / Replace; i−−; j−−','  else if 上から来た:','    Erase; i−−','  else: Insert; j−−','steps を反転して返す'],
+ 'zero-one':KNAP('  for w ← C down to wt:'),
+ unbounded:KNAP('  for w ← wt to C:'),
+ bounded:['dp[0] ← 0（他は未到達）','for (wt, v, cnt) in items:','  if cnt = 0 or wt > C: 次へ','  if wt = 0:','    v > 0 なら dp += v·cnt','    次へ','  old ← dp','  for r ← 0 to wt − 1:','    q ← 空の両端キュー','    for t ← 0, 1, …（w ≤ C）:','      期限切れを前から除く','      w ← r + t·wt','      if old[w] に到達済み:','        劣る候補を後ろから除く','        (t, old[w]) を積む','      dp[w] ← score(先頭, t)','return dp']
+};
 function integer(x,lo,hi,label){const n=Number(x);if(String(x).trim()===''||!Number.isSafeInteger(n)||n<lo||n>hi)throw new Error(`${label}は ${lo}〜${hi} の整数にしてください。`);return n;}
 function numbers(input,max=12,lo=-30,hi=30){const values=typeof input==='string'?input.trim().split(/[\s,]+/).filter(Boolean):input||[];if(values.length>max)throw new Error(`配列は${max}要素以内にしてください。`);return values.map(x=>integer(x,lo,hi,'配列の値'));}
 function lines(input){return String(input??'').trim().split('\n').filter(x=>x.trim()).map(x=>x.trim().split(/\s+/));}
@@ -32,54 +42,54 @@ function normalize(input){
 }
 function run(input){
  const config=normalize(input),{mode}=config,frames=[];let state={phase:'準備',focus:[],cells:[],result:null,extra:'',rule:''};
- const save=(title,description,patch={})=>{Object.assign(state,{focus:[],cells:[],extra:'',rule:''},patch);frames.push(copy({...state,title,description}));};
+ const save=(title,description,patch={},line)=>{Object.assign(state,{focus:[],cells:[],extra:'',rule:''},patch);const frame={...state,title,description};if(line!==undefined&&CODE[mode])frame.line=line;frames.push(copy(frame));};
  if(mode==='lis'){
   const a=config.a,tails=[],tailIndices=[],previous=Array(a.length).fill(-1),ending=Array(a.length).fill(null);Object.assign(state,{a,tails,tailIndices,previous,ending,selected:[]});
-  save('末尾の最良値を持つ','長さごとに、後続をつなぎやすい末尾を保持します。tails自体が元の配列の部分列になるとは限りません。');
+  save('末尾の最良値を持つ','長さごとに、後続をつなぎやすい末尾を保持します。tails自体が元の配列の部分列になるとは限りません。',{},1);
   const cmp=(x,y)=>config.decreasing?x>y:x<y;
-  for(let i=0;i<a.length;++i){let lo=0,hi=tails.length;while(lo<hi){const mid=(lo+hi)>>1;save('挿入位置を二分探索',`a[${i}]=${a[i]} と tails[${mid}]=${tails[mid]} を比較します。`,{phase:'二分探索',focus:[i],lo,hi,mid});if(config.strict?cmp(tails[mid],a[i]):!cmp(a[i],tails[mid]))lo=mid+1;else hi=mid;}
+  for(let i=0;i<a.length;++i){let lo=0,hi=tails.length;while(lo<hi){const mid=(lo+hi)>>1;save('挿入位置を二分探索',`a[${i}]=${a[i]} と tails[${mid}]=${tails[mid]} を比較します。`,{phase:'二分探索',focus:[i],lo,hi,mid},3);if(config.strict?cmp(tails[mid],a[i]):!cmp(a[i],tails[mid]))lo=mid+1;else hi=mid;}
    if(lo)previous[i]=tailIndices[lo-1];ending[i]=lo+1;tails[lo]=a[i];tailIndices[lo]=i;
-   save('末尾を更新',`長さ ${lo+1} の末尾を ${a[i]} にします。`,{phase:'更新',focus:[i],lo,hi:lo,mid:lo,rule:config.strict?'strict: lower_bound':'non-strict: upper_bound'});
+   save('末尾を更新',`長さ ${lo+1} の末尾を ${a[i]} にします。`,{phase:'更新',focus:[i],lo,hi:lo,mid:lo,rule:config.strict?'strict: lower_bound':'non-strict: upper_bound'},lo?[5,6,7]:[6,7]);
   }
-  for(let v=tailIndices.at(-1)??-1;v!==-1;v=previous[v]){state.selected.unshift(v);save('前の要素をたどる','前駆の添字を逆にたどって、一つの最長部分列を復元します。',{phase:'復元',focus:[v]});}
-  save('最長部分列が確定','同じ長さの解が複数あるときの辞書順は保証しません。',{phase:'完了',result:tails.length,extra:`indices: ${state.selected.join(', ')} / values: ${state.selected.map(i=>a[i]).join(', ')}`});
+  for(let v=tailIndices.at(-1)??-1;v!==-1;v=previous[v]){state.selected.unshift(v);save('前の要素をたどる','前駆の添字を逆にたどって、一つの最長部分列を復元します。',{phase:'復元',focus:[v]},[10,11]);}
+  save('最長部分列が確定','同じ長さの解が複数あるときの辞書順は保証しません。',{phase:'完了',result:tails.length,extra:`indices: ${state.selected.join(', ')} / values: ${state.selected.map(i=>a[i]).join(', ')}`},12);
  }else if(mode==='lcs'||mode==='edit'){
   const {a,b}=config,n=a.length,m=b.length,table=Array.from({length:n+1},()=>Array(m+1).fill(null));
   for(let i=0;i<=n;++i)table[i][0]=mode==='edit'?i:0;for(let j=0;j<=m;++j)table[0][j]=mode==='edit'?j:0;
-  Object.assign(state,{a,b,table,path:[],matches:[],operations:[]});save('空の接頭辞を初期化','行はAの先頭i文字、列はBの先頭j文字を表します。');
-  for(let i=1;i<=n;++i)for(let j=1;j<=m;++j){const same=a[i-1]===b[j-1];table[i][j]=mode==='lcs'?Math.max(table[i-1][j],table[i][j-1],same?table[i-1][j-1]+1:0):Math.min(table[i-1][j]+1,table[i][j-1]+1,table[i-1][j-1]+(same?0:1));save(`dp[${i}][${j}] を確定`,mode==='lcs'?'上・左の答えと、一致する場合の対角からの候補を比べます。':'上は削除、左は挿入、対角は一致／置換です。',{phase:'表の計算',cells:[[i,j],[i-1,j],[i,j-1],[i-1,j-1]],active:[i,j],rule:mode==='lcs'?'max(上, 左, 一致なら対角+1)':'min(上+1, 左+1, 対角+不一致)'});}
+  Object.assign(state,{a,b,table,path:[],matches:[],operations:[]});save('空の接頭辞を初期化','行はAの先頭i文字、列はBの先頭j文字を表します。',{},1);
+  for(let i=1;i<=n;++i)for(let j=1;j<=m;++j){const same=a[i-1]===b[j-1];table[i][j]=mode==='lcs'?Math.max(table[i-1][j],table[i][j-1],same?table[i-1][j-1]+1:0):Math.min(table[i-1][j]+1,table[i][j-1]+1,table[i-1][j-1]+(same?0:1));save(`dp[${i}][${j}] を確定`,mode==='lcs'?'上・左の答えと、一致する場合の対角からの候補を比べます。':'上は削除、左は挿入、対角は一致／置換です。',{phase:'表の計算',cells:[[i,j],[i-1,j],[i,j-1],[i-1,j-1]],active:[i,j],rule:mode==='lcs'?'max(上, 左, 一致なら対角+1)':'min(上+1, 左+1, 対角+不一致)'},mode==='lcs'?(same?[4,5,6]:4):[4,5,6,7,8]);}
   let i=n,j=m;state.path.push([i,j]);
-  while(i||j){let operation;
+  while(i||j){let operation,line;
    if(mode==='lcs'){
-    if(i&&j&&a[i-1]===b[j-1]&&table[i][j]===table[i-1][j-1]+1){state.matches.unshift([i-1,j-1]);--i;--j;operation='一致する文字を採用';}else if(i&&(!j||table[i-1][j]>=table[i][j-1])){--i;operation='Aの末尾を使わない';}else{--j;operation='Bの末尾を使わない';}
+    if(i&&j&&a[i-1]===b[j-1]&&table[i][j]===table[i-1][j-1]+1){state.matches.unshift([i-1,j-1]);--i;--j;operation='一致する文字を採用';line=10;}else if(i&&(!j||table[i-1][j]>=table[i][j-1])){line=j?11:undefined;--i;operation='Aの末尾を使わない';}else{line=i?12:undefined;--j;operation='Bの末尾を使わない';}
    }else{
-    if(i&&j&&table[i][j]===table[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){const kind=a[i-1]===b[j-1]?'Keep':'Replace';--i;--j;state.operations.unshift({kind,i,j});operation=kind;}
-    else if(i&&table[i][j]===table[i-1][j]+1){--i;state.operations.unshift({kind:'Erase',i,j});operation='Erase';}
-    else{--j;state.operations.unshift({kind:'Insert',i,j});operation='Insert';}
+    if(i&&j&&table[i][j]===table[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){const kind=a[i-1]===b[j-1]?'Keep':'Replace';--i;--j;state.operations.unshift({kind,i,j});operation=kind;line=12;}
+    else if(i&&table[i][j]===table[i-1][j]+1){--i;state.operations.unshift({kind:'Erase',i,j});operation='Erase';line=14;}
+    else{--j;state.operations.unshift({kind:'Insert',i,j});operation='Insert';line=15;}
    }
-   state.path.push([i,j]);save(operation,'最適値を作った遷移を逆にたどります。操作列は最後に元の向きへ揃えます。',{phase:'復元',cells:[[i,j]],active:[i,j]});
+   state.path.push([i,j]);save(operation,'最適値を作った遷移を逆にたどります。操作列は最後に元の向きへ揃えます。',{phase:'復元',cells:[[i,j]],active:[i,j]},line);
   }
-  save(mode==='lcs'?'共通部分列を復元':'編集操作を復元',mode==='lcs'?'対応する添字を両方の列の順序で返します。':'Keepは0、挿入・削除・置換は各1です。',{phase:'完了',result:table[n][m],extra:mode==='lcs'?state.matches.map(([i])=>a[i]).join(''):state.operations.map(op=>op.kind).join(' → ')});
+  save(mode==='lcs'?'共通部分列を復元':'編集操作を復元',mode==='lcs'?'対応する添字を両方の列の順序で返します。':'Keepは0、挿入・削除・置換は各1です。',{phase:'完了',result:table[n][m],extra:mode==='lcs'?state.matches.map(([i])=>a[i]).join(''):state.operations.map(op=>op.kind).join(' → ')},mode==='lcs'?13:16);
  }else if(['zero-one','unbounded','bounded'].includes(mode)){
-  const {items,capacity}=config,dp=Array(capacity+1).fill(null);dp[0]=0;Object.assign(state,{dp,old:dp.slice(),queue:[],item:-1,processed:0,position:null});save('重さ0だけに到達','dp[w] は重さちょうどwでの最大価値。— は未到達です。');
-  for(let index=0;index<items.length;++index){const item=items[index];state.item=index;state.old=dp.slice();state.queue=[];state.position=null;save(`品物 ${index} を処理`,`重さ ${item.weight}、価値 ${item.value}${mode==='bounded'?`、上限 ${item.count} 個`:''}。`,{phase:'品物の開始',rule:mode==='zero-one'?'重さを大きい側から更新':mode==='unbounded'?'重さを小さい側から更新':'重さの剰余ごとに、個数制限の窓を保つ'});
+  const {items,capacity}=config,dp=Array(capacity+1).fill(null);dp[0]=0;Object.assign(state,{dp,old:dp.slice(),queue:[],item:-1,processed:0,position:null});save('重さ0だけに到達','dp[w] は重さちょうどwでの最大価値。— は未到達です。',{},1);
+  for(let index=0;index<items.length;++index){const item=items[index];state.item=index;state.old=dp.slice();state.queue=[];state.position=null;save(`品物 ${index} を処理`,`重さ ${item.weight}、価値 ${item.value}${mode==='bounded'?`、上限 ${item.count} 個`:''}。`,{phase:'品物の開始',rule:mode==='zero-one'?'重さを大きい側から更新':mode==='unbounded'?'重さを小さい側から更新':'重さの剰余ごとに、個数制限の窓を保つ'},mode==='bounded'&&item.count&&item.weight&&item.weight<=capacity?[2,7]:2);
    if(mode!=='bounded'){
     const order=Array.from({length:Math.max(0,capacity-item.weight+1)},(_,i)=>mode==='zero-one'?capacity-i:item.weight+i);
-    for(const w of order){state.position=w;const source=w-item.weight;if(dp[source]!==null){const candidate=dp[source]+item.value;dp[w]=dp[w]===null?candidate:Math.max(dp[w],candidate);save(`重さ ${w} を更新`,mode==='zero-one'?'更新前の行から1個だけ追加します。':'同じ品物で更新した小さい重さを再利用できます。',{phase:'重さの更新',focus:[source,w],source,target:w,candidate});}}
-   }else if(item.weight===0){const gain=Math.max(0,item.value)*item.count;for(let w=0;w<=capacity;++w)if(dp[w]!==null)dp[w]+=gain;save('重さ0の品物をまとめる','価値が正なら上限まで、0以下なら0個を選びます。',{phase:'重さ0',gain});}
+    for(const w of order){state.position=w;const source=w-item.weight;if(dp[source]!==null){const candidate=dp[source]+item.value;dp[w]=dp[w]===null?candidate:Math.max(dp[w],candidate);save(`重さ ${w} を更新`,mode==='zero-one'?'更新前の行から1個だけ追加します。':'同じ品物で更新した小さい重さを再利用できます。',{phase:'重さの更新',focus:[source,w],source,target:w,candidate},[4,5,6]);}}
+   }else if(item.weight===0){const gain=Math.max(0,item.value)*item.count;for(let w=0;w<=capacity;++w)if(dp[w]!==null)dp[w]+=gain;save('重さ0の品物をまとめる','価値が正なら上限まで、0以下なら0個を選びます。',{phase:'重さ0',gain},item.count?[5,6]:3);}
    else if(item.count&&item.weight<=capacity){
     for(let r=0;r<item.weight&&r<=capacity;++r){const queue=[];state.queue=queue;state.residue=r;
      for(let t=0;t<=Math.floor((capacity-r)/item.weight);++t){const w=r+t*item.weight;state.position=w;state.t=t;
-      while(queue.length&&t-queue[0].t>item.count){queue.shift();save('期限切れの候補を除く','t−上限個数より前の候補は使えません。',{phase:'候補キュー',focus:[w]});}
+      while(queue.length&&t-queue[0].t>item.count){queue.shift();save('期限切れの候補を除く','t−上限個数より前の候補は使えません。',{phase:'候補キュー',focus:[w]},11);}
       const score=c=>c.value+(t-c.t)*item.value;
-      if(state.old[w]!==null){while(queue.length&&score(queue.at(-1))<=state.old[w]){queue.pop();save('劣る末尾候補を除く','新しい候補のほうが価値が高く、期限も遅いので、古い末尾は不要です。',{phase:'候補キュー',focus:[w]});}queue.push({t,value:state.old[w]});}
-      dp[w]=queue.length?score(queue[0]):null;save(`剰余 ${r}、位置 ${t} を確定`,'キュー先頭が有効範囲で最もよい候補です。',{phase:'重さの更新',focus:[w],target:w,scores:queue.map(score),rule:`old[r+jw] + (t−j)×value / t−count ≤ j ≤ t`});
+      if(state.old[w]!==null){while(queue.length&&score(queue.at(-1))<=state.old[w]){queue.pop();save('劣る末尾候補を除く','新しい候補のほうが価値が高く、期限も遅いので、古い末尾は不要です。',{phase:'候補キュー',focus:[w]},14);}queue.push({t,value:state.old[w]});}
+      dp[w]=queue.length?score(queue[0]):null;save(`剰余 ${r}、位置 ${t} を確定`,'キュー先頭が有効範囲で最もよい候補です。',{phase:'重さの更新',focus:[w],target:w,scores:queue.map(score),rule:`old[r+jw] + (t−j)×value / t−count ≤ j ≤ t`},state.old[w]!==null?[15,16]:16);
      }
     }
    }
-   state.processed=index+1;state.position=null;save(`品物 ${index} が完了`,'次の品物へ進む前の、全ての重さの答えです。',{phase:'品物の完了'});
+   state.processed=index+1;state.position=null;save(`品物 ${index} が完了`,'次の品物へ進む前の、全ての重さの答えです。',{phase:'品物の完了'},mode==='bounded'&&item.weight&&(!item.count||item.weight>capacity)?3:undefined);
   }
-  save('容量以下の最良値','空集合も選べるので、容量以下の答えは0以上です。負の値も「ちょうどの重さ」の状態には残ります。',{phase:'完了',result:Math.max(...dp.filter(x=>x!==null))});
+  save('容量以下の最良値','空集合も選べるので、容量以下の答えは0以上です。負の値も「ちょうどの重さ」の状態には残ります。',{phase:'完了',result:Math.max(...dp.filter(x=>x!==null))},mode==='bounded'?17:7);
  }else if(mode==='bitset'){
   const {a,capacity}=config,mask=(1n<<BigInt(capacity+1))-1n;let bits=1n;Object.assign(state,{before:[],shifted:[],bits:Array.from({length:capacity+1},(_,i)=>i===0?1:0),processed:0,item:-1});
   save('0だけを到達可能にする','ビットsが1なら、重さの合計sを作れます。');
@@ -125,5 +135,5 @@ function run(input){
  }
  return {config,frames};
 }
-const api={MODES,normalize,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DPModel=api;
+const api={MODES,normalize,run,code:CODE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DPModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

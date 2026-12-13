@@ -46,4 +46,39 @@ for(const x of ['9223372036854775807','-9223372036854775808','-1','0','1'])for(c
  const c={...M.defaults('integer'),a:x,b:y};if(x==='-9223372036854775808'&&y==='-1'){assert.throws(()=>M.run(c),/long long/);++rejections;}else verify(c);
 }
 for(const raw of [M.scenario('integer','overflow'),{mode:'ntt',a:'1 2 3'},{mode:'fft-real',a:'1 2 3'},{mode:'fft-complex',a:'1,NaN'},{mode:'fft-real',a:'Infinity'},{mode:'integer',a:'9223372036854775808'},{mode:'integer',a:'0.5'},{mode:'ntt',a:Array(17).fill('1').join(' ')},{mode:'convolution',b:Array(9).fill('1').join(' ')},{mode:'fft-real',a:'1000001'},{mode:'convolution-fft',kind:'real',a:'1,2'},{mode:'ntt',modulus:'12'},{mode:'ntt',focus:-1},{mode:'ntt',direction:'bad'},{mode:'ntt',kind:'bad'},{mode:'unknown'}]){assert.throws(()=>M.run(raw));++rejections;}
+// 擬似コードの行（NTT・FFT・mod p の畳み込み）：手順の題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる。convolution は ntt を呼ぶ間、呼び出しの行と呼び出しを出す
+{
+  const transform=[[/^入力と長さを確認/,undefined],[/^A: (順|逆)変換の開始/,[1]],[/^A: 添字 \d+ と \d+ を交換/,[3,4]],[/^A: ビット反転の完了/,undefined],[/^A: 長さ\d+ \/ \(\d+, \d+\)/,[10,11,12,13]],
+    [/^A: 長さ\d+の合成を完了/,undefined],[/^A: (nの逆元を掛ける|nで割る)/,[15]],[/^A: 変換の完了/,[16]],[/^(空の結果|計算の完了)/,undefined]];
+  const rules={ntt:transform,'fft-complex':transform,'fft-real':transform,
+    convolution:[[/^入力と長さを確認/,undefined],[/^空の結果/,[1]],[/^結果長\d+ → 変換長\d+/,[2,3,4,5]],[/^[AB]: /,[6]],[/^各点積/,[8]],[/^C: /,[9]],[/^結果長へ戻す/,[10]],[/^計算の完了/,undefined]]};
+  const callOf=f=>/^A: /.test(f.title)?'ntt(A)':/^B: /.test(f.title)?'ntt(B)':/^C: /.test(f.title)?'ntt(C, inverse)':undefined;
+  // for の見出しと、手順にならない r ← …・w ← 1・w ← w·r の行。fft_real は順変換だけ
+  const unused={ntt:[2,5,6,7,8,9,14],'fft-complex':[2,5,6,7,8,9,14],'fft-real':[2,5,6,7,8,9,14,15],convolution:[7]};
+  let x=2463534242;const rand=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  const list=(n,f)=>Array.from({length:n},f).join(' ');
+  const inputs=mode=>{
+    const raw={...M.defaults(mode),modulus:['17','97','998244353'][rand(3)],direction:rand(2)?'forward':'inverse'};
+    if(mode==='fft-complex')raw.a=list(1<<rand(4),()=>`${rand(9)-4},${rand(9)-4}`);
+    else if(mode==='convolution'){raw.a=list(rand(6),()=>rand(30)-10);raw.b=list(rand(6),()=>rand(30)-10);}
+    else raw.a=rand(8)?list(1<<rand(4),()=>rand(30)-10):'';
+    return raw;
+  };
+  for(const mode of Object.keys(rules)){
+    const hit=new Set();
+    for(let trial=0;trial<120;++trial){
+      const raw=inputs(mode);let frames;
+      try{({frames}=M.run(raw));}catch(error){continue;}
+      for(const f of frames){
+        const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+        assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),rule[1],`${mode}: "${f.title}"`);
+        assert.equal(f.calls,mode==='convolution'?callOf(f):undefined,`${mode}: calls of "${f.title}"`);
+        [].concat(f.line??[]).forEach(line=>{assert.ok(line>=1&&line<=M.code[mode].length);hit.add(line);});
+      }
+    }
+    assert.deepEqual(M.code[mode].map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+    for(const line of M.code[mode])assert.ok([...line].reduce((w,ch)=>w+(ch.charCodeAt(0)>0x2e7f?2:1),0)<=30,`${mode}: "${line}" is wider than 30 columns`);
+  }
+  for(const mode of M.MODES.filter(mode=>!M.code[mode]))assert.ok(M.run(M.defaults(mode)).frames.every(f=>!('line' in f)&&!('calls' in f)),mode);
+}
 console.log(`convolution models: ${batches} batches / ${snapshots} snapshots / ${rejections} rejected inputs; direct field/complex DFT, every completed block, butterflies, zero padding, signed CRT, exact products, inverse normalization and snapshot independence passed`);

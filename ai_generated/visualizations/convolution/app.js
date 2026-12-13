@@ -78,14 +78,14 @@
       for (const key of ["a", "b"]) if (Array.isArray(raw[key])) raw[key] = raw[key].join(" ");
       const {config, frames} = M.run(raw);
       const keep = mode === "integer" ? frames.filter(f => f.checkpoint || f.stage === "crt") : frames;
-      const steps = keep.map((f, i) => ({title: f.title, detail: f.description, op: i ? 0 : -1,
+      const steps = keep.map((f, i) => ({title: f.title, detail: f.description, line: f.line, calls: f.calls, op: i ? 0 : -1,
         state: {phase: f.phase, ...(f.length ? {len: f.length} : {})}, panels: corePanels(mode, f, config)}));
       const end = frames[frames.length - 1];
       return {steps, answers: {}, result: {values: end.result.length ? end.result.map(cshow).join(config.integer ? " " : "  ") : "（空）"}};
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: CORE_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: CORE_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   function variant(model, id, menuGroup, def) {
     return {legend: CV_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name || id), source: code(def.name || id),
@@ -123,7 +123,7 @@
       ],
       points: [NTT_POINT, "w = g^((p − 1)/n) は p − 1 が n で割り切れるときだけ作れます。998244353 = 119·2^23 + 1 なので長さ 2^23 まで使えます。",
         "整数の世界で計算するので丸め誤差がありません。逆変換は w を w⁻¹ に替えて同じ計算をし、最後に n⁻¹ を掛けます。"],
-      omissions: CORE_OMIT_T,
+      omissions: [...CORE_OMIT_T, "擬似コードの j ← i のビット反転は、C++ では j を 1 つずつ進めて作ります。逆変換では r に逆元を使います。"],
     }),
     core("convolution", G_NTT, {
       name: "convolution", title: "mod p の畳み込み convolution<Mod>", keywords: "convolution NTT 畳み込み 多項式の積 mod 998244353 0埋め",
@@ -139,7 +139,7 @@
       points: ["巡回畳み込みにならないよう、結果の長さ |a| + |b| − 1 以上の 2 冪まで 0 で埋めてから変換します。",
         "NTT は「多項式を 1 の n 乗根で評価する」操作なので、評価値どうしの積は多項式の積の評価値になり、逆変換で係数に戻ります。O(N log N)。",
         "係数は 64 ビット以下の整数型なら何でもよく、法で割った余りに直してから掛けます。どちらかが空なら空です。"],
-      omissions: CORE_OMIT_T,
+      omissions: [...CORE_OMIT_T, "擬似コードの A・B は a・b を mod p に直して 0 埋めしたものです。C++ は積を A に上書きし、C という別の列は作りません。"],
     }),
     core("integer", G_NTT, {
       name: "convolution_ll", title: "整数の畳み込み convolution_ll（3 素数の CRT）", keywords: "convolution_ll integer convolution CRT 3 mod long long 整数 畳み込み 中国剰余",
@@ -170,7 +170,8 @@
       points: ["C++ の fft は正の指数 exp(+2πijk/n) を使い、逆変換は負の指数と 1/n です。fft_real は実数の入力を複素数に直して全 n 成分を返します（半分への圧縮はしない）。",
         "実数の入力では A[n − k] = conj(A[k]) になります。",
         "浮動小数点なので丸め誤差があります。図は小数第 6 位で丸めて表示します。"],
-      omissions: ["16 要素まで、各値は ±10^6 までにしています。図の三角関数は JS の Math を使います（C++ と最後の桁が違うことがあります）。"],
+      omissions: ["16 要素まで、各値は ±10^6 までにしています。図の三角関数は JS の Math を使います（C++ と最後の桁が違うことがあります）。",
+        "fft_real は実数を複素数の列に直して fft を呼ぶだけなので、擬似コードは fft のものです。途中の値が有限でなくなると C++ は overflow_error を投げます。"],
     }),
     core("fft-complex", G_FFT, {
       name: "fft", title: "複素数の FFT fft（順・逆）", keywords: "FFT complex fourier inverse 逆変換 複素数 高速フーリエ変換",
@@ -184,7 +185,8 @@
       ],
       points: ["回転因子は w = exp(±2πi/len) を順に掛けて作ります（C++ と同じ）。逆変換は w を共役にして最後に n で割ります。",
         "C++ は入力と途中の値が有限であることを確かめ、NaN・無限大は invalid_argument / overflow_error です。"],
-      omissions: ["16 要素まで、各成分は ±10^6 までにしています。"],
+      omissions: ["16 要素まで、各成分は ±10^6 までにしています。",
+        "擬似コードの ± は、順変換が +、逆変換が − です。途中の値が有限でなくなると C++ は overflow_error を投げます。"],
     }),
     core("convolution-fft", G_FFT, {
       name: "convolution_fft", title: "FFT による畳み込み convolution_fft（実数・複素数）", keywords: "convolution_fft FFT 畳み込み 実数 複素数 浮動小数点",

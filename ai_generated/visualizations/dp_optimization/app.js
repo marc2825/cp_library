@@ -151,14 +151,14 @@
     return input => {
       const {config, frames} = M.run(coreInput(mode, input));
       const last = frames[frames.length - 1];
-      const steps = frames.map((f, i) => ({title: f.title, detail: f.rule ? `${f.description}（${f.rule}）` : f.description, op: i ? 0 : -1, state: coreState(mode, f), panels: corePanels(mode, f, config)}));
+      const steps = frames.map((f, i) => ({title: f.title, detail: f.rule ? `${f.description}（${f.rule}）` : f.description, line: f.line, op: i ? 0 : -1, state: coreState(mode, f), panels: corePanels(mode, f, config)}));
       const result = {result: last.result};
       if (last.extra) result.detail = last.extra;
       return {steps, answers: {}, result};
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: DP_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.source || def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: DP_LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.source || def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   function variant(model, id, menuGroup, def) {
     return {legend: def.graph ? GRAPH_LEGEND : DP_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name || id), source: def.source || code(def.name || id),
@@ -194,7 +194,8 @@
       points: ["tails[k] は「長さ k + 1 の増加部分列の末尾として、いまの時点で最も小さい値」です。小さい末尾ほど後ろにつなぎやすいので、これだけ残せば足ります。",
         "a[i] を置く位置は、strict なら lower_bound（a[i] 以上の最初）、広義なら upper_bound（a[i] より大きい最初）。置いた位置 + 1 が a[i] で終わる最長の長さです。O(N log N)。",
         "tails 自体は部分列とは限りません。各位置の「ひとつ前の添字」を覚えておき、最後に長さが最大の位置から逆にたどって復元します。減少列は値を反転せず、比較関数に greater を渡します。"],
-      omissions: ["列は 12 個、値は −30〜30 までにしています。"],
+      omissions: ["列は 12 個、値は −30〜30 までにしています。",
+        "擬似コードの lower_bound は strict のときで、strict=false では upper_bound です。C++ の tails は添字を持ち、比べるときは a[tails[k]] を見ます。"],
     }),
     core("lcs", G_SEQ, {
       name: "lcs", title: "最長共通部分列（LCS）", keywords: "lcs longest common subsequence 最長共通部分列 dp 復元 matches",
@@ -209,7 +210,8 @@
       points: ["dp[i][j] = a[i − 1] と b[j − 1] が同じなら dp[i − 1][j − 1] + 1、違えば max(dp[i − 1][j], dp[i][j − 1])。部分列なので文字が連続している必要はありません。",
         "復元は右下から、一致していれば斜めに、そうでなければ値が同じ方へ戻ります。同点のとき、どの共通部分列を返すかは一意ではありません。",
         "C++ は文字列に限らず整数列など random access な列に使え、equal も渡せます。復元は O(NM) の表、長さだけなら lcs_length が O(M) の領域で求めます。"],
-      omissions: ["文字列は 10 文字までにしています。"],
+      omissions: ["文字列は 10 文字までにしています。",
+        "C++ の復元は i か j が 0 になると終わります。図は (0, 0) まで道をたどりますが、その残りの手順は擬似コードの行を塗りません。"],
     }),
     core("edit", G_SEQ, {
       name: "edit_distance", title: "編集距離（Levenshtein）と編集の復元", keywords: "edit distance levenshtein 編集距離 挿入 削除 置換 edit_alignment",
@@ -224,7 +226,8 @@
       points: ["dp[i][j] = min(dp[i − 1][j] + 1（削除）, dp[i][j − 1] + 1（挿入）, dp[i − 1][j − 1] + (a[i − 1] ≠ b[j − 1])（置換・保持））。O(NM)。",
         "edit_alignment は右下から最小を与えた遷移を逆にたどり、Keep も含めた手順を先頭から並べて返します。",
         "手順の添字は、変形前の a と b を読むカーソルです。変形中の文字列に erase・insert する位置ではありません。"],
-      omissions: ["文字列は 10 文字までにしています。"],
+      omissions: ["文字列は 10 文字までにしています。",
+        "擬似コードの「対角から来た」「上から来た」は、dp[i][j] がその式の値と等しいことです。"],
     }),
     core("zero-one", G_KNAP, {
       name: "zero_one_knapsack", title: "0-1 ナップサック", keywords: "0-1 knapsack ナップサック zero one 重さちょうど 大きい重さから",
@@ -239,7 +242,8 @@
       points: ["dp[w] は「重さがちょうど w」の最大価値で、作れない重さは —（nullopt）です。0 で初期化すると作れない重さを作れたことにしてしまいます。",
         "w を大きい方から更新すると、参照する dp[w − 重さ] はまだ今の品物を使っていない値なので、各品物は 0 個か 1 個になります。重さ 0 の品物も 1 回だけです。",
         "best_value() は全部の w の最大（空の 0 を含む）。O(NW) 時間、O(W) 領域です。"],
-      omissions: ["品物は 6 個、容量は 24 までにしています。"],
+      omissions: ["品物は 6 個、容量は 24 までにしています。",
+        "擬似コードの max は、dp[w] が未到達なら c をそのまま入れます（C++ の knapsack_relax）。"],
     }),
     core("unbounded", G_KNAP, {
       name: "unbounded_knapsack", title: "個数制限なしナップサック", keywords: "unbounded knapsack 個数制限なし 完全ナップサック 小さい重さから",
@@ -253,7 +257,8 @@
       points: ["w を小さい方から更新すると、dp[w − 重さ] に今の品物を使った値がすでに入っているので、同じ品物を何個でも重ねられます。",
         "重さは正が条件です。重さ 0 で正の価値の品物があると答えが有限になりません（C++ は invalid_argument を投げます）。",
         "O(NW) 時間、O(W) 領域です。"],
-      omissions: ["品物は 6 個、容量は 24 までにしています。"],
+      omissions: ["品物は 6 個、容量は 24 までにしています。",
+        "擬似コードの max は、dp[w] が未到達なら c をそのまま入れます（C++ の knapsack_relax）。"],
     }),
     core("bounded", G_KNAP, {
       name: "bounded_knapsack", title: "個数制限ナップサック（剰余類の単調キュー）", keywords: "bounded knapsack 個数制限 スライド最小値 単調キュー 剰余類 monotone queue",
@@ -268,7 +273,8 @@
       points: ["重さ w の品物を t 個目の位置 r + t·w に入れるとき、候補は old[r + j·w] + (t − j)·価値（t − 個数 ≤ j ≤ t）です。(t − j)·価値 を外に出すと、窓の最大になります。",
         "剰余類ごとに単調キューを使い、価値が高く期限も遅い候補が来たら劣る末尾を捨てます。期限（j < t − 個数）を過ぎた先頭も捨てます。O(NW)。",
         "前の品物までの old 行から計算します。重さ 0 の品物は個数ぶんの価値をまとめて足します（正の価値だけ）。"],
-      omissions: ["品物は 6 個、容量は 24、個数は 8 までにしています。"],
+      omissions: ["品物は 6 個、容量は 24、個数は 8 までにしています。",
+        "擬似コードの score(j, t) は old[r + j·wt] + (t − j)·v で、q が空なら dp[w] は未到達です。dp += v·cnt は到達済みの全ての重さに足します。"],
     }),
     core("bitset", G_KNAP, {
       name: "bitset_knapsack", title: "Bitset による部分和", keywords: "bitset knapsack 部分和 subset sum シフト or 到達可能",

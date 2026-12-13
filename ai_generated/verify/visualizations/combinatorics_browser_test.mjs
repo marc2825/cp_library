@@ -261,6 +261,30 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{count:"16",conjugate:"3 2 1"});
 
+  // ---- 擬似コード：階乗・逆階乗の表は最初の手順のほか、包除原理はどの手順でも行を塗る。二項係数などには付けない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  const litSteps=`(()=>{const lit=[];for(let i=0;i<Viewer.current.steps;i++){if(i)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));lit.push(!!document.querySelector('#code li.now'));}return lit;})()`;
+  await load("factorial");
+  await key("Home");
+  await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===9 && ${nowLines}===''`);
+  assert.deepEqual((await evaluate(litSteps)).map((lit,i)=>lit===(i>0)),Array(await evaluate("Viewer.current.steps")).fill(true),"factorial: every step but the first is lit");
+  await check(`${nowLines}==='9'`);
+  // mod 7 で 7! ≡ 0 は逆元がなく、FactorialTable の構築が domain_error で止まる
+  await click('[data-example="1"]');
+  await key("End");
+  await check(`${nowLines}==='4,5'`);
+  await load("inclusion");
+  await key("Home");
+  await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===7 && ${nowLines}==='1'`);
+  assert.ok((await evaluate(litSteps)).every(Boolean),"inclusion: every step is lit");
+  await check(`${nowLines}==='7'`);
+  // 補集合は mask = 0（選んだ集合が 0 個で偶数）から始めるので、最初の項は else の行
+  await click('[data-example="1"]');
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='3,6'`);
+  for(const mode of ["binomial","permutation","combination","catalan","multiset"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("factorial");
   await key("k",{ctrl:true});

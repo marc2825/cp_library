@@ -56,4 +56,32 @@ for(const input of [{mode:'?'},{mode:'factorial',n:-1},{mode:'binomial',modulus:
 // 行ごとに分けた入力でも「-」は空集合（ページの複数行の項目は 2 語以上の行があると語の配列で渡す）。
 for(const sets of [[['0','1'],['-']],'0 1\n-'])assert.equal(M.run({mode:'inclusion',target:'union',universe:3,sets,modulus:'0'}).frames.at(-1).result,'2');
 for(const mode of M.MODES){const batch=check(M.defaults(mode)),last=JSON.stringify(batch.frames.at(-1));batch.frames[0].terms.push('mutated');batch.frames[0].fact.push('mutated');batch.frames[0].description='changed';assert.equal(JSON.stringify(batch.frames.at(-1)),last);assert.deepEqual(M.run(M.defaults(mode)),M.run(M.defaults(mode)));}
+// 擬似コードの行（階乗・逆階乗の表、包除原理）：手順の題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる。ほかの図解は行を持たない
+{
+  const rules={
+    factorial:[[/^前計算を用意する/,undefined],[/^0! = 1/,[1]],[/^\d+! を作る/,[3]],[/^階乗だけは使えます/,[4,5]],[/^最後の階乗の逆元/,[4,6]],[/^1\/\d+! を作る/,[8]],[/^結果/,[9]]],
+    inclusion:[[/^共通部分を数える/,[1]],[/^mask = \d+：/,f=>popcount(f.mask)%2?[3,5]:[3,6]],[/^結果/,[7]]],
+  };
+  // for の見出しと、if の条件だけの行
+  const unused={factorial:[2,7],inclusion:[2,4]},hit={factorial:new Set(),inclusion:new Set()};
+  let x=362436069;const rand=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  const inputs=mode=>mode==='factorial'?(()=>{const bound=rand(12);return {...M.defaults(mode),n:rand(bound+1),bound,modulus:String([2,3,7,12,1000000007,1][rand(6)])};})()
+    :{...M.defaults(mode),target:rand(2)?'union':'complement',universe:rand(7),sets:Array.from({length:rand(4)},()=>Array.from({length:rand(4)},()=>String(rand(6))))};
+  for(const mode of Object.keys(rules))for(let trial=0;trial<200;++trial){
+    const raw=inputs(mode);
+    if(mode==='inclusion')raw.sets=raw.sets.map(set=>[...new Set(set)].filter(v=>Number(v)<raw.universe));
+    const {frames}=M.run(raw);
+    for(const f of frames){
+      const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+      const want=typeof rule[1]==='function'?rule[1](f):rule[1];
+      assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),want,`${mode}: "${f.title}"`);
+      [].concat(f.line??[]).forEach(line=>{assert.ok(line>=1&&line<=M.code[mode].length);hit[mode].add(line);});
+    }
+  }
+  for(const mode of Object.keys(rules)){
+    assert.deepEqual(M.code[mode].map((_,i)=>i+1).filter(line=>!hit[mode].has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+    for(const line of M.code[mode])assert.ok([...line].reduce((w,ch)=>w+(ch.charCodeAt(0)>0x2e7f?2:1),0)<=30,`${mode}: "${line}" is wider than 30 columns`);
+  }
+  for(const mode of M.MODES.filter(mode=>!M.code[mode]))assert.ok(M.run(M.defaults(mode)).frames.every(f=>!('line' in f)),mode);
+}
 console.log(`combinatorics models: ${batches} batches / ${snapshots} snapshots / ${rejections} rejected table/query conditions; subsets, ordered selections, bracket enumeration, weak compositions, per-element inclusion coefficients, modulus boundaries and snapshot independence passed`);
