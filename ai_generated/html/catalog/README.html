@@ -16,8 +16,8 @@
 <nav class="site-links" aria-label="サイト内リンク"><a href="../docs/README.html">ドキュメント</a><a href="../../visualizations/index.html">図解一覧</a><a href="../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
 </div>
 </header>
-<div class="page">
-<main id="content" class="markdown-body">
+<div class="page has-toc">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#登録単位更新元">登録単位・更新元</a></li><li class="toc-h2"><a href="#実装と検証">実装と検証</a></li><li class="toc-h2"><a href="#c-ヘッダの実行記録">C++ ヘッダの実行記録</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="機能検索カタログ">機能検索カタログ</h1>
 <p><a href="../FEATURES.html">GitHub用機能一覧</a> / <a href="../../catalog/features.json">機械可読JSON</a> / <a href="../docs/development/generation.html">生成API</a> / <a href="../docs/development_records/README.html">検証台帳</a></p>
 <p><code>ai_generated/</code> から実行します。</p>
@@ -45,7 +45,7 @@ FEATURES.mdへのリンク生成時に <code>ai_generated/</code> からの相�
 IDは所属と実装パス、Pythonはモジュールと公開シンボルを基準に安定化しています。移動・改名はID変更です。</p>
 <h2 id="実装と検証">実装と検証 <a class="heading-anchor" href="#実装と検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>statusは <code>implemented / experimental / deprecated / planned</code>、verificationは <code>tested / partially_tested / untested / unknown</code> を区別します。
-自動収集だけでtestedにはしません。現在C++はunknownとして収集します。ソース中のコメント・既存説明の「検証済み」記載は実行証跡として採用しません。
+自動収集だけでtestedにはしません。C++は下の「C++ ヘッダの実行記録」で有効な記録があるヘッダだけをpartially_tested、それ以外をunknownとして収集します。ソース中のコメント・既存説明の「検証済み」記載は実行証跡として採用しません。
 従来の検証台帳は別に保持され、現在のソースとの一致、ローカル実行、提出ACの証跡を詳しく追跡します。</p>
 <p>生成器のローカルテスト後に限り、次で証跡を保存できます。</p>
 <pre><code class="language-sh">python3 verify/run_generation.py --record-evidence
@@ -59,6 +59,18 @@ python3 tools/cplib.py catalog --check
 <p><code>--check</code> は再生成結果の一致、重複ID、登録漏れ、消えた実装・説明、READMEと索引の相対リンク、
 frontmatterが指す公開ヘッダを検査します。任意Markdownの意味上の孤立や、C++の全メソッドの登録漏れを判定する機能ではありません。
 カタログを手編集せず、実装・ドキュメント・manifest・収集メタデータを更新してください。</p>
+<h2 id="c-ヘッダの実行記録">C++ ヘッダの実行記録 <a class="heading-anchor" href="#c-ヘッダの実行記録" aria-label="この見出しへのリンク">#</a></h2>
+<p>C++ の各分野の検証入口（<code>verify/run_&lt;名前&gt;.py</code>）について、次で実行記録を保存できます。</p>
+<pre><code class="language-sh">python3 -m tools.cp_tools.evidence union_find tree   # 指定した検証入口だけ
+python3 -m tools.cp_tools.evidence --all             # C++ をコンパイルする検証入口すべて（1 本ずつ順に実行）
+</code></pre>
+<p>検証入口をコンパイラのラッパー経由で実行し、リポジトリ内のテスト・使用例をコンパイルするたびに、include されたファイルをコンパイラに出力させます（<code>-M</code>）。検証入口が最後まで通ったときだけ、<a href="../../catalog/test_evidence/">test_evidence/</a><code>&lt;名前&gt;.json</code> に、検証入口・<code>verify/&lt;名前&gt;/</code> のファイル・使われたファイルの SHA-256 と、使われたヘッダの一覧を保存します。失敗したら以前の記録を消して止まります。</p>
+<ul>
+<li>一時ディレクトリに生成するファイル（複数翻訳単位の確認など）と、標準入力から読む単独 include の確認（<code>-fsyntax-only</code>）は数えません。どのヘッダも include するだけの確認で、すべてが「テスト済み」にならないようにするためです。</li>
+<li>git が追跡していないファイル（ローカルに置いた Boost など）は記録に入れません。</li>
+<li>カタログは、記録のハッシュがすべて今のファイルと一致する記録に出てくる公開ヘッダだけを <code>partially_tested</code> にします。ヘッダやテストを変えると、そのファイルを使った記録が失効し、<code>cplib catalog --update</code> の後はそのヘッダが <code>unknown</code> に戻ります。変更後は関係する検証入口を記録し直してください。失効した記録の数は FEATURES.md の冒頭と <code>features.json</code> の <code>runner_evidence</code> に出ます。</li>
+<li><code>partially_tested</code> は「その検証入口のテストか使用例にコンパイルされ、テストが通った」という意味です。全入力の網羅や、ヘッダのすべての関数が呼ばれたこと、オンラインジャッジでの AC は意味しません。</li>
+</ul>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../catalog/README.md">catalog/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

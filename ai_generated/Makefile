@@ -84,8 +84,12 @@ verify-stdlib-debug:
 
 # ブラウザで読むページの生成。Markdown や visualizations/entries.json を変えたら make site。
 # docs-html には markdown-it-py が必要（python3 -m pip install markdown-it-py）。
-.PHONY: site docs-html visualization-index check-site verify-site-browser
-site: docs-html visualization-index
+.PHONY: site feature-catalog docs-html visualization-index check-site verify-site-browser
+# 機能カタログを先に作り直す（ヘッダを変えると実行記録が失効し、検証状態が変わるため）。FEATURES.html はその後に作る。
+site: feature-catalog docs-html visualization-index
+
+feature-catalog:
+	python3 tools/cplib.py catalog --update
 
 docs-html:
 	python3 tools/build_docs_html.py

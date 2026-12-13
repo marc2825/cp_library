@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "runner": "development_runtime",
+  "command": "python3 -m tools.cp_tools.evidence development_runtime",
+  "headers": [
+    "ai_generated/basic_utility/big_integer.hpp",
+    "ai_generated/basic_utility/debug.hpp",
+    "ai_generated/basic_utility/detail/integer_traits.hpp"
+  ],
+  "sources": {
+    "ai_generated/basic_utility/big_integer.hpp": "904f48cbfea54ad0a309a029808760fb9fb9e6e8a4398fe88720390832ffc834",
+    "ai_generated/basic_utility/debug.hpp": "9f0b54f24d8ac9261f030e146c00b77773bff262a9c2a5fe1e64e595651ed9da",
+    "ai_generated/basic_utility/detail/integer_traits.hpp": "1dda0d3ad22073bb442a5726bb0f2cff20c6af37ec0816a41bc1bb2fc5c48b21",
+    "ai_generated/examples/basic_utility/debug.cpp": "84be00931c03fbe91228e8e56bf6af968ff400fa3fb977252ff89f83b32ecb29",
+    "ai_generated/examples/development_runtime/guess_solver.cpp": "030c73f5486586cc0e84eb3ba5b7666ec9d4571617b7013919be5db21e673215",
+    "ai_generated/examples/development_runtime/select_solver.cpp": "b971a8819d6384e7ee158da67c7b0a2ed400799286f494eeb99f2cef85ec440c",
+    "ai_generated/verify/development_runtime/debug_driver.cpp": "ad5c4ecaaf309dc3ad1ddfe91f01a8f4a1085470445ece2325f69da5554d8586",
+    "ai_generated/verify/development_runtime/debug_test.cpp": "e5581d8ba5ff90bdb0a374fab070d3cd369e05618b77f6d6cdb23d1afcbe3bc1",
+    "ai_generated/verify/development_runtime/test_runtime.py": "ea5eefba84cb38f8f1f1be1bcef7f740e1eb425e1391593d14733233f708c0e1",
+    "ai_generated/verify/development_runtime/visualization_expected.json": "3d44bf87204912a0fe92d52750cc8fc5accea8dc8cfc408796cc4d4f560a0c89",
+    "ai_generated/verify/development_runtime/visualization_reference.cpp": "3a3381e6da7b99a4c3128506e6b94e59d1e41266a48f7ad7ad134f62feaf6dfe",
+    "ai_generated/verify/run_development_runtime.py": "5f159b1c8ee2c30d02e6102e86c595dcb94fb1b25a9ea26bde5c25423dd99099"
+  },
+  "scope": "Headers compiled into this runner's repository tests and examples, which then passed; partial coverage"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "runner": "development",
+  "command": "python3 -m tools.cp_tools.evidence development",
+  "headers": [
+    "ai_generated/basic_utility/big_integer.hpp",
+    "ai_generated/basic_utility/big_rational.hpp",
+    "ai_generated/basic_utility/detail/integer_traits.hpp",
+    "ai_generated/range_query/fenwick_tree.hpp",
+    "ai_generated/string_algorithm/detail/common.hpp",
+    "ai_generated/string_algorithm/suffix_array.hpp",
+    "ai_generated/union_find/disjoint_set_union.hpp"
+  ],
+  "sources": {
+    "ai_generated/basic_utility/big_integer.hpp": "904f48cbfea54ad0a309a029808760fb9fb9e6e8a4398fe88720390832ffc834",
+    "ai_generated/basic_utility/big_rational.hpp": "4a5450af42ffc969714b16902169e474c6eefb27def047acf5ae564eec73b0e2",
+    "ai_generated/basic_utility/detail/integer_traits.hpp": "1dda0d3ad22073bb442a5726bb0f2cff20c6af37ec0816a41bc1bb2fc5c48b21",
+    "ai_generated/examples/basic_utility/big_rational.cpp": "5fbe68317998be9d8b755d85ee48060bc90b285e2fbbf08fdca4029b8bcc419b",
+    "ai_generated/examples/development/fast.cpp": "b494818eb1731fbe388bf74859bc4c9f5ee513b6c47ad2ebd8a5ecad39c2ef02",
+    "ai_generated/range_query/fenwick_tree.hpp": "1bee34f0932445711582bfb1816cb561c1dce4f5145886f3684da5de58e8c43f",
+    "ai_generated/string_algorithm/detail/common.hpp": "72affe7210c2851659957f7d602191c9b2a3938b1e60a816003405b65a4a9801",
+    "ai_generated/string_algorithm/suffix_array.hpp": "853e3f987aed0b4792317642ddae0352fa59055a6611686157eb2fc0ee5f11e0",
+    "ai_generated/union_find/disjoint_set_union.hpp": "ec4a6bc77c741620f64aae713c4f65ddb8223205cf82f4a91fad6fdd12da54c7",
+    "ai_generated/verify/development/bundle_random_test.py": "621d80d7ff118240443e7ba52cef8a0ee913579c39b95864ddf7f27606188074",
+    "ai_generated/verify/development/test_contest.py": "ab77ab1539ec1eff92fc196cd2b782ca287c38c7e39b093c6dd923c40018412f",
+    "ai_generated/verify/development/test_tools.py": "9cadb4c7445e6125d6520ae8ff4c5be6c5c4d453d20b41ba19b537f3b505e92c",
+    "ai_generated/verify/development/verifier_smoke.cpp": "a65ca54e40c4ffe25f5c0432d4662b0f2d4ebb23e112b81f6cd8d7682b87287c",
+    "ai_generated/verify/development/visualization_expected.json": "4dbcdbe0268997e4efb9fc5f8b3a770012662be9d2537a722b2fc9c075fa24dc",
+    "ai_generated/verify/development/visualization_reference.py": "0529e95dc09d20e107fe8c32b55ef1ec4060de5c2a521633dd858b9db78cf401",
+    "ai_generated/verify/range_query/point_add_range_sum.test.cpp": "9a23479ce54d8325051c281a81d4a20f090641ccb8baa821f24be6dc07016c52",
+    "ai_generated/verify/run_development.py": "3223c000a00be4a6ec652f02f675ad9f80c946c8b18e5ff931edfd0cbabfd526",
+    "ai_generated/verify/string_algorithm/suffix_array.test.cpp": "1ca94976e7e9e4581920cc09e46b5bd7b645638971c3133729331b171bf825f2",
+    "ai_generated/verify/union_find/unionfind.test.cpp": "d8637262953070df4cf0e4ee3b8f8e098e0398599916e17a82225e08f49d85cb"
+  },
+  "scope": "Headers compiled into this runner's repository tests and examples, which then passed; partial coverage"
+}

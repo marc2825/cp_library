@@ -84,6 +84,35 @@ def _evidence(repo):
     return set(receipt.get("feature_ids", [])), "current"
 
 
+def _runner_evidence(repo):
+    """C++ headers compiled into a passed runner's own tests/examples (catalog/test_evidence/<runner>.json).
+
+    A receipt counts only while every recorded hash still matches; a stale
+    receipt is reported but does not mark anything as tested.
+    """
+    folder = repo / "ai_generated/catalog/test_evidence"
+    covered, current, stale = set(), [], []
+    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        receipt = read_json(path)
+        if (receipt.get("schema_version") != 1 or receipt.get("status") != "passed" or receipt.get("runner") != path.stem
+                or not receipt.get("sources") or not receipt.get("headers")):
+            raise ValueError(f"invalid runner evidence: {path.name}")
+        fresh = True
+        for name, digest in receipt["sources"].items():
+            source = (repo / name).resolve()
+            if not source.is_relative_to(repo.resolve()):
+                raise ValueError("evidence path outside repository")
+            if not source.is_file() or _sha(source) != digest:
+                fresh = False
+                break
+        if not set(receipt["headers"]) <= set(receipt["sources"]):
+            raise ValueError(f"runner evidence header without hash: {path.name}")
+        (current if fresh else stale).append(path.stem)
+        if fresh:
+            covered.update(receipt["headers"])
+    return covered, {"runners": len(current) + len(stale), "current": len(current), "stale": stale}
+
+
 def _keywords(text, category):
     terms = [category, _CATEGORIES.get(category, category)]
     for pattern, aliases in _SYNONYMS:
@@ -112,6 +141,7 @@ def collect_features(repo=ROOT.parent):
         for entry in read_json(path).get("algorithms", []):
             manifests.setdefault(entry["header"], entry)
     passed, evidence_state = _evidence(repo)
+    covered, runner_state = _runner_evidence(repo)
     features = []
     for area in ("ai_generated", "completed", "depricated"):
         base = repo / area
@@ -138,7 +168,7 @@ def collect_features(repo=ROOT.parent):
                    "name_ja": title if re.search(r"[^\x00-\x7f]", title) else f"{_CATEGORIES.get(category, 'ライブラリ')}：{title}",
                    "category": category, "language": "C++", "area": area,
                    "status": "deprecated" if area == "depricated" else "experimental" if is_legacy else "implemented",
-                   "verification": "unknown", "source": source,
+                   "verification": "partially_tested" if source in covered else "unknown", "source": source,
                    "documentation": f"ai_generated/{doc}" if doc else None,
                    "description": _description(text, f"{title} ({area})"),
                    "keywords": _keywords(relative + " " + title, category),
@@ -188,7 +218,7 @@ def collect_features(repo=ROOT.parent):
     return {"schema_version": 1, "path_base": "repository_root",
             "registration_unit": "C++ public headers (internal detail excluded); Python public top-level definitions and class methods",
             "summary": dict(sorted(Counter(row["area"] for row in features).items())),
-            "evidence": evidence_state, "features": features}
+            "evidence": evidence_state, "runner_evidence": runner_state, "features": features}
 
 
 def render_markdown(data):
@@ -202,6 +232,7 @@ def render_markdown(data):
             "", "[利用方法・更新規約](catalog/README.md) / [生成ライブラリ](docs/development/generation.md) / [検証台帳](docs/development_records/README.md)",
             "", "C++は公開ヘッダ単位、Pythonは公開関数・クラス単位です。クラスのメソッドは同じレコードの公開APIに含めます。",
             "`implemented` は実装の存在、`experimental` は旧構成、`deprecated` は旧版です。検証状態 `unknown` は実行証跡未登録、`partially_tested` はハッシュが一致するローカルテスト証跡ありを表します。AI生成という所属と検証状態は別です。",
+            f"C++ ヘッダの `partially_tested` は、検証入口の実行記録（{data['runner_evidence']['current']} 本が有効、失効 {len(data['runner_evidence']['stale'])} 本）で、その入口のテスト・使用例にコンパイルされ、テストが通ったものです。全入力の網羅やオンラインジャッジでの AC を意味しません。",
             "`completed/` は現在実装ファイルなし。内部 detail ヘッダ、テスト、例、図解の実装は公開機能数に含めません。", ""]
     categories = sorted({f["category"] for f in data["features"]})
     rows.extend(f"- [{_CATEGORIES.get(c, c)} / {c}](#{c.replace('_', '-')})" for c in categories)
