@@ -1,11 +1,24 @@
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.GraphBasicModel=api;})(globalThis,function(){
   "use strict";
   const clone=x=>JSON.parse(JSON.stringify(x));
+  // 擬似コード（graph_basic/bfs.hpp・zero_one_bfs.hpp・dijkstra.hpp に沿う）。frame.line はこの行番号（1 始まり）
+  const CODE={
+    bfs:["dist[s] ← 0; queue.push(s)","while queue が空でない:","  v ← queue.pop()","  for e = (v → to) in g[v]:","    if dist[to] ≠ ∞: continue","    dist[to] ← dist[v] + 1","    parent[to] ← v","    queue.push(to)","t から parent をたどって復元"],
+    "zero-one":["dist[s] ← 0; dq に (0, s)","while dq が空でない:","  (d, v) ← dq.pop_front()","  if d ≠ dist[v]: continue","  for e = (v → to, w) in g[v]:","    nd ← d + w","    if nd ≥ dist[to]: continue","    dist[to] ← nd","    parent[to] ← v","    w = 0 なら dq.push_front、","    w = 1 なら dq.push_back","t から parent をたどって復元"],
+    dijkstra:["dist[s] ← 0; pq.push((0, s))","while pq が空でない:","  (d, v) ← pq の最小を取り出す","  if d ≠ dist[v]: continue","  for e = (v → to, w) in g[v]:","    nd ← d + w","    if nd ≥ dist[to]: continue","    dist[to] ← nd","    parent[to] ← v","    pq.push((nd, to))","t から parent をたどって復元"],
+  };
+  // 手順の種類 → 行（BFS は古い候補・更新しないが起きない。0-1 BFS の relax1 は重み 1 の辺を末尾へ積むとき）
+  const LINE={
+    bfs:{start:1,stale:null,pop:3,seen:5,relax:[6,7,8],keep:null,done:2,restore:9},
+    "zero-one":{start:1,stale:4,pop:3,seen:null,relax:[8,9,10],relax1:[8,9,11],keep:[6,7],done:2,restore:12},
+    dijkstra:{start:1,stale:4,pop:3,seen:null,relax:[8,9,10],keep:[6,7],done:2,restore:11},
+  };
   function trace(mode,input){
     const s={...clone(input),mode,dist:Array(input.n).fill(null),parent:Array(input.n).fill(-1),parentEdge:Array(input.n).fill(-1),negative:Array(input.n).fill(false),color:Array(input.n).fill(0),order:[],postorder:[],work:[],selected:[],pathVertices:[],pathEdges:[],activeVertex:-1,activeEdge:-1,phase:"search",cost:0,componentCount:0};
     const frames=[],adj=Array.from({length:s.n},()=>[]);
     s.edges.forEach(([u,v,w],id)=>{adj[u].push({from:u,to:v,w,id});if(!s.directed)adj[v].push({from:v,to:u,w,id});});
-    const frame=(title,detail,extra={})=>{Object.assign(s,extra,{title,detail});if(mode!=="path"||s.phase==="restore")frames.push(clone(s));};
+    const at=kind=>(LINE[mode]&&LINE[mode][kind])||null;
+    const frame=(title,detail,extra={},line=null)=>{Object.assign(s,extra,{title,detail,line});if(mode!=="path"||s.phase==="restore")frames.push(clone(s));};
     const relax=(u,e,weight=e.w)=>{
       if(s.dist[u]===null)return false;
       const next=s.dist[u]+weight;
@@ -14,39 +27,39 @@
     };
     const restore=()=>{
       s.phase="restore";s.work=[];s.activeEdge=-1;s.activeVertex=s.target;
-      frame("親配列から経路を復元する",`頂点 ${s.target} から始点 ${s.source} へ、parent と parent_edge を逆に辿ります。`);
+      frame("親配列から経路を復元する",`頂点 ${s.target} から始点 ${s.source} へ、parent と parent_edge を逆に辿ります。`,{},at("restore"));
       if(s.dist[s.target]===null||s.negative[s.target]||(mode==="dfs"&&s.component[s.target]!==s.component[s.source])){
-        frame("復元できる経路はありません",s.negative[s.target]?"負閉路の影響で最短距離が定まらないため、空の経路を返します。":"指定した始点から到達できないため、空の経路を返します。");return;
+        frame("復元できる経路はありません",s.negative[s.target]?"負閉路の影響で最短距離が定まらないため、空の経路を返します。":"指定した始点から到達できないため、空の経路を返します。",{},at("restore"));return;
       }
       let v=s.target;s.pathVertices=[v];
       while(v!==s.source){
         const id=s.parentEdge[v],u=s.parent[v];if(u<0||s.pathVertices.length>s.n)throw new Error("invalid predecessor chain");
         s.pathEdges.push(id);s.pathVertices.push(u);s.work=s.pathVertices.map(String);
-        frame(`parent[${v}] = ${u} / 辺 #${id}`,"頂点列と辺番号列を後ろから集めます。多重辺でも parent_edge により使った辺が区別できます。",{activeVertex:u,activeEdge:id});v=u;
+        frame(`parent[${v}] = ${u} / 辺 #${id}`,"頂点列と辺番号列を後ろから集めます。多重辺でも parent_edge により使った辺が区別できます。",{activeVertex:u,activeEdge:id},at("restore"));v=u;
       }
       s.pathVertices.reverse();s.pathEdges.reverse();s.work=s.pathVertices.map(String);
-      frame("始点 → 終点の順に反転",s.pathEdges.length?`頂点列 ${s.pathVertices.join(" → ")}、辺番号 ${s.pathEdges.join(", ")}。`:`始点自身への経路は {${s.source}}、辺列は空です。`,{activeEdge:-1,activeVertex:-1});
+      frame("始点 → 終点の順に反転",s.pathEdges.length?`頂点列 ${s.pathVertices.join(" → ")}、辺番号 ${s.pathEdges.join(", ")}。`:`始点自身への経路は {${s.source}}、辺列は空です。`,{activeEdge:-1,activeVertex:-1},at("restore"));
     };
     frame("初期状態","距離が未確定の頂点は ∞。辺番号は入力した順の 0 始まりです。");
     if(["bfs","zero-one","dijkstra","path"].includes(mode)){
       s.dist[s.source]=0;s.color[s.source]=1;let queue=[[0,s.source]];
       const work=()=>{s.work=queue.map(([d,v])=>mode==="bfs"?String(v):`(${d},${v})`);};work();
-      frame(`始点 ${s.source} を追加`,mode==="bfs"?"FIFO キューで、辺数の少ない順に訪問します。":"(仮距離, 頂点) を保持します。同じ頂点の古い候補も残る場合があります。");
+      frame(`始点 ${s.source} を追加`,mode==="bfs"?"FIFO キューで、辺数の少ない順に訪問します。":"(仮距離, 頂点) を保持します。同じ頂点の古い候補も残る場合があります。",{},at("start"));
       while(queue.length){
         if(mode==="dijkstra"||mode==="path")queue.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
         const [d,v]=queue.shift();work();
-        if(d!==s.dist[v]){frame(`古い候補 (${d},${v}) を破棄`,"現在の dist と一致しない候補では、辺を再走査しません。",{activeVertex:v,activeEdge:-1});continue;}
+        if(d!==s.dist[v]){frame(`古い候補 (${d},${v}) を破棄`,"現在の dist と一致しない候補では、辺を再走査しません。",{activeVertex:v,activeEdge:-1},at("stale"));continue;}
         s.color[v]=2;s.order.push(v);
-        frame(`頂点 ${v} を取り出す`,mode==="bfs"?`辺数 ${d} の頂点から隣接先を見ます。`:`仮距離 ${d} の候補を処理します。`,{activeVertex:v,activeEdge:-1});
+        frame(`頂点 ${v} を取り出す`,mode==="bfs"?`辺数 ${d} の頂点から隣接先を見ます。`:`仮距離 ${d} の候補を処理します。`,{activeVertex:v,activeEdge:-1},at("pop"));
         for(const e of adj[v]){
-          if(mode==="bfs"&&s.dist[e.to]!==null){frame(`辺 #${e.id}: 訪問済み`,"BFS は初回発見時に最短の辺数が確定するため再登録しません。",{activeEdge:e.id});continue;}
+          if(mode==="bfs"&&s.dist[e.to]!==null){frame(`辺 #${e.id}: 訪問済み`,"BFS は初回発見時に最短の辺数が確定するため再登録しません。",{activeEdge:e.id},at("seen"));continue;}
           const old=s.dist[e.to],changed=relax(v,e,mode==="bfs"?1:e.w);
           if(changed){const entry=[s.dist[e.to],e.to];if(mode==="zero-one"&&e.w===0)queue.unshift(entry);else queue.push(entry);s.color[e.to]=Math.max(1,s.color[e.to]);}
           if(mode==="dijkstra"||mode==="path")queue.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);work();
-          frame(`辺 #${e.id}: ${changed?"緩和する":"更新しない"}`,changed?`dist[${e.to}]: ${old===null?"∞":old} → ${s.dist[e.to]}。${mode==="zero-one"?(e.w===0?"重み 0 なので deque の先頭へ。":"重み 1 なので末尾へ。"):"親の頂点と辺番号も保存します。"}`:"現在の距離以下にならないので親も変えません。",{activeEdge:e.id});
+          frame(`辺 #${e.id}: ${changed?"緩和する":"更新しない"}`,changed?`dist[${e.to}]: ${old===null?"∞":old} → ${s.dist[e.to]}。${mode==="zero-one"?(e.w===0?"重み 0 なので deque の先頭へ。":"重み 1 なので末尾へ。"):"親の頂点と辺番号も保存します。"}`:"現在の距離以下にならないので親も変えません。",{activeEdge:e.id},at(!changed?"keep":mode==="zero-one"&&e.w!==0?"relax1":"relax"));
         }
       }
-      frame("探索が完了","BFS の距離は辺の本数、0-1 BFS / Dijkstra の距離は辺の重みの和です。",{activeEdge:-1,activeVertex:-1});restore();
+      frame("探索が完了","BFS の距離は辺の本数、0-1 BFS / Dijkstra の距離は辺の重みの和です。",{activeEdge:-1,activeVertex:-1},at("done"));restore();
     }else if(mode==="dfs"||mode==="cycle"){
       s.component=Array(s.n).fill(-1);s.tin=Array(s.n).fill(-1);s.tout=Array(s.n).fill(-1);s.cycle=null;s.roots=[];
       const roots=mode==="cycle"&&s.scope? [s.source] : mode==="dfs"&&s.n ? [s.source,...Array.from({length:s.n},(_,i)=>i).filter(i=>i!==s.source)] : Array.from({length:s.n},(_,i)=>i);
@@ -145,5 +158,5 @@
     }else throw new Error("unknown mode");
     return {frames,state:clone(s)};
   }
-  return {trace};
+  return {trace,code:CODE};
 });

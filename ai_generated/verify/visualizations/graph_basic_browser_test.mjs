@@ -263,6 +263,27 @@ try {
   // 0 → 1 → 2 → 1 → …：1 回目で閉路 {1, 2} に入り、残り 2^64 − 2 回は偶数なので 1
   assert.equal(state.answers[2],1);
 
+  // ---- 擬似コード：BFS・0-1 BFS・Dijkstra は手順の行を塗る（行の対応そのものは model test で確かめる）。ほかの図解には欄を出さない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  const seek=async re=>{for(let i=0;i<300;++i){if(await evaluate(`${re}.test(document.getElementById('step-title').textContent)`))return;await key("ArrowRight");}throw new Error(`no step ${re}`);};
+  for(const [mode,count,relax,last] of [["bfs",9,"6,7,8","9"],["zero-one",12,null,"12"],["dijkstra",11,"8,9,10","11"]]){
+    await load(mode);
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count} && ${nowLines}===''`);
+    await key("ArrowRight");
+    await check(`${nowLines}==='1'`);
+    await seek("/緩和する/");
+    // 0-1 BFS は重み 0 の辺を先頭（10 行目）、重み 1 の辺を末尾（11 行目）へ積む
+    await check(relax?`${nowLines}==='${relax}'`:`${nowLines}===(document.getElementById('step-detail').textContent.includes('先頭へ')?'8,9,10':'8,9,11')`);
+    await key("End");
+    await check(`${nowLines}==='${last}'`);
+  }
+  await load("dijkstra");
+  await click('[data-example="1"]');
+  await seek("/^古い候補/");
+  await check(`${nowLines}==='4'`);
+  await load("dfs");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く（名前の変わった graph_extensions#boruvka も） -----------------------------------------
   await load("bfs");
   await key("k",{ctrl:true});
@@ -281,7 +302,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`graph_basic browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/self-loops/stacked labels/marked edges, plane segments, segment-tree bars, input errors, search and 390px layout passed`);
+  console.log(`graph_basic browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/self-loops/stacked labels/marked edges, plane segments, segment-tree bars, pseudo-code lines of BFS/0-1 BFS/Dijkstra, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

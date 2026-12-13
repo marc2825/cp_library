@@ -47,7 +47,7 @@
       if (!Number.isSafeInteger(w) || Math.abs(w) > 10000) throw new Error(`${where}差分 w は −10000〜10000 の整数にしてください。`);
       const [u, v] = SINGLE.has(name) ? [args[0], args[0]] : args;
       const out = M.trace(s, {kind: name, u, v, w});
-      for (const frame of out.frames) steps.push({title: frame.title, detail: frame.description, op: k, state: forestState(frame.state), s: frame.state, nodes: frame.nodes, edges: frame.edges});
+      for (const frame of out.frames) steps.push({title: frame.title, detail: frame.description, op: k, state: forestState(frame.state), s: frame.state, nodes: frame.nodes, edges: frame.edges, line: frame.line, calls: frame.calls});
       answers[k] = name === "merge" && !weighted ? out.result === "Merged" : name === "diff" && out.result === null ? "nullopt（別の成分）" : out.result;
       s = out.state;
     });
@@ -83,7 +83,7 @@
       fields: [{key: "n", label: "頂点数 n", hint: "2〜12 の整数。頂点は 0〜n − 1 です。", type: "number"}],
       answerHeads: ["操作", "戻り値"],
       run: input => coreRun(weighted, input),
-      draw: drawForest, aux: forestAux,
+      draw: drawForest, aux: forestAux, code: weighted ? M.code.weighted : M.code.plain,
       legend: [["root", "太枠：代表元（根）"], LEGEND.now, ["edge-now", "いまたどっている親ポインタ"], LEGEND.changed],
       resultLabels: {component_count: "成分数 component_count()", groups: "groups()"},
     };

@@ -156,6 +156,16 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .kv .now-value { font-weight: 700; }
 .kv tr.pending td, .kv tr.pending th { color: var(--muted); }
 .more { margin: 0; font-size: 12px; color: var(--muted); }
+/* 擬似コード：いまの行は --now で塗り、太字にする。行番号は CSS の counter で付ける */
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.text-button { min-height: var(--control); padding: 0 4px; border: 0; background: transparent; color: var(--now); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.code { margin: 0; padding: 6px 0; list-style: none; border-radius: 6px; background: var(--surface-2); font-family: var(--mono); font-size: 13px; line-height: 1.7; counter-reset: line; }
+.code li { display: flex; padding: 1px 12px 1px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code li > span { min-width: 0; }
+.code li::before { counter-increment: line; content: counter(line); flex: none; width: 2.2em; padding-right: 10px; text-align: right; color: var(--muted); font-weight: 400; }
+.code li.now { background: var(--now); color: var(--on-now); font-weight: 700; }
+.code li.now::before { color: var(--on-now); }
+.calls { margin: 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .points { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
 .side details summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
 .side .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }

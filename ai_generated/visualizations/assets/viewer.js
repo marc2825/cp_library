@@ -10,9 +10,10 @@
  *   legend?: [[swatchClass, text]], stageNote?, resultLabels?: {key: label}, resultNames?: [配列の結果の各要素の名前],
  *   answerHeads?: [操作の列名, 答えの列名]（既定は「問い合わせ」「答え」。query の操作の答えを表にする）,
  *   run(input) → {steps: [step], answers?: {opIndex: value}, result?},
- *   draw(element, step, previousStep, context), aux?(element, step, previousStep, context) → 見出し | null
+ *   draw(element, step, previousStep, context), aux?(element, step, previousStep, context) → 見出し | null,
+ *   code?: [擬似コードの行, ...]（10〜15 行。字下げは空白。用意できた図解だけが持つ）
  * }
- * step = {title, detail, op（-1 は初期状態）, state?: {名前: 値}}
+ * step = {title, detail, op（-1 は初期状態）, state?: {名前: 値}, line?: いま実行している行（1 始まり）か行の配列, calls?: 呼び出し中の経路（再帰するもの）}
  */
 (function (root) {
   "use strict";
@@ -21,7 +22,7 @@
     get(key) { try { return root.localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { root.localStorage.setItem(key, value); } catch { /* 保存できなくても動く */ } },
   };
-  const THEME_KEY = "cp-visualizations-theme", SPEED_KEY = "cp-visualizations-speed";
+  const THEME_KEY = "cp-visualizations-theme", SPEED_KEY = "cp-visualizations-speed", CODE_KEY = "cp-visualizations-code";
   const SPEEDS = [["1200", "ゆっくり"], ["700", "ふつう"], ["300", "速い"]];
   const CHANGE_LIMIT = 12;
 
@@ -278,6 +279,11 @@
         els.details = h("section", {class: "panel details", id: "details", "aria-label": "状態の表", hidden: true})),
       h("aside", {class: "panel side", "aria-label": "状態"},
         h("section", {class: "panel-section"}, h("h2", {}, "この手順で変わった値"), els.changes = h("div", {id: "changes"})),
+        els.codeSection = h("section", {class: "panel-section", id: "code-section", hidden: true},
+          h("div", {class: "section-head"}, h("h2", {id: "code-title"}, "擬似コード"),
+            els.codeToggle = h("button", {type: "button", class: "text-button", id: "code-toggle", "aria-controls": "code", onclick: toggleCode})),
+          els.code = h("ol", {class: "code", id: "code", "aria-labelledby": "code-title"}),
+          els.calls = h("p", {class: "calls", id: "code-calls", hidden: true})),
         els.resultsSection = h("section", {class: "panel-section", id: "results-section"}, h("h2", {}, "結果"), els.results = h("div", {id: "results"})),
         els.auxSection = h("section", {class: "panel-section", id: "aux-section", hidden: true},
           els.auxTitle = h("h2", {id: "aux-title"}), els.aux = h("div", {id: "aux"})),
@@ -324,6 +330,11 @@
     els.pointsSection.hidden = !(mode.points || []).length;
     els.omissions.replaceChildren(...(mode.omissions || []).map(text => h("li", {}, text)));
     els.omissionsSection.hidden = !(mode.omissions || []).length;
+    // 字下げは余白にして、狭い欄で折り返した行も字下げの位置にそろえる
+    els.code.replaceChildren(...(mode.code || []).map((text, i) => h("li", {"data-line": i + 1},
+      h("span", {style: `padding-left: ${text.length - text.trimStart().length}ch`}, text.trimStart()))));
+    els.codeSection.hidden = !(mode.code || []).length;
+    showCode();
     els.legend.replaceChildren(...(mode.legend || []).map(([kind, text]) => h("li", {}, h("span", {class: `swatch ${kind}`}), text)));
     els.stageNote.textContent = mode.stageNote || "";
     for (const el of [els.fieldsError, els.opsError, els.addError]) el.textContent = "";
@@ -599,6 +610,31 @@
     if (mode.aux) { els.aux.replaceChildren(); auxTitle = mode.aux(els.aux, step, prev, context); }
     els.auxSection.hidden = !auxTitle;
     els.auxTitle.textContent = auxTitle || "";
+    renderCode(step);
+  }
+  // 擬似コードのいまの行を塗る。行の対応がない手順（初期状態など）はどの行も塗らない
+  function renderCode(step) {
+    if (!(mode.code || []).length) return;
+    const lines = new Set([].concat(step.line ?? []));
+    for (const li of els.code.children) {
+      const on = lines.has(Number(li.dataset.line));
+      li.classList.toggle("now", on);
+      if (on) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+    }
+    els.calls.textContent = step.calls ? `呼び出し中：${step.calls}` : "";
+    els.calls.hidden = !step.calls || els.code.hidden;
+  }
+  // たたんだかどうかは図解をまたいで覚える
+  function showCode() {
+    const closed = storage.get(CODE_KEY) === "closed";
+    els.code.hidden = closed;
+    els.calls.hidden = closed || !els.calls.textContent;
+    els.codeToggle.textContent = closed ? "ひらく" : "たたむ";
+    els.codeToggle.setAttribute("aria-expanded", String(!closed));
+  }
+  function toggleCode() {
+    storage.set(CODE_KEY, storage.get(CODE_KEY) === "closed" ? "open" : "closed");
+    showCode();
   }
 
   // ---- 表示切替 -----------------------------------------------------------------

@@ -70,4 +70,33 @@ assert.deepEqual(run("bellman",bad).state.negative,[false,true,true,false,false]
 assert.deepEqual(run("floyd",bad).state.negativeMatrix[3],[false,false,false,true,false]);
 const multi={n:2,directed:false,edges:[[0,1,7],[0,1,1]],source:0,target:1,scope:false};
 assert.equal(run("cycle",multi).state.cycle.edges.length,2);assert.deepEqual(run("path",multi).state.pathEdges,[1]);
-console.log(`graph model: ${batches} batches / ${snapshots} snapshots, bounded-walk/BFS/DFS/subset oracles, cycles, negative influence, restored paths and parallel edges passed`);
+// 擬似コードの行：初期状態のほかはどの手順も行を指し、for の見出しを除く行はどれも一度は塗られる。手順の題と行の対応は C++ の処理の順に合う
+const lineOf={
+  bfs:[[/^始点 \d+ を追加/,[1]],[/^頂点 \d+ を取り出す/,[3]],[/訪問済み/,[5]],[/緩和する/,[6,7,8]],[/^探索が完了/,[2]],[/経路|parent\[|反転/,[9]]],
+  "zero-one":[[/^始点 \d+ を追加/,[1]],[/^古い候補/,[4]],[/^頂点 \d+ を取り出す/,[3]],[/緩和する/,null],[/更新しない/,[6,7]],[/^探索が完了/,[2]],[/経路|parent\[|反転/,[12]]],
+  dijkstra:[[/^始点 \d+ を追加/,[1]],[/^古い候補/,[4]],[/^頂点 \d+ を取り出す/,[3]],[/緩和する/,[8,9,10]],[/更新しない/,[6,7]],[/^探索が完了/,[2]],[/経路|parent\[|反転/,[11]]],
+};
+const unusedLines={bfs:[4],"zero-one":[5],dijkstra:[5]};
+for(const mode of Object.keys(lineOf)){
+  const code=M.code[mode],hit=new Set();
+  assert.ok(code.length>=9&&code.length<=15,`${mode}: ${code.length} lines`);
+  for(let trial=0;trial<200;++trial){
+    const n=1+random(7),edges=[];
+    for(let i=0,m=random(11);i<m;++i)edges.push([random(n),random(n),mode==="bfs"?random(13)-6:mode==="zero-one"?random(2):random(9)]);
+    const g={n,directed:!!random(2),edges,source:random(n),target:random(n),scope:false};
+    const {frames}=run(mode,g);
+    assert.equal(frames[0].line,null,`${mode}: the initial frame has no line`);
+    for(const f of frames.slice(1)){
+      const lines=[].concat(f.line);
+      for(const line of lines){assert.ok(Number.isInteger(line)&&line>=1&&line<=code.length,`${mode}: line ${f.line} for "${f.title}"`);hit.add(line);}
+      const rule=lineOf[mode].find(([re])=>re.test(f.title));
+      assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+      // 0-1 BFS の緩和は、重み 0 なら push_front（10 行目）、重み 1 なら push_back（11 行目）
+      const want=rule[1]||[8,9,g.edges[Number(f.title.match(/#(\d+)/)[1])][2]===0?10:11];
+      assert.deepEqual(lines,want,`${mode}: "${f.title}"`);
+    }
+  }
+  const missing=code.map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unusedLines[mode].includes(line));
+  assert.deepEqual(missing,[],`${mode}: lines never highlighted`);
+}
+console.log(`graph model: ${batches} batches / ${snapshots} snapshots, bounded-walk/BFS/DFS/subset oracles, cycles, negative influence, restored paths and parallel edges, pseudo-code lines of BFS/0-1 BFS/Dijkstra passed`);
