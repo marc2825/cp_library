@@ -2813,6 +2813,22 @@
   },
   {
    "page": "tree",
+   "mode": "heavy_light_decomposition",
+   "title": "HL 分解（heavy path と pos の区間）",
+   "summary": "重い子を先にたどる順に pos を振り、パスを O(log n) 個の区間、部分木を 1 区間に直します。",
+   "source": "tree/heavy_light_decomposition.hpp",
+   "doc": "docs/tree/heavy_light_decomposition.md"
+  },
+  {
+   "page": "tree",
+   "mode": "centroid_decomposition",
+   "title": "重心分解（重心を取り除いて成分を分ける）",
+   "summary": "成分の重心を選んで取り除き、残った成分ごとに繰り返して、深さ O(log n) の重心分解木を作ります。",
+   "source": "tree/centroid_decomposition.hpp",
+   "doc": "docs/tree/centroid_decomposition.md"
+  },
+ {
+   "page": "tree",
    "mode": "rerooted_subtree",
    "title": "根を変えたときの部分木（HLD の区間）",
    "summary": "固定した HLD の pos のまま、根を変えたときの部分木を高々 2 つの区間に直します。",

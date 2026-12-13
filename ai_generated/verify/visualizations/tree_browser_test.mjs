@@ -123,13 +123,15 @@ try {
   const movedIds=new Set(redirects.map(([,,mode])=>mode));
   assert.equal(redirects.length,19);
   assert.equal(movedIds.size,18);
-  assert.equal(modes.length,7+movedIds.size);
+  // ほかに、あとから足した HL 分解・重心分解の 2 件
+  assert.equal(modes.length,7+movedIds.size+2);
   const ids=new Set(modes.map(mode=>mode.id));
   for(const [page,mode,id] of redirects) assert.ok(ids.has(id),`moved mode missing: ${page}#${mode}`);
   for(const mode of ["rooted","euler","lca","lifting","dp","rerooting","diameter"]) assert.ok(ids.has(mode),`old tree mode missing: ${mode}`);
   // 最初の例（docs/tree/*.md の C++ の使用例と同じ入力）の答えと結果。計算は tree_model_test.js・
   // tree_variants_model_test.js が C++ の出力・素朴な実装と比べる。ここは画面へのつなぎを確かめる
   const answers={
+    heavy_light_decomposition:{0:"[0, 4)",1:"[1, 5)",2:"[4, 5)（逆順） [1, 4)",3:1},
     rerooted_subtree:{0:"[0, 2) [3, 5)"},
     contour_query:{2:12},
     static_top_tree:{1:9},
@@ -151,7 +153,9 @@ try {
     dp:{"dp":"{5, 4} {4, 1} {1, 1} {1, 1}","dp[0] の白 + 黒":9,"森全体（成分ごとの積）":9},
     rerooting:{"sum":"[5, 3, 5, 5]","count":"[4, 4, 4, 4]"},
     dsu_on_tree:{"answer":"[4, 2, 1, 1]","adds":5,"removes":5},
+    heavy_light_decomposition:{"pos":"[0, 1, 4, 2, 3]","head":"[0, 0, 2, 0, 0]","heavy":"[1, 3, -1, 4, -1]"},
     rerooted_subtree:{"pos":"[0, 1, 4, 2, 3]","head":"[0, 0, 2, 0, 4]"},
+    centroid_decomposition:{"parent":"[1, 3, 1, -1, 5, 3, 5]","level":"[2, 1, 2, 0, 2, 1, 2]","component_size":"[1, 3, 1, 7, 1, 3, 1]","roots":"[3]"},
     contour_query:{"records":5},
     tree_distance_distribution:{"answer":"[0, 2, 1]"},
     diameter:{"length":8,"endpoints":"(3, 2)","vertices":"[3, 1, 2]","edges":"[2, 1]"},
@@ -206,7 +210,7 @@ try {
   // メニューは 根付き木の基本 → 木 DP → 分解と距離のクエリ → 木の形・同型 → Static Top Tree → 動的な木
   assert.deepEqual(modes.map(m=>m.id),["rooted","euler","lca","lifting","virtual_tree",
     "dp","rerooting","dsu_on_tree",
-    "rerooted_subtree","contour_query","tree_distance_distribution",
+    "heavy_light_decomposition","rerooted_subtree","centroid_decomposition","contour_query","tree_distance_distribution",
     "diameter","tree_center","tree_hash","tree_isomorphism","prufer_code",
     "static_top_tree",
     "dynamic_rerooting","dynamic_tree_diameter","link_cut_tree","euler_tour_tree","dynamic_top_tree","lazy_top_tree","dynamic_subtree_aggregate","fully_dynamic_tree_dp"]);

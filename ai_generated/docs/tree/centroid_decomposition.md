@@ -7,7 +7,7 @@ documentation_of: //tree/centroid_decomposition.hpp
 
 木の重心（取り除くと残りの各成分が半分以下になる頂点）を求めます。重心分解は、重心を取り除いて残った成分ごとに同じことを繰り返し、深さ O(log N) の「重心分解木」を作ります。木上の距離に関する集計（距離 K 以下の頂点対の数、最も近い印付き頂点など）を、各頂点の O(log N) 個の祖先に分けて処理するときに使います。
 
-[カテゴリ索引](README.md) / [実装](../../tree/centroid_decomposition.hpp) / [グラフ・木ガイドの重心の節](../graph_tree.md#euler-tour直径重心)
+[カテゴリ索引](README.md) / [実装](../../tree/centroid_decomposition.hpp) / [図解：重心を選んで成分を分ける手順](../../visualizations/tree/index.html#centroid_decomposition) / [グラフ・木ガイドの重心の節](../graph_tree.md#euler-tour直径重心)
 
 ## usage
 

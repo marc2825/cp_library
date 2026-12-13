@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../tree/centroid_decomposition.hpp"><code>tree/centroid_decomposition.hpp</code></a></p><h1 id="木の重心重心分解">木の重心・重心分解</h1>
 <p>木の重心（取り除くと残りの各成分が半分以下になる頂点）を求めます。重心分解は、重心を取り除いて残った成分ごとに同じことを繰り返し、深さ O(log N) の「重心分解木」を作ります。木上の距離に関する集計（距離 K 以下の頂点対の数、最も近い印付き頂点など）を、各頂点の O(log N) 個の祖先に分けて処理するときに使います。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../tree/centroid_decomposition.hpp">実装</a> / <a href="../graph_tree.html#euler-tour%E7%9B%B4%E5%BE%84%E9%87%8D%E5%BF%83">グラフ・木ガイドの重心の節</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../tree/centroid_decomposition.hpp">実装</a> / <a href="../../../visualizations/tree/index.html#centroid_decomposition">図解：重心を選んで成分を分ける手順</a> / <a href="../graph_tree.html#euler-tour%E7%9B%B4%E5%BE%84%E9%87%8D%E5%BF%83">グラフ・木ガイドの重心の節</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &quot;tree/centroid_decomposition.hpp&quot;
