@@ -44,6 +44,7 @@ python3 -m tools.cp_tools.suite --stdlib-debug --jobs 0 --runners union_find ran
 <p>各runnerは1スレッドで動くため、<code>--jobs N</code> でN個のrunnerを並列に実行できます（<code>0</code> はCPU数）。既定は1（直列）です。</p>
 <p>実行記録とログはGit管理外に保存されます。ソース変更後の古い成功記録は、現在の検証結果として扱いません。
 対応付けと実行結果を確認するには <code>make verification-report</code> を使います。</p>
+<p>機能カタログの検証状態（C++ ヘッダの <code>partially_tested</code>）に反映するには、<code>python3 -m tools.cp_tools.evidence &lt;runner&gt;...</code>（<code>--all</code> ですべて）で実行記録を保存します。ヘッダやテストを変えた後は、関係する runner を記録し直してください。仕組みは <a href="../../catalog/README.html#c-%E3%83%98%E3%83%83%E3%83%80%E3%81%AE%E5%AE%9F%E8%A1%8C%E8%A8%98%E9%8C%B2">カタログの説明</a> にあります。</p>
 <h2 id="競技用ツールを検証する">競技用ツールを検証する <a class="heading-anchor" href="#競技用ツールを検証する" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">make verify-contest-usage
 make verify-development

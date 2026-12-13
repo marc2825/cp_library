@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "runner": "parsing",
+  "command": "python3 -m tools.cp_tools.evidence parsing",
+  "headers": [
+    "ai_generated/basic_utility/big_integer.hpp",
+    "ai_generated/basic_utility/detail/integer_traits.hpp",
+    "ai_generated/dp_optimization/detail/arithmetic.hpp",
+    "ai_generated/dp_optimization/digit_dp.hpp",
+    "ai_generated/parsing/all.hpp",
+    "ai_generated/parsing/automata.hpp",
+    "ai_generated/parsing/expression_parser.hpp",
+    "ai_generated/parsing/parse_error.hpp",
+    "ai_generated/parsing/regex_nfa.hpp"
+  ],
+  "sources": {
+    "ai_generated/basic_utility/big_integer.hpp": "904f48cbfea54ad0a309a029808760fb9fb9e6e8a4398fe88720390832ffc834",
+    "ai_generated/basic_utility/detail/integer_traits.hpp": "1dda0d3ad22073bb442a5726bb0f2cff20c6af37ec0816a41bc1bb2fc5c48b21",
+    "ai_generated/dp_optimization/detail/arithmetic.hpp": "a0785c2ad9a1e746627c4769547e1e1ad7225f8cdfcdfddd3cb80f88131b546a",
+    "ai_generated/dp_optimization/digit_dp.hpp": "0c3fbda0a221da7430e4abb86ec75873c61f011a66ca1cfae0d3746178d87383",
+    "ai_generated/examples/search_parsing_extensions/automata.cpp": "9b616b680add003147403db69157cb8131b90bfea069bdcebcedc5054c479931",
+    "ai_generated/examples/search_parsing_extensions/expression_parser.cpp": "ccf501b58e204989cb17630453adf453cd66e3e26829feca07072610f0e9ba6b",
+    "ai_generated/examples/search_parsing_extensions/regex_nfa.cpp": "45db372e39b51871c50fbebba0fcad30e4b45fcc2bfff011eeac20c8dcecc710",
+    "ai_generated/parsing/all.hpp": "b1e1df4929d54b2b1e4fa7da41d49dd7cd0a0e355d6cadd37a52c35a5a4c5da3",
+    "ai_generated/parsing/automata.hpp": "920673fb038091704e4f29361fd62cfcffd838d3e727983db73c1619ea389c43",
+    "ai_generated/parsing/expression_parser.hpp": "2272a27e70128db76873f8cd276b92cfba706cc01eb7865055e8266e4be01fe7",
+    "ai_generated/parsing/parse_error.hpp": "0aedecd68a519f7ed721f9e588836f50c1d6526ebe934ff340ed32ab7ea246d9",
+    "ai_generated/parsing/regex_nfa.hpp": "63304070ef7573e9af232a24c0e8764ceccf293c17d13a7bf4713bc7a600b5bb",
+    "ai_generated/verify/parsing/random_test.cpp": "b01298222cef5d19af866b05b774110fa11ce1c43b15956211ef2867023c5978",
+    "ai_generated/verify/run_parsing.py": "4e5259778cc00a2addfeea1538a04199030514f91041635fa0d9cd8b7bcf3efc"
+  },
+  "scope": "Headers compiled into this runner's repository tests and examples, which then passed; partial coverage"
+}

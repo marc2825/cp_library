@@ -40,6 +40,8 @@ python3 -m tools.cp_tools.suite --stdlib-debug --jobs 0 --runners union_find ran
 実行記録とログはGit管理外に保存されます。ソース変更後の古い成功記録は、現在の検証結果として扱いません。
 対応付けと実行結果を確認するには `make verification-report` を使います。
 
+機能カタログの検証状態（C++ ヘッダの `partially_tested`）に反映するには、`python3 -m tools.cp_tools.evidence <runner>...`（`--all` ですべて）で実行記録を保存します。ヘッダやテストを変えた後は、関係する runner を記録し直してください。仕組みは [カタログの説明](../../catalog/README.md#c-ヘッダの実行記録) にあります。
+
 ## 競技用ツールを検証する
 
 ```sh
