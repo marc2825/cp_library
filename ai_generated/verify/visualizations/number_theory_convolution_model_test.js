@@ -46,4 +46,38 @@ for(let trial=0;trial<220;++trial){const a=Array.from({length:random(13)},()=>ra
 for(const mode of M.MODES)for(const kind of ['basic','empty','prime-power','signed','composite','truncate','padded','boundary']){const input=M.scenario(mode,kind);if(kind==='boundary'&&['divisor-zeta','divisor-mobius','multiple-mobius','lcm'].includes(mode))assert.throws(()=>M.run(input),/overflow_error/,mode);else check(input);}
 for(const input of [{mode:'?'},{mode:'gcd',a:'1 x',b:'2'},{mode:'lcm',a:Array(13).fill(1),b:[]},{mode:'divisor-zeta',a:'9223372036854775808'},{mode:'gcd',a:[Number.MAX_SAFE_INTEGER+1],b:[]},{mode:'multiple-zeta',modulus:-1},{mode:'divisor-mobius',focus:0},{mode:'dirichlet',a:'1.5',b:'2'}])assert.throws(()=>M.run(input));
 for(const mode of M.MODES){const batch=check(M.defaults(mode)),last=JSON.stringify(batch.frames.at(-1));batch.frames[0].a.push('mutated');batch.frames[0].history.push('mutated');batch.frames[0].description='changed';assert.equal(JSON.stringify(batch.frames.at(-1)),last);assert.deepEqual(M.run(M.defaults(mode)),M.run(M.defaults(mode)));}
+// 擬似コードの行（約数・倍数のゼータ・メビウス変換、Dirichlet・GCD・LCM 畳み込み）：手順の題から決まる行と呼び出しを指し、塗らないと決めた行のほかはどの行も一度は塗られる
+{
+  const transform=[[/^正の添字を用意する/,undefined],[/を始める$/,[1]],[/^p=\d+, k=\d+: \d+ → \d+$/,[4]],[/^素数 \d+ の処理が完了/,undefined],[/^結果/,[5]]];
+  const convolution=kind=>[[/^正の添字を用意する/,[1]],[/^[AB]の.+ゼータを始める/,[2]],[/^p=\d+, k=\d+:/,null],[/^素数 \d+ の処理が完了/,null],[/^変換後の値を掛ける/,undefined],[/^添字 \d+ の要素積/,[4]],[/メビウスを始める$/,[5]],[/^結果/,[6]]];
+  const rules={'divisor-zeta':transform,'divisor-mobius':transform,'multiple-zeta':transform,'multiple-mobius':transform,
+    dirichlet:[[/^正の添字を用意する/,undefined],[/^i\*jへ加える/,[1]],[/^\(\d+,\d+\) → \d+$/,[5]],[/^結果/,[6]]],gcd:convolution('倍数'),lcm:convolution('約数')};
+  const unused={'divisor-zeta':[2,3],'divisor-mobius':[2,3],'multiple-zeta':[2,3],'multiple-mobius':[2,3],dirichlet:[2,3,4],gcd:[3],lcm:[3]};
+  let x=1234567891;const rnd=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  const list=n=>Array.from({length:n},()=>rnd(9)-4).join(' ');
+  for(const mode of Object.keys(rules)){
+    const hit=new Set(),kind=mode==='gcd'?'倍数':'約数';
+    for(let trial=0;trial<150;++trial){
+      const raw={...M.defaults(mode),a:list(1+rnd(11)),b:list(1+rnd(11)),modulus:['0','7','998244353'][rnd(3)],focus:1};
+      let frames;try{({frames}=M.run(raw));}catch(error){continue;}
+      // GCD・LCM 畳み込みで変換を呼んでいる間は、呼び出しの行（2 か 5）と呼び出し
+      let inside=null;
+      for(const f of frames){
+        const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+        if(mode==='gcd'||mode==='lcm'){
+          if(/^Aの.+ゼータを始める/.test(f.title))inside={line:2,name:`${kind}ゼータ(f)`};
+          else if(/^Bの.+ゼータを始める/.test(f.title))inside={line:2,name:`${kind}ゼータ(g)`};
+          else if(/メビウスを始める$/.test(f.title))inside={line:5,name:`${kind}メビウス(f)`};
+          else if(/^(変換後の値を掛ける|結果)/.test(f.title))inside=null;
+          assert.equal(f.calls,inside?.name,`${mode}: calls of "${f.title}"`);
+        }else assert.equal(f.calls,undefined);
+        const want=rule[1]===null?[inside.line]:rule[1];
+        assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),want,`${mode}: "${f.title}"`);
+        for(const line of [].concat(f.line??[])){assert.ok(line>=1&&line<=M.code[mode].length);hit.add(line);}
+      }
+    }
+    assert.deepEqual(M.code[mode].map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+    for(const line of M.code[mode])assert.ok([...line].reduce((w,ch)=>w+(ch.charCodeAt(0)>0x2e7f?2:1),0)<=30,`${mode}: "${line}" is wider than 30 columns`);
+  }
+}
 console.log(`arithmetic convolution models: ${batches} batches / ${snapshots} snapshots; every intermediate row checked by prime-factor-restricted definition, mu sums, pair enumeration, direction, zero, truncation, composite moduli and snapshot independence passed`);
