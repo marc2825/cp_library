@@ -235,6 +235,22 @@ try {
   await click("#op-text-toggle");await set("#op-text","set 0 5\nset 99 1");await click("#op-text-apply");
   await check("document.getElementById('ops-error').textContent.length>0");
 
+  // ---- 擬似コード：Fenwick Tree は操作の手順ごとに行を塗り、区間和の中では呼び出し中の sum(r) を出す。Segtree には欄を出さない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  const calls="document.getElementById('code-calls')";
+  await load("fenwick");
+  await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===17 && ${nowLines}===''`);
+  await check(`(()=>{for(let i=1;i<Viewer.current.steps;i++){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));if(!document.querySelector('#code li.now'))return false;}return true;})()`);
+  // 基本の例の最後は lower_bound(15) = 3 の return p
+  await check(`${nowLines}==='17' && ${calls}.textContent==='呼び出し中：lower_bound(15)'`);
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='3' && ${calls}.textContent==='呼び出し中：add(3, 5)'`);
+  for(let i=0;i<3;++i)await key("ArrowRight");
+  await check(`${nowLines}==='6' && ${calls}.textContent==='呼び出し中：sum(1, 6) → sum(6)'`);
+  await load("segtree");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く・表示の切り替え -------------------------------------------------------
   await load("fenwick");
   await key("k",{ctrl:true});
@@ -270,7 +286,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`range query browser: ${modes.length} modes with every example, ${Object.keys(expected).length} C++ expected results, ${edited.length} edited inputs, op add/remove/text, validation, URL, keys, timeline, autoplay, search, theme, links and desktop/mobile passed`);
+  console.log(`range query browser: ${modes.length} modes with every example, ${Object.keys(expected).length} C++ expected results, ${edited.length} edited inputs, op add/remove/text, validation, URL, keys, timeline, autoplay, Fenwick pseudo-code lines, search, theme, links and desktop/mobile passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

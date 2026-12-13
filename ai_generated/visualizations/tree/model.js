@@ -2,6 +2,12 @@
   'use strict';
   const MODES = ['rooted', 'lca', 'euler', 'diameter', 'rerooting', 'lifting', 'dp'];
   const clone = value => JSON.parse(JSON.stringify(value));
+  // 擬似コード（tree/doubling_lca.hpp・binary_lifting.hpp に沿う）。frame.line はこの行番号（1 始まり）、frame.calls は呼び出し中の経路
+  const CODE = {
+    lca: ['up[0] ← parent', 'for k ← 1 .. levels−1, v:', '  w ← up[k−1][v]', '  up[k][v] ← up[k−1][w]', 'lca(u, v):', '  if 成分が違う: return −1', '  深い方を u にする', '  u ← kth(u, 深さの差)', '  if u = v: return u',
+      '  for k ← levels−1 .. 0:', '    if up[k][u] ≠ up[k][v]:', '      u, v を 2^k 個上へ', '  return parent[u]', 'kth(v, k):', '  for k の立つ bit:', '    v ← up[bit][v]', '  return v'],
+    lifting: ['up[0] ← next', 'for b ← 1 .. levels−1, v:', '  w ← up[b−1][v]', '  up[b][v] ← up[b−1][w]', 'jump(v, k): b ← 0', '  while k > 0 かつ v ≠ −1:', '    if k が奇数: v ← up[b][v]', '    k ← k / 2; b += 1', '  return v'],
+  };
   const integer = (value, min, max, label) => {
     const n = Number(value);
     if (String(value).trim() === '' || !Number.isSafeInteger(n) || n < min || n > max) throw new Error(`${label}は ${min}〜${max} の整数にしてください。`);
@@ -74,21 +80,22 @@
     const config = normalize(input), {mode,n} = config;
     const frames = [];
     let state = {phase:'準備', focus:[], activeEdges:[], visited:[], result:null, rule:'', extra:'', values:Array(n).fill(null), highlights:[]};
-    const save = (title, description, patch={}) => { Object.assign(state, {focus:[], activeEdges:[], highlights:[], rule:'', extra:''}, patch); frames.push(clone({...state,title,description})); };
+    // line・calls は渡した手順だけが持つ（擬似コードのないモードの手順には付けない）
+    const save = (title, description, patch={}) => { delete state.line; delete state.calls; Object.assign(state, {focus:[], activeEdges:[], highlights:[], rule:'', extra:''}, patch); frames.push(clone({...state,title,description})); };
     if (mode === 'lifting') {
       const steps = BigInt(config.k), levels = Math.max(1, steps.toString(2).length);
       const up = [config.next.slice()]; state.up = up; state.at = config.s; state.remaining = config.k;
-      save('1回先を登録', '-1 は遷移先なし。閉路もそのまま扱えます。', {phase:'前計算'});
+      save('1回先を登録', '-1 は遷移先なし。閉路もそのまま扱えます。', {phase:'前計算', line:1});
       for (let b = 1; b < levels; ++b) {
         up.push(config.next.map((_,v) => up[b-1][v] === -1 ? -1 : up[b-1][up[b-1][v]]));
-        save(`2^${b} 回先を構築`, '半分の移動を2回つなぎます。', {highlights:Array.from({length:n}, (_,v) => [b,v]), rule:`up[${b}][v] = up[${b-1}][up[${b-1}][v]]`});
+        save(`2^${b} 回先を構築`, '半分の移動を2回つなぎます。', {highlights:Array.from({length:n}, (_,v) => [b,v]), rule:`up[${b}][v] = up[${b-1}][up[${b-1}][v]]`, line:[3,4]});
       }
       let at = config.s, remaining = steps;
       if (n) for (let b = 0; remaining && at !== -1; ++b, remaining >>= 1n) if (remaining & 1n) {
         const before = at; at = up[b][at]; state.at = at; state.remaining = String((remaining - 1n) << BigInt(b));
-        save(`2^${b} 回進む`, `${before} → ${at}。立っているビットだけを使います。`, {phase:'問い合わせ', focus:[before,at].filter(v=>v>=0), highlights:[[b,before]], rule:`k の bit ${b} = 1`});
+        save(`2^${b} 回進む`, `${before} → ${at}。立っているビットだけを使います。`, {phase:'問い合わせ', focus:[before,at].filter(v=>v>=0), highlights:[[b,before]], rule:`k の bit ${b} = 1`, line:7, calls:`jump(${config.s}, ${config.k})`});
       }
-      save('移動完了', n ? 'k=0 なら始点自身。途中で遷移が尽きると -1 です。' : '空の遷移表には問い合わせを行いません。', {phase:'完了', result:n ? at : '空'});
+      save('移動完了', n ? 'k=0 なら始点自身。途中で遷移が尽きると -1 です。' : '空の遷移表には問い合わせを行いません。', {phase:'完了', result:n ? at : '空', ...(n ? {line:9, calls:`jump(${config.s}, ${config.k})`} : {})});
       return {config, tree:null, frames};
     }
     const {tree,events} = orient(config);
@@ -115,16 +122,19 @@
       save('探索完了', 'preorder は各頂点1回、walk は成分ごとに 2N−1 回。部分木クエリには preorder を使います。', {phase:'完了',result:mode==='rooted'?`${tree.roots.length} 成分`:`${tree.walk.length} 項`});
     } else if (mode === 'lca') {
       const levels = Math.max(1, Math.floor(Math.log2(n)) + 1), up = [tree.parent.slice()]; state.up = up;
-      save('親と深さを準備', '各成分の根の祖先は -1。表の列は頂点、行は2のべき乗です。');
-      for (let b=1;b<levels;++b) { up.push(up[b-1].map(v=>v===-1?-1:up[b-1][v])); save(`祖先表 2^${b}`, '2^(b−1) 個上を2回たどります。', {phase:'前計算',highlights:Array.from({length:n},(_,v)=>[b,v])}); }
-      let a=config.s,b=config.t;
-      if (tree.component[a] !== tree.component[b]) save('別の成分', '共通祖先と木上のパスはありません。', {phase:'完了',result:-1});
+      save('親と深さを準備', '各成分の根の祖先は -1。表の列は頂点、行は2のべき乗です。', {line:1});
+      for (let b=1;b<levels;++b) { up.push(up[b-1].map(v=>v===-1?-1:up[b-1][v])); save(`祖先表 2^${b}`, '2^(b−1) 個上を2回たどります。', {phase:'前計算',highlights:Array.from({length:n},(_,v)=>[b,v]),line:[3,4]}); }
+      let a=config.s,b=config.t;const call=`lca(${a}, ${b})`;
+      if (tree.component[a] !== tree.component[b]) save('別の成分', '共通祖先と木上のパスはありません。', {phase:'完了',result:-1,line:6,calls:call});
       else {
         if (tree.depth[a] < tree.depth[b]) [a,b]=[b,a];
         let difference=tree.depth[a]-tree.depth[b];
-        for (let bit=0;difference;difference>>=1,++bit) if (difference&1) { const old=a; a=up[bit][a]; save('深さを揃える', `${old} → ${a}。深い側を 2^${bit} 個上げます。`, {phase:'深さ調整',focus:[a,b],highlights:[[bit,old]]}); }
+        // 深さを揃える手順は kth(u, 深さの差) の中（16 行目）
+        const inner=`${call} → kth(${a}, ${difference})`;
+        for (let bit=0;difference;difference>>=1,++bit) if (difference&1) { const old=a; a=up[bit][a]; save('深さを揃える', `${old} → ${a}。深い側を 2^${bit} 個上げます。`, {phase:'深さ調整',focus:[a,b],highlights:[[bit,old]],line:16,calls:inner}); }
+        const same=a===b;
         if (a!==b) {
-          for (let bit=levels-1;bit>=0;--bit) if (up[bit][a]!==up[bit][b]) { const aa=a,bb=b; a=up[bit][a]; b=up[bit][b]; save('異なる祖先まで一緒に上がる', '祖先が異なる最大の段だけ進み、LCAを飛び越さないようにします。', {phase:'同時移動',focus:[a,b],highlights:[[bit,aa],[bit,bb]]}); }
+          for (let bit=levels-1;bit>=0;--bit) if (up[bit][a]!==up[bit][b]) { const aa=a,bb=b; a=up[bit][a]; b=up[bit][b]; save('異なる祖先まで一緒に上がる', '祖先が異なる最大の段だけ進み、LCAを飛び越さないようにします。', {phase:'同時移動',focus:[a,b],highlights:[[bit,aa],[bit,bb]],line:[11,12],calls:call}); }
           a=tree.parent[a];
         }
         const length=tree.dist[config.s]+tree.dist[config.t]-2*tree.dist[a];
@@ -132,7 +142,7 @@
         const downward=[];for(let v=config.t;v!==a;v=tree.parent[v])downward.push(v);
         state.path=upward.concat(downward.reverse());
         const k=BigInt(config.k), jump=k<BigInt(state.path.length)?state.path[Number(k)]:-1;
-        save('LCA とパスを確定', `重み付き距離 ${length} / 辺数 ${state.path.length-1} / k=${config.k} 番目は ${jump}。`, {phase:'完了',focus:[a],result:a,extra:`path: ${state.path.join(' → ')}`,rule:'dist(s,t) = dist(root,s) + dist(root,t) − 2 dist(root,LCA)'});
+        save('LCA とパスを確定', `重み付き距離 ${length} / 辺数 ${state.path.length-1} / k=${config.k} 番目は ${jump}。`, {phase:'完了',focus:[a],result:a,extra:`path: ${state.path.join(' → ')}`,rule:'dist(s,t) = dist(root,s) + dist(root,t) − 2 dist(root,LCA)',line:same?9:13,calls:call});
       }
     } else if (mode === 'diameter') {
       let start=0, best=0, finalPath=[];
@@ -178,7 +188,7 @@
     }
     return {config,tree,frames};
   }
-  const api={MODES,normalize,orient,run};
+  const api={MODES,normalize,orient,run,code:CODE};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.TreeModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

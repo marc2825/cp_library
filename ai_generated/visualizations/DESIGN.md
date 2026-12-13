@@ -159,8 +159,11 @@
 
 いま擬似コードがある図解：
 
+- 区間クエリ：Fenwick Tree と lower_bound
 - Union-Find：Union-Find と連結成分、重み付き Union-Find
+- 静的クエリ：Sparse Table、単調スタック、スライド窓の最小値
 - グラフの探索・最短路・全域木：BFS、DFS（DFS 森）、閉路の検出・復元、トポロジカルソート、0-1 BFS、Dijkstra、Bellman–Ford、Warshall–Floyd、Kruskal、Prim
+- 木：LCA（ダブリング）、ダブリング（k 回先の遷移）
 - 基本数論：GCD・LCM（互除法）、拡張 Euclid の互除法、mod 逆元、mod 累乗（二分累乗）、エラトステネスの篩、最小素因数（SPF）の線形篩、素因数分解（試し割り）、約数の列挙
 - 文字列：Z Algorithm、Prefix Function、KMP 法、接尾辞配列、LCP 配列（Kasai）
 

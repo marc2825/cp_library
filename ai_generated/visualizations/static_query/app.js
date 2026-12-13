@@ -36,7 +36,7 @@
     if (!Number.isInteger(k) || k < 1 || k > 16) throw new Error("窓幅 k は 1〜16 の整数にしてください。");
     let s = M.create(id, a, {order: input.order || "min", strict: (input.strict || "strict") === "strict", direction: input.direction || "previous", aggregation: input.aggregation || "sum", k});
     const steps = [], answers = {};
-    const add = (frames, op) => frames.forEach(f => steps.push({title: f.title, detail: f.detail, op, state: coreState(f.state), s: f.state, active: f.active || []}));
+    const add = (frames, op) => frames.forEach(f => steps.push({title: f.title, detail: f.detail, op, state: coreState(f.state), s: f.state, active: f.active || [], line: f.line}));
     const first = {sparse: ["配列 a を受け取る", "段 0 は a そのもの、段 k は長さ 2^k の区間の最小です。前の段の 2 マスから作ります。"],
       stack: ["入力を受け取る", `${input.direction === "next" ? "右から左" : "左から右"}へ 1 つずつ読み、候補のスタックで最も近い条件を満たす要素を答えます。`],
       window: ["入力を受け取る", `左から 1 つずつ読み、長さ ${k} の窓ができるたびに最良値を出します。`],
@@ -120,7 +120,7 @@
   const coreModes = [
     core("sparse", "区間の積・最小", {
       name: "sparse_table", title: "Sparse Table（冪等な区間の最小）", keywords: "sparse table スパーステーブル RMQ 区間最小 冪等 doubling",
-      fields: [VALUES(16), ORDER], stageNote: "段 k は長さ 2^k の区間",
+      fields: [VALUES(16), ORDER], stageNote: "段 k は長さ 2^k の区間", code: M.code.sparse,
       ops: {prod: {label: "区間の積 prod", args: [L, R], query: true, hint: "[l, r) の最小（最大）。l = r なら単位元 e() です。"}},
       examples: [
         {name: "C++ の使用例", input: {values: [3, 1, 1, 2], order: "min", ops: [["prod", 0, 4], ["prod", 3, 4]]}},
@@ -136,6 +136,7 @@
     }),
     core("stack", "単調な候補・スライド窓", {
       name: "monotonic_stack", title: "単調スタック（最も近い条件を満たす要素）", keywords: "monotonic stack 単調スタック previous smaller next greater 最近傍 nearest",
+      code: M.code.stack,
       fields: [VALUES(16), ORDER,
         {key: "strict", label: "同じ値の扱い", type: "choice", options: [["strict", "厳密（strict = true）"], ["nonstrict", "同じ値も条件を満たす（strict = false）"]]},
         {key: "direction", label: "向き", type: "choice", options: [["previous", "左側を探す previous_better_indices"], ["next", "右側を探す next_better_indices"]]}],
@@ -150,7 +151,8 @@
         "std::less・厳密なら「a[j] < x」の j を探します。厳密でなければ「a[j] ≤ x」です。同じ値を入れて切り替えると違いが見えます。",
         "取り除いた候補は、x がある限り後の要素の答えにもなりません。各要素は 1 回積まれ高々 1 回取り除かれるので、全体で O(n) です。",
         "MonotonicStack::push(x) は左側の答えを返します。右側は next_better_indices が右から左へ同じ手順で求めます。"],
-      omissions: ["図の比較は std::less と std::greater だけです。C++ は任意の Compare を受け取ります。", "candidates()・processed_count()・clear() は図にありません。"],
+      omissions: ["図の比較は std::less と std::greater だけです。C++ は任意の Compare を受け取ります。", "candidates()・processed_count()・clear() は図にありません。",
+        "擬似コードの「t が x より良い」は strict = true のときの条件です。strict = false では「t が x と同じか、より良い」ときに抜けます。読む順は previous_better_indices が左から、next_better_indices が右からです。"],
     }),
     core("queue", "単調な候補・スライド窓", {
       name: "monotonic_queue", title: "単調キュー（FIFO の最良値）", keywords: "monotonic queue 単調キュー deque 最小値 キュー sliding",
@@ -173,7 +175,7 @@
     core("window", "単調な候補・スライド窓", {
       name: "sliding_window_minimum", title: "スライド窓の最小値", keywords: "sliding window minimum スライド最小値 スライド窓 argmin 単調キュー",
       fields: [VALUES(16), {key: "k", label: "窓幅 k", type: "number", hint: "1〜16 の整数。"}, ORDER],
-      stageNote: "窓を 1 つずつ右へ", resultLabels: {minimum: "sliding_window_minimum(a, k)", argmin: "sliding_window_argmin(a, k)"},
+      stageNote: "窓を 1 つずつ右へ", resultLabels: {minimum: "sliding_window_minimum(a, k)", argmin: "sliding_window_argmin(a, k)"}, code: M.code.window,
       legend: [LEGEND.now, LEGEND.outside, LEGEND.changed],
       examples: [
         {name: "C++ の使用例", input: {values: [4, 2, 2, 5, 1], k: 3, order: "min"}},
@@ -183,7 +185,8 @@
       points: ["単調キューに a を左から入れます。窓が k 個になったら最良値を出し、次の要素を入れる前に最も古い要素を pop します。",
         "argmin は元の配列の添字です。同じ値なら最も左を答え、それが窓から出たら次の同じ値に移ります。",
         "各要素は候補に 1 回入り高々 1 回出るので、全体で O(n) です。"],
-      omissions: ["a の長さが k 未満なら答えは空です。", "図の比較は std::less と std::greater だけです。"],
+      omissions: ["a の長さが k 未満なら答えは空です。", "図の比較は std::less と std::greater だけです。",
+        "擬似コードは MonotonicQueue の pop()・push(x)・best() を展開して書いています。l と r は、窓の左端と右端の添字（C++ の left_・right_）です。"],
     }),
     core("swag", "単調な候補・スライド窓", {
       name: "swag", title: "SWAG（2 本のスタックで作るキュー）", keywords: "SWAG sliding window aggregation 2 スタック キュー 集約 非可換",

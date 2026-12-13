@@ -168,7 +168,7 @@
       const {config, tree, frames} = trace;
       if (mode === "lca" && BigInt(config.k) > LLONG_MAX) fail("jump の k は long long の範囲（0〜9223372036854775807）にしてください。");
       const steps = frames.map(s => ({title: s.title, detail: [s.description, s.rule ? `式：${s.rule}` : "", s.extra].filter(Boolean).join(" "), op: 0,
-        state: coreState(mode, s), panels: corePanels(mode, s, config, tree)}));
+        state: coreState(mode, s), panels: corePanels(mode, s, config, tree), line: s.line, calls: s.calls}));
       return {steps, answers: {}, result: coreResult(mode, frames[frames.length - 1], config, tree)};
     };
   }
@@ -218,7 +218,7 @@
       name: "doubling_lca", title: "LCA（ダブリング）", keywords: "lca 最小共通祖先 lowest common ancestor doubling ダブリング jump kth_ancestor distance パス",
       fields: [nField(12), CORE_EDGES, ROOT, numField("s", "始点 s", "0〜n − 1。"), numField("t", "終点 t", "0〜n − 1。"),
         {key: "k", label: "jump(s, t, k) の k", type: "string", hint: "0 以上の整数（long long の範囲）。s から数えて k 番目（0 始まり）のパス上の頂点。"}],
-      stageNote: "up[b][v]（2^b 個上の祖先）を作り、深い方を差の分だけ上げてから、祖先が違う段だけ 2 頂点を一緒に上げる",
+      stageNote: "up[b][v]（2^b 個上の祖先）を作り、深い方を差の分だけ上げてから、祖先が違う段だけ 2 頂点を一緒に上げる", code: M.code.lca,
       resultLabels: {lca: "lca(s, t)", distance: "distance(s, t)", edge_distance: "edge_distance(s, t)", vertex_path: "vertex_path(s, t)", jump: "jump(s, t, k)", note: "注意"},
       examples: [
         {name: "C++ の使用例", input: {n: 4, edges: DOC4W, root: 0, s: 2, t: 3, k: "1"}},
@@ -230,13 +230,14 @@
         "lca(u, v)：深い方を深さの差だけ上げます（差を 2 進数に分けて up を使う）。同じ頂点になれば答え。違えば上の段から順に、祖先が違う段だけ 2 頂点を一緒に上げ、最後に親が LCA です。",
         "distance は distance_from_root の差、edge_distance は深さの差から求めます。jump(s, t, k) は s → t のパスの k 番目（0 始まり）で、範囲外・別の成分なら −1。",
         "前処理 O(n log n)、1 回の問い合わせ O(log n)。"],
-      omissions: ["頂点は 12 個、重みは ±50 までにしています。"],
+      omissions: ["頂点は 12 個、重みは ±50 までにしています。",
+        "擬似コードでは kth_ancestor を kth と短く書き、up[k − 1][−1] = −1 とみなして C++ の「−1 なら飛ばす」を省いています。図の最後の手順は lca に続けて distance・vertex_path・jump の答えも出します。"],
     }),
     core("lifting", G_BASIC, {
       name: "binary_lifting", title: "ダブリング（k 回先の遷移）", keywords: "binary lifting ダブリング doubling jump 遷移 functional graph k 回先 2 のべき",
       fields: [nField(12), numbersField("next", "遷移先 next（頂点 0 から順に。−1 は「無い」）", "n 個の −1〜n − 1 の整数。閉路があってもかまいません。"),
         numField("s", "始点 v", "0〜n − 1。"), {key: "k", label: "回数 k", type: "string", hint: "0〜18446744073709551615（uint64）。"}],
-      stageNote: "up[b][v]（2^b 回先）を作り、k を 2 進数に分けて、立っているビットの段だけ進む",
+      stageNote: "up[b][v]（2^b 回先）を作り、k を 2 進数に分けて、立っているビットの段だけ進む", code: M.code.lifting,
       resultLabels: {jump: "jump(v, k)", levels: "up.size()（段の数）", note: "注意"},
       examples: [
         {name: "C++ の使用例（jump(0, 10^18)）", input: {n: 4, next: [1, 2, 0, -1], s: 0, k: "1000000000000000000"}},
@@ -248,7 +249,8 @@
         "up[0] = next、up[b][v] = up[b − 1][up[b − 1][v]]（途中で −1 なら −1）。",
         "jump(v, k) は k の下のビットから見て、立っているビット b で v = up[b][v] とします。−1 になったらそこで終わり、k = 0 なら v 自身です。",
         "段の数は max_steps（既定は uint64 の最大値で 64 段）で決まり、max_steps を超える k は out_of_range。構築 O(n log max_steps)、問い合わせ O(log k)。"],
-      omissions: ["頂点は 12 個までにしています。", "図は max_steps = k として、k に要る段だけを作ります（C++ の既定では 64 段を作ります）。"],
+      omissions: ["頂点は 12 個までにしています。", "図は max_steps = k として、k に要る段だけを作ります（C++ の既定では 64 段を作ります）。",
+        "擬似コードでは up[b − 1][−1] = −1 とみなし、C++ の「−1 なら飛ばす」を省いています。"],
     }),
     core("dp", G_DP, {
       name: "tree_dp", title: "木 DP（独立集合の数）", keywords: "tree dp 木dp 独立集合 postorder 帰りがけ merge add_vertex lift",

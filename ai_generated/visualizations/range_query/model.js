@@ -6,6 +6,12 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const modes = ["fenwick", "segtree", "lazy", "dual", "range-bit"];
+  // 擬似コード（range_query/fenwick_tree.hpp に沿う）。Fenwick Tree の frame.line はこの行番号（1 始まり）、frame.calls は呼び出し中の経路
+  const code = {
+    fenwick: ["add(p, x): i ← p + 1", "  while i ≤ n:", "    bit[i] += x; i += i & −i", "sum(r): s ← 0; i ← r", "  while i > 0:", "    s += bit[i]; i −= i & −i", "  return s",
+      "sum(l, r) = sum(r) − sum(l)", "set(p, x) = add(p, x − get(p))", "lower_bound(w):", "  if w ≤ 0: return 0", "  p ← 0; step ← 2^⌊log₂ n⌋", "  for (; step > 0; step /= 2):", "    q ← p + step",
+      "    if q ≤ n かつ bit[q] < w:", "      w −= bit[q]; p ← q", "  return p"],
+  };
   const clone = x => JSON.parse(JSON.stringify(x));
   const id = () => ({a: 1, b: 0});
   function safe(x) {
@@ -70,7 +76,10 @@
   }
   function run(initial, operation) {
     const s = clone(initial), op = clone(operation), frames = [];
-    const emit = (title, detail, active = [], result = null) => frames.push({state: clone(s), title, detail, active, result});
+    // Fenwick Tree だけ行と呼び出しの経路を持たせる（line を渡さない手順は、どの行も塗らない）
+    let calls = null;
+    const emit = (title, detail, active = [], result = null, line = null) => frames.push({state: clone(s), title, detail, active, result,
+      ...(s.mode === "fenwick" && line !== null ? {line, calls} : {})});
     const integer = x => { if (!Number.isSafeInteger(x)) throw new Error("整数を入力してください。"); return x; };
     const point = p => { integer(p); if (p < 0 || p >= s.n) throw new Error("添字 p は 0 以上、要素数未満です。"); };
     const interval = (l, r) => {
@@ -93,7 +102,7 @@
       const bit = which === "B2" ? s.weighted : s.bit;
       for (let k = p + 1; k <= s.n; k += k & -k) {
         bit[k] = safe(bit[k] + x);
-        emit(`${which}[${k}] += ${x}`, `区間 [${k - (k & -k)}, ${k}) の和を変更。次は i += lowbit(i) で上位の区間へ進みます。`, [k]);
+        emit(`${which}[${k}] += ${x}`, `区間 [${k - (k & -k)}, ${k}) の和を変更。次は i += lowbit(i) で上位の区間へ進みます。`, [k], null, 3);
       }
     }
     function sumBit(which, r) {
@@ -101,7 +110,7 @@
       let value = 0;
       for (let k = r; k > 0; k -= k & -k) {
         value = safe(value + bit[k]);
-        emit(`${which} prefix(${r}): 累計 ${value}`, `[${k - (k & -k)}, ${k}) の ${bit[k]} を加えます。次は i -= lowbit(i) で未集計の左側へ進みます。`, [k]);
+        emit(`${which} prefix(${r}): 累計 ${value}`, `[${k - (k & -k)}, ${k}) の ${bit[k]} を加えます。次は i -= lowbit(i) で未集計の左側へ進みます。`, [k], null, 6);
       }
       return value;
     }
@@ -157,21 +166,29 @@
     }
     let result = null, label = "更新完了";
     if (op.type === "lower") {
+      calls = `lower_bound(${op.w})`;
       let p = 0, remaining = op.w, step = 1;
       while (step <= s.n / 2) step *= 2;
       if (remaining > 0) for (; step > 0; step = Math.floor(step / 2)) {
         const next = p + step;
-        if (next > s.n) { emit(`幅 ${step}: 配列外`, `候補 ${next} は n=${s.n} より大きいので飛ばします。`); continue; }
+        if (next > s.n) { emit(`幅 ${step}: 配列外`, `候補 ${next} は n=${s.n} より大きいので飛ばします。`, [], null, [14, 15]); continue; }
         const take = s.bit[next] < remaining;
-        emit(`幅 ${step}: 候補 ${next} を${take ? "採用" : "見送り"}`, `残り目標 ${remaining} と BIT[${next}]=${s.bit[next]} を比較。${take ? "目標未満なのでこのブロックを飛ばします。" : "ここまで進むと目標以上なので、幅を半分にします。"}`, [next]);
+        emit(`幅 ${step}: 候補 ${next} を${take ? "採用" : "見送り"}`, `残り目標 ${remaining} と BIT[${next}]=${s.bit[next]} を比較。${take ? "目標未満なのでこのブロックを飛ばします。" : "ここまで進むと目標以上なので、幅を半分にします。"}`, [next], null, take ? [14, 15, 16] : [14, 15]);
         if (take) { remaining = safe(remaining - s.bit[next]); p = next; }
       }
       result = p; label = `lower_bound(${op.w}) = ${p}`;
-      emit(label, p === s.n ? "該当なし。要素数 n を返します。" : op.w <= 0 ? "非正の目標は 0 を返します。" : `最初に累積和が目標以上になる要素の添字は ${p} です。`, [], result);
+      emit(label, p === s.n ? "該当なし。要素数 n を返します。" : op.w <= 0 ? "非正の目標は 0 を返します。" : `最初に累積和が目標以上になる要素の添字は ${p} です。`, [], result, op.w <= 0 ? 11 : 17);
     } else if (s.mode === "fenwick") {
-      if (op.type === "add") addBit("BIT", op.p, op.x);
-      else if (op.type === "set") addBit("BIT", op.p, safe(op.x - (prefix(s.bit, op.p + 1) - prefix(s.bit, op.p))));
-      else { result = safe(sumBit("BIT", op.r) - sumBit("BIT", op.l)); label = `sum(${op.l}, ${op.r}) = ${result}`; }
+      if (op.type === "add") { calls = `add(${op.p}, ${op.x})`; addBit("BIT", op.p, op.x); }
+      else if (op.type === "set") {
+        const delta = safe(op.x - (prefix(s.bit, op.p + 1) - prefix(s.bit, op.p)));
+        calls = `set(${op.p}, ${op.x}) → add(${op.p}, ${delta})`; addBit("BIT", op.p, delta); calls = `set(${op.p}, ${op.x})`;
+      } else {
+        const outer = `sum(${op.l}, ${op.r})`;
+        calls = `${outer} → sum(${op.r})`; const right = sumBit("BIT", op.r);
+        calls = `${outer} → sum(${op.l})`; const left = sumBit("BIT", op.l);
+        calls = outer; result = safe(right - left); label = `${outer} = ${result}`;
+      }
     } else if (s.mode === "range-bit") {
       if (op.type === "add" && op.l !== op.r) {
         addBit("B1", op.l, op.x); addBit("B2", op.l, safe(op.l * op.x));
@@ -195,9 +212,10 @@
     const done = result === null ? (lazyLike ? "更新を反映しました。続けて問い合わせると、保留がいつ子へ渡るか確かめられます。" : "更新を反映しました。")
       : s.mode === "fenwick" ? "sum(r) − sum(l) で区間和を求めました。" : s.mode === "range-bit" ? "prefix(r) − prefix(l) で区間和を求めました。"
       : op.type === "get" ? "葉の値を読みました。" : "区間の分解と集約が完了しました。";
-    if (op.type !== "lower") emit(label, done, [], result);
+    // 加算は while を抜けたところ（2 行目）、代入と区間和はその関数の行で終える
+    if (op.type !== "lower") emit(label, done, [], result, op.type === "add" ? 2 : op.type === "set" ? 9 : 8);
     frames[frames.length - 1].stable = true;
     return {state: s, frames, result};
   }
-  return {modes, create, run, values, compose, mapping};
+  return {modes, create, run, values, compose, mapping, code};
 });

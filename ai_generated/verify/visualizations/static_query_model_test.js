@@ -97,4 +97,33 @@ fixture.operations.forEach((request,i)=>{deque=operate(deque,request).state;asse
 for(const type of ["pop_front","pop_back"])assert.throws(()=>M.run(M.create("swag_deque",[]),{type}),/空/);
 assert.throws(()=>M.run(M.create("swag_deque",[]),{type:"push_front",value:1.5}),/整数/);
 assert.equal(M.run(M.create("swag_deque",[]),{type:"query"}).result,"");
-console.log(`static visualization model: 160 seeded arrays, ${operations} operations, 6 modes, deque rebalancing, C++ fixtures and snapshots passed`);
+// 擬似コードの行：Sparse Table・単調スタック・スライド窓では、操作の最初と最後のほかの手順が題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる
+{
+  const rules={
+    sparse:[[/^段 0:/,[2,3]],[/^段 \d+:/,[5,6,7,8,9]],[/^空区間/,[11]],[/を選ぶ$/,[12]],[/^prod\(/,[13,14]]],
+    stack:[[/を取り除く$/,[3,4,5]],[/の最近傍 =/,[6]],[/を積む$/,[7]]],
+    window:[[/後ろから取り除く$/,[8]],[/を追加$/,[9]],[/期限切れ$/,[3,4,5]],[/^論理要素/,[3,5]],[/^窓 \[/,[10,11]]],
+  };
+  // 見出し・ループ・while の行と、手順にならない return
+  const unused={sparse:[1,4,10],stack:[1,2,8],window:[1,2,6,7,12]};
+  for(const mode of Object.keys(rules)){
+    const hit=new Set();
+    const look=frames=>{
+      assert.equal(frames[0].line,undefined);assert.equal(frames.at(-1).line,undefined);
+      for(const f of frames.slice(1,-1)){
+        const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+        const lines=[].concat(f.line);assert.deepEqual(lines,rule[1],`${mode}: "${f.title}"`);lines.forEach(x=>hit.add(x));
+      }
+    };
+    for(let trial=0;trial<80;++trial){
+      const n=1+random(12),a=Array.from({length:n},()=>random(7)),order=random(2)?"min":"max";
+      let s=M.create(mode,a,{order,strict:!!random(2),direction:random(2)?"previous":"next",k:1+random(4)});
+      if(mode==="sparse"){let r=M.run(s,{type:"build"});look(r.frames);s=r.state;for(let q=0;q<6;++q){const l=random(n+1),rr=l+random(n-l+1);look(M.run(s,{type:"query",l,r:rr}).frames);}}
+      else while(s.cursor<n){const r=M.run(s,{type:"step"});look(r.frames);s=r.state;}
+    }
+    assert.deepEqual(M.code[mode].map((_,i)=>i+1).filter(x=>!hit.has(x)&&!unused[mode].includes(x)),[],`${mode}: lines never highlighted`);
+  }
+  // 単調キュー・SWAG は同じ関数を通るが、擬似コードを持たないので行も持たない
+  assert.ok(M.run(M.create("queue",[]),{type:"push",value:3}).frames.every(f=>f.line===undefined));
+}
+console.log(`static visualization model: 160 seeded arrays, ${operations} operations, 6 modes, deque rebalancing, C++ fixtures, snapshots and pseudo-code lines passed`);

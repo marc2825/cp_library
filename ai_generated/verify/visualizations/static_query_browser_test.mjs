@@ -226,6 +226,25 @@ try {
   await load("wavelet");
   await check("document.querySelector('#figure .levels')!==null && document.querySelector('#figure table')!==null");
 
+  // ---- 擬似コード：Sparse Table・単調スタック・スライド窓は、最初の手順のほかはどの手順でも行を塗る。単調キューには欄を出さない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  for(const [mode,count,first,last] of [["sparse",14,"2,3","13,14"],["stack",8,"6","7"],["window",12,"9","10,11"]]){
+    await load(mode);
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count} && ${nowLines}===''`);
+    await check(`(()=>{for(let i=1;i<Viewer.current.steps;i++){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));if(!document.querySelector('#code li.now'))return false;}return true;})()`);
+    await check(`${nowLines}==='${last}'`);
+    await key("Home");
+    await key("ArrowRight");
+    await check(`${nowLines}==='${first}'`);
+  }
+  // 2 つ目の例の最後は空区間 prod(3, 3) なので、e() を返す行
+  await load("sparse");
+  await click('[data-example="1"]');
+  await key("End");
+  await check(`${nowLines}==='11'`);
+  await load("queue");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く ------------------------------------------------------------------------
   await load("sparse");
   await key("k",{ctrl:true});
@@ -244,7 +263,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`static-query browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, sparse/stack/queue/window/SWAG checks, levels/grid/tree figures, input errors, search and 390px passed`);
+  console.log(`static-query browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, sparse/stack/queue/window/SWAG checks, pseudo-code lines, levels/grid/tree figures, input errors, search and 390px passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;
