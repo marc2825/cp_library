@@ -34,7 +34,7 @@
   const LEGEND = [["now", "いま見ている値・マス・区間"], ["changed", "この手順で変わった値・結果"], ["outside", "範囲の外・削除済み・読み終えた所"]];
   const LEGEND_GEO = [["now", "いま見ている点・区間"], ["changed", "この手順で求めた点・区間"], ["geo-line", "線・区間"]];
   const MODELS = {M: () => BUModint, E: () => BUEnumeration, S: () => BUSearch, T: () => BUStructure, Y: () => BUMemory};
-  const mode = (id, model, menuGroup, def) => ({legend: LEGEND, ...def, id, menuGroup, doc: doc(id), source: code(id),
+  const mode = (id, model, menuGroup, def) => ({legend: LEGEND, ...def, id, menuGroup, doc: doc(id), source: code(id), code: (MODELS[model]().code || {})[id],
     run: input => MODELS[model]().run(id, input), draw: drawPanels});
   const str = (key, label, hint) => ({key, label, type: "string", hint});
   const choice = (key, label, options, hint) => ({key, label, type: "choice", options, hint});
@@ -330,7 +330,8 @@
       points: ["C++ には can_add(r)（r を足しても有効か見るだけ）・add(r)・remove(l) の 3 つを渡します。条件は「部分区間でも成り立つ」（空の区間は有効）ことが必要です。",
         "各 l について、can_add が true の間 r を進め、right[l] = r を記録してから remove(l) します。r は戻らないので、全体で add・remove は高々 n 回ずつです。",
         "longest() は right[l] − l が最大の区間（同じなら左端が小さい方）、count() は Σ(right[l] − l) です。"],
-      omissions: ["C++ では条件を関数で渡します。図では 3 種類から選びます。", RANDOM],
+      omissions: ["C++ では条件を関数で渡します。図では 3 種類から選びます。", RANDOM,
+        "擬似コードの can_add・add・remove は C++ に渡す 3 つの関数です。手順「l = …」では、足す・right[l] を決める・remove（か r++）までをまとめて塗ります。"],
     }),
     mode("maximum_subarray", "S", G3, {
       title: "最大部分配列 maximum_subarray（Kadane 法）", keywords: "maximum subarray kadane 最大部分和 区間 和 連続",
@@ -344,7 +345,8 @@
       points: ["Kadane 法：i で終わる区間の最大の和 sum を、sum + a[i] と a[i] の大きい方で更新します。全体の最大を best に記録します。",
         "同じ和なら (left, right) が辞書順で小さい区間を選びます。allow_empty なら和 0 の空の区間 [0, 0) も候補で、すべて負なら空を返します。",
         "和は checked_add で足し、要素の型で溢れたら overflow_error を投げます。"],
-      omissions: [RANDOM],
+      omissions: [RANDOM,
+        "擬似コードの「best より大きい」は、和が大きいか、和が同じで区間 (left, right) が辞書順で小さいことです。allow_empty でなければ best は「なし」から始め、空の列なら nullopt を返します。"],
     }),
     mode("meet_in_the_middle", "S", G3, {
       title: "半分全列挙 MeetInTheMiddle", keywords: "meet in the middle 半分全列挙 部分和 best_leq count_leq count_equal 2^(n/2)",
@@ -556,7 +558,8 @@
         {name: "int8 の端", input: {type: "int8", keys: "127 -128 0 -1 1"}}],
       points: ["各レコードのキーを 1 回だけ求め、符号なしの整数に直します。符号つきなら最上位ビットを反転して、負の値が先に来るようにします。",
         "下位バイトから 1 バイトずつ、256 個のバケツの安定な計数ソートを（キーのバイト数）回行います。同じキーのレコードは元の順を保ちます。"],
-      omissions: [RANDOM],
+      omissions: [RANDOM,
+        "擬似コードの「符号なしに直したキー」は、符号つきなら最上位ビットを反転した値です。最後に並べ直す 10 行目に当たる手順はありません（最後のバイトの手順で並びが確定します）。"],
     }),
     // ================================ ハッシュ・メモリ・入出力 ================================
     mode("seeded_hash", "Y", G5, {

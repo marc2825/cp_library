@@ -15,6 +15,13 @@
   const s = x => String(x);
   const min = (a, b) => (a < b ? a : b), max = (a, b) => (a < b ? b : a);
 
+  // 擬似コード：C++ の処理の順に合わせる。手順の line はこの配列の 1 始まりの行番号（直前に emit した手順に付ける）
+  const CODE = {
+    two_pointers: ["r ← 0", "for l ← 0 to n − 1:", "  while r < n and can_add(r):", "    add(r); r++", "  right[l] ← r", "  if l < r: remove(l)", "  else: r++", "return right"],
+    maximum_subarray: ["best ← allow_empty ? 空 : なし", "sum ← 0; left ← 0", "for i ← 0 to n − 1:", "  if sum < 0:", "    sum ← 0; left ← i", "  sum ← sum + a[i]", "  if sum が best より大きい:", "    best ← (sum, left, i + 1)", "return best"],
+  };
+  const mark = (steps, line) => { steps[steps.length - 1].line = line; };
+
   // ================================ two_pointers ================================
   const CONDITIONS = {sum: "区間の和 ≤ K（a は 0 以上）", distinct: "区間の値がすべて異なる", range: "区間の最大 − 最小 ≤ K"};
   function twoPointers(inp) {
@@ -38,6 +45,7 @@
     const stateText = () => (cond === "sum" ? `和 ${sum}` : cond === "distinct" ? `値 {${win.join(", ")}}` : win.length ? `最大 ${win.reduce(max)}・最小 ${win.reduce(min)}` : "空");
     emit("入力", `条件「${CONDITIONS[cond]}」${cond === "distinct" ? "" : `（K = ${K}）`}。部分区間をとっても条件が保たれる（空の区間は有効）ので、左端 l を 1 つ進めても右端 r は戻りません。C++ には can_add(r)（r を足しても有効か見るだけ）・add(r)・remove(l) の 3 つを渡します。`,
       {}, panels(0, 0));
+    mark(steps, 1);
     let r = 0;
     for (let l = 0; l < n; ++l) {
       const added = [];
@@ -46,11 +54,13 @@
       const blocked = r < n ? `a[${r}] = ${a[r]} を足すと条件を満たさないので止まります` : "右端が n に達しました";
       emit(`l = ${l}`, `${added.length ? `a[${added.join("], a[")}] を足し、` : ""}${blocked}。right[${l}] = ${r}（今の窓は ${stateText()}）。${l < r ? `次へ進むため a[${l}] を remove します。` : `a[${l}] だけでも条件を満たさないので、有効な区間はありません（足していないので remove せず、r を 1 進めます）。`}`,
         {l, r}, panels(l, r));
+      mark(steps, [...(added.length ? [4] : []), 5, l < r ? 6 : 7]);
       if (l < r) remove(l); else ++r;
     }
     let best = [0, 0], count = 0n;
     right.forEach((rr, l) => { if (rr - l > best[1] - best[0]) best = [l, rr]; count += BigInt(rr - l); });
     emit("結果", `longest() は最も長い [l, right[l])（同じ長さなら l が小さい方）= [${best[0]}, ${best[1]})、count() は有効な空でない区間の個数 Σ(right[l] − l) = ${count}。`, {}, panels(best[0], best[1]));
+    mark(steps, 8);
     return {steps, result: {right: right.join(" ") || "（空）", longest: `[${best[0]}, ${best[1]})`, count: s(count)}, raw: `${right.join(",") || "-"} ${best[0]} ${best[1]} ${count}`};
   }
 
@@ -63,6 +73,7 @@
       vars("状態", [["sum（i で終わる最大の和）", s(sum)], ["left", s(left)], ["best", best ? `${best.sum}（[${best.left}, ${best.right})）` : "まだない"]])];
     emit("入力", `Kadane 法：i で終わる区間の最大の和 sum を左から更新します。sum が負になったら捨てて i から始め直します。${allow ? "allow_empty = true なので、空の区間（和 0、[0, 0)）を最初の best にします。" : "allow_empty = false なので、空の列なら nullopt です。"}同じ和なら (left, right) が辞書順で小さい区間を選びます。`,
       {}, panels(-1));
+    mark(steps, [1, 2]);
     for (let i = 0; i < a.length; ++i) {
       const reset = sum < 0n;
       if (reset) { sum = 0n; left = i; }
@@ -73,9 +84,11 @@
       if (better) best = {sum, left, right: i + 1};
       emit(`i = ${i}（a[i] = ${a[i]}）`, `${reset ? "前の sum が負なので捨て、left = i から始め直します。" : ""}sum = ${sum}（区間 [${left}, ${i + 1})）。${better ? "best を更新します。" : `best（${best.sum}）より良くないのでそのまま。`}`,
         {sum, left}, panels(i));
+      mark(steps, [...(reset ? [5] : []), 6, ...(better ? [8] : [])]);
     }
     const res = best ? {sum: s(best.sum), left: s(best.left), right: s(best.right)} : {sum: "nullopt", left: "—", right: "—"};
     emit("結果", best ? `最大の和は ${best.sum}、区間は [${best.left}, ${best.right})。` : "空の列で allow_empty = false なので nullopt です。", {}, panels(-1));
+    mark(steps, 9);
     return {steps, result: res, raw: best ? `${best.sum} ${best.left} ${best.right}` : "nullopt"};
   }
 
@@ -439,7 +452,7 @@
   const api = {MODES: Object.keys(MODELS), run(id, inp) {
     if (!MODELS[id]) fail("内部エラー：モードが分かりません。");
     return guard(MODELS[id])(inp);
-  }, fixed6};
+  }, fixed6, code: CODE};
   if (node) module.exports = api;
   else root.BUSearch = api;
 })(typeof window !== "undefined" ? window : globalThis);

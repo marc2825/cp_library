@@ -57,4 +57,36 @@ for(const [mode,change,message]of [
 ]){assert.throws(()=>M.run({...M.defaults(mode),...change}),e=>e.message.includes(message));rejections++;}
 for(const mode of M.MODES){const data=M.run(M.scenario(mode,'huge'));cases++;snapshots+=data.frames.length;assert.deepEqual(data.result,mode==='berlekamp'?[1n,1n]:[15n]);if(mode==='berlekamp')assert.equal(data.target,15n);}
 for(const mode of ['matrix','kitamasa']){const raw={...M.defaults(mode),a:'-2147483648',b:'1',n:'18446744073709551615',modulus:'1000000007'};const data=M.run(raw);cases++;snapshots+=data.frames.length;assert.deepEqual(data.result,[852516373n]);}
+// 擬似コードの行（Kitamasa 法・Berlekamp–Massey）：手順の題から決まる行と呼び出しを指し、塗らないと決めた行のほかはどの行も一度は塗られる。ほかの図解は行を持たない
+{
+  const K='kitamasa(a, c, n)';
+  const rules={
+    kitamasa:[[/^入力と係数の順序/,undefined],[/^Kitamasa: 単位の重み/,[3],K],[/^Kitamasa: 係数を掛ける/,[12],/^kitamasa\(a, c, n\) → combine\((r|b), b\)$/],[/^Kitamasa: X\^\d+を還元/,[14],/^kitamasa\(a, c, n\) → combine\((r|b), b\)$/],
+      [/^Kitamasa: bit \d+を採用/,[6],K],[/^計算の完了/,f=>f.initialLookup?[2]:[10],K]],
+    berlekamp:[[/^入力と係数の順序/,[1,2]],[/^BM: 観測\d+の不一致量/,[4]],[/^BM: 不一致なし/,[5]],[/^BM: 次数を増やして補正/,[6,7,9,10]],[/^BM: 同じ次数で補正/,[6,7,11]],[/^BM: 漸化式の係数へ変換/,[12]],[/^計算の完了/,undefined]],
+  };
+  // 関数の見出し・while・if の条件だけの行、b ← combine(b, b) の代入（中の手順は combine の行を塗る）、combine の for と return
+  const unused={kitamasa:[1,4,5,7,8,9,11,13,15],berlekamp:[3,8]};
+  let x=2654435761;const rnd=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  const list=(n,f)=>Array.from({length:n},f).join(' ');
+  const inputs=mode=>{const d=1+rnd(3);return mode==='kitamasa'?{...M.defaults(mode),a:list(d,()=>rnd(17)),b:list(d,()=>rnd(17)),n:String(rnd(40)),modulus:['17','998244353','12'][rnd(3)]}
+    :{...M.defaults(mode),a:list(rnd(10),()=>rnd(4)?rnd(17):0),n:String(rnd(30)),modulus:['17','998244353'][rnd(2)]};};
+  for(const mode of Object.keys(rules)){
+    const hit=new Set();
+    for(let trial=0;trial<200;++trial){
+      const {frames}=M.run(inputs(mode));
+      for(const f of frames){
+        const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+        const want=typeof rule[1]==='function'?rule[1](f):rule[1];
+        assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),want,`${mode}: "${f.title}"`);
+        if(rule[2]===undefined)assert.equal(f.calls,undefined,`${mode}: calls of "${f.title}"`);
+        else if(typeof rule[2]==='string')assert.equal(f.calls,rule[2]);else assert.match(f.calls,rule[2]);
+        for(const line of [].concat(f.line??[])){assert.ok(line>=1&&line<=M.code[mode].length);hit.add(line);}
+      }
+    }
+    assert.deepEqual(M.code[mode].map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+    for(const line of M.code[mode])assert.ok([...line].reduce((w,ch)=>w+(ch.charCodeAt(0)>0x2e7f?2:1),0)<=30,`${mode}: "${line}" is wider than 30 columns`);
+  }
+  for(const mode of M.MODES.filter(mode=>!M.code[mode]))assert.ok(M.run(M.defaults(mode)).frames.every(f=>!('line' in f)&&!('calls' in f)),mode);
+}
 console.log(`linear recurrence model: ${cases} inputs / ${snapshots} snapshots, ${rejections} rejected inputs; direct transitions, every polynomial reduction, Gaussian minimum orders, BM discrepancies and generating-function invariants passed`);

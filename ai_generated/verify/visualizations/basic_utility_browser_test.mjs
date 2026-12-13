@@ -166,6 +166,23 @@ try {
     assert.deepEqual((await current()).result,was);
   }
 
+  // ---- 擬似コード：尺取り法・最大部分配列和・基数ソートはどの手順でも行を塗る。ほかの図解には付けない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  for(const [mode,count,first,last] of [["two_pointers",8,"1","8"],["maximum_subarray",9,"1,2","9"],["radix_sort",10,"1,2","4,5,6,8,9"]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count} && ${nowLines}==='${first}'`);
+    await check(`(()=>{for(let i=1;i<Viewer.current.steps;i++){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));if(!document.querySelector('#code li.now'))return false;}return true;})()`);
+    await check(`${nowLines}==='${last}'`);
+  }
+  // 最大部分配列和の C++ の使用例（-2 3 -1 3 -5）：i = 1 は前の sum が負なので捨てて始め直し、best も更新する
+  await load("maximum_subarray");
+  await key("Home");
+  await key("ArrowRight");
+  await key("ArrowRight");
+  await check(`${nowLines}==='5,6,8'`);
+  for(const mode of ["static_modint","unimodal_search","range_set","hash_map"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("static_modint");
   await key("k",{ctrl:true});

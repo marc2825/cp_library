@@ -33,20 +33,25 @@ function parse(raw){
  }
  return {mode,a,b,n,p,source,matrix};
 }
+// 擬似コード：C++ の処理の順に合わせる。手順の line はこの配列の 1 始まりの行番号、calls は呼び出し中の関数
+const CODE={kitamasa:['kitamasa(a, c, n):','  if n < d: return a[n]','  r ← 1; b ← X','  while n > 0:','    if n が奇数:','      r ← combine(r, b)','    if n > 1:','      b ← combine(b, b)','    n ← n / 2','  return Σ r[i]·a[i]','combine(x, y):','  p ← x·y（多項式の積）','  for i ← 2d − 2 down to d:','    p[i]·X^i を c で低い次へ','  return p[0..d−1]'],
+ berlekamp:['C ← [1]; B ← [1]; L ← 0','m ← 1; b ← 1','for i ← 0 to |s| − 1:','  d ← s[i] + Σ C[j]·s[i−j]','  if d = 0: m++; continue','  T ← C','  C ← C − (d/b)·x^m·B','  if 2L ≤ i:','    L ← i + 1 − L','    B ← T; b ← d; m ← 1','  else: m++','return −C[1..L]']};
 function run(raw){
  const config=parse(raw),{mode,a,b,n,p}=config,frames=[];
+ // このモードの擬似コードの行（と呼び出し）。ほかのモードでは何も足さない
+ const LN=(m,line,calls)=>mode===m?{line,...(calls?{calls}:{})}:{};
  function emit(title,description,rows=[],formula='',extra={}){frames.push(structuredClone({title,description,rows:rows.map(([name,values])=>({name,values})),formula,result:null,...extra}));}
  function done(result,extra={}){emit('計算の完了','指定した法で正規化した結果です。',[['結果',result]],'',{result,...extra});return {config,frames,result,...extra};}
- emit('入力と係数の順序','c[0]は直前、c[1]は2つ前の項に掛ける係数です。',[['初期値／観測',a],['係数c',b]],'a[t] = Σ c[j] a[t-1-j]');
- function combine(left,right,c,trace=true){
-  const d=c.length,r=product(left,right,p);if(trace)emit('Kitamasa: 係数を掛ける','初期項の重みを多項式とみなして積を作ります。',[['左',left],['右',right],['積',r]],'重み = 左*右 mod F(X)',{stage:'multiply'});
-  for(let i=r.length-1;i>=d;--i){const value=r[i];for(let j=0;j<d;++j)r[i-1-j]=(r[i-1-j]+value*c[j])%p;r[i]=0n;if(trace)emit(`Kitamasa: X^${i}を還元`,'X^dを漸化式の係数で置き換え、高い次数を消します。',[['還元中',r],['c',c]],`X^d ≡ c[0]X^(d-1)+…+c[d-1]`,{stage:'reduce',active:i,degree:d,left,right});}
+ emit('入力と係数の順序','c[0]は直前、c[1]は2つ前の項に掛ける係数です。',[['初期値／観測',a],['係数c',b]],'a[t] = Σ c[j] a[t-1-j]',LN('berlekamp',[1,2]));
+ function combine(left,right,c,trace=true,call='combine(r, b)'){
+  const d=c.length,r=product(left,right,p);if(trace)emit('Kitamasa: 係数を掛ける','初期項の重みを多項式とみなして積を作ります。',[['左',left],['右',right],['積',r]],'重み = 左*右 mod F(X)',{stage:'multiply',...LN('kitamasa',12,`kitamasa(a, c, n) → ${call}`)});
+  for(let i=r.length-1;i>=d;--i){const value=r[i];for(let j=0;j<d;++j)r[i-1-j]=(r[i-1-j]+value*c[j])%p;r[i]=0n;if(trace)emit(`Kitamasa: X^${i}を還元`,'X^dを漸化式の係数で置き換え、高い次数を消します。',[['還元中',r],['c',c]],`X^d ≡ c[0]X^(d-1)+…+c[d-1]`,{stage:'reduce',active:i,degree:d,left,right,...LN('kitamasa',14,`kitamasa(a, c, n) → ${call}`)});}
   return r.slice(0,d);
  }
  function kitamasa(initial,c,index,trace=true){
   const d=c.length;let k=index,acc=Array(d).fill(0n),base=Array(d).fill(0n),bit=0,exponent=0n;acc[0]=1n%p;if(d===1)base[0]=c[0];else base[1]=1n%p;
-  if(trace)emit('Kitamasa: 単位の重み','X^nを特性多項式で割った剰余を二分累乗します。',[['累積r',acc],['基底X',base]],'a[n] = Σ weight[i] a[i]',{stage:'weights',exponent,weights:acc});
-  while(k){if(k&1n){acc=combine(acc,base,c,trace);exponent+=1n<<BigInt(bit);if(trace)emit(`Kitamasa: bit ${bit}を採用`,'累積の剰余はX^processedの初期項に対する重みです。',[['重み',acc],['初期値',initial]],`processed=${exponent}`,{stage:'weights',exponent,weights:acc});}k>>=1n;if(k)base=combine(base,base,c,trace);bit++;}
+  if(trace)emit('Kitamasa: 単位の重み','X^nを特性多項式で割った剰余を二分累乗します。',[['累積r',acc],['基底X',base]],'a[n] = Σ weight[i] a[i]',{stage:'weights',exponent,weights:acc,...LN('kitamasa',3,'kitamasa(a, c, n)')});
+  while(k){if(k&1n){acc=combine(acc,base,c,trace);exponent+=1n<<BigInt(bit);if(trace)emit(`Kitamasa: bit ${bit}を採用`,'累積の剰余はX^processedの初期項に対する重みです。',[['重み',acc],['初期値',initial]],`processed=${exponent}`,{stage:'weights',exponent,weights:acc,...LN('kitamasa',6,'kitamasa(a, c, n)')});}k>>=1n;if(k)base=combine(base,base,c,trace,'combine(b, b)');bit++;}
   return {weights:acc,value:acc.reduce((s,x,i)=>(s+x*initial[i])%p,0n)};
  }
  if(mode==='matrix'){
@@ -62,18 +67,18 @@ function run(raw){
   }return done(config.source==='custom'?state:[state[0]]);
  }
  if(mode==='kitamasa'){
-  if(n<BigInt(a.length))return done([a[Number(n)]],{initialLookup:true});const r=kitamasa(a,b,n);return done([r.value],{weights:r.weights});
+  if(n<BigInt(a.length))return done([a[Number(n)]],{initialLookup:true,...LN('kitamasa',2,'kitamasa(a, c, n)')});const r=kitamasa(a,b,n);return done([r.value],{weights:r.weights,...LN('kitamasa',10,'kitamasa(a, c, n)')});
  }
  if(mode==='berlekamp'){
   let C=[1n],B=[1n],L=0,m=1,last=1n;
   for(let index=0;index<a.length;++index){let delta=a[index];const terms=[];for(let j=1;j<=L;++j){const value=C[j]*a[index-j]%p;delta=(delta+value)%p;terms.push({j,index:index-j,c:C[j],sample:a[index-j],value});}
-   emit(`BM: 観測${index}の不一致量`,'C[0]=1の接続多項式で、観測値を説明できるか確かめます。',[['観測',a],['C',C],['保存B',B]],'delta = s[i] + Σ C[j]s[i-j]',{stage:'discrepancy',index,L,m,last,delta,C,B,terms,active:index});
-   if(!delta){m++;emit('BM: 不一致なし','現在の接続式でこの観測を説明できます。保存した失敗点からの距離だけ増やします。',[['C',C]],'delta=0',{stage:'bm-stable',index,L,m,C});continue;}
+   emit(`BM: 観測${index}の不一致量`,'C[0]=1の接続多項式で、観測値を説明できるか確かめます。',[['観測',a],['C',C],['保存B',B]],'delta = s[i] + Σ C[j]s[i-j]',{...LN('berlekamp',4),stage:'discrepancy',index,L,m,last,delta,C,B,terms,active:index});
+   if(!delta){m++;emit('BM: 不一致なし','現在の接続式でこの観測を説明できます。保存した失敗点からの距離だけ増やします。',[['C',C]],'delta=0',{stage:'bm-stable',index,L,m,C,...LN('berlekamp',5)});continue;}
    const saved=[...C],factor=delta*inverse(last,p)%p,shifted=Array(m).fill(0n).concat(B.map(x=>factor*x%p));C=pre(C,Math.max(C.length,shifted.length)).map((x,i)=>norm(x-(shifted[i]||0n),p));const grows=2*L<=index;
    if(grows){L=index+1-L;B=saved;last=delta;m=1;}else m++;
-   emit(grows?'BM: 次数を増やして補正':'BM: 同じ次数で補正','以前の不一致を打ち消す式をずらして引き、処理した観測すべてを満たす接続式へ直します。',[['旧C',saved],['引く式',shifted],['新C',C]],'C ← C - (delta/last) X^m B',{stage:'bm-corrected',index,L,m,last,delta,C,B,factor});
+   emit(grows?'BM: 次数を増やして補正':'BM: 同じ次数で補正','以前の不一致を打ち消す式をずらして引き、処理した観測すべてを満たす接続式へ直します。',[['旧C',saved],['引く式',shifted],['新C',C]],'C ← C - (delta/last) X^m B',{stage:'bm-corrected',index,L,m,last,delta,C,B,factor,...LN('berlekamp',grows?[6,7,9,10]:[6,7,11])});
   }
-  const c=C.slice(1,L+1).map(x=>norm(-x,p));emit('BM: 漸化式の係数へ変換','c[j]=-C[j+1]。末尾0も次数の一部なので残します。',[['接続C',pre(C,L+1)],['係数c',c]],`推定次数L=${L}`,{stage:'bm-result',L,C,c});
+  const c=C.slice(1,L+1).map(x=>norm(-x,p));emit('BM: 漸化式の係数へ変換','c[j]=-C[j+1]。末尾0も次数の一部なので残します。',[['接続C',pre(C,L+1)],['係数c',c]],`推定次数L=${L}`,{stage:'bm-result',L,C,c,...LN('berlekamp',12)});
   const value=n<BigInt(a.length)?a[Number(n)]:c.length?kitamasa(a.slice(0,c.length),c,n,false).value:0n;
   return done(c,{target:value,inferred:true});
  }
@@ -89,5 +94,5 @@ function run(raw){
  }
  throw Error('unknown mode');
 }
-const api={MODES,defaults,scenario,parse,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LinearRecurrenceModel=api;
+const api={code:CODE,MODES,defaults,scenario,parse,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LinearRecurrenceModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

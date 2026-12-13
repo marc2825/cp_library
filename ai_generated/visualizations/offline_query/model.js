@@ -2,10 +2,12 @@
   "use strict";
   const clone=x=>JSON.parse(JSON.stringify(x));
   const lower=(a,x)=>{let l=0,r=a.length;while(l<r){const m=(l+r)>>1;if(a[m]<x)l=m+1;else r=m;}return l;};
+  // 擬似コード：C++ の処理の順に合わせる。手順の line はこの配列の 1 始まりの行番号
+  const CODE={mo:["B ← max(1, ⌊n / √q⌋)","order ← ブロック順に並べ替え","l ← 0; r ← 0","for id in order:","  (ql, qr) ← queries[id]","  while l > ql: add(−−l)","  while r < qr: add(r++)","  while l < ql: remove(l++)","  while r > qr: remove(−−r)","  answer(id)"]};
   function trace(mode,input){
     const s={mode,answers:[],activeId:-1,activePoint:-1,cursor:null,range:null,title:"",detail:"",...clone(input)};
     const frames=[];
-    const frame=(title,detail,extra={})=>{Object.assign(s,extra,{title,detail});frames.push(clone(s));};
+    const frame=(title,detail,extra={},line)=>{Object.assign(s,extra,{title,detail});const f=clone(s);if(line!==undefined&&CODE[mode])f.line=line;frames.push(f);};
     if(mode==="mo"){
       const q=s.queries.length,n=s.array.length;
       s.width=s.width||Math.max(1,Math.floor(n/Math.sqrt(Math.max(1,q))));
@@ -14,23 +16,23 @@
         return a-b||((a%2?-1:1)*(s.queries[i][1]-s.queries[j][1]))||i-j;
       });
       s.l=0;s.r=0;s.frequency={};s.distinct=0;s.answers=Array(q).fill(null);s.done=[];
-      frame("空区間 [0, 0) から始める",`ブロック幅 ${s.width}。左端のブロックを揃え、右端を交互の向きに並べます。`);
+      frame("空区間 [0, 0) から始める",`ブロック幅 ${s.width}。左端のブロックを揃え、右端を交互の向きに並べます。`,{},[1,2,3]);
       const change=(i,delta,side)=>{
         const x=s.array[i],old=s.frequency[x]||0;
         s.frequency[x]=old+delta;
         if(old===0&&delta===1)++s.distinct;
         if(old===1&&delta===-1)--s.distinct;
-        frame(`${side}から${delta===1?"追加":"削除"}: a[${i}] = ${x}`,`頻度 ${old} → ${old+delta}。異なる値は ${s.distinct} 種類。`,{activePoint:i});
+        frame(`${side}から${delta===1?"追加":"削除"}: a[${i}] = ${x}`,`頻度 ${old} → ${old+delta}。異なる値は ${s.distinct} 種類。`,{activePoint:i},side==="左"?(delta===1?6:8):(delta===1?7:9));
       };
       for(const id of s.order){
         const [l,r]=s.queries[id];s.activeId=id;
-        frame(`Q${id} の [${l}, ${r}) へ移動`,"まず区間を広げ、その後に不要な端を削除します。途中で要素のない区間から削除しません。",{activePoint:-1});
+        frame(`Q${id} の [${l}, ${r}) へ移動`,"まず区間を広げ、その後に不要な端を削除します。途中で要素のない区間から削除しません。",{activePoint:-1},5);
         while(s.l>l)change(--s.l,1,"左");
         while(s.r<r){const i=s.r++;change(i,1,"右");}
         while(s.l<l){const i=s.l++;change(i,-1,"左");}
         while(s.r>r)change(--s.r,-1,"右");
         s.answers[id]=s.distinct;s.done.push(id);
-        frame(`Q${id} の答えを保存`,`${s.distinct} 種類。計算する順番を変えても、答えは登録 ID の位置に戻します。`,{activePoint:-1});
+        frame(`Q${id} の答えを保存`,`${s.distinct} 種類。計算する順番を変えても、答えは登録 ID の位置に戻します。`,{activePoint:-1},10);
       }
       frame("すべての区間を処理しました","配列の途中を更新する Mo や、木上の Mo はこの基本形には含めません。",{activeId:-1});
     }else if(mode==="pbs"){
@@ -137,5 +139,5 @@
     }
     return {frames,answers:s.answers.slice()};
   }
-  return {trace,lower};
+  return {trace,lower,code:CODE};
 });

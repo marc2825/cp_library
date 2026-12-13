@@ -232,6 +232,31 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{value:"55"});
 
+  // ---- 擬似コード：Kitamasa 法は最初のほか、Berlekamp–Massey は最後のほかで行を塗る。Kitamasa 法は combine の中で呼び出しを出す ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  const callsText="(document.getElementById('code-calls').hidden?'':document.getElementById('code-calls').textContent)";
+  const litAll=skip=>`(()=>{for(let i=1;i<Viewer.current.steps;i++){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+    const title=document.getElementById('step-title').textContent,lit=!!document.querySelector('#code li.now');if(lit===/${skip}/.test(title))return false;}return true;})()`;
+  await load("kitamasa");
+  await key("Home");
+  await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===15 && ${nowLines}===''`);
+  await check(litAll("^$"));
+  await check(`${nowLines}==='10' && ${callsText}==='呼び出し中：kitamasa(a, c, n)'`);
+  // 2 手順目は重みの準備、3 手順目からは combine の中
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='3'`);
+  await key("ArrowRight");
+  await check(`${nowLines}==='12' && /^呼び出し中：kitamasa\\(a, c, n\\) → combine\\((r|b), b\\)$/.test(${callsText})`);
+  await load("berlekamp");
+  await key("Home");
+  await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===12 && ${nowLines}==='1,2'`);
+  await check(litAll("^計算の完了$"));
+  await check(`${nowLines}===''`);
+  await key("ArrowLeft");
+  await check(`${nowLines}==='12' && ${callsText}===''`);
+  for(const mode of ["matrix","bostan"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("matrix");
   await key("k",{ctrl:true});

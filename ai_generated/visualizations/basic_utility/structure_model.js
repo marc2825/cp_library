@@ -428,6 +428,8 @@
   }
 
   // ================================ radix_sort ================================
+  // 擬似コード：C++ の処理の順に合わせる。手順の line はこの配列の 1 始まりの行番号（直前に emit した手順に付ける）
+  const CODE = {radix_sort: ["key[i] ← 符号なしに直したキー", "order ← 0, 1, …, n − 1", "for b ← 0 to sizeof(K) − 1:", "  d(i) ← key[i] の第 b バイト", "  count[x] ← d(i) = x の個数", "  count を先頭位置に直す", "  for i in order:", "    next[count[d(i)]++] ← i", "  order ← next", "values を order の順に並べ直す"]};
   const KEY_TYPES = {int8: [8, true], uint8: [8, false], int16: [16, true], uint16: [16, false], int32: [32, true], uint32: [32, false], int64: [64, true], uint64: [64, false]};
   function radixSort(inp) {
     const kt = KEY_TYPES[inp.type];
@@ -443,6 +445,7 @@
     const recTable = (hotByte = -1) => table("並び（今の順）", ["レコード", "キー", `符号なしに直したキー（16 進、上位から）${hotByte >= 0 ? `：今は第 ${hotByte} バイト` : ""}`], order.map(i => [`${keys[i]}:${tags[i]}`, s(keys[i]), hexb(ukey[i])]), {empty: "空"});
     emit("radix_sort_by", `各レコードのキーを 1 回だけ求め、符号なしの整数に直します${signed ? "（符号つきなので最上位ビットを反転し、負の値が先に来るようにする）" : ""}。下位バイトから 1 バイトずつ、${bytes} 回の安定な計数ソート（256 個のバケツ）で並べ替えます。レコードの並べ替えは添字の列で行い、最後に 1 回だけコピーします。`,
       {}, [recTable()]);
+    steps[steps.length - 1].line = [1, 2];
     for (let b = 0; b < bytes; ++b) {
       const digit = i => Number((ukey[i] >> BigInt(8 * b)) & 255n);
       const count = new Map();
@@ -456,6 +459,7 @@
       order = next;
       emit(`第 ${b} バイト（下から）`, `バケツ ${buckets.map(d => `0x${d.toString(16).padStart(2, "0")}（${count.get(d)} 個）`).join("、")}。個数の累積和で各バケツの先頭位置を決め、今の順に置いていくので、同じバケツの中では前の順が保たれます（安定）。`,
         {}, [recTable(bytes - 1 - b)]);
+      steps[steps.length - 1].line = [4, 5, 6, 8, 9];
     }
     const res = order.map(i => `${keys[i]}:${tags[i]}`);
     return {steps, result: {sorted: res.join(" ") || "（空）"}, raw: res.join(",") || "-"};
@@ -463,7 +467,7 @@
 
   const MODELS = {range_set: rangeSet, interval_operations: intervalOperations, cyclic_sequence: cyclicSequence, fractional_cascading: fractionalCascading,
     sqrt_decomposition: sqrtDecomposition, permutation_tree: permutationTree, retroactive_operations: retroactive, rollback_array: rollbackArray, dynamic_mex: dynamicMex, radix_sort: radixSort};
-  const api = {MODES: Object.keys(MODELS), MODELS, readOps, opText, run(id, inp) {
+  const api = {MODES: Object.keys(MODELS), MODELS, readOps, opText, code: CODE, run(id, inp) {
     if (!MODELS[id]) fail("内部エラー：モードが分かりません。");
     return guard(MODELS[id])(inp);
   }};

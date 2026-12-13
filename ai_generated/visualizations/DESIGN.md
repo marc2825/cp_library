@@ -162,6 +162,7 @@
 - 区間クエリ：Fenwick Tree と lower_bound
 - Union-Find：Union-Find と連結成分、重み付き Union-Find
 - 静的クエリ：Sparse Table、単調スタック、スライド窓の最小値
+- オフラインクエリ・二次元データ構造：Mo's algorithm
 - グラフの探索・最短路・全域木：BFS、DFS（DFS 森）、閉路の検出・復元、トポロジカルソート、0-1 BFS、Dijkstra、Bellman–Ford、Warshall–Floyd、Kruskal、Prim
 - グラフの連結性：連結成分、二部グラフ判定、強連結成分（Kosaraju 法）
 - フロー・マッチング：Dinic 法（最大流）
@@ -171,8 +172,10 @@
 - 集合関数：Submask の列挙、Supermask の列挙、SOS DP、部分集合・上位集合のゼータ変換とメビウス変換
 - 線形代数：行列累乗、連立一次方程式（Gauss–Jordan）、XOR 基底
 - 畳み込み：数論変換 NTT、mod p の畳み込み、実数の FFT、複素数の FFT
+- 線形漸化式・母関数：Kitamasa 法、Berlekamp–Massey
 - 文字列：Z Algorithm、Prefix Function、KMP 法、接尾辞配列、LCP 配列（Kasai）
 - 動的計画法・DP最適化：最長増加部分列（LIS）、最長共通部分列（LCS）、編集距離、0-1 ナップサック、個数制限なしナップサック、個数制限ナップサック
+- 基本ユーティリティ：しゃくとり法、最大部分配列（Kadane 法）、安定な基数ソート
 
 ## 実装の構成
 

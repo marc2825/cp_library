@@ -75,7 +75,7 @@
     const steps = [{title: `Mo(${n})`, detail: "問い合わせを記録してから run でまとめて答えます。図は区間の異なる値の個数を数えます（C++ の使用例と同じ）。", op: -1, ...panels(frames[0], false)}];
     queries.forEach(([l, r], k) => steps.push({title: `add_query(${l}, ${r}) = ${k}`, detail: "区間を記録するだけで、まだ計算しません。", op: k, ...panels(frames[0], false)}));
     const at = queries.length - 1;
-    frames.forEach((f, i) => steps.push({title: i ? f.title : `query_order(${block})：ブロック幅 ${width}`, detail: f.detail, op: at, ...panels(f, true)}));
+    frames.forEach((f, i) => steps.push({title: i ? f.title : `query_order(${block})：ブロック幅 ${width}`, detail: f.detail, line: f.line, op: at, ...panels(f, true)}));
     return {steps, answers: Object.fromEntries(answers.map((x, k) => [k, x]))};
   }
 
@@ -205,7 +205,7 @@
   const PLANE_LEGEND = [LEGEND.now, ["changed", "問い合わせの点・作用した範囲"], ["edge-dashed", "点線：問い合わせの長方形・登録した長方形"]];
   const TREE_LEGEND = [LEGEND.now, ["edge-now", "いまたどっている辺"], LEGEND.changed];
   function core(id, menuGroup, def) {
-    return {answerHeads: ["操作", "答え"], ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), draw: drawPanels};
+    return {answerHeads: ["操作", "答え"], ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], draw: drawPanels};
   }
   function variant(id, menuGroup, def) {
     return {answerHeads: ["操作", "戻り値"], legend: ARRAY_LEGEND, ...def, id, menuGroup, doc: docs(def.name || id), source: code(def.name || id),
@@ -234,7 +234,7 @@
         "区間は空 [0, 0) から始め、先に広げてから縮めます（add_left・add_right・remove_left・remove_right の順）。途中で空より小さい区間から削除することはありません。",
         "B を省略すると max(1, ⌊N / √Q⌋)。端の移動の合計は O(N √Q) で、add・remove が O(1) なら全体もこの時間です。",
         "答えは並べ替えた順に出ますが、answer(id) が受け取るのは記録した順の番号なので、元の位置に戻せます。"],
-      omissions: ["図の add・remove は「区間の異なる値の個数」を数えるもの（C++ の使用例と同じ）です。Mo そのものは集計を利用側の関数に任せます。", "配列は 16 個、問い合わせは 10 個までです。"],
+      omissions: ["擬似コードの「ブロック順」は、l / B のブロックの昇順、同じブロックでは r の昇順（奇数番目のブロックは降順）、最後に登録 ID の順です。C++ には左右の端で別の関数を渡す形もあります。add_query の手順は記録するだけなので、行を塗りません。", "図の add・remove は「区間の異なる値の個数」を数えるもの（C++ の使用例と同じ）です。Mo そのものは集計を利用側の関数に任せます。", "配列は 16 個、問い合わせは 10 個までです。"],
     }),
     variant("mo_with_updates", "Mo の並べ替え", {
       title: "Mo with Updates（点更新を挟む Mo）", keywords: "mo with updates 更新つき Mo 時間軸 3 次元 点更新 オフライン",

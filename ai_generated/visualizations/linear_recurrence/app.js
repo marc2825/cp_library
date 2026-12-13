@@ -61,7 +61,7 @@
       const raw = {mode, a: strs(input.a), b: strs(input.b), n: String(input.n === undefined ? "0" : input.n), modulus: String(input.modulus || "998244353"),
         source: String(input.source || "recurrence"), matrix: String(input.matrix || "").split("/").map(r => r.trim()).filter(Boolean).join("\n")};
       const out = M.run(raw);
-      const steps = out.frames.map((f, i) => ({title: f.title, detail: f.formula ? `${f.description}　式：${f.formula}` : f.description, op: i ? 0 : -1,
+      const steps = out.frames.map((f, i) => ({title: f.title, detail: f.formula ? `${f.description}　式：${f.formula}` : f.description, line: f.line, calls: f.calls, op: i ? 0 : -1,
         state: coreState(f), panels: corePanels(f)}));
       const r = out.result.map(String);
       if (mode === "berlekamp") return {steps, answers: {}, result: {recurrence: list(r), value: String(out.target)}};
@@ -71,7 +71,7 @@
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   function variant(id, menuGroup, def) {
     return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name || id), source: code(def.name || id), run: input => V.run(def.model || id, input), draw: drawPanels};
@@ -134,7 +134,7 @@
         "積を作ってから上の次数から X^d ≡ c[0]X^(d−1) + … + c[d−1] で消していき、d 項に戻します（combine）。二分累乗で O(d² log n)。",
         "c の並び（c[0] が直前の項）と、重みの並び（a[0] から）が逆向きなので注意します。",
         "加算と乗算だけなので合成数の法や法 1 でも使えます。initial と c の長さが違う・空だと invalid_argument です。"],
-      omissions: [CORE_OMIT],
+      omissions: [CORE_OMIT, "擬似コードの X は「1 つ先の項」を表す重みです。r と b は初期項に掛ける重みの列（X^k を特性多項式で割った余り）で、a[n] = Σ r[i]·a[i] です。"],
     }),
     core("berlekamp", G_INFER, {
       name: "berlekamp_massey", title: "Berlekamp–Massey berlekamp_massey / linear_recurrence_from_prefix", keywords: "berlekamp massey BM 推定 最短 接続多項式 不一致 discrepancy",
@@ -154,7 +154,7 @@
         "観測 i の不一致量 δ = s[i] + Σ_{j=1..L} C[j]·s[i − j] が 0 でなければ、前回失敗したときの式 B を i − (前の失敗) だけずらし δ/δ_last 倍して引きます。2L ≤ i なら L ← i + 1 − L に伸ばします。",
         "長さ L の末尾 0（例：1 0 0 0 の c = [0]）も漸化式の一部なので残します。空・すべて 0 なら空です。",
         "得られるのは観測を説明する最短の式です。真の数列が d 次以下の漸化式に従うと分かっていれば、先頭 2d 項で将来も決まります。延長（linear_recurrence_from_prefix）は Kitamasa で、n が観測の範囲内なら観測値を返します。"],
-      omissions: [CORE_OMIT],
+      omissions: [CORE_OMIT, "擬似コードの C は接続多項式（C[0] = 1）、B は最後に次数を増やした時の C、b はその時の不一致量、m はそこからの距離です。図の「計算の完了」は、求めた漸化式で n 番目の項を Kitamasa 法で出す手順で、擬似コードの外です。"],
     }),
     core("bostan", G_CONST, {
       name: "bostan_mori", title: "Bostan–Mori bostan_mori / linear_recurrence_nth", keywords: "bostan mori 有理母関数 P/Q 偶奇 第n項 遠い係数 NTT",
