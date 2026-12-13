@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/matroid_union.hpp"><code>combinatorial_optimization/matroid_union.hpp</code></a></p><h1 id="o-03-matroid-unionpartition">O-03 Matroid Union・Partition</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/matroid_union.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#matroid_union">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/matroid_union.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#matroid_union">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>未割当要素からBFSで交換先を探し、増加路に沿って所属する集合を組み替える。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>MatroidOracle</code> は <code>function&lt;bool(const vector&lt;int&gt;&amp;)&gt;</code>。既存の<a href="../combinatorial_optimization/graphic_matroid.html">GraphicMatroid</a>・<a href="../combinatorial_optimization/partition_matroid.html">PartitionMatroid</a>を格納でき、異なる種類のマトロイドを混在させられます。台集合は共通の0..n−1です。渡される集合は重複なしですが、添字順とは限りません。oracleは順序によらず、同じ集合へ常に同じ独立性を返すことが前提です。</p>

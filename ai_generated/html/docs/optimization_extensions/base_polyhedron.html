@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/base_polyhedron.hpp"><code>combinatorial_optimization/base_polyhedron.hpp</code></a></p><h1 id="o-21-base-polyhedronlovász拡張">O-21 Base Polyhedron・Lovász拡張</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/base_polyhedron.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#base_polyhedron">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/base_polyhedron.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#base_polyhedron">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>重み順のprefixでFの増分を座標へ割り当てると、基多面体上の線形目的が最適になる。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>Fの空集合値をoffsetとして分け、f(S)=F(S)−F(空)とします。扱う基多面体は B(f)={x : 全Sでx(S)≤f(S)、x(V)=f(V)}。Fは劣モジュラ、oracleは同じ集合に決定的なBigRationalへ変換できる値を返すことが前提です。単調性は不要で、負の限界値も扱います。</p>

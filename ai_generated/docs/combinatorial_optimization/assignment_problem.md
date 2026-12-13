@@ -4,7 +4,7 @@ documentation_of: //combinatorial_optimization/assignment_problem.hpp
 ---
 # Assignment Problem
 
-[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#assignment) / [参考資料](references.md)
+[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#assignment_problem) / [参考資料](references.md)
 
 `AssignmentProblem(rows,columns)`は全セルを禁止として作ります。`set_cost(i,j,long long)`で許可・上書き、`forbid(i,j)`で禁止へ戻し、`cost(i,j)`でoptionalの値を取得します。`rows()`と`columns()`は次元です。禁止辺付き行列を受けるコンストラクタもあります。
 

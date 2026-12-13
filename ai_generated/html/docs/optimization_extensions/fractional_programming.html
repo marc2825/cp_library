@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/fractional_programming.hpp"><code>combinatorial_optimization/fractional_programming.hpp</code></a></p><h1 id="o-04-分数計画dinkelbach比率二分">O-04 分数計画・Dinkelbach・比率二分</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/fractional_programming.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#fractional_programming">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/fractional_programming.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#fractional_programming">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>比率の問題をf−λgの最適化に変え、選んだ点の比率または区間の中点へλを更新する。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>最大化する比率は f(x)/g(x)。oracle(λ)は <code>optional&lt;FractionalPoint&gt;</code> を返し、全実行可能点の中でf−λgを大域最大化する必要があります。FractionalPointはnumerator、denominator、solution（任意の復元情報用のlong double列）を持ちます。局所解や単なる実行可能点では上下界の契約が成立しません。</p>

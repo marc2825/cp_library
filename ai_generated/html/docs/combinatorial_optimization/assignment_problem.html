@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量数値の条件">計算量・数値の条件</a></li><li class="toc-h2"><a href="#問題検証">問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/assignment_problem.hpp"><code>combinatorial_optimization/assignment_problem.hpp</code></a></p><h1 id="assignment-problem">Assignment Problem</h1>
-<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#assignment">操作できる図解</a> / <a href="references.html">参考資料</a></p>
+<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#assignment_problem">操作できる図解</a> / <a href="references.html">参考資料</a></p>
 <p><code>AssignmentProblem(rows,columns)</code>は全セルを禁止として作ります。<code>set_cost(i,j,long long)</code>で許可・上書き、<code>forbid(i,j)</code>で禁止へ戻し、<code>cost(i,j)</code>でoptionalの値を取得します。<code>rows()</code>と<code>columns()</code>は次元です。禁止辺付き行列を受けるコンストラクタもあります。</p>
 <p><code>solve(AssignmentObjective::minimize)</code>は最小費用、<code>solve(AssignmentObjective::maximize)</code>は最大重みのAssignmentResultをoptionalで返します。既定はminimize。呼ぶたびに現在の入力から再計算し、以前の結果は独立した値です。負の次元・不明なenumはinvalid_argument、セル範囲外はout_of_rangeです。</p>
 <p><strong>両目的とも全行の割当が必須</strong>です。最大化で全重みが負でも、空の選択にはしません。仕事の数が作業者より多ければ解なし。未割当を許すには、その意味に合う費用を持つダミー列を利用者が追加します。最大化は内部の128ビットで符号反転するのでLLONG_MIN入力も扱います。</p>

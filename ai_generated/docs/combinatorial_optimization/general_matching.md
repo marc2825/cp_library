@@ -4,7 +4,7 @@ documentation_of: //combinatorial_optimization/general_matching.hpp
 ---
 # 一般グラフの最大マッチング（Blossom）
 
-[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#matching) / [参考資料](references.md)
+[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#general_matching) / [参考資料](references.md)
 
 `GeneralMatching(n)`へ無向辺を`add_edge(u,v)`で登録し、`maximum_matching() const`で最大**組数**のGeneralMatchingResultを得ます。奇数閉路を含む一般グラフに対応します。重み付き一般マッチングではありません。
 

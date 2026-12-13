@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/linear_program.hpp
 
 # O-01 二段階Simplex・線形計画
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/linear_program.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#linear_program) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/linear_program.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#linear_program) / [一次資料](references.md)
 
 人工変数の総和を最小化し、実行可能基底を得て元の目的を改善する。
 

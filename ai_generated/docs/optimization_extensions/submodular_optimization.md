@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/submodular_optimization.hpp
 
 # O-22 劣モジュラ最適化
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/submodular_optimization.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#submodular_optimization) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/submodular_optimization.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#submodular_optimization) / [一次資料](references.md)
 
 Lovász拡張のepigraphをLPで下から近似し、重み順の貪欲基を制約として追加する。
 

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/partition_matroid.hpp"><code>combinatorial_optimization/partition_matroid.hpp</code></a></p><h1 id="partition-matroid">Partition Matroid</h1>
 <p>要素のグループごとの採用数上限を独立性オラクルとして表します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#partition_matroid">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#partition_matroid">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>PartitionMatroid(groups,capacities)</code>、<code>size()</code>、<code>independent(elements)</code> / <code>operator()</code>。</p>
 <p>groups[e]は0..g-1、capacityは非負。重複要素指定はfalse、範囲外IDは例外。空グループや容量0可。各問い合わせでカウンタを作り直します。</p>

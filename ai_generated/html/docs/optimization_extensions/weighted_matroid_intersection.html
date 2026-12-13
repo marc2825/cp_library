@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/weighted_matroid_intersection.hpp"><code>combinatorial_optimization/weighted_matroid_intersection.hpp</code></a></p><h1 id="o-20-重み付きマトロイド交差">O-20 重み付きマトロイド交差</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/weighted_matroid_intersection.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#weighted_matroid_intersection">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/weighted_matroid_intersection.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#weighted_matroid_intersection">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>追加要素に−w、削除要素に+wの費用を置き、費用・辺数の順で最短の増加路を選ぶ。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>weightsはlong long列、2つのoracleは既存 <code>matroid_intersection</code> と同じ独立性判定です。戻り値のselected/weightは全ての要素数を通じた最大重み共通独立集合。by_size[k]は要素数kに限定した最大重み解で、k=0の空集合から最大要素数まで連続します。</p>

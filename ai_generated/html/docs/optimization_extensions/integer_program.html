@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/integer_program.hpp"><code>combinatorial_optimization/integer_program.hpp</code></a></p><h1 id="o-23-有限上下限付き整数線形計画">O-23 有限上下限付き整数線形計画</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/integer_program.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#integer_program">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/integer_program.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#integer_program">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>LP緩和の目的値を上界とし、分数の変数をfloor/ceilで分けて探索する。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>ユーザー承認済みの範囲は、有限の整数上下限がある線形計画です。係数A,b,cはBigRational、lower/upperはBigInt。c·xを最大化し、A·x≤b、lower≤x≤upper、全成分整数を要求します。下限は負でも構いません。</p>

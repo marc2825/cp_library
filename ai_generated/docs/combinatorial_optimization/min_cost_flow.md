@@ -4,7 +4,7 @@ documentation_of: //combinatorial_optimization/min_cost_flow.hpp
 ---
 # 最小費用流
 
-[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#flow) / [参考資料](references.md)
+[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#min_cost_flow) / [参考資料](references.md)
 
 `MinCostFlow<Cap=long long,Cost=long long>(n)`へ`add_edge(from,to,capacity,cost)`で有向辺を追加すると、登録順のint IDが返ります。容量は非負、費用は符号付き。Capはbool以外の64ビット以下の整数（符号なしも可）、Costは符号付き64ビット以下の整数です。自己ループ・平行辺・逆向きの元辺・容量0に対応します。
 

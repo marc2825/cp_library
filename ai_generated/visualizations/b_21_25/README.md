@@ -6,6 +6,8 @@
 
 > 計算幾何の 7 件（[minimum_enclosing_circle](../computational_geometry/index.html#minimum_enclosing_circle)・[circle_intersection](../computational_geometry/index.html#circle_intersection)・[convex_layers](../computational_geometry/index.html#convex_layers)・[minkowski_sum](../computational_geometry/index.html#minkowski_sum)・[farthest_pair](../computational_geometry/index.html#farthest_pair)・[pick](../computational_geometry/index.html#pick)・[half_plane_intersection](../computational_geometry/index.html#half_plane_intersection)）は、新しい UI の[計算幾何の図解](../computational_geometry/index.html)へ移しました。manhattan_mst は計算幾何からの共通入口で同じ関数なので、[グラフの探索・最短路・全域木の manhattan_mst](../graph_basic/index.html#manhattan_mst) へ転送します。
 
+> 組合せ最適化の 5 件（[matroid_intersection](../combinatorial_optimization/index.html#matroid_intersection)・[graphic_matroid](../combinatorial_optimization/index.html#graphic_matroid)・[partition_matroid](../combinatorial_optimization/index.html#partition_matroid)・[maximum_weight_independent_set](../combinatorial_optimization/index.html#maximum_weight_independent_set)・[linear_matroid_parity](../combinatorial_optimization/index.html#linear_matroid_parity)）は、新しい UI の[組合せ最適化の図解](../combinatorial_optimization/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。
+
 JSON入力の変更、最初・戻る・次へ・最後・再生、サンプル復元に対応します。係数やDPのセル図に加えて、幾何の点・多角形・円、交換グラフやゲームの遷移を操作できます。
 
 ## 範囲と簡略化

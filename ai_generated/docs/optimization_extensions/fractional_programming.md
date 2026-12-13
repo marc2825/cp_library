@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/fractional_programming.hpp
 
 # O-04 分数計画・Dinkelbach・比率二分
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/fractional_programming.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#fractional_programming) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/fractional_programming.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#fractional_programming) / [一次資料](references.md)
 
 比率の問題をf−λgの最適化に変え、選んだ点の比率または区間の中点へλを更新する。
 

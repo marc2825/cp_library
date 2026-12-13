@@ -4,7 +4,7 @@ documentation_of: //combinatorial_optimization/bipartite_matching.hpp
 ---
 # 二部最大マッチング（共通API）
 
-[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#bipartite) / [参考資料](references.md)
+[カテゴリ・使用条件](README.md) / [操作できる図解](../../visualizations/graph_flow/index.html#matching) / [参考資料](references.md)
 
 `BipartiteMatching(left_size,right_size)`と`add_edge(left,right)`、`maximum_matching()`は[3.9の共通実装](../graph_flow/bipartite_matching.md)です。このカテゴリのヘッダはその実装をincludeし、重複した別実装は作りません。
 

@@ -58,60 +58,140 @@
    "summary": "Alias列を大小の重みで埋める。非復元抽出は指数時計、連続分布は逆関数とBox–Muller変換を使う。"
   },
   {
-   "page": "optimization_extensions",
-   "mode": "linear_program",
-   "code": "O-01",
-   "title": "二段階Simplex・線形計画",
-   "summary": "人工変数の総和を最小化し、実行可能基底を得て元の目的を改善する。"
+   "page": "combinatorial_optimization",
+   "mode": "hungarian",
+   "title": "ハンガリアン法 hungarian（割当問題）",
+   "summary": "行ごとに slack を使って最短の交互路を探し、potential（双対の解）を更新しながら費用最小の割当を作ります。",
+   "source": "combinatorial_optimization/hungarian.hpp",
+   "doc": "docs/combinatorial_optimization/hungarian.md"
   },
   {
-   "page": "optimization_extensions",
-   "mode": "low_dimensional_lp",
-   "code": "O-02",
-   "title": "固定1〜3次元の厳密LP",
-   "summary": "仮想的な[-M,M]^dの頂点をu+Mvとして解き、Mの係数を優先して比較する。"
+   "page": "combinatorial_optimization",
+   "mode": "assignment_problem",
+   "title": "割当問題 AssignmentProblem（最小化・最大化）",
+   "summary": "長方形・使えない組・最小化と最大化を、符号を反転したハンガリアン法で解きます。",
+   "source": "combinatorial_optimization/assignment_problem.hpp",
+   "doc": "docs/combinatorial_optimization/assignment_problem.md"
   },
   {
-   "page": "optimization_extensions",
+   "page": "combinatorial_optimization",
+   "mode": "general_matching",
+   "title": "一般グラフの最大マッチング GeneralMatching（Edmonds）",
+   "summary": "交互木を育て、奇数閉路（花）を縮約して増加路を見つけ、元の頂点で組み替えます。",
+   "source": "combinatorial_optimization/general_matching.hpp",
+   "doc": "docs/combinatorial_optimization/general_matching.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "min_cost_flow",
+   "title": "最小費用流 MinCostFlow（flow・slope）",
+   "summary": "potential で費用を非負にした Dijkstra で最短路を選び、残余逆辺で送り直しながら流量と費用の折れ線を追います。",
+   "source": "combinatorial_optimization/min_cost_flow.hpp",
+   "doc": "docs/combinatorial_optimization/min_cost_flow.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "matroid_intersection",
+   "title": "マトロイド交差 matroid_intersection",
+   "summary": "2 つのマトロイドの交換グラフで最短の増加路を BFS で探し、共通の独立集合を 1 つずつ大きくします。",
+   "source": "combinatorial_optimization/matroid_intersection.hpp",
+   "doc": "docs/combinatorial_optimization/matroid_intersection.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "graphic_matroid",
+   "title": "グラフ的マトロイド GraphicMatroid",
+   "summary": "辺の集合が森（閉路を含まない）かどうかを Union-Find で判定する独立性オラクルです。",
+   "source": "combinatorial_optimization/graphic_matroid.hpp",
+   "doc": "docs/combinatorial_optimization/graphic_matroid.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "partition_matroid",
+   "title": "分割マトロイド PartitionMatroid",
+   "summary": "グループごとの採用数が容量以下かどうかを数える独立性オラクルです。",
+   "source": "combinatorial_optimization/partition_matroid.hpp",
+   "doc": "docs/combinatorial_optimization/partition_matroid.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "maximum_weight_independent_set",
+   "title": "最大重み独立集合（マトロイドの貪欲・グラフの分枝限定）",
+   "summary": "マトロイドでは重い順の貪欲法、一般グラフの独立集合では分枝限定法で最大の重みを求めます。",
+   "source": "combinatorial_optimization/maximum_weight_independent_set.hpp",
+   "doc": "docs/combinatorial_optimization/maximum_weight_independent_set.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "linear_matroid_parity",
+   "title": "線形マトロイドパリティ linear_matroid_parity",
+   "summary": "ベクトルの対を単位に選び、選んだ列が一次独立になる対の最大数を、交代行列の階数（厳密・乱択）で求めます。",
+   "source": "combinatorial_optimization/linear_matroid_parity.hpp",
+   "doc": "docs/combinatorial_optimization/linear_matroid_parity.md"
+  },
+  {
+   "page": "combinatorial_optimization",
    "mode": "matroid_union",
-   "code": "O-03",
-   "title": "Matroid Union・Partition",
-   "summary": "未割当要素からBFSで交換先を探し、増加路に沿って所属する集合を組み替える。"
+   "title": "マトロイド和・分割 matroid_union / matroid_partition",
+   "summary": "未割当の要素から交換先を BFS で探し、増加路に沿って各マトロイドへの割り当てを組み替えます。",
+   "source": "combinatorial_optimization/matroid_union.hpp",
+   "doc": "docs/optimization_extensions/matroid_union.md"
   },
   {
-   "page": "optimization_extensions",
-   "mode": "fractional_programming",
-   "code": "O-04",
-   "title": "分数計画・Dinkelbach・比率二分",
-   "summary": "比率の問題をf−λgの最適化に変え、選んだ点の比率または区間の中点へλを更新する。"
-  },
-  {
-   "page": "optimization_extensions",
+   "page": "combinatorial_optimization",
    "mode": "weighted_matroid_intersection",
-   "code": "O-20",
-   "title": "重み付きマトロイド交差",
-   "summary": "追加要素に−w、削除要素に+wの費用を置き、費用・辺数の順で最短の増加路を選ぶ。"
+   "title": "重み付きマトロイド交差 weighted_matroid_intersection",
+   "summary": "追加する要素に −w、外す要素に +w の費用を置き、費用・辺数の順で最短の増加路を Bellman–Ford で選びます。",
+   "source": "combinatorial_optimization/weighted_matroid_intersection.hpp",
+   "doc": "docs/optimization_extensions/weighted_matroid_intersection.md"
   },
   {
-   "page": "optimization_extensions",
-   "mode": "base_polyhedron",
-   "code": "O-21",
-   "title": "Base Polyhedron・Lovász拡張",
-   "summary": "重み順のprefixでFの増分を座標へ割り当てると、基多面体上の線形目的が最適になる。"
+   "page": "combinatorial_optimization",
+   "mode": "linear_program",
+   "title": "線形計画 linear_program（二段階単体法）",
+   "summary": "人工変数で実行可能な基底を作ってから Bland の規則で目的を改善し、最適・実行不能・非有界と双対の証拠を返します。",
+   "source": "combinatorial_optimization/linear_program.hpp",
+   "doc": "docs/optimization_extensions/linear_program.md"
   },
   {
-   "page": "optimization_extensions",
-   "mode": "submodular_optimization",
-   "code": "O-22",
-   "title": "劣モジュラ最適化",
-   "summary": "Lovász拡張のepigraphをLPで下から近似し、重み順の貪欲基を制約として追加する。"
+   "page": "combinatorial_optimization",
+   "mode": "low_dimensional_lp",
+   "title": "低次元の線形計画 low_dimensional_lp（D = 1〜3）",
+   "summary": "大きな箱 [−M, M]^D を足して制約の組（基底）を列挙し、M の係数を優先して比べる厳密な有理数で最適な頂点を選びます。",
+   "source": "combinatorial_optimization/low_dimensional_lp.hpp",
+   "doc": "docs/optimization_extensions/low_dimensional_lp.md"
   },
   {
-   "page": "optimization_extensions",
+   "page": "combinatorial_optimization",
    "mode": "integer_program",
-   "code": "O-23",
-   "title": "有限上下限付き整数線形計画",
-   "summary": "LP緩和の目的値を上界とし、分数の変数をfloor/ceilで分けて探索する。"
+   "title": "整数計画 bounded_integer_program（分枝限定）",
+   "summary": "LP 緩和の値を上界にし、分数の変数を floor と ceil で分けて深さ優先に探します。",
+   "source": "combinatorial_optimization/integer_program.hpp",
+   "doc": "docs/optimization_extensions/integer_program.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "fractional_programming",
+   "title": "分数計画 fractional_dinkelbach / fractional_bisection",
+   "summary": "比の最大化を f − λg の最大化に変え、選んだ解の比（Dinkelbach）か区間の中点（二分探索）へ λ を更新します。",
+   "source": "combinatorial_optimization/fractional_programming.hpp",
+   "doc": "docs/optimization_extensions/fractional_programming.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "base_polyhedron",
+   "title": "基多面体の貪欲法 base_polyhedron_greedy / Lovász 拡張",
+   "summary": "重みの順に F の増分を割り当てた点が基多面体の上で線形の目的を最適にし、その値が Lovász 拡張になります。",
+   "source": "combinatorial_optimization/base_polyhedron.hpp",
+   "doc": "docs/optimization_extensions/base_polyhedron.md"
+  },
+  {
+   "page": "combinatorial_optimization",
+   "mode": "submodular_optimization",
+   "title": "劣モジュラ最適化 submodular_minimize / submodular_greedy_cardinality",
+   "summary": "Lovász 拡張を貪欲の基で下から近似する切除平面法で最小化し、単調な関数は増分が最大の要素を貪欲に足します。",
+   "source": "combinatorial_optimization/submodular_optimization.hpp",
+   "doc": "docs/optimization_extensions/submodular_optimization.md"
   },
   {
    "page": "optimization_extensions",
@@ -1017,36 +1097,6 @@
    "code": "F-07",
    "title": "安全な整数演算",
    "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "matroid_intersection",
-   "title": "Matroid Intersection",
-   "summary": "二つのマトロイドに共通な独立集合の最大要素数を、交換グラフの最短増加路で求めます。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "graphic_matroid",
-   "title": "Graphic Matroid",
-   "summary": "無向多重グラフの辺集合が森を成すかを、既存DSUで判定する独立性オラクルです。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "partition_matroid",
-   "title": "Partition Matroid",
-   "summary": "要素のグループごとの採用数上限を独立性オラクルとして表します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "maximum_weight_independent_set",
-   "title": "Maximum Weight Independent Set",
-   "summary": "マトロイドの重み付き貪欲法と、別問題である一般グラフの重み付き独立集合の両方を提供します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "linear_matroid_parity",
-   "title": "Linear Matroid Parity",
-   "summary": "ベクトル対を単位に選び、選択したすべての列が線形独立となる対の最大個数を求めます。"
   },
   {
    "page": "b_21_25",
@@ -5106,36 +5156,6 @@
    "summary": "Thompson 構成で正規表現の断片を ε 遷移でつなぎ、状態の集合を進めて全体一致を判定します。",
    "source": "parsing/regex_nfa.hpp",
    "doc": "docs/search_parsing_extensions/regex_nfa.md"
-  },
-  {
-   "page": "combinatorial_optimization",
-   "mode": "hungarian",
-   "title": "Hungarian Algorithm",
-   "summary": "potentialとslackを更新し、費用を最小化する全行の割当を作ります。"
-  },
-  {
-   "page": "combinatorial_optimization",
-   "mode": "assignment",
-   "title": "Assignment Problem",
-   "summary": "長方形・禁止辺・最小化／最大化を切り替えて割り当てます。"
-  },
-  {
-   "page": "combinatorial_optimization",
-   "mode": "matching",
-   "title": "一般最大マッチング",
-   "summary": "奇数閉路をBlossomへ縮約し、元の頂点で増加路を戻します。"
-  },
-  {
-   "page": "combinatorial_optimization",
-   "mode": "bipartite",
-   "title": "二部最大マッチング",
-   "summary": "左右の層に沿って交互路をたどり、対応を組み替えます。"
-  },
-  {
-   "page": "combinatorial_optimization",
-   "mode": "flow",
-   "title": "最小費用流",
-   "summary": "残余逆辺で送流を取り消し、追加費用と折れ点を追います。"
   },
   {
    "page": "game_theory",
