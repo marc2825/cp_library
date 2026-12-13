@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../game_theory/omega_rational.hpp"><code>game_theory/omega_rational.hpp</code></a></p><h1 id="b-20-qωの超現実数無限小">B-20 Q(ω)の超現実数・無限小</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../game_theory/omega_rational.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#omega_rational">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../game_theory/omega_rational.hpp">実装</a> / <a href="../../../visualizations/game_theory/index.html#omega_rational">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>ωを全ての有理定数より大きい正数とし、既約有理関数の最高次係数で符号を決める。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>Q(ω)を <code>OmegaRational</code> で表します。ωは全ての有理定数より大きい正の超現実数です。係数が任意精度有理数である多項式p,qを使い、p(ω)/q(ω)を有限データで保持します。qは非零。係数は昇べき順で、末尾0の削除・多項式GCDによる約分・分母最高次係数1への正規化を行います。</p>

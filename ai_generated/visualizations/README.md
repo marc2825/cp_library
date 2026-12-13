@@ -38,7 +38,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
 
-[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。マトロイド交差・グラフ的マトロイド・分割マトロイド・最大重み独立集合・線形マトロイドパリティの 5 件は[組合せ最適化の図解](combinatorial_optimization/index.html#matroid_intersection)へ移しました。
+[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。マトロイド交差・グラフ的マトロイド・分割マトロイド・最大重み独立集合・線形マトロイドパリティの 5 件は[組合せ最適化の図解](combinatorial_optimization/index.html#matroid_intersection)へ、nimber・グラフゲーム・partizan game の 3 件は[ゲーム理論の図解](game_theory/index.html#nimber)へ移しました。
 
 [3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ、疎行列・ブラックボックス・Wiedemann・最小多項式・低ランク更新の 5 件は[線形代数の図解](linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です。
 
@@ -346,13 +346,15 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 割当・マッチング・最小費用流の 4 件は `combinatorial_optimization/assignment_model.js`、マトロイドの 7 件は `matroid_model.js`、線形計画・整数計画・分数計画・劣モジュラ関数の 6 件は `lp_model.js` で計算します。optimization_extensions の 8 件と b_21_25 のマトロイド 5 件を移しました。どれも C++ ドライバとの乱択の突き合わせで、値と例外の種類が一致することを確かめています。C++ の独立性オラクルは任意の関数なので、図では一様・分割・グラフ的マトロイドを文で書いて渡します。BigRational（多倍長の有理数）と __int128 の途中の計算は BigInt で同じ値を計算し、分数計画だけは C++ と同じ double で計算します。旧ページの二部最大マッチング（combinatorial_optimization#bipartite）は C++ に同じ名前のヘッダがなく、[フロー・マッチングの二部マッチング](graph_flow/index.html#matching)へ転送します。
 
-## 3.24 ゲーム理論
+## 3.24 ゲーム理論（10 件）
 
-- [Nim](game_theory/index.html#nim)
-- [Misère Nim](game_theory/index.html#misere)
-- [Grundy数計算](game_theory/index.html#grundy)
-- [DAGゲーム](game_theory/index.html#dag)
-- [仕様・使用例・計算量・問題例](../docs/game_theory/README.md)
+[ゲーム理論の図解](game_theory/index.html) / [API・usage・計算量・問題例](../docs/game_theory/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 24 番目のページです。
+
+- Nim と Grundy 数：[Nim](game_theory/index.html#nim)、[Misère Nim](game_theory/index.html#misere_nim)、[Grundy 数](game_theory/index.html#grundy)、[DAG ゲーム（独立な駒の和）](game_theory/index.html#dag_game)、[周期的な Grundy 数列](game_theory/index.html#periodic_grundy)
+- 閉路のあるゲーム・partizan game：[閉路のあるゲーム（retrograde 解析）](game_theory/index.html#graph_game)、[partizan game（和・負号・比較）](game_theory/index.html#partizan_game)、[Q(ω)（ω を含む超現実数）](game_theory/index.html#omega_rational)
+- nimber：[nim 積](game_theory/index.html#nim_product)、[nimber（GF(2^64) の四則・累乗・平方根）](game_theory/index.html#nimber)
+
+Nim・Misère Nim・Grundy 数・DAG ゲーム・周期・閉路のあるゲームの 6 件は `game_theory/impartial_model.js`、nim 積と nimber は `nimber_model.js`、partizan game と Q(ω) は `partizan_model.js` で計算します。b_21_25 の 3 件（nimber・graph_game・partizan_game）、final_a の 2 件（nim_product・periodic_grundy）、optimization_extensions の Q(ω) を移しました。どれも C++ ドライバとの乱択の突き合わせで、値と例外の種類が一致することを確かめています。石数・nimber は BigInt で uint64 の全域を、Q(ω) の BigRational は BigInt の分数で同じ値を計算します。このページの古い `#misere`・`#dag` は新しい名前（`misere_nim`・`dag_game`）で開きます。
 
 4モードでNimのXOR、Misèreの終盤と最後の一個、Kahn法と逆順のmex、独立成分のXOR・勝ち手を追います。山はBigIntでuint64の全ビットを保持し、表示する16ビットの区間を切り替えられます。山12個・DAG10局面45辺・駒12個まで。合法手や勝ち手を適用すると、次の手番の局面を最初から解析できます。
 
@@ -506,7 +508,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 ## 3.21〜3.25 A項目
 
-[10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。nim積・周期Grundy、Zobrist・Tabu・Beam重複除去・差分スコアを追います。SAM・Lyndon 分解・最長共通部分文字列・二次元ハッシュの 4 件は[文字列アルゴリズムの図解](string_algorithm/index.html#suffix_automaton)へ移しました。
+[10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。Zobrist・Tabu・Beam重複除去・差分スコアを追います。SAM・Lyndon 分解・最長共通部分文字列・二次元ハッシュの 4 件は[文字列アルゴリズムの図解](string_algorithm/index.html#suffix_automaton)へ、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](game_theory/index.html#nim_product)へ移しました。
 
 [3.12〜3.15 B の移した先の一覧](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ、約数の個数の和・φ の総和・Mertens・素数の個数（Lucy DP）・乗法的関数の和・平方因子なしの個数は[高度な数論の図解](number_theory_convolution/index.html)へ、Eulerian・Bernoulli・Narayana・Lagrange 反転・Stirling 変換・二項変換・階乗冪基底・標本点シフト・二項係数の累積和は[組合せ論の図解](combinatorics/index.html#eulerian_numbers)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 
@@ -536,6 +538,6 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 [Y全5項目・11モードの数値解析図解](numerical_analysis/README.md)：求根・積分・補償和・実根分離・三重対角消去。
 
-[O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。O の 8 件は[組合せ最適化の図解](combinatorial_optimization/index.html#linear_program)へ移し、旧ページに残るのは B-20（Q(ω)）だけです。
+[O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。O の 8 件は[組合せ最適化の図解](combinatorial_optimization/index.html#linear_program)へ、B-20（Q(ω)）は[ゲーム理論の図解](game_theory/index.html#omega_rational)へ移したので、旧ページは移した先の一覧だけを出します。
 
 [E全8項目・X全3項目の11モード図解](search_parsing_extensions/README.md)：履歴と差分、深さ別queue、run別乱数、Alias。X の 3 件（式の構文解析・DFA/NFA・正規表現から NFA）は[構文解析の図解](parsing/index.html)へ移しました。

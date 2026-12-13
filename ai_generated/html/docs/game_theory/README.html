@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#321325-a項目の補完">3.21〜3.25 A項目の補完</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="324-ゲーム理論">3.24 ゲーム理論</h1>
-<p>追加のB-20（有理関数Q(ω)の超現実数）は<a href="../optimization_extensions/README.html">追加API・使用例・検証</a>にまとめています。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。</p>
+<p>追加のB-20（有理関数Q(ω)の超現実数）は<a href="../optimization_extensions/README.html">追加API・使用例・検証</a>にまとめています（図解はこのカテゴリの<a href="../../../visualizations/game_theory/index.html#omega_rational">ゲーム理論の図解</a>にあります）。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。</p>
 <p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
 <p>Nim、Misère Nim、Grundy数、DAGゲームのS項目を<a href="../../../game_theory/all.hpp">game_theory/all.hpp</a>へまとめています。通常ルールとmisèreの終局を区別し、勝敗だけでなく勝ち手も復元します。</p>
 <div class="table-wrap"><table>
@@ -39,7 +39,7 @@
 <tr>
 <td><a href="misere_nim.html">Misère Nim</a></td>
 <td>O(n) 時間・O(1) 作業領域</td>
-<td><a href="../../../visualizations/game_theory/index.html#misere">操作</a></td>
+<td><a href="../../../visualizations/game_theory/index.html#misere_nim">操作</a></td>
 </tr>
 <tr>
 <td><a href="grundy.html">Grundy数計算</a></td>
@@ -49,7 +49,7 @@
 <tr>
 <td><a href="dag_game.html">DAGゲーム・独立和と勝ち手</a></td>
 <td>構築 O(V+E) 時間・O(V+E) 保持領域</td>
-<td><a href="../../../visualizations/game_theory/index.html#dag">操作</a></td>
+<td><a href="../../../visualizations/game_theory/index.html#dag_game">操作</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -93,19 +93,19 @@ node verify/visualizations/game_theory_browser_test.mjs --browser /path/to/chrom
 </code></pre>
 <p><code>--compiler clang++</code>で切替可能。5ヘッダの単独・重複include、型のコンパイル時拒否、他カテゴリとの混在・複数翻訳単位、4使用例、4ジャッジ形式256入力と10万石の形式を検証。Pythonの1,028ケースでゲーム木・mex集合・全成分の積ゲーム・64ビットXORを独立比較します。通常・ASan/UBSanのdebug/releaseで実行。オンラインACは未確認です。</p>
 <p>C++では6山までの19,531列を通常／misèreの完全ゲーム木と比較。21,845列のmex、5頂点までの順序付きDAG全1,100個＋350並べ替え多重DAG、各グラフの全単体・3成分までの積ゲームを照合します。合法な勝ち手、任意targetへの手、終局、到達不能閉路、重複・負値・64ビット極値、20万山・20万頂点・20万成分・mex、1,500頂点の密DAGと100万重複辺も含みます。</p>
-<p>図解は4モード。XORの途中、Misèreの終盤、トポロジカル順とmex、独立な駒のXORと勝ち手を操作できます。64ビットの山はBigIntで保持し、合法手や勝ち手の後を再解析できます。</p>
-<p>図解モデルは5,366入力・93,244スナップショット・3,057合法勝ち手、19拒否条件を独立解で検証します。</p>
+<p>図解は<a href="../../../visualizations/game_theory/index.html">ゲーム理論の図解</a>の 10 件です（Nim・Misère Nim・Grundy 数・DAG ゲーム・周期的な Grundy 数列、閉路のあるゲーム・partizan game・Q(ω)、nim 積・nimber）。C++ と同じ手順で、石数と nimber は BigInt で uint64 の全域を、Q(ω) は BigInt の分数で計算します。C++ ドライバと例・乱択入力（約 9 万件）で値・勝ち手・例外の種類を突き合わせています（<code>node verify/visualizations/game_theory_model_test.js</code>）。</p>
+<p>図解のモデルテストは C++ の出力 148 件とページの例 53 件のほか、山・駒の局面の総当たり（Nim・Misère Nim・DAG ゲーム）・メモ化した再帰の mex・漸化式の直接の延長（周期）・勝ち負けと remoteness の定義の不動点（閉路のあるゲーム）・mex の定義から作った nim 積の表と体の公理・ゲーム木を実際に指す勝敗（partizan game）・大きな有理数での値の評価（Q(ω)）と、乱択で 7,287 回比べます。</p>
 <h2 id="321325-a項目の補完">3.21〜3.25 A項目の補完 <a class="heading-anchor" href="#321325-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="nim_product.html">Nim Product</a> / <a href="../../../visualizations/final_a/index.html#nim_product">操作できる図解</a></li>
-<li><a href="periodic_grundy.html">周期的Grundy数列の検出</a> / <a href="../../../visualizations/final_a/index.html#periodic_grundy">操作できる図解</a></li>
+<li><a href="nim_product.html">Nim Product</a> / <a href="../../../visualizations/game_theory/index.html#nim_product">操作できる図解</a></li>
+<li><a href="periodic_grundy.html">周期的Grundy数列の検出</a> / <a href="../../../visualizations/game_theory/index.html#periodic_grundy">操作できる図解</a></li>
 </ul>
 <p><a href="../final_a/README.html">追加APIの条件・検証一覧</a>。<code>python3 verify/run_final_a.py</code> / <code>--sanitize</code> / <code>make verify-final-a</code>。</p>
 <h2 id="321325-b項目">3.21〜3.25 B項目 <a class="heading-anchor" href="#321325-b項目" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="nimber.html">Nimberの体演算</a> / <a href="../../../visualizations/b_21_25/index.html#nimber">操作できる図解</a></li>
-<li><a href="graph_game.html">グラフゲーム（閉路・引き分け）</a> / <a href="../../../visualizations/b_21_25/index.html#graph_game">操作できる図解</a></li>
-<li><a href="partizan_game.html">Partizan Gameの基本操作</a> / <a href="../../../visualizations/b_21_25/index.html#partizan_game">操作できる図解</a></li>
+<li><a href="nimber.html">Nimberの体演算</a> / <a href="../../../visualizations/game_theory/index.html#nimber">操作できる図解</a></li>
+<li><a href="graph_game.html">グラフゲーム（閉路・引き分け）</a> / <a href="../../../visualizations/game_theory/index.html#graph_game">操作できる図解</a></li>
+<li><a href="partizan_game.html">Partizan Gameの基本操作</a> / <a href="../../../visualizations/game_theory/index.html#partizan_game">操作できる図解</a></li>
 </ul>
 <p><a href="../b_21_25/README.html">全28項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code> / <code>make verify-b-21-25</code>。</p>
 </main>

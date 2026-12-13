@@ -1,9 +1,25 @@
 (function () {
   'use strict';
   const model=window.OptimizationModel,$=id=>document.getElementById(id);
-  // omega_rational（ゲーム理論の Q(ω)）以外は組合せ最適化の新しいページへ移した。古い URL は転送する
+  // 8 件は組合せ最適化、omega_rational（Q(ω)）はゲーム理論の新しいページへ移した。古い URL は転送する
   const moved=window.MovedVisualizations;if(moved.redirect('optimization_extensions'))return;
   const modes=model.modes.filter(mode=>moved.kept('optimization_extensions',mode.id));
+  // すべての図解を移したので、移した先の一覧だけを出す
+  if(!modes.length){
+    const list=document.createElement('ul');list.id='moved-list';
+    for(const mode of model.modes){
+      const target=moved.target('optimization_extensions',mode.id);if(!target)continue;
+      const item=document.createElement('li'),link=document.createElement('a');
+      link.href=`../${target}/index.html#${encodeURIComponent(moved.renamed('optimization_extensions',mode.id))}`;link.textContent=mode.title;
+      item.append(link,` → ${moved.NAMES[target]||target}`);list.append(item);
+    }
+    const notice=document.createElement('section');notice.className='controls';notice.id='moved-notice';
+    const heading=document.createElement('h2');heading.textContent='図解を移した先';
+    notice.append(heading,list);
+    document.querySelector('.intro').textContent=`このページの図解 ${model.modes.length} 件は、分野ごとの新しい図解ページへ移しました。下の一覧から開けます。`;
+    document.querySelector('.layout').replaceWith(notice);
+    return;
+  }
   let state=null,index=0,timer=null;
   for(const mode of modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}

@@ -5,7 +5,7 @@ documentation_of: //game_theory/omega_rational.hpp
 
 # B-20 Q(ω)の超現実数・無限小
 
-[カテゴリ](README.md) / [実装](../../game_theory/omega_rational.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#omega_rational) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../game_theory/omega_rational.hpp) / [操作できる図解](../../visualizations/game_theory/index.html#omega_rational) / [一次資料](references.md)
 
 ωを全ての有理定数より大きい正数とし、既約有理関数の最高次係数で符号を決める。
 

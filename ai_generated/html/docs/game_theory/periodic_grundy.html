@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../game_theory/periodic_grundy.hpp"><code>game_theory/periodic_grundy.hpp</code></a></p><h1 id="周期的grundy数列の検出">周期的Grundy数列の検出</h1>
 <p>観測列の反復候補を探し、有限の引き算ゲームでは十分な窓一致から未来の周期も証明します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#periodic_grundy">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/game_theory/index.html#periodic_grundy">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>detect_grundy_period(const vector&lt;int&gt;&amp; values, size_t min_repetitions=3, size_t max_period=SIZE_MAX) -&gt; optional&lt;GrundyPeriod&gt;</code>。非負の観測列の末尾について反復を検出します。GrundyPeriodはpreperiodとperiod。最小preperiod、次に最短periodを選びます。尾部の長さはmin_repetitions×period以上で、末尾に未完の1周期があっても可。空や候補なしはnullopt、max_period=0もnullopt。反復数は2以上、負の値は不可、違反はinvalid_argument。長さはINT_MAX以下。</p>
 <p><strong>観測列だけの候補は将来の証明ではありません。</strong> このAPIは未観測値を自動的に外挿しません。</p>

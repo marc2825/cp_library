@@ -69,8 +69,18 @@ try{
     const target=moved.target('optimization_extensions',mode);
     await wait(`location.pathname.endsWith('/${target}/index.html')&&location.hash===${JSON.stringify('#'+moved.renamed('optimization_extensions',mode))}`);
   }
+  if(!entries.length){
+    // すべて移したあとは、移した先の一覧を出す
+    await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/optimization_extensions/index.html')).href});
+    await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+    assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),new Set(all.map(e=>e.mode)).size);
+    for(const href of await evaluate("[...document.querySelectorAll('#moved-list a')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await check('document.documentElement.scrollWidth<=391');
+  }
   assert.deepEqual(errors,[]);
-  console.log(`optimization browser: ${entries.length} modes (moved modes left out), ${edited.length} edited inputs, ${movedModes.length} redirects, editable input, navigation, autoplay, errors, local links and 390px layout passed`);
+  console.log(entries.length?`optimization browser: ${entries.length} modes (moved modes left out), ${edited.length} edited inputs, ${movedModes.length} redirects, editable input, navigation, autoplay, errors, local links and 390px layout passed`:`optimization browser: every mode moved to the new pages; ${movedModes.length} redirects, moved-notice list, its links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

@@ -4,7 +4,7 @@ documentation_of: //game_theory/misere_nim.hpp
 ---
 # Misère Nim
 
-[カテゴリ索引・共通仕様](README.md) / [操作できる図解](../../visualizations/game_theory/index.html#misere) / [一次資料・設計判断](references.md)
+[カテゴリ索引・共通仕様](README.md) / [操作できる図解](../../visualizations/game_theory/index.html#misere_nim) / [一次資料・設計判断](references.md)
 
 一手で一つの山から1個以上を取る点はNimと同じですが、**最後の石を取った側が負け**です。`misere_nim_winning(piles)`と`misere_nim_winning_move(piles)`を提供します。型・非負条件・NimMoveの意味は[Nim](nim.md)と共通です。
 

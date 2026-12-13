@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../game_theory/nim_product.hpp"><code>game_theory/nim_product.hpp</code></a></p><h1 id="nim-product">Nim Product</h1>
 <p>uint64_t全域でnim積を計算します。nim加算はXORで、この積と合わせて有限体をなします。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#nim_product">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/game_theory/index.html#nim_product">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>nim_product(uint64_t a, uint64_t b) -&gt; uint64_t</code>。全64ビットを使え、オーバーフローする通常の整数積とは異なります。0との積は0、1は単位元。負の整数の暗黙変換を意図せず渡さず、符号なしのnim値を指定してください。独立なゲームの直和の計算は引き続きXORです。</p>
 <p>初回は共有の読み取り専用256×256 byte表を構築します。C++のローカルstaticにより初期化はthread-safe。外部modint・__int128には依存しません。Nimberの除算・逆元・一般の体クラスは今回のA項目に含めていません。</p>

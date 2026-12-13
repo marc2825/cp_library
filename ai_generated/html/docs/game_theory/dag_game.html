@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#条件計算量">条件・計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../game_theory/dag_game.hpp"><code>game_theory/dag_game.hpp</code></a></p><h1 id="dagゲーム独立和と勝ち手">DAGゲーム・独立和と勝ち手</h1>
-<p><a href="README.html">カテゴリ索引・共通仕様</a> / <a href="../../../visualizations/game_theory/index.html#dag">操作できる図解</a> / <a href="references.html">一次資料・設計判断</a></p>
+<p><a href="README.html">カテゴリ索引・共通仕様</a> / <a href="../../../visualizations/game_theory/index.html#dag_game">操作できる図解</a> / <a href="references.html">一次資料・設計判断</a></p>
 <p><code>DAGGame(moves)</code>または<code>DAGGame(directed_graph)</code>は、移動先とGrundy数を保持して問い合わせに答えます。入力検査は<a href="grundy.html">Grundy計算</a>と同じです。構築後は変更せず、別のグラフを解くときは作り直します。<code>size()</code>、<code>transitions()</code>、<code>grundy()</code>、<code>topological_order()</code>の配列取得はconst参照です。</p>
 <div class="table-wrap"><table>
 <thead>
