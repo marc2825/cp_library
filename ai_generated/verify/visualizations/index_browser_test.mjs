@@ -161,8 +161,46 @@ try {
   await load(fileURL("html/FEATURES.html"), "!!document.querySelector('.markdown-body table')");
   await check("document.documentElement.scrollWidth<=window.innerWidth+1");
 
+  // ---- 配色・文字の大きさ・表示切替（図解ページ・一覧・html/ で共通の palette.css） ----
+  await command("Emulation.setDeviceMetricsOverride", {width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false});
+  const palette = "['--bg','--surface','--surface-2','--ink','--muted','--line','--line-strong','--now','--now-soft'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim()).join(' ')";
+  const minFont = "Math.min(...[...document.querySelectorAll('body *')].filter(el => el.getClientRects().length && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(el => parseFloat(getComputedStyle(el).fontSize)))";
+  const themed = [
+    ["visualizations/union_find/index.html", "!!document.querySelector('.graph .node')"],
+    ["visualizations/index.html", "!document.querySelector('.toolbar').hidden"],
+    ["html/README.html", "!!document.querySelector('.markdown-body table')"],
+    ["html/docs/union_find/disjoint_set_union.html", "!!document.querySelector('.copy-button')"],
+  ];
+  let lightPalette = null;
+  for (const [page, ready] of themed) {
+    await load(fileURL(page), ready);
+    const value = await evaluate(palette);
+    lightPalette ??= value;
+    assert.equal(value, lightPalette, `light palette differs on ${page}`);
+    if (page.startsWith("visualizations/union_find/")) continue;  // 図の中の SVG の文字は別に扱う
+    const size = await evaluate(minFont);
+    assert.ok(size >= 12, `text smaller than 12px on ${page}: ${size}px`);
+  }
+  // 一覧で切り替えた表示は図解ページと html/ に引き継がれ、html/ で戻すと一覧も戻る
+  await load(index, "!document.querySelector('.toolbar').hidden");
+  await check("document.getElementById('theme-toggle').textContent==='ダーク表示にする'");
+  await evaluate("document.getElementById('theme-toggle').click()");
+  await check("document.documentElement.dataset.theme==='dark' && document.getElementById('theme-toggle').textContent==='ライト表示にする'");
+  const darkPalette = await evaluate(palette);
+  assert.notEqual(darkPalette, lightPalette);
+  for (const [page, ready] of themed) {
+    await load(fileURL(page), ready);
+    await check("document.documentElement.dataset.theme==='dark'");
+    assert.equal(await evaluate(palette), darkPalette, `dark palette differs on ${page}`);
+  }
+  await evaluate("document.getElementById('theme-toggle').click()");
+  await check("document.documentElement.dataset.theme==='light' && document.getElementById('theme-toggle').textContent==='ダーク表示にする'");
+  await load(index, "!document.querySelector('.toolbar').hidden");
+  await check("document.documentElement.dataset.theme==='light'");
+  await evaluate("localStorage.removeItem('cp-visualizations-theme')");
+
   assert.deepEqual(errors, []);
-  console.log(`browser: index (${total} entries) search/view/mobile, .md link retargeting, generated docs passed`);
+  console.log(`browser: index (${total} entries) search/view/mobile, .md link retargeting, generated docs, shared palette/12px/theme on ${themed.length} pages passed`);
 } finally {
   const exited = new Promise(resolve => browser.once("exit", resolve));
   const running = () => browser.pid && browser.exitCode === null && browser.signalCode === null;

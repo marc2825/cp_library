@@ -13,7 +13,7 @@
 <header class="site-header">
 <div class="site-header-inner">
 <nav class="breadcrumb" aria-label="現在の場所"><a href="../README.html">cp_library</a><span class="sep" aria-hidden="true">/</span><a href="README.html">visualizations</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">DESIGN.md</span></nav>
-<nav class="site-links" aria-label="サイト内リンク"><a href="../docs/README.html">ドキュメント</a><a href="../../visualizations/index.html">図解一覧</a><a href="../FEATURES.html">機能一覧</a></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="../docs/README.html">ドキュメント</a><a href="../../visualizations/index.html">図解一覧</a><a href="../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
 </div>
 </header>
 <div class="page has-toc">
@@ -156,7 +156,7 @@
 </table></div>
 <p>グラフの辺、木の枝、配列のセルにも同じ決まりを当てます。図解に固有の状態を足すときは、凡例に載せ、色以外の手がかりを必ず付けます。</p>
 <h2 id="配色変数">配色変数 <a class="heading-anchor" href="#配色変数" aria-label="この見出しへのリンク">#</a></h2>
-<p>共通の CSS に次の変数を置き、各ページの CSS や JS に色を直書きしません。<code>prefers-color-scheme</code> に従い、ヘッダーの表示切替で上書きできるようにします（一覧ページと同じ <code>data-theme</code> 方式）。</p>
+<p>次の変数を <a href="../../visualizations/assets/palette.css">assets/palette.css</a> に置き、各ページの CSS や JS に色を直書きしません。図解ページ（<code>viewer.css</code>）・図解一覧（<code>index.css</code>）・ドキュメント HTML（<code>html/assets/docs.css</code>。<code>tools/build_docs_html.py</code> が <code>palette.css</code> を <code>html/assets/</code> へ複写します）が同じファイルを読みます。<code>prefers-color-scheme</code> に従い、ヘッダーの表示切替（<code>data-theme</code>）で上書きできます。切り替えた表示は 3 種類のページで共通の保存先（<code>localStorage</code> の <code>cp-visualizations-theme</code>）に残るので、どのページで切り替えても引き継がれます。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -343,8 +343,12 @@
 </thead>
 <tbody>
 <tr>
+<td><a href="../../visualizations/assets/palette.css">assets/palette.css</a></td>
+<td>配色変数と文字の指定。図解ページ・図解一覧・ドキュメント HTML で共有する</td>
+</tr>
+<tr>
 <td><a href="../../visualizations/assets/viewer.css">assets/viewer.css</a></td>
-<td>配色変数・部品・3 列の配置（1180px 以下で 2 列、899px 以下で 1 列）・図の状態の印</td>
+<td>部品・3 列の配置（1180px 以下で 2 列、899px 以下で 1 列）・図の状態の印</td>
 </tr>
 <tr>
 <td><a href="../../visualizations/assets/viewer.js">assets/viewer.js</a></td>

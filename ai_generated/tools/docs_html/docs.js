@@ -1,7 +1,25 @@
 // tools/build_docs_html.py が html/assets/docs.js へ複写する。編集はこのファイルで行う。
-// コードのコピーボタンと、目次で今読んでいる見出しの強調だけを担う。JS が無くても本文は読める。
+// ライトとダークの切替、コードのコピーボタン、目次で今読んでいる見出しの強調を担う。JS が無くても本文は読める。
 (() => {
   "use strict";
+
+  // 図解ページ（viewer.js）・図解一覧（index.js）と同じ保存先と文言を使う
+  const THEME_KEY = "cp-visualizations-theme";
+  const storage = {
+    get(key) { try { return window.localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { window.localStorage.setItem(key, value); } catch { /* 保存できなくても動く */ } },
+  };
+  const root = document.documentElement;
+  const applyTheme = theme => { if (theme === "light" || theme === "dark") root.dataset.theme = theme; else delete root.dataset.theme; };
+  const darkNow = () => (root.dataset.theme ? root.dataset.theme === "dark" : window.matchMedia?.("(prefers-color-scheme: dark)").matches);
+  applyTheme(storage.get(THEME_KEY));
+  const themeButton = document.getElementById("theme-toggle");
+  if (themeButton) {
+    const label = () => { themeButton.textContent = darkNow() ? "ライト表示にする" : "ダーク表示にする"; };
+    themeButton.addEventListener("click", () => { const next = darkNow() ? "light" : "dark"; applyTheme(next); storage.set(THEME_KEY, next); label(); });
+    label();
+    themeButton.hidden = false;
+  }
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
