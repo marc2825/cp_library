@@ -246,6 +246,20 @@ try {
   await check("document.getElementById('step-detail').textContent.includes('作り直し')");
   await shot("kd");
 
+  // ---- 擬似コード：Mo は記録（Mo(n)・add_query）と最後の手順のほかで行を塗る。ほかの図解には付けない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  await load("mo");
+  await key("Home");
+  await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===10 && ${nowLines}===''`);
+  await check(`(()=>{for(let i=1;i<Viewer.current.steps;i++){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+    const title=document.getElementById('step-title').textContent,lit=!!document.querySelector('#code li.now');
+    if(lit===/^(add_query\\(|すべての区間を処理しました)/.test(title))return false;}return true;})()`);
+  // 最後から 1 つ戻ると答えを保存する 10 行目、query_order の手順は 1〜3 行目
+  await key("ArrowLeft");
+  await check(`${nowLines}==='10'`);
+  await check(`(()=>{document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'Home',bubbles:true,cancelable:true}));for(let i=0;i<Viewer.current.steps&&!document.getElementById('step-title').textContent.startsWith('query_order(');i++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));return ${nowLines}==='1,2,3';})()`);
+  for(const mode of ["pbs","sweep","cdq"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く（名前の変わった advanced#mo も） --------------------------------------------
   await load("mo");
   await key("k",{ctrl:true});

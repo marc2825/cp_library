@@ -781,4 +781,49 @@ for (const mode of page.modes) for (const ex of mode.examples) {
   exampleCount++;
 }
 
-console.log(`basic utility model: ${CPP.length} C++ fixtures, ${exampleCount} examples (${rejected} rejected on purpose), ${oracle} independent checks, ${ERRORS.length} input errors, ${runs} runs / ${steps} steps passed`);
+// ---- 擬似コードの行（尺取り法・最大部分配列和・基数ソート）：手順の状態から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる。ほかの図解は行を持たない ----
+{
+  let x = 1597334677;
+  const rand = n => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) % n; };
+  const list = (n, f) => Array.from({length: n}, f).join(" ");
+  const inputs = {
+    two_pointers: () => { const condition = ["sum", "distinct", "range"][rand(3)]; return {condition, a: list(rand(9), () => condition === "sum" ? rand(6) : rand(9) - 4), K: String(rand(8) - 1)}; },
+    maximum_subarray: () => ({a: list(rand(9), () => rand(11) - 5), allow_empty: rand(2) ? "true" : "false"}),
+    radix_sort: () => { const type = ["int8", "uint8", "int16", "uint16", "int32", "uint32"][rand(6)], span = type.endsWith("8") ? 256 : 65536; return {type, keys: list(rand(7), () => type[0] === "i" ? rand(span) - span / 2 : rand(span))}; },
+  };
+  // 手順「l = …」：r が増えたら足す行、いつも right[l] の行、l < r なら remove、そうでなければ r++（前の手順の r から次の r の始まりを求める）
+  const expected = {
+    two_pointers: steps => { let start = 0; return steps.map(st => {
+      if (st.title === "入力") return [1];
+      if (st.title === "結果") return [8];
+      const {l, r} = st.state, want = [...(r > start ? [4] : []), 5, l < r ? 6 : 7]; start = l < r ? r : r + 1; return want; }); },
+    // 手順「i = …」：i > 0 で left = i なら捨てて始め直した（5 行目）。best を更新したら 8 行目（同点は区間の辞書順で小さい方）
+    maximum_subarray: (steps, inp) => { let best = inp.allow_empty === "true" ? {sum: 0n, left: 0, right: 0} : null; return steps.map((st, k) => {
+      if (st.title === "入力") return [1, 2];
+      if (st.title === "結果") return [9];
+      const i = k - 1, sum = BigInt(st.state.sum), left = st.state.left;
+      const better = !best || best.sum < sum || (sum === best.sum && (left < best.left || (left === best.left && i + 1 < best.right)));
+      if (better) best = {sum, left, right: i + 1};
+      return [...(i && left === i ? [5] : []), 6, ...(better ? [8] : [])]; }); },
+    radix_sort: steps => steps.map(st => st.title === "radix_sort_by" ? [1, 2] : [4, 5, 6, 8, 9]),
+  };
+  // for・while の見出しと if の条件だけの行、基数ソートの最後に並べ直す行
+  const unused = {two_pointers: [2, 3], maximum_subarray: [3, 4, 7], radix_sort: [3, 7, 10]};
+  for (const id of Object.keys(inputs)) {
+    const m = byId[id], hit = new Set();
+    for (let trial = 0; trial < 200; ++trial) {
+      const inp = inputs[id]();
+      const {steps} = m.run(inp);
+      assert.deepEqual(steps.map(st => st.line === undefined ? undefined : [].concat(st.line)), expected[id](steps, inp), `${id}: ${JSON.stringify(inp)}`);
+      for (const st of steps) for (const line of [].concat(st.line ?? [])) { assert.ok(line >= 1 && line <= m.code.length); hit.add(line); }
+    }
+    assert.deepEqual(m.code.map((_, i) => i + 1).filter(line => !hit.has(line) && !unused[id].includes(line)), [], `${id}: lines never highlighted`);
+    for (const line of m.code) assert.ok([...line].reduce((w, ch) => w + (ch.charCodeAt(0) > 0x2e7f ? 2 : 1), 0) <= 30, `${id}: "${line}" is wider than 30 columns`);
+  }
+  for (const m of page.modes.filter(m => !inputs[m.id])) {
+    assert.equal(m.code, undefined, `${m.id}: no pseudo-code`);
+    assert.ok(m.run(m.examples[0].input).steps.every(st => !("line" in st)), `${m.id}: no line`);
+  }
+}
+
+console.log(`basic utility model: ${CPP.length} C++ fixtures, ${exampleCount} examples (${rejected} rejected on purpose), ${oracle} independent checks, ${ERRORS.length} input errors, ${runs} runs / ${steps} steps and pseudo-code lines passed`);
