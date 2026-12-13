@@ -6,6 +6,8 @@
 
 旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。[移行と対応文法](../search_parsing_extensions/expression_parser.md)を参照してください。
 
+式 parser などが投げる `ParseError`（`std::invalid_argument` の派生。`kind()` で `ParseErrorKind`、`position()` で入力の何バイト目か）と、木の大きさと深さの上限 `ParseLimits{max_nodes=1000000, max_depth=256}` は [parse_error.hpp](../../parsing/parse_error.hpp) にあります。
+
 ## ローカル検証
 
 ```sh

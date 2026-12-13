@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = {
+    'quotient_prefix': '10:55 5:15 3:6 2:3 1:1 \n55 3\n100 0\n',
     'divisor_zeta_transform': '1 3 4 7 6 12 \n99\n',
     'divisor_mobius_transform': '1 1 2 2 4 2 \n',
     'multiple_zeta_transform': '21 12 9 4 5 6 \n',
@@ -84,7 +85,7 @@ def main():
             assert actual == expected, (name, actual, expected)
         for source in sorted((ROOT/'verify/number_theory_convolution').glob('*.test.cpp')):
             protocol(source.name.removesuffix('.test.cpp'), compile(source))
-        print('7 examples; 3 judge wrappers / 288 independent protocol cases passed', flush=True)
+        print('8 examples; 3 judge wrappers / 288 independent protocol cases passed', flush=True)
         for suffix, extra in [('_debug', []), ('_release', ['-DNDEBUG'])]:
             print(suffix[1:]+':\n'+run([str(compile(ROOT/'verify/number_theory_convolution/unit_test.cpp', suffix, extra))]), end='', flush=True)
 if __name__ == '__main__': main()

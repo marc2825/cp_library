@@ -9,7 +9,7 @@ documentation_of: //graph_connectivity/block_cut_tree.hpp
 
 ## API・使用条件
 
-block_cut_forest(Graph<T>) -> BlockCutForestResult<T>{blocks,forest}。ブロック（頂点集合）だけが要るなら`biconnected_components(g)` -> vector<vector<int>>（[Library Checker: Biconnected Components](https://judge.yosupo.jp/problem/biconnected_components)はこれで解けます）。
+block_cut_forest(Graph<T>) -> BlockCutForestResult<T>{blocks,forest}。ブロック（頂点集合）だけが要るなら[`biconnected_components(g)`](biconnected_components.md) -> vector<vector<int>>（[Library Checker: Biconnected Components](https://judge.yosupo.jp/problem/biconnected_components)はこれで解けます）。
 
 無向、重みを無視。forestの[0,N)は全ての元頂点、[N,N+B)はブロック。関節点だけを残す表現ではない。橋は2頂点のブロック、孤立点は単独ブロック、自己ループは無視、多重辺可。
 
@@ -30,7 +30,7 @@ int main() {
 
 ## 原理・計算量
 
-biconnected_components.hpp（旧パス graph/biconnected_components.hpp）に既に完成した公開APIがあったため、新しい入口と説明/検証だけを追加。DFSのlow[child]>=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。
+ブロックの列挙は[biconnected_components](biconnected_components.md)と共有します。DFSのlow[child]>=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。
 
 O(N+M)時間・領域。
 

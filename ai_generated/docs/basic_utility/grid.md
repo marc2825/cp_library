@@ -5,7 +5,7 @@ documentation_of: //basic_utility/grid.hpp
 
 # グリッド共通処理（F-15）
 
-4／8近傍、境界判定、転置、90度単位の回転を共有します。既存[grid_bfs](../../basic_utility/grid_bfs.hpp)も方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。
+4／8近傍、境界判定、転置、90度単位の回転を共有します。[grid_bfs](grid_bfs.md)（上下左右の最短手数）もこの方向配列と境界判定を使います。
 
 ## 使用例
 
@@ -46,7 +46,7 @@ Rowはstd::stringやvector<T>のように、value_type・size・添字・iterato
 
 空行列は許可します。vector<Row>では0行の列数を保持できないため、H×0の転置や90度回転は空配列になり、元のHは復元できません。寸法だけ必要ならGridShapeを別途保持してください。0回転では元の行数を保ちます。
 
-既存grid_bfsは矩形・始点・セル総数を検査するようになりました。非空盤面の範囲外始点はout_of_range、不揃いはinvalid_argument、セル数>INT_MAXはlength_error。0行の盤面では空配列、H×0の盤面では空の行をH個並べた配列を返し、どちらも始点を参照しません。壁の始点・未到達は-1、通常の探索結果は従来どおりです。
+grid_bfsは矩形・始点・セル総数を検査します（詳しくは[grid_bfsの説明](grid_bfs.md)）。非空盤面の範囲外始点はout_of_range、不揃いはinvalid_argument、セル数>INT_MAXはlength_error。0行の盤面では空配列、H×0の盤面では空の行をH個並べた配列を返し、どちらも始点を参照しません。壁の始点・未到達は-1です。
 
 近傍列挙はO(1)時間・領域。矩形検査O(H)、転置／回転はO(H+W+HW)時間・領域です。0幅では行の管理コストもあるため単にO(HW)だけとはしません。Grid BFSはO(H+HW)時間・領域です。
 

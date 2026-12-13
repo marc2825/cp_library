@@ -188,12 +188,12 @@ cplib snippet fenwick modint --check -o library_two.hpp
 </tr>
 <tr>
 <td><code>data_structure/</code></td>
-<td>転送 5 件（<code>UnionFind</code>・<code>disjoint_set_union</code>・<code>segment_tree</code>・<code>segtree_beats</code>・<code>DynamicConectivity</code>）と、下の 4 件</td>
+<td>転送 6 件（<code>UnionFind</code>・<code>disjoint_set_union</code>・<code>segment_tree</code>・<code>segtree_beats</code>・<code>DynamicConectivity</code>・<code>cartesian_tree</code>）と、下の 3 件</td>
 <td>下の表</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>data_structure/</code> に実装が残っている 4 件は、新しいカテゴリに同じものがないか、旧 API の公開メンバまで残す必要があるものです。</p>
+<p><code>data_structure/</code> に実装が残っている 3 件は、新しいカテゴリに同じものがないか、旧 API の公開メンバまで残す必要があるもの、または外部由来のコードです。<code>cartesian_tree.hpp</code> は <a href="static_query/cartesian_tree.html">static_query/cartesian_tree.hpp</a>（namespace cp）へ移し、旧パスはグローバル名前空間の名前も用意する互換入口にしました。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -212,11 +212,6 @@ cplib snippet fenwick modint --check -o library_two.hpp
 <td><code>ConvexHullTrick.hpp</code></td>
 <td>直線を任意の順に追加できる CHT（KACTL の LineContainer 系）。x の範囲を決めずに使える</td>
 <td>区間への線分追加や x 座標が決まっているなら <a href="dp_optimization/li_chao_tree.html"><code>dp_optimization/li_chao_tree.hpp</code></a></td>
-</tr>
-<tr>
-<td><code>cartesian_tree.hpp</code></td>
-<td>同じ機能のヘッダがほかにない</td>
-<td>—</td>
 </tr>
 <tr>
 <td><code>radix_heap_iwiwi.hpp</code></td>

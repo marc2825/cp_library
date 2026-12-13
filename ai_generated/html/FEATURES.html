@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#basic-utility">basic-utility</a></li><li class="toc-h2"><a href="#combinatorial-optimization">combinatorial-optimization</a></li><li class="toc-h2"><a href="#combinatorics">combinatorics</a></li><li class="toc-h2"><a href="#computational-geometry">computational-geometry</a></li><li class="toc-h2"><a href="#convolution">convolution</a></li><li class="toc-h2"><a href="#data-structure">data-structure</a></li><li class="toc-h2"><a href="#development">development</a></li><li class="toc-h2"><a href="#dp-optimization">dp-optimization</a></li><li class="toc-h2"><a href="#fps">fps</a></li><li class="toc-h2"><a href="#game-theory">game-theory</a></li><li class="toc-h2"><a href="#graph">graph</a></li><li class="toc-h2"><a href="#graph-basic">graph-basic</a></li><li class="toc-h2"><a href="#graph-combinatorics">graph-combinatorics</a></li><li class="toc-h2"><a href="#graph-connectivity">graph-connectivity</a></li><li class="toc-h2"><a href="#graph-flow">graph-flow</a></li><li class="toc-h2"><a href="#graph-theory">graph-theory</a></li><li class="toc-h2"><a href="#heuristic-search">heuristic-search</a></li><li class="toc-h2"><a href="#legacy">legacy</a></li><li class="toc-h2"><a href="#linear-algebra">linear-algebra</a></li><li class="toc-h2"><a href="#linear-recurrence">linear-recurrence</a></li><li class="toc-h2"><a href="#number-theory-basic">number-theory-basic</a></li><li class="toc-h2"><a href="#number-theory-convolution">number-theory-convolution</a></li><li class="toc-h2"><a href="#numerical-analysis">numerical-analysis</a></li><li class="toc-h2"><a href="#offline-query">offline-query</a></li><li class="toc-h2"><a href="#ordered-structure">ordered-structure</a></li><li class="toc-h2"><a href="#parsing">parsing</a></li><li class="toc-h2"><a href="#range-query">range-query</a></li><li class="toc-h2"><a href="#set-function">set-function</a></li><li class="toc-h2"><a href="#static-query">static-query</a></li><li class="toc-h2"><a href="#string-algorithm">string-algorithm</a></li><li class="toc-h2"><a href="#test-generation">test-generation</a></li><li class="toc-h2"><a href="#tree">tree</a></li><li class="toc-h2"><a href="#union-find">union-find</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="実装済み機能一覧検索">実装済み機能一覧・検索</h1>
-<p>894 件。ブラウザのページ内検索（Ctrl/Cmd+F）で日本語・英語・API名を検索できます。</p>
+<p>895 件。ブラウザのページ内検索（Ctrl/Cmd+F）で日本語・英語・API名を検索できます。</p>
 <p><a href="catalog/README.html">利用方法・更新規約</a> / <a href="docs/development/generation.html">生成ライブラリ</a> / <a href="docs/development_records/README.html">検証台帳</a></p>
 <p>C++は公開ヘッダ単位、Pythonは公開関数・クラス単位です。クラスのメソッドは同じレコードの公開APIに含めます。
 <code>implemented</code> は実装の存在、<code>experimental</code> は旧構成、<code>deprecated</code> は旧版です。検証状態 <code>unknown</code> は実行証跡未登録、<code>partially_tested</code> はハッシュが一致するローカルテスト証跡ありを表します。AI生成という所属と検証状態は別です。
@@ -186,17 +186,17 @@
 </tr>
 <tr>
 <td>grid / グリッド共通処理 / basic_utility / 基本ユーティリティ</td>
-<td>4／8近傍、境界判定、転置、90度単位の回転を共有します。既存grid_bfsも方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。</td>
+<td>4／8近傍、境界判定、転置、90度単位の回転を共有します。grid_bfs（上下左右の最短手数）もこの方向配列と境界判定を使います。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../basic_utility/grid.hpp">Source</a></td>
 <td><a href="docs/basic_utility/grid.html">Docs</a></td>
 </tr>
 <tr>
-<td>grid bfs / 基本ユーティリティ：grid_bfs / basic_utility / 基本ユーティリティ</td>
-<td>C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。図解 43 件（整数 k 乗根と商の列挙の 2 件は基本数論の図解）。</td>
+<td>grid bfs / グリッド上の BFS（grid_bfs） / basic_utility / 基本ユーティリティ</td>
+<td>文字列の配列で表したグリッドで、指定したマスから上下左右に 1 マスずつ動くときの最短手数を全マスについて求めます。壁の文字（既定は '#'）のマスには入りません。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../basic_utility/grid_bfs.hpp">Source</a></td>
-<td><a href="docs/basic_utility/README.html">Docs</a></td>
+<td><a href="docs/basic_utility/grid_bfs.html">Docs</a></td>
 </tr>
 <tr>
 <td>hash map / 基本ユーティリティ：Open Addressing Hash Map / basic_utility / 基本ユーティリティ</td>
@@ -3159,11 +3159,11 @@
 <td><a href="docs/graph_connectivity/articulation_points.html">Docs</a></td>
 </tr>
 <tr>
-<td>biconnected components / グラフ連結性：biconnected_components / graph / graph_connectivity / グラフ / グラフ連結性</td>
-<td>共有の cp::Graph&lt;T&gt; を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。</td>
+<td>biconnected components / 2 重頂点連結成分（ブロック） / graph / graph_connectivity / グラフ / グラフ連結性</td>
+<td>無向グラフを、どの 1 頂点を取り除いても内部が連結のまま残る極大な部分（ブロック）に分けます。関節点は複数のブロックに属します。ブロックと元の頂点の所属関係を森にしたいときは Block-Cut Tree を使います。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../graph_connectivity/biconnected_components.hpp">Source</a></td>
-<td><a href="docs/graph_connectivity/README.html">Docs</a></td>
+<td><a href="docs/graph_connectivity/biconnected_components.html">Docs</a></td>
 </tr>
 <tr>
 <td>bipartite / 二部グラフ判定・彩色 / graph / graph_connectivity / グラフ / グラフ連結性</td>
@@ -3313,11 +3313,11 @@
 <td><a href="docs/graph_connectivity/tree_decomposition_width_2.html">Docs</a></td>
 </tr>
 <tr>
-<td>two edge connected components / グラフ連結性：two_edge_connected_components / graph / graph_connectivity / グラフ / グラフ連結性</td>
-<td>共有の cp::Graph&lt;T&gt; を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。</td>
+<td>two edge connected components / 2 重辺連結成分分解 / graph / graph_connectivity / グラフ / グラフ連結性</td>
+<td>無向グラフを、橋（取り除くと連結成分が増える辺）で切り分けた成分に分けます。同じ成分の 2 頂点は、どの 1 本の辺を取り除いても行き来できます。成分を 1 頂点に縮めると橋だけが残り、森になります。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../graph_connectivity/two_edge_connected_components.hpp">Source</a></td>
-<td><a href="docs/graph_connectivity/README.html">Docs</a></td>
+<td><a href="docs/graph_connectivity/two_edge_connected_components.html">Docs</a></td>
 </tr>
 <tr>
 <td>two sat / グラフ連結性：2-SAT / graph / graph_connectivity / グラフ / グラフ連結性</td>
@@ -4805,11 +4805,11 @@
 <td><a href="docs/number_theory_convolution/prime_sum.html">Docs</a></td>
 </tr>
 <tr>
-<td>quotient prefix / 高度な数論：quotient_prefix / number_theory_convolution / 高度な数論</td>
-<td>今回のA項目は、正整数の添字を持つ算術関数の変換と畳み込みです。入力の係数列が乗法的関数である必要はありません。C++17・namespace cp、all.hppからまとめて使えます。</td>
+<td>quotient prefix / 商の点だけを持つ累積和の表（QuotientPrefix） / number_theory_convolution / 高度な数論</td>
+<td>累積和 F(x) = f(1) + … + f(x) を、x = ⌊N/j⌋（j = 1, 2, …, N）の形の点だけで持つ表です。この形の値は 2√N 個ほどしかないので、N が 10^12 程度でも表を作れます。素数の個数・和、乗法的関数の和、Dirichlet 積の累積和などはこの点の値だけで計算でき、このカテゴリの多くの関数がこの表を入力・出力に使</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../number_theory_convolution/quotient_prefix.hpp">Source</a></td>
-<td><a href="docs/number_theory_convolution/README.html">Docs</a></td>
+<td><a href="docs/number_theory_convolution/quotient_prefix.html">Docs</a></td>
 </tr>
 <tr>
 <td>square free counting / 高度な数論：Square-Free Counting / number_theory_convolution / 高度な数論</td>
@@ -5743,6 +5743,13 @@
 <td><a href="docs/static_query/binary_trie.html">Docs</a></td>
 </tr>
 <tr>
+<td>cartesian tree / 静的クエリ：Cartesian Tree / static_query / 静的クエリ</td>
+<td>数列から、通りがけ順（左の子 → 自分 → 右の子）に並べると添字の順 0, 1, …, N−1 になり、親の値が子の値以下になる二分木を O(N) で作ります。区間 [l, r) の最小値の位置は、l と r−1 の木の上での LCA です。「各要素が最小値になる区間」「最大長方形」など、最小値で区間を分割していく問題を木の問題に置き換えるときに使います。</td>
+<td>ai_generated / implemented / unknown</td>
+<td><a href="../static_query/cartesian_tree.hpp">Source</a></td>
+<td><a href="docs/static_query/cartesian_tree.html">Docs</a></td>
+</tr>
+<tr>
 <td>disjoint sparse table / 静的クエリ：Disjoint Sparse Table / static_query / 静的クエリ</td>
 <td>結合則だけで静的な区間積をO(1)照会。</td>
 <td>ai_generated / implemented / unknown</td>
@@ -6481,11 +6488,11 @@
 <td><a href="docs/tree/binary_lifting.html">Docs</a></td>
 </tr>
 <tr>
-<td>centroid decomposition / 木アルゴリズム：centroid_decomposition / tree / 木アルゴリズム</td>
-<td>木・森のアルゴリズムを tree/ にまとめます。共有の Graph を使い、C++17・namespace cp・0始まり・半開区間が基本です。必要なヘッダだけ、または tree/all.hpp を include します。</td>
+<td>centroid decomposition / 木の重心・重心分解 / tree / 木アルゴリズム</td>
+<td>木の重心（取り除くと残りの各成分が半分以下になる頂点）を求めます。重心分解は、重心を取り除いて残った成分ごとに同じことを繰り返し、深さ O(log N) の「重心分解木」を作ります。木上の距離に関する集計（距離 K 以下の頂点対の数、最も近い印付き頂点など）を、各頂点の O(log N) 個の祖先に分けて処理するときに使います。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../tree/centroid_decomposition.hpp">Source</a></td>
-<td><a href="docs/tree/README.html">Docs</a></td>
+<td><a href="docs/tree/centroid_decomposition.html">Docs</a></td>
 </tr>
 <tr>
 <td>contour query / 木アルゴリズム：Contour Query / tree / 木アルゴリズム</td>
@@ -6565,11 +6572,11 @@
 <td><a href="docs/tree/fully_dynamic_tree_dp.html">Docs</a></td>
 </tr>
 <tr>
-<td>heavy light decomposition / 木アルゴリズム：heavy_light_decomposition / tree / 木アルゴリズム</td>
-<td>木・森のアルゴリズムを tree/ にまとめます。共有の Graph を使い、C++17・namespace cp・0始まり・半開区間が基本です。必要なヘッダだけ、または tree/all.hpp を include します。</td>
+<td>heavy light decomposition / HL 分解（Heavy-Light Decomposition） / tree / 木アルゴリズム</td>
+<td>木の頂点を一列に並べ直し、部分木を 1 個の区間、パスを O(log N) 個の区間に分けます。セグメント木や Fenwick Tree と組み合わせて、パス・部分木への更新や集約を O(log² N) などで処理します。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../tree/heavy_light_decomposition.hpp">Source</a></td>
-<td><a href="docs/tree/README.html">Docs</a></td>
+<td><a href="docs/tree/heavy_light_decomposition.html">Docs</a></td>
 </tr>
 <tr>
 <td>lazy top tree / 木アルゴリズム：Lazy Top Tree / tree / 木アルゴリズム</td>

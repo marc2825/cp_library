@@ -107,6 +107,7 @@
 </table></div>
 <h2 id="数値と境界の契約">数値と境界の契約 <a class="heading-anchor" href="#数値と境界の契約" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
+<li>共通ヘッダ：<a href="../../../computational_geometry/common.hpp">common.hpp</a> は CCW の結果 <code>Ccw</code>・内外判定 <code>Location</code>・2 直線の関係 <code>LineRelation</code> の列挙型、<a href="../../../computational_geometry/conversion.hpp">conversion.hpp</a> は整数・有理数の点を浮動小数点の点に変える <code>to_floating</code> です。<code>exact/kernel.hpp</code>・<code>floating/kernel.hpp</code> は凸包などを整数版と浮動小数点版で共通に書くための内部の型 <code>Kernel</code> で、直接使う必要はありません。<code>rational/kernel.hpp</code> は多倍長有理数 <code>BigRational</code> の点・線分（Boost が必要）で、<code>polygon_centroid</code> などが使います。</li>
 <li>C++17。整数版はGCC/Clangの<code>__int128</code>とoverflow検出組込み関数を利用します。従来の基本APIには外部ライブラリは不要ですが、この拡張がないコンパイラは対象外です。BigInt・BigRationalを使う拡張API（有理数版・<code>robust</code>・<code>spatial</code>・長方形の和集合など）とall.hppはBoost.Multiprecisionのヘッダを使います（追加リンクは不要）。円の接線・三角形の中心・円の面積の3件は外部ライブラリが不要です。</li>
 <li>整数Pointの座標はint64_t、外積・内積・距離の二乗は符号付き128ビットWide。有理数Rationalの分子・正の分母もWideです。<strong>任意精度ではありません。すべての途中演算が型に収まることが条件</strong>で、超過はoverflow_errorです。最終結果が収まっても、途中の積や約分前の和・分母が超えれば拒否します。int64_tの全座標組合せが使えるという保証ではありません。</li>
 <li>Rationalは約分して保持し、積では交差約分、比較では連分数を使って不要な積を避けます。分母0・0除算はdomain_error。Pointの加減乗の結果座標はint64_tの範囲を検査します。失敗時の戻り値を返すAPIではありません。</li>

@@ -3,7 +3,7 @@
   "path_base": "repository_root",
   "registration_unit": "C++ public headers (internal detail excluded); Python public top-level definitions and class methods",
   "summary": {
-    "ai_generated": 850,
+    "ai_generated": 851,
     "depricated": 44
   },
   "evidence": "stale",
@@ -355,7 +355,7 @@
       "verification": "unknown",
       "source": "ai_generated/basic_utility/grid.hpp",
       "documentation": "ai_generated/docs/basic_utility/grid.md",
-      "description": "4／8近傍、境界判定、転置、90度単位の回転を共有します。既存grid_bfsも方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。",
+      "description": "4／8近傍、境界判定、転置、90度単位の回転を共有します。grid_bfs（上下左右の最短手数）もこの方向配列と境界判定を使います。",
       "keywords": [
         "basic_utility",
         "基本ユーティリティ"
@@ -368,15 +368,15 @@
     {
       "id": "ai_generated.basic_utility.grid_bfs",
       "name": "grid bfs",
-      "name_ja": "基本ユーティリティ：grid_bfs",
+      "name_ja": "グリッド上の BFS（grid_bfs）",
       "category": "basic_utility",
       "language": "C++",
       "area": "ai_generated",
       "status": "implemented",
       "verification": "unknown",
       "source": "ai_generated/basic_utility/grid_bfs.hpp",
-      "documentation": "ai_generated/docs/basic_utility/README.md",
-      "description": "C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。図解 43 件（整数 k 乗根と商の列挙の 2 件は基本数論の図解）。",
+      "documentation": "ai_generated/docs/basic_utility/grid_bfs.md",
+      "description": "文字列の配列で表したグリッドで、指定したマスから上下左右に 1 マスずつ動くときの最短手数を全マスについて求めます。壁の文字（既定は '#'）のマスには入りません。",
       "keywords": [
         "basic_utility",
         "基本ユーティリティ"
@@ -7792,15 +7792,15 @@
     {
       "id": "ai_generated.graph_connectivity.biconnected_components",
       "name": "biconnected components",
-      "name_ja": "グラフ連結性：biconnected_components",
+      "name_ja": "2 重頂点連結成分（ブロック）",
       "category": "graph_connectivity",
       "language": "C++",
       "area": "ai_generated",
       "status": "implemented",
       "verification": "unknown",
       "source": "ai_generated/graph_connectivity/biconnected_components.hpp",
-      "documentation": "ai_generated/docs/graph_connectivity/README.md",
-      "description": "共有の cp::Graph<T> を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。",
+      "documentation": "ai_generated/docs/graph_connectivity/biconnected_components.md",
+      "description": "無向グラフを、どの 1 頂点を取り除いても内部が連結のまま残る極大な部分（ブロック）に分けます。関節点は複数のブロックに属します。ブロックと元の頂点の所属関係を森にしたいときは Block-Cut Tree を使います。",
       "keywords": [
         "graph",
         "graph_connectivity",
@@ -8298,15 +8298,15 @@
     {
       "id": "ai_generated.graph_connectivity.two_edge_connected_components",
       "name": "two edge connected components",
-      "name_ja": "グラフ連結性：two_edge_connected_components",
+      "name_ja": "2 重辺連結成分分解",
       "category": "graph_connectivity",
       "language": "C++",
       "area": "ai_generated",
       "status": "implemented",
       "verification": "unknown",
       "source": "ai_generated/graph_connectivity/two_edge_connected_components.hpp",
-      "documentation": "ai_generated/docs/graph_connectivity/README.md",
-      "description": "共有の cp::Graph<T> を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。",
+      "documentation": "ai_generated/docs/graph_connectivity/two_edge_connected_components.md",
+      "description": "無向グラフを、橋（取り除くと連結成分が増える辺）で切り分けた成分に分けます。同じ成分の 2 頂点は、どの 1 本の辺を取り除いても行き来できます。成分を 1 頂点に縮めると橋だけが残り、森になります。",
       "keywords": [
         "graph",
         "graph_connectivity",
@@ -11580,15 +11580,15 @@
     {
       "id": "ai_generated.number_theory_convolution.quotient_prefix",
       "name": "quotient prefix",
-      "name_ja": "高度な数論：quotient_prefix",
+      "name_ja": "商の点だけを持つ累積和の表（QuotientPrefix）",
       "category": "number_theory_convolution",
       "language": "C++",
       "area": "ai_generated",
       "status": "implemented",
       "verification": "unknown",
       "source": "ai_generated/number_theory_convolution/quotient_prefix.hpp",
-      "documentation": "ai_generated/docs/number_theory_convolution/README.md",
-      "description": "今回のA項目は、正整数の添字を持つ算術関数の変換と畳み込みです。入力の係数列が乗法的関数である必要はありません。C++17・namespace cp、all.hppからまとめて使えます。",
+      "documentation": "ai_generated/docs/number_theory_convolution/quotient_prefix.md",
+      "description": "累積和 F(x) = f(1) + … + f(x) を、x = ⌊N/j⌋（j = 1, 2, …, N）の形の点だけで持つ表です。この形の値は 2√N 個ほどしかないので、N が 10^12 程度でも表を作れます。素数の個数・和、乗法的関数の和、Dirichlet 積の累積和などはこの点の値だけで計算でき、このカテゴリの多くの関数がこの表を入力・出力に使",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -14220,6 +14220,27 @@
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
     {
+      "id": "ai_generated.static_query.cartesian_tree",
+      "name": "cartesian tree",
+      "name_ja": "静的クエリ：Cartesian Tree",
+      "category": "static_query",
+      "language": "C++",
+      "area": "ai_generated",
+      "status": "implemented",
+      "verification": "unknown",
+      "source": "ai_generated/static_query/cartesian_tree.hpp",
+      "documentation": "ai_generated/docs/static_query/cartesian_tree.md",
+      "description": "数列から、通りがけ順（左の子 → 自分 → 右の子）に並べると添字の順 0, 1, …, N−1 になり、親の値が子の値以下になる二分木を O(N) で作ります。区間 [l, r) の最小値の位置は、l と r−1 の木の上での LCA です。「各要素が最小値になる区間」「最大長方形」など、最小値で区間を分割していく問題を木の問題に置き換えるときに使います。",
+      "keywords": [
+        "static_query",
+        "静的クエリ"
+      ],
+      "public_api": [],
+      "api_summary": null,
+      "role": "public_header",
+      "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
+    },
+    {
       "id": "ai_generated.static_query.disjoint_sparse_table",
       "name": "disjoint sparse table",
       "name_ja": "静的クエリ：Disjoint Sparse Table",
@@ -15507,15 +15528,15 @@
     {
       "id": "ai_generated.tree.centroid_decomposition",
       "name": "centroid decomposition",
-      "name_ja": "木アルゴリズム：centroid_decomposition",
+      "name_ja": "木の重心・重心分解",
       "category": "tree",
       "language": "C++",
       "area": "ai_generated",
       "status": "implemented",
       "verification": "unknown",
       "source": "ai_generated/tree/centroid_decomposition.hpp",
-      "documentation": "ai_generated/docs/tree/README.md",
-      "description": "木・森のアルゴリズムを tree/ にまとめます。共有の Graph を使い、C++17・namespace cp・0始まり・半開区間が基本です。必要なヘッダだけ、または tree/all.hpp を include します。",
+      "documentation": "ai_generated/docs/tree/centroid_decomposition.md",
+      "description": "木の重心（取り除くと残りの各成分が半分以下になる頂点）を求めます。重心分解は、重心を取り除いて残った成分ごとに同じことを繰り返し、深さ O(log N) の「重心分解木」を作ります。木上の距離に関する集計（距離 K 以下の頂点対の数、最も近い印付き頂点など）を、各頂点の O(log N) 個の祖先に分けて処理するときに使います。",
       "keywords": [
         "tree",
         "木アルゴリズム"
@@ -15763,15 +15784,15 @@
     {
       "id": "ai_generated.tree.heavy_light_decomposition",
       "name": "heavy light decomposition",
-      "name_ja": "木アルゴリズム：heavy_light_decomposition",
+      "name_ja": "HL 分解（Heavy-Light Decomposition）",
       "category": "tree",
       "language": "C++",
       "area": "ai_generated",
       "status": "implemented",
       "verification": "unknown",
       "source": "ai_generated/tree/heavy_light_decomposition.hpp",
-      "documentation": "ai_generated/docs/tree/README.md",
-      "description": "木・森のアルゴリズムを tree/ にまとめます。共有の Graph を使い、C++17・namespace cp・0始まり・半開区間が基本です。必要なヘッダだけ、または tree/all.hpp を include します。",
+      "documentation": "ai_generated/docs/tree/heavy_light_decomposition.md",
+      "description": "木の頂点を一列に並べ直し、部分木を 1 個の区間、パスを O(log N) 個の区間に分けます。セグメント木や Fenwick Tree と組み合わせて、パス・部分木への更新や集約を O(log² N) などで処理します。",
       "keywords": [
         "tree",
         "木アルゴリズム"

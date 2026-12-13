@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
@@ -111,11 +112,16 @@ def main():
         (temp/"second.cpp").write_text(includes+'int first();int main(){return first();}\n')
         run(compiler+flags+runtime+[str(temp/"first.cpp"),str(temp/"second.cpp"),"-o",str(temp/"multi")]);run([str(temp/"multi")])
         print("reverse includes / existing graph+tree / multiple translation units: passed",flush=True)
-        for name,want in [("scc","3 1 0\n0 1 \n2 3 \n4 \n"),("condensation","2 1\n0 1 2\n2\n"),("lowlink","3 \n1 3 \n"),("components_and_bipartite","2 1\n0 1 0 0 1 \n0\n")]:
+        for name,want in [("scc","3 1 0\n0 1 \n2 3 \n4 \n"),("condensation","2 1\n0 1 2\n2\n"),("lowlink","3 \n1 3 \n"),("components_and_bipartite","2 1\n0 1 0 0 1 \n0\n"),
+                         ("two_edge_connected_components","0 0 0 1 2 \n3 2\n3 4 \n"),("biconnected_components","1 3 \n2 0 1 \n4 \n")]:
             assert run([str(compile(ROOT/f"examples/graph_connectivity/{name}.cpp"))])==want,name
+        for name in ["two_edge_connected_components","biconnected_components"]:  # usage block == example file
+            doc=(ROOT/f"docs/graph_connectivity/{name}.md").read_text(encoding="utf-8")
+            assert f"documentation_of: //graph_connectivity/{name}.hpp" in doc,name
+            assert re.search(r"```cpp\n(.*?)```",doc,re.S).group(1)==(ROOT/f"examples/graph_connectivity/{name}.cpp").read_text(encoding="utf-8"),name
         for source in sorted((ROOT/"verify/graph_connectivity").glob("*.test.cpp")):
             verify_protocol(source.name.removesuffix(".test.cpp"),compile(source))
-        print("4 examples; 5 judge wrappers / 240 independent Python protocol cases passed",flush=True)
+        print("6 examples; 5 judge wrappers / 240 independent Python protocol cases passed",flush=True)
         for suffix,extra in [("_debug",[]),("_release",["-DNDEBUG"])]:
             print(suffix[1:]+":\n"+run([str(compile(ROOT/"verify/graph_connectivity/unit_test.cpp",suffix,extra))]),end="",flush=True)
 

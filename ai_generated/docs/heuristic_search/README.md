@@ -25,6 +25,7 @@ S項目を[heuristic_search/all.hpp](../../heuristic_search/all.hpp)へまとめ
 
 ## 共通仕様
 
+- 共通の型 `SearchGoal`・`SearchOptions`・`SearchResult`・`SearchTermination` は [search_common.hpp](../../heuristic_search/search_common.hpp) にあり、各探索ヘッダが読み込みます（直接 include する必要はありません）。
 - C++17、namespace cp、各ヘッダは単独include可能。外部依存・共有する大域乱数状態はありません。添字は0始まり。
 - 探索のStateはコピー・ムーブ可能で、コピーした状態を独立に変更できる必要があります。デフォルト構築や比較演算子は不要。ポインタ等で可変データを共有する場合は利用側でコピーの独立性を保ってください。
 - evaluate(const State&)はbool以外の64ビット以下の算術型を返す純粋関数。float/doubleは有限値のみ。整数は型のまま比較し、SAの悪化幅も整数で差を取ってから変換します。評価関数内のオーバーフローや制約違反は利用側で防ぎます。

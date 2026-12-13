@@ -35,6 +35,7 @@ C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを
 | F-13 | [型付きArena](arena.md) | [操作](../../visualizations/basic_utility/index.html#arena) |
 | F-14 | [ビット演算・固定popcount列挙](bit_operations.md) | [操作](../../visualizations/basic_utility/index.html#bit_operations) |
 | F-15 | [グリッド共通処理](grid.md) | [操作](../../visualizations/basic_utility/index.html#grid) |
+| — | [グリッド上の BFS（grid_bfs）](grid_bfs.md) | [操作](../../visualizations/basic_utility/index.html#grid) |
 | F-16 | [Rollback配列](rollback_array.md) | [操作](../../visualizations/basic_utility/index.html#rollback_array) |
 | F-17 | [安定基数ソート](radix_sort.md) | [操作](../../visualizations/basic_utility/index.html#radix_sort) |
 
@@ -76,7 +77,7 @@ C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを
 
 - [ダブリング](../tree/binary_lifting.md)
 - [一つのmaskの部分集合列挙](../set_function/submask_enumeration.md)
-- [Cartesian Tree（旧API）](../../data_structure/cartesian_tree.hpp)
+- [Cartesian Tree](../static_query/cartesian_tree.md)
 - [XOR基底](../linear_algebra/xor_basis.md)
 - [約数列挙](../number_theory_basic/divisors.md)
 

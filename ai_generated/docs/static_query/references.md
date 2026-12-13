@@ -8,6 +8,7 @@
 | [CP-Algorithms Sparse Table](https://cp-algorithms.com/data_structures/sparse-table.html) | 2 の冪の前計算、重複を許す条件 |
 | [CP-Algorithms Minimum Queue](https://cp-algorithms.com/data_structures/stack_queue_modification.html) | 添字付き候補列、論理 FIFO の削除、固定長窓の処理 |
 | [Nyaan Slide Window Aggregation](https://nyaannyaan.github.io/library/data-structure/slide-window-aggregation.hpp.html) | 2 スタックの移し替えと左右の集約順序 |
+| [Library Checker Cartesian Tree](https://judge.yosupo.jp/problem/cartesian_tree)、[drken: Cartesian Tree の解説](https://drken1215.hatenablog.com/entry/2023/10/19/025800) | Cartesian Tree の定義と出力形式（根の親は自分自身）。旧実装 `data_structure/cartesian_tree.hpp` が参照していた資料 |
 | [Library Checker Static RMQ の問題定義](https://github.com/yosupo06/library-checker-problems/blob/master/data_structure/staticrmq/task.md) | RMQ の半開区間と入出力 |
 | [Library Checker Queue Composite の問題定義](https://github.com/yosupo06/library-checker-problems/blob/master/data_structure/queue_operate_all_composite/task.md) | 関数を列の左から順に適用する向き、空列の恒等関数 |
 | [AOJ DSL_3_D](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DSL_3_D) / [DPL_3_C](https://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=DPL_3_C) | 窓最小値、最近傍境界を利用するヒストグラム問題 |

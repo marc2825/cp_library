@@ -2,6 +2,7 @@
 """basic_utility: standalone headers and randomized comparisons with brute force."""
 import argparse
 import os
+import re
 from pathlib import Path
 import shlex
 import subprocess
@@ -34,6 +35,16 @@ def main():
             binary = Path(folder) / 'random_test'
             run(flags + runtime + extra + [ROOT / 'verify/basic_utility/random_test.cpp', '-o', binary])
             print(run([binary]).strip() + (' (NDEBUG)' if extra else ''), flush=True)
+        # Documented examples: the doc's first cpp block is the example file and its 出力 block is the output.
+        for name in ['grid_bfs']:
+            doc = (ROOT / f'docs/basic_utility/{name}.md').read_text(encoding='utf-8')
+            source = ROOT / f'examples/basic_utility/{name}.cpp'
+            assert f'documentation_of: //basic_utility/{name}.hpp' in doc, name
+            assert re.search(r'```cpp\n(.*?)```', doc, re.S).group(1) == source.read_text(encoding='utf-8'), name
+            binary = Path(folder) / name
+            run(flags + runtime + [source, '-o', binary])
+            assert run([binary]) == re.search(r'```text\n(.*?)```', doc, re.S).group(1), name
+        print('documented examples: grid_bfs passed', flush=True)
 
 
 if __name__ == '__main__':

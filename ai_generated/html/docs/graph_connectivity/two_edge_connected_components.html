@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>2 重辺連結成分分解 | cp_library</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script defer src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="site-header">
+<div class="site-header-inner">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="../../README.html">cp_library</a><span class="sep" aria-hidden="true">/</span><a href="../README.html">docs</a><span class="sep" aria-hidden="true">/</span><a href="README.html">graph_connectivity</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">two_edge_connected_components.md</span></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="../README.html">ドキュメント</a><a href="../../../visualizations/index.html">図解一覧</a><a href="../../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
+</div>
+</header>
+<div class="page has-toc">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
+<p class="doc-target">対象ファイル：<a href="../../../graph_connectivity/two_edge_connected_components.hpp"><code>graph_connectivity/two_edge_connected_components.hpp</code></a></p><h1 id="2-重辺連結成分分解">2 重辺連結成分分解</h1>
+<p>無向グラフを、橋（取り除くと連結成分が増える辺）で切り分けた成分に分けます。同じ成分の 2 頂点は、どの 1 本の辺を取り除いても行き来できます。成分を 1 頂点に縮めると橋だけが残り、森になります。</p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../graph_connectivity/two_edge_connected_components.hpp">実装</a> / <a href="bridges.html">橋の列挙</a> / <a href="low_link.html">LowLink</a></p>
+<h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &quot;graph_connectivity/two_edge_connected_components.hpp&quot;
+int main() {
+    cp::Graph&lt;&gt; g(5); // 三角形 0-1-2 と、橋 2-3・3-4
+    g.add_edge(0, 1); g.add_edge(1, 2); g.add_edge(2, 0); g.add_edge(2, 3); g.add_edge(3, 4);
+    auto result = cp::two_edge_connected_components(g);
+    for (int v = 0; v &lt; 5; ++v) std::cout &lt;&lt; result.component[v] &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n'; // 0 0 0 1 2
+    std::cout &lt;&lt; result.groups.size() &lt;&lt; ' ' &lt;&lt; result.forest.edge_count() &lt;&lt; '\n'; // 3 2
+    for (int idx : result.original_edge) std::cout &lt;&lt; idx &lt;&lt; ' '; // 橋の元の辺番号
+    std::cout &lt;&lt; '\n'; // 3 4
+}
+</code></pre>
+<p><a href="../../../examples/graph_connectivity/two_edge_connected_components.cpp">動く使用例</a>。リポジトリのルートを include パスに指定します。</p>
+<h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>two_edge_connected_components(g)</code> は <code>TwoEdgeConnectedComponentsResult&lt;T&gt;</code> を返します。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>フィールド</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>component[v]</code></td>
+<td>頂点 v の成分番号（0 始まり）</td>
+</tr>
+<tr>
+<td><code>groups[c]</code></td>
+<td>成分 c の頂点の列</td>
+</tr>
+<tr>
+<td><code>forest</code></td>
+<td>成分を頂点とし、橋を辺とする <code>Graph&lt;T&gt;</code>（重みは元の辺の重み）</td>
+</tr>
+<tr>
+<td><code>original_edge[i]</code></td>
+<td><code>forest</code> の辺 i に対応する元の辺番号（橋の辺番号を昇順に並べたもの）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>g</code> は無向グラフ。重みは成分の分け方に関係しません。</li>
+<li>多重辺と自己ループを扱えます。同じ 2 頂点を結ぶ辺が 2 本以上あれば、それらは橋になりません。自己ループは橋になりません。</li>
+<li>非連結でもかまいません。孤立点は 1 頂点だけの成分です。<code>forest</code> の連結成分の数は <code>g</code> の連結成分の数と同じです。</li>
+<li>成分番号の付け方と <code>groups[c]</code> の中の順番は決めていません。</li>
+</ul>
+<p>橋だけが要るなら <a href="bridges.html"><code>bridges(g)</code></a>、関節点も同時に要るなら <a href="low_link.html"><code>low_link(g)</code></a> を使います。頂点を取り除く場合（2 重頂点連結成分）は <a href="biconnected_components.html">biconnected_components</a> と <a href="block_cut_tree.html">Block-Cut Tree</a> です。</p>
+<h2 id="原理計算量注意点">原理・計算量・注意点 <a class="heading-anchor" href="#原理計算量注意点" aria-label="この見出しへのリンク">#</a></h2>
+<p>時間 O(V+E)、空間 O(V+E) です。</p>
+<p><a href="low_link.html">LowLink</a> で橋を求め、橋を通らない辺だけで連結成分を数えます。その後、橋ごとに両端の成分を結ぶ辺を <code>forest</code> に加えます。再帰は使いません。</p>
+<h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="https://judge.yosupo.jp/problem/two_edge_connected_components">Two-Edge-Connected Components</a>。</p>
+<p><a href="../../../verify/run_graph_tree.py">検証入口</a> で、多重辺・自己ループを含む 8 頂点以下のランダムなグラフについて確認しています。各辺を取り除いて連結成分が増えるかどうかで橋を素朴に求め、すべての橋を取り除いた後も同じ成分に残る 2 頂点の組が <code>component</code> と一致すること、<code>original_edge</code> が橋の列と一致すること、<code>forest</code> の連結成分の数を確認します。<strong>オンライン AC は未確認</strong>です。</p>
+</main>
+</div>
+<footer class="site-footer"><p><a href="../../../docs/graph_connectivity/two_edge_connected_components.md">docs/graph_connectivity/two_edge_connected_components.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
+</body>
+</html>

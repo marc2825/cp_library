@@ -21,6 +21,7 @@
 
 ## 数値と境界の契約
 
+- 共通ヘッダ：[common.hpp](../../computational_geometry/common.hpp) は CCW の結果 `Ccw`・内外判定 `Location`・2 直線の関係 `LineRelation` の列挙型、[conversion.hpp](../../computational_geometry/conversion.hpp) は整数・有理数の点を浮動小数点の点に変える `to_floating` です。`exact/kernel.hpp`・`floating/kernel.hpp` は凸包などを整数版と浮動小数点版で共通に書くための内部の型 `Kernel` で、直接使う必要はありません。`rational/kernel.hpp` は多倍長有理数 `BigRational` の点・線分（Boost が必要）で、`polygon_centroid` などが使います。
 - C++17。整数版はGCC/Clangの`__int128`とoverflow検出組込み関数を利用します。従来の基本APIには外部ライブラリは不要ですが、この拡張がないコンパイラは対象外です。BigInt・BigRationalを使う拡張API（有理数版・`robust`・`spatial`・長方形の和集合など）とall.hppはBoost.Multiprecisionのヘッダを使います（追加リンクは不要）。円の接線・三角形の中心・円の面積の3件は外部ライブラリが不要です。
 - 整数Pointの座標はint64_t、外積・内積・距離の二乗は符号付き128ビットWide。有理数Rationalの分子・正の分母もWideです。**任意精度ではありません。すべての途中演算が型に収まることが条件**で、超過はoverflow_errorです。最終結果が収まっても、途中の積や約分前の和・分母が超えれば拒否します。int64_tの全座標組合せが使えるという保証ではありません。
 - Rationalは約分して保持し、積では交差約分、比較では連分数を使って不要な積を避けます。分母0・0除算はdomain_error。Pointの加減乗の結果座標はint64_tの範囲を検査します。失敗時の戻り値を返すAPIではありません。

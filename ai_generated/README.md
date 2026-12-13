@@ -1,6 +1,6 @@
 # cp_library
 
-> 🚧 **建設中**：コード・図解・解説の品質を精査しています（[#3](https://github.com/marc2825/cp_library/issues/3)）。精査が終わるまで誤りや未検証の箇所が残っている可能性があります。
+> 全 28 分野のコード・図解・解説の精査が終わりました（[#3](https://github.com/marc2825/cp_library/issues/3)、2026-12-14）。各機能はローカルの検証（素朴解とのランダム比較・使用例の出力など）で確認していますが、オンラインジャッジでの AC は確認していません。検証の範囲は各解説の検証の節を見てください。
 
 [実装済み機能一覧・日英検索](FEATURES.md) / [テストケース生成API](docs/development/generation.md) / [JSON設定・CLI](docs/development/generation_json.md)
 
