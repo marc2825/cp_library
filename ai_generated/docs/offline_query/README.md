@@ -89,5 +89,10 @@ offline_query/ の全ヘッダの単独 include・逆順 include・複数翻訳�
 - [D-09：Segment Tree over Time](segment_tree_over_time.md) / [図解](../../visualizations/offline_query/index.html#segment_tree_over_time)
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
-- [静的転倒数クエリ](./static_range_inversions.md)（D-27）
-- [多次元直交範囲クエリ](./orthogonal_range_query.md)（D-33）
+
+## 動的・永続・多次元データ構造（D-20〜D-35）
+
+次の2項目は[動的・永続・多次元データ構造の検証](../data_structure_advanced/README.md)（`make verify-data-structure-advanced`）で検証しています。
+
+- [静的転倒数クエリ](static_range_inversions.md)（D-27） / [図解](../../visualizations/offline_query/index.html#static_range_inversions)：Mo + Fenwickを公開関数に集約。
+- [多次元直交範囲クエリ](orthogonal_range_query.md)（D-33） / [図解](../../visualizations/offline_query/index.html#orthogonal_range_query)：1〜10次元、静的点集合の重み和と個数。

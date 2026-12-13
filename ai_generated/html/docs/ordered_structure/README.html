@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の契約">共通の契約</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の契約">共通の契約</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="35-平衡二分探索木永続データ構造">3.5 平衡二分探索木・永続データ構造</h1>
 <p>基本の入口は、標準連想コンテナの典型操作と、座標圧縮＋BIT による順位管理です。C++17、<code>namespace cp</code>、0 始まりの順位を使います。必要なヘッダだけ include でき、まとめる場合は <code>ordered_structure/all.hpp</code> を指定します。</p>
 <div class="table-wrap"><table>
@@ -201,13 +201,14 @@ node verify/visualizations/ordered_structure_variants_model_test.js
 <li><a href="persistent_leftist_heap.html">D-06：Persistent Leftist Heap</a> / <a href="../../../visualizations/ordered_structure/index.html#persistent_leftist_heap">図解</a></li>
 </ul>
 <p><a href="../data_structure_extensions/README.html">共通の検証・共有設計</a>。<code>make verify-data-structure-extensions</code>。</p>
-<p>次の5項目は<a href="../data_structure_advanced/README.html">動的・永続・多次元データ構造の検証</a>（<code>python3 verify/run_data_structure_advanced.py</code>）で検証しています。</p>
+<h2 id="動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35） <a class="heading-anchor" href="#動的永続多次元データ構造d-20d-35" aria-label="この見出しへのリンク">#</a></h2>
+<p>次の5項目は<a href="../data_structure_advanced/README.html">動的・永続・多次元データ構造の検証</a>（<code>make verify-data-structure-advanced</code>）で検証しています。</p>
 <ul>
-<li><a href="rbst_segment_tree.html">RBST-based Segment Tree</a>（D-23）</li>
-<li><a href="dynamic_bit_vector.html">Dynamic Rank/Select Bit Vector</a>（D-29）</li>
-<li><a href="finger_tree.html">Measured Persistent Finger Tree</a>（D-30）</li>
-<li><a href="partially_retroactive_priority_queue.html">Partially Retroactive Priority Queue</a>（D-31）</li>
-<li><a href="persistent_lazy_rbst.html">Fully Persistent Lazy RBST</a>（D-32）</li>
+<li><a href="rbst_segment_tree.html">RBST-based Segment Tree</a>（D-23） / <a href="../../../visualizations/ordered_structure/index.html#rbst_segment_tree">図解</a>：動的列の点更新・区間積・反転・split/concat。</li>
+<li><a href="dynamic_bit_vector.html">Dynamic Rank/Select Bit Vector</a>（D-29） / <a href="../../../visualizations/ordered_structure/index.html#dynamic_bit_vector">図解</a>：挿入・削除・rank/select、ノードを再利用。</li>
+<li><a href="finger_tree.html">Measured Persistent Finger Tree</a>（D-30） / <a href="../../../visualizations/ordered_structure/index.html#finger_tree">図解</a>：計測付き永続2–3木、両端・split/concat。</li>
+<li><a href="partially_retroactive_priority_queue.html">Partially Retroactive Priority Queue</a>（D-31） / <a href="../../../visualizations/ordered_structure/index.html#partially_retroactive_priority_queue">図解</a>：bridge法、登録時刻で過去操作を編集、更新O(log m)。</li>
+<li><a href="persistent_lazy_rbst.html">Fully Persistent Lazy RBST</a>（D-32） / <a href="../../../visualizations/ordered_structure/index.html#persistent_lazy_rbst">図解</a>：完全永続の列、monoid作用・反転、過去版の分岐。</li>
 </ul>
 </main>
 </div>

@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#最初の使い方">最初の使い方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#最初の使い方">最初の使い方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../offline_query/all.hpp"><code>offline_query/all.hpp</code></a></p><h1 id="36-オフラインクエリ二次元データ構造">3.6 オフラインクエリ・二次元データ構造</h1>
 <p>問い合わせを先に集め、処理順や状態の構築を共有する基本形です。C++17、<code>namespace cp</code>、0 始まり・半開区間を使います。</p>
 <div class="table-wrap"><table>
@@ -195,9 +195,11 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 <li><a href="segment_tree_over_time.html">D-09：Segment Tree over Time</a> / <a href="../../../visualizations/offline_query/index.html#segment_tree_over_time">図解</a></li>
 </ul>
 <p><a href="../data_structure_extensions/README.html">共通の検証・共有設計</a>。<code>make verify-data-structure-extensions</code>。</p>
+<h2 id="動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35） <a class="heading-anchor" href="#動的永続多次元データ構造d-20d-35" aria-label="この見出しへのリンク">#</a></h2>
+<p>次の2項目は<a href="../data_structure_advanced/README.html">動的・永続・多次元データ構造の検証</a>（<code>make verify-data-structure-advanced</code>）で検証しています。</p>
 <ul>
-<li><a href="static_range_inversions.html">静的転倒数クエリ</a>（D-27）</li>
-<li><a href="orthogonal_range_query.html">多次元直交範囲クエリ</a>（D-33）</li>
+<li><a href="static_range_inversions.html">静的転倒数クエリ</a>（D-27） / <a href="../../../visualizations/offline_query/index.html#static_range_inversions">図解</a>：Mo + Fenwickを公開関数に集約。</li>
+<li><a href="orthogonal_range_query.html">多次元直交範囲クエリ</a>（D-33） / <a href="../../../visualizations/offline_query/index.html#orthogonal_range_query">図解</a>：1〜10次元、静的点集合の重み和と個数。</li>
 </ul>
 </main>
 </div>

@@ -81,5 +81,10 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 - [D-04：Range Majority](range_majority.md) / [図解](../../visualizations/static_query/index.html#range_majority)
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
-- [Static Range Mode](./static_range_mode.md)（D-25）
-- [Static Range LIS](./static_range_lis.md)（D-26）
+
+## 動的・永続・多次元データ構造（D-20〜D-35）
+
+次の2項目は[動的・永続・多次元データ構造の検証](../data_structure_advanced/README.md)（`make verify-data-structure-advanced`）で検証しています。
+
+- [Static Range Mode](static_range_mode.md)（D-25） / [図解](../../visualizations/static_query/index.html#static_range_mode)：平方分割候補と頻度再検証、同率の順序を定義。
+- [Static Range LIS](static_range_lis.md)（D-26） / [図解](../../visualizations/static_query/index.html#static_range_lis)：Seaweed / unit-Monge、重複値・汎用Compare。

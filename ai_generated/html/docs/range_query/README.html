@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の契約">共通の契約</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#共通基盤-f-102026-10-19">共通基盤 F-10（2026-10-19）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の契約">共通の契約</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#共通基盤-f-102026-10-19">共通基盤 F-10（2026-10-19）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="33-セグメント木fenwick-tree">3.3 セグメント木・Fenwick Tree</h1>
 <p>0 始まり・半開区間 <code>[l,r)</code> に統一した、C++17 の区間クエリ用ライブラリです。必要なヘッダだけ include できます。まとめて使う場合は <code>range_query/all.hpp</code> を指定します。</p>
 <div class="table-wrap"><table>
@@ -195,13 +195,14 @@ node verify/visualizations/range_query_model_test.js
 <li><a href="segment_tree_cover.html">D-08：Segment Tree Cover</a> / <a href="../../../visualizations/range_query/index.html#segment_tree_cover">図解</a></li>
 </ul>
 <p><a href="../data_structure_extensions/README.html">共通の検証・共有設計</a>。<code>make verify-data-structure-extensions</code>。</p>
-<p>次の5項目は<a href="../data_structure_advanced/README.html">動的・永続・多次元データ構造の検証</a>（<code>python3 verify/run_data_structure_advanced.py</code>）で検証しています。</p>
+<h2 id="動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35） <a class="heading-anchor" href="#動的永続多次元データ構造d-20d-35" aria-label="この見出しへのリンク">#</a></h2>
+<p>次の5項目は<a href="../data_structure_advanced/README.html">動的・永続・多次元データ構造の検証</a>（<code>make verify-data-structure-advanced</code>）で検証しています。</p>
 <ul>
-<li><a href="kinetic_segtree.html">Kinetic Segment Tree</a>（D-22）</li>
-<li><a href="division_segment_tree_beats.html">Floor Division Segment Tree Beats</a>（D-24）</li>
-<li><a href="dynamic_wavelet_matrix.html">Dynamic Wavelet Matrix</a>（D-28）</li>
-<li><a href="dynamic_nearest_neighbor.html">Dynamic Multidimensional Nearest Neighbor</a>（D-34）</li>
-<li><a href="fenwick_tree_nd.html">Sparse Multidimensional Fenwick Tree</a>（D-35）</li>
+<li><a href="kinetic_segtree.html">Kinetic Segment Tree</a>（D-22） / <a href="../../../visualizations/range_query/index.html#kinetic_segtree">図解</a>：整数時刻の線形値、certificate・点変更・区間最小。</li>
+<li><a href="division_segment_tree_beats.html">Floor Division Segment Tree Beats</a>（D-24） / <a href="../../../visualizations/range_query/index.html#division_segment_tree_beats">図解</a>：非負整数のfloor除算・加算・代入・sum/min/max。</li>
+<li><a href="dynamic_wavelet_matrix.html">Dynamic Wavelet Matrix</a>（D-28） / <a href="../../../visualizations/range_query/index.html#dynamic_wavelet_matrix">図解</a>：uint64の挿入・削除・点変更、rank/select・順序統計。</li>
+<li><a href="dynamic_nearest_neighbor.html">Dynamic Multidimensional Nearest Neighbor</a>（D-34） / <a href="../../../visualizations/range_query/index.html#dynamic_nearest_neighbor">図解</a>：1〜10次元、追加・削除・移動と最近傍。</li>
+<li><a href="fenwick_tree_nd.html">Sparse Multidimensional Fenwick Tree</a>（D-35） / <a href="../../../visualizations/range_query/index.html#fenwick_tree_nd">図解</a>：疎な登録座標、点加算・prefix/box和。</li>
 </ul>
 </main>
 </div>
