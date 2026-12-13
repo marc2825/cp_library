@@ -100,7 +100,7 @@ node verify/visualizations/numerical_analysis_model_test.js
 node verify/visualizations/numerical_analysis_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p><a href="../../../verify/numerical_analysis/manifest.json">manifest</a>に11使用例・公開ヘッダ・説明・C++出力を対応付けています。runnerは単独／重複include、全カテゴリ2翻訳単位、Debug/NDEBUG、500件の独立Python Decimal/Fraction比較、境界テストを行います。厳密Gaussとの160系比較、20万行の帯行列、300求根比較、近接根・重根・予算終了、非有限値・subnormal・相殺を含みます。二進有理変換の共通化は既存Hテストでも回帰検証します。オンラインACは未確認です。</p>
-<p>図解はJavaScript Numberと小規模入力の説明モデルです。C++のlong doubleのbit数とは異なります。詳細は<a href="../../visualizations/numerical_analysis/README.html">図解の対応範囲</a>。2026-10-28に図解モデル720比較、ブラウザ全11モード・11変更入力・再生／移動／エラー・390px表示が成功し、Brent・適応積分・三重対角の画像を確認しました。</p>
+<p><a href="../../../visualizations/numerical_analysis/index.html">図解</a>は long double（x86-64 の 80 ビット拡張倍精度）を BigInt で再現し、11 件とも C++ とビット単位で同じ値・status・例外を出します（exp・log1p を使う所だけ、glibc の x87 命令と最後の 1 ulp が違うことがあります）。C++ のドライバとの乱択の突き合わせ・解説の出力との一致・別の方法との比較は <code>verify/visualizations/numerical_analysis_model_test.js</code>、画面の操作は <code>numerical_analysis_browser_test.mjs</code> で確かめています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/README.md">docs/numerical_analysis/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

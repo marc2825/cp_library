@@ -355,8 +355,9 @@
    *  points[k] = {x, y, label?, sub?, state?}、segments[k] = {x1, y1, x2, y2, label?, state?}、
    *  lines[k] = {x1, y1, x2, y2, label?, state?}（2 点を通る直線。枠で切る）、
    *  polygons[k] = {points: [[x, y], …], label?, state?, open?}（open は閉じない折れ線）、circles[k] = {x, y, r, label?, state?}。
-   *  state は now（いま見ている）・changed（この手順で変わった・結果）・mark（太線）・dashed（補助）・muted（薄く）。 */
-  function geo(el, {view, points = [], segments = [], lines = [], polygons = [], circles = [], title, empty = "図形がありません。"}) {
+   *  state は now（いま見ている）・changed（この手順で変わった・結果）・mark（太線）・dashed（補助）・muted（薄く）。
+   *  free なら x と y を別の縮尺にする（関数のグラフ。目盛りも軸ごと。8px 以内の点はまとめる）。円は同じ縮尺のときだけ描く。 */
+  function geo(el, {view, points = [], segments = [], lines = [], polygons = [], circles = [], title, empty = "図形がありません。", free = false}) {
     const finite = v => typeof v === "number" && Number.isFinite(v);
     const xs = [], ys = [];
     const add = (x, y) => { if (finite(x) && finite(y)) { xs.push(x); ys.push(y); } };
@@ -367,16 +368,28 @@
     if (!xs.length && !points.length && !segments.length && !polygons.length && !circles.length) { el.append(block(title, h("p", {class: "figure-empty"}, empty))); return; }
     if (!xs.length) add(0, 0);
     let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const span = Math.max(x1 - x0, y1 - y0) || Math.max(Math.abs(x0), Math.abs(y0), 1);
-    const pad = span * 0.08;
-    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
-    if (x1 - x0 < span * 0.3) { const c = (x0 + x1) / 2; x0 = c - span * 0.15; x1 = c + span * 0.15; }
-    if (y1 - y0 < span * 0.3) { const c = (y0 + y1) / 2; y0 = c - span * 0.15; y1 = c + span * 0.15; }
-    const maxW = 460, maxH = 340, scale = Math.min(maxW / (x1 - x0), maxH / (y1 - y0));
-    const left = 46, top = 14, w = (x1 - x0) * scale, hgt = (y1 - y0) * scale;
-    const X = x => left + (x - x0) * scale, Y = y => top + (y1 - y) * scale;
-    const raw = (x1 - x0) / 6, mag = 10 ** Math.floor(Math.log10(raw)), stepSize = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
-    const fmt = v => { const r = Math.round(v / stepSize) * stepSize; return String(Number(Math.abs(r) < stepSize / 2 ? 0 : r.toPrecision(10))); };
+    let scale, sx, sy;
+    if (free) {
+      const widen = (lo, hi, k) => { const s = hi - lo || Math.max(Math.abs(lo), 1) * 0.5; return [lo - s * k, hi + s * k]; };
+      [x0, x1] = widen(x0, x1, 0.04); [y0, y1] = widen(y0, y1, 0.08);
+      sx = 460 / (x1 - x0); sy = 260 / (y1 - y0); scale = Math.min(sx, sy);
+    } else {
+      const span = Math.max(x1 - x0, y1 - y0) || Math.max(Math.abs(x0), Math.abs(y0), 1);
+      const pad = span * 0.08;
+      x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+      if (x1 - x0 < span * 0.3) { const c = (x0 + x1) / 2; x0 = c - span * 0.15; x1 = c + span * 0.15; }
+      if (y1 - y0 < span * 0.3) { const c = (y0 + y1) / 2; y0 = c - span * 0.15; y1 = c + span * 0.15; }
+      const maxW = 460, maxH = 340;
+      scale = sx = sy = Math.min(maxW / (x1 - x0), maxH / (y1 - y0));
+    }
+    const left = free ? 62 : 46, top = 14, w = (x1 - x0) * sx, hgt = (y1 - y0) * sy;
+    const X = x => left + (x - x0) * sx, Y = y => top + (y1 - y) * sy;
+    const stepOf = width => { const raw = width / 6, mag = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw); };
+    const stepSize = stepOf(x1 - x0), stepY = free ? stepOf(y1 - y0) : stepSize;
+    // free のときは大きい・小さい目盛りを 1e+15 のように短く書く
+    const fmtBy = step => v => { const r = Math.round(v / step) * step, z = Math.abs(r) < step / 2 ? 0 : Number(r.toPrecision(10));
+      return free && z && (Math.abs(z) >= 1e5 || Math.abs(z) < 1e-3) ? String(Number(z.toPrecision(3)).toExponential()) : String(z); };
+    const fmt = fmtBy(stepSize), fmtY = fmtBy(stepY);
     const box = svg("svg", {viewBox: `0 0 ${left + w + 24} ${top + hgt + 30}`, width: Math.round(left + w + 24), height: Math.round(top + hgt + 30), role: "img", "aria-label": title || "平面"});
     const clipId = `geo-clip-${geo.count = (geo.count || 0) + 1}`;
     const defs = svg("defs", {}), clip = svg("clipPath", {id: clipId});
@@ -386,9 +399,9 @@
       box.append(svg("line", {class: `grid-line${Math.abs(v) < stepSize / 2 ? " axis" : ""}`, x1: X(v), y1: top, x2: X(v), y2: top + hgt}));
       box.append(svg("text", {class: "tick", x: X(v), y: top + hgt + 16, "text-anchor": "middle"}, fmt(v)));
     }
-    for (let v = Math.ceil(y0 / stepSize) * stepSize; v <= y1 + 1e-9 * stepSize; v += stepSize) {
-      box.append(svg("line", {class: `grid-line${Math.abs(v) < stepSize / 2 ? " axis" : ""}`, x1: left, y1: Y(v), x2: left + w, y2: Y(v)}));
-      box.append(svg("text", {class: "tick", x: left - 6, y: Y(v) + 4, "text-anchor": "end"}, fmt(v)));
+    for (let v = Math.ceil(y0 / stepY) * stepY; v <= y1 + 1e-9 * stepY; v += stepY) {
+      box.append(svg("line", {class: `grid-line${Math.abs(v) < stepY / 2 ? " axis" : ""}`, x1: left, y1: Y(v), x2: left + w, y2: Y(v)}));
+      box.append(svg("text", {class: "tick", x: left - 6, y: Y(v) + 4, "text-anchor": "end"}, fmtY(v)));
     }
     const layer = svg("g", {"clip-path": `url(#${clipId})`});
     box.append(layer);
@@ -406,7 +419,7 @@
       if (g.label) { const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length; labels.push(["shape-label", g.state, X(cx), Y(cy), g.label, "middle"]); }
     }
     for (const c of byRank(circles)) {
-      if (![c.x, c.y, c.r].every(finite)) continue;
+      if (![c.x, c.y, c.r].every(finite) || sx !== sy) continue;
       layer.append(svg("circle", {class: `shape ${c.state || ""}`.trim(), cx: X(c.x), cy: Y(c.y), r: Math.max(c.r * scale, 0.5)}));
       if (c.label) labels.push(["shape-label", c.state, X(c.x), Y(c.y + c.r) - 4, c.label, "middle"]);
     }
@@ -422,10 +435,13 @@
       layer.append(svg("line", {class: `seg ${q.state || ""}`.trim(), x1: X(q.x1), y1: Y(q.y1), x2: X(q.x2), y2: Y(q.y2)}));
       if (q.label) labels.push(["seg-label", q.state, X((q.x1 + q.x2) / 2) + 4, Y((q.y1 + q.y2) / 2) - 4, q.label, "start"]);
     }
+    // 同じ位置の点は 1 つにまとめる（free のときは 8px 以内の点も。関数のグラフでは収束した点が重なるため）
     const groups = new Map();
     for (const p of points) {
       if (!finite(p.x) || !finite(p.y)) continue;
-      const key = `${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`, g = groups.get(key) || {x: p.x, y: p.y, labels: [], subs: [], states: []};
+      let key = `${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`;
+      if (free && !groups.has(key)) for (const [k, q] of groups) if (Math.abs(X(q.x) - X(p.x)) < 8 && Math.abs(Y(q.y) - Y(p.y)) < 8) { key = k; break; }
+      const g = groups.get(key) || {x: p.x, y: p.y, labels: [], subs: [], states: []};
       if (p.label !== undefined && p.label !== "") g.labels.push(text(p.label));
       if (p.sub !== undefined && p.sub !== "") g.subs.push(text(p.sub));
       g.states.push(p.state || ""); groups.set(key, g);

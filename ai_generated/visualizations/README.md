@@ -369,6 +369,17 @@ Nim・Misère Nim・Grundy 数・DAG ゲーム・周期・閉路のあるゲー�
 
 乱数・時間・データ構造の 7 件（TSP の近傍を含む）は `heuristic_search/basics_model.js`、焼きなましと多点スタートの 11 件は `annealing_model.js`、ビームサーチの 4 件は `beam_model.js` で計算します。search_parsing_extensions の 8 件、final_a の 4 件（Zobrist hash・tabu search・重複を除くビームサーチ・差分評価）、b_21_25 の 5 件（多点スタート・温度の調整・パラメータ調整・多腕バンディット・近傍の管理）を移しました。どれも C++ ドライバとの乱択の突き合わせで、値・経路・例外の種類が一致することを確かめています。SplitMix64 は BigInt で 64 ビットの全域を計算し、バンディットの UCB の値は long double の丸め（glibc の logl のずれを含む）まで再現します。C++ が long double で計算する温度・近傍の重み・平均は相対 10^−9、連続分布の値は JS の Math.log と glibc の log の差で相対 10^−15 程度まで違うことがあります。探索の問題は、位置ごとのスコアと移動幅で決まる小さな地形、2 次元の点の巡回路（距離は llround(√(dx² + dy²))）、整数に手を足して目標に近づける問題の 3 つです。このページの古い `#annealing`・`#beam`・`#local` は新しい名前（`simulated_annealing`・`beam_search`・`local_search`）で開きます。
 
+## 3.26 数値解析（11 件）
+
+[数値解析の図解](numerical_analysis/index.html) / [API・usage・計算量・問題例](../docs/numerical_analysis/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 26 番目のページです。
+
+- 方程式の根：[安定な二次方程式](numerical_analysis/index.html#quadratic)、[二分法](numerical_analysis/index.html#bisection)、[Brent 法](numerical_analysis/index.html#brent)、[Newton 法](numerical_analysis/index.html#newton)、[多項式の実根の分離（Sturm 列）](numerical_analysis/index.html#polynomial_roots)
+- 数値積分：[合成 Simpson 則](numerical_analysis/index.html#simpson)、[適応 Simpson 則](numerical_analysis/index.html#adaptive_simpson)
+- 誤差を抑える計算：[補償和（Kahan・Neumaier）](numerical_analysis/index.html#summation)、[log-sum-exp](numerical_analysis/index.html#log_sum_exp)、[許容誤差での比較（almost_equal）](numerical_analysis/index.html#tolerance)
+- 連立一次方程式：[三重対角の連立一次方程式](numerical_analysis/index.html#tridiagonal)
+
+C++ はすべて long double（x86-64 の 80 ビット拡張倍精度、仮数 64 ビット）で計算するので、`numerical_analysis/long_double.js` で long double を BigInt で再現しました。四則・fma・sqrt・frexp・ldexp・10 進の読み書きは最近接偶数丸め（非正規化数・±0・±∞・NaN を含む）で、C++ とビット単位で一致します。exp と log1p は正しく丸めた値を返します（glibc の expl・log1pl は x87 の命令を使うので、約 9% の引数で最後の 1 ulp が違います）。求根の 5 件は `roots_model.js`（判別式と Sturm 列は BigInt の有理数）、Simpson 則の 2 件は `integration_model.js`（適応 Simpson の優先度付きキューは libstdc++ の push_heap・pop_heap と同じ並び）、補償和・log-sum-exp・許容誤差・三重対角の 4 件は `arithmetic_model.js` で計算し、共通の部品は `common_model.js` です。C++ ドライバとの乱択の突き合わせで、値・status・例外の種類が一致することを確かめています。C++ のコールバック（関数）の代わりに、係数で決まる 4 つの形（多項式・有理関数・√・exp）から選びます。関数のグラフは `Figures.geo` の `free`（x と y を別の縮尺）で描きます。
+
 ## 検証
 
 ```sh
@@ -536,7 +547,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 [H全22項目の幾何図解](geometry_extensions/README.md)：矩形・円・平面グラフ・有理領域・Delaunay/Voronoi・動的凸包・3D。22 件とも[計算幾何の図解](computational_geometry/index.html#rectangle_area)へ移し、旧ページは移した先の一覧です。
 
-[Y全5項目・11モードの数値解析図解](numerical_analysis/README.md)：求根・積分・補償和・実根分離・三重対角消去。
+Y 全 5 項目の数値解析の図解 11 件（求根・積分・補償和・実根分離・三重対角）は、新しい共通 UI の[数値解析の図解](numerical_analysis/index.html)に作り直しました（「3.26 数値解析」）。
 
 [O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。O の 8 件は[組合せ最適化の図解](combinatorial_optimization/index.html#linear_program)へ、B-20（Q(ω)）は[ゲーム理論の図解](game_theory/index.html#omega_rational)へ移したので、旧ページは移した先の一覧だけを出します。
 

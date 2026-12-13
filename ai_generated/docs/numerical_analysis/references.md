@@ -1,6 +1,6 @@
 # 数値解析の一次資料・設計判断
 
-[カテゴリ](README.md) / [図解](../../visualizations/numerical_analysis/README.md)
+[カテゴリ](README.md) / [図解](../../visualizations/numerical_analysis/index.html)
 
 公開API・数式の確認に使った資料です。外部の実装コードは移植していません。既存のBigRational・二進変換・図解のBigInt有理数を共有しています。
 
