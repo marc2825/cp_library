@@ -72,4 +72,43 @@ for (const weighted of [false, true]) {
 }
 assert.throws(() => model.trace(model.initial(3, true), {kind: "merge", u: 0, v: 1, w: 0.5}), Error);
 assert.equal(model.trace(model.initial(3, false), {kind: "merge", u: 0, v: 1}).result, "Merged");
-console.log("visualization model: 300 random sequences, 30000 operations, every frame checked; same/size/potential: 120 sequences; invalid input rejected");
+// 擬似コードの行：図の操作にある kind では、どの手順も擬似コードの行を指し、塗らない行（関数の見出しと merge の leader の呼び出し）以外はどれも一度は塗られる。
+// 呼び出し中の経路は leader の中の手順にだけ付き、外側の操作から始まる
+const unused = {plain: [1, 6, 7], weighted: [1, 6, 7]};
+for (const [weighted, listing, kinds] of [[false, "plain", ["merge", "leader", "same", "size"]], [true, "weighted", ["merge", "leader", "same", "size", "diff", "potential"]]]) {
+  const code = model.code[listing], hit = new Set();
+  assert.ok(code.length >= 10 && code.length <= 15, `${listing}: pseudo-code has ${code.length} lines`);
+  for (let trial = 0; trial < 60; ++trial) {
+    const n = 2 + random(11);
+    let state = model.initial(n, weighted);
+    for (let step = 0; step < 40; ++step) {
+      const u = random(n), v = random(n), kind = kinds[random(kinds.length)], w = weighted ? random(9) - 4 : 0;
+      const result = model.trace(state, {kind, u, v, w});
+      for (const frame of result.frames) {
+        for (const line of [].concat(frame.line)) {
+          assert.ok(Number.isInteger(line) && line >= 1 && line <= code.length, `${listing} ${kind}: line ${frame.line} for "${frame.title}"`);
+          hit.add(line);
+        }
+        const inside = /親をたどる|代表元は|経路を圧縮/.test(frame.title);
+        assert.equal(Boolean(frame.calls), inside, `${listing} ${kind}: calls "${frame.calls}" for "${frame.title}"`);
+        if (inside) assert.ok(frame.calls.startsWith(`${kind}(${u}`), frame.calls);
+      }
+      state = result.state;
+    }
+  }
+  const missing = code.map((_, i) => i + 1).filter(line => !hit.has(line) && !unused[listing].includes(line));
+  assert.deepEqual(missing, [], `${listing}: lines never highlighted`);
+  assert.deepEqual(unused[listing].filter(line => hit.has(line)), [], `${listing}: header lines highlighted`);
+}
+{ // 重み付きの leader(3)：3 → 2 → 1 → 0 と親をたどると、根で leader(3) → leader(2) → leader(1) → leader(0)
+  let state = model.initial(4, true);
+  for (const [u, v] of [[1, 0], [2, 1], [3, 2]]) { state.parent[u] = v; state.size[0] += 1; state.count -= 1; }
+  state.size[1] = state.size[2] = state.size[3] = 1;
+  const frames = model.trace(state, {kind: "leader", u: 3}).frames;
+  const root = frames.find(f => f.title === "代表元は 0");
+  assert.equal(root.calls, "leader(3) → leader(2) → leader(1) → leader(0)");
+  assert.equal(root.line, 2);
+  // 1 は根の直下なのでつなぎ直さない。2 は leader(2) の中、3 は leader(3) の中でつなぎ直す
+  assert.deepEqual(frames.filter(f => /経路を圧縮/.test(f.title)).map(f => [f.title, f.calls, f.line]), [["頂点 2 の経路を圧縮", "leader(3) → leader(2)", 4], ["頂点 3 の経路を圧縮", "leader(3)", 4]]);
+}
+console.log("visualization model: 300 random sequences, 30000 operations, every frame checked; same/size/potential: 120 sequences; invalid input rejected; pseudo-code lines and call paths checked");

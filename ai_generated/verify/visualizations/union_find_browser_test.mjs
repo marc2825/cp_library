@@ -244,6 +244,33 @@ try {
   state=await current();
   assert.deepEqual(state.result,{parent:[0,0,2,3,4,5],component_count:5});
 
+  // ---- 擬似コード：いまの手順の行を塗り、leader の中では呼び出し中の経路を添える -------------------------
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  await load("ordinary");
+  await check("!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===14");
+  await check(`${nowLines}==='' && document.getElementById('code-calls').hidden`);  // 初期状態はどの行も塗らない
+  await click("#op-list li:nth-child(8) .op-jump");
+  await check(`document.getElementById('step-title').textContent.startsWith('頂点 7 の親をたどる') && ${nowLines}==='3'`);
+  await check("document.querySelector('#code li.now').getAttribute('aria-current')==='step' && document.querySelectorAll('#code li[aria-current]').length===1");
+  await check("!document.getElementById('code-calls').hidden && document.getElementById('code-calls').textContent==='呼び出し中：leader(7)'");
+  await key("End");
+  await check(`document.getElementById('step-title').textContent==='leader(7) = 0' && ${nowLines}==='5' && document.getElementById('code-calls').hidden`);
+  await load("ordinary");
+  for(let i=0;i<4;++i) await key("ArrowRight");
+  await check(`document.getElementById('step-title').textContent==='併合が完了しました' && ${nowLines}==='11,12'`);
+  // たたんだ状態は別の図解へ移っても覚えている
+  await click("#code-toggle");
+  await check("document.getElementById('code').hidden && document.getElementById('code-toggle').textContent==='ひらく' && document.getElementById('code-toggle').getAttribute('aria-expanded')==='false'");
+  await load("potential");
+  await check("document.getElementById('code').hidden && document.getElementById('code-calls').hidden && document.querySelectorAll('#code li').length===15");
+  await click("#code-toggle");
+  await check("!document.getElementById('code').hidden && document.getElementById('code-toggle').textContent==='たたむ' && document.getElementById('code-toggle').getAttribute('aria-expanded')==='true'");
+  await click("#op-list li:nth-child(5) .op-jump");
+  await check("document.getElementById('code-calls').textContent==='呼び出し中：diff(1, 4) → leader(1)'");
+  // 擬似コードのない図解では欄ごと出さない
+  await load("rollback");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く ------------------------------------------------------------------------
   await load("ordinary");
   await key("k",{ctrl:true});
@@ -262,7 +289,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`union-find browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, ${Object.keys(variants).length} variant answer sets, forest/path compression/potential checks, dashed/undirected/strip/grid/levels figures, validation, search, links and desktop/mobile passed`);
+  console.log(`union-find browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, ${Object.keys(variants).length} variant answer sets, forest/path compression/potential checks, pseudo-code lines/call paths/collapse, dashed/undirected/strip/grid/levels figures, validation, search, links and desktop/mobile passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

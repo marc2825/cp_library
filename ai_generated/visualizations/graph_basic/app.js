@@ -184,7 +184,7 @@
       const {frames, state} = M.trace(mode, {...g, source, target, scope});
       const steps = frames.map(raw => {
         const s = withDefaults(raw, g.n);
-        return {title: s.title, detail: s.detail, op: 0, state: coreState(mode, s), panels: corePanels(mode, s, g)};
+        return {title: s.title, detail: s.detail, op: 0, state: coreState(mode, s), panels: corePanels(mode, s, g), line: s.line};
       });
       return {steps, answers: {}, result: coreResult(mode, state)};
     };
@@ -201,6 +201,7 @@
       name: "bfs", title: "BFS（幅優先探索）", keywords: "bfs breadth first search 幅優先探索 キュー 最短 辺数",
       fields: [nField(8), kindField, edgesField("0〜12 本。重みは書いても使いません（辺の本数を数えます）。", "辺：u v（重みは無視。1 行に 1 本。辺番号は上から 0, 1, …）"), sourceField, targetField],
       stageNote: "キューの先頭の頂点から、まだ距離のない隣接先を見つける", resultLabels: {dist: "dist（辺の本数）", vertex_path: "vertex_path(t)", edge_path: "edge_path(t)"},
+      code: M.code["bfs"],
       run: coreRun("bfs", {minN: 1, wmin: -999, wmax: 999}),
       examples: [
         {name: "C++ の使用例（重みは無視）", input: g(3, true, [[0, 1, 100], [1, 2, 1], [0, 2, 500]], {source: 0, target: 2})},
@@ -267,6 +268,7 @@
       name: "zero_one_bfs", title: "0-1 BFS", keywords: "0-1 bfs zero one bfs deque 最短路 重み 0 1",
       fields: [nField(8), kindField, edgesField("0〜12 本。重みは 0 か 1。"), sourceField, targetField],
       stageNote: "deque の先頭を取り出し、重み 0 の改善は先頭へ、1 の改善は末尾へ入れる", resultLabels: {dist: "dist", vertex_path: "vertex_path(t)", edge_path: "edge_path(t)"},
+      code: M.code["zero-one"],
       run: coreRun("zero-one", {minN: 1, wmin: 0, wmax: 1, weightNote: "（0-1 BFS は重み 0 か 1 だけ）"}),
       examples: [
         {name: "C++ の使用例", input: g(3, true, [[0, 1, 1], [0, 2, 0], [2, 1, 0]], {source: 0, target: 1})},
@@ -282,6 +284,7 @@
       name: "dijkstra", title: "Dijkstra", keywords: "dijkstra ダイクストラ 最短路 優先度付きキュー 非負",
       fields: [nField(8), kindField, edgesField("0〜12 本。重みは 0〜99。"), sourceField, targetField],
       stageNote: "仮距離が最小の候補を取り出し、出る辺を緩和する", resultLabels: {dist: "dist", vertex_path: "vertex_path(t)", edge_path: "edge_path(t)"},
+      code: M.code["dijkstra"],
       run: coreRun("dijkstra", {minN: 1, wmin: 0, weightNote: "（Dijkstra は非負の重みだけ）"}),
       examples: [
         {name: "C++ の使用例", input: g(4, true, [[0, 1, 7], [0, 2, 2], [2, 1, 1], [1, 3, 2]], {source: 0, target: 3})},

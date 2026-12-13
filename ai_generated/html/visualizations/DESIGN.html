@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#見本">見本</a></li><li class="toc-h2"><a href="#画面の構成">画面の構成</a></li><li class="toc-h3"><a href="#狭い画面">狭い画面</a></li><li class="toc-h2"><a href="#状態の表し方">状態の表し方</a></li><li class="toc-h2"><a href="#配色変数">配色変数</a></li><li class="toc-h2"><a href="#文字">文字</a></li><li class="toc-h2"><a href="#操作">操作</a></li><li class="toc-h2"><a href="#入力">入力</a></li><li class="toc-h2"><a href="#文言">文言</a></li><li class="toc-h2"><a href="#任意の部品">任意の部品</a></li><li class="toc-h2"><a href="#実装の構成">実装の構成</a></li><li class="toc-h3"><a href="#図解を足すとき">図解を足すとき</a></li><li class="toc-h2"><a href="#実装するときの注意">実装するときの注意</a></li><li class="toc-h2"><a href="#採用しなかった案">採用しなかった案</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#見本">見本</a></li><li class="toc-h2"><a href="#画面の構成">画面の構成</a></li><li class="toc-h3"><a href="#狭い画面">狭い画面</a></li><li class="toc-h2"><a href="#状態の表し方">状態の表し方</a></li><li class="toc-h2"><a href="#配色変数">配色変数</a></li><li class="toc-h2"><a href="#文字">文字</a></li><li class="toc-h2"><a href="#操作">操作</a></li><li class="toc-h2"><a href="#入力">入力</a></li><li class="toc-h2"><a href="#文言">文言</a></li><li class="toc-h2"><a href="#任意の部品">任意の部品</a></li><li class="toc-h3"><a href="#擬似コードの付け方">擬似コードの付け方</a></li><li class="toc-h2"><a href="#実装の構成">実装の構成</a></li><li class="toc-h3"><a href="#図解を足すとき">図解を足すとき</a></li><li class="toc-h2"><a href="#実装するときの注意">実装するときの注意</a></li><li class="toc-h2"><a href="#採用しなかった案">採用しなかった案</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="図解-ui-の設計メモ">図解 UI の設計メモ</h1>
 <p>図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は <a href="https://github.com/marc2825/cp_library/issues/20">issue #20</a> にあります。</p>
 <p>共通の枠は <code>assets/</code> にあり、<a href="../../visualizations/range_query/index.html">区間クエリ</a>（28 件）・<a href="../../visualizations/union_find/index.html">Union-Find</a>（17 件）・<a href="../../visualizations/static_query/index.html">静的クエリ</a>（22 件）・<a href="../../visualizations/ordered_structure/index.html">平衡二分探索木・永続データ構造</a>（30 件）・<a href="../../visualizations/offline_query/index.html">オフラインクエリ・二次元データ構造</a>（19 件）・<a href="../../visualizations/graph_basic/index.html">グラフの探索・最短路・全域木</a>（36 件）・<a href="../../visualizations/graph_connectivity/index.html">グラフの連結性・分解</a>（22 件）・<a href="../../visualizations/graph_flow/index.html">フロー・マッチング</a>（18 件）・<a href="../../visualizations/graph_combinatorics/index.html">グラフの組合せ構造・数え上げ</a>（23 件）・<a href="../../visualizations/tree/index.html">木</a>（25 件）・<a href="../../visualizations/dp_optimization/index.html">動的計画法・DP最適化</a>（42 件）・<a href="../../visualizations/number_theory_basic/index.html">基本数論</a>（34 件）・<a href="../../visualizations/number_theory_convolution/index.html">高度な数論</a>（21 件）・<a href="../../visualizations/combinatorics/index.html">組合せ論</a>（32 件）・<a href="../../visualizations/convolution/index.html">畳み込み</a>（28 件）・<a href="../../visualizations/fps/index.html">多項式・形式的冪級数</a>（33 件）・<a href="../../visualizations/linear_recurrence/index.html">線形漸化式・母関数</a>（14 件）・<a href="../../visualizations/set_function/index.html">集合関数</a>（16 件）・<a href="../../visualizations/linear_algebra/index.html">線形代数</a>（26 件）・<a href="../../visualizations/string_algorithm/index.html">文字列アルゴリズム</a>（32 件）・<a href="../../visualizations/parsing/index.html">構文解析</a>（3 件）・<a href="../../visualizations/computational_geometry/index.html">計算幾何</a>（41 件）・<a href="../../visualizations/combinatorial_optimization/index.html">組合せ最適化</a>（17 件）・<a href="../../visualizations/game_theory/index.html">ゲーム理論</a>（10 件）・<a href="../../visualizations/heuristic_search/index.html">探索・ヒューリスティック</a>（22 件）・<a href="../../visualizations/numerical_analysis/index.html">数値解析</a>（11 件）・<a href="../../visualizations/basic_utility/index.html">基本ユーティリティ</a>（43 件）・<a href="../../visualizations/development/index.html">開発補助・テスト・検証</a>（7 件）が移ったページです。ほかのページは分野ごとに順に移します（<a href="https://github.com/marc2825/cp_library/issues/22">issue #22</a>）。</p>
@@ -330,10 +330,19 @@
 <h2 id="任意の部品">任意の部品 <a class="heading-anchor" href="#任意の部品" aria-label="この見出しへのリンク">#</a></h2>
 <p>用意できた図解にだけ出します。ない図解では領域ごと出しません。</p>
 <ul>
-<li><strong>擬似コード</strong>：10〜15 行。いまの手順に対応する行を <code>--now</code> で塗ります。再帰するものは、下に呼び出し中の経路を 1 行で添えます。655 図解すべてに一度に付けることはせず、主要な図解から足します。</li>
+<li><strong>擬似コード</strong>：10〜15 行。いまの手順に対応する行を <code>--now</code> で塗ります。再帰するものは、下に呼び出し中の経路を 1 行で添えます。655 図解すべてに一度に付けることはせず、主要な図解から足します。書き方は下の「擬似コードの付け方」にまとめます。</li>
 <li><strong>補助の表示</strong>：図とは別の見方が理解を助けるときに置きます（遅延を反映した実質の配列、優先度付きキューの中身など）。</li>
 <li><strong>押さえること</strong>：その図解で持ち帰る要点を 2〜3 個。</li>
 </ul>
+<h3 id="擬似コードの付け方">擬似コードの付け方 <a class="heading-anchor" href="#擬似コードの付け方" aria-label="この見出しへのリンク">#</a></h3>
+<ul>
+<li>モードに <code>code</code>（行の配列。字下げは空白 2 つ）を持たせ、手順に <code>line</code>（1 始まりの行番号か、その配列）を持たせます。再帰や入れ子の呼び出しの中の手順には <code>calls</code>（「merge(0, 4) → leader(0)」のような経路）を持たせます。初期状態のように対応する行がない手順は <code>line</code> を持たせず、どの行も塗りません。</li>
+<li>擬似コードと行の対応は計算モデル（<code>model.js</code> など）に置き、C++ の実装の処理の順に合わせます。C++ がループなら擬似コードもループ、再帰なら再帰で書きます。</li>
+<li>1 行は半角 30 文字（全角は 2 文字）までにします。右の欄の幅で折り返さずに読める長さです。長い行は折り返して字下げの位置にそろえますが、なるべく行を分けます。</li>
+<li>関数の見出しや for の行のように、それだけでは何も起きない行は塗らなくてかまいません。model test では、初期状態のほかのすべての手順が範囲内の行を指すことと、塗らないと決めた行のほかはどの行も一度は塗られることを確かめます。</li>
+<li>欄を「たたむ」と、図解をまたいで覚えます（localStorage の <code>cp-visualizations-code</code>）。</li>
+</ul>
+<p>いま擬似コードがある図解：Union-Find と連結成分、重み付き Union-Find、BFS、0-1 BFS、Dijkstra。</p>
 <h2 id="実装の構成">実装の構成 <a class="heading-anchor" href="#実装の構成" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -353,7 +362,7 @@
 </tr>
 <tr>
 <td><a href="../../visualizations/assets/viewer.js">assets/viewer.js</a></td>
-<td>枠の組み立て、入力欄と操作列の編集、手順の再生、タイムライン、キー操作、URL、名前で開く、表示切替。<code>Viewer.start(page)</code> で始める</td>
+<td>枠の組み立て、入力欄と操作列の編集、手順の再生、タイムライン、キー操作、URL、名前で開く、表示切替、擬似コードの欄。<code>Viewer.start(page)</code> で始める</td>
 </tr>
 <tr>
 <td><a href="../../visualizations/assets/figures.js">assets/figures.js</a></td>
