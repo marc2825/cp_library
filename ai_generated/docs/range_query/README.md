@@ -81,10 +81,12 @@ node verify/visualizations/range_query_model_test.js
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
 
-次の5項目は[動的・永続・多次元データ構造の検証](../data_structure_advanced/README.md)（`python3 verify/run_data_structure_advanced.py`）で検証しています。
+## 動的・永続・多次元データ構造（D-20〜D-35）
 
-- [Kinetic Segment Tree](./kinetic_segtree.md)（D-22）
-- [Floor Division Segment Tree Beats](./division_segment_tree_beats.md)（D-24）
-- [Dynamic Wavelet Matrix](./dynamic_wavelet_matrix.md)（D-28）
-- [Dynamic Multidimensional Nearest Neighbor](./dynamic_nearest_neighbor.md)（D-34）
-- [Sparse Multidimensional Fenwick Tree](./fenwick_tree_nd.md)（D-35）
+次の5項目は[動的・永続・多次元データ構造の検証](../data_structure_advanced/README.md)（`make verify-data-structure-advanced`）で検証しています。
+
+- [Kinetic Segment Tree](kinetic_segtree.md)（D-22） / [図解](../../visualizations/range_query/index.html#kinetic_segtree)：整数時刻の線形値、certificate・点変更・区間最小。
+- [Floor Division Segment Tree Beats](division_segment_tree_beats.md)（D-24） / [図解](../../visualizations/range_query/index.html#division_segment_tree_beats)：非負整数のfloor除算・加算・代入・sum/min/max。
+- [Dynamic Wavelet Matrix](dynamic_wavelet_matrix.md)（D-28） / [図解](../../visualizations/range_query/index.html#dynamic_wavelet_matrix)：uint64の挿入・削除・点変更、rank/select・順序統計。
+- [Dynamic Multidimensional Nearest Neighbor](dynamic_nearest_neighbor.md)（D-34） / [図解](../../visualizations/range_query/index.html#dynamic_nearest_neighbor)：1〜10次元、追加・削除・移動と最近傍。
+- [Sparse Multidimensional Fenwick Tree](fenwick_tree_nd.md)（D-35） / [図解](../../visualizations/range_query/index.html#fenwick_tree_nd)：疎な登録座標、点加算・prefix/box和。

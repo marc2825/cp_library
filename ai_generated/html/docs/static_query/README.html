@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の契約">共通の契約</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の契約">共通の契約</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="34-静的クエリ順序統計集合管理">3.4 静的クエリ・順序統計・集合管理</h1>
 <p>このカテゴリの S 項目は、変更しない配列への問い合わせと、列の走査・移動する区間の管理です。C++17、<code>namespace cp</code>、0 始まりの添字を使います。必要なヘッダだけ include でき、まとめる場合は <code>static_query/all.hpp</code> を指定します。</p>
 <div class="table-wrap"><table>
@@ -207,9 +207,11 @@ node verify/visualizations/static_query_variants_model_test.js
 <li><a href="range_majority.html">D-04：Range Majority</a> / <a href="../../../visualizations/static_query/index.html#range_majority">図解</a></li>
 </ul>
 <p><a href="../data_structure_extensions/README.html">共通の検証・共有設計</a>。<code>make verify-data-structure-extensions</code>。</p>
+<h2 id="動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35） <a class="heading-anchor" href="#動的永続多次元データ構造d-20d-35" aria-label="この見出しへのリンク">#</a></h2>
+<p>次の2項目は<a href="../data_structure_advanced/README.html">動的・永続・多次元データ構造の検証</a>（<code>make verify-data-structure-advanced</code>）で検証しています。</p>
 <ul>
-<li><a href="static_range_mode.html">Static Range Mode</a>（D-25）</li>
-<li><a href="static_range_lis.html">Static Range LIS</a>（D-26）</li>
+<li><a href="static_range_mode.html">Static Range Mode</a>（D-25） / <a href="../../../visualizations/static_query/index.html#static_range_mode">図解</a>：平方分割候補と頻度再検証、同率の順序を定義。</li>
+<li><a href="static_range_lis.html">Static Range LIS</a>（D-26） / <a href="../../../visualizations/static_query/index.html#static_range_lis">図解</a>：Seaweed / unit-Monge、重複値・汎用Compare。</li>
 </ul>
 </main>
 </div>
