@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>グリッド上の BFS（grid_bfs） | cp_library</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script defer src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="site-header">
+<div class="site-header-inner">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="../../README.html">cp_library</a><span class="sep" aria-hidden="true">/</span><a href="../README.html">docs</a><span class="sep" aria-hidden="true">/</span><a href="README.html">basic_utility</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">grid_bfs.md</span></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="../README.html">ドキュメント</a><a href="../../../visualizations/index.html">図解一覧</a><a href="../../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
+</div>
+</header>
+<div class="page has-toc">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
+<p class="doc-target">対象ファイル：<a href="../../../basic_utility/grid_bfs.hpp"><code>basic_utility/grid_bfs.hpp</code></a></p><h1 id="グリッド上の-bfsgrid_bfs">グリッド上の BFS（grid_bfs）</h1>
+<p>文字列の配列で表したグリッドで、指定したマスから上下左右に 1 マスずつ動くときの最短手数を全マスについて求めます。壁の文字（既定は <code>'#'</code>）のマスには入りません。</p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/basic_utility/index.html#grid">操作できる図解（grid の BFS）</a> / <a href="../../../basic_utility/grid_bfs.hpp">実装</a> / <a href="grid.html">グリッド共通処理（近傍・回転・転置）</a></p>
+<h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &quot;basic_utility/grid_bfs.hpp&quot;
+int main() {
+    std::vector&lt;std::string&gt; grid{&quot;..#.&quot;, &quot;.##.&quot;, &quot;....&quot;};
+    auto dist = cp::grid_bfs(grid, 0, 0); // (行 0, 列 0) から
+    for (const auto&amp; row : dist) {
+        for (int d : row) std::cout &lt;&lt; d &lt;&lt; ' ';
+        std::cout &lt;&lt; '\n';
+    }
+}
+</code></pre>
+<p>出力:</p>
+<pre><code class="language-text">0 1 -1 7 
+1 -1 -1 6 
+2 3 4 5 
+</code></pre>
+<p><a href="../../../examples/basic_utility/grid_bfs.cpp">動く使用例</a>。リポジトリのルートを include パスに指定します。</p>
+<h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>grid_bfs(grid, row, col, blocked='#')</code> は <code>vector&lt;vector&lt;int&gt;&gt;</code> を返します。<code>dist[r][c]</code> が (row, col) から (r, c) への最短手数で、たどり着けないマスと壁のマスは <code>-1</code> です。</p>
+<ul>
+<li>座標は (行, 列) の 0 始まりです。<code>grid[r][c]</code> の順に添字を付けます。</li>
+<li>各行の長さはそろっていること。そろっていなければ <code>invalid_argument</code> を投げます（<a href="grid.html">grid_shape</a> で検査）。</li>
+<li>始点がグリッドの外なら <code>out_of_range</code>。始点が壁ならすべて <code>-1</code> です。</li>
+<li>空のグリッド（行が 0 個）は空の配列を返します。列が 0 個のときは行数分の空の行を返します。</li>
+<li>マスの数が <code>int</code> の範囲を超えると <code>length_error</code> を投げます。</li>
+<li>動ける方向は上下左右の 4 方向です。斜めにも動く場合や、マスごとにコストがある場合は、<a href="grid.html">grid.md</a> の <code>neighbors8</code> などで隣接を作り、<a href="../graph_basic/README.html">グラフの BFS・Dijkstra</a> を使います。</li>
+</ul>
+<p>旧名 <code>Grid_BFS</code>（<code>graph_theory/grid_bfs.hpp</code>）と旧パス <code>graph/grid_bfs.hpp</code> も同じ関数を読み込みます。</p>
+<h2 id="原理計算量注意点">原理・計算量・注意点 <a class="heading-anchor" href="#原理計算量注意点" aria-label="この見出しへのリンク">#</a></h2>
+<p>時間 O(HW)、空間 O(HW)（H は行数、W は列数）。始点から幅優先探索で、近いマスから順に手数を確定します。</p>
+<h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
+<p>AtCoder の迷路の最短路（ABC 007 C「幅優先探索」など）。</p>
+<p><a href="../../../verify/run_foundation_tools.py">検証入口</a> で、3×3 のグリッドの壁の置き方 512 通りすべてと全始点について、Floyd–Warshall で求めた距離と一致することを確認しています。空のグリッド・列が 0 個のグリッド・始点が壁の場合も確認します。<strong>オンライン AC は未確認</strong>です。</p>
+</main>
+</div>
+<footer class="site-footer"><p><a href="../../../docs/basic_utility/grid_bfs.md">docs/basic_utility/grid_bfs.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
+</body>
+</html>

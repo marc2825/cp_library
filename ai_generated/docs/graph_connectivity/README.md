@@ -16,6 +16,8 @@ documentation_of: //graph_connectivity/all.hpp
 | 削除すると分断される頂点を得る | [関節点](articulation_points.md) | [articulation_points.hpp](../../graph_connectivity/articulation_points.hpp) | [根の特例・仮削除](../../visualizations/graph_connectivity/index.html#articulation) |
 | 0/1 に彩色する・二部グラフか判定する | [二部グラフ](bipartite.md) | [bipartite.hpp](../../graph_connectivity/bipartite.hpp) | [色の伝播・衝突](../../visualizations/graph_connectivity/index.html#bipartite) |
 | 無向グラフの連結成分をまとめる | [連結成分](connected_components.md) | [connected_components.hpp](../../graph_connectivity/connected_components.hpp) | [成分ごとの探索](../../visualizations/graph_connectivity/index.html#components) |
+| 橋で切り分けた成分（2 重辺連結成分）と縮約後の森を得る | [2 重辺連結成分](two_edge_connected_components.md) | [two_edge_connected_components.hpp](../../graph_connectivity/two_edge_connected_components.hpp) | — |
+| 関節点で切り分けたブロック（2 重頂点連結成分）を得る | [ブロック](biconnected_components.md) | [biconnected_components.hpp](../../graph_connectivity/biconnected_components.hpp) | [Block-Cut Tree の図解](../../visualizations/graph_connectivity/index.html#block_cut_tree) |
 
 まとめて使うときは `#include "graph_connectivity/all.hpp"`。上表の 7 関数は全て O(V+E) 時間です（all.hpp に含まれる下の A・B・G 項目の計算量は各解説を参照）。SCC／Lowlink は再帰を使わず、20 万頂点の鎖にも対応します。重みを判定に使わないため、負のコストがあっても扱いは変わりません。
 

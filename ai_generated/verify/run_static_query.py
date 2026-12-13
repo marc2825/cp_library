@@ -130,10 +130,13 @@ def main():
         run(compiler + flags + runtime + [str(temp / "first.cpp"), str(temp / "second.cpp"), "-o", str(temp / "multi")])
         run([str(temp / "multi")])
         print("reverse includes / multiple translation units: passed", flush=True)
-        examples = [("sparse_and_nearest", "1 2\n-1 -1 -1 2 \n1 2 -1 -1 \n"), ("window_minimum", "2 2 1 \n1 1 4 \n2 2 1\n"), ("swag", "37\n19\n7\n5\n"), ("swag_deque", "37\n11\n15\n5\n")]
+        examples = [("sparse_and_nearest", "1 2\n-1 -1 -1 2 \n1 2 -1 -1 \n"), ("window_minimum", "2 2 1 \n1 1 4 \n2 2 1\n"), ("swag", "37\n19\n7\n5\n"), ("swag_deque", "37\n11\n15\n5\n"), ("cartesian_tree", "1\n1 -1 3 1 6 4 3 6 \n3 5\n")]
         doc = (ROOT / "docs/static_query/swag_deque.md").read_text()
         assert "documentation_of: //static_query/swag_deque.hpp" in doc
         assert re.search(r"```cpp\n(.*?)```", doc, re.S).group(1) == (ROOT / "examples/static_query/swag_deque.cpp").read_text()
+        doc = (ROOT / "docs/static_query/cartesian_tree.md").read_text()
+        assert "documentation_of: //static_query/cartesian_tree.hpp" in doc
+        assert re.search(r"```cpp\n(.*?)```", doc, re.S).group(1) == (ROOT / "examples/static_query/cartesian_tree.cpp").read_text()
         for name, expected in examples:
             binary = compile_source(ROOT / f"examples/static_query/{name}.cpp")
             assert run([str(binary)]) == expected, name
@@ -142,14 +145,14 @@ def main():
             binary = compile_source(ROOT / f"verify/static_query/{name}.test.cpp")
             for sample, expected in protocols(kind):
                 assert run([str(binary)], input=sample) == expected, name
-        print("examples: 4 passed; judge wrappers: 6 passed (deque: 8 independent Python cases)", flush=True)
+        print("examples: 5 passed; judge wrappers: 6 passed (deque: 8 independent Python cases)", flush=True)
         bridge = compile_source(ROOT / "verify/static_query/swag_deque_visualization.cpp")
         observed = [json.loads(line) for line in run([str(bridge)]).splitlines()]
         expected = json.loads((ROOT / "verify/static_query/swag_deque_visualization_expected.json").read_text())["states"]
         assert observed == expected
         print("SWAG Deque: 13 C++/visualization states passed", flush=True)
         for suffix, extra in [("_debug", []), ("_release", ["-DNDEBUG"])]:
-            for name in ["unit_test", "swag_deque_test"]:
+            for name in ["unit_test", "swag_deque_test", "cartesian_tree_test"]:
                 binary = compile_source(ROOT / f"verify/static_query/{name}.cpp", suffix, extra)
                 print(suffix[1:] + ": " + run([str(binary)]), end="", flush=True)
     check_deque_docs()

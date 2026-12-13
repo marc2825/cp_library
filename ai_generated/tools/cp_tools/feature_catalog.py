@@ -235,6 +235,10 @@ def check_catalog(repo=ROOT.parent):
     json_path, md_path = root / "catalog/features.json", root / "FEATURES.md"
     if read_json(json_path) != expected or md_path.read_text(encoding="utf-8") != render_markdown(expected):
         raise ValueError("catalog is stale; run cplib catalog --update")
+    if expected["evidence"] == "stale":
+        # A tracked tool/test changed after the receipt was recorded; every
+        # feature it covered silently falls back to "unknown" until re-recorded.
+        raise ValueError("test evidence is stale; run python3 verify/run_generation.py --record-evidence")
     ids = [f["id"] for f in expected["features"]]
     if len(set(ids)) != len(ids):
         raise ValueError("duplicate feature IDs")

@@ -211,7 +211,7 @@ if (result.has_finite_distance(t)) {
 <td>頂点・辺の往復列</td>
 </tr>
 <tr>
-<td><code>HeavyLightDecomposition&lt;T&gt;(g,root)</code></td>
+<td><a href="tree/heavy_light_decomposition.html"><code>HeavyLightDecomposition&lt;T&gt;(g,root)</code></a></td>
 <td>O(N)</td>
 <td>部分木区間とパスの区間列</td>
 </tr>
@@ -221,12 +221,12 @@ if (result.has_finite_distance(t)) {
 <td>非負重みの連結な木の直径と復元</td>
 </tr>
 <tr>
-<td><code>tree_centroids(g)</code></td>
+<td><a href="tree/centroid_decomposition.html"><code>tree_centroids(g)</code></a></td>
 <td>O(N)</td>
 <td>各成分の重心</td>
 </tr>
 <tr>
-<td><code>CentroidDecomposition&lt;T&gt;(g)</code></td>
+<td><a href="tree/centroid_decomposition.html"><code>CentroidDecomposition&lt;T&gt;(g)</code></a></td>
 <td>O(N log N)</td>
 <td>重心分解木</td>
 </tr>
@@ -263,7 +263,7 @@ for (auto segment : hld.path_segments(u, v)) {
 }
 </code></pre>
 <p><code>pos[v]</code> は分解後の位置、<code>vertex_at[i]</code> はその位置の頂点、<code>head[v]</code> は連鎖の先頭です。<code>tree</code> に親・深さなどの共通情報を持ちます。</p>
-<p><code>path_segments</code> は u から v への順に O(log N) 個の区間を返します。和・最大値などでは向きを無視できます。文字列結合・行列積など順序が重要な場合は区間の向きも処理してください。<code>lca(u,v)</code> も O(log N) で取得できます。</p>
+<p><code>path_segments</code> は u から v への順に O(log N) 個の区間を返します。和・最大値などでは向きを無視できます。文字列結合・行列積など順序が重要な場合は区間の向きも処理してください。<code>lca(u,v)</code> も O(log N) で取得できます。Fenwick Tree と組み合わせた使用例と API の一覧は <a href="tree/heavy_light_decomposition.html">HL 分解の説明</a> にあります。</p>
 <p>辺の値を子の位置に載せる場合は <code>path_segments(u,v,true)</code> を使います。LCA の位置が除かれ、同じ頂点同士の辺区間は空配列です。パスクエリは同一成分に限定します。</p>
 <h3 id="euler-tour直径重心">Euler Tour・直径・重心 <a class="heading-anchor" href="#euler-tour直径重心" aria-label="この見出しへのリンク">#</a></h3>
 <ul>

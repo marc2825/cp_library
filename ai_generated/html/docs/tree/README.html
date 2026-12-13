@@ -72,9 +72,21 @@
 <td><a href="rerooting.html">説明</a></td>
 <td><a href="../../../visualizations/tree/index.html#rerooting">図解</a></td>
 </tr>
+<tr>
+<td>パス・部分木を区間に分け、セグメント木などで更新・集約する</td>
+<td><code>heavy_light_decomposition.hpp</code> / <code>HeavyLightDecomposition&lt;T&gt;</code></td>
+<td><a href="heavy_light_decomposition.html">説明</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>木の重心・重心分解（距離に関する集計）</td>
+<td><code>centroid_decomposition.hpp</code> / <code>tree_centroids</code>・<code>CentroidDecomposition&lt;T&gt;</code></td>
+<td><a href="centroid_decomposition.html">説明</a></td>
+<td>—</td>
+</tr>
 </tbody>
 </table></div>
-<p>HLD・重心・重心分解（<code>tree/heavy_light_decomposition.hpp</code>・<code>tree/centroid_decomposition.hpp</code>）は<a href="../graph_tree.html">グラフ・木のガイド</a>で説明します。旧 <code>graph_theory/Tree/tree_template.hpp</code> も利用できます。</p>
+<p>HLD・重心分解とほかの前計算の選び方は<a href="../graph_tree.html#%E6%9C%A8%E3%81%AE%E5%89%8D%E8%A8%88%E7%AE%97%E3%82%92%E9%81%B8%E3%81%B6">グラフ・木のガイド</a>にまとめています。旧 <code>graph_theory/Tree/tree_template.hpp</code> も利用できます。</p>
 <h2 id="共通条件と選び方">共通条件と選び方 <a class="heading-anchor" href="#共通条件と選び方" aria-label="この見出しへのリンク">#</a></h2>
 <p>Graph を受け取る API は無向の木・森を入力とし、有向・自己ループ・多重辺・閉路を<code>invalid_argument</code>で拒否します。根付きの処理は指定した根の成分を先に、それ以外は最小番号の頂点を根にします。距離の算術条件は <a href="rooted_tree.html">RootedTree</a> に記載。連結な木を要求するのは tree_diameter・tree_center・weighted_tree_center・unrooted_tree_hash・tree_isomorphism・prufer_encode、非負の重みを要求するのは tree_diameter（assert）・weighted_tree_center・DynamicTreeDiameter（<code>invalid_argument</code>）です。prufer_encode と prufer_decode(0,…) は空を拒否します。LinkCutTree・EulerTourTree・Dynamic/Lazy Top Tree・MergeTree は Graph を受け取らず、頂点数を指定して構築します。</p>
 <p>BinaryLifting は Graph を使わず遷移先の配列を受け取り、閉路・自己ループを許容します。<code>-1</code> は終端です。LCA が必要なら DoublingLCA、祖先や任意の遷移の反復だけなら BinaryLifting を選びます。</p>

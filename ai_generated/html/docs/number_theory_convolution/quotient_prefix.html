@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>商の点だけを持つ累積和の表（QuotientPrefix） | cp_library</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script defer src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="site-header">
+<div class="site-header-inner">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="../../README.html">cp_library</a><span class="sep" aria-hidden="true">/</span><a href="../README.html">docs</a><span class="sep" aria-hidden="true">/</span><a href="README.html">number_theory_convolution</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">quotient_prefix.md</span></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="../README.html">ドキュメント</a><a href="../../../visualizations/index.html">図解一覧</a><a href="../../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
+</div>
+</header>
+<div class="page has-toc">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
+<p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/quotient_prefix.hpp"><code>number_theory_convolution/quotient_prefix.hpp</code></a></p><h1 id="商の点だけを持つ累積和の表quotientprefix">商の点だけを持つ累積和の表（QuotientPrefix）</h1>
+<p>累積和 F(x) = f(1) + … + f(x) を、x = ⌊N/j⌋（j = 1, 2, …, N）の形の点だけで持つ表です。この形の値は 2√N 個ほどしかないので、N が 10^12 程度でも表を作れます。素数の個数・和、乗法的関数の和、Dirichlet 積の累積和などはこの点の値だけで計算でき、このカテゴリの多くの関数がこの表を入力・出力に使います。</p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../number_theory_convolution/quotient_prefix.hpp">実装</a> / <a href="dirichlet_prefix_product.html">Dirichlet 積の累積和</a> / <a href="prime_sum.html">素数の和</a></p>
+<h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
+<pre><code class="language-cpp">#include &lt;cstdint&gt;
+#include &lt;iostream&gt;
+#include &quot;number_theory_convolution/quotient_prefix.hpp&quot;
+int main() {
+    // f(i)=i の累積和 F(x)=x(x+1)/2 を、x=⌊10/j⌋ の形の 5 点だけで持つ
+    cp::QuotientPrefix&lt;long long&gt; table(10, [](std::uint64_t x) { return static_cast&lt;long long&gt;(x * (x + 1) / 2); });
+    for (auto q : table.quotients()) std::cout &lt;&lt; q &lt;&lt; ':' &lt;&lt; table.sum(q) &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n';
+    std::cout &lt;&lt; table.total() &lt;&lt; ' ' &lt;&lt; table.root() &lt;&lt; '\n';
+    table.set(3, 100); // F(3) を書き換える
+    std::cout &lt;&lt; table.sum(3) &lt;&lt; ' ' &lt;&lt; table.sum(0) &lt;&lt; '\n';
+}
+</code></pre>
+<p>出力:</p>
+<pre><code class="language-text">10:55 5:15 3:6 2:3 1:1 
+55 3
+100 0
+</code></pre>
+<p><a href="../../../examples/number_theory_convolution/quotient_prefix.cpp">動く使用例</a>。リポジトリのルートを include パスに指定します。</p>
+<h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QuotientPrefix&lt;T&gt;(N, prefix, max_root=5000000)</code></td>
+<td>各商 x について <code>prefix(x)</code> を 1 回ずつ呼び、F(x) として保存する。<code>prefix</code> は <code>std::uint64_t</code> を受け取り <code>T</code> を返す</td>
+</tr>
+<tr>
+<td><code>sum(x)</code></td>
+<td>F(x)。<code>x</code> は 0 か、⌊N/j⌋ の形の値であること。それ以外は <code>invalid_argument</code></td>
+</tr>
+<tr>
+<td><code>total()</code></td>
+<td>F(N)</td>
+</tr>
+<tr>
+<td><code>set(x, value)</code></td>
+<td>F(x) を <code>value</code> に書き換える（ふるいなどで表を更新するとき）</td>
+</tr>
+<tr>
+<td><code>quotients()</code></td>
+<td>保存している商の列（降順。N, ⌊N/2⌋, … , 1）</td>
+</tr>
+<tr>
+<td><code>limit()</code> / <code>root()</code></td>
+<td>N / ⌊√N⌋</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>sum(0)</code> は常に <code>T(0)</code> です。<code>N = 0</code> なら商は 1 個もない空の表です。</li>
+<li>⌊√N⌋ が <code>max_root</code> を超えると <code>length_error</code> を投げます。既定の 5,000,000 は N ≦ 2.5×10^13 程度に当たります。</li>
+<li>表に無い点（例えば N = 10 のときの x = 4）の値は補間しません。</li>
+<li>表自体は値を保存するだけなので <code>T</code> に条件はありません。表を使う関数（Dirichlet 積の累積和など）の型の条件は、それぞれの解説を見てください。</li>
+</ul>
+<h2 id="原理計算量注意点">原理・計算量・注意点 <a class="heading-anchor" href="#原理計算量注意点" aria-label="この見出しへのリンク">#</a></h2>
+<p>構築は <code>prefix</code> の呼び出しが O(√N) 回、空間は O(√N) です。<code>sum</code>・<code>set</code> は O(1) です。</p>
+<p>x ≦ √N の商は x そのもので、x &gt; √N の商は ⌊N/x⌋ ≦ √N で区別できます。この 2 つの添字で配列を引くので、連想配列を使わずに O(1) で値を取り出せます。⌊⌊N/a⌋/b⌋ = ⌊N/(ab)⌋ なので、表の値から計算した結果も同じ商の集合に収まります。</p>
+<h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="https://judge.yosupo.jp/problem/counting_primes">Counting Primes</a>、<a href="https://judge.yosupo.jp/problem/sum_of_multiplicative_function">Sum of Multiplicative Function</a>（このカテゴリの <a href="prime_sum.html">prime_sum</a>・<a href="multiplicative_summatory.html">multiplicative_summatory</a> が内部で使います）。</p>
+<p><a href="../../../verify/run_number_theory_extensions.py">検証入口</a> で単独 include・重複 include を確認しています。表の中身は、表を使う関数（Dirichlet 積の累積和・素数の和・乗法的関数の和など）のテストを通して確認しています。<strong>オンライン AC は未確認</strong>です。</p>
+</main>
+</div>
+<footer class="site-footer"><p><a href="../../../docs/number_theory_convolution/quotient_prefix.md">docs/number_theory_convolution/quotient_prefix.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
+</body>
+</html>

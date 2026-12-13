@@ -4,6 +4,7 @@ import argparse
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
@@ -105,10 +106,15 @@ def main():
         (temp / 'second.cpp').write_text(includes + 'int first();int main(){return first();}\n')
         run(compiler + flags + runtime + [str(temp / 'first.cpp'), str(temp / 'second.cpp'), '-o', str(temp / 'multi')]); run([str(temp / 'multi')])
         print('reverse includes / existing categories / legacy API / multiple translation units: passed', flush=True)
-        expected = {'rooted_tree': '2 3 1 4\n2 3 1 0 \n', 'doubling_lca': '1 8 1\n', 'euler_tour': '9\n0 1 2 1 3 1 0 \n', 'diameter': '8 3\n', 'binary_lifting': '1 -1\n', 'tree_dp': '9\n', 'rerooting': '5 3 5 5 \n'}
+        expected = {'rooted_tree': '2 3 1 4\n2 3 1 0 \n', 'doubling_lca': '1 8 1\n', 'euler_tour': '9\n0 1 2 1 3 1 0 \n', 'diameter': '8 3\n', 'binary_lifting': '1 -1\n', 'tree_dp': '9\n', 'rerooting': '5 3 5 5 \n',
+                    'heavy_light_decomposition': '11 10\n20 1\n', 'centroid_decomposition': '3 \n3 7\n6:2 5:1 3:0 \n'}
         for name, want in expected.items(): assert run([str(compile(ROOT / f'examples/tree/{name}.cpp'))]) == want, name
+        for name in ['heavy_light_decomposition', 'centroid_decomposition']:  # usage block == example file
+            doc = (ROOT / f'docs/tree/{name}.md').read_text(encoding='utf-8')
+            assert f'documentation_of: //tree/{name}.hpp' in doc, name
+            assert re.search(r'```cpp\n(.*?)```', doc, re.S).group(1) == (ROOT / f'examples/tree/{name}.cpp').read_text(encoding='utf-8'), name
         for source in sorted((ROOT / 'verify/tree').glob('*.test.cpp')): verify_protocol(source.name.removesuffix('.test.cpp'), compile(source))
-        print('7 examples; 7 judge wrappers / 336 independent protocol cases passed', flush=True)
+        print('9 examples; 7 judge wrappers / 336 independent protocol cases passed', flush=True)
         for suffix, extra in [('_debug', []), ('_release', ['-DNDEBUG'])]:
             print(suffix[1:] + ':\n' + run([str(compile(ROOT / 'verify/tree/unit_test.cpp', suffix, extra))]), end='', flush=True)
 if __name__ == '__main__': main()

@@ -22,3 +22,4 @@
 #include "range_majority.hpp"
 #include "static_range_mode.hpp"
 #include "static_range_lis.hpp"
+#include "cartesian_tree.hpp"

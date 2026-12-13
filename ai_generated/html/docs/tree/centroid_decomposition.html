@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>木の重心・重心分解 | cp_library</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script defer src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="site-header">
+<div class="site-header-inner">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="../../README.html">cp_library</a><span class="sep" aria-hidden="true">/</span><a href="../README.html">docs</a><span class="sep" aria-hidden="true">/</span><a href="README.html">tree</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">centroid_decomposition.md</span></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="../README.html">ドキュメント</a><a href="../../../visualizations/index.html">図解一覧</a><a href="../../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
+</div>
+</header>
+<div class="page has-toc">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
+<p class="doc-target">対象ファイル：<a href="../../../tree/centroid_decomposition.hpp"><code>tree/centroid_decomposition.hpp</code></a></p><h1 id="木の重心重心分解">木の重心・重心分解</h1>
+<p>木の重心（取り除くと残りの各成分が半分以下になる頂点）を求めます。重心分解は、重心を取り除いて残った成分ごとに同じことを繰り返し、深さ O(log N) の「重心分解木」を作ります。木上の距離に関する集計（距離 K 以下の頂点対の数、最も近い印付き頂点など）を、各頂点の O(log N) 個の祖先に分けて処理するときに使います。</p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../tree/centroid_decomposition.hpp">実装</a> / <a href="../graph_tree.html#euler-tour%E7%9B%B4%E5%BE%84%E9%87%8D%E5%BF%83">グラフ・木ガイドの重心の節</a></p>
+<h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &quot;tree/centroid_decomposition.hpp&quot;
+int main() {
+    cp::Graph&lt;&gt; g(7); // パス 0-1-2-3-4-5-6
+    for (int v = 0; v + 1 &lt; 7; ++v) g.add_edge(v, v + 1);
+    for (int c : cp::tree_centroids(g)) std::cout &lt;&lt; c &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n'; // 3
+    cp::CentroidDecomposition&lt;&gt; cd(g);
+    int root = cd.roots[0];
+    std::cout &lt;&lt; root &lt;&lt; ' ' &lt;&lt; cd.component_size[root] &lt;&lt; '\n'; // 3 7
+    // 重心分解木での v の祖先は O(log N) 個。距離に関するクエリはこれを順にたどる。
+    for (int c = 6; c != -1; c = cd.parent[c]) std::cout &lt;&lt; c &lt;&lt; ':' &lt;&lt; cd.level[c] &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n'; // 6:2 5:1 3:0
+}
+</code></pre>
+<p><a href="../../../examples/tree/centroid_decomposition.cpp">動く使用例</a>。リポジトリのルートを include パスに指定します。重心分解を使う具体的なクエリの例として、距離帯の和・加算を扱う <a href="contour_query.html">Contour Query</a> があります。</p>
+<h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API / フィールド</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tree_centroids(g)</code></td>
+<td>各連結成分の重心（成分ごとに 1 個か 2 個）を頂点番号の昇順で返す</td>
+</tr>
+<tr>
+<td><code>CentroidDecomposition&lt;T&gt;(g)</code></td>
+<td>無向の木・森 <code>g</code> の重心分解を作る。<code>g</code> は変更しない</td>
+</tr>
+<tr>
+<td><code>parent[v]</code></td>
+<td>重心分解木での v の親。各成分の最初の重心は <code>-1</code></td>
+</tr>
+<tr>
+<td><code>level[v]</code></td>
+<td>重心分解木での v の深さ（最初の重心が 0）。O(log N) 以下</td>
+</tr>
+<tr>
+<td><code>component_size[v]</code></td>
+<td>v を重心として選んだときの成分の頂点数</td>
+</tr>
+<tr>
+<td><code>roots</code></td>
+<td>各連結成分で最初に選んだ重心</td>
+</tr>
+</tbody>
+</table></div>
+<p>重心分解木で u と v の共通祖先のうち最も深いもの c は、元の木の u-v パス上にあります。そのため u-v 間の距離は「u から c」と「c から v」の和に分けられ、各頂点について祖先 c ごとに距離を前計算しておくと、パスを全部たどらずに集計できます。</p>
+<ul>
+<li><code>g</code> は無向で閉路がないこと。有向グラフや閉路があると <code>invalid_argument</code> を投げます（<a href="rooted_tree.html">RootedTree</a> で検査）。</li>
+<li>森も扱えます。成分ごとに独立した重心分解木になり、<code>roots</code> の要素数が成分数になります。</li>
+<li>辺の重みは重心の選び方に影響しません。型 <code>T</code> は <code>Graph&lt;T&gt;</code> に合わせるためのものです。</li>
+<li>重心が 2 個ある成分で <code>CentroidDecomposition</code> がどちらを選ぶかは決めていません。</li>
+</ul>
+<h2 id="原理計算量注意点">原理・計算量・注意点 <a class="heading-anchor" href="#原理計算量注意点" aria-label="この見出しへのリンク">#</a></h2>
+<p><code>tree_centroids</code> は時間 O(N)。<code>CentroidDecomposition</code> の構築は時間 O(N log N)、空間 O(N) です。</p>
+<p>重心を取り除くと各成分の頂点数は半分以下になるので、どの頂点も O(log N) 回しか成分に含まれません。各段で成分の頂点を走査して部分木サイズを求め、重心を見つけて取り除きます。再帰は使わず、作業をスタックに積んで処理するので、深い木でもスタックあふれは起きません。</p>
+<h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="https://judge.yosupo.jp/problem/frequency_table_of_tree_distance">Frequency Table of Tree Distance</a>（重心分解と畳み込み）、<a href="https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree">Vertex Add Range Contour Sum on Tree</a>。</p>
+<p><a href="../../../verify/run_graph_tree.py">検証入口</a> で、ランダムな森について次を確認しています。</p>
+<ul>
+<li><code>tree_centroids</code>：各頂点を取り除いたときの最大成分を素朴に数え、半分以下になる頂点の集合と一致すること。</li>
+<li><code>CentroidDecomposition</code>：選んだ重心ごとに成分の頂点数が <code>component_size</code> と一致し、取り除いた後の各成分が半分以下であること、<code>level</code> が親の深さ + 1 であること、<code>roots</code> の要素数が成分数と一致すること。</li>
+<li>2 万頂点の一本道（<code>--stress</code> では 20 万頂点）でも <code>level</code> の最大値が 20 未満であること。</li>
+</ul>
+<p><strong>オンライン AC は未確認</strong>です。</p>
+</main>
+</div>
+<footer class="site-footer"><p><a href="../../../docs/tree/centroid_decomposition.md">docs/tree/centroid_decomposition.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
+</body>
+</html>

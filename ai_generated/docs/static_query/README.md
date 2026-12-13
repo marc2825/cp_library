@@ -71,6 +71,7 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 | Succinct Bit Vector | [hpp](../../static_query/succinct_bit_vector.hpp) | [説明・usage](succinct_bit_vector.md) | [操作](../../visualizations/static_query/index.html#succinct_bit_vector) |
 | Linear RMQ | [hpp](../../static_query/linear_rmq.hpp) | [説明・usage](linear_rmq.md) | [操作](../../visualizations/static_query/index.html#linear_rmq) |
 | Sqrt Tree | [hpp](../../static_query/sqrt_tree.hpp) | [説明・usage](sqrt_tree.md) | [操作](../../visualizations/static_query/index.html#sqrt_tree) |
+| Cartesian Tree（最小値で区間を分割する二分木） | [hpp](../../static_query/cartesian_tree.hpp) | [説明・usage](cartesian_tree.md) | — |
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 

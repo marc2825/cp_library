@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cartesian Tree | cp_library</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script defer src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="site-header">
+<div class="site-header-inner">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="../../README.html">cp_library</a><span class="sep" aria-hidden="true">/</span><a href="../README.html">docs</a><span class="sep" aria-hidden="true">/</span><a href="README.html">static_query</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">cartesian_tree.md</span></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="../README.html">ドキュメント</a><a href="../../../visualizations/index.html">図解一覧</a><a href="../../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
+</div>
+</header>
+<div class="page has-toc">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
+<p class="doc-target">対象ファイル：<a href="../../../static_query/cartesian_tree.hpp"><code>static_query/cartesian_tree.hpp</code></a></p><h1 id="cartesian-tree">Cartesian Tree</h1>
+<p>数列から、通りがけ順（左の子 → 自分 → 右の子）に並べると添字の順 0, 1, …, N−1 になり、親の値が子の値以下になる二分木を O(N) で作ります。区間 [l, r) の最小値の位置は、l と r−1 の木の上での LCA です。「各要素が最小値になる区間」「最大長方形」など、最小値で区間を分割していく問題を木の問題に置き換えるときに使います。</p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../static_query/cartesian_tree.hpp">実装</a> / <a href="references.html">参考資料</a></p>
+<h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &quot;static_query/cartesian_tree.hpp&quot;
+int main() {
+    std::vector&lt;int&gt; a{3, 1, 4, 1, 5, 9, 2, 6};
+    cp::CartesianTree&lt;int&gt; tree(a); // 最小値が根。同じ値は最左が上
+    std::cout &lt;&lt; tree.root &lt;&lt; '\n';
+    for (int v = 0; v &lt; tree.size(); ++v) std::cout &lt;&lt; tree.parent[v] &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n';
+    cp::CartesianTree&lt;int&gt; rightmost(a, cp::CartesianTreeTieBreak::rightmost);
+    cp::MaxCartesianTree&lt;int&gt; max_tree(a); // 最大値が根
+    std::cout &lt;&lt; rightmost.root &lt;&lt; ' ' &lt;&lt; max_tree.root &lt;&lt; '\n';
+}
+</code></pre>
+<p>出力:</p>
+<pre><code class="language-text">1
+1 -1 3 1 6 4 3 6 
+3 5
+</code></pre>
+<p><a href="../../../examples/static_query/cartesian_tree.cpp">動く使用例</a>。リポジトリのルートを include パスに指定します。</p>
+<h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API / フィールド</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CartesianTree&lt;T, Compare=std::less&lt;T&gt;&gt;(values, tie_break=leftmost)</code></td>
+<td><code>values</code> から作る。<code>Compare(a, b)</code> が真なら a のほうが根に近い（既定は最小値が根）</td>
+</tr>
+<tr>
+<td><code>CartesianTree&lt;T, Compare&gt;(values, compare, tie_break=leftmost)</code></td>
+<td>状態を持つ比較器を渡す</td>
+</tr>
+<tr>
+<td><code>MinCartesianTree&lt;T&gt;</code> / <code>MaxCartesianTree&lt;T&gt;</code></td>
+<td><code>Compare</code> が <code>std::less&lt;T&gt;</code> / <code>std::greater&lt;T&gt;</code> の別名</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td>根の添字。空列なら <code>-1</code></td>
+</tr>
+<tr>
+<td><code>parent[v]</code> / <code>left[v]</code> / <code>right[v]</code></td>
+<td>親・左の子・右の子の添字。無ければ <code>-1</code></td>
+</tr>
+<tr>
+<td><code>parent_or_self(v)</code></td>
+<td>根なら v 自身、それ以外は親（Library Checker の出力形式）</td>
+</tr>
+<tr>
+<td><code>build(values)</code></td>
+<td>同じ比較器と tie break で作り直す</td>
+</tr>
+<tr>
+<td><code>size()</code> / <code>empty()</code> / <code>tie_break()</code></td>
+<td>頂点数 / 空かどうか / 同順位の扱い</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>tie_break</code> は同じ値（<code>!Compare(a,b) &amp;&amp; !Compare(b,a)</code>）の扱いです。<code>leftmost</code> なら各区間で同順位のうち最も左、<code>rightmost</code> なら最も右の要素が上になります。</li>
+<li><code>Compare</code> は strict weak ordering であること。<code>operator==</code> は使いません。</li>
+<li>値そのものは保存しません。木の形（添字）だけを持ちます。</li>
+<li>頂点は 0 始まり。要素数が <code>int</code> の上限を超えると <code>length_error</code> を投げます。</li>
+</ul>
+<p>旧パス <code>data_structure/cartesian_tree.hpp</code> は、このヘッダを読み込んで同じ名前をグローバル名前空間にも置きます。</p>
+<h2 id="原理計算量注意点">原理・計算量・注意点 <a class="heading-anchor" href="#原理計算量注意点" aria-label="この見出しへのリンク">#</a></h2>
+<p>時間 O(N)、空間 O(N)。比較は高々 4N 回です。</p>
+<p>添字の順に要素を加え、根から右端までの経路をスタックで持ちます。新しい要素より優先度が低い要素をスタックから取り除き、最後に取り除いた要素を新しい要素の左の子、スタックに残った最後の要素の右の子に新しい要素を付けます。各要素は 1 回ずつ積まれて高々 1 回取り除かれるので O(N) です。再帰は使わないので、単調な列（深さ N の木）でもスタックあふれは起きません。</p>
+<h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="https://judge.yosupo.jp/problem/cartesian_tree">Cartesian Tree</a>（<code>parent_or_self</code> をそのまま出力）。</p>
+<p><a href="../../../verify/run_static_query.py">検証入口</a> で、同じ値を多く含む 12 要素以下のランダムな列について、最小・最大・状態を持つ比較器、2 種類の tie break のそれぞれで、区間ごとに根を選ぶ再帰的な定義（素朴解）と親・左右の子が一致することを確認しています。比較の回数、空列・1 要素、自分の配列を入力にした作り直し、20 万要素の単調な列、旧パスの名前も確認します。<strong>オンライン AC は未確認</strong>です。</p>
+</main>
+</div>
+<footer class="site-footer"><p><a href="../../../docs/static_query/cartesian_tree.md">docs/static_query/cartesian_tree.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
+</body>
+</html>

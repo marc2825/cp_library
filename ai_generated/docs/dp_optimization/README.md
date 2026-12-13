@@ -20,6 +20,8 @@
 
 ## 選び方と条件
 
+A*・IDA*・双方向探索では、隣接する状態を `StateSearchEdge<State>{to, cost, action}` の列で返す関数を渡し、結果を `StateSearchResult<State>{cost, states, actions, expanded}` で受け取ります。どちらも [state_search_common.hpp](../../dp_optimization/state_search_common.hpp) にあり、3 つのヘッダが読み込みます。`action` は利用者が決める操作の番号で、復元した手順 `actions` に入ります。
+
 上表のナップサック（0-1・完全・個数制限）の価値DPは**重さちょうど**の表を返し、未到達はnulloptです。容量以下の答えは `best_value()`。価値は負でもよく、0-1／個数制限は重さ0も許容します。完全版は重さ正。個数制限は剰余類ごとの単調キューでO(NW)、Bitsetは価値を持たず到達可能性を64ビット単位で更新します。分枝限定版は表を持たず、容量以下の最適解と品物だけを返します。
 
 区間DPは `dp[l][r]=min(dp[l][k]+dp[k][r]+cost(l,k,r))` の二分割テンプレート。桁DPは任意の有限状態とCount型を指定します。部分集合DPは部分集合列挙・ゼータ／メビウス変換と、20頂点までの最小巡回路を提供します。指数時間の処理は入力規模に注意し、各説明の計算量・メモリ量を確認してください。

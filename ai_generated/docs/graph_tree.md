@@ -150,10 +150,10 @@ LCA・Euler Tour・直径・部分木／深さと、新しい Binary Lifting・T
 | `RootedTree<T>(g,root)` | O(N) | 親、深さ、部分木サイズ、根からの距離、DFS順 |
 | `DoublingLCA<T>(g,root)` | O(N log N) | LCA、祖先、距離、パス上の移動 |
 | `EulerTour<T>(g,root)` | O(N) | 頂点・辺の往復列 |
-| `HeavyLightDecomposition<T>(g,root)` | O(N) | 部分木区間とパスの区間列 |
+| [`HeavyLightDecomposition<T>(g,root)`](tree/heavy_light_decomposition.md) | O(N) | 部分木区間とパスの区間列 |
 | `tree_diameter(g)` | O(N) | 非負重みの連結な木の直径と復元 |
-| `tree_centroids(g)` | O(N) | 各成分の重心 |
-| `CentroidDecomposition<T>(g)` | O(N log N) | 重心分解木 |
+| [`tree_centroids(g)`](tree/centroid_decomposition.md) | O(N) | 各成分の重心 |
+| [`CentroidDecomposition<T>(g)`](tree/centroid_decomposition.md) | O(N log N) | 重心分解木 |
 
 無向の木・森を入力します。自己ループ・多重辺も閉路なので受け付けません。直径以外は森にも対応し、`root` の成分を先に、他の成分は頂点番号が最小の頂点を根として処理します。空の森も構築できます。
 
@@ -196,7 +196,7 @@ for (auto segment : hld.path_segments(u, v)) {
 
 `pos[v]` は分解後の位置、`vertex_at[i]` はその位置の頂点、`head[v]` は連鎖の先頭です。`tree` に親・深さなどの共通情報を持ちます。
 
-`path_segments` は u から v への順に O(log N) 個の区間を返します。和・最大値などでは向きを無視できます。文字列結合・行列積など順序が重要な場合は区間の向きも処理してください。`lca(u,v)` も O(log N) で取得できます。
+`path_segments` は u から v への順に O(log N) 個の区間を返します。和・最大値などでは向きを無視できます。文字列結合・行列積など順序が重要な場合は区間の向きも処理してください。`lca(u,v)` も O(log N) で取得できます。Fenwick Tree と組み合わせた使用例と API の一覧は [HL 分解の説明](tree/heavy_light_decomposition.md) にあります。
 
 辺の値を子の位置に載せる場合は `path_segments(u,v,true)` を使います。LCA の位置が除かれ、同じ頂点同士の辺区間は空配列です。パスクエリは同一成分に限定します。
 

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>HL 分解（Heavy-Light Decomposition） | cp_library</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+<script defer src="../../assets/docs.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<header class="site-header">
+<div class="site-header-inner">
+<nav class="breadcrumb" aria-label="現在の場所"><a href="../../README.html">cp_library</a><span class="sep" aria-hidden="true">/</span><a href="../README.html">docs</a><span class="sep" aria-hidden="true">/</span><a href="README.html">tree</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">heavy_light_decomposition.md</span></nav>
+<nav class="site-links" aria-label="サイト内リンク"><a href="../README.html">ドキュメント</a><a href="../../../visualizations/index.html">図解一覧</a><a href="../../FEATURES.html">機能一覧</a><button type="button" class="theme-toggle" id="theme-toggle" hidden>表示切替</button></nav>
+</div>
+</header>
+<div class="page has-toc">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
+<p class="doc-target">対象ファイル：<a href="../../../tree/heavy_light_decomposition.hpp"><code>tree/heavy_light_decomposition.hpp</code></a></p><h1 id="hl-分解heavy-light-decomposition">HL 分解（Heavy-Light Decomposition）</h1>
+<p>木の頂点を一列に並べ直し、部分木を 1 個の区間、パスを O(log N) 個の区間に分けます。セグメント木や Fenwick Tree と組み合わせて、パス・部分木への更新や集約を O(log² N) などで処理します。</p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../tree/heavy_light_decomposition.hpp">実装</a> / <a href="../graph_tree.html#hld-%E3%81%A8%E5%8C%BA%E9%96%93%E3%81%AE%E5%90%91%E3%81%8D">グラフ・木ガイドの HLD の節</a></p>
+<h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &quot;range_query/fenwick_tree.hpp&quot;
+#include &quot;tree/heavy_light_decomposition.hpp&quot;
+int main() {
+    cp::Graph&lt;&gt; g(5);
+    g.add_edge(0, 1); g.add_edge(1, 2); g.add_edge(1, 3); g.add_edge(3, 4);
+    cp::HeavyLightDecomposition&lt;&gt; hld(g, 0);
+    std::vector&lt;long long&gt; value{5, 1, 4, 2, 3};
+    cp::FenwickTree&lt;long long&gt; bit(5);
+    for (int v = 0; v &lt; 5; ++v) bit.add(hld.pos[v], value[v]);
+    auto path_sum = [&amp;](int u, int v) {
+        long long sum = 0;
+        for (auto segment : hld.path_segments(u, v)) sum += bit.sum(segment.l, segment.r);
+        return sum;
+    };
+    auto [l, r] = hld.subtree_interval(1);
+    std::cout &lt;&lt; path_sum(0, 4) &lt;&lt; ' ' &lt;&lt; bit.sum(l, r) &lt;&lt; '\n'; // 11 10
+    bit.add(hld.pos[3], 10); // 頂点 3 の値に 10 を足す
+    std::cout &lt;&lt; path_sum(2, 4) &lt;&lt; ' ' &lt;&lt; hld.lca(2, 4) &lt;&lt; '\n'; // 20 1
+}
+</code></pre>
+<p><a href="../../../examples/tree/heavy_light_decomposition.cpp">動く使用例</a>。順序が意味を持つ演算（文字列の連結など）の例は <a href="../../../examples/tree_hld.cpp">tree_hld.cpp</a> にあります。リポジトリのルートを include パスに指定します。</p>
+<p>使い方は 3 段階です。</p>
+<ol>
+<li>頂点 v の値を、配列の位置 <code>pos[v]</code> に置いてデータ構造を作る。</li>
+<li>部分木は <code>subtree_interval(v)</code> の 1 区間、パスは <code>path_segments(u, v)</code> の区間列を、それぞれデータ構造に問い合わせる。</li>
+<li>頂点 v の値の更新は、位置 <code>pos[v]</code> の 1 点更新になる。</li>
+</ol>
+<h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API / フィールド</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HeavyLightDecomposition&lt;T&gt;(g, root=0)</code></td>
+<td>無向の木・森 <code>g</code> から作る。<code>root</code> の成分から始め、残りの成分は <a href="rooted_tree.html">RootedTree</a> と同じ順に根を選ぶ</td>
+</tr>
+<tr>
+<td><code>pos[v]</code> / <code>vertex_at[i]</code></td>
+<td>頂点 v の位置 / 位置 i の頂点（<code>vertex_at[pos[v]] == v</code>）</td>
+</tr>
+<tr>
+<td><code>head[v]</code> / <code>heavy[v]</code></td>
+<td>v を含む heavy path の先頭 / v の heavy な子（なければ <code>-1</code>）</td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>親・深さ・部分木サイズなどを持つ <a href="rooted_tree.html">RootedTree</a></td>
+</tr>
+<tr>
+<td><code>subtree_interval(v)</code></td>
+<td>v の部分木の位置の半開区間 <code>{l, r}</code></td>
+</tr>
+<tr>
+<td><code>lca(u, v)</code></td>
+<td>最小共通祖先。別の成分なら <code>-1</code></td>
+</tr>
+<tr>
+<td><code>path_segments(u, v, edge_values=false)</code></td>
+<td>u から v へのパスを区間 <code>PathSegment{l, r, reversed}</code> の列で返す。区間は半開で、空の区間は含まない</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>PathSegment</code> の区間は u から v へ進む順に並びます。<code>reversed == true</code> の区間は、位置 r-1, r-2, …, l の順にたどるとパスの向きになります。和・最大値など順序に関係しない演算では <code>reversed</code> を無視してかまいません。行列積・文字列の連結など順序が意味を持つ演算では、<code>reversed</code> の区間を逆向きに集約してください。</p>
+<p>辺に値を持たせるときは、辺 (親 p, 子 c) の値を子の位置 <code>pos[c]</code> に置き、<code>path_segments(u, v, true)</code> を使います。LCA の位置が除かれるので、パス上の辺だけが区間に入ります。<code>u == v</code> なら空の列です。</p>
+<ul>
+<li><code>g</code> は無向で閉路がないこと。有向グラフや閉路があると <code>RootedTree</code> が <code>invalid_argument</code> を投げます。</li>
+<li>森も扱えます。各成分の頂点は連続した位置に並びます。<code>path_segments</code> の u, v は同じ成分であること（assert で検査）。</li>
+<li>頂点は 0 始まり。型 <code>T</code> は辺の重みの型で、<code>tree.distance_from_root</code> にだけ使います。</li>
+</ul>
+<h2 id="原理計算量注意点">原理・計算量・注意点 <a class="heading-anchor" href="#原理計算量注意点" aria-label="この見出しへのリンク">#</a></h2>
+<p>前計算は時間 O(N)、空間 O(N) です。<code>subtree_interval</code> は O(1)、<code>lca</code> と <code>path_segments</code> は O(log N) です。データ構造の 1 区間あたりの操作が O(log N) なら、パスへの操作は O(log² N) になります。</p>
+<p>各頂点で部分木が最大の子を heavy な子とし、heavy な子の辺をつないだ列（heavy path）が連続した位置に並ぶように前順で番号を振ります。根からどの頂点へ下りても、heavy でない辺を通るたびに部分木のサイズが半分以下になるので、パスは O(log N) 本の heavy path に分かれます。heavy な子を先にたどるので、部分木も連続した区間になります。</p>
+<p>再帰は使わないので、20 万頂点のパスのような深い木でもスタックあふれは起きません。</p>
+<h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="https://judge.yosupo.jp/problem/vertex_add_path_sum">Vertex Add Path Sum</a>、<a href="https://judge.yosupo.jp/problem/vertex_add_subtree_sum">Vertex Add Subtree Sum</a>（Fenwick Tree と組み合わせる）。</p>
+<p><a href="../../../verify/run_graph_tree.py">検証入口</a> で、ランダムな森の全頂点対について <code>path_segments</code> が素朴に求めたパスと同じ頂点列（<code>reversed</code> の向きも含む）になること、辺モードで LCA が除かれること、<code>lca</code> と部分木区間を確認しています。深い一本道では 1 区間になることも確認します。<strong>オンライン AC は未確認</strong>です。</p>
+</main>
+</div>
+<footer class="site-footer"><p><a href="../../../docs/tree/heavy_light_decomposition.md">docs/tree/heavy_light_decomposition.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
+</body>
+</html>

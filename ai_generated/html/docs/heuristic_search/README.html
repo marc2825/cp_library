@@ -70,6 +70,7 @@
 </ul>
 <h2 id="共通仕様">共通仕様 <a class="heading-anchor" href="#共通仕様" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
+<li>共通の型 <code>SearchGoal</code>・<code>SearchOptions</code>・<code>SearchResult</code>・<code>SearchTermination</code> は <a href="../../../heuristic_search/search_common.hpp">search_common.hpp</a> にあり、各探索ヘッダが読み込みます（直接 include する必要はありません）。</li>
 <li>C++17、namespace cp、各ヘッダは単独include可能。外部依存・共有する大域乱数状態はありません。添字は0始まり。</li>
 <li>探索のStateはコピー・ムーブ可能で、コピーした状態を独立に変更できる必要があります。デフォルト構築や比較演算子は不要。ポインタ等で可変データを共有する場合は利用側でコピーの独立性を保ってください。</li>
 <li>evaluate(const State&amp;)はbool以外の64ビット以下の算術型を返す純粋関数。float/doubleは有限値のみ。整数は型のまま比較し、SAの悪化幅も整数で差を取ってから変換します。評価関数内のオーバーフローや制約違反は利用側で防ぎます。</li>

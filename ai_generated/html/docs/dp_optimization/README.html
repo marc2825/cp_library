@@ -88,6 +88,7 @@
 </table></div>
 <p><a href="knapsack_common.html">ナップサックの共通型</a> / <a href="references.html">一次資料・設計判断</a> / <a href="../../../examples/dp_optimization/">動く使用例</a> / <a href="../../../visualizations/index.html">全ての図解</a></p>
 <h2 id="選び方と条件">選び方と条件 <a class="heading-anchor" href="#選び方と条件" aria-label="この見出しへのリンク">#</a></h2>
+<p>A*・IDA*・双方向探索では、隣接する状態を <code>StateSearchEdge&lt;State&gt;{to, cost, action}</code> の列で返す関数を渡し、結果を <code>StateSearchResult&lt;State&gt;{cost, states, actions, expanded}</code> で受け取ります。どちらも <a href="../../../dp_optimization/state_search_common.hpp">state_search_common.hpp</a> にあり、3 つのヘッダが読み込みます。<code>action</code> は利用者が決める操作の番号で、復元した手順 <code>actions</code> に入ります。</p>
 <p>上表のナップサック（0-1・完全・個数制限）の価値DPは<strong>重さちょうど</strong>の表を返し、未到達はnulloptです。容量以下の答えは <code>best_value()</code>。価値は負でもよく、0-1／個数制限は重さ0も許容します。完全版は重さ正。個数制限は剰余類ごとの単調キューでO(NW)、Bitsetは価値を持たず到達可能性を64ビット単位で更新します。分枝限定版は表を持たず、容量以下の最適解と品物だけを返します。</p>
 <p>区間DPは <code>dp[l][r]=min(dp[l][k]+dp[k][r]+cost(l,k,r))</code> の二分割テンプレート。桁DPは任意の有限状態とCount型を指定します。部分集合DPは部分集合列挙・ゼータ／メビウス変換と、20頂点までの最小巡回路を提供します。指数時間の処理は入力規模に注意し、各説明の計算量・メモリ量を確認してください。</p>
 <p>上表の11項目では、費用・価値・面積はlong longで加算・乗算の範囲を検査し、標準整数の桁DPの個数も超過を検出します。コールバック内の計算やジェネリックな集合変換の算術、法を取るCount型は利用者が管理します。前提違反のうちサイズや添字・重さはassert、文字列・行列の形などは例外です。Knuth・分割統治DP・Monge系・SMAWK・LARSCH・分枝限定・復元／個数付きナップサックなどの下の項目は、負の次元・容量・重さも<code>invalid_argument</code>で検査し、BigIntを既定とするAPIもあります。詳細は各APIの条件を参照してください。</p>

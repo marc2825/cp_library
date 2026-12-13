@@ -144,15 +144,14 @@ cplib snippet fenwick modint --check -o library_two.hpp
 |---|---|---|
 | `graph/` | 転送だけ（`graph/all.hpp` は一括 include） | `graph_basic/`（`Graph`・`CSRGraph`・入力補助も含む）・`graph_connectivity/`・`basic_utility/grid_bfs.hpp` |
 | `graph_theory/` | 旧 `Graph`／`Tree` クラスの互換層（`detail/legacy_*.hpp`。中身は新しい関数の呼び出し）と転送 | `graph_basic/`・`tree/`（[移行表](graph_tree.md#旧apiからの移行)） |
-| `data_structure/` | 転送 5 件（`UnionFind`・`disjoint_set_union`・`segment_tree`・`segtree_beats`・`DynamicConectivity`）と、下の 4 件 | 下の表 |
+| `data_structure/` | 転送 6 件（`UnionFind`・`disjoint_set_union`・`segment_tree`・`segtree_beats`・`DynamicConectivity`・`cartesian_tree`）と、下の 3 件 | 下の表 |
 
-`data_structure/` に実装が残っている 4 件は、新しいカテゴリに同じものがないか、旧 API の公開メンバまで残す必要があるものです。
+`data_structure/` に実装が残っている 3 件は、新しいカテゴリに同じものがないか、旧 API の公開メンバまで残す必要があるもの、または外部由来のコードです。`cartesian_tree.hpp` は [static_query/cartesian_tree.hpp](static_query/cartesian_tree.md)（namespace cp）へ移し、旧パスはグローバル名前空間の名前も用意する互換入口にしました。
 
 | ファイル | 残している理由 | 新しいコードで使うもの |
 |---|---|---|
 | `binary_indexed_tree.hpp` | 公開メンバ `n`・`bit`・`val` を互換のまま残すため | [`range_query/fenwick_tree.hpp`](range_query/fenwick_tree.md) |
 | `ConvexHullTrick.hpp` | 直線を任意の順に追加できる CHT（KACTL の LineContainer 系）。x の範囲を決めずに使える | 区間への線分追加や x 座標が決まっているなら [`dp_optimization/li_chao_tree.hpp`](dp_optimization/li_chao_tree.md) |
-| `cartesian_tree.hpp` | 同じ機能のヘッダがほかにない | — |
 | `radix_heap_iwiwi.hpp` | 外部由来のコード（[出典と変更点](development_records/provenance.md)）。`ordered_structure/radix_heap.hpp` と `graph_basic/radix_heap_dijkstra.hpp` が内部で使う | [`ordered_structure/radix_heap.hpp`](ordered_structure/radix_heap.md) |
 
 ## VS Codeでincludeを補完する

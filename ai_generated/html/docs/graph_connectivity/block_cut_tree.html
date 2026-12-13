@@ -21,7 +21,7 @@
 <p class="doc-target">対象ファイル：<a href="../../../graph_connectivity/block_cut_tree.hpp"><code>graph_connectivity/block_cut_tree.hpp</code></a></p><h1 id="block-cut-tree">Block-Cut Tree</h1>
 <p>既存の二重頂点連結分解を共有し、元頂点とブロックの所属関係を森にする。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
-<p>block_cut_forest(Graph<T>) -&gt; BlockCutForestResult<T>{blocks,forest}。ブロック（頂点集合）だけが要るなら<code>biconnected_components(g)</code> -&gt; vector&lt;vector<int>&gt;（<a href="https://judge.yosupo.jp/problem/biconnected_components">Library Checker: Biconnected Components</a>はこれで解けます）。</p>
+<p>block_cut_forest(Graph<T>) -&gt; BlockCutForestResult<T>{blocks,forest}。ブロック（頂点集合）だけが要るなら<a href="biconnected_components.html"><code>biconnected_components(g)</code></a> -&gt; vector&lt;vector<int>&gt;（<a href="https://judge.yosupo.jp/problem/biconnected_components">Library Checker: Biconnected Components</a>はこれで解けます）。</p>
 <p>無向、重みを無視。forestの[0,N)は全ての元頂点、[N,N+B)はブロック。関節点だけを残す表現ではない。橋は2頂点のブロック、孤立点は単独ブロック、自己ループは無視、多重辺可。</p>
 <p>C++17、namespace cp、0始まり。頂点・辺IDと結果の公開配列は読み取り用です。入力を変えたら再構築/再計算してください。前提条件は呼出し側が守り、添字・符号などはdebug assertで検査します。整数の全中間値は使用型に収まる必要があります。</p>
 <h2 id="usage">Usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
@@ -34,7 +34,7 @@ int main() {
 </code></pre>
 <p>出力: <code>2 6 5</code>。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>biconnected_components.hpp（旧パス graph/biconnected_components.hpp）に既に完成した公開APIがあったため、新しい入口と説明/検証だけを追加。DFSのlow[child]&gt;=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。</p>
+<p>ブロックの列挙は<a href="biconnected_components.html">biconnected_components</a>と共有します。DFSのlow[child]&gt;=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。</p>
 <p>O(N+M)時間・領域。</p>
 <h2 id="問題例検証参考資料">問題例・検証・参考資料 <a class="heading-anchor" href="#問題例検証参考資料" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_a/references.html">一次資料・対象ごとの問題例</a>。<code>python3 verify/run_graph_a.py</code> / <code>--sanitize</code> で単独/重複include、複数翻訳単位、使用例、独立した全探索/素朴解と比較します。<a href="../graph_a/README.html">検証範囲</a>。オンラインACは未確認です。</p>
