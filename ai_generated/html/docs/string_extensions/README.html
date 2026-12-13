@@ -100,7 +100,7 @@
 </tbody>
 </table></div>
 <p>半局所LCSと既存Static Range LISはseaweedの範囲計数を共通化しました。既存LISの分割統治・unit-Monge積は保持しています。BWTは終端を仮想記号にしてbyte 0も扱い、FM-indexはpacked rankと座標で間引いたSA標本を保存します。</p>
-<p>仕様が必要だったS-23は、ユーザーの承認を得て、固定文字列の任意区間についてperiod判定・最小反復周期・反復回数を求める機能に具体化しています。長さを割り切らないperiodと、整数回の反復単位を区別します。Online Zはborder木による厳密なO(log² n)問い合わせです。両端回文木はsurfaceを更新し、過去のnodeをclearまで保持します。各機能の計算量・メモリ上限は個別APIに明記しています。</p>
+<p>S-23は、固定文字列の任意区間についてperiod判定・最小反復周期・反復回数を求める機能です。長さを割り切らないperiodと、整数回の反復単位を区別します。Online Zはborder木による厳密なO(log² n)問い合わせです。両端回文木はsurfaceを更新し、過去のnodeをclearまで保持します。各機能の計算量・メモリ上限は個別APIに明記しています。</p>
 <h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">make verify-string-extensions
 python3 -m tools.cp_tools.suite --runners string_extensions
