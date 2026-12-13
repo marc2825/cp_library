@@ -67,4 +67,4 @@ TSPはO(N²2^N)時間・O(N2^N)空間。dpの到達性を別配列に持つの�
 
 [検証入口](../../verify/run_dp_optimization.py)は通常／ASan・UBSan、debug/release、単独include、混在include、複数翻訳単位、使用例、独立オラクル、ジャッジ形式の入出力を確認します。オンラインACは未確認です。
 
-Submask列挙と部分集合変換の本体は[3.19 集合関数・Bitmask変換](../set_function/README.md)へ移動しました。このヘッダからも同じAPIを使えます。Supermask列挙・上位集合変換・汎用SOSの説明と図解は3.19を参照してください。
+Submask列挙と部分集合変換の本体は[3.19 集合関数・Bitmask変換](../set_function/README.md)にあります。このヘッダからも同じAPIを使えます。Supermask列挙・上位集合変換・汎用SOSの説明と図解は3.19を参照してください。

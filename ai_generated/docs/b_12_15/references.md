@@ -7,10 +7,10 @@
 | [noshi91 LARSCH](https://noshi91.github.io/Library/algorithm/larsch.cpp.html) / [CC0の明記](https://github.com/noshi91/Library#readme) | 下三角行列の行縮約・列縮約とオンラインで参照可能な列の条件を確認。CC0コードをC++17の公開クラスへ移植し、reset・空入力・超過検出を追加。ヘッダにも帰属を記載。 |
 | [maspypy Monge辺数制約](https://maspypy.github.io/library/convex/monge/monge_shortest_path_d_edge.hpp.html) | Monge最短路の辺数制約という問題を確認。こちらは既存SMAWKを各段へ使い、罰則探索の範囲や同点処理なしでO(KN)・経路復元に対応。 |
 | [Library Checker 凹×任意Min-Plus](https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary) / [凸×任意](https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary) | 有限列の境界も含む畳み込み仕様を確認。凸版は既存実体、凹版は長さM以下への分割と前後2つの部分包絡を実装。下記の証明と直接全組合せで検証。 |
-| [Communication-Efficient Private Protocols for Longest Common Subsequence](https://eprint.iacr.org/2009/019) | Four Russiansの小ブロック表引きという考え方と原法の文献を確認。今回はBoolean行列積のM4RMを実装し、LCS専用版と区別。 |
+| [Communication-Efficient Private Protocols for Longest Common Subsequence](https://eprint.iacr.org/2009/019) | Four Russiansの小ブロック表引きという考え方と原法の文献を確認。このライブラリではBoolean行列積のM4RMを実装し、LCS専用版と区別。 |
 | [Nyaan Tonelli–Shanks](https://nyaannyaan.github.io/library/modulo/mod-sqrt.hpp.html) | 2冪位数の誤差修正を確認。こちらは既存の64bit素数検査と安全なmod演算を共有し、決定的な非剰余探索と小さい方の根を返す。 |
 | [Library Checker 離散対数](https://judge.yosupo.jp/problem/discrete_logarithm_mod) / [Tetration Mod](https://judge.yosupo.jp/problem/tetration_mod) | 最小非負指数、0^0、有限高さの規約を確認。BSGSはgcd除去で一般の法へ対応。テトレーションは実指数がφ以上かを別に判定。 |
-| [rsk0315 素数の数え上げと乗法的関数の和](https://rsk0315.github.io/slides/prime-counting.pdf) | Lucy DPの商状態と素数ごとの更新順を確認。今回は素数個数だけを扱うO(N^(3/4))上界の基本版で、一般化Min_25はCに残す。 |
+| [rsk0315 素数の数え上げと乗法的関数の和](https://rsk0315.github.io/slides/prime-counting.pdf) | Lucy DPの商状態と素数ごとの更新順を確認。このライブラリの版は素数個数だけを扱うO(N^(3/4))上界の基本版で、一般化Min_25は提供していない。 |
 | [Nyaan 商列挙](https://nyaannyaan.github.io/library/math/enumerate-quotient.hpp.html) | 同一商の範囲をまとめる考え方を確認。このリポジトリでは既存for_each_quotientの閉区間[l,r]・商の降順を保持。外部版の(l,r]や走査順と混同しない。 |
 | [Library Checker φの総和](https://judge.yosupo.jp/problem/sum_of_totient_function) | 問題の数学的総和を確認。こちらは整数の正確な128bit結果を返し、剰余は呼出側が取る。 |
 | [Gessel, Lagrange Inversion](https://arxiv.org/abs/1609.05988) | Lagrange–Bürmannの係数公式を確認。g自体を全復元せず、既存FPS冪からF(g)の指定係数を得る。 |

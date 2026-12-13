@@ -1,6 +1,6 @@
 # 共通基盤 F-12〜F-17
 
-2026-10-19。基盤型の残り6項目をまとめて整備しました。F-11のBigInt、既存Grid BFSと行列・関数モノイドを共有します。
+2026-10-19。基盤型のF-12〜F-17の6項目を扱います。F-11のBigInt、既存Grid BFSと行列・関数モノイドを共有します。
 
 | ID | API・使用例 | ヘッダ | 図解 |
 |---|---|---|---|
@@ -28,6 +28,6 @@ python3 verify/run_foundation_tools.py --sanitize
 - 10整数型×150ケースの安定ソート、極値、projection／コピー例外、20万要素。
 - Pythonの独立比較はFraction・bit・signed128bit整列の計1,916出力。Debug/Releaseで実行。
 
-オンライン提出・ACは未確認です。図解の 6 件は[基本ユーティリティの図解](../../visualizations/basic_utility/index.html)へ移し、そちらのモデルテストで C++ の出力と比べます。
+オンライン提出・ACは未確認です。図解の 6 件は[基本ユーティリティの図解](../../visualizations/basic_utility/index.html)にあり、そちらのモデルテストで C++ の出力と比べます。
 
 [一次資料](references.md)

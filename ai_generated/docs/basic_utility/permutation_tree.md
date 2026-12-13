@@ -5,7 +5,7 @@ documentation_of: //basic_utility/permutation_tree.hpp
 
 # 順列木・共通区間分解（U-08）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#permutation_tree)
+[ユーティリティ索引](README.md) / [U-01〜U-22 の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#permutation_tree)
 
 右端を進めながら単調スタックで区間の最大・最小の変化を追い、区間加算・最小値セグメント木で共通区間になれる左端を検出します。隣接値域の結合とPrime節点の形成を繰り返します。hitonanodeのMIT実装を既存LazySegtreeとcp規約に適合させました。
 

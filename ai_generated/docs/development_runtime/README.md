@@ -8,7 +8,7 @@
 | V-06 | 双方向パイプ、timeout、通信ログ | [interactive.py](../../tools/cp_tools/interactive.py) | [設定・実行](interactive.md) |
 | V-07 | 複数seed並列実行、外部scorer、保存/replay | [benchmark.py](../../tools/cp_tools/benchmark.py) | [設定・集計規約](benchmark.md) |
 
-[図解 3 件](../../visualizations/development/index.html#debug)（[開発補助・テスト・検証の図解](../../visualizations/development/index.html)へ移しました） / [参考資料](references.md) / [文書一覧](../README.md)
+[図解 3 件](../../visualizations/development/index.html#debug)（[開発補助・テスト・検証の図解](../../visualizations/development/index.html)にあります） / [参考資料](references.md) / [文書一覧](../README.md)
 
 プロセス起動・終了処理を [process.py](../../tools/cp_tools/process.py) に共有し、既存stress APIからも使います。PythonツールはPython 3.10以上、対話パイプはPOSIX専用です。C++はC++17、cp名前空間です。
 

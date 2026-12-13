@@ -56,4 +56,4 @@ Dynamic Sequence Range Kth / Frequency。値の座標圧縮を事前に決めら
 
 ## 参考資料・設計
 
-[Claude–Navarro–Ordóñez, The Wavelet Matrix](https://doi.org/10.1016/j.is.2014.06.002)。各段のrank/selectを今回の動的ビット列に置き換えました。 [共通の出典記録](../data_structure_advanced/references.md)にも設計上の選択をまとめています。
+[Claude–Navarro–Ordóñez, The Wavelet Matrix](https://doi.org/10.1016/j.is.2014.06.002)。このライブラリでは各段のrank/selectを動的ビット列に置き換えています。 [共通の出典記録](../data_structure_advanced/references.md)にも設計上の選択をまとめています。

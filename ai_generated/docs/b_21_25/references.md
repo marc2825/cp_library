@@ -2,14 +2,14 @@
 
 2026-10-18に参照。標準ライブラリと本リポジトリ内の明示的なincludeを使います。出典側のAC表示を、本リポジトリの提出・ACとして扱いません。
 
-- [Bannaiほか: The Runs Theorem](https://arxiv.org/abs/1406.0263)、[hitonanode: Lyndon文字列とRuns](https://hitonanode.github.io/cplib-cpp/string/lyndon.hpp.html)：二つの文字順のLyndon根を伸ばす列挙。今回は次にsuffix順位が小さい位置と、厳密なSA/LCP RMQのLCE/LCSを使い、構築と整列を含むO(N log N)です。
-- [Library Checker: Runs仕様](https://github.com/yosupo06/library-checker-problems/blob/master/string/runenumerate/task.md)、[Wildcard仕様](https://github.com/yosupo06/library-checker-problems/blob/master/string/wildcard_pattern_matching/task.md)：ローカルの入出力と極大・最小周期の定義。Wildcardは固定長1byteの照合で、今回は非負の不一致式Σab(a−b)²と正確な整数畳み込みを使います。
-- [Rubinchik–Shur: EERTREE](https://arxiv.org/abs/1506.04862)：回文の差分をまとめるseries linkと最小分割のDP。今回の版は最小値の起点も保持して復元します。
+- [Bannaiほか: The Runs Theorem](https://arxiv.org/abs/1406.0263)、[hitonanode: Lyndon文字列とRuns](https://hitonanode.github.io/cplib-cpp/string/lyndon.hpp.html)：二つの文字順のLyndon根を伸ばす列挙。このライブラリでは次にsuffix順位が小さい位置と、厳密なSA/LCP RMQのLCE/LCSを使い、構築と整列を含むO(N log N)です。
+- [Library Checker: Runs仕様](https://github.com/yosupo06/library-checker-problems/blob/master/string/runenumerate/task.md)、[Wildcard仕様](https://github.com/yosupo06/library-checker-problems/blob/master/string/wildcard_pattern_matching/task.md)：ローカルの入出力と極大・最小周期の定義。Wildcardは固定長1byteの照合で、このライブラリでは非負の不一致式Σab(a−b)²と正確な整数畳み込みを使います。
+- [Rubinchik–Shur: EERTREE](https://arxiv.org/abs/1506.04862)：回文の差分をまとめるseries linkと最小分割のDP。このライブラリの版は最小値の起点も保持して復元します。
 - [Auer–Cesa-Bianchi–Fischer: Finite-time Analysis of the Multi-armed Bandit Problem](https://www2.compute.dtu.dk/pubdb/pubs/2088-full.html)：UCB1の出典。任意の非定常な探索報酬に理論保証が移るとは扱いません。
-- [KACTL: Minimum Enclosing Circle](https://github.com/kth-competitive-programming/kactl/blob/main/content/geometry/MinimumEnclosingCircle.h)：ランダム増分法の設計比較。今回の版はlong double、固定seed、空入力、共線の3点と非有限値を明示します。
+- [KACTL: Minimum Enclosing Circle](https://github.com/kth-competitive-programming/kactl/blob/main/content/geometry/MinimumEnclosingCircle.h)：ランダム増分法の設計比較。このライブラリの版はlong double、固定seed、空入力、共線の3点と非有限値を明示します。
 - [AOJ CGL一覧](https://onlinejudge.u-aizu.ac.jp/solutions)：円と直線・円同士の交点の問題への入口。[CGL_7_D](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D)、[CGL_7_E](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_E)の形式をローカル比較に使用します。
-- [Matroid Intersectionの講義ノート](https://www.extremalcombinatorics.com/optimization/notes/sec_matroidIntersection.html)：独立性オラクル、交換グラフ、最短増加路と貪欲法の適用範囲。今回は非重み付き交差、Graphic/Partitionのオラクル、1マトロイドの重み付き貪欲法を公開します。
-- [hitonanode: Linear Matroid Parity](https://hitonanode.github.io/cplib-cpp/combinatorial_opt/linear_matroid_parity.hpp.html)：交代行列のrankにより最大対数を表す代数的な方法。今回の版はrankの再計算による削除法で、資料の高速な逆行列更新の実装はコピーしていません。全試行回数を有限にし、候補の独立性を検査。小さい入力には別の決定的厳密DFSを用意しました。代数版の最大性はMonte Carloです。
+- [Matroid Intersectionの講義ノート](https://www.extremalcombinatorics.com/optimization/notes/sec_matroidIntersection.html)：独立性オラクル、交換グラフ、最短増加路と貪欲法の適用範囲。このライブラリでは非重み付き交差、Graphic/Partitionのオラクル、1マトロイドの重み付き貪欲法を公開します。
+- [hitonanode: Linear Matroid Parity](https://hitonanode.github.io/cplib-cpp/combinatorial_opt/linear_matroid_parity.hpp.html)：交代行列のrankにより最大対数を表す代数的な方法。このライブラリの版はrankの再計算による削除法で、資料の高速な逆行列更新の実装はコピーしていません。全試行回数を有限にし、候補の独立性を検査。小さい入力には別の決定的厳密DFSを用意しました。代数版の最大性はMonte Carloです。
 
 ## リポジトリ内の共有先
 

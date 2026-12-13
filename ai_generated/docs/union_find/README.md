@@ -33,7 +33,7 @@ python3 verify/run_union_find.py --sanitize
 | 区間Union-Find | [hpp](../../union_find/interval_disjoint_set_union.hpp) | [説明](interval_disjoint_set_union.md) | [操作](../../visualizations/union_find/index.html#interval_disjoint_set_union) |
 | マージ履歴木 | [hpp](../../union_find/merge_tree.hpp) | [説明](merge_tree.md) | [操作](../../visualizations/union_find/index.html#merge_tree) |
 
-今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
+3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
 ## B項目の整備（2026-10-17）
 

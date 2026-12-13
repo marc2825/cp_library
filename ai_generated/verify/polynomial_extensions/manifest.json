@@ -483,7 +483,7 @@
       "example": "fps/fractional_linear_transform.cpp",
       "output": "1 2 5 8 11\n",
       "api": "fps_fractional_linear_transform<Mod>(f,c,n)。",
-      "condition": "今回の具体化はf(x/(1−cx)) mod x^n。逆変換はcを−cに置換。除算がなく小標数でも可。",
+      "condition": "計算するのはf(x/(1−cx)) mod x^n。逆変換はcを−cに置換。除算がなく小標数でも可。",
       "complexity": "O(n²)時間・O(n)領域。",
       "principle": "`[x^k](x/(1−cx))^j=C(k−1,j−1)c^(k−j)`。Pascal行を更新する。",
       "problem": "一次分数置換、二項係数型の級数変換",

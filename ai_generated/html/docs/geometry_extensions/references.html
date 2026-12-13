@@ -19,7 +19,7 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <h1 id="h追加項目の一次資料設計判断">H追加項目の一次資料・設計判断</h1>
-<p>2026-10-28確認。数学的定義・退化条件を参照し、既存の共通部品を用いて独立に実装しています。今回、外部実装のソースを新たに移入していません。</p>
+<p>2026-10-28確認。数学的定義・退化条件を参照し、既存の共通部品を用いて独立に実装しています。外部実装のソースは取り込んでいません。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -32,7 +32,7 @@
 <tr>
 <td>厳密predicate</td>
 <td><a href="https://www.cs.cmu.edu/~quake/robust.html">Shewchuk原論文・解説</a></td>
-<td>行列式の丸めで位相判定が壊れる問題。今回はexpansion arithmeticの移植ではなく、外向きinterval＋BigRationalのdyadic fallback</td>
+<td>行列式の丸めで位相判定が壊れる問題。このライブラリではexpansion arithmeticの移植ではなく、外向きinterval＋BigRationalのdyadic fallback</td>
 </tr>
 <tr>
 <td>Delaunay / Voronoi</td>
@@ -47,7 +47,7 @@
 <tr>
 <td>全頂点の最遠点</td>
 <td><a href="https://hcsoso.github.io/teaching/topology-f21/papers/SMAWK.pdf">Aggarwalほか原論文</a>、<a href="https://doc.cgal.org/Manual/latest/doc_html/cgal_manual/Polytope_distance_d_ref/Function_all_furthest_neighbors_2.html">CGAL公式仕様</a></td>
-<td>行最大値の単調性を使う。今回はSMAWKではなくO(n log n)の分割統治</td>
+<td>行最大値の単調性を使う。このライブラリの版はSMAWKではなくO(n log n)の分割統治</td>
 </tr>
 <tr>
 <td>矩形和集合の問題</td>
@@ -57,7 +57,7 @@
 <tr>
 <td>3D凸包</td>
 <td><a href="https://cgal.github.io/9465/doc/Convex_hull_3/index.html">CGAL公式仕様</a></td>
-<td>空・点・線分・共面・立体の次元を区別。今回は任意精度の増分可視面法</td>
+<td>空・点・線分・共面・立体の次元を区別。このライブラリの版は任意精度の増分可視面法</td>
 </tr>
 </tbody>
 </table></div>

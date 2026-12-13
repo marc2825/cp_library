@@ -1,6 +1,6 @@
 # データ構造 D-20〜D-35
 
-[前回のD-02〜D-10](../data_structure_extensions/README.md) / [出典・設計判断](references.md) / 図解は分野ごとのページへ移しました（区間クエリの5件は[区間クエリの図解](../../visualizations/range_query/index.html)、ほかは[図解の一覧](../../visualizations/index.html)から）。
+[前回のD-02〜D-10](../data_structure_extensions/README.md) / [出典・設計判断](references.md) / 図解は分野ごとのページにあります（区間クエリの5件は[区間クエリの図解](../../visualizations/range_query/index.html)、ほかは[図解の一覧](../../visualizations/index.html)から）。
 
 ## 実装一覧
 

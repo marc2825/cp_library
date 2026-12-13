@@ -295,7 +295,7 @@
       "title": "Range Set",
       "summary": "半開区間の動的な和集合。追加で併合、削除で分割。",
       "api": "RangeSet<T=long long>、insert(l,r)、erase(l,r)、contains(x)、containing(x)->optional<pair>、covers(l,r)、intervals()、interval_count/empty/clear。",
-      "cost": "K区間、今回変更する区間数tに対し更新O(log(K+1)+t)、検索O(log(K+1))、列挙/領域O(K)。",
+      "cost": "K区間、1回の更新で変更する区間数tに対し更新O(log(K+1)+t)、検索O(log(K+1))、列挙/領域O(K)。",
       "output": "1:3 5:8 \n",
       "mode": "range_set",
       "notes": "l<=r。接する区間は併合、空の追加/削除は何もしない、空のcoversはtrue。番兵と±1を使わず整数極値も可。Tはコピー可能かつ<で順序付けできればよい。"

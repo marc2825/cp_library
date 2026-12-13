@@ -1,6 +1,6 @@
 # 3.14 数論：乗法的関数・高度な整数問題
 
-今回のA項目は、正整数の添字を持つ算術関数の変換と畳み込みです。入力の係数列が乗法的関数である必要はありません。C++17・`namespace cp`、[all.hpp](../../number_theory_convolution/all.hpp)からまとめて使えます。
+このカテゴリは、正整数の添字を持つ算術関数の変換と畳み込みを扱います。入力の係数列が乗法的関数である必要はありません。C++17・`namespace cp`、[all.hpp](../../number_theory_convolution/all.hpp)からまとめて使えます。
 
 | 欲しい値 | 実装・API・usage | 時間 |
 |---|---|---|
@@ -18,7 +18,7 @@
 
 係数型は整数やmod型等を使います。割り算・逆元・素数法の条件はありません。乗算順は `a[i]*b[j]` で、加算が可換な群・乗算が分配的なら行列等も扱えます。zetaだけなら加算だけ、mobiusだけなら減算だけのAPI条件です。標準整数の全ての途中値は表現可能である必要があり、超過は例外です。符号なしの折り返しも行いません。独自型の算術条件は利用者が管理します。
 
-素数列は [3.13のPrimeSieve](../number_theory_basic/prime_sieve.md) を再利用します。既存の数論・部分集合の変換とは別のAPIです。整数のμやφの表を構築する機能は今回の項目には含めず、φの例は約数メビウス変換で計算します。
+素数列は [3.13のPrimeSieve](../number_theory_basic/prime_sieve.md) を再利用します。既存の数論・部分集合の変換とは別のAPIです。整数のμやφの表は3.13の[mobius_sieve](../number_theory_basic/mobius.md)・[euler_phi_sieve](../number_theory_basic/euler_phi.md)で作れます。φの例は約数メビウス変換で計算します。
 
 ## 検証
 
@@ -41,7 +41,7 @@ node verify/visualizations/number_theory_convolution_browser_test.mjs --browser 
 
 追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
 
-3.14のA全5項目は既存実装を共有します。[3.12〜3.15の補完](../math_a/README.md)ではφ/μ・CRTなどを3.13へ追加し、Miller–Rabin/Pollard–Rhoを再利用。今回も既存カテゴリ検証を回帰実行します。
+3.14のA全5項目は既存実装を共有します。[3.12〜3.15の補完](../math_a/README.md)ではφ/μ・CRTなどを3.13へ追加し、Miller–Rabin/Pollard–Rhoを再利用。検証では既存カテゴリの検証も回帰実行します。
 
 ## B項目（2026-10-18）
 

@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../set_function/fast_subset_convolution.hpp"><code>set_function/fast_subset_convolution.hpp</code></a></p><h1 id="高速な部分集合畳み込み">高速な部分集合畳み込み</h1>
 <p>既存のranked-zetaによる高速な部分集合畳み込みを共有し、intの素数mod配列向けの入口を加えます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/set_function/index.html#fast_subset_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">3.16〜3.20 B項目の一覧</a> / <a href="../../../visualizations/set_function/index.html#fast_subset_convolution">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>subset_convolution_mod&lt;Mod&gt;(const vector&lt;int&gt;&amp; a, const vector&lt;int&gt;&amp; b) -&gt; vector&lt;int&gt;</code>。h[S] = Σ_(T⊆S) a[T]·b[S∖T] mod Mod。型を選べる版は <a href="subset_convolution.html">subset_convolution</a> です。</p>
 <p>a と b は同じ長さ N = 2^n（正の 2 冪）。a の長さが 2 冪でなければ、次に b の長さが a と違えば invalid_argument。入力は法で正規化します（負の値も可）。Mod は素数です。合成数はコンパイルエラーになります（内部の素数体の型が static_assert で止めます）。NTT は使わないので、998244353 以外の素数でも使えます。</p>

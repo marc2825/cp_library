@@ -95,7 +95,7 @@
 <li>0始まり、入力は保持・コピーまたはconst参照。solveやmaximum_matchingは毎回再計算し、返した配列は独立した値です。MinCostFlowだけは残余状態を保持し、追加量を返します。</li>
 <li>Hungarian／Assignmentの入力費用はlong long。禁止辺はoptionalのnullopt、巨大な有限値ではありません。全行を埋められなければnullopt。空と長方形も扱います。同値最適解の辞書順最小は保証しません。</li>
 <li>費用を扱う新実装はGCC/Clangの<code>__int128</code>とoverflow検出組込み関数を使います。外部ライブラリは不要ですが、この拡張がないコンパイラは対象外。内部は検査付きOptimizationWideで、表示はoptimization_to_string。</li>
-<li>入力long longの上下限も受け取れますが、全ての途中値が128ビットに、返す総費用はlong longまたはCostに収まることが条件です。範囲外はoverflow_error。任意精度でも飽和計算でもありません。フローは各増加後の今回費用もCostの範囲が必要です。</li>
+<li>入力long longの上下限も受け取れますが、全ての途中値が128ビットに、返す総費用はlong longまたはCostに収まることが条件です。範囲外はoverflow_error。任意精度でも飽和計算でもありません。フローは各増加後に、その呼び出しで加わった費用もCostの範囲に収まる必要があります。</li>
 <li>Assignmentのpotentialは最小化でu+v≤cost・v≤0、最大化でu+v≥weight・v≥0。選択辺は等号、未使用列のv=0、Σu+Σv=costの最適性証明を返します。</li>
 <li>GeneralMatchingは無向の重みなし最大組数。自己ループは無視し、平行辺は解くときに除去。二部版は既存APIを共有し、その境界条件はassertです。</li>
 <li>最小費用流は負辺を許し、初回正送流時に全成分の正容量辺の負閉路を拒否します。負閉路の循環改善は対象外。s,tと辺集合はresetまで固定。全辺の復元とslopeを提供します。</li>

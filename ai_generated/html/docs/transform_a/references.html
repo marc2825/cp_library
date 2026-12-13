@@ -24,25 +24,25 @@
 <thead>
 <tr>
 <th>一次資料</th>
-<th>確認内容と今回の設計</th>
+<th>確認内容とこのライブラリの設計</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="https://arxiv.org/abs/1605.06760">Cheng: Space-Efficient Karatsuba Multiplication</a></td>
-<td>通常のKaratsubaの時間・領域計算量。今回は係数列の3再帰積で、論文のin-place整数実装は取り込まない</td>
+<td>通常のKaratsubaの時間・領域計算量。このライブラリの版は係数列の3再帰積で、論文のin-place整数実装は取り込まない</td>
 </tr>
 <tr>
 <td><a href="https://nyaannyaan.github.io/library/set-function/walsh-hadamard-transform.hpp.html">Nyaan: Walsh Hadamard Transform</a></td>
-<td>自然順butterflyと逆正規化。今回は整数を段ごとにexact divisionし、超過と割り切れを検査</td>
+<td>自然順butterflyと逆正規化。このライブラリでは整数を段ごとにexact divisionし、超過と割り切れを検査</td>
 </tr>
 <tr>
 <td><a href="https://nyaannyaan.github.io/library/set-function/subset-convolution.hpp.html">Nyaan: Subset Convolution</a></td>
-<td>要素数のrankと部分集合変換。今回は[rank][mask]の公開APIに切り出し、既存Subset Convolutionから共有</td>
+<td>要素数のrankと部分集合変換。このライブラリでは[rank][mask]の公開APIに切り出し、既存Subset Convolutionから共有</td>
 </tr>
 <tr>
 <td><a href="https://hitonanode.github.io/cplib-cpp/linear_algebra_matrix/linalg_bitset.hpp">hitonanode: Bitset Linear Algebra</a></td>
-<td>bitsetの行XOR、実際の変数数、特解・自由変数。今回はRHSをpivotにせず、係数の階数と矛盾を分離</td>
+<td>bitsetの行XOR、実際の変数数、特解・自由変数。このライブラリではRHSをpivotにせず、係数の階数と矛盾を分離</td>
 </tr>
 <tr>
 <td><a href="https://cp-algorithms.com/linear_algebra/linear-system-gauss.html">CP-Algorithms: Gauss</a></td>
@@ -50,7 +50,7 @@
 </tr>
 <tr>
 <td><a href="https://hitonanode.github.io/cplib-cpp/linear_algebra_matrix/hessenberg_reduction.hpp">hitonanode: Hessenberg Reduction</a></td>
-<td>行操作と逆向きの列操作による相似変形。今回は体版だけを提供し、合成数環版は含めない</td>
+<td>行操作と逆向きの列操作による相似変形。このライブラリでは体版だけを提供し、合成数環版は含めない</td>
 </tr>
 <tr>
 <td><a href="https://hitonanode.github.io/cplib-cpp/linear_algebra_matrix/characteristic_poly.hpp.html">hitonanode: Characteristic Polynomial</a></td>

@@ -71,7 +71,7 @@ base=257では、バイト列`0d 81 93 6e fc 1f 73 22`と8個の`00`が二つの
 
 ## S追加項目（全11件）
 
-[対応表・共通条件・検証](../string_extensions/README.md) / [一次資料](../string_extensions/references.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)（11 件とも文字列アルゴリズムの図解へ移しました）
+[対応表・共通条件・検証](../string_extensions/README.md) / [一次資料](../string_extensions/references.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)（11 件とも文字列アルゴリズムの図解にあります）
 
 - [S-01 部分列オートマトン・異なる部分列数](subsequence_automaton.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)
 - [S-02 Lempel–Ziv（LZ77）分解](lempel_ziv.md) / [図解](../../visualizations/string_algorithm/index.html#lempel_ziv)

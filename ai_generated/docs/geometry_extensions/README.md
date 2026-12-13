@@ -1,6 +1,6 @@
 # 計算幾何・平面グラフ H全22項目
 
-[一次資料](references.md) / [図解](../../visualizations/computational_geometry/index.html)（22 件とも[計算幾何の図解](../../visualizations/computational_geometry/index.html)へ移しました。表の「図解」も移動先を指します）
+[一次資料](references.md) / [図解](../../visualizations/computational_geometry/index.html)（22 件とも[計算幾何の図解](../../visualizations/computational_geometry/index.html)にあります。表の「図解」もそのページを指します）
 
 H-01〜H-17・H-20〜H-24の22項目を19公開ヘッダ・22使用例・22図解で整備しています。H-18/H-19の行はありません。H-01/H-02はrectangle_union、H-06/H-07/H-08はcircle_areaを共有します。
 

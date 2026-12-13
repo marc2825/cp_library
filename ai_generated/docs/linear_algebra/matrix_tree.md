@@ -45,4 +45,4 @@ n頂点・m辺でO(n³+m)時間、O(n²)領域。
 
 [Counting Spanning Trees (Undirected)](https://judge.yosupo.jp/problem/counting_spanning_tree_undirected)。
 
-既存の辺subset全列挙・行列木検証と今回の共通入口を共有。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。
+辺subsetの全列挙による行列木の既存検証を、共通入口でも共有。 `python3 verify/run_b_16_20.py` / `--sanitize`。使用例とこのusageの一致、単独・重複include、debug/releaseを確認します。オンライン提出・AC、全ジャッジ最大制約での時間内完了は未確認です。

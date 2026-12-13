@@ -105,7 +105,7 @@
 <p>辺はコストなしです。辺のデータが必要なら独立した頂点として細分する設計が可能ですが、その場合のSpecや距離の扱いは利用者が定義します。新規頂点の追加はなく、初期値の配列で全頂点を確保します。例外を投げない演算を前提とし、利用者のSpecやメモリ確保が途中で例外を投げた後の継続利用は保証しません。</p>
 <h2 id="計算量用途">計算量・用途 <a class="heading-anchor" href="#計算量用途" aria-label="この見出しへのリンク">#</a></h2>
 <p>構築 O(n)、各操作はならし O(log n)、空間 O(n)。Specの値コピー・各演算がO(1)の場合です。単独の操作に最悪O(log n)を保証するものではありません。頂点・rakeノードは所有権付きで管理し、削除したrakeノードを再利用するので、更新回数に比例してメモリが増えません。</p>
-<p>根付き木DP、動的ネットワークの距離和などに使います。純粋なpath productなら既存 <code>LinkCutTree</code> が使えます。今回の <code>path_cluster</code> はoff-spineも含むので、Specで必要な集計を分けてください。</p>
+<p>根付き木DP、動的ネットワークの距離和などに使います。純粋なpath productなら既存 <code>LinkCutTree</code> が使えます。この <code>path_cluster</code> はoff-spineも含むので、Specで必要な集計を分けてください。</p>
 <h2 id="検証出典">検証・出典 <a class="heading-anchor" href="#検証出典" aria-label="この見出しへのリンク">#</a></h2>
 <p>方向付き文字列によるcompressの非可換検査、全列挙の独立集合、根依存の距離和を別解と比較します。共通coreのlazy版では15万操作と10万頂点の鎖・星型、move・破棄・メモリ再利用も検査します。</p>
 <p>coreはLuzhiledのUnlicense実装を版固定で取り込み、所有権・再利用・祖先からのpush・公開APIを変更しました。詳細とライセンスは<a href="../tree_extensions/references.html">一次資料</a>、<a href="../../../verification/provenance.json">出典台帳</a>を参照してください。</p>

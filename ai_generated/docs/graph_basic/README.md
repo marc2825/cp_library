@@ -44,7 +44,7 @@ F-09で追加したCSRGraphは`Graph`との相互変換を提供します。既�
 
 アルゴリズムの本体は `graph_basic/` に整理しました。共有の `Graph`・`CSRGraph` と入力補助も `graph_basic/graph.hpp`・`graph_basic/csr_graph.hpp`・`graph_basic/input.hpp` が本体です。`graph/bfs.hpp`・`graph/graph.hpp` 等の既存パスは転送だけの互換入口で、関数名・結果型は維持しています。`tree/`、LowLink 等、`graph_theory/` の旧 API も引き続き利用できます。
 
-今回の追加は `dfs_forest` と、Kruskal／Prim の個別ヘッダです。Bellman–Ford は元の辺列を直接走査し、孤立点の多いグラフでも各周に V 個の頂点を走査しないようにしました。同距離で選ぶ経路の順序は API の保証に含めません。
+`dfs_forest` と、Kruskal／Prim の個別ヘッダもあります。Bellman–Ford は元の辺列を直接走査し、孤立点の多いグラフでも各周に V 個の頂点を走査しないようにしました。同距離で選ぶ経路の順序は API の保証に含めません。
 
 [既存のグラフ・木ガイド](../graph_tree.md) / [木の使用例](../../examples/tree_queries.cpp)
 
@@ -89,7 +89,7 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 | 補グラフBFS | [hpp](../../graph_basic/complement_bfs.hpp) | [説明](complement_bfs.md) | [操作](../../visualizations/graph_basic/index.html#complement_bfs) |
 | Functional Graph | [hpp](../../graph_basic/functional_graph.hpp) | [説明](functional_graph.md) | [操作](../../visualizations/graph_basic/index.html#functional_graph) |
 
-今回の追加/共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
+3.7〜3.11 A項目の補完で追加したヘッダと共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
 ## B項目
 

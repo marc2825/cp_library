@@ -176,7 +176,7 @@
     "ai_generated/verify/polynomial_extensions/composition.test.cpp": "532aaf24cbb6b7b2247aefde36a68b5233e80536cdb1c14268c581783f9843bc",
     "ai_generated/verify/polynomial_extensions/convolution_u64.test.cpp": "8b88d2758f32a44160431bc1ac63d1bc07e182b6b22bfe3b70339d43c67a572b",
     "ai_generated/verify/polynomial_extensions/fps_test.cpp": "a298194c0e333f37b862d1087ae015f78461ee0b30b65e3332881e60fe00930d",
-    "ai_generated/verify/polynomial_extensions/manifest.json": "815e720dcc914c6e286ff2d9318b87dd1081a7fe63d85d886112752e4ec907b6",
+    "ai_generated/verify/polynomial_extensions/manifest.json": "6e65bc49e0723273258372257ee82fc7b84c8768e5b60b10017590ebc0e9765a",
     "ai_generated/verify/polynomial_extensions/sequence_set_test.cpp": "58ee00d705ece0d322c9cbf88e0cae6bbb3e313b5d4c7671e6f4c87bf363c20f",
     "ai_generated/verify/polynomial_extensions/test_common.hpp": "036f5d3f2ec159a62b992d1658c4fe707c9f5b0b896bc3a9d812bfcd83d178cc",
     "ai_generated/verify/polynomial_extensions/transform_test.cpp": "84aa0eb1bac646b9800b88a678c5f8f3c5163ff698f31f0f934245817998391b",

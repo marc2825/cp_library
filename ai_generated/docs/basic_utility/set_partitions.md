@@ -5,7 +5,7 @@ documentation_of: //basic_utility/set_partitions.hpp
 
 # 集合分割・Restricted Growth列挙（U-11）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#set_partitions)
+[ユーティリティ索引](README.md) / [U-01〜U-22 の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#set_partitions)
 
 RGSの右端から増やせる位置を探し、その位置を1増やして後ろを0へ戻します。prefix最大値を保持すると各位置の許されるブロック番号が分かります。Bell数は第二種Stirling数の行を更新して足し合わせます。
 

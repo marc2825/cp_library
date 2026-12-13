@@ -19,13 +19,13 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <h1 id="310-の参考資料と設計判断">3.10 の参考資料と設計判断</h1>
-<p>2026-10-16 に以下の一次資料を参照しました。アルゴリズム・API・問題形式を参考にし、今回の C++ / JavaScript はこのライブラリ向けに独自に記述しています。外部の実行依存や、ソースコードの転載はありません。</p>
+<p>2026-10-16 に以下の一次資料を参照しました。アルゴリズム・API・問題形式を参考にし、C++ / JavaScript のコードはこのライブラリ向けに独自に記述しています。外部の実行依存や、ソースコードの転載はありません。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>資料</th>
 <th>参考箇所</th>
-<th>今回の判断</th>
+<th>このライブラリの判断</th>
 </tr>
 </thead>
 <tbody>
@@ -52,7 +52,7 @@
 <tr>
 <td><a href="https://sotanishy.github.io/cp-library-cpp/graph/chromatic_number.hpp">sotanishy Chromatic Number</a></td>
 <td>彩色数と部分集合の扱い</td>
-<td>今回は O(3^N) の厳密 DP を選択。最小頂点を含む独立集合の分割で、彩色も復元する</td>
+<td>このライブラリでは O(3^N) の厳密 DP を選択。最小頂点を含む独立集合の分割で、彩色も復元する</td>
 </tr>
 <tr>
 <td><a href="https://cp-algorithms.com/graph/kirchhoff-theorem.html">CP-Algorithms Kirchhoff theorem</a></td>

@@ -45,7 +45,7 @@ rakeは結合的・可換で、逆元や単位元は不要です。compressは�
 
 構築 O(n)、各操作はならし O(log n)、空間 O(n)。Specの値コピー・各演算がO(1)の場合です。単独の操作に最悪O(log n)を保証するものではありません。頂点・rakeノードは所有権付きで管理し、削除したrakeノードを再利用するので、更新回数に比例してメモリが増えません。
 
-根付き木DP、動的ネットワークの距離和などに使います。純粋なpath productなら既存 `LinkCutTree` が使えます。今回の `path_cluster` はoff-spineも含むので、Specで必要な集計を分けてください。
+根付き木DP、動的ネットワークの距離和などに使います。純粋なpath productなら既存 `LinkCutTree` が使えます。この `path_cluster` はoff-spineも含むので、Specで必要な集計を分けてください。
 
 ## 検証・出典
 

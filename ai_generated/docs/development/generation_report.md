@@ -56,7 +56,7 @@ P1の全制約組合せへの対応ではありません。各APIが保証する
 
 環境にBoostヘッダがなかったため、Ubuntuのlibboost1.83-devを `/tmp` に展開し、C++統合テストの
 compilerに `g++ -isystem /tmp/cp-library-boost/extracted/usr/include` を指定しました。システムへのインストールは行っていません。
-GitHub上のworkflow自体、全C++ runnerの全モード、オンラインジャッジの実行は今回実施していません。
+GitHub上のworkflow自体、全C++ runnerの全モード、オンラインジャッジの実行は、この報告の時点では実施していません。
 
 2026-11-15時点のカタログは **889件**（ai_generated 845件、depricated 44件、completedは実装0件）。現在の件数と状態は[機能検索カタログ](../../FEATURES.md)の先頭にあります。
 C++789件（公開ヘッダ・集約ヘッダ・既存テンプレート）、Python公開関数・クラス100件を登録しています。

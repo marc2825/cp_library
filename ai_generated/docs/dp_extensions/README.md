@@ -1,6 +1,6 @@
 # DP・探索の追加 P全14項目
 
-P-01〜P-10・P-20〜P-23を整備しました。P-11〜P-19の行はありません。C++17、namespace cp、添字は0始まり（SATのliteralのみ±1始まり）。
+P-01〜P-10・P-20〜P-23を扱います。P-11〜P-19の行はありません。C++17、namespace cp、添字は0始まり（SATのliteralのみ±1始まり）。
 
 | ID | API・説明 | 入力を操作できる図解 |
 |---|---|---|
@@ -44,4 +44,4 @@ python3 -m tools.cp_tools.suite --sanitize --runners dp_extensions
 - Monge600長方形積を三重ループと比較し、最左argminと評価回数を確認。重み付きSlope Trick4800段階を単位版と整数点走査で比較、10^30の重み・符号極値・自己merge。
 - 動的DP6000更新/区間問い合わせを逐次DPと比較。状態列復元、空区間、負費用、更新overflow時の元状態保持。
 
-[図解](../../visualizations/dp_optimization/index.html)は動的計画法・DP最適化のページへ移しました（入力の上限は各図解の「図で省略していること」にあります）。オンラインACとGitHub Actionsでの実行は未確認です。
+[図解](../../visualizations/dp_optimization/index.html)は動的計画法・DP最適化のページにあります（入力の上限は各図解の「図で省略していること」にあります）。オンラインACとGitHub Actionsでの実行は未確認です。

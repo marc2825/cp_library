@@ -14,12 +14,12 @@ python3 -m tools.cp_tools.provenance --output build/catalog/provenance.json
 | `sources` | 元ファイル・著者等のURL |
 | `imported_revision` | 実際に取り込んだ40桁commit。不明ならnull |
 | `revision_note` | 版が不明な理由、既存記録の根拠 |
-| `reviewed_upstream` | 今回確認した元コードのcommit、固定URL、SHA-256。取り込み版とは別 |
+| `reviewed_upstream` | 照合時に確認した元コードのcommit、固定URL、SHA-256。取り込み版とは別 |
 | `license` | 識別子、一次資料の根拠、同梱テキストとそのSHA-256 |
 | `local_sha256` | 対応するローカルファイルと現在のSHA-256 |
 | `changes` / `reviewed_at` | 主な改変内容と確認日 |
 
-ACLの取り込み版は既存記録の `864245a00b00dd008d1abfdc239618fdb7d139da` です。他の過去の取り込み版は、今回確認した最新側のcommitから推測しません。固定URLは後日の比較用です。登録した11レコードはどれもライセンスを確認済みです（CC0-1.0・MIT・Unlicense・BSL-1.0）。
+ACLの取り込み版は既存記録の `864245a00b00dd008d1abfdc239618fdb7d139da` です。他の過去の取り込み版は、照合時に確認した最新側のcommitから推測しません。固定URLは後日の比較用です。登録した11レコードはどれもライセンスを確認済みです（CC0-1.0・MIT・Unlicense・BSL-1.0）。
 
 リポジトリのライセンスはルートの[LICENSE](../../../LICENSE)（CC0 1.0）で、この台帳に登録したファイルと出典が記載されたコードは対象外です（[一覧](../../../THIRD_PARTY_NOTICES.md)）。この台帳自体はライセンスを設定するものではありません。個別監査を終えていないファイルは `unreviewed` / `NOASSERTION` として生成台帳に残します。外部コードを含まないことや再配布条件を確認済みという意味にはなりません。references.mdにあるアルゴリズムの参考資料と、ソースの取り込み・実行依存を区別してください。
 

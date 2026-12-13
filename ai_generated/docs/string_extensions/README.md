@@ -1,6 +1,6 @@
 # 文字列・圧縮索引 S全11項目
 
-[一次資料](references.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)（11 件とも新しい UI の文字列アルゴリズムの図解へ移しました。名前はヘッダの名前にそろえています）
+[一次資料](references.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)（11 件とも文字列アルゴリズムの図解にあります。名前はヘッダの名前にそろえています）
 
 S-01〜S-07・S-20〜S-23の全11項目を11公開ヘッダ・11使用例・11図解で整備しています。全byte・空文字列・半開区間を共通規約にし、既存のSA/LCP、SuffixAutomaton、Z Algorithm、SuccinctBitVectorを共有します。
 
