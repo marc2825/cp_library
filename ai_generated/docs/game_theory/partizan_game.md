@@ -13,7 +13,7 @@ documentation_of: //game_theory/partizan_game.hpp
 
 `PartizanGameArena(max_nodes=100000,max_birthday=128)`、`make(left_ids,right_ids)`、`integer/add/negate/subtract/compare/outcome`、`less_equal/node/size`。ID 0は零。
 
-子は既存IDのみなのでDAG。makeは同じ構文を共有しますが、戦略的に等価な異なるIDを同じ正規形へ簡約しません。compareはless/equal/greater/fuzzy、outcomeはleft/right/previous/next wins。birthdayは0..256まで。予算超過はlength_error、部分的に生成したノードは残ります。nodeの参照は次の生成で無効になる場合があります。超限・loopy partizanは対象外。
+子は既存IDのみなのでDAG。makeは同じ構文を共有しますが、戦略的に等価な異なるIDを同じ正規形へ簡約しません。compareはless/equal/greater/fuzzy、outcomeはleft/right/previous/next wins。max_nodesは1..INT_MAX、max_birthdayは0..256で、範囲外はinvalid_argument。存在しないIDはout_of_range。予算超過はlength_error、部分的に生成したノードは残ります。nodeの参照は次の生成で無効になる場合があります。超限・loopy partizanは対象外。
 
 ## usage
 
@@ -39,10 +39,10 @@ int main() {
 
 ## 計算量
 
-生成するゲームと比較する局面対の数に依存し、最悪指数的。memoを保存するため、上限max_nodesとbirthday予算を指定。
+生成するゲームと比較する局面対の数に依存し、最悪指数的。ノード数はmax_nodesとbirthday予算で抑えますが、和・比較のmemoはノード対の数まで増えます。
 
 ## 使用する問題・検証
 
 有限完全情報の左右非対称な通常ルール、*={0|0}、↑={0|*}などの和の比較。
 
-整数の和・負号、star/up、有限ゲーム木を左右それぞれから完全に解いたoutcomeと差の比較を照合。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+整数の和・負号、star/up、有限ゲーム木を左右それぞれから完全に解いたoutcomeと差の比較を照合。[乱択比較](../../verify/game_theory/random_test.cpp)（`python3 verify/run_game_theory.py`）では、乱択のarenaで和・負号・整数の形を定義どおり作った別のゲームと一致することも確かめます。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

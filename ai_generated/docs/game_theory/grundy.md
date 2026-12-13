@@ -33,12 +33,19 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+1
+0 1 2 0
+```
+
 [コンパイルできる例](../../examples/game_theory/grundy.cpp)。
 
 ## 条件・計算量
 
-mex: O(k) 時間・O(k) 領域、DAG: O(V+E) 時間・O(V) 作業領域。kは列または独立成分の数、nは山数、V/Eは全局面／全合法手の数。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は[共通仕様](README.md#共通仕様)も参照してください。
+mex: O(k) 時間・O(k) 領域（kは値の個数）、DAG: O(V+E) 時間・O(V) 作業領域（V/Eは全局面／全合法手の数。Graph版は隣接リストへのコピーでO(V+E)を追加）。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は[共通仕様](README.md#共通仕様)も参照してください。
 
 ## 使用する問題・検証
 
-[CSES Nim Game II](https://cses.fi/problemset/task/1098/)（1..3個の除去ではg(x)=x mod 4。小さいDAGの値を周期で参照）形式のローカル検証を用意しました。勝ち手は合法性と相手の敗勢も確認し、Grundyの独立和は積ゲームの完全探索と比較します。[検証入口](../../verify/run_game_theory.py)／[全検証範囲](README.md#ローカル検証)。オンラインACは未確認です。
+[CSES Nim Game II](https://cses.fi/problemset/task/1098/)（1..3個の除去ではg(x)=x mod 4。小さいDAGの値を周期で参照）形式のローカル検証を用意しました。mexは集合による素朴計算、Grundy数はメモ化した再帰と比べ、トポロジカル順で辺が前から後ろへ向くことも確かめます。[検証入口](../../verify/run_game_theory.py)／[全検証範囲](README.md#ローカル検証)。オンラインACは未確認です。

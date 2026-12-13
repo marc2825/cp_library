@@ -1,15 +1,33 @@
 #!/usr/bin/env python3
-"""3.24: complete game trees, independent mex sets and product games; no extra packages."""
+"""3.24: complete game trees, independent mex sets and product games, plus random oracle checks for all ten headers; no extra packages (omega_rational needs Boost headers)."""
 import argparse
 from functools import lru_cache
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import unquote
 ROOT=Path(__file__).resolve().parents[1]
-EXAMPLES={'nim':'2 1\n0 1 2\n','misere_nim':'1\n2 1 4\n1 0\n','grundy':'1\n0 1 2 0 \n','dag_game':'3 1\n1 2 1\n'}
+# Each page's usage block must equal its example, and the example must print the page's 出力 block.
+DOCS=[('game_theory/nim.md','game_theory/nim.cpp'),('game_theory/misere_nim.md','game_theory/misere_nim.cpp'),('game_theory/grundy.md','game_theory/grundy.cpp'),
+ ('game_theory/dag_game.md','game_theory/dag_game.cpp'),('game_theory/nim_product.md','game_theory/nim_product.cpp'),('game_theory/periodic_grundy.md','game_theory/periodic_grundy.cpp'),
+ ('game_theory/nimber.md','game_theory/nimber_b.cpp'),('game_theory/graph_game.md','game_theory/graph_game_b.cpp'),('game_theory/partizan_game.md','game_theory/partizan_game_b.cpp'),
+ ('optimization_extensions/omega_rational.md','optimization_extensions/omega_rational.cpp')]
+# Standard headers a header must include itself when it names these (no reliance on transitive includes).
+STANDARD={
+ 'algorithm':r'std::(min|max|minmax|sort|stable_sort|unique|max_element|min_element|fill|reverse|find|find_if|lower_bound|upper_bound|nth_element|rotate|remove_if|all_of|any_of|none_of|count|count_if|equal|copy|partition|clamp|next_permutation|binary_search|merge|is_sorted|minmax_element)\b',
+ 'array':r'std::array\b','cmath':r'std::(sqrt|abs|fabs|atan2|hypot|acos|asin|cos|sin|fma|isfinite|isnan|nextafter|floor|ceil|round|ldexp|frexp|copysign|signbit|llround|trunc|pow|fmax|fmin)\b',
+ 'cstddef':r'std::(size_t|ptrdiff_t|nullptr_t)\b','cstdint':r'std::u?int(8|16|32|64)_t\b','functional':r'std::(function|less|greater|hash)\b','limits':r'std::numeric_limits\b',
+ 'map':r'std::(multi)?map\b','set':r'std::(multi)?set\b','unordered_map':r'std::unordered_map\b','unordered_set':r'std::unordered_set\b','numeric':r'std::(iota|accumulate|gcd|lcm|partial_sum)\b',
+ 'queue':r'std::(queue|priority_queue)\b','deque':r'std::deque\b','optional':r'std::(optional|nullopt)\b',
+ 'stdexcept':r'std::(invalid_argument|out_of_range|length_error|logic_error|overflow_error|domain_error|runtime_error)\b','string':r'std::(string|to_string)\b(?!_view)',
+ 'tuple':r'std::(tuple|tie|make_tuple)\b','utility':r'std::(move|pair|swap|make_pair|exchange|forward)\b','vector':r'std::vector\b','iterator':r'std::(prev|next|advance|distance|back_inserter)\b',
+ 'random':r'std::(mt19937(_64)?|uniform_int_distribution|uniform_real_distribution|shuffle)\b',
+ 'type_traits':r'std::(enable_if_t|enable_if|is_integral_v|is_same_v|is_signed_v|is_unsigned_v|is_floating_point_v|make_unsigned_t|common_type_t|decay_t)\b',
+}
 def run(command,**kwargs):
  r=subprocess.run(command,text=True,capture_output=True,**kwargs)
  if r.returncode:raise RuntimeError(f'{shlex.join(map(str,command))}\n{r.stdout}{r.stderr}')
@@ -102,6 +120,27 @@ def protocol(name,binary):
    assert run([str(binary)],input='5\n'+'\n'.join(data)+'\n').split()==expected
  if name=='dag_game':assert run([str(binary)],input='1 100000\n1\n')=='Second\n'
 
+def check_includes(headers):
+ """Each header includes the standard headers for the std:: names it uses."""
+ for header in headers:
+  text=(ROOT/header).read_text(encoding='utf-8');code=re.sub(r'"(?:[^"\\\n]|\\.)*"','""',re.sub(r'//[^\n]*','',text))
+  for name,pattern in STANDARD.items():
+   if re.search(pattern,code):assert f'#include <{name}>' in text,f'{header}: uses {pattern} without #include <{name}>'
+
+def same_lines(actual,shown):return [line.rstrip() for line in actual.splitlines()]==[line.rstrip() for line in shown.splitlines()]
+
+def check_links():
+ """Local links of the category docs and the visualization page resolve to files."""
+ docs=[ROOT/'docs'/d for d,_ in DOCS]+[ROOT/p for p in ['docs/game_theory/README.md','docs/game_theory/references.md','visualizations/game_theory/index.html']]
+ count=0
+ for doc in docs:
+  content=re.sub(r'```.*?```','',doc.read_text(encoding='utf-8'),flags=re.S)
+  for pair in re.findall(r'\]\(([^)]+)\)|(?:href|src)="([^"]+)"',content):
+   target=next(x for x in pair if x).split('#')[0]
+   if not target or re.match(r'[a-z]+:',target):continue
+   assert (doc.parent/unquote(target)).exists(),(doc,target);count+=1
+ return count
+
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--compiler',default=os.environ.get('CXX','g++'));parser.add_argument('--sanitize',action='store_true');args=parser.parse_args();compiler=shlex.split(args.compiler)
  flags=['-std=c++17','-Wall','-Wextra','-Wpedantic','-Werror','-I',str(ROOT)];runtime=['-O2','-g']if not args.sanitize else ['-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer','-fno-sanitize-recover=all','-fno-pie','-no-pie']
@@ -110,18 +149,24 @@ def main():
   for extra in [[],['-DNDEBUG']]:run(compiler+flags+extra+['-fsyntax-only','-x','c++','-'],input=f'#include "{header}"\n#include "{header}"\nint main(){{}}\n')
  for invalid in ['std::vector<bool>{true}','std::vector<double>{1.0}']:
   rejected=subprocess.run(compiler+flags+['-fsyntax-only','-x','c++','-'],input=f'#include "game_theory/nim.hpp"\nint main(){{cp::nim_sum({invalid});}}\n',text=True,capture_output=True);assert rejected.returncode and 'Nim needs integer piles'in rejected.stderr
- print(f'{len(headers)} standalone headers (debug/release), bool/real pile compile-time rejection passed',flush=True)
+ check_includes(headers)
+ print(f'{len(headers)} standalone headers (debug/release) with their own standard includes, bool/real pile compile-time rejection passed',flush=True)
+ print(f'{check_links()} local document links passed',flush=True)
  with tempfile.TemporaryDirectory(prefix='cp-game-theory-')as directory:
   temp=Path(directory)
   def compile(source,suffix='',extra=()):
    binary=temp/(source.stem+suffix);run(compiler+flags+list(extra)+runtime+[str(source),'-o',str(binary)]);return binary
   includes=''.join(f'#include "{h}"\n'for h in reversed(headers))+'#include "graph_basic/all.hpp"\n#include "combinatorial_optimization/all.hpp"\n'
   (temp/'one.cpp').write_text(includes+'int one(){return cp::DAGGame().size();}\n');(temp/'two.cpp').write_text('#include "graph_basic/all.hpp"\n'+includes+'int one();int main(){return one();}\n');run(compiler+flags+runtime+[str(temp/'one.cpp'),str(temp/'two.cpp'),'-o',str(temp/'multi')]);run([str(temp/'multi')])
-  for name,want in EXAMPLES.items():
-   got=run([str(compile(ROOT/f'examples/game_theory/{name}.cpp'))]);assert got==want,(name,got,want)
+  for doc,example in DOCS:
+   text=(ROOT/'docs'/doc).read_text(encoding='utf-8');source=ROOT/'examples'/example
+   assert re.search(r'```cpp\n(.*?)```',text,re.S).group(1)==source.read_text(encoding='utf-8'),(doc,'usage block differs from',example)
+   shown=re.search(r'\n出力:\n\n```text\n(.*?)```',text,re.S);assert shown,(doc,'no 出力 block')
+   got=run([str(compile(source))]);assert same_lines(got,shown.group(1)),(doc,got,shown.group(1))
   for source in sorted((ROOT/'verify/game_theory').glob('*.test.cpp')):protocol(source.name.removesuffix('.test.cpp'),compile(source))
-  print('mixed includes, multiple TUs, 4 examples, 4 judge wrappers / 256 inputs and 100000-stone protocol passed',flush=True)
+  print(f'mixed includes, multiple TUs, {len(DOCS)} doc usage blocks equal their examples and print the shown output, 4 judge wrappers / 256 inputs and 100000-stone protocol passed',flush=True)
   for suffix,extra in [('_debug',[]),('_release',['-DNDEBUG'])]:
    count=arbitrary_precision(compile(ROOT/'verify/game_theory/query_driver.cpp',suffix,extra));print(f'{suffix[1:]}: {count} independent Python game/64-bit/mex/DAG cases passed',flush=True)
    print(run([str(compile(ROOT/'verify/game_theory/unit_test.cpp',suffix,extra))]),end='',flush=True)
+   print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/game_theory/random_test.cpp',suffix,extra))]),end='',flush=True)
 if __name__=='__main__':main()

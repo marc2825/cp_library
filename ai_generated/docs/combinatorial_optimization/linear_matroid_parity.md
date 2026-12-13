@@ -44,4 +44,4 @@ int main() {
 
 線形表現されたマトロイドの対選択、[yukicoder 1773](https://yukicoder.me/problems/no/1773)の関連する線形パリティ構造。
 
-法3の全subset rankと厳密版を比較。大きい素数法では代数版と厳密版の最大サイズ、小さい法では返り値の実行可能性を検証。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+法3の全subset rankと厳密版を比較。大きい素数法では代数版と厳密版の最大サイズ、小さい法では返り値の実行可能性を検証。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

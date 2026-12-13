@@ -1,9 +1,15 @@
 #pragma once
 #include "../basic_utility/detail/rational_polynomial.hpp"
 #include "partizan_game.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <limits>
 #include <optional>
+#include <stdexcept>
 #include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
 namespace cp {
 // Ordered subfield Q(omega) of surreal numbers. omega exceeds every rational constant.
 // This is not ordinal arithmetic, nimber arithmetic, or the whole surreal field.

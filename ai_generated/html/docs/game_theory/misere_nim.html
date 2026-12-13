@@ -31,20 +31,20 @@
 <tbody>
 <tr>
 <td>0</td>
-<td>1個の山が偶数個なら勝ち。1個取り、奇数個を残す</td>
+<td>1個の山が偶数個なら勝ち。添字が最後の1個の山を取り、奇数個を残す</td>
 </tr>
 <tr>
 <td>1</td>
-<td>常に勝ち。1個の山が偶数個なら大きい山を1個へ、奇数個なら0個へ減らす</td>
+<td>常に勝ち。1個の山が偶数個ならその大きい山を1個へ、奇数個なら0個へ減らす</td>
 </tr>
 <tr>
 <td>2以上</td>
-<td>Nimと同じくXOR≠0なら勝ち。XOR=0へ移す</td>
+<td>Nimと同じくXOR≠0なら勝ち。Nimと同じ手（添字順で最初の候補）でXOR=0へ移す</td>
 </tr>
 </tbody>
 </table></div>
 <p>0個の山は数に含めません。2個以上の山が一つだけになった時点では、相手へ奇数個の1を渡す手が作れます。</p>
-<p><strong>空・全0の終局は、手番側の勝ちという規約</strong>です。最後の石を取った前の手番側が負けたと解釈します。この場合winningはtrueでも、合法手がないのでwinning_moveはnulloptです。非終局の勝勢なら必ず勝ち手を返します。1個だけの山では負けとなり、勝ち手はありません。</p>
+<p><strong>空・全0の終局は、手番側の勝ちという規約</strong>です。最後の石を取った前の手番側が負けたと解釈します。この場合winningはtrueでも、合法手がないのでwinning_moveはnulloptです。非終局の勝勢なら必ず勝ち手を返します。石1個の山が奇数個だけある局面（例：[1]、[1,1,1]）は負けで、勝ち手はありません。</p>
 <p>この判定はMisère Nim専用です。通常ルール用Grundy数のXORを、そのまま一般のmisèreゲームへ適用することはできません。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -59,11 +59,16 @@ int main(){
     std::cout&lt;&lt;cp::misere_nim_winning(empty)&lt;&lt;' '&lt;&lt;bool(cp::misere_nim_winning_move(empty))&lt;&lt;'\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">1
+2 1 4
+1 0
+</code></pre>
 <p><a href="../../../examples/game_theory/misere_nim.cpp">コンパイルできる例</a>。</p>
 <h2 id="条件計算量">条件・計算量 <a class="heading-anchor" href="#条件計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>O(n) 時間・O(1) 作業領域。kは列または独立成分の数、nは山数、V/Eは全局面／全合法手の数。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は<a href="README.html#%E5%85%B1%E9%80%9A%E4%BB%95%E6%A7%98">共通仕様</a>も参照してください。</p>
+<p>O(n) 時間・O(1) 作業領域。nは山数。標準C++17・namespace cp、外部依存と整数拡張はありません。空・型・例外の規約は<a href="README.html#%E5%85%B1%E9%80%9A%E4%BB%95%E6%A7%98">共通仕様</a>も参照してください。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://www.hackerrank.com/challenges/misere-nim-1/problem">HackerRank Misère Nim</a>形式のローカル検証を用意しました。勝ち手は合法性と相手の敗勢も確認し、Grundyの独立和は積ゲームの完全探索と比較します。<a href="../../../verify/run_game_theory.py">検証入口</a>／<a href="README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">全検証範囲</a>。オンラインACは未確認です。</p>
+<p><a href="https://www.hackerrank.com/challenges/misere-nim-1/problem">HackerRank Misère Nim</a>形式のローカル検証を用意しました。勝ち手は合法性と移動後が敗勢であることを、小さい山は完全ゲーム木、64ビットの山は上の表の規則で確かめます。<a href="../../../verify/game_theory/random_test.cpp">乱択比較</a>では、どの山を選ぶか（下の表の注）も確かめます。<a href="../../../verify/run_game_theory.py">検証入口</a>／<a href="README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">全検証範囲</a>。オンラインACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/game_theory/misere_nim.md">docs/game_theory/misere_nim.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

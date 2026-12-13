@@ -11,9 +11,9 @@ documentation_of: //game_theory/omega_rational.hpp
 
 ## API・条件
 
-Q(ω)を `OmegaRational` で表します。ωは全ての有理定数より大きい正の超現実数です。係数が任意精度有理数である多項式p,qを使い、p(ω)/q(ω)を有限データで保持します。qは非零。係数は昇べき順で、末尾0の削除・多項式GCDによる約分・分母最高次係数1への正規化を行います。
+Q(ω)を `OmegaRational` で表します。ωは全ての有理定数より大きい正の超現実数です。係数が任意精度有理数である多項式p,qを使い、p(ω)/q(ω)を有限データで保持します。qは非零。係数はBigRationalで、Boost.Multiprecisionのヘッダが必要です（リンク不要）。係数は昇べき順で、末尾0の削除・多項式GCDによる約分・分母最高次係数1への正規化を行います。
 
-有理定数の構築、omega()、infinitesimal()=1/ω、加減乗除、六つの比較、sign()、bool変換を公開します。numerator()/denominator()で正規化した係数列、to_string()でwを使った表示を得られます。0除算はdomain_errorです。コピーは値を保持し、move元は0へ戻します。自分自身への代入や演算も可能です。
+有理定数・昇べき係数列の組(p,q)からの構築（qが零ならdomain_error）、omega()、infinitesimal()=1/ω、加減乗除、六つの比較、sign()、bool変換を公開します。numerator()/denominator()で正規化した係数列、to_string()でwを使った表示を得られます。0除算はdomain_errorです。コピーは値を保持し、move元は0へ戻します。自分自身への代入や演算も可能です。
 
 分母をmonicへ揃えると、符号は分子の最高次係数の符号です。従って例えばω>10^100、0<1/ω<1/10^100、(ω²−1)/(ω−1)=ω+1を厳密に扱えます。
 
@@ -50,4 +50,4 @@ int main() {
 
 無限大・無限小を含む数の比較、数としてのゲーム値の和・差、記号的な漸近順序。 オンラインACは未確認です。
 
-[単体・全探索比較](../../verify/optimization_extensions/unit_test.cpp)、[独立Python比較](../../verify/run_optimization_extensions.py)、[使用例と参照値](../../verify/optimization_extensions/manifest.json)で検証します。検証コマンドと図解との相違は[カテゴリREADME](README.md)を参照してください。
+[単体・全探索比較](../../verify/optimization_extensions/unit_test.cpp)、[独立Python比較](../../verify/run_optimization_extensions.py)、[使用例と参照値](../../verify/optimization_extensions/manifest.json)で検証します。`python3 verify/run_game_theory.py` でも、[使用例](../../examples/optimization_extensions/omega_rational.cpp)とこのusage・出力の一致と、分子・分母をたすき掛けした値（約分しない）との乱択比較を確かめます。検証コマンドは[カテゴリREADME](README.md)を参照してください。

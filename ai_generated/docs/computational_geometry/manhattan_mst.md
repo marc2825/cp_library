@@ -44,4 +44,4 @@ O(N log N)時間、O(N)領域。
 
 [Manhattan MST](https://judge.yosupo.jp/problem/manhattanmst)。
 
-全点対の距離を使う密なPrimとの比較。既存3.7 Bの検証も共有。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+全点対の距離を使う密なPrimとの比較。既存3.7 Bの検証も共有。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

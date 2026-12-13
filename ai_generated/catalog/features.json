@@ -5518,7 +5518,7 @@
         "ゲーム理論"
       ],
       "public_api": [],
-      "api_summary": "`graph_game(vector<vector<int>> moves)`→`{status,move,remoteness}`。GraphGameStatusはlose/win/draw。",
+      "api_summary": "`graph_game(const vector<vector<int>>& moves)`→`{status,move,remoteness}`。GraphGameStatusはlose/win/draw。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -5623,7 +5623,7 @@
         "ゲーム理論"
       ],
       "public_api": [],
-      "api_summary": "`Nimber(uint64 value=0)`、`+ - * / += -= *= /= == !=`、`value/inverse/power`。raw版`nimber_power/inverse/sqrt`。",
+      "api_summary": "`explicit Nimber(uint64 value=0)`、`+ - * / += -= *= /= == !=`、`value/inverse/power`。raw版`nimber_power/inverse/sqrt`。",
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
