@@ -5,7 +5,7 @@ documentation_of: //basic_utility/unimodal_search.hpp
 
 # 黄金分割探索・整数フィボナッチ探索（U-06）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/utility_search/index.html#unimodal_search)
+[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#unimodal_search)
 
 黄金比またはフィボナッチ数の比率で内点を置き、比較後も片方の観測値を再利用します。整数版は区間をフィボナッチ長へ仮想的に拡張して、丸めに依存しない点配置を使います。
 

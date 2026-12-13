@@ -1,6 +1,8 @@
 # 多倍長整数の図解
 
-[図を開く](index.html) / [C++ API・使用例・検証](../../docs/basic_utility/big_integer.md) / [図解一覧](../index.html)
+[移した先の一覧](index.html) / [C++ API・使用例・検証](../../docs/basic_utility/big_integer.md) / [図解一覧](../index.html)
+
+> 多倍長整数の 4 モード（[parse → big_integer](../basic_utility/index.html#big_integer)・[arithmetic → big_integer](../basic_utility/index.html#big_integer)・[division → big_integer](../basic_utility/index.html#big_integer)・[gcd → big_integer](../basic_utility/index.html#big_integer)）は、新しい UI の[基本ユーティリティの図解](../basic_utility/index.html)へまとめて移しました（4 つのモードは 1 つの図解 big_integer になりました）。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 JSON入力を編集し、先頭・戻る・次へ・最後・再生を操作できます。数値は文字列で指定し、図解では最大36桁に制限します。C++側にはこの固定桁数制限はありません。
 

@@ -1,6 +1,8 @@
 # 基本ユーティリティの14モード
 
-[図を開く](index.html) / [API・使用例・検証](../../docs/utility_search/README.md) / [図解一覧](../README.md)
+[移した先の一覧](index.html) / [API・使用例・検証](../../docs/utility_search/README.md) / [図解一覧](../README.md)
+
+> 基本ユーティリティの 14 件（[two_pointers](../basic_utility/index.html#two_pointers)・[maximum_subarray](../basic_utility/index.html#maximum_subarray)・[dynamic_mex](../basic_utility/index.html#dynamic_mex)・[meet_in_the_middle](../basic_utility/index.html#meet_in_the_middle)・[permutation](../basic_utility/index.html#permutation)・[unimodal_search](../basic_utility/index.html#unimodal_search)・[collection_hash](../basic_utility/index.html#collection_hash)・[permutation_tree](../basic_utility/index.html#permutation_tree)・[parentheses](../basic_utility/index.html#parentheses)・[integer_partitions](../basic_utility/index.html#integer_partitions)・[set_partitions](../basic_utility/index.html#set_partitions)・[partial_persistent_search](../basic_utility/index.html#partial_persistent_search)・[retroactive_operations](../basic_utility/index.html#retroactive_operations)・[special_integer_enumeration](../basic_utility/index.html#special_integer_enumeration)）は、新しい UI の[基本ユーティリティの図解](../basic_utility/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 JSON入力、前後移動、先頭・最後、自動再生を備えています。各モードから対応APIへ移動できます。入力は表示・計算量を制限するため小さめに制約し、不正入力は画面上で報告します。
 

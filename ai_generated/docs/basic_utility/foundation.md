@@ -4,13 +4,13 @@
 
 | ID | 機能・API | 実装 | 操作 |
 |---|---|---|---|
-| F-01 | [固定法modint](static_modint.md) | [hpp](../../basic_utility/static_modint.hpp) | [図解](../../visualizations/foundation/index.html#static_modint) |
-| F-02 | [実行時法modint](dynamic_modint.md) | [hpp](../../basic_utility/dynamic_modint.hpp) | [図解](../../visualizations/foundation/index.html#dynamic_modint) |
-| F-03 | [Barrett Reduction](barrett_reduction.md) | [hpp](../../basic_utility/barrett_reduction.hpp) | [図解](../../visualizations/foundation/index.html#barrett_reduction) |
-| F-04 | [Montgomery Reduction・64bit modint](montgomery_modint.md) | [hpp](../../basic_utility/montgomery_modint.hpp) | [図解](../../visualizations/foundation/index.html#montgomery_modint) |
-| F-05 | [2^61−1 modint](modint61.md) | [hpp](../../basic_utility/modint61.hpp) | [図解](../../visualizations/foundation/index.html#modint61) |
-| F-06 | [共通FastIO](fast_io.md) | [hpp](../../basic_utility/fast_io.hpp) | [図解](../../visualizations/foundation/index.html#fast_io) |
-| F-07 | [安全な整数演算](safe_integer.md) | [hpp](../../basic_utility/safe_integer.hpp) | [図解](../../visualizations/foundation/index.html#safe_integer) |
+| F-01 | [固定法modint](static_modint.md) | [hpp](../../basic_utility/static_modint.hpp) | [図解](../../visualizations/basic_utility/index.html#static_modint) |
+| F-02 | [実行時法modint](dynamic_modint.md) | [hpp](../../basic_utility/dynamic_modint.hpp) | [図解](../../visualizations/basic_utility/index.html#dynamic_modint) |
+| F-03 | [Barrett Reduction](barrett_reduction.md) | [hpp](../../basic_utility/barrett_reduction.hpp) | [図解](../../visualizations/basic_utility/index.html#barrett_reduction) |
+| F-04 | [Montgomery Reduction・64bit modint](montgomery_modint.md) | [hpp](../../basic_utility/montgomery_modint.hpp) | [図解](../../visualizations/basic_utility/index.html#montgomery_modint) |
+| F-05 | [2^61−1 modint](modint61.md) | [hpp](../../basic_utility/modint61.hpp) | [図解](../../visualizations/basic_utility/index.html#modint61) |
+| F-06 | [共通FastIO](fast_io.md) | [hpp](../../basic_utility/fast_io.hpp) | [図解](../../visualizations/basic_utility/index.html#fast_io) |
+| F-07 | [安全な整数演算](safe_integer.md) | [hpp](../../basic_utility/safe_integer.hpp) | [図解](../../visualizations/basic_utility/index.html#safe_integer) |
 
 ## 選び方と対応範囲
 
@@ -36,4 +36,4 @@ node verify/visualizations/foundation_browser_test.mjs --browser /path/to/chromi
 - A+B、AOJ NTL_1_Bの2ジャッジ形式を各32入力、Debug/Releaseでローカル比較します。**オンライン提出・ACは未確認です。**
 - 図解7モードはC++の参照出力と一致させ、モデル6,000比較、ブラウザの入力編集・履歴移動・再生・例外表示・390px幅を検証します。
 
-[カテゴリ索引](README.md) / [一次資料と設計判断](references.md) / [図解の範囲](../../visualizations/foundation/README.md)
+[カテゴリ索引](README.md) / [一次資料と設計判断](references.md)

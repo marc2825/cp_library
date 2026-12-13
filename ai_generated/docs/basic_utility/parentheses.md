@@ -5,7 +5,7 @@ documentation_of: //basic_utility/parentheses.hpp
 
 # 括弧列・順序木・辞書順k番目（U-09）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/utility_search/index.html#parentheses)
+[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#parentheses)
 
 未使用の開き括弧数と閉じ括弧数から補完方法数をDPします。k番目を求めるときは開き括弧で始まる補完数とkを比較し、辞書順のブロックを選びます。
 

@@ -19,7 +19,7 @@
       "verification": "unknown",
       "source": "ai_generated/basic_utility/all.hpp",
       "documentation": "ai_generated/docs/basic_utility/README.md",
-      "description": "C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。",
+      "description": "C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。図解 43 件（整数 k 乗根と商の列挙の 2 件は基本数論の図解）。",
       "keywords": [
         "basic_utility",
         "基本ユーティリティ"

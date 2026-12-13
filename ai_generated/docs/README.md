@@ -10,13 +10,13 @@
 
 [開発・検証基盤 V-01〜V-04](development/README.md) / [4モードの図解](../visualizations/development/index.html)。`make verify-development`。
 
-[F-12〜F-17のAPI・使用例・検証](foundation_tools/README.md) / [6モードの図解](../visualizations/foundation_tools/index.html)。`make verify-foundation-tools`。
+[F-12〜F-17のAPI・使用例・検証](foundation_tools/README.md) / [図解](../visualizations/basic_utility/index.html#big_rational)（6 件とも[基本ユーティリティの図解](../visualizations/basic_utility/index.html)へ移しました）。`make verify-foundation-tools`。
 
-[F-11：多倍長整数のAPI・使用例・性能・検証](basic_utility/big_integer.md) / [4モードの図解](../visualizations/big_integer/index.html)。`make verify-big-integer`。Boostヘッダが必要です。
+[F-11：多倍長整数のAPI・使用例・性能・検証](basic_utility/big_integer.md) / [図解](../visualizations/basic_utility/index.html#big_integer)。`make verify-big-integer`。Boostヘッダが必要です。
 
-[共通基盤 F-08〜F-10のAPI・使用例・検証](foundation_structures/README.md) / [3モードの図解](../visualizations/foundation_structures/index.html)（F-10 は[区間クエリの図解](../visualizations/range_query/index.html#monoid_catalog)）。`make verify-foundation-structures`。
+[共通基盤 F-08〜F-10のAPI・使用例・検証](foundation_structures/README.md) / [図解](../visualizations/basic_utility/index.html#seeded_hash)（F-08 は[基本ユーティリティの図解](../visualizations/basic_utility/index.html#hash_map)、F-09 は[グラフの図解](../visualizations/graph_basic/index.html#csr_graph)、F-10 は[区間クエリの図解](../visualizations/range_query/index.html#monoid_catalog)へ移しました）。`make verify-foundation-structures`。
 
-[共通基盤 F-01〜F-07のAPI・使用例・検証](basic_utility/foundation.md) / [7モードの図解](../visualizations/foundation/index.html)。`make verify-foundation`。
+[共通基盤 F-01〜F-07のAPI・使用例・検証](basic_utility/foundation.md) / [図解](../visualizations/basic_utility/index.html#static_modint)（7 件とも基本ユーティリティの図解へ移しました）。`make verify-foundation`。
 
 [3.21〜3.25 B全28項目のAPI・検証](b_21_25/README.md) / [図解](../visualizations/b_21_25/index.html)（28 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。`make verify-b-21-25`。
 
@@ -48,7 +48,7 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 インタラクティブ解説の実装言語は問いません。`visualizations/` に独立して置き、各説明・カテゴリ索引・[共通の解説一覧](../visualizations/index.html) から参照できるようにします。現状の HTML はローカルで直接開ける形式です。公開時には `visualizations/` と実装・Markdown を同じルート構成で配置します。
 
-[3.1〜3.6 A項目の補完・検証](a_priority/README.md) / [追加の27モード図解](../visualizations/a_priority/index.html)
+[3.1〜3.6 A項目の補完・検証](a_priority/README.md) / [図解](../visualizations/a_priority/index.html)（27 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）
 
 [3.7〜3.11 A項目の補完・検証](graph_a/README.md) / [図解（14 モードとも分野ごとの新しいページへ移しました）](../visualizations/graph_a/index.html)
 
@@ -56,7 +56,7 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 3.21〜3.25のAは全25掲載箇所が実装済みです。[不足10項目の補完・検証](final_a/README.md) / [図解](../visualizations/final_a/index.html)（10 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。`make verify-final-a` / `python3 verify/run_final_a.py --sanitize`。
 
-[3.1〜3.6 B全43掲載箇所の整備・検証](b_1_6/README.md) / [35モードの図解](../visualizations/b_1_6/index.html)（セグメント木系の7件は[区間クエリの図解](../visualizations/range_query/index.html)）。
+[3.1〜3.6 B全43掲載箇所の整備・検証](b_1_6/README.md) / [図解](../visualizations/b_1_6/index.html)（35 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。
 
 ## カテゴリ索引
 

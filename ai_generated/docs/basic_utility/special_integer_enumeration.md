@@ -5,7 +5,7 @@ documentation_of: //basic_utility/special_integer_enumeration.hpp
 
 # 特殊な整数の昇順列挙（U-22）
 
-[ユーティリティ索引](README.md) / [Uの全14項目](../utility_search/README.md) / [操作できる図解](../../visualizations/utility_search/index.html#special_integer_enumeration)
+[ユーティリティ索引](README.md) / [Uの全14項目](../utility_search/README.md) / [操作できる図解](../../visualizations/basic_utility/index.html#special_integer_enumeration)
 
 10進回文、使える数字を制限した整数、指定因子の積で作れる整数を重複なく昇順で列挙します。候補の形を利用して生成し、整数区間全体を走査しません。
 

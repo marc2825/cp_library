@@ -1,6 +1,8 @@
 # 共通基盤 F-12〜F-17の図解
 
-[図を開く](index.html) / [API・使用例・検証](../../docs/foundation_tools/README.md) / [図解一覧](../index.html)
+[移した先の一覧](index.html) / [API・使用例・検証](../../docs/foundation_tools/README.md) / [図解一覧](../index.html)
+
+> 基本ユーティリティの 6 件（[big_rational](../basic_utility/index.html#big_rational)・[arena](../basic_utility/index.html#arena)・[bit_operations](../basic_utility/index.html#bit_operations)・[grid](../basic_utility/index.html#grid)・[rollback_array](../basic_utility/index.html#rollback_array)・[radix_sort](../basic_utility/index.html#radix_sort)）は、新しい UI の[基本ユーティリティの図解](../basic_utility/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 6モードのJSON入力を編集し、先頭・戻る・次へ・最後・再生を操作できます。各図からAPI説明へ移動できます。
 

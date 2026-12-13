@@ -5,7 +5,7 @@ documentation_of: //basic_utility/two_pointers.hpp
 
 # 尺取り法（U-01）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/utility_search/index.html#two_pointers)
+[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#two_pointers)
 
 右端を単調に進め、条件を満たす限り区間を拡張します。左端を除いた区間も有効なので、右端を後退させる必要がありません。右端配列は二次個になり得る区間集合の圧縮表現です。
 

@@ -783,102 +783,348 @@
    "doc": "docs/union_find/fully_dynamic_connectivity.md"
   },
   {
-   "page": "utility_search",
-   "mode": "two_pointers",
-   "code": "U-01",
-   "title": "尺取り法",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "static_modint",
+   "title": "固定法の modint StaticModInt",
+   "summary": "負の値の正規化、積・冪、拡張 Euclid の互除法による逆元（合成数の法では存在しないこと）を順に計算します。",
+   "source": "basic_utility/static_modint.hpp",
+   "doc": "docs/basic_utility/static_modint.md"
   },
   {
-   "page": "utility_search",
-   "mode": "maximum_subarray",
-   "code": "U-02",
-   "title": "最大部分配列和・区間復元",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "dynamic_modint",
+   "title": "実行時に法を決める modint DynamicModInt",
+   "summary": "Id ごとの法と世代の番号を表にし、法を変えた後に古い値を使うと logic_error になる仕組みを追います。",
+   "source": "basic_utility/dynamic_modint.hpp",
+   "doc": "docs/basic_utility/dynamic_modint.md"
   },
   {
-   "page": "utility_search",
-   "mode": "dynamic_mex",
-   "code": "U-03",
-   "title": "重複付き動的MEX",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "barrett_reduction",
+   "title": "Barrett reduction BarrettReduction",
+   "summary": "2^64 / m の切り上げを前もって求め、128 ビットの積の上位で商を見積もって割り算なしで余りを出します。",
+   "source": "basic_utility/barrett_reduction.hpp",
+   "doc": "docs/basic_utility/barrett_reduction.md"
   },
   {
-   "page": "utility_search",
-   "mode": "meet_in_the_middle",
-   "code": "U-04",
-   "title": "半分全列挙・部分和の個数と復元",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "montgomery_modint",
+   "title": "Montgomery 乗算 MontgomeryModInt64 / MontgomeryReduction64",
+   "summary": "Newton 法で −m⁻¹ mod 2^64 を求め、Montgomery 表現への変換と REDC による積・冪を追います。",
+   "source": "basic_utility/montgomery_modint.hpp",
+   "doc": "docs/basic_utility/montgomery_modint.md"
   },
   {
-   "page": "utility_search",
-   "mode": "permutation",
-   "code": "U-05",
-   "title": "順列の合成・逆・サイクル・符号・冪",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "modint61",
+   "title": "法 2^61 − 1 の modint ModInt61（ローリングハッシュ）",
+   "summary": "2^61 ≡ 1 を使う積の縮約で、文字列のローリングハッシュを作り、部分文字列を比べます。",
+   "source": "basic_utility/modint61.hpp",
+   "doc": "docs/basic_utility/modint61.md"
   },
   {
-   "page": "utility_search",
-   "mode": "unimodal_search",
-   "code": "U-06",
-   "title": "黄金分割探索・整数フィボナッチ探索",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "safe_integer",
+   "title": "溢れを検出する整数演算 safe_integer",
+   "summary": "checked・saturating・floor_div・ceil_div・add_leq・multiply_leq・infinity_add を型の範囲と照らして計算します。",
+   "source": "basic_utility/safe_integer.hpp",
+   "doc": "docs/basic_utility/safe_integer.md"
   },
   {
-   "page": "utility_search",
-   "mode": "collection_hash",
-   "code": "U-07",
-   "title": "集合・多重集合ハッシュ",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "big_integer",
+   "title": "多倍長整数 BigInt",
+   "summary": "文字列を桁のまとまりで読み、和・差・積・0 方向へ切り捨てる divmod・gcd・lcm・16 進表記を求めます。",
+   "source": "basic_utility/big_integer.hpp",
+   "doc": "docs/basic_utility/big_integer.md"
   },
   {
-   "page": "utility_search",
-   "mode": "permutation_tree",
-   "code": "U-08",
-   "title": "順列木・共通区間分解",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "big_rational",
+   "title": "多倍長有理数 BigRational",
+   "summary": "分数を既約（分母 > 0）に直してから、四則演算と比較を誤差なく行います。",
+   "source": "basic_utility/big_rational.hpp",
+   "doc": "docs/basic_utility/big_rational.md"
   },
   {
-   "page": "utility_search",
-   "mode": "parentheses",
-   "code": "U-09",
-   "title": "括弧列・順序木・辞書順k番目",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "page": "basic_utility",
+   "mode": "binary_rational",
+   "title": "long double の二進の値と有理数 rational_from_binary / rational_to_long_double",
+   "summary": "long double の二進の値を仮数のビットから正確な分数にし、分数を long double に戻します。",
+   "source": "basic_utility/binary_rational.hpp",
+   "doc": "docs/basic_utility/binary_rational.md"
   },
   {
-   "page": "utility_search",
+   "page": "basic_utility",
+   "mode": "bit_operations",
+   "title": "ビット演算と popcount 固定の列挙 bit_operations",
+   "summary": "topbit・lowbit・popcount と、Gosper の方法で 1 の個数が同じ次の値を求め、組合せを列挙します。",
+   "source": "basic_utility/bit_operations.hpp",
+   "doc": "docs/basic_utility/bit_operations.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "gray_code",
+   "title": "Gray 符号 gray_code",
+   "summary": "i ^ (i >> 1) で隣どうしが 1 ビットだけ違う列を作り、累積 XOR で元に戻します。",
+   "source": "basic_utility/gray_code.hpp",
+   "doc": "docs/basic_utility/gray_code.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "subset_pairs",
+   "title": "部分集合の組の列挙 for_each_subset_pair",
+   "summary": "S と S の部分集合 T の組を (T − 1) & S でたどり、3^n 組を表で見ます。",
+   "source": "basic_utility/subset_pairs.hpp",
+   "doc": "docs/basic_utility/subset_pairs.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "multiple_enumeration",
+   "title": "倍数の列挙 for_each_multiple",
+   "summary": "[l, r) の step の倍数を、2^64 − 1 の近くでも溢れないように比べてから足して列挙します。",
+   "source": "basic_utility/multiple_enumeration.hpp",
+   "doc": "docs/basic_utility/multiple_enumeration.md"
+  },
+  {
+   "page": "basic_utility",
    "mode": "integer_partitions",
-   "code": "U-10",
-   "title": "整数分割の列挙",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "title": "整数の分割 integer_partition_count / enumerate_integer_partitions",
+   "summary": "硬貨の両替と同じ DP で分割数を数え、部分を大きい順に並べた分割を辞書順の降順に列挙します。",
+   "source": "basic_utility/integer_partitions.hpp",
+   "doc": "docs/basic_utility/integer_partitions.md"
   },
   {
-   "page": "utility_search",
+   "page": "basic_utility",
    "mode": "set_partitions",
-   "code": "U-11",
-   "title": "集合分割・Restricted Growth列挙",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "title": "集合の分割 set_partition_count / enumerate_set_partitions",
+   "summary": "Stirling 数の表で Bell 数を数え、制限成長列で集合の分割を列挙します。",
+   "source": "basic_utility/set_partitions.hpp",
+   "doc": "docs/basic_utility/set_partitions.md"
   },
   {
-   "page": "utility_search",
-   "mode": "partial_persistent_search",
-   "code": "U-20",
-   "title": "部分永続配列と最初の成立時刻の探索",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
-  },
-  {
-   "page": "utility_search",
-   "mode": "retroactive_operations",
-   "code": "U-21",
-   "title": "過去の操作を編集する時刻列",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
-  },
-  {
-   "page": "utility_search",
+   "page": "basic_utility",
    "mode": "special_integer_enumeration",
-   "code": "U-22",
-   "title": "特殊な整数の昇順列挙",
-   "summary": "入力を編集し、候補と確定結果の変化を追います。"
+   "title": "回文・使える数字・素因数を限った整数の列挙",
+   "summary": "回文・使える数字を限った整数・因数の積（Hamming 数）を、範囲を超える枝を切って昇順に列挙します。",
+   "source": "basic_utility/special_integer_enumeration.hpp",
+   "doc": "docs/basic_utility/special_integer_enumeration.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "permutation",
+   "title": "順列の演算 permutation",
+   "summary": "順列を巡回に分解し、符号・逆・合成と、どんな指数の冪も O(n) で求めます。",
+   "source": "basic_utility/permutation.hpp",
+   "doc": "docs/basic_utility/permutation.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "permutation_rank",
+   "title": "順列の辞書順の番号 permutation_rank / permutation_unrank",
+   "summary": "階乗と Fenwick 木で、辞書順の番号と順列を相互に変換します。",
+   "source": "basic_utility/permutation_rank.hpp",
+   "doc": "docs/basic_utility/permutation_rank.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "parentheses",
+   "title": "正しい括弧列 ParenthesesTable / parentheses_to_tree",
+   "summary": "括弧列の数え上げ表から k 番目の括弧列と番号を求め、根つき木と相互に変換します。",
+   "source": "basic_utility/parentheses.hpp",
+   "doc": "docs/basic_utility/parentheses.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "two_pointers",
+   "title": "しゃくとり法 two_pointers",
+   "summary": "can_add・add・remove の 3 つで区間を伸び縮みさせ、各左端の最長の右端と区間の数を求めます。",
+   "source": "basic_utility/two_pointers.hpp",
+   "doc": "docs/basic_utility/two_pointers.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "maximum_subarray",
+   "title": "最大部分配列 maximum_subarray（Kadane 法）",
+   "summary": "Kadane 法で和が最大の連続部分列と、その区間（同じ和なら辞書順で最小）を求めます。",
+   "source": "basic_utility/maximum_subarray.hpp",
+   "doc": "docs/basic_utility/maximum_subarray.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "meet_in_the_middle",
+   "title": "半分全列挙 MeetInTheMiddle",
+   "summary": "前半と後半の部分和を併合で昇順に作り、2 本のポインタで target 以下の最大と個数を求めます。",
+   "source": "basic_utility/meet_in_the_middle.hpp",
+   "doc": "docs/basic_utility/meet_in_the_middle.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "unimodal_search",
+   "title": "単峰関数の最小 fibonacci_search / golden_section_search",
+   "summary": "整数は Fibonacci 数、実数は黄金比で区間を縮め、単峰関数の最小を 1 回に 1 点の評価で探します。",
+   "source": "basic_utility/unimodal_search.hpp",
+   "doc": "docs/basic_utility/unimodal_search.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "fraction_binary_search",
+   "title": "分数の二分探索 fraction_binary_search",
+   "summary": "Stern–Brocot 木を指数探索と二分探索でまとめてたどり、分子・分母に上限のある分数で境界を挟みます。",
+   "source": "basic_utility/fraction_binary_search.hpp",
+   "doc": "docs/basic_utility/fraction_binary_search.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "stern_brocot_tree",
+   "title": "Stern–Brocot 木 stern_brocot_path / stern_brocot_fraction",
+   "summary": "分数への経路を連分数と同じ割り算で求め、経路から分数に戻します。",
+   "source": "basic_utility/stern_brocot_tree.hpp",
+   "doc": "docs/basic_utility/stern_brocot_tree.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "nonmonotone_search",
+   "title": "下界を使う最小の探索 nonmonotone_argmin",
+   "summary": "区間の下界を使う分枝限定法で、単調でない列の最小を少ない評価で探します（下界が正しくないと誤る例も）。",
+   "source": "basic_utility/nonmonotone_search.hpp",
+   "doc": "docs/basic_utility/nonmonotone_search.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "partial_persistent_search",
+   "title": "部分永続配列と版の二分探索 first_true_version / first_connected_version",
+   "summary": "部分永続配列と部分永続 Union-Find の版を、単調な条件で二分探索します。",
+   "source": "basic_utility/partial_persistent_search.hpp",
+   "doc": "docs/basic_utility/partial_persistent_search.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "range_set",
+   "title": "区間の集合 RangeSet",
+   "summary": "std::map に半開区間を持ち、重なる・接する区間をまとめる insert と、削る erase を数直線で追います。",
+   "source": "basic_utility/range_set.hpp",
+   "doc": "docs/basic_utility/range_set.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "interval_operations",
+   "title": "区間の併合と分割 merge_intervals / split_interval",
+   "summary": "区間を並べて重なる・接するものをまとめ、切れ目で区間を分けます。",
+   "source": "basic_utility/interval_operations.hpp",
+   "doc": "docs/basic_utility/interval_operations.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "cyclic_sequence",
+   "title": "循環列 cyclic_index / rotate_left / cyclic_slice",
+   "summary": "負の添字を 0〜n − 1 に直し、列の回転と循環する切り出しを行います。",
+   "source": "basic_utility/cyclic_sequence.hpp",
+   "doc": "docs/basic_utility/cyclic_sequence.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "fractional_cascading",
+   "title": "Fractional Cascading FractionalCascading",
+   "summary": "後ろの列から 1 つおきに取り込んだカタログを作り、最初の二分探索だけで全部の列の lower_bound を求めます。",
+   "source": "basic_utility/fractional_cascading.hpp",
+   "doc": "docs/basic_utility/fractional_cascading.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "sqrt_decomposition",
+   "title": "平方分割 SqrtDecomposition",
+   "summary": "幅 √n のブロックの積を持ち、1 点の更新と区間の積を O(√n) で行います。",
+   "source": "basic_utility/sqrt_decomposition.hpp",
+   "doc": "docs/basic_utility/sqrt_decomposition.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "permutation_tree",
+   "title": "順列木 PermutationTree",
+   "summary": "共通区間を単調な節と素な節の木に分解する過程を、スタックと遅延セグメント木で追います。",
+   "source": "basic_utility/permutation_tree.hpp",
+   "doc": "docs/basic_utility/permutation_tree.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "retroactive_operations",
+   "title": "過去を編集できる操作列 RetroactiveOperations",
+   "summary": "時刻の順に 1 次関数をセグメント木で合成し、過去の時刻の挿入・削除を反映した結果を求めます。",
+   "source": "basic_utility/retroactive_operations.hpp",
+   "doc": "docs/basic_utility/retroactive_operations.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "rollback_array",
+   "title": "巻き戻せる配列 RollbackArray",
+   "summary": "書き換えごとに古い値を履歴に積み、スナップショットまで巻き戻します。",
+   "source": "basic_utility/rollback_array.hpp",
+   "doc": "docs/basic_utility/rollback_array.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "dynamic_mex",
+   "title": "動的 MEX DynamicMex",
+   "summary": "値の個数と、1 個以上ある値の区間の集合を持ち、MEX を 0 を含む区間の右端として求めます。",
+   "source": "basic_utility/dynamic_mex.hpp",
+   "doc": "docs/basic_utility/dynamic_mex.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "radix_sort",
+   "title": "安定な基数ソート radix_sort_by",
+   "summary": "キーを符号なしに直し、下位バイトから 256 個のバケツの安定な計数ソートを繰り返します。",
+   "source": "basic_utility/radix_sort.hpp",
+   "doc": "docs/basic_utility/radix_sort.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "seeded_hash",
+   "title": "seed を明示するハッシュ SeededHash",
+   "summary": "SplitMix64 で整数・tuple・列を順に混ぜ、seed ごとに再現できるハッシュ値を作ります。",
+   "source": "basic_utility/seeded_hash.hpp",
+   "doc": "docs/basic_utility/seeded_hash.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "hash_map",
+   "title": "開番地法のハッシュ表 HashMap",
+   "summary": "線形探索の開番地法で、衝突・削除済みの印・容量の倍増と掃除を枠の図で追います。",
+   "source": "basic_utility/hash_map.hpp",
+   "doc": "docs/basic_utility/hash_map.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "collection_hash",
+   "title": "集合と多重集合のハッシュ SetHash / MultisetHash",
+   "summary": "要素のハッシュを足す（多重集合）か XOR し（集合）、順番によらない fingerprint で 2 つを比べます。",
+   "source": "basic_utility/collection_hash.hpp",
+   "doc": "docs/basic_utility/collection_hash.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "arena",
+   "title": "型付き Arena Arena",
+   "summary": "ブロック単位でノードを確保し、ID と参照が動かないことを、ノードのつながりと合わせて見ます。",
+   "source": "basic_utility/arena.hpp",
+   "doc": "docs/basic_utility/arena.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "grid",
+   "title": "グリッドの道具 grid_shape / neighbors / grid_rotate_clockwise / grid_bfs",
+   "summary": "グリッドの形の確認・近傍・転置・時計回りの回転と、壁を避ける BFS の距離を求めます。",
+   "source": "basic_utility/grid.hpp",
+   "doc": "docs/basic_utility/grid.md"
+  },
+  {
+   "page": "basic_utility",
+   "mode": "fast_io",
+   "title": "高速入出力 FastScanner / FastPrinter",
+   "summary": "バッファから字句を読み、整数の溢れ・不正な字句・strtod の範囲外を検出し、%.17g や固定小数点で書きます。",
+   "source": "basic_utility/fast_io.hpp",
+   "doc": "docs/basic_utility/fast_io.md"
   },
   {
    "page": "development_runtime",
@@ -932,203 +1178,6 @@
    "code": "V-04",
    "title": "提出用バンドラ",
    "summary": "入力を編集し、開発ツールの手順を追います。"
-  },
-  {
-   "page": "foundation_tools",
-   "mode": "big_rational",
-   "code": "F-12",
-   "title": "多倍長有理数",
-   "summary": "入力を編集し、値と内部状態の変化を順番に追います。"
-  },
-  {
-   "page": "foundation_tools",
-   "mode": "arena",
-   "code": "F-13",
-   "title": "型付きArena",
-   "summary": "入力を編集し、値と内部状態の変化を順番に追います。"
-  },
-  {
-   "page": "foundation_tools",
-   "mode": "bit_operations",
-   "code": "F-14",
-   "title": "ビット演算・固定popcount列挙",
-   "summary": "入力を編集し、値と内部状態の変化を順番に追います。"
-  },
-  {
-   "page": "foundation_tools",
-   "mode": "grid",
-   "code": "F-15",
-   "title": "グリッド共通処理",
-   "summary": "入力を編集し、値と内部状態の変化を順番に追います。"
-  },
-  {
-   "page": "foundation_tools",
-   "mode": "rollback_array",
-   "code": "F-16",
-   "title": "Rollback配列",
-   "summary": "入力を編集し、値と内部状態の変化を順番に追います。"
-  },
-  {
-   "page": "foundation_tools",
-   "mode": "radix_sort",
-   "code": "F-17",
-   "title": "安定基数ソート",
-   "summary": "入力を編集し、値と内部状態の変化を順番に追います。"
-  },
-  {
-   "page": "big_integer",
-   "code": "F-11",
-   "title": "多倍長整数",
-   "summary": "桁の筆算、商と余りの符号、GCDを4つの図で追います。",
-   "category": "basic_utility",
-   "source": "basic_utility/big_integer.hpp"
-  },
-  {
-   "page": "foundation_structures",
-   "mode": "seeded_hash",
-   "code": "F-08",
-   "title": "seed付き複合キーハッシュ",
-   "summary": "要素と長さを順に混ぜ、固定seedで結果を再現します。"
-  },
-  {
-   "page": "foundation_structures",
-   "mode": "hash_map",
-   "code": "F-08",
-   "title": "Hash Mapの衝突と削除",
-   "summary": "探索先・削除印・再構築をslotごとに追います。"
-  },
-  {
-   "page": "foundation",
-   "mode": "static_modint",
-   "code": "F-01",
-   "title": "固定法modint",
-   "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "foundation",
-   "mode": "dynamic_modint",
-   "code": "F-02",
-   "title": "実行時法modint",
-   "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "foundation",
-   "mode": "barrett_reduction",
-   "code": "F-03",
-   "title": "Barrett Reduction",
-   "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "foundation",
-   "mode": "montgomery_modint",
-   "code": "F-04",
-   "title": "Montgomery Reduction・64bit modint",
-   "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "foundation",
-   "mode": "modint61",
-   "code": "F-05",
-   "title": "2^61−1 modint",
-   "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "foundation",
-   "mode": "fast_io",
-   "code": "F-06",
-   "title": "共通FastIO",
-   "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "foundation",
-   "mode": "safe_integer",
-   "code": "F-07",
-   "title": "安全な整数演算",
-   "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "fractional_cascading",
-   "title": "Fractional Cascading",
-   "summary": "複数のソート済み列へ同じ値を検索します。次の拡張列の一つおきの要素を取り込み、各位置から元の列・次の列への境界を結びます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "integer_kth_root",
-   "title": "整数k乗根",
-   "summary": "浮動小数点を使わず、k乗がn以下になる最大の整数を二分探索します。乗算の前にn/xと比較するため、uint64の最大値を扱えます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "stern_brocot_tree",
-   "title": "Stern–Brocot Tree",
-   "summary": "正の既約分数と、根1/1からの左右の経路を相互変換します。連続するL/Rを回数でまとめ、Euclidの除算で一気に進めます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "fraction_binary_search",
-   "title": "分数二分探索",
-   "summary": "Stern–Brocotの隣接分数を維持し、同じ方向への連続移動を指数探索と二分探索でまとめます。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "sqrt_decomposition",
-   "title": "平方分割テンプレート",
-   "summary": "列を約√N個のブロックに分け、各ブロックにモノイドの積を保持します。境界だけ直接走査し、内部はブロックの積で飛ばします。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "nonmonotone_search",
-   "title": "非単調関数の探索",
-   "summary": "有限整数区間を分割し、区間の下界が暫定解を改善しない場合に枝刈りする分枝限定法です。単峰性も単調性も要求しません。"
-  },
-  {
-   "page": "b_1_6",
-   "mode": "range_set",
-   "title": "連続区間集合の管理",
-   "summary": "3.6のRangeSetを共有し、半開区間の和集合を動的に管理します。接している区間も統合します。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "cyclic_sequence",
-   "title": "循環列の操作",
-   "summary": "負の添字の正規化、左回転、列を何周でも切り出す操作。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "interval_operations",
-   "title": "区間のマージ・分割",
-   "summary": "半開区間の和集合と、任意の点による一つの区間の分割。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "quotient_enumeration",
-   "title": "商列挙",
-   "summary": "floor(n/i)の等しい最大区間をまとめて列挙。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "multiple_enumeration",
-   "title": "範囲内の倍数列挙",
-   "summary": "指定した非負整数範囲内の倍数を昇順に列挙。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "gray_code",
-   "title": "Gray Code",
-   "summary": "隣接する値が1bitだけ異なるGray Codeと逆変換。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "subset_pairs",
-   "title": "部分集合の部分集合列挙",
-   "summary": "全(S,T⊆S)を列挙し、既存のsubmask列挙を共有。"
-  },
-  {
-   "page": "a_priority",
-   "mode": "permutation_rank",
-   "title": "順列のランク・アンランク",
-   "summary": "0..n-1の順列を辞書順の0始まり順位と相互変換。"
   },
   {
    "page": "range_query",

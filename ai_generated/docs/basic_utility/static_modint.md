@@ -46,4 +46,4 @@ int main() {
 
 `python3 verify/run_foundation.py` / `--sanitize`（`make verify-foundation`）で単独・重複include、全カテゴリとの混在、複数翻訳単位、Debug/Release、使用例、独立した比較を検証します。オンライン提出・ACは未確認です。[検証範囲](foundation.md)。
 
-[操作できる図解](../../visualizations/foundation/index.html#static_modint) / [図解の範囲](../../visualizations/foundation/README.md) / [カテゴリ索引](README.md) / [一次資料・設計判断](references.md)
+[操作できる図解](../../visualizations/basic_utility/index.html#static_modint) / [カテゴリ索引](README.md) / [一次資料・設計判断](references.md)

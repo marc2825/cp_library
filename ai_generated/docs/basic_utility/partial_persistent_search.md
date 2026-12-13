@@ -5,7 +5,7 @@ documentation_of: //basic_utility/partial_persistent_search.hpp
 
 # 部分永続配列と最初の成立時刻の探索（U-20）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/utility_search/index.html#partial_persistent_search)
+[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#partial_persistent_search)
 
 各添字に変更時刻と値の履歴を追加し、参照時刻以下の最後の値を二分探索で得ます。その上に版番号を探索する独立の関数を置くことで、配列だけでなく既存の部分永続DSUにも同じ時間検索を適用できます。
 

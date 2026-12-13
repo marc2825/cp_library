@@ -35,7 +35,7 @@ python3 "$CP_LIBRARY/tools/cplib.py" bundle main.cpp -o submission.cpp --check
 |---|---|---|---|
 | 追加 O/B 最適化・超現実数 | [combinatorial_optimization/](combinatorial_optimization/) / [game_theory/](game_theory/) | [docs](docs/optimization_extensions/README.md) | [図解](visualizations/optimization_extensions/index.html) |
 | 追加 Y 数値解析 | [numerical_analysis/](numerical_analysis/) | [docs](docs/numerical_analysis/README.md) | [図解](visualizations/numerical_analysis/index.html) |
-| 3.1 基本ユーティリティ・探索 | [basic_utility/](basic_utility/) | [docs](docs/basic_utility/README.md) | [図解](visualizations/a_priority/index.html#cyclic_sequence) |
+| 3.1 基本ユーティリティ・探索 | [basic_utility/](basic_utility/) | [docs](docs/basic_utility/README.md) | [図解](visualizations/basic_utility/index.html) |
 | 3.2 Union-Find・連結性管理 | [union_find/](union_find/) | [docs](docs/union_find/README.md) | [図解](visualizations/union_find/index.html) |
 | 3.3 セグメント木・Fenwick Tree | [range_query/](range_query/) | [docs](docs/range_query/README.md) | [図解](visualizations/range_query/index.html) |
 | 3.4 静的クエリ・順序統計・集合管理 | [static_query/](static_query/) | [docs](docs/static_query/README.md) | [図解](visualizations/static_query/index.html) |

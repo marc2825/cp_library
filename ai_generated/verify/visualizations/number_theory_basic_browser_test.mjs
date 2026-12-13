@@ -84,10 +84,11 @@ try {
   await desktop();
   await load("gcd");
   const modes=await evaluate("Viewer.modes");
-  // 旧 number_theory_basic の 8 件と、旧ページ（number_theory_extensions 12 件・b_12_15 8 件・math_a 6 件）から移した 26 件
+  // 旧 number_theory_basic の 8 件と、旧ページ（number_theory_extensions 12 件・b_12_15 8 件・math_a 6 件）から移した 26 件。
+  // 基本ユーティリティの旧ページ（a_priority の商の列挙・b_1_6 の整数の k 乗根）も、b_12_15 から移した同じ図解へ転送する
   const redirects=Object.entries(moved.MOVED.number_theory_basic).flatMap(([page,list])=>list.map(mode=>[page,mode]));
-  assert.equal(redirects.length,26);
-  assert.equal(modes.length,8+redirects.length);
+  assert.equal(redirects.length,28);
+  assert.equal(modes.length,8+new Set(redirects.map(([,mode])=>mode)).size);
   const ids=new Set(modes.map(mode=>mode.id));
   for(const [page,mode] of redirects) assert.ok(ids.has(mode),`moved mode missing: ${page}#${mode}`);
   for(const mode of ["gcd","extended","pow","inverse","sieve","spf","factor","divisors"]) assert.ok(ids.has(mode),`old number_theory_basic mode missing: ${mode}`);

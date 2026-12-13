@@ -48,7 +48,7 @@ C++は公開ヘッダ単位、Pythonは公開関数・クラス単位です。�
 
 | 機能 / API / 検索語 | 説明 | 所属 / 実装状態 / 検証状態 | 実装 | ドキュメント |
 |---|---|---|---|---|
-| all / 基本ユーティリティ：all / basic_utility / 基本ユーティリティ | C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。 | ai_generated / implemented / unknown | [Source](basic_utility/all.hpp) | [Docs](docs/basic_utility/README.md) |
+| all / 基本ユーティリティ：all / basic_utility / 基本ユーティリティ | C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。図解 43 件（整数 k 乗根と商の列挙の 2 件は基本数論の図解）。 | ai_generated / implemented / unknown | [Source](basic_utility/all.hpp) | [Docs](docs/basic_utility/README.md) |
 | arena / 型付きArena / basic_utility / 基本ユーティリティ | Arena&lt;T,BlockSize=256&gt;はT専用のブロック型メモリプールです。各ブロックを独立確保するので、追加時に既存ノードのID・アドレスが変わりません。汎用のSTL allocatorではなく、ノードをまとめて所有するコンテナです。 | ai_generated / implemented / unknown | [Source](basic_utility/arena.hpp) | [Docs](docs/basic_utility/arena.md) |
 | barrett reduction / 基本ユーティリティ：Barrett Reduction / basic_utility / 基本ユーティリティ | 32bitの法について、逆数の高位積から商を近似し、1回の補正で正しい余りを得ます。繰り返す剰余のための公開部品です。 | ai_generated / implemented / unknown | [Source](basic_utility/barrett_reduction.hpp) | [Docs](docs/basic_utility/barrett_reduction.md) |
 | big integer / 多倍長整数 / basic_utility / 基本ユーティリティ | cp::BigIntはBoost.Multiprecisionのcpp_intを使う符号付き任意精度整数です。加減乗除・剰余・比較・GCD・LCMを公開し、10進／16進の厳密な文字列変換と組込み整数への範囲検査を揃えます。**Boostヘッダが必要**です。追加リンクライブラリは不要で、ローカルではBoost 1.74・GCC 11.4・C++17で検証し | ai_generated / implemented / unknown | [Source](basic_utility/big_integer.hpp) | [Docs](docs/basic_utility/big_integer.md) |

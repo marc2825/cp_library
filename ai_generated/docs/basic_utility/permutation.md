@@ -5,7 +5,7 @@ documentation_of: //basic_utility/permutation.hpp
 
 # 順列の合成・逆・サイクル・符号・冪（U-05）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/utility_search/index.html#permutation)
+[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#permutation)
 
 順列を互いに素なサイクルに分け、冪を各サイクル内の循環移動として計算します。符号はサイクル数cに対し (−1)^(n−c) です。
 
