@@ -15,8 +15,27 @@ function parse(raw){
  if(mode==='hash'){otherLeft=index(raw.otherLeft,'Tのl',other.length);otherRight=index(raw.otherRight,'Tのr',other.length);if(otherLeft>otherRight)throw Error('Tのl≤rが必要です。');if(!/^\d+$/.test(String(raw.base)))throw Error('baseは整数です。');base=BigInt(raw.base);if(base<257n||base>=MOD[0])throw Error('baseは257〜1000000006です。');}
  return {mode,format,s,pattern,other,left,right,otherLeft,otherRight,base};
 }
+// 擬似コード（string_algorithm の z_algorithm・prefix_function・kmp・suffix_array・lcp_array に沿う。接尾辞配列の並べ替えは C++ では計数ソート）。frame.line はこの行番号（1 始まり）
+const CODE={
+ z:["z[0] ← n; left ← right ← 0","for i = 1 … n − 1:","  len ← 0","  if i < right:","    len ← min(right − i,","              z[i − left])","  while len < n − i and","        s[len] = s[i+len]:","    len += 1","  z[i] ← len","  if i + len > right:","    left, right ← i, i + len","return z"],
+ prefix:["prefix[0] ← 0","for i = 1 … n − 1:","  len ← prefix[i − 1]","  while len > 0 and","        s[i] ≠ s[len]:","    len ← prefix[len − 1]","  if s[i] = s[len]: len += 1","  prefix[i] ← len","return prefix"],
+ kmp:["if m = 0: return [0, 1, …, n]","prefix ← prefix_function(p)","len ← 0","for i = 0 … n − 1:","  while len > 0 and","        s[i] ≠ p[len]:","    len ← prefix[len − 1]","  if s[i] = p[len]: len += 1","  if len = m:","    i − m + 1 を記録","    len ← prefix[len − 1]","return 記録した位置"],
+ suffix:["sa ← 0 … n − 1、rank[i] ← s[i]","for w = 1, 2, 4, …, w < n:","  key ← (rank[i], rank[i+w])","    （i+w ≥ n なら後半は −1）","  key の順に sa を並べ替える","  同じ key に同じ順位を振る","  順位がすべて違えば break","return sa"],
+ lcp:["rank[sa[i]] ← i（全 i）","len ← 0","for i = 0 … n − 1:","  if rank[i] = n − 1:","    len ← 0; continue","  j ← sa[rank[i] + 1]","  while i+len, j+len < n and","        s[i+len] = s[j+len]:","    len += 1","  lcp[rank[i]] ← len","  if len > 0: len −= 1","return lcp"],
+};
+// 手順の stage から行を決める。KMP の中の prefix_function の手順は 2 行目で、呼び出し中の経路を添える
+function lineOf(mode,c,f){
+ const st=f.stage;
+ if(mode==='z')return {input:1,reuse:f.i<f.right?[4,5,6]:3,compare:f.match?[7,8,9]:[7,8],complete:f.left===f.i?[10,11,12]:10,done:13}[st];
+ if(mode==='prefix')return {input:1,start:3,fallback:[4,5,6],compare:7,complete:8,done:9}[st];
+ if(mode==='kmp'){if(!c.pattern.length)return 1;if(f.phase==='prefix')return 2;return {start:3,fallback:[5,6,7],compare:8,match:[9,10],complete:f.matched?11:4,done:12}[st];}
+ if(mode==='suffix')return {input:1,pairs:[3,4],sort:5,complete:new Set(f.rank).size===f.rank.length?[6,7]:6,done:8}[st];
+ if(mode==='lcp')return {input:[1,2],reuse:6,compare:f.match?[7,8,9]:[7,8],complete:[10,11],done:12}[st];
+ return undefined;
+}
 function run(raw){
- const c=parse(raw),{mode,s}=c,n=s?.length||0,frames=[];const emit=(title,description,state={})=>frames.push(structuredClone({title,description,result:null,...state}));
+ const c=parse(raw),{mode,s}=c,n=s?.length||0,frames=[];
+ const emit=(title,description,state={})=>{const f=structuredClone({title,description,result:null,...state});const line=lineOf(mode,c,f);if(line!==undefined)f.line=line;if(mode==='kmp'&&f.phase==='prefix'&&c.pattern.length)f.calls='kmp_search(s, p) → prefix_function(p)';delete f.matched;frames.push(f);};
  function prefix(a,phase){const p=Array(a.length).fill(-1);if(a.length)p[0]=0;emit('真のborderの長さ','prefix[i]は、先頭と末尾が一致する最長の真のborderの長さです。',{sequence:a,p,phase,stage:'input'});for(let i=1;i<a.length;++i){let length=p[i-1];emit(`i=${i}のborderを延長`,'ひとつ前のborderの直後と、今の文字を比較します。',{sequence:a,p,i,length,phase,stage:'start'});while(length&&a[i]!==a[length]){const previous=length;length=p[length-1];emit(`不一致で${previous}→${length}へ戻る`,'残る候補は、今のborderが持つ真のborderです。',{sequence:a,p,i,length,previous,phase,stage:'fallback'});}const match=a[i]===a[length];emit('次のバイトを比較',match?'同じバイトなので、borderを1文字延ばせます。':'長さ0からも延長できません。',{sequence:a,p,i,length,a:i,b:length,match,phase,stage:'compare'});if(match)length++;p[i]=length;emit(`prefix[${i}]=${length}が確定`,'この接頭辞に対する最長borderです。',{sequence:a,p,i,length,phase,stage:'complete'});}return p;}
  if(mode==='prefix'){const p=prefix(s,'prefix');emit('Prefix Functionの完了','不一致のときだけborderの候補を短くして、同じ文字を無駄に比較しません。',{sequence:s,p,stage:'done',result:p});return {config:c,frames,result:[...p]};}
  if(mode==='z'){
@@ -26,7 +45,7 @@ function run(raw){
  }
  if(mode==='kmp'){
   const p=prefix(c.pattern,'prefix'),positions=[];let length=0;emit('本文の走査を始める','patternのborderを使い、不一致でも本文の位置を戻しません。',{p,positions,phase:'search',length,stage:'start'});
-  if(!c.pattern.length){for(let i=0;i<=n;++i)positions.push(i);}else for(let i=0;i<n;++i){while(length&&s[i]!==c.pattern[length]){const previous=length;length=p[length-1];emit(`不一致で${previous}→${length}へ戻る`,'本文のiを保ち、patternの一致済み部分だけ短くします。',{p,positions,phase:'search',i,length,previous,stage:'fallback'});}const match=s[i]===c.pattern[length];emit('本文とpatternを比較',match?'一致したので、照合済みの長さを増やします。':'この本文位置では延長できません。',{p,positions,phase:'search',i,length,a:i,b:length,match,stage:'compare'});if(match)length++;if(length===c.pattern.length){positions.push(i-length+1);emit(`位置${i-length+1}で一致`,'重なる次の一致を見つけるため、末尾のborderを残します。',{p,positions,phase:'search',i,length,stage:'match'});length=p[length-1];}emit(`本文i=${i}を処理済み`,'次の本文位置へ進みます。',{p,positions,phase:'search',i,length,stage:'complete'});}
+  if(!c.pattern.length){for(let i=0;i<=n;++i)positions.push(i);}else for(let i=0;i<n;++i){while(length&&s[i]!==c.pattern[length]){const previous=length;length=p[length-1];emit(`不一致で${previous}→${length}へ戻る`,'本文のiを保ち、patternの一致済み部分だけ短くします。',{p,positions,phase:'search',i,length,previous,stage:'fallback'});}const match=s[i]===c.pattern[length];emit('本文とpatternを比較',match?'一致したので、照合済みの長さを増やします。':'この本文位置では延長できません。',{p,positions,phase:'search',i,length,a:i,b:length,match,stage:'compare'});if(match)length++;const matched=length===c.pattern.length;if(matched){positions.push(i-length+1);emit(`位置${i-length+1}で一致`,'重なる次の一致を見つけるため、末尾のborderを残します。',{p,positions,phase:'search',i,length,stage:'match'});length=p[length-1];}emit(`本文i=${i}を処理済み`,'次の本文位置へ進みます。',{p,positions,phase:'search',i,length,stage:'complete',matched});}
   emit('KMP検索の完了',c.pattern.length?'重複を含め、出現位置を昇順で返します。':'空patternは本文の全ての境界0..nに一致します。',{p,positions,phase:'search',length,stage:'done',result:positions});return {config:c,frames,result:[...positions]};
  }
  if(mode==='hash'){
@@ -56,5 +75,5 @@ function run(raw){
  for(const parity of ['odd','even']){const radii=parity==='odd'?odd:even;let left=0,right=-1;emit(parity==='odd'?'奇数長の中心を調べる':'偶数長のすき間を調べる',parity==='odd'?'odd[i]は中心のバイト自身を含む半径です。':'even[i]はiの直前のすき間を中心とする半径です。',{odd,even,parity,left,right,stage:'input'});for(let i=0;i<n;++i){const mirror=parity==='odd'?left+(right-i):left+(right-i)+1;let radius=i>right?(parity==='odd'?1:0):Math.min(radii[mirror],right-i+1);emit(`中心${i}の鏡像を再利用`,i>right?'既知の回文の外側なので、最小の半径から始めます。':'既知の回文内の対称な中心の半径を、右端までコピーします。',{odd,even,parity,left,right,i,radius,mirror:i>right?null:mirror,stage:'mirror'});while(parity==='odd'?radius<=i&&radius<n-i:radius<i&&radius<n-i){const a=parity==='odd'?i-radius:i-radius-1,b=i+radius,match=s[a]===s[b];emit('中心の両側を比較',match?'左右が同じバイトなので、回文を1段広げます。':'左右が違うため、この半径で確定します。',{odd,even,parity,left,right,i,radius,a,b,match,stage:'compare'});if(!match)break;radius++;}radii[i]=radius;if(i+radius-1>right){left=i-radius+(parity==='odd'?1:0);right=i+radius-1;}emit(`中心${i}の半径${radius}が確定`,'最も右まで届く回文の境界を保存します。',{odd,even,parity,left,right,i,radius,stage:'complete'});}}
  const len=c.right-c.left,center=c.left+Math.floor(len/2),palindrome=!len||(len%2?odd[center]>=Math.floor(len/2)+1:even[center]>=len/2),result={odd,even,palindrome};emit('Manacherの完了','奇数・偶数の半径から、任意の区間の回文判定をO(1)で行えます。',{odd,even,stage:'done',result});return {config:c,frames,result:structuredClone(result)};
 }
-const api={MODES,MOD,defaults,scenario,parse,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.StringAlgorithmModel=api;
+const api={MODES,MOD,defaults,scenario,parse,run,code:CODE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.StringAlgorithmModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
