@@ -29,12 +29,10 @@ python3 "$CP_LIBRARY/tools/cplib.py" bundle main.cpp -o submission.cpp --check
 
 ## カテゴリ別ライブラリ
 
-`3.xx` ごとに独立したカテゴリを設けます。実装はカテゴリフォルダ、説明は `docs/<カテゴリ>/`、インタラクティブな図解は `visualizations/<カテゴリ>/` に配置します。
+カテゴリごとに、実装はカテゴリフォルダ、説明は `docs/<カテゴリ>/`、インタラクティブな図解は `visualizations/<カテゴリ>/` にあります。分野ごとの追加項目（O・Y などの番号付きのまとまり）は[ドキュメント索引](docs/README.md#追加したまとまりごとの一覧)から辿れます。
 
 | カテゴリ | 実装 | 説明・使用例・計算量・問題例 | インタラクティブ解説 |
 |---|---|---|---|
-| 追加 O/B 最適化・超現実数 | [combinatorial_optimization/](combinatorial_optimization/) / [game_theory/](game_theory/) | [docs](docs/optimization_extensions/README.md) | [図解](visualizations/combinatorial_optimization/index.html#linear_program) / [Q(ω)](visualizations/game_theory/index.html#omega_rational) |
-| 追加 Y 数値解析 | [numerical_analysis/](numerical_analysis/) | [docs](docs/numerical_analysis/README.md) | [図解](visualizations/numerical_analysis/index.html) |
 | 3.1 基本ユーティリティ・探索 | [basic_utility/](basic_utility/) | [docs](docs/basic_utility/README.md) | [図解](visualizations/basic_utility/index.html) |
 | 3.2 Union-Find・連結性管理 | [union_find/](union_find/) | [docs](docs/union_find/README.md) | [図解](visualizations/union_find/index.html) |
 | 3.3 セグメント木・Fenwick Tree | [range_query/](range_query/) | [docs](docs/range_query/README.md) | [図解](visualizations/range_query/index.html) |
@@ -60,5 +58,8 @@ python3 "$CP_LIBRARY/tools/cplib.py" bundle main.cpp -o submission.cpp --check
 | 3.23 組合せ最適化・マトロイド | [combinatorial_optimization/](combinatorial_optimization/) | [docs](docs/combinatorial_optimization/README.md) | [図解](visualizations/combinatorial_optimization/index.html) |
 | 3.24 ゲーム理論 | [game_theory/](game_theory/) | [docs](docs/game_theory/README.md) | [図解](visualizations/game_theory/index.html) |
 | 3.25 探索・ヒューリスティック | [heuristic_search/](heuristic_search/) | [docs](docs/heuristic_search/README.md) | [図解](visualizations/heuristic_search/index.html) |
+| 数値解析 | [numerical_analysis/](numerical_analysis/) | [docs](docs/numerical_analysis/README.md) | [図解](visualizations/numerical_analysis/index.html) |
+| 構文解析・有限オートマトン | [parsing/](parsing/) | [docs](docs/parsing/README.md) | [図解](visualizations/parsing/index.html) |
+| 開発補助・テスト・検証 | [tools/](tools/) | [docs](docs/development/README.md) | [図解](visualizations/development/index.html) |
 
 [すべてのインタラクティブ解説](visualizations/index.html) / [ドキュメント索引](docs/README.md) / [グラフ・木のガイド](docs/graph_tree.md) / [検証方法](docs/development/testing.md)
