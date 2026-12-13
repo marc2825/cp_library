@@ -284,6 +284,24 @@ try {
   assert.equal(await errorsShown(),"");
   assert.equal((await current()).result.cost,12);
 
+  // ---- 擬似コード：LIS・LCS・編集距離・ナップサック 3 種は「品物 i が完了」のほかで行を塗る。ほかの図解には付けない ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  for(const [mode,count,first,last] of [["lis",12,"1","12"],["lcs",13,"1","13"],["edit",16,"1","16"],["zero-one",7,"1","7"],["unbounded",7,"1","7"],["bounded",17,"1","17"]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count} && ${nowLines}==='${first}'`);
+    await check(`(()=>{for(let i=0;i<Viewer.current.steps;i++){if(i)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+      const title=document.getElementById('step-title').textContent,lit=!!document.querySelector('#code li.now');
+      if(lit===/^品物 \\d+ が完了/.test(title))return false;}return true;})()`);
+    await check(`${nowLines}==='${last}'`);
+  }
+  // C++ の使用例（3 1 2 2 4）の 2 手順目は a[0] を最初の末尾にする。p = 0 なので prev を書く 5 行目は塗らない
+  await load("lis");
+  await key("Home");
+  await key("ArrowRight");
+  await check(`${nowLines}==='6,7'`);
+  for(const mode of ["bitset","interval","digit","subset","rectangle","grid"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("lis");
   await key("k",{ctrl:true});

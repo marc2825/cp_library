@@ -12,6 +12,7 @@ function gridOracle(grid){let best=0;for(let t=0;t<grid.length;++t)for(let b=t+1
 function digitLayer(upper,divisor,length,expanded=null){const table=Array.from({length:divisor},()=>[[0,0],[0,0]]),bound=Number(upper.slice(0,length)||0),oldBound=Number(upper.slice(0,length-1)||0);for(let value=0;value<=bound;++value){if(expanded){const prefix=Math.floor(value/10),sum=[...String(prefix)].reduce((s,c)=>s+Number(c),0),key=[sum%divisor,Number(prefix===oldBound),Number(prefix>0)].join(',');if(!expanded.has(key))continue;}const sum=[...String(value)].reduce((s,c)=>s+Number(c),0);table[sum%divisor][Number(value===bound)][Number(value>0)]++;}return table;}
 function tspOracle(cost,start){const n=cost.length,table=Array.from({length:1<<n},()=>Array(n).fill(null));let best=null;function visit(path,mask,value){const v=path.at(-1);table[mask][v]=table[mask][v]===null?value:Math.min(table[mask][v],value);if(path.length===n){if(cost[v][start]!==null)best=best===null?value+cost[v][start]:Math.min(best,value+cost[v][start]);return;}for(let to=0;to<n;++to)if(!path.includes(to)&&cost[v][to]!==null)visit([...path,to],mask|1<<to,value+cost[v][to]);}if(n)visit([start],1<<start,0);if(n<=1)best=0;return{table,best};}
 function check(input){const trace=Model.run(input),c=trace.config,{mode}=c,frames=trace.frames,last=frames.at(-1);batches++;snapshots+=frames.length;
+ if(!Model.code[mode])assert.ok(frames.every(f=>!('line' in f)),`${mode}: no pseudo-code, so no line`);
  if(mode==='lis'){
   for(const f of frames){const size=f.ending.filter(x=>x!==null).length,all=subsequences(c.a.slice(0,size)).filter(a=>increasing(a,c.strict,c.decreasing));assert.equal(f.tails.length,Math.max(...all.map(a=>a.length)));for(let k=0;k<f.tails.length;++k){const ends=all.filter(a=>a.length===k+1).map(a=>a.at(-1));assert.equal(f.tails[k],c.decreasing?Math.max(...ends):Math.min(...ends));}for(let i=0;i<size;++i){const ending=subsequences(c.a.slice(0,i)).map(a=>[...a,c.a[i]]).filter(a=>increasing(a,c.strict,c.decreasing));assert.equal(f.ending[i],Math.max(...ending.map(a=>a.length)));}}
   assert.equal(last.result,last.selected.length);assert.ok(last.selected.every((v,i)=>!i||last.selected[i-1]<v));assert.ok(increasing(last.selected.map(i=>c.a[i]),c.strict,c.decreasing));
@@ -58,4 +59,46 @@ for(const includeZero of [false,true])for(const upper of ['0','000','00100'])che
 check({mode:'grid',grid:[[],[]]});check({mode:'subset',matrix:[[null]]});
 for(const input of [{mode:'lis',a:Array(13).fill(0)},{mode:'lcs',a:'あ'},{mode:'edit',a:'a'.repeat(11)},{mode:'bounded',items:[[0,1]]},{mode:'unbounded',items:[[0,1]]},{mode:'zero-one',items:[[1,2]],capacity:-1},{mode:'bitset',a:[1],capacity:193},{mode:'digit',upper:'-1'},{mode:'digit',upper:''},{mode:'digit',upper:'1234567'},{mode:'digit',divisor:0},{mode:'subset',matrix:[[0,1]]},{mode:'subset',matrix:[[null]],start:1},{mode:'subset',kind:'zeta',a:[]},{mode:'subset',kind:'zeta',a:[1,2,3]},{mode:'subset',kind:'submasks',mask:32},{mode:'rectangle',a:[-1]},{mode:'grid',grid:'0 1\n0'},{mode:'grid',grid:'0 2'}])assert.throws(()=>Model.run(input));
 const snapshot=check({mode:'bounded',capacity:8,items:[[2,3,3],[3,-1,2]]});const before=JSON.stringify(snapshot.frames.slice(0,-1));snapshot.frames.at(-1).dp[0]=999;assert.equal(JSON.stringify(snapshot.frames.slice(0,-1)),before);
-console.log(`DP model: ${batches} batches / ${snapshots} snapshots; subsequences, edit-string BFS, item-count enumeration, decimal prefixes, merge orders, TSP permutations, all submasks, grid rectangles, word boundaries and snapshot isolation passed`);
+// 擬似コードの行（LIS・LCS・編集距離・ナップサック 3 種）：手順の題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる
+{
+  const knap=[[/^重さ0だけに到達/,[1]],[/^品物 \d+ を処理/,[2]],[/^重さ \d+ を更新/,[4,5,6]],[/^品物 \d+ が完了/,undefined],[/^容量以下の最良値/,[7]]];
+  const item=(f,c)=>c.items[Number(f.title.match(/^品物 (\d+)/)[1])];
+  const rules={
+    lis:[[/^末尾の最良値を持つ/,[1]],[/^挿入位置を二分探索/,[3]],[/^末尾を更新/,f=>f.lo?[5,6,7]:[6,7]],[/^前の要素をたどる/,[10,11]],[/^最長部分列が確定/,[12]]],
+    lcs:[[/^空の接頭辞を初期化/,[1]],[/^dp\[\d+\]\[\d+\] を確定/,(f,c)=>{const [,i,j]=f.title.match(/^dp\[(\d+)\]\[(\d+)\]/).map(Number);return c.a[i-1]===c.b[j-1]?[4,5,6]:[4];}],
+      // 復元は C++ では i と j がどちらも正の間だけ。図が (0, 0) まで続ける残りの手順は塗らない
+      [/^一致する文字を採用/,[10]],[/^Aの末尾を使わない/,f=>f.active[1]?[11]:undefined],[/^Bの末尾を使わない/,f=>f.active[0]?[12]:undefined],[/^共通部分列を復元/,[13]]],
+    edit:[[/^空の接頭辞を初期化/,[1]],[/^dp\[\d+\]\[\d+\] を確定/,[4,5,6,7,8]],[/^(Keep|Replace)$/,[12]],[/^Erase$/,[14]],[/^Insert$/,[15]],[/^編集操作を復元/,[16]]],
+    'zero-one':knap,unbounded:knap,
+    bounded:[[/^重さ0だけに到達/,[1]],[/^品物 \d+ を処理/,(f,c)=>{const it=item(f,c);return it.count&&it.weight&&it.weight<=c.capacity?[2,7]:[2];}],
+      [/^重さ0の品物をまとめる/,(f,c)=>c.items[f.item].count?[5,6]:[3]],[/^期限切れの候補を除く/,[11]],[/^劣る末尾候補を除く/,[14]],
+      [/^剰余 \d+、位置 \d+ を確定/,f=>f.old[f.target]!==null?[15,16]:[16]],
+      // 個数 0 か容量より重い品物は、C++ では 3 行目で飛ばす
+      [/^品物 \d+ が完了/,(f,c)=>{const it=item(f,c);return it.weight&&(!it.count||it.weight>c.capacity)?[3]:undefined;}],[/^容量以下の最良値/,[17]]],
+  };
+  // for・while の見出しと、手順にならない代入の行
+  const unused={lis:[2,4,8,9],lcs:[2,3,7,8,9],edit:[2,3,9,10,11,13],'zero-one':[3],unbounded:[3],bounded:[4,8,9,10,12,13]};
+  let x=88172645;const rand=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  const word=()=>Array.from({length:rand(8)},()=>'abc'[rand(3)]).join('');
+  const inputs=mode=>{
+    if(mode==='lis')return {mode,a:Array.from({length:rand(10)},()=>rand(9)-4),strict:!!rand(2),decreasing:!rand(3)};
+    if(mode==='lcs'||mode==='edit')return {mode,a:word(),b:word()};
+    const capacity=rand(16),items=Array.from({length:rand(5)},()=>mode==='bounded'?[rand(5),rand(9)-2,rand(4)]:[mode==='unbounded'?1+rand(5):rand(5),rand(9)-2]);
+    return {mode,items,capacity};
+  };
+  for(const mode of Object.keys(rules)){
+    const hit=new Set();
+    for(let trial=0;trial<200;++trial){
+      const {config,frames}=Model.run(inputs(mode));
+      for(const f of frames){
+        const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+        const want=typeof rule[1]==='function'?rule[1](f,config):rule[1];
+        assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),want,`${mode}: "${f.title}"`);
+        [].concat(f.line??[]).forEach(line=>{assert.ok(line>=1&&line<=Model.code[mode].length);hit.add(line);});
+      }
+    }
+    assert.deepEqual(Model.code[mode].map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+    for(const line of Model.code[mode])assert.ok([...line].reduce((w,ch)=>w+(ch.charCodeAt(0)>0x2e7f?2:1),0)<=30,`${mode}: "${line}" is wider than 30 columns`);
+  }
+}
+console.log(`DP model: ${batches} batches / ${snapshots} snapshots; subsequences, edit-string BFS, item-count enumeration, decimal prefixes, merge orders, TSP permutations, all submasks, grid rectangles, word boundaries, snapshot isolation and pseudo-code lines passed`);
