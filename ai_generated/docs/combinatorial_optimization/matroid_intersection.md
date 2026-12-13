@@ -45,4 +45,4 @@ int main() {
 
 色ごとの容量を満たす最大森、共通独立集合、二部マッチングのマトロイド表現。
 
-全subsetのGraphic×Partition共通独立性と最大サイズを比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+全subsetのGraphic×Partition共通独立性と最大サイズを比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

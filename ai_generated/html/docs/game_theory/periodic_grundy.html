@@ -22,10 +22,10 @@
 <p>観測列の反復候補を探し、有限の引き算ゲームでは十分な窓一致から未来の周期も証明します。</p>
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/game_theory/index.html#periodic_grundy">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>detect_grundy_period(const vector&lt;int&gt;&amp; values, size_t min_repetitions=3, size_t max_period=SIZE_MAX) -&gt; optional&lt;GrundyPeriod&gt;</code>。非負の観測列の末尾について反復を検出します。GrundyPeriodはpreperiodとperiod。最小preperiod、次に最短periodを選びます。尾部の長さはmin_repetitions×period以上で、末尾に未完の1周期があっても可。空や候補なしはnullopt、max_period=0もnullopt。反復数は2以上、負の値は不可、違反はinvalid_argument。長さはINT_MAX以下。</p>
+<p><code>detect_grundy_period(const vector&lt;int&gt;&amp; values, size_t min_repetitions=3, size_t max_period=SIZE_MAX) -&gt; optional&lt;GrundyPeriod&gt;</code>。非負の観測列の末尾について反復を検出します。GrundyPeriodはpreperiodとperiod。最小preperiod、次に最短periodを選びます。尾部の長さはmin_repetitions×period以上で、末尾に未完の1周期があっても可。空や候補なしはnullopt、max_period=0もnullopt。反復数が2未満と負の値はinvalid_argument、列の長さがINT_MAXを超えるとlength_errorです。</p>
 <p><strong>観測列だけの候補は将来の証明ではありません。</strong> このAPIは未観測値を自動的に外挿しません。</p>
-<p><code>subtraction_grundy(vector&lt;int&gt; moves, size_t max_terms=100000) -&gt; SubtractionGrundyResult</code>。固定された正の引き算手の集合についてg(0)からmax_terms個を計算します。手の重複は除去し、空集合は全0です。max_termsは1〜INT_MAX、非正の手はinvalid_argument。</p>
-<p>結果はvalues、optional<GrundyPeriod> period、<code>value(uint64_t n)</code>。periodは最大手M個の同一窓が見つかった場合だけ設定します。証明がないときの未観測nはout_of_range。公開recordのvalues/periodを改変せず使ってください。</p>
+<p><code>subtraction_grundy(vector&lt;int&gt; moves, size_t max_terms=100000) -&gt; SubtractionGrundyResult</code>。固定された正の引き算手の集合についてg(0)からmax_terms個を計算します。手の重複は除去し、空集合は全0です。max_termsがINT_MAXを超えるとlength_error、max_terms=0と非正の手はinvalid_argumentです（この順に検査）。</p>
+<p>結果はvalues、optional<GrundyPeriod> period、<code>value(uint64_t n)</code>。periodは最大手M個の同一窓が見つかった場合（空の手集合では{0,1}）だけ設定し、最小preperiod、次に最短periodを選びます。証明がないときの未観測nはout_of_range。公開recordのvalues/periodを改変せず使ってください（矛盾したperiodではvalueがlogic_errorを投げます）。</p>
 <h2 id="usage">Usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &quot;game_theory/periodic_grundy.hpp&quot;

@@ -45,4 +45,4 @@ O(1)時間・領域。有限交点は座標の辞書順です。
 
 [AOJ CGL_7_D](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_D)、[CGL_7_E](https://onlinejudge.u-aizu.ac.jp/problems/CGL_7_E)。
 
-全交点の円・直線への所属、接点・同一円・零半径・非交差を比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+全交点の円・直線への所属、接点・同一円・零半径・非交差を比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

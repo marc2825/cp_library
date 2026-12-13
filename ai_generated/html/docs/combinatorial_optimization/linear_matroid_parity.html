@@ -42,7 +42,7 @@ int main() {
 <p>厳密版は最悪O(2^m poly(d,m))。代数版はO(trials*(m d³+m d²)+m*poly(d,m))の保守的上界、行列と入力の保存O(d²+md)。最初の貪欲実行可能集合の独立性判定を含みます。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>線形表現されたマトロイドの対選択、<a href="https://yukicoder.me/problems/no/1773">yukicoder 1773</a>の関連する線形パリティ構造。</p>
-<p>法3の全subset rankと厳密版を比較。大きい素数法では代数版と厳密版の最大サイズ、小さい法では返り値の実行可能性を検証。 <code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code>。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。</p>
+<p>法3の全subset rankと厳密版を比較。大きい素数法では代数版と厳密版の最大サイズ、小さい法では返り値の実行可能性を検証。 <code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code>。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/combinatorial_optimization/linear_matroid_parity.md">docs/combinatorial_optimization/linear_matroid_parity.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

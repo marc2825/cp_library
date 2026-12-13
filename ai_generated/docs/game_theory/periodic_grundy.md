@@ -11,13 +11,13 @@ documentation_of: //game_theory/periodic_grundy.hpp
 
 ## API・条件
 
-`detect_grundy_period(const vector<int>& values, size_t min_repetitions=3, size_t max_period=SIZE_MAX) -> optional<GrundyPeriod>`。非負の観測列の末尾について反復を検出します。GrundyPeriodはpreperiodとperiod。最小preperiod、次に最短periodを選びます。尾部の長さはmin_repetitions×period以上で、末尾に未完の1周期があっても可。空や候補なしはnullopt、max_period=0もnullopt。反復数は2以上、負の値は不可、違反はinvalid_argument。長さはINT_MAX以下。
+`detect_grundy_period(const vector<int>& values, size_t min_repetitions=3, size_t max_period=SIZE_MAX) -> optional<GrundyPeriod>`。非負の観測列の末尾について反復を検出します。GrundyPeriodはpreperiodとperiod。最小preperiod、次に最短periodを選びます。尾部の長さはmin_repetitions×period以上で、末尾に未完の1周期があっても可。空や候補なしはnullopt、max_period=0もnullopt。反復数が2未満と負の値はinvalid_argument、列の長さがINT_MAXを超えるとlength_errorです。
 
 **観測列だけの候補は将来の証明ではありません。** このAPIは未観測値を自動的に外挿しません。
 
-`subtraction_grundy(vector<int> moves, size_t max_terms=100000) -> SubtractionGrundyResult`。固定された正の引き算手の集合についてg(0)からmax_terms個を計算します。手の重複は除去し、空集合は全0です。max_termsは1〜INT_MAX、非正の手はinvalid_argument。
+`subtraction_grundy(vector<int> moves, size_t max_terms=100000) -> SubtractionGrundyResult`。固定された正の引き算手の集合についてg(0)からmax_terms個を計算します。手の重複は除去し、空集合は全0です。max_termsがINT_MAXを超えるとlength_error、max_terms=0と非正の手はinvalid_argumentです（この順に検査）。
 
-結果はvalues、optional<GrundyPeriod> period、`value(uint64_t n)`。periodは最大手M個の同一窓が見つかった場合だけ設定します。証明がないときの未観測nはout_of_range。公開recordのvalues/periodを改変せず使ってください。
+結果はvalues、optional<GrundyPeriod> period、`value(uint64_t n)`。periodは最大手M個の同一窓が見つかった場合（空の手集合では{0,1}）だけ設定し、最小preperiod、次に最短periodを選びます。証明がないときの未観測nはout_of_range。公開recordのvalues/periodを改変せず使ってください（矛盾したperiodではvalueがlogic_errorを投げます）。
 
 ## Usage
 

@@ -28,12 +28,19 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+2 1
+0 1 2
+```
+
 [コンパイルできる例](../../examples/game_theory/nim.cpp)。
 
 ## 条件・計算量
 
-O(n) 時間・O(1) 作業領域。kは列または独立成分の数、nは山数、V/Eは全局面／全合法手の数。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は[共通仕様](README.md#共通仕様)も参照してください。
+O(n) 時間・O(1) 作業領域。nは山数。標準C++17・namespace cp、外部依存と整数拡張はありません。空・型・例外の規約は[共通仕様](README.md#共通仕様)も参照してください。
 
 ## 使用する問題・検証
 
-[CSES Nim Game I](https://cses.fi/problemset/task/1730/)形式のローカル検証を用意しました。勝ち手は合法性と相手の敗勢も確認し、Grundyの独立和は積ゲームの完全探索と比較します。[検証入口](../../verify/run_game_theory.py)／[全検証範囲](README.md#ローカル検証)。オンラインACは未確認です。
+[CSES Nim Game I](https://cses.fi/problemset/task/1730/)形式のローカル検証を用意しました。勝ち手は合法性と移動後が敗勢であることを、小さい山は完全ゲーム木、64ビットの山はXORで確かめます。[乱択比較](../../verify/game_theory/random_test.cpp)では、勝ち手が添字順で最初の候補であることも確かめます。[検証入口](../../verify/run_game_theory.py)／[全検証範囲](README.md#ローカル検証)。オンラインACは未確認です。

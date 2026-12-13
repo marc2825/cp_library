@@ -4,7 +4,7 @@
 
 [ライブラリ一覧](../../README.md) / [全図解](../../visualizations/index.html) / [一次資料・設計判断](references.md)
 
-Nim、Misère Nim、Grundy数、DAGゲームのS項目を[game_theory/all.hpp](../../game_theory/all.hpp)へまとめています。通常ルールとmisèreの終局を区別し、勝敗だけでなく勝ち手も復元します。
+Nim、Misère Nim、Grundy数、DAGゲームのS項目と、下の補完・B項目・Q(ω)の全10ヘッダを[game_theory/all.hpp](../../game_theory/all.hpp)へまとめています（Q(ω)を含むためBoostヘッダが必要です）。通常ルールとmisèreの終局を区別し、勝敗だけでなく勝ち手も復元します。
 
 | 説明・usage | 計算量 | 図解 |
 |---|---|---|
@@ -39,9 +39,11 @@ node verify/visualizations/game_theory_model_test.js
 node verify/visualizations/game_theory_browser_test.mjs --browser /path/to/chromium
 ```
 
-`--compiler clang++`で切替可能。5ヘッダの単独・重複include、型のコンパイル時拒否、他カテゴリとの混在・複数翻訳単位、4使用例、4ジャッジ形式256入力と10万石の形式を検証。Pythonの1,028ケースでゲーム木・mex集合・全成分の積ゲーム・64ビットXORを独立比較します。通常・ASan/UBSanのdebug/releaseで実行。オンラインACは未確認です。
+`--compiler clang++`で切替可能。11ヘッダ（all.hppを含む）の単独・重複includeと各ヘッダが使う標準ヘッダのinclude、型のコンパイル時拒否、他カテゴリとの混在・複数翻訳単位、10ページのusageと使用例の一致・出力、解説のローカルリンク、4ジャッジ形式256入力と10万石の形式を検証。Pythonの1,028ケースでゲーム木・mex集合・全成分の積ゲーム・64ビットXORを独立比較します。通常・ASan/UBSanのdebug/releaseで実行。オンラインACは未確認です。
 
 C++では6山までの19,531列を通常／misèreの完全ゲーム木と比較。21,845列のmex、5頂点までの順序付きDAG全1,100個＋350並べ替え多重DAG、各グラフの全単体・3成分までの積ゲームを照合します。合法な勝ち手、任意targetへの手、終局、到達不能閉路、重複・負値・64ビット極値、20万山・20万頂点・20万成分・mex、1,500頂点の密DAGと100万重複辺も含みます。
+
+[乱択比較](../../verify/game_theory/random_test.cpp)では全10ヘッダを約138万回、独立な素朴解と比べます。Nim・Misère Nim・DAGゲームの勝ち手の選び方（添字順で最初の候補、Misèreの最後の1個の山など）、閉路のあるゲームの勝敗とremotenessの定義の不動点（12頂点まで、自己辺・重複辺あり）、partizan gameの実際に指した勝敗と、定義どおり作った和・負号・整数の形、引き算ゲームの漸化式の直接の延長と周期の総当たり、観測列の始まりと周期の総当たり、Fermatの2冪の規則から作ったnim積と体の法則・位数2^64−1・平方根、Q(ω)の約分しないたすき掛けの値・符号・次数です。
 
 図解は[ゲーム理論の図解](../../visualizations/game_theory/index.html)の 10 件です（Nim・Misère Nim・Grundy 数・DAG ゲーム・周期的な Grundy 数列、閉路のあるゲーム・partizan game・Q(ω)、nim 積・nimber）。C++ と同じ手順で、石数と nimber は BigInt で uint64 の全域を、Q(ω) は BigInt の分数で計算します。C++ ドライバと例・乱択入力（約 9 万件）で値・勝ち手・例外の種類を突き合わせています（`node verify/visualizations/game_theory_model_test.js`）。
 

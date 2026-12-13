@@ -46,4 +46,4 @@ int main() {
 
 [Maximum Independent Set](https://judge.yosupo.jp/problem/maximum_independent_set)の重み付き拡張、1マトロイドの重み付き選択。
 
-両版を全subsetと比較。64頂点の空グラフ、負重み・自己辺も検証。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+両版を全subsetと比較。64頂点の空グラフ、負重み・自己辺も検証。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

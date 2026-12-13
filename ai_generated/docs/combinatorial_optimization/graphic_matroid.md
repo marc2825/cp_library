@@ -44,4 +44,4 @@ int main() {
 
 最大森、色容量付き全域森のMatroid Intersection。
 
-各連結成分の辺数と頂点数から直接判定する全subset比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+各連結成分の辺数と頂点数から直接判定する全subset比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

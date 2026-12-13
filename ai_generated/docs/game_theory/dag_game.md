@@ -42,12 +42,19 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+3 1
+1 2 1
+```
+
 [コンパイルできる例](../../examples/game_theory/dag_game.cpp)。
 
 ## 条件・計算量
 
-構築 O(V+E) 時間・O(V+E) 保持領域。kは列または独立成分の数、nは山数、V/Eは全局面／全合法手の数。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は[共通仕様](README.md#共通仕様)も参照してください。
+構築 O(V+E) 時間・O(V+E) 保持領域。kは独立な駒の数、V/Eは全局面／全合法手の数。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は[共通仕様](README.md#共通仕様)も参照してください。
 
 ## 使用する問題・検証
 
-[AtCoder Educational DP K - Stones](https://atcoder.jp/contests/dp/tasks/dp_k)（石数0..Kを局面としてDAGを構築）形式のローカル検証を用意しました。勝ち手は合法性と相手の敗勢も確認し、Grundyの独立和は積ゲームの完全探索と比較します。[検証入口](../../verify/run_game_theory.py)／[全検証範囲](README.md#ローカル検証)。オンラインACは未確認です。
+[AtCoder Educational DP K - Stones](https://atcoder.jp/contests/dp/tasks/dp_k)（石数0..Kを局面としてDAGを構築）形式のローカル検証を用意しました。独立和の勝敗と勝ち手は、3駒までの積ゲームの完全探索と比べます。[乱択比較](../../verify/game_theory/random_test.cpp)では、勝ち手が添字順で最初に目標へ移せる駒と、その最初の移動先であることも確かめます。[検証入口](../../verify/run_game_theory.py)／[全検証範囲](README.md#ローカル検証)。オンラインACは未確認です。

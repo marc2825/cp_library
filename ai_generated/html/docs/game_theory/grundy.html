@@ -38,11 +38,15 @@ int main(){
     std::cout&lt;&lt;'\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">1
+0 1 2 0
+</code></pre>
 <p><a href="../../../examples/game_theory/grundy.cpp">コンパイルできる例</a>。</p>
 <h2 id="条件計算量">条件・計算量 <a class="heading-anchor" href="#条件計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>mex: O(k) 時間・O(k) 領域、DAG: O(V+E) 時間・O(V) 作業領域。kは列または独立成分の数、nは山数、V/Eは全局面／全合法手の数。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は<a href="README.html#%E5%85%B1%E9%80%9A%E4%BB%95%E6%A7%98">共通仕様</a>も参照してください。</p>
+<p>mex: O(k) 時間・O(k) 領域（kは値の個数）、DAG: O(V+E) 時間・O(V) 作業領域（V/Eは全局面／全合法手の数。Graph版は隣接リストへのコピーでO(V+E)を追加）。標準C++17・namespace cp、外部依存と整数拡張はありません。Graph版だけリポジトリ内の既存Graphを利用します。空・型・例外の規約は<a href="README.html#%E5%85%B1%E9%80%9A%E4%BB%95%E6%A7%98">共通仕様</a>も参照してください。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="https://cses.fi/problemset/task/1098/">CSES Nim Game II</a>（1..3個の除去ではg(x)=x mod 4。小さいDAGの値を周期で参照）形式のローカル検証を用意しました。勝ち手は合法性と相手の敗勢も確認し、Grundyの独立和は積ゲームの完全探索と比較します。<a href="../../../verify/run_game_theory.py">検証入口</a>／<a href="README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">全検証範囲</a>。オンラインACは未確認です。</p>
+<p><a href="https://cses.fi/problemset/task/1098/">CSES Nim Game II</a>（1..3個の除去ではg(x)=x mod 4。小さいDAGの値を周期で参照）形式のローカル検証を用意しました。mexは集合による素朴計算、Grundy数はメモ化した再帰と比べ、トポロジカル順で辺が前から後ろへ向くことも確かめます。<a href="../../../verify/run_game_theory.py">検証入口</a>／<a href="README.html#%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E8%A8%BC">全検証範囲</a>。オンラインACは未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/game_theory/grundy.md">docs/game_theory/grundy.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

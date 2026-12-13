@@ -44,4 +44,4 @@ O(N log C)時間、O(N)入力コピー。Cは座標差の大きさでgcdの費�
 
 整数多角形の内点計数、境界のgcdを使う数え上げ。
 
-小さい座標の全格子点を直接inside/boundaryへ分類して比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+小さい座標の全格子点を直接inside/boundaryへ分類して比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。

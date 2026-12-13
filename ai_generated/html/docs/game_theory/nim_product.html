@@ -23,7 +23,7 @@
 <p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/game_theory/index.html#nim_product">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>nim_product(uint64_t a, uint64_t b) -&gt; uint64_t</code>。全64ビットを使え、オーバーフローする通常の整数積とは異なります。0との積は0、1は単位元。負の整数の暗黙変換を意図せず渡さず、符号なしのnim値を指定してください。独立なゲームの直和の計算は引き続きXORです。</p>
-<p>初回は共有の読み取り専用256×256 byte表を構築します。C++のローカルstaticにより初期化はthread-safe。外部modint・__int128には依存しません。Nimberの除算・逆元・一般の体クラスは今回のA項目に含めていません。</p>
+<p>初回は共有の読み取り専用256×256 byte表を構築します。C++のローカルstaticにより初期化はthread-safe。外部modint・__int128には依存しません。除算・逆元・冪・平方根と体のクラスは<a href="nimber.html">Nimberの体演算</a>にあります。</p>
 <h2 id="usage">Usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &quot;game_theory/nim_product.hpp&quot;

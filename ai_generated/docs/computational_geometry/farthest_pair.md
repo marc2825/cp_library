@@ -44,4 +44,4 @@ O(N log N)時間、O(N)領域。
 
 [AOJ CGL_4_B](https://onlinejudge.u-aizu.ac.jp/problems/CGL_4_B)。
 
-全点対の二乗距離と、元添字・空・一点を比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・AC、ヒューリスティックのスコア改善は未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
+全点対の二乗距離と、元添字・空・一点を比較。 `python3 verify/run_b_21_25.py` / `--sanitize`。単独・重複include、debug/release、使用例と文書usageを検証します。オンライン提出・ACは未確認です。ジャッジの最大制約での時間内完了は、記載した計算量とは別に判断してください。
