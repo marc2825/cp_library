@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/distribution_sampling.hpp
 
 # E-21 Alias法・重み付き抽出・連続分布
 
-[一覧](README.md) / [ヘッダ](../../heuristic_search/distribution_sampling.hpp) / [実行例](../../examples/search_parsing_extensions/distribution_sampling.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#distribution_sampling) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../heuristic_search/distribution_sampling.hpp) / [実行例](../../examples/search_parsing_extensions/distribution_sampling.cpp) / [操作できる図解](../../visualizations/heuristic_search/index.html#distribution_sampling) / [出典](references.md)
 
 Alias列を大小の重みで埋める。非復元抽出は指数時計、連続分布は逆関数とBox–Muller変換を使う。
 

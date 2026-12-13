@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/chokudai_search.hpp
 
 # E-06 Chokudai Search
 
-[一覧](README.md) / [ヘッダ](../../heuristic_search/chokudai_search.hpp) / [実行例](../../examples/search_parsing_extensions/chokudai_search.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#chokudai_search) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../heuristic_search/chokudai_search.hpp) / [実行例](../../examples/search_parsing_extensions/chokudai_search.cpp) / [操作できる図解](../../visualizations/heuristic_search/index.html#chokudai_search) / [出典](references.md)
 
 深さ別queueを消さずに保持し、後の周回でも見送った候補から探索を続ける。
 

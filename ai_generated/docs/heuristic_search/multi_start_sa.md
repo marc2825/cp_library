@@ -7,7 +7,7 @@ documentation_of: //heuristic_search/multi_start_sa.hpp
 
 独立した乱数streamで初期解を生成し、複数回のSAを実行して最良runを選びます。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#multi_start_sa) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#multi_start_sa) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

@@ -7,7 +7,7 @@ documentation_of: //heuristic_search/incremental_score.hpp
 
 Moveだけを提案し、スコア差分とin-placeの状態更新・巻き戻しで探索します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#incremental) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#incremental_score) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

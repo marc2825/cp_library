@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../heuristic_search/beam_search_unique.hpp"><code>heuristic_search/beam_search_unique.hpp</code></a></p><h1 id="beam-searchの重複除去">Beam Searchの重複除去</h1>
 <p>同じ深さの候補をkeyで統合し、各keyの最良候補を残してからBeam幅を制限します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#beam_unique">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/heuristic_search/index.html#beam_search_unique">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>beam_search_unique(initial,evaluate,expand,key_of, options={}, hash={}, equal={}) -&gt; BeamSearchResult&lt;State,Score&gt;</code>。既存のBeamSearchOptionsと結果型を共有します。<code>beam_search</code>は従来どおり重複を残します。</p>
 <p>全ての生成候補を評価し、score順に安定ソートして、同じkeyの最良1個を残します。同点は生成順（親の順・子の順）。その後widthまで選びます。異なる深さの同じkeyは除去しません。keyの同値性が探索上適切なことは利用者が保証します。</p>

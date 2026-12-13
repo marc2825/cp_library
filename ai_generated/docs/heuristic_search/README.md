@@ -8,20 +8,20 @@ S項目を[heuristic_search/all.hpp](../../heuristic_search/all.hpp)へまとめ
 |---|---|---|
 | [乱数生成器](random.md) | raw/real O(1)、整数範囲は期待O(1)、shuffle期待O(n) | [操作](../../visualizations/heuristic_search/index.html#random) |
 | [Timer](timer.md) | 各操作O(1) | [操作](../../visualizations/heuristic_search/index.html#timer) |
-| [Simulated Annealing](simulated_annealing.md) | I回の提案・評価と状態コピー | [操作](../../visualizations/heuristic_search/index.html#annealing) |
-| [Beam Search](beam_search.md) | 各深さの候補数Cに対して通常O(C log C) | [操作](../../visualizations/heuristic_search/index.html#beam) |
-| [局所探索](local_search.md) | I回の近傍生成・評価、最大B近傍ならO(IB)回の評価 | [操作](../../visualizations/heuristic_search/index.html#local) |
+| [Simulated Annealing](simulated_annealing.md) | I回の提案・評価と状態コピー | [操作](../../visualizations/heuristic_search/index.html#simulated_annealing) |
+| [Beam Search](beam_search.md) | 各深さの候補数Cに対して通常O(C log C) | [操作](../../visualizations/heuristic_search/index.html#beam_search) |
+| [局所探索](local_search.md) | I回の近傍生成・評価、最大B近傍ならO(IB)回の評価 | [操作](../../visualizations/heuristic_search/index.html#local_search) |
 
 [E全8項目のAPI・使用例・検証](../search_parsing_extensions/README.md)を追加しました。
 
-- [汎用Undo Manager・スコア検算](../search_parsing_extensions/undo_manager.md)
-- [IndexSet・一様ランダム選択](../search_parsing_extensions/index_set.md)
-- [TSPの2-opt・Or-opt](../search_parsing_extensions/tsp_neighborhood.md)
-- [SA受理判定の対数テーブル](../search_parsing_extensions/fast_annealing_acceptance.md)
-- [差分更新型Beam Search](../search_parsing_extensions/delta_beam_search.md)
-- [Chokudai Search](../search_parsing_extensions/chokudai_search.md)
-- [多点並列探索・並列Multi-Start SA](../search_parsing_extensions/parallel_search.md)
-- [Alias法・重み付き抽出・連続分布](../search_parsing_extensions/distribution_sampling.md)
+- [汎用Undo Manager・スコア検算](../search_parsing_extensions/undo_manager.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#undo_manager)
+- [IndexSet・一様ランダム選択](../search_parsing_extensions/index_set.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#index_set)
+- [TSPの2-opt・Or-opt](../search_parsing_extensions/tsp_neighborhood.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#tsp_neighborhood)
+- [SA受理判定の対数テーブル](../search_parsing_extensions/fast_annealing_acceptance.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#fast_annealing_acceptance)
+- [差分更新型Beam Search](../search_parsing_extensions/delta_beam_search.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#delta_beam_search)
+- [Chokudai Search](../search_parsing_extensions/chokudai_search.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#chokudai_search)
+- [多点並列探索・並列Multi-Start SA](../search_parsing_extensions/parallel_search.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#parallel_search)
+- [Alias法・重み付き抽出・連続分布](../search_parsing_extensions/distribution_sampling.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#distribution_sampling)
 
 ## 共通仕様
 
@@ -47,25 +47,27 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 7ヘッダの単独・重複includeと不正型拒否、他カテゴリとの逆順include・複数翻訳単位、5使用例を検証。C++では局所探索24,060ケース、Beam 2,000ケース、SA 800ケースを独立シミュレーションと比較します。Pythonでは任意精度64ビット乱数・範囲と3探索の1,550ケースを照合。debug/release、ASan/UBSan対応。時計は待機せず模擬Clockで境界を検査し、20万回の改善、幅200・深さ200、64ビット極値も扱います。
 
-ヒューリスティックの解品質は固定出力のAC判定と異なるため、オンラインジャッジ用PROBLEMを仮置きせず、ローカルの決定的プロトコルで検証します。オンライン提出・ACやスコア改善は未確認です。図解は64ビット乱数、模擬時計、左右近傍を使う3探索の5モードです。
+ヒューリスティックの解品質は固定出力のAC判定と異なるため、オンラインジャッジ用PROBLEMを仮置きせず、ローカルの決定的プロトコルで検証します。オンライン提出・ACやスコア改善は未確認です。通常・ASan/UBSan/LeakSanitizerのdebug/releaseで成功しています。
 
-通常・ASan/UBSan/LeakSanitizerのdebug/release、全24カテゴリの図解モデル、5モードのブラウザ検証が成功。図解モデルは26,367入力・110,981スナップショット・25拒否条件を独立解と比較します。ブラウザは採否・期限・同点と重複・候補削減・局所最適・再生・入力拒否、SVGの描画範囲と390px幅を確認しています。
+図解は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html)の 22 件です（乱数・Timer・分布からのサンプリング・IndexSet・Zobrist hash・Undo Manager、局所探索・焼きなまし・tabu search・TSP の近傍・差分評価の焼きなまし・表引きの採択判定・温度の調整・近傍の重み付き選択、多点スタート・並列の多点スタート・多腕バンディット・パラメータ調整、ビームサーチ・重複を除くビームサーチ・差分のビームサーチ・chokudai search）。C++ と同じ手順で、乱数は BigInt で 64 ビットの全域を、バンディットの UCB の値は long double の丸めまで計算します。探索の問題は位置ごとのスコアと移動幅の小さな地形、2 次元の点の巡回路、整数に手を足していく問題です。C++ ドライバと例・乱択入力（約 55 万件）で値・経路・例外の種類を突き合わせています（`node verify/visualizations/heuristic_search_model_test.js`）。long double の温度や平均は相対 10^−9、連続分布の値は相対 10^−15 程度まで許します。
+
+図解のモデルテストは C++ の出力 169 件とページの例 107 件のほか、SplitMix64 の既知の値と別実装・alias 表が表す確率（整数で正確に）・IndexSet・Undo・tabu search・ビームサーチの素朴な実装・巡回路の長さの再計算・局所最適と最良値の定義・並列と逐次の一致・chokudai search が探索し尽くしたときの深さごとの最適値（総当たり）と、乱択で 4,950 回比べます。
 
 ## 3.21〜3.25 A項目の補完
 
-- [Zobrist Hash](zobrist_hash.md) / [操作できる図解](../../visualizations/final_a/index.html#zobrist)
-- [Tabu Search](tabu_search.md) / [操作できる図解](../../visualizations/final_a/index.html#tabu)
-- [Beam Searchの重複除去](beam_search_unique.md) / [操作できる図解](../../visualizations/final_a/index.html#beam_unique)
-- [スコア差分更新とapply/undo](incremental_score.md) / [操作できる図解](../../visualizations/final_a/index.html#incremental)
+- [Zobrist Hash](zobrist_hash.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#zobrist_hash)
+- [Tabu Search](tabu_search.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#tabu_search)
+- [Beam Searchの重複除去](beam_search_unique.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#beam_search_unique)
+- [スコア差分更新とapply/undo](incremental_score.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#incremental_score)
 
 [追加APIの条件・検証一覧](../final_a/README.md)。`python3 verify/run_final_a.py` / `--sanitize` / `make verify-final-a`。
 
 ## 3.21〜3.25 B項目
 
-- [Multi-Start SA](multi_start_sa.md) / [操作できる図解](../../visualizations/b_21_25/index.html#multi_start_sa)
-- [温度制御・採用率の較正](temperature_control.md) / [操作できる図解](../../visualizations/b_21_25/index.html#temperature_control)
-- [パラメータチューニング](parameter_tuning.md) / [操作できる図解](../../visualizations/b_21_25/index.html#parameter_tuning)
-- [多腕バンディット](multi_armed_bandit.md) / [操作できる図解](../../visualizations/b_21_25/index.html#multi_armed_bandit)
-- [焼きなましの近傍管理](neighborhood_manager.md) / [操作できる図解](../../visualizations/b_21_25/index.html#neighborhood_manager)
+- [Multi-Start SA](multi_start_sa.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#multi_start_sa)
+- [温度制御・採用率の較正](temperature_control.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#temperature_control)
+- [パラメータチューニング](parameter_tuning.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#parameter_tuning)
+- [多腕バンディット](multi_armed_bandit.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#multi_armed_bandit)
+- [焼きなましの近傍管理](neighborhood_manager.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#neighborhood_manager)
 
 [全28項目のAPI・条件・比較検証](../b_21_25/README.md)。`python3 verify/run_b_21_25.py` / `--sanitize` / `make verify-b-21-25`。

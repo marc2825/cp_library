@@ -3,8 +3,25 @@
   const moved=window.MovedVisualizations;
   if(moved.redirect('search_parsing_extensions'))return;
   const model=window.SearchParsingModel,$=id=>document.getElementById(id);
-  // 新しい UI のページへ移したモードは選択肢から外す（構文解析の 3 件は parsing のページへ）
-  const first=model.modes.find(mode=>moved.kept('search_parsing_extensions',mode.id)).id;
+  // 構文解析の 3 件は parsing、探索の 8 件は heuristic_search の新しいページへ移した。古い URL は転送する
+  const modes=model.modes.filter(mode=>moved.kept('search_parsing_extensions',mode.id));
+  // すべての図解を移したので、移した先の一覧だけを出す
+  if(!modes.length){
+    const list=document.createElement('ul');list.id='moved-list';
+    for(const mode of model.modes){
+      const target=moved.target('search_parsing_extensions',mode.id);if(!target)continue;
+      const item=document.createElement('li'),link=document.createElement('a');
+      link.href=`../${target}/index.html#${encodeURIComponent(moved.renamed('search_parsing_extensions',mode.id))}`;link.textContent=mode.title;
+      item.append(link,` → ${moved.NAMES[target]||target}`);list.append(item);
+    }
+    const notice=document.createElement('section');notice.className='controls';notice.id='moved-notice';
+    const heading=document.createElement('h2');heading.textContent='図解を移した先';
+    notice.append(heading,list);
+    document.querySelector('.intro').textContent=`このページの図解 ${model.modes.length} 件は、分野ごとの新しい図解ページへ移しました。下の一覧から開けます。`;
+    document.querySelector('.layout').replaceWith(notice);
+    return;
+  }
+  const first=modes[0].id;
   let state=null,index=0,timer=null;
   for(const mode of model.modes){if(!moved.kept('search_parsing_extensions',mode.id))continue;const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}

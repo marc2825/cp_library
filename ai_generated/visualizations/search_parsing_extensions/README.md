@@ -1,6 +1,8 @@
 # E/Xの操作できる図解
 
-[開く](index.html) / [API・検証](../../docs/search_parsing_extensions/README.md) / [図解一覧](../index.html)
+[移した先の一覧](index.html) / [API・検証](../../docs/search_parsing_extensions/README.md) / [図解一覧](../index.html)
+
+> 探索の 8 件（[undo_manager](../heuristic_search/index.html#undo_manager)・[index_set](../heuristic_search/index.html#index_set)・[tsp_neighborhood](../heuristic_search/index.html#tsp_neighborhood)・[fast_annealing_acceptance](../heuristic_search/index.html#fast_annealing_acceptance)・[delta_beam_search](../heuristic_search/index.html#delta_beam_search)・[chokudai_search](../heuristic_search/index.html#chokudai_search)・[parallel_search](../heuristic_search/index.html#parallel_search)・[distribution_sampling](../heuristic_search/index.html#distribution_sampling)）は、新しい UI の[探索・ヒューリスティックの図解](../heuristic_search/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。これで 11 件すべてを移したので、このページは移した先の一覧を出し、古い URL で開くと移動先へ転送します。下の記述は移す前の記録です。移動先の「図で省略していること」が最新です。
 
 > 構文解析の 3 件（[expression_parser](../parsing/index.html#expression_parser)・[automata](../parsing/index.html#automata)・[regex_nfa](../parsing/index.html#regex_nfa)）は、新しい UI の[構文解析の図解](../parsing/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 

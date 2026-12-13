@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/simulated_annealing.hpp
 
 # Simulated Annealing
 
-[カテゴリ](README.md) / [実装](../../heuristic_search/simulated_annealing.hpp) / [使用例](../../examples/heuristic_search/simulated_annealing.cpp) / [図解](../../visualizations/heuristic_search/index.html#annealing) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../heuristic_search/simulated_annealing.hpp) / [使用例](../../examples/heuristic_search/simulated_annealing.cpp) / [図解](../../visualizations/heuristic_search/index.html#simulated_annealing) / [一次資料](references.md)
 
 改善・同点を必ず採用し、悪化幅lossをexp(−loss/T)の確率で採用します。現在解から悪化しても最良解のコピーを残します。実装は反復予算つきの有限探索で、大域最適への収束を保証しません。
 

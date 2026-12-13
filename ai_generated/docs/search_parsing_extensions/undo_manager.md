@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/undo_manager.hpp
 
 # E-01 汎用Undo Manager・スコア検算
 
-[一覧](README.md) / [ヘッダ](../../heuristic_search/undo_manager.hpp) / [実行例](../../examples/search_parsing_extensions/undo_manager.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#undo_manager) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../heuristic_search/undo_manager.hpp) / [実行例](../../examples/search_parsing_extensions/undo_manager.cpp) / [操作できる図解](../../visualizations/heuristic_search/index.html#undo_manager) / [出典](references.md)
 
 変更前の値や逆操作を記録し、履歴の末尾から逆順に戻す。スコア差分は全再計算と照合する。
 

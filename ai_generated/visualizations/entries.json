@@ -2,62 +2,6 @@
  "_comment": "図解一覧 visualizations/index.html の元データ。項目を追加・修正したら python3 tools/build_visualization_index.py で再生成する。分野・解説・実装は verify/*/manifest.json と catalog/features.json から自動で決まり、決まらない項目だけ category/doc/source を指定する。",
  "entries": [
   {
-   "page": "search_parsing_extensions",
-   "mode": "undo_manager",
-   "code": "E-01",
-   "title": "汎用Undo Manager・スコア検算",
-   "summary": "変更前の値や逆操作を記録し、履歴の末尾から逆順に戻す。スコア差分は全再計算と照合する。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "index_set",
-   "code": "E-02",
-   "title": "IndexSet・一様ランダム選択",
-   "summary": "密な配列と逆位置を持ち、削除位置へ末尾の要素を移して穴を埋める。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "tsp_neighborhood",
-   "code": "E-03",
-   "title": "TSPの2-opt・Or-opt",
-   "summary": "取り除く辺と加える辺だけで差分を求め、列の反転・回転で巡回路を変更する。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "fast_annealing_acceptance",
-   "code": "E-04",
-   "title": "SA受理判定の対数テーブル",
-   "summary": "均等な確率区間の中点について−log(u)を前計算し、loss<T×閾値で採否を決める。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "delta_beam_search",
-   "code": "E-05",
-   "title": "差分更新型Beam Search",
-   "summary": "候補木の共通prefixをDFSし、辺をapply/undoしながら状態を共有する。残す候補だけを次のfrontierへ進める。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "chokudai_search",
-   "code": "E-06",
-   "title": "Chokudai Search",
-   "summary": "深さ別queueを消さずに保持し、後の周回でも見送った候補から探索を続ける。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "parallel_search",
-   "code": "E-20",
-   "title": "多点並列探索・並列Multi-Start SA",
-   "summary": "開始点ごとに乱数系列を固定して並列に探索し、終了後にrun番号順で最良解を選ぶ。"
-  },
-  {
-   "page": "search_parsing_extensions",
-   "mode": "distribution_sampling",
-   "code": "E-21",
-   "title": "Alias法・重み付き抽出・連続分布",
-   "summary": "Alias列を大小の重みで埋める。非復元抽出は指数時計、連続分布は逆関数とBox–Muller変換を使う。"
-  },
-  {
    "page": "combinatorial_optimization",
    "mode": "hungarian",
    "title": "ハンガリアン法 hungarian（割当問題）",
@@ -1092,36 +1036,6 @@
    "summary": "入力を変えて演算の中間値と境界条件を追います。"
   },
   {
-   "page": "b_21_25",
-   "mode": "multi_start_sa",
-   "title": "Multi-Start SA",
-   "summary": "独立した乱数streamで初期解を生成し、複数回のSAを実行して最良runを選びます。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "temperature_control",
-   "title": "温度制御・採用率の較正",
-   "summary": "悪化幅の標本から温度を較正し、観測した悪化手の採用率で温度を調整します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "parameter_tuning",
-   "title": "パラメータチューニング",
-   "summary": "設定のCartesian gridを作り、全設定に同じseed列を適用して平均スコアを比較します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "multi_armed_bandit",
-   "title": "多腕バンディット",
-   "summary": "各armの平均報酬を保持し、UCB1またはepsilon-greedyで次のarmを選びます。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "neighborhood_manager",
-   "title": "焼きなましの近傍管理",
-   "summary": "近傍ごとの重みを管理して選択し、採用数・最良改善数を記録します。SAへ直接接続する版も提供します。"
-  },
-  {
    "page": "b_1_6",
    "mode": "fractional_cascading",
    "title": "Fractional Cascading",
@@ -1162,30 +1076,6 @@
    "mode": "range_set",
    "title": "連続区間集合の管理",
    "summary": "3.6のRangeSetを共有し、半開区間の和集合を動的に管理します。接している区間も統合します。"
-  },
-  {
-   "page": "final_a",
-   "mode": "zobrist",
-   "title": "Zobrist Hash",
-   "summary": "位置と値に乱数を割り当て、盤面の1位置の変更をXORだけで更新します。"
-  },
-  {
-   "page": "final_a",
-   "mode": "tabu",
-   "title": "Tabu Search",
-   "summary": "最近訪問した状態への戻りを一時的に禁止し、悪化する手も採用して探索します。"
-  },
-  {
-   "page": "final_a",
-   "mode": "beam_unique",
-   "title": "Beam Searchの重複除去",
-   "summary": "同じ深さの候補をkeyで統合し、各keyの最良候補を残してからBeam幅を制限します。"
-  },
-  {
-   "page": "final_a",
-   "mode": "incremental",
-   "title": "スコア差分更新とapply/undo",
-   "summary": "Moveだけを提案し、スコア差分とin-placeの状態更新・巻き戻しで探索します。"
   },
   {
    "page": "a_priority",
@@ -5203,32 +5093,186 @@
   {
    "page": "heuristic_search",
    "mode": "random",
-   "title": "乱数生成器",
-   "summary": "64ビットの状態と混合、偏りを除く棄却を追います。"
+   "title": "乱数生成器 Random（SplitMix64）",
+   "summary": "64 ビットの状態に定数を足し、xor シフトと掛け算で混ぜます。uniform は下の端数を棄却して剰余の偏りをなくし、integer・real・shuffle もこの列から作ります。",
+   "source": "heuristic_search/random.hpp",
+   "doc": "docs/heuristic_search/random.md"
   },
   {
    "page": "heuristic_search",
    "mode": "timer",
-   "title": "Timer",
-   "summary": "模擬時計を進め、経過・残り・期限ちょうどを確認します。"
+   "title": "Timer（経過時間と期限）",
+   "summary": "模擬の時計を進めて elapsed・remaining・expired・progress を追います。期限は 経過 ≥ 制限 なのでちょうどで期限切れになり、reset(秒) は制限も変えます。",
+   "source": "heuristic_search/timer.hpp",
+   "doc": "docs/heuristic_search/timer.md"
   },
   {
    "page": "heuristic_search",
-   "mode": "annealing",
-   "title": "Simulated Annealing",
-   "summary": "温度と乱数で悪化を受け入れ、現在解と最良解を追います。"
+   "mode": "distribution_sampling",
+   "code": "E-21",
+   "title": "分布からのサンプリング AliasSampler / 重み付き非復元抽出 / 連続分布",
+   "summary": "重みの大小の組で Alias 表を埋めて O(1) で引きます。非復元抽出は指数時計の鍵の小さい順、連続分布は逆関数と Box–Muller 変換で作ります。",
+   "source": "heuristic_search/distribution_sampling.hpp",
+   "doc": "docs/search_parsing_extensions/distribution_sampling.md"
   },
   {
    "page": "heuristic_search",
-   "mode": "beam",
-   "title": "Beam Search",
-   "summary": "各深さの候補を幅で削り、同点順と重複を確認します。"
+   "mode": "index_set",
+   "code": "E-02",
+   "title": "IndexSet（O(1) の追加・削除・一様な選択）",
+   "summary": "密な配列と各要素の位置を持ち、削除は末尾の要素を穴へ移して O(1) にします。一様な選択は配列の位置を 1 つ引くだけです。",
+   "source": "heuristic_search/index_set.hpp",
+   "doc": "docs/search_parsing_extensions/index_set.md"
   },
   {
    "page": "heuristic_search",
-   "mode": "local",
-   "title": "局所探索",
-   "summary": "最初の改善と最良改善を切り替え、局所最適まで進みます。"
+   "mode": "zobrist_hash",
+   "title": "Zobrist hash（盤面の差分ハッシュ）",
+   "summary": "位置と値の組ごとに 64 ビットの乱数を割り当て、1 か所の変更は古い値と新しい値の乱数を XOR するだけでハッシュを更新します。",
+   "source": "heuristic_search/zobrist_hash.hpp",
+   "doc": "docs/heuristic_search/zobrist_hash.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "undo_manager",
+   "code": "E-01",
+   "title": "Undo Manager（変更の記録・巻き戻し・トランザクション）",
+   "summary": "変更前の値を履歴に積み、undo・snapshot までの rollback・トランザクションの abort で、履歴の末尾から逆順に戻します。",
+   "source": "heuristic_search/undo_manager.hpp",
+   "doc": "docs/search_parsing_extensions/undo_manager.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "local_search",
+   "title": "局所探索 local_search（first / best improvement）",
+   "summary": "best は近傍を全部調べて最良へ、first は最初に良くなった近傍へ移ります。良くなる近傍がなくなれば局所最適で止まります。",
+   "source": "heuristic_search/local_search.hpp",
+   "doc": "docs/heuristic_search/local_search.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "simulated_annealing",
+   "title": "焼きなまし simulated_annealing",
+   "summary": "温度を幾何的または線形に下げながら、悪化 Δ の近傍を確率 exp(−Δ/T) で受け入れ、現在解と最良解を追います。",
+   "source": "heuristic_search/simulated_annealing.hpp",
+   "doc": "docs/heuristic_search/simulated_annealing.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "tabu_search",
+   "title": "tabu search",
+   "summary": "訪れた状態を tenure の走査の間禁止し、禁止されていない最良の近傍へ悪化してでも移ります。全体の最良を更新する手は禁止でも許します（aspiration）。",
+   "source": "heuristic_search/tabu_search.hpp",
+   "doc": "docs/heuristic_search/tabu_search.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "tsp_neighborhood",
+   "code": "E-03",
+   "title": "TSP の近傍 2-opt / Or-opt（差分と適用）",
+   "summary": "2-opt は区間の反転、Or-opt はブロックの移動です。取り除く辺と加える辺だけから長さの差分を求めてから、巡回路を変えます。",
+   "source": "heuristic_search/tsp_neighborhood.hpp",
+   "doc": "docs/search_parsing_extensions/tsp_neighborhood.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "incremental_score",
+   "title": "差分評価の焼きなまし simulated_annealing_delta / try_scored_move",
+   "summary": "手のスコア差分だけを計算し、採用なら apply、不採用なら undo する焼きなましを、2-opt の巡回路で追います。",
+   "source": "heuristic_search/incremental_score.hpp",
+   "doc": "docs/heuristic_search/incremental_score.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "fast_annealing_acceptance",
+   "code": "E-04",
+   "title": "表引きの採択判定 FastAnnealingAcceptance",
+   "summary": "均等な確率区間の中点の −log(u) を表にしておき、引いた閾値と 悪化 / 温度 を比べて採否を決めます。exp を毎回計算しません。",
+   "source": "heuristic_search/fast_annealing_acceptance.hpp",
+   "doc": "docs/search_parsing_extensions/fast_annealing_acceptance.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "temperature_control",
+   "title": "温度の調整 calibrate_annealing_temperature / AcceptanceTemperatureController",
+   "summary": "悪化幅の標本の平均採択率が目標になる温度を log 温度の二分探索で求めます。controller は観測した採択率と目標の差だけ log 温度を動かします。",
+   "source": "heuristic_search/temperature_control.hpp",
+   "doc": "docs/heuristic_search/temperature_control.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "neighborhood_manager",
+   "title": "近傍の重み付き選択 NeighborhoodManager / managed_simulated_annealing",
+   "summary": "近傍を重みに比例して選び、近傍ごとに採用・改善を数えて重みを適応させます。managed_simulated_annealing は選んだ近傍で焼きなましをします。",
+   "source": "heuristic_search/neighborhood_manager.hpp",
+   "doc": "docs/heuristic_search/neighborhood_manager.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "multi_start_sa",
+   "title": "多点スタートの焼きなまし multi_start_sa",
+   "summary": "run ごとに seed から独立な乱数列を作って初期解と焼きなましを繰り返し、最良の run を選びます。",
+   "source": "heuristic_search/multi_start_sa.hpp",
+   "doc": "docs/heuristic_search/multi_start_sa.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "parallel_search",
+   "code": "E-20",
+   "title": "並列の多点スタート parallel_multi_start / parallel_multi_start_sa",
+   "summary": "run ごとの乱数列を固定して worker に配り、終わってから run の番号順に最良を選ぶので、worker の数によらず逐次と同じ結果になります。",
+   "source": "heuristic_search/parallel_search.hpp",
+   "doc": "docs/search_parsing_extensions/parallel_search.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "multi_armed_bandit",
+   "title": "多腕バンディット MultiArmedBandit（UCB1 / ε-greedy）",
+   "summary": "腕ごとの平均報酬と回数を持ち、UCB1 は 平均 + c√(ln N / n) の最大、ε-greedy は確率 ε で一様に、それ以外は平均の最大の腕を選びます。",
+   "source": "heuristic_search/multi_armed_bandit.hpp",
+   "doc": "docs/heuristic_search/multi_armed_bandit.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "parameter_tuning",
+   "title": "パラメータ調整 parameter_grid / tune_parameters",
+   "summary": "候補の直積で設定のグリッドを作り、どの設定にも同じ seed の列を使って焼きなましの平均スコアを比べます。",
+   "source": "heuristic_search/parameter_tuning.hpp",
+   "doc": "docs/heuristic_search/parameter_tuning.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "beam_search",
+   "title": "ビームサーチ beam_search",
+   "summary": "深さごとに候補をすべて展開し、スコアの良い width 個だけを次の frontier に残します。",
+   "source": "heuristic_search/beam_search.hpp",
+   "doc": "docs/heuristic_search/beam_search.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "beam_search_unique",
+   "title": "重複を除くビームサーチ beam_search_unique",
+   "summary": "同じ深さの候補を key でまとめて key ごとの最良だけを残し、それから幅で削ります。",
+   "source": "heuristic_search/beam_search_unique.hpp",
+   "doc": "docs/heuristic_search/beam_search_unique.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "delta_beam_search",
+   "code": "E-05",
+   "title": "差分のビームサーチ delta_beam_search",
+   "summary": "候補を木で持ち、共通の prefix を DFS しながら手を apply・undo して状態を共有します。残す候補だけを次の深さへ進めます。",
+   "source": "heuristic_search/delta_beam_search.hpp",
+   "doc": "docs/search_parsing_extensions/delta_beam_search.md"
+  },
+  {
+   "page": "heuristic_search",
+   "mode": "chokudai_search",
+   "code": "E-06",
+   "title": "chokudai search",
+   "summary": "深さごとの優先度付きキューを消さずに持ち、周回のたびに各深さから少しずつ展開して、前の周回で見送った候補からも探索を続けます。",
+   "source": "heuristic_search/chokudai_search.hpp",
+   "doc": "docs/search_parsing_extensions/chokudai_search.md"
   }
  ]
 }

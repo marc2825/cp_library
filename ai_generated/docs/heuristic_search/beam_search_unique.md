@@ -7,7 +7,7 @@ documentation_of: //heuristic_search/beam_search_unique.hpp
 
 同じ深さの候補をkeyで統合し、各keyの最良候補を残してからBeam幅を制限します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#beam_unique) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#beam_search_unique) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

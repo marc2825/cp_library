@@ -7,7 +7,7 @@ documentation_of: //heuristic_search/zobrist_hash.hpp
 
 位置と値に乱数を割り当て、盤面の1位置の変更をXORだけで更新します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#zobrist) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#zobrist_hash) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

@@ -7,7 +7,7 @@ documentation_of: //heuristic_search/neighborhood_manager.hpp
 
 近傍ごとの重みを管理して選択し、採用数・最良改善数を記録します。SAへ直接接続する版も提供します。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#neighborhood_manager) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#neighborhood_manager) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

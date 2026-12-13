@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/index_set.hpp
 
 # E-02 IndexSet・一様ランダム選択
 
-[一覧](README.md) / [ヘッダ](../../heuristic_search/index_set.hpp) / [実行例](../../examples/search_parsing_extensions/index_set.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#index_set) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../heuristic_search/index_set.hpp) / [実行例](../../examples/search_parsing_extensions/index_set.cpp) / [操作できる図解](../../visualizations/heuristic_search/index.html#index_set) / [出典](references.md)
 
 密な配列と逆位置を持ち、削除位置へ末尾の要素を移して穴を埋める。
 
