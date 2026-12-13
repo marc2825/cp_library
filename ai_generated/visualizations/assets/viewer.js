@@ -304,7 +304,8 @@
         els.searchResults));
     els.dialog.addEventListener("click", event => { if (event.target === els.dialog) els.dialog.close(); });
 
-    doc.body.replaceChildren(header, body, els.dialog);
+    // data-persist の要素（GitHub Pages で入れる「制作途中」のバナー、tools/build_pages.py）は先頭に残す。
+    doc.body.replaceChildren(...doc.body.querySelectorAll(":scope > [data-persist]"), header, body, els.dialog);
     updateThemeButton();
   }
 

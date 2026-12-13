@@ -23,9 +23,10 @@ python3 "$CP_LIBRARY/tools/cplib.py" bundle main.cpp -o submission.cpp --check
 
 ## ドキュメントと図解の見方
 
-- **図解**：[visualizations/index.html](visualizations/index.html) をブラウザで直接開きます（サーバー・外部通信は不要）。分野別の目次・検索・A–Z 索引から探せます。GitHub 上では HTML が表示されないので、手元で開いてください。
-- **ドキュメント**：`docs/` などの Markdown は GitHub・VS Code でそのまま読めます。ブラウザで図解と行き来するときは、変換済みの [html/README.html](html/README.html) から辿ります。
+- **図解**：Web 版の [図解一覧](https://marc2825.github.io/cp_library/visualizations/index.html)（GitHub Pages）をブラウザで開けます。手元では [visualizations/index.html](visualizations/index.html) を直接開きます（サーバー・外部通信は不要）。分野別の目次・検索・A–Z 索引から探せます。
+- **ドキュメント**：`docs/` などの Markdown は GitHub・VS Code でそのまま読めます。ブラウザで図解と行き来するときは、Web 版の [文書の入口](https://marc2825.github.io/cp_library/html/README.html) か、手元で変換済みの [html/README.html](html/README.html) から辿ります。
 - **更新**：Markdown や [visualizations/entries.json](visualizations/entries.json) を変えたら `make site` で再生成し、`make check-site` で最新か確認します（`python3 -m pip install markdown-it-py` が必要）。`html/` と `visualizations/index.html` は生成物なので直接編集しません。
+- **Web 版**：main に push すると [.github/workflows/pages.yml](../.github/workflows/pages.yml) が `tools/build_pages.py` でサイトを組み立てて公開します。公開版だけ、ページ上部に制作途中のバナーが付き、ヘッダや examples へのリンクは GitHub のファイル表示を開きます。手元で確かめるときは `make pages`（出力は `build/pages`）。
 
 ## カテゴリ別ライブラリ
 

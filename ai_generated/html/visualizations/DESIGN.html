@@ -396,6 +396,10 @@
 <td><a href="../../visualizations/assets/entries.js">assets/entries.js</a></td>
 <td>「図解を名前で開く」の検索用データ。<code>tools/build_visualization_index.py</code> が <code>entries.json</code> から作る</td>
 </tr>
+<tr>
+<td><a href="../../visualizations/assets/doc-links.js">assets/doc-links.js</a></td>
+<td><code>.md</code> へのリンクを <code>html/</code> の変換済みページへ向け直す。GitHub Pages 版（<code>&lt;meta name=&quot;cp-source-base&quot;&gt;</code> があるページ）では、ヘッダなどサイトに置かないファイルへのリンクを GitHub のファイル表示へ向ける</td>
+</tr>
 </tbody>
 </table></div>
 <p>各ページの <code>app.js</code> は図解ごとの定義（入力欄、操作、例、押さえること、図で省略していること、図の描き方）だけを持ちます。定義の項目は <code>viewer.js</code> の先頭にまとめています。</p>
@@ -413,6 +417,7 @@
 <li>ページは分野ごとにまとめ直し、<code>b_1_6</code> のような作業バッチ単位のページは残しません。URL が変わるページは、<a href="../../visualizations/entries.json">entries.json</a> と一覧、<code>docs/</code> からのリンクを同じ変更で直します。</li>
 <li>各ページの browser test（<code>verify/visualizations/*_browser_test.mjs</code>）は要素の id に依存しています。載せ替えるときは id を保つか、同じ変更でテストを直します。</li>
 <li>変更後は <code>make site</code> で一覧と <code>html/</code> を作り直し、<code>make check-site</code> を通します。</li>
+<li>GitHub Pages 版は <code>tools/build_pages.py</code> が組み立て、各ページの <code>body</code> の先頭に「制作途中」のバナー（<code>data-persist</code> 付き）を入れます。<code>viewer.js</code> は枠を作るときにこの要素を残します。<code>body</code> を作り直す処理を足すときも残してください。手元では <code>make pages</code> で <code>build/pages</code> に組み立てて確かめられます。</li>
 </ul>
 <h2 id="採用しなかった案">採用しなかった案 <a class="heading-anchor" href="#採用しなかった案" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
