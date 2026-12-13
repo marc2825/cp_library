@@ -13,7 +13,7 @@ documentation_of: //numerical_analysis/root_finding.hpp
 
 `newton(f, derivative, start, RootOptions)` → RootResult。
 
-RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。Newton法が検出する失敗は導関数0（zero_derivative）と更新の停止（stagnation）だけです。循環は検出せず、反復・評価の上限で止まります。区間の保証はありません。コールバック例外は伝播。
+RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。Newton法が検出する失敗は、導関数0（zero_derivative）、更新の停止（stagnation）、非有限な評価値・更新（non_finite）です。循環は検出せず、反復・評価の上限で止まります。区間の保証はありません。コールバック例外は伝播。
 
 `newton(f,derivative,start,RootOptions)`。x←x−f(x)/f′(x) で更新します。単純根の近傍では速く収束しますが、初期値からの大域収束・区間内への保持は保証しません。`bracketed=false`、lower=upper=root（最後に受け入れた反復点。次の点のf(x)が非有限なら1つ前の点のまま）です。
 

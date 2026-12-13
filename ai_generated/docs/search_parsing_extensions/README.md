@@ -2,7 +2,7 @@
 
 [探索カテゴリ](../heuristic_search/README.md) / [構文解析カテゴリ](../parsing/README.md) / 図解（E の 8 件は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#undo_manager)へ、X の 3 件は[構文解析の図解](../../visualizations/parsing/index.html)へ移しました） / [一次資料](references.md)
 
-E-01〜E-06・E-20〜E-21の8項目とX-01〜X-03の3項目を整備しました。E-07〜E-19の行はありません。E-21のAlias法・重み付き非復元抽出・正規/指数/切断指数分布はユーザー承認済みの範囲です。C++17・namespace cp、0始まり/半開区間、Eはheuristic_search/all.hpp、Xはparsing/all.hppで公開します。
+E-01〜E-06・E-20〜E-21の8項目とX-01〜X-03の3項目を整備しました。E-07〜E-19の行はありません。E-21はAlias法・重み付き非復元抽出・正規/指数/切断指数分布を扱います。C++17・namespace cp、0始まり/半開区間、Eはheuristic_search/all.hpp、Xはparsing/all.hppで公開します。
 
 | ID | API・説明 | 主な用途 |
 |---|---|---|
