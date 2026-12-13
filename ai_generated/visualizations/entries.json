@@ -2232,7 +2232,7 @@
    "mode": "csr_graph",
    "title": "CSR（Compressed Sparse Row）の隣接表",
    "summary": "辺を始点ごとに数えて累積和で範囲を決め、1 本の配列に arc を詰める CSR の隣接表を作ります。無向の辺は rev で結びます。",
-   "source": "graph/csr_graph.hpp",
+   "source": "graph_basic/csr_graph.hpp",
    "doc": "docs/graph_basic/csr_graph.md"
   },
   {

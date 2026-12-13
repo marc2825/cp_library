@@ -5,7 +5,7 @@
 #include <queue>
 #include <stdexcept>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 #include "../graph_flow/dinic.hpp"
 namespace cp {
 struct DisjointPathsResult { std::vector<std::vector<int>> paths,edge_ids; int size() const{return static_cast<int>(paths.size());} };

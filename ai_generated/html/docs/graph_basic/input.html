@@ -19,7 +19,7 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../graph_basic/input.hpp"><code>graph_basic/input.hpp</code></a></p><h1 id="read_graph">read_graph</h1>
-<p><code>cp::read_graph&lt;T=long long&gt;(istream&amp;,n,m,GraphInputOptions={})</code> は m 本の辺を読み、<code>Graph&lt;T&gt;</code> を返します。共有の本体は <a href="../../../graph/input.hpp">graph/input.hpp</a> です。</p>
+<p><code>cp::read_graph&lt;T=long long&gt;(istream&amp;,n,m,GraphInputOptions={})</code> は m 本の辺を読み、<code>Graph&lt;T&gt;</code> を返します。共有の本体は <a href="../../../graph_basic/input.hpp">graph_basic/input.hpp</a> です。</p>
 <p>GraphInputOptions の既定値は <code>kind=Undirected</code>、<code>weighted=false</code>、<code>index_base=1</code>。重み付きなら u v cost、それ以外なら u v を読みます。入力頂点から index_base を引いて 0 始まりへ直します。m≥0、有効な変換後頂点を前提とします。</p>
 <pre><code class="language-cpp">#include &lt;cassert&gt;
 #include &lt;sstream&gt;

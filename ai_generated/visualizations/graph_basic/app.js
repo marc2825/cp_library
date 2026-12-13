@@ -768,7 +768,7 @@
     }),
     variant("csr_graph", "グラフの表現", {
       title: "CSR（Compressed Sparse Row）の隣接表", keywords: "csr compressed sparse row 隣接表 offsets arc rev 静的グラフ 計数ソート",
-      source: "../../graph/csr_graph.hpp",
+      source: "../../graph_basic/csr_graph.hpp",
       fields: [nField(6), kindField, edgesField(`0〜8 本。${W}は −99〜99。`)],
       stageNote: "出る arc の本数を数え、累積和で範囲を決め、辺を入力順に置く", resultLabels: {edge_count: "edge_count()", arc_count: "arc_count()", offsets: "offsets()", arcs: "graph[v] の idx/rev"},
       examples: [

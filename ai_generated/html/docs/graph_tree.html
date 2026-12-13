@@ -22,7 +22,7 @@
 <p>基本探索・最短路・MST は <a href="graph_basic/README.html">3.7 の個別説明</a> と <a href="../../visualizations/graph_basic/index.html">操作できる図解</a> に整理しました。新規コードは <code>graph_basic/</code>、既存の <code>graph/</code> の同名パスは互換入口として利用できます。共有 Graph と木・LowLink 等の API はこのガイドを参照してください。</p>
 <h2 id="最小使用例">最小使用例 <a class="heading-anchor" href="#最小使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
-#include &quot;graph/dijkstra.hpp&quot;
+#include &quot;graph_basic/dijkstra.hpp&quot;
 #include &quot;tree/doubling_lca.hpp&quot;
 
 int main() {
@@ -54,7 +54,7 @@ int main() {
 <li><code>g[v]</code> と <code>g.edges()</code> は読み取り専用です。アルゴリズムも入力グラフを変更しません。</li>
 <li>木の前計算オブジェクトは構築時のスナップショットです。Graph を変更したら作り直します。元の Graph を破棄しても問い合わせできます。</li>
 </ul>
-<pre><code class="language-cpp">#include &quot;graph/graph.hpp&quot;
+<pre><code class="language-cpp">#include &quot;graph_basic/graph.hpp&quot;
 
 cp::Graph&lt;long long&gt; directed(n, cp::GraphKind::Directed);
 int id = directed.add_edge(u, v, cost);
@@ -62,7 +62,7 @@ for (const auto&amp; e : directed[u]) {
     // e.from, e.to, e.cost, e.idx
 }
 </code></pre>
-<p>入力補助は <code>graph/input.hpp</code> に分離しました。入力が1始まりなら、既定の <code>index_base=1</code> が内部で0始まりに変換します。</p>
+<p>入力補助は <code>graph_basic/input.hpp</code> に分離しました。入力が1始まりなら、既定の <code>index_base=1</code> が内部で0始まりに変換します。</p>
 <pre><code class="language-cpp">cp::GraphInputOptions options;
 options.kind = cp::GraphKind::Directed;
 options.weighted = true;
@@ -109,7 +109,7 @@ auto g = cp::read_graph&lt;long long&gt;(std::cin, n, m, options);
 </table></div>
 <p>有向・無向、自己ループ、多重辺に対応します。単一始点の関数は有効な始点が必要です。空グラフの全点対最短路は空配列です。</p>
 <p><code>bfs</code> の距離型は <code>int</code>、その他はグラフの重み型 <code>T</code> です。結果は <code>ShortestPathResult&lt;T&gt;</code> で統一しています。</p>
-<pre><code class="language-cpp">#include &quot;graph/dijkstra.hpp&quot;
+<pre><code class="language-cpp">#include &quot;graph_basic/dijkstra.hpp&quot;
 
 auto result = cp::dijkstra(g, s);
 if (result.has_finite_distance(t)) {

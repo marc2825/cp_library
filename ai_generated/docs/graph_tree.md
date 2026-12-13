@@ -6,7 +6,7 @@
 
 ```cpp
 #include <iostream>
-#include "graph/dijkstra.hpp"
+#include "graph_basic/dijkstra.hpp"
 #include "tree/doubling_lca.hpp"
 
 int main() {
@@ -44,7 +44,7 @@ APIごとの選び方は [基本探索・最短路・MST](graph_basic/README.md)
 - 木の前計算オブジェクトは構築時のスナップショットです。Graph を変更したら作り直します。元の Graph を破棄しても問い合わせできます。
 
 ```cpp
-#include "graph/graph.hpp"
+#include "graph_basic/graph.hpp"
 
 cp::Graph<long long> directed(n, cp::GraphKind::Directed);
 int id = directed.add_edge(u, v, cost);
@@ -53,7 +53,7 @@ for (const auto& e : directed[u]) {
 }
 ```
 
-入力補助は `graph/input.hpp` に分離しました。入力が1始まりなら、既定の `index_base=1` が内部で0始まりに変換します。
+入力補助は `graph_basic/input.hpp` に分離しました。入力が1始まりなら、既定の `index_base=1` が内部で0始まりに変換します。
 
 ```cpp
 cp::GraphInputOptions options;
@@ -80,7 +80,7 @@ auto g = cp::read_graph<long long>(std::cin, n, m, options);
 `bfs` の距離型は `int`、その他はグラフの重み型 `T` です。結果は `ShortestPathResult<T>` で統一しています。
 
 ```cpp
-#include "graph/dijkstra.hpp"
+#include "graph_basic/dijkstra.hpp"
 
 auto result = cp::dijkstra(g, s);
 if (result.has_finite_distance(t)) {

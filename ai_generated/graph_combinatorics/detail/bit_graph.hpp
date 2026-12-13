@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <stdexcept>
 #include <vector>
-#include "../../graph/graph.hpp"
+#include "../../graph_basic/graph.hpp"
 
 namespace cp { namespace graph_combinatorics_detail {
 using Mask = std::uint64_t;

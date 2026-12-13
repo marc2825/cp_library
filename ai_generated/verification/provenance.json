@@ -229,7 +229,7 @@
       "changes": "Simon Lindholmのfan法をC++17/Graph/cpへ移植。単純性検査、結果型、JavaScriptの操作可能トレースを追加。",
       "reviewed_at": "2026-10-25",
       "local_sha256": {
-        "graph_combinatorics/vizing_edge_coloring.hpp": "f1aae5d1f8cd81831697fd47b6146afb2c55e02620929ed634f1097f8d33ac4e",
+        "graph_combinatorics/vizing_edge_coloring.hpp": "4a7a71516341e56112296db26fc0a55192cf665c9fa5ae3a6706a1d81385f045",
         "visualizations/graph_combinatorics/variants_model.js": "583de8f4a3e9bd6a14fba81b74fda5ade2dcb38e85df37cd87eb68f336f2e93e"
       },
       "reviewed_upstream": {
@@ -256,7 +256,7 @@
       "reviewed_at": "2026-10-25",
       "local_sha256": {
         "graph_flow/detail/weighted_blossom.hpp": "69e66133123423e58eba5cba56bba2a5a0f527edab0e2388a45f525f4f2c098c",
-        "graph_flow/general_weighted_matching.hpp": "7c3d9ae4cd8ae8deae40c6ec2ba9dae422261df191adc3386ee72322a9be8859"
+        "graph_flow/general_weighted_matching.hpp": "fbb46907563e02276d1877954efd10250bc238dab53694ff5f4acbafedc4f849"
       },
       "reviewed_upstream": {
         "commit": "54a94911e68dccf5812b32d018566566700499f3",

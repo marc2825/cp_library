@@ -1,6 +1,6 @@
 # 3.11 木アルゴリズム
 
-木・森のアルゴリズムを `tree/` にまとめます。共有の [Graph](../../graph/graph.hpp) を使い、C++17・`namespace cp`・0始まり・半開区間が基本です。必要なヘッダだけ、または `tree/all.hpp` を include します。
+木・森のアルゴリズムを `tree/` にまとめます。共有の [Graph](../../graph_basic/graph.hpp) を使い、C++17・`namespace cp`・0始まり・半開区間が基本です。必要なヘッダだけ、または `tree/all.hpp` を include します。
 
 | 解きたいこと | 実装・API | 説明 | 図解 |
 |---|---|---|---|

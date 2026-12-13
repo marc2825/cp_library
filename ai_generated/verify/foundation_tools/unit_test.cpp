@@ -15,7 +15,7 @@
 #include "basic_utility/grid.hpp"
 #include "basic_utility/rollback_array.hpp"
 #include "basic_utility/radix_sort.hpp"
-#include "graph/grid_bfs.hpp"
+#include "basic_utility/grid_bfs.hpp"
 #include "linear_algebra/matrix_product.hpp"
 #include "range_query/monoid_catalog.hpp"
 void check(bool ok){if(!ok)throw std::runtime_error("foundation tools check failed");}

@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include <type_traits>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 #include "../combinatorial_optimization/detail/arithmetic.hpp"
 
 namespace cp {

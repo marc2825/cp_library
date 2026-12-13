@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#最初に1回短いコマンドを用意する">最初に1回：短いコマンドを用意する</a></li><li class="toc-h2"><a href="#通常の使い方includeして最後にbundleする">通常の使い方：includeして、最後にbundleする</a></li><li class="toc-h2"><a href="#コピペで使う場合">コピペで使う場合</a></li><li class="toc-h2"><a href="#名前の指定とカテゴリ単位のinclude">名前の指定とカテゴリ単位のinclude</a></li><li class="toc-h2"><a href="#vs-codeでincludeを補完する">VS Codeでincludeを補完する</a></li><li class="toc-h2"><a href="#外部依存コンパイル条件">外部依存・コンパイル条件</a></li><li class="toc-h2"><a href="#pythonからツールをimportする場合">Pythonからツールをimportする場合</a></li><li class="toc-h2"><a href="#検証">検証</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#最初に1回短いコマンドを用意する">最初に1回：短いコマンドを用意する</a></li><li class="toc-h2"><a href="#通常の使い方includeして最後にbundleする">通常の使い方：includeして、最後にbundleする</a></li><li class="toc-h2"><a href="#コピペで使う場合">コピペで使う場合</a></li><li class="toc-h2"><a href="#名前の指定とカテゴリ単位のinclude">名前の指定とカテゴリ単位のinclude</a></li><li class="toc-h2"><a href="#旧ディレクトリdata_structuregraph_theorygraph">旧ディレクトリ（data_structure/・graph_theory/・graph/）</a></li><li class="toc-h2"><a href="#vs-codeでincludeを補完する">VS Codeでincludeを補完する</a></li><li class="toc-h2"><a href="#外部依存コンパイル条件">外部依存・コンパイル条件</a></li><li class="toc-h2"><a href="#pythonからツールをimportする場合">Pythonからツールをimportする場合</a></li><li class="toc-h2"><a href="#検証">検証</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="競プロで使うincludeコピペ提出用コード">競プロで使う：include・コピペ・提出用コード</h1>
 <p><a href="../README.html">ライブラリ一覧</a> / <a href="README.html">API索引</a> / <a href="../../tools/cp_tools/contest.py">cplibの実装</a> / <a href="development/bundle.html">バンドラの詳しい仕様</a></p>
 <p>普段は必要なヘッダを <code>#include</code> し、提出前に依存ヘッダを1ファイルへ展開する方法が便利です。新しい <code>cplib</code> コマンドは、問題用の作業フォルダから使えます。インストールや外部Pythonパッケージは不要です。</p>
@@ -165,6 +165,66 @@ cplib snippet fenwick modint --check -o library_two.hpp
 #include &quot;range_query/all.hpp&quot;
 </code></pre>
 <p>カテゴリの <code>all.hpp</code> は探索・試作時に便利です。提出コードのサイズやコンパイル時間を抑えるなら、実際に使う個別ヘッダへ絞ります。bundleは未使用関数やクラスを削るツールではなく、指定したincludeを展開します。</p>
+<h2 id="旧ディレクトリdata_structuregraph_theorygraph">旧ディレクトリ（data_structure/・graph_theory/・graph/） <a class="heading-anchor" href="#旧ディレクトリdata_structuregraph_theorygraph" aria-label="この見出しへのリンク">#</a></h2>
+<p>この 3 つは以前の構成のパスです。既存のコードがそのままコンパイルできるように残していますが、新しいコードでは各カテゴリのヘッダを使ってください。機能カタログでは <code>experimental</code>（旧構成）に分類しています。同じ機能の実装を二重に持つことはせず、旧パスは新しい本体を読み込むだけにしています。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ディレクトリ</th>
+<th>中身</th>
+<th>新しい入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>graph/</code></td>
+<td>転送だけ（<code>graph/all.hpp</code> は一括 include）</td>
+<td><code>graph_basic/</code>（<code>Graph</code>・<code>CSRGraph</code>・入力補助も含む）・<code>graph_connectivity/</code>・<code>basic_utility/grid_bfs.hpp</code></td>
+</tr>
+<tr>
+<td><code>graph_theory/</code></td>
+<td>旧 <code>Graph</code>／<code>Tree</code> クラスの互換層（<code>detail/legacy_*.hpp</code>。中身は新しい関数の呼び出し）と転送</td>
+<td><code>graph_basic/</code>・<code>tree/</code>（<a href="graph_tree.html#%E6%97%A7api%E3%81%8B%E3%82%89%E3%81%AE%E7%A7%BB%E8%A1%8C">移行表</a>）</td>
+</tr>
+<tr>
+<td><code>data_structure/</code></td>
+<td>転送 5 件（<code>UnionFind</code>・<code>disjoint_set_union</code>・<code>segment_tree</code>・<code>segtree_beats</code>・<code>DynamicConectivity</code>）と、下の 4 件</td>
+<td>下の表</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>data_structure/</code> に実装が残っている 4 件は、新しいカテゴリに同じものがないか、旧 API の公開メンバまで残す必要があるものです。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>残している理由</th>
+<th>新しいコードで使うもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>binary_indexed_tree.hpp</code></td>
+<td>公開メンバ <code>n</code>・<code>bit</code>・<code>val</code> を互換のまま残すため</td>
+<td><a href="range_query/fenwick_tree.html"><code>range_query/fenwick_tree.hpp</code></a></td>
+</tr>
+<tr>
+<td><code>ConvexHullTrick.hpp</code></td>
+<td>直線を任意の順に追加できる CHT（KACTL の LineContainer 系）。x の範囲を決めずに使える</td>
+<td>区間への線分追加や x 座標が決まっているなら <a href="dp_optimization/li_chao_tree.html"><code>dp_optimization/li_chao_tree.hpp</code></a></td>
+</tr>
+<tr>
+<td><code>cartesian_tree.hpp</code></td>
+<td>同じ機能のヘッダがほかにない</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>radix_heap_iwiwi.hpp</code></td>
+<td>外部由来のコード（<a href="development_records/provenance.html">出典と変更点</a>）。<code>ordered_structure/radix_heap.hpp</code> と <code>graph_basic/radix_heap_dijkstra.hpp</code> が内部で使う</td>
+<td><a href="ordered_structure/radix_heap.html"><code>ordered_structure/radix_heap.hpp</code></a></td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="vs-codeでincludeを補完する">VS Codeでincludeを補完する <a class="heading-anchor" href="#vs-codeでincludeを補完する" aria-label="この見出しへのリンク">#</a></h2>
 <p>VS Codeで開いている <strong>問題用フォルダ</strong> のターミナルで実行します。</p>
 <pre><code class="language-sh">cplib snippets

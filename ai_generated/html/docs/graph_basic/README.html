@@ -33,7 +33,7 @@
 <tr>
 <td>静的隣接リスト・辺ID・逆向きarc</td>
 <td><a href="csr_graph.html">CSR Graph</a></td>
-<td><a href="../../../graph/csr_graph.hpp">csr_graph.hpp</a></td>
+<td><a href="../../../graph_basic/csr_graph.hpp">csr_graph.hpp</a></td>
 <td><a href="../../../visualizations/graph_basic/index.html#csr_graph">辺の配置</a></td>
 </tr>
 <tr>
@@ -119,7 +119,7 @@
 <p>重み・距離には標準の整数／浮動小数点型を使います。最大値は到達不能専用で、有限の辺重み・距離・全ての加算途中の値は最大値未満かつ型の範囲内である必要があります。範囲外の加算は <code>std::overflow_error</code>。負閉路の検出途中にも条件が必要で、値を下限へ丸める実装ではありません。NaN・無限大を入力しないでください。浮動小数は丸め誤差の影響を受け、厳密な整数最短路と同じ保証にはなりません。</p>
 <p>使用条件の assert は <code>NDEBUG</code> で無効になります。競技入力で条件を満たすことを利用者が確認してください。計算量は型の比較・演算を O(1) とし、E は論理辺数です。</p>
 <h2 id="既存コードからの移行">既存コードからの移行 <a class="heading-anchor" href="#既存コードからの移行" aria-label="この見出しへのリンク">#</a></h2>
-<p>アルゴリズムの本体は <code>graph_basic/</code> に整理しました。<code>graph/bfs.hpp</code> 等の既存パスは新しい本体へ転送し、関数名・結果型は維持しています。共有の <code>Graph</code> と入力補助は <code>graph/graph.hpp</code>・<code>graph/input.hpp</code> に保持し、<code>graph_basic/</code> にも入口を用意しました。<code>tree/</code>、LowLink 等、<code>graph_theory/</code> の旧 API も引き続き利用できます。</p>
+<p>アルゴリズムの本体は <code>graph_basic/</code> に整理しました。共有の <code>Graph</code>・<code>CSRGraph</code> と入力補助も <code>graph_basic/graph.hpp</code>・<code>graph_basic/csr_graph.hpp</code>・<code>graph_basic/input.hpp</code> が本体です。<code>graph/bfs.hpp</code>・<code>graph/graph.hpp</code> 等の既存パスは転送だけの互換入口で、関数名・結果型は維持しています。<code>tree/</code>、LowLink 等、<code>graph_theory/</code> の旧 API も引き続き利用できます。</p>
 <p>今回の追加は <code>dfs_forest</code> と、Kruskal／Prim の個別ヘッダです。Bellman–Ford は元の辺列を直接走査し、孤立点の多いグラフでも各周に V 個の頂点を走査しないようにしました。同距離で選ぶ経路の順序は API の保証に含めません。</p>
 <p><a href="../graph_tree.html">既存のグラフ・木ガイド</a> / <a href="../../../examples/tree_queries.cpp">木の使用例</a></p>
 <h2 id="動く使用例">動く使用例 <a class="heading-anchor" href="#動く使用例" aria-label="この見出しへのリンク">#</a></h2>

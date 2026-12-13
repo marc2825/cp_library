@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <cassert>
 #include <vector>
-#include "../graph/detail/distance.hpp"
+#include "detail/distance.hpp"
 
 // Docs: docs/graph_basic/shortest_path.md
 namespace cp {

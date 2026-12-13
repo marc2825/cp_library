@@ -5,7 +5,7 @@
 #include <numeric>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 namespace cp {
 enum class IsomorphismStatus { different,inconclusive,isomorphic };
 struct GraphIsomorphismFilterResult { IsomorphismStatus status; std::vector<int> mapping; };

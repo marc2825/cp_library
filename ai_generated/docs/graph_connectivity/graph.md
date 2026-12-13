@@ -5,7 +5,7 @@ documentation_of: //graph_connectivity/graph.hpp
 
 # 共通 Graph の入口
 
-`graph_connectivity/graph.hpp` は共有の [graph/graph.hpp](../../graph/graph.hpp) を読み込みます。新しいグラフ型を重複して定義しません。基本 API は [3.7 の Graph ガイド](../graph_basic/graph.md) と同じです。
+`graph_connectivity/graph.hpp` は共有の [graph_basic/graph.hpp](../../graph_basic/graph.hpp) を読み込みます。新しいグラフ型を重複して定義しません。基本 API は [3.7 の Graph ガイド](../graph_basic/graph.md) と同じです。
 
 ```cpp
 #include <cassert>

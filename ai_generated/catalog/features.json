@@ -3,10 +3,10 @@
   "path_base": "repository_root",
   "registration_unit": "C++ public headers (internal detail excluded); Python public top-level definitions and class methods",
   "summary": {
-    "ai_generated": 847,
+    "ai_generated": 850,
     "depricated": 44
   },
-  "evidence": "current",
+  "evidence": "stale",
   "features": [
     {
       "id": "ai_generated.basic_utility.all",
@@ -356,6 +356,27 @@
       "source": "ai_generated/basic_utility/grid.hpp",
       "documentation": "ai_generated/docs/basic_utility/grid.md",
       "description": "4／8近傍、境界判定、転置、90度単位の回転を共有します。既存grid_bfsも方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。",
+      "keywords": [
+        "basic_utility",
+        "基本ユーティリティ"
+      ],
+      "public_api": [],
+      "api_summary": null,
+      "role": "public_header",
+      "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
+    },
+    {
+      "id": "ai_generated.basic_utility.grid_bfs",
+      "name": "grid bfs",
+      "name_ja": "基本ユーティリティ：grid_bfs",
+      "category": "basic_utility",
+      "language": "C++",
+      "area": "ai_generated",
+      "status": "implemented",
+      "verification": "unknown",
+      "source": "ai_generated/basic_utility/grid_bfs.hpp",
+      "documentation": "ai_generated/docs/basic_utility/README.md",
+      "description": "C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。図解 43 件（整数 k 乗根と商の列挙の 2 件は基本数論の図解）。",
       "keywords": [
         "basic_utility",
         "基本ユーティリティ"
@@ -5695,18 +5716,19 @@
     {
       "id": "ai_generated.graph.all",
       "name": "all",
-      "name_ja": "ライブラリ：all",
+      "name_ja": "旧グラフ（互換入口）：all",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/all.hpp",
       "documentation": null,
       "description": "all (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5716,11 +5738,11 @@
     {
       "id": "ai_generated.graph.bellman_ford",
       "name": "bellman ford",
-      "name_ja": "ライブラリ：bellman_ford",
+      "name_ja": "旧グラフ（互換入口）：bellman_ford",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/bellman_ford.hpp",
       "documentation": null,
@@ -5730,6 +5752,7 @@
         "graph",
         "shortest-path",
         "グラフ",
+        "旧グラフ（互換入口）",
         "最短経路",
         "最短路"
       ],
@@ -5741,18 +5764,19 @@
     {
       "id": "ai_generated.graph.bfs",
       "name": "bfs",
-      "name_ja": "ライブラリ：bfs",
+      "name_ja": "旧グラフ（互換入口）：bfs",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/bfs.hpp",
       "documentation": null,
       "description": "bfs (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5762,18 +5786,19 @@
     {
       "id": "ai_generated.graph.biconnected_components",
       "name": "biconnected components",
-      "name_ja": "ライブラリ：biconnected_components",
+      "name_ja": "旧グラフ（互換入口）：biconnected_components",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/biconnected_components.hpp",
       "documentation": null,
       "description": "biconnected_components (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5783,18 +5808,19 @@
     {
       "id": "ai_generated.graph.bipartite",
       "name": "bipartite",
-      "name_ja": "ライブラリ：bipartite",
+      "name_ja": "旧グラフ（互換入口）：bipartite",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/bipartite.hpp",
       "documentation": null,
       "description": "bipartite (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5804,18 +5830,19 @@
     {
       "id": "ai_generated.graph.connected_components",
       "name": "connected components",
-      "name_ja": "ライブラリ：connected_components",
+      "name_ja": "旧グラフ（互換入口）：connected_components",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/connected_components.hpp",
       "documentation": null,
       "description": "connected_components (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5825,18 +5852,19 @@
     {
       "id": "ai_generated.graph.csr_graph",
       "name": "csr graph",
-      "name_ja": "CSR Graph・静的隣接リスト",
+      "name_ja": "旧グラフ（互換入口）：csr_graph",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/csr_graph.hpp",
-      "documentation": "ai_generated/docs/graph_basic/csr_graph.md",
-      "description": "静的な隣接リストを、offset配列と連続したarc配列で保持します。元の辺は1回だけ保存し、無向辺の二方向は同じ論理辺IDを共有します。各頂点内のarcは入力順です。",
+      "documentation": null,
+      "description": "csr_graph (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5846,18 +5874,19 @@
     {
       "id": "ai_generated.graph.cycle",
       "name": "cycle",
-      "name_ja": "ライブラリ：cycle",
+      "name_ja": "旧グラフ（互換入口）：cycle",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/cycle.hpp",
       "documentation": null,
       "description": "cycle (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5867,18 +5896,19 @@
     {
       "id": "ai_generated.graph.dfs",
       "name": "dfs",
-      "name_ja": "ライブラリ：dfs",
+      "name_ja": "旧グラフ（互換入口）：dfs",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/dfs.hpp",
       "documentation": null,
       "description": "dfs (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5888,11 +5918,11 @@
     {
       "id": "ai_generated.graph.dijkstra",
       "name": "dijkstra",
-      "name_ja": "ライブラリ：dijkstra",
+      "name_ja": "旧グラフ（互換入口）：dijkstra",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/dijkstra.hpp",
       "documentation": null,
@@ -5902,6 +5932,7 @@
         "graph",
         "shortest-path",
         "グラフ",
+        "旧グラフ（互換入口）",
         "最短経路",
         "最短路"
       ],
@@ -5913,11 +5944,11 @@
     {
       "id": "ai_generated.graph.floyd_warshall",
       "name": "floyd warshall",
-      "name_ja": "ライブラリ：floyd_warshall",
+      "name_ja": "旧グラフ（互換入口）：floyd_warshall",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/floyd_warshall.hpp",
       "documentation": null,
@@ -5927,6 +5958,7 @@
         "graph",
         "shortest-path",
         "グラフ",
+        "旧グラフ（互換入口）",
         "最短経路",
         "最短路"
       ],
@@ -5938,18 +5970,19 @@
     {
       "id": "ai_generated.graph.graph",
       "name": "graph",
-      "name_ja": "ライブラリ：graph",
+      "name_ja": "旧グラフ（互換入口）：graph",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/graph.hpp",
       "documentation": null,
       "description": "graph (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5959,18 +5992,19 @@
     {
       "id": "ai_generated.graph.grid_bfs",
       "name": "grid bfs",
-      "name_ja": "ライブラリ：grid_bfs",
+      "name_ja": "旧グラフ（互換入口）：grid_bfs",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/grid_bfs.hpp",
       "documentation": null,
       "description": "grid_bfs (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -5980,18 +6014,19 @@
     {
       "id": "ai_generated.graph.input",
       "name": "input",
-      "name_ja": "ライブラリ：input",
+      "name_ja": "旧グラフ（互換入口）：input",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/input.hpp",
       "documentation": null,
       "description": "input (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -6001,18 +6036,19 @@
     {
       "id": "ai_generated.graph.low_link",
       "name": "low link",
-      "name_ja": "ライブラリ：low_link",
+      "name_ja": "旧グラフ（互換入口）：low_link",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/low_link.hpp",
       "documentation": null,
       "description": "low_link (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -6022,18 +6058,19 @@
     {
       "id": "ai_generated.graph.minimum_spanning_forest",
       "name": "minimum spanning forest",
-      "name_ja": "ライブラリ：minimum_spanning_forest",
+      "name_ja": "旧グラフ（互換入口）：minimum_spanning_forest",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/minimum_spanning_forest.hpp",
       "documentation": null,
       "description": "minimum_spanning_forest (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -6043,11 +6080,11 @@
     {
       "id": "ai_generated.graph.shortest_path",
       "name": "shortest path",
-      "name_ja": "ライブラリ：shortest_path",
+      "name_ja": "旧グラフ（互換入口）：shortest_path",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/shortest_path.hpp",
       "documentation": null,
@@ -6057,6 +6094,7 @@
         "graph",
         "shortest-path",
         "グラフ",
+        "旧グラフ（互換入口）",
         "最短経路",
         "最短路"
       ],
@@ -6068,18 +6106,19 @@
     {
       "id": "ai_generated.graph.topological_sort",
       "name": "topological sort",
-      "name_ja": "ライブラリ：topological_sort",
+      "name_ja": "旧グラフ（互換入口）：topological_sort",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/topological_sort.hpp",
       "documentation": null,
       "description": "topological_sort (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -6089,18 +6128,19 @@
     {
       "id": "ai_generated.graph.two_edge_connected_components",
       "name": "two edge connected components",
-      "name_ja": "ライブラリ：two_edge_connected_components",
+      "name_ja": "旧グラフ（互換入口）：two_edge_connected_components",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/two_edge_connected_components.hpp",
       "documentation": null,
       "description": "two_edge_connected_components (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -6110,18 +6150,19 @@
     {
       "id": "ai_generated.graph.zero_one_bfs",
       "name": "zero one bfs",
-      "name_ja": "ライブラリ：zero_one_bfs",
+      "name_ja": "旧グラフ（互換入口）：zero_one_bfs",
       "category": "graph",
       "language": "C++",
       "area": "ai_generated",
-      "status": "implemented",
+      "status": "experimental",
       "verification": "unknown",
       "source": "ai_generated/graph/zero_one_bfs.hpp",
       "documentation": null,
       "description": "zero_one_bfs (ai_generated)",
       "keywords": [
         "graph",
-        "グラフ"
+        "グラフ",
+        "旧グラフ（互換入口）"
       ],
       "public_api": [],
       "api_summary": null,
@@ -6250,15 +6291,15 @@
     {
       "id": "ai_generated.graph_basic.csr_graph",
       "name": "csr graph",
-      "name_ja": "グラフ探索・最短路：csr_graph",
+      "name_ja": "CSR Graph・静的隣接リスト",
       "category": "graph_basic",
       "language": "C++",
       "area": "ai_generated",
       "status": "implemented",
       "verification": "unknown",
       "source": "ai_generated/graph_basic/csr_graph.hpp",
-      "documentation": "ai_generated/docs/graph_basic/README.md",
-      "description": "必要なアルゴリズムだけ include する C++17 ライブラリです。namespace cp、頂点・論理辺番号は 0 始まり。共通のグラフ表現と、頂点列・辺番号列を復元できる結果型を使います。",
+      "documentation": "ai_generated/docs/graph_basic/csr_graph.md",
+      "description": "静的な隣接リストを、offset配列と連続したarc配列で保持します。元の辺は1回だけ保存し、無向辺の二方向は同じ論理辺IDを共有します。各頂点内のarcは入力順です。",
       "keywords": [
         "graph",
         "graph_basic",
@@ -6531,7 +6572,7 @@
       "verification": "unknown",
       "source": "ai_generated/graph_basic/graph.hpp",
       "documentation": "ai_generated/docs/graph_basic/graph.md",
-      "description": "cp::Graph<T=long long> はグラフ表現、cp::Edge<T=long long> は {from,to,cost,idx} を保持します。共有の本体は graph/graph.hpp、3.7 の入口は graph_basic/graph.hpp です。",
+      "description": "cp::Graph<T=long long> はグラフ表現、cp::Edge<T=long long> は {from,to,cost,idx} を保持します。本体は graph_basic/graph.hpp です（旧パス graph/graph.hpp も同じ本体を読み込みます）。",
       "keywords": [
         "graph",
         "graph_basic",
@@ -6577,7 +6618,7 @@
       "verification": "unknown",
       "source": "ai_generated/graph_basic/input.hpp",
       "documentation": "ai_generated/docs/graph_basic/input.md",
-      "description": "cp::read_graph<T=long long>(istream&,n,m,GraphInputOptions={}) は m 本の辺を読み、Graph<T> を返します。共有の本体は graph/input.hpp です。",
+      "description": "cp::read_graph<T=long long>(istream&,n,m,GraphInputOptions={}) は m 本の辺を読み、Graph<T> を返します。共有の本体は graph_basic/input.hpp です。",
       "keywords": [
         "graph",
         "graph_basic",
@@ -7749,6 +7790,29 @@
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
     {
+      "id": "ai_generated.graph_connectivity.biconnected_components",
+      "name": "biconnected components",
+      "name_ja": "グラフ連結性：biconnected_components",
+      "category": "graph_connectivity",
+      "language": "C++",
+      "area": "ai_generated",
+      "status": "implemented",
+      "verification": "unknown",
+      "source": "ai_generated/graph_connectivity/biconnected_components.hpp",
+      "documentation": "ai_generated/docs/graph_connectivity/README.md",
+      "description": "共有の cp::Graph<T> を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。",
+      "keywords": [
+        "graph",
+        "graph_connectivity",
+        "グラフ",
+        "グラフ連結性"
+      ],
+      "public_api": [],
+      "api_summary": null,
+      "role": "public_header",
+      "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
+    },
+    {
       "id": "ai_generated.graph_connectivity.bipartite",
       "name": "bipartite",
       "name_ja": "二部グラフ判定・彩色",
@@ -8035,7 +8099,7 @@
       "verification": "unknown",
       "source": "ai_generated/graph_connectivity/graph.hpp",
       "documentation": "ai_generated/docs/graph_connectivity/graph.md",
-      "description": "graph_connectivity/graph.hpp は共有の graph/graph.hpp を読み込みます。新しいグラフ型を重複して定義しません。基本 API は 3.7 の Graph ガイド と同じです。",
+      "description": "graph_connectivity/graph.hpp は共有の graph_basic/graph.hpp を読み込みます。新しいグラフ型を重複して定義しません。基本 API は 3.7 の Graph ガイド と同じです。",
       "keywords": [
         "graph",
         "graph_connectivity",
@@ -8228,6 +8292,29 @@
       ],
       "public_api": [],
       "api_summary": "`tree_decomposition_width_2(g)` → `optional<WidthTwoTreeDecomposition>`。単純無向。幅>2ならnullopt。`bags[v]`はv消去時のbag、`elimination_order`、bag間の`forest`を返す。空グラフ可。",
+      "role": "public_header",
+      "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
+    },
+    {
+      "id": "ai_generated.graph_connectivity.two_edge_connected_components",
+      "name": "two edge connected components",
+      "name_ja": "グラフ連結性：two_edge_connected_components",
+      "category": "graph_connectivity",
+      "language": "C++",
+      "area": "ai_generated",
+      "status": "implemented",
+      "verification": "unknown",
+      "source": "ai_generated/graph_connectivity/two_edge_connected_components.hpp",
+      "documentation": "ai_generated/docs/graph_connectivity/README.md",
+      "description": "共有の cp::Graph<T> を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。",
+      "keywords": [
+        "graph",
+        "graph_connectivity",
+        "グラフ",
+        "グラフ連結性"
+      ],
+      "public_api": [],
+      "api_summary": null,
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。"
     },
@@ -17398,7 +17485,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/formatting.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "line flattens arrays/tuples once; rows emits records; edges shifts vertices.",
@@ -17411,7 +17498,7 @@
       ],
       "line": 25,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "formatting.format_cases",
@@ -17421,7 +17508,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/formatting.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "formatting.format_cases",
@@ -17434,7 +17521,7 @@
       ],
       "line": 63,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generation.expression",
@@ -17444,7 +17531,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "Evaluate a restricted AST. No eval, attributes, subscripts or arbitrary calls.",
@@ -17460,7 +17547,7 @@
       ],
       "line": 68,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generation.generate_cases",
@@ -17470,7 +17557,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "Return dictionaries; case_index is zero-based and reproduces a batch case.",
@@ -17486,7 +17573,7 @@
       ],
       "line": 336,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generation.generate_text",
@@ -17496,7 +17583,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "generation.generate_text",
@@ -17512,7 +17599,7 @@
       ],
       "line": 354,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generation.main",
@@ -17522,7 +17609,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "generation.main",
@@ -17538,7 +17625,7 @@
       ],
       "line": 360,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generation.validate_config",
@@ -17548,7 +17635,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "Validate schema, references and static constraints without sampling.",
@@ -17564,7 +17651,7 @@
       ],
       "line": 183,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.adjacency_list",
@@ -17574,7 +17661,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.adjacency_list",
@@ -17587,7 +17674,7 @@
       ],
       "line": 212,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.parent_array",
@@ -17597,7 +17684,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Root parent is -1; validate an undirected connected tree first.",
@@ -17610,7 +17697,7 @@
       ],
       "line": 221,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_anagram_pair",
@@ -17620,7 +17707,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_anagram_pair",
@@ -17638,7 +17725,7 @@
       ],
       "line": 319,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_array",
@@ -17648,7 +17735,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_array",
@@ -17664,7 +17751,7 @@
       ],
       "line": 176,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_array_with_sum",
@@ -17674,7 +17761,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "O(n) constructive bounded composition; not a uniform composition sampler.",
@@ -17690,7 +17777,7 @@
       ],
       "line": 223,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_bipartite_graph",
@@ -17700,7 +17787,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_bipartite_graph",
@@ -17718,7 +17805,7 @@
       ],
       "line": 199,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_bool",
@@ -17728,7 +17815,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_bool",
@@ -17744,7 +17831,7 @@
       ],
       "line": 113,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_brackets",
@@ -17754,7 +17841,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Balanced parentheses, random constructive walk or nested/alternating.",
@@ -17772,7 +17859,7 @@
       ],
       "line": 326,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_char",
@@ -17782,7 +17869,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_char",
@@ -17798,7 +17885,7 @@
       ],
       "line": 117,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_dag",
@@ -17808,7 +17895,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_dag",
@@ -17826,7 +17913,7 @@
       ],
       "line": 190,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_fixed",
@@ -17836,7 +17923,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Decimal with exactly digits places, sampled on the decimal lattice.",
@@ -17852,7 +17939,7 @@
       ],
       "line": 95,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_float",
@@ -17862,7 +17949,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "53 random mantissa bits; finite inclusive bounds (rounding may reach high).",
@@ -17878,7 +17965,7 @@
       ],
       "line": 87,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_graph",
@@ -17888,7 +17975,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "O(n + m log(m+1)) time, O(n+m) space; never enumerates O(n²) candidates.",
@@ -17906,7 +17993,7 @@
       ],
       "line": 155,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_grid",
@@ -17916,7 +18003,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Exact wall count; S=(0,0), G=(h-1,w-1). Four-neighbour connectivity.",
@@ -17932,7 +18019,7 @@
       ],
       "line": 54,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_int",
@@ -17942,7 +18029,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_int",
@@ -17958,7 +18045,7 @@
       ],
       "line": 43,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_int_tuple",
@@ -17968,7 +18055,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Independent ranges with optional bounded rejection for custom predicates.",
@@ -17984,7 +18071,7 @@
       ],
       "line": 123,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_interval",
@@ -17994,7 +18081,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Closed [l,r] or nonempty [l,r); both endpoints stay in [low,high].",
@@ -18010,7 +18097,7 @@
       ],
       "line": 155,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_intervals",
@@ -18020,7 +18107,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_intervals",
@@ -18036,7 +18123,7 @@
       ],
       "line": 239,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_matrix",
@@ -18046,7 +18133,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_matrix",
@@ -18062,7 +18149,7 @@
       ],
       "line": 16,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_ordered_tuple",
@@ -18072,7 +18159,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_ordered_tuple",
@@ -18088,7 +18175,7 @@
       ],
       "line": 147,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_queries",
@@ -18098,7 +18185,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "0-indexed point/range query tuples; range endpoints are half-open.",
@@ -18114,7 +18201,7 @@
       ],
       "line": 249,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_records",
@@ -18124,7 +18211,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "fields: callables taking rng; supports tuples with mixed types.",
@@ -18140,7 +18227,7 @@
       ],
       "line": 169,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_sizes",
@@ -18150,7 +18237,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Allocate nonnegative case sizes, optionally sum(size**2) <= cost_max.",
@@ -18166,7 +18253,7 @@
       ],
       "line": 246,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_string",
@@ -18176,7 +18263,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_string",
@@ -18194,7 +18281,7 @@
       ],
       "line": 274,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.random_tree",
@@ -18204,7 +18291,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "random reuses recursive tree(); uniform uses a uniform Prüfer sequence.",
@@ -18220,7 +18307,7 @@
       ],
       "line": 96,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.sample_indices",
@@ -18230,7 +18317,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Ordered sample from range(population), O(count) time/memory, no enumeration.",
@@ -18246,7 +18333,7 @@
       ],
       "line": 28,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.stateful_queries",
@@ -18256,7 +18343,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Extension: available(state) -> operations; transition(state, op, rng) -> row.",
@@ -18269,7 +18356,7 @@
       ],
       "line": 333,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "generator.weighted_edges",
@@ -18279,7 +18366,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.weighted_edges",
@@ -18292,7 +18379,7 @@
       ],
       "line": 207,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "random.Graph",
@@ -18331,7 +18418,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/random_data.py",
       "documentation": "ai_generated/docs/development/random_data.md",
       "description": "random_data.Random",
@@ -18356,7 +18443,7 @@
       ],
       "line": 7,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "random.dag",
@@ -19146,7 +19233,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.check_catalog",
@@ -19159,7 +19246,7 @@
       ],
       "line": 231,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "tool.feature_catalog.collect_features",
@@ -19169,7 +19256,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.collect_features",
@@ -19182,7 +19269,7 @@
       ],
       "line": 106,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "tool.feature_catalog.main",
@@ -19192,7 +19279,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.main",
@@ -19205,7 +19292,7 @@
       ],
       "line": 264,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "tool.feature_catalog.render_markdown",
@@ -19215,7 +19302,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.render_markdown",
@@ -19228,7 +19315,7 @@
       ],
       "line": 194,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "tool.feature_catalog.search_features",
@@ -19238,7 +19325,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "partially_tested",
+      "verification": "unknown",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.search_features",
@@ -19251,7 +19338,7 @@
       ],
       "line": 220,
       "role": "public_api",
-      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
+      "verification_note": "実行証跡未登録"
     },
     {
       "id": "tool.interactive.load_config",

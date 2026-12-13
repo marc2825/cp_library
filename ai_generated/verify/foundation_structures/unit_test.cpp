@@ -15,7 +15,7 @@
 #include "basic_utility/hash_map.hpp"
 #include "basic_utility/static_modint.hpp"
 #include "basic_utility/modint61.hpp"
-#include "graph/csr_graph.hpp"
+#include "graph_basic/csr_graph.hpp"
 #include "graph_basic/bfs.hpp"
 #include "range_query/monoid_catalog.hpp"
 #include "range_query/polynomial_add_sum.hpp"

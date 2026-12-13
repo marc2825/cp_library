@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 #include "detail/arithmetic.hpp"
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 namespace cp {
 struct WeightedIndependentSetResult {OptimizationWide weight=0;std::vector<int> selected;};
 // 1つのマトロイドの独立集合。重み降順の貪欲法、負/零重みは選ばない。

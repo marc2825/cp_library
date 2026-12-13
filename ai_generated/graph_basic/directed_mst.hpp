@@ -7,7 +7,7 @@
 #include <stdexcept>
 #include <vector>
 #include "graph.hpp"
-#include "../graph/detail/distance.hpp"
+#include "detail/distance.hpp"
 
 namespace cp {
 template<class T> struct DirectedMSTResult {

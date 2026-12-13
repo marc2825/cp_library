@@ -8,8 +8,8 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
-#include "../graph/detail/distance.hpp"
+#include "../graph_basic/graph.hpp"
+#include "../graph_basic/detail/distance.hpp"
 #include "../union_find/disjoint_set_union.hpp"
 namespace cp {
 template<class T> struct SteinerTreeResult { T cost=T(0); std::vector<int> vertices,edge_ids; };

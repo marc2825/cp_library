@@ -4,7 +4,7 @@
 #include <vector>
 #include "basic_utility/hash_map.hpp"
 #include "basic_utility/static_modint.hpp"
-#include "graph/csr_graph.hpp"
+#include "graph_basic/csr_graph.hpp"
 #include "range_query/polynomial_add_sum.hpp"
 struct ConstantHash { int operator()(long long) const { return 7; } };
 int main(){

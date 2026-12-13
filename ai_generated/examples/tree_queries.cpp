@@ -1,7 +1,7 @@
 // 入力: n q、n-1 行に 0-indexed の無向辺 u v cost、q 行に問い合わせ u v。
 // 出力: 根を0とした LCA と重み付き距離。
 #include <iostream>
-#include "graph/input.hpp"
+#include "graph_basic/input.hpp"
 #include "tree/doubling_lca.hpp"
 
 int main() {

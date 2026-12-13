@@ -6,7 +6,7 @@
 #include "basic_utility/fast_io.hpp"
 #include "basic_utility/seeded_hash.hpp"
 #include "basic_utility/static_modint.hpp"
-#include "graph/csr_graph.hpp"
+#include "graph_basic/csr_graph.hpp"
 #include "range_query/polynomial_add_sum.hpp"
 int main(){
     cp::FastScanner in;cp::FastPrinter out;std::string kind;

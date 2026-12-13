@@ -6,8 +6,8 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
-#include "../graph/detail/distance.hpp"
+#include "../graph_basic/graph.hpp"
+#include "../graph_basic/detail/distance.hpp"
 
 namespace cp {
 

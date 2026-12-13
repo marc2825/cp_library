@@ -32,7 +32,7 @@ documentation_of: //graph_connectivity/all.hpp
 - 頂点・辺・向きの使用条件は assert。`NDEBUG` では無効になるため、利用者が入力条件を満たしてください（A・B・G 項目の多くは、向きや単純性の違反を `invalid_argument` で知らせます）。
 - 結果の公開配列は読み取り用です。入力グラフを変更したら再計算します。
 
-既存 `graph/low_link.hpp`・`graph/bipartite.hpp`・`graph/connected_components.hpp` は互換入口として残しています。共有 Graph は `graph/graph.hpp` のままで、3.7 や木、既存の二重辺／頂点連結成分と共用できます。`graph/all.hpp` からも今回の関数を利用できます。既存の二重連結分解は [グラフ・木ガイド](../graph_tree.md) に記載しています。
+既存 `graph/low_link.hpp`・`graph/bipartite.hpp`・`graph/connected_components.hpp` は互換入口として残しています。共有 Graph は `graph_basic/graph.hpp` にあり、3.7 や木、二重辺／頂点連結成分（`two_edge_connected_components.hpp`・`biconnected_components.hpp`）と共用できます。`graph/all.hpp` からも今回の関数を利用できます。既存の二重連結分解は [グラフ・木ガイド](../graph_tree.md) に記載しています。
 
 ## 動く使用例
 

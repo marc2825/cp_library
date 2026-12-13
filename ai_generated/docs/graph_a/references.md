@@ -10,7 +10,7 @@
 | 単純なK-shortest | [Luzhiled: K Shortest Path](https://ei1333.github.io/library/graph/shortest-path/k-shortest-path.hpp.html) | Yen法。頂点を重複させず、多重辺をIDで区別。接頭辞trieで禁止辺を共有し全経路列挙と比較。 |
 | K-shortest walk | [Luzhiled: K Shortest Walk](https://ei1333.github.io/library/graph/shortest-path/k-shortest-walk.hpp.html)、[Library Checker](https://judge.yosupo.jp/problem/k_shortest_walk) | Eppstein法。整数indexの永続leftist heapとsidetrack履歴でメモリを所有し、walkは遅延復元。 |
 | Functional Graph | [Nyaan: Functional Graph](https://nyaannyaan.github.io/library/graph/functional-graph.hpp.html)、[CSES Planets Queries II](https://cses.fi/problemset/task/1160) | 入次数の剥がしで閉路と流入木を分解。64bit jumpは既存部品、最小遷移回数も公開。 |
-| Block-Cut | [既存の二重連結分解](../../graph/biconnected_components.hpp)、[Biconnected Components](https://judge.yosupo.jp/problem/biconnected_components) | 元頂点を全て保持する所属関係の森。既存公開APIを再実装しない。 |
+| Block-Cut | [既存の二重連結分解](../../graph_connectivity/biconnected_components.hpp)、[Biconnected Components](https://judge.yosupo.jp/problem/biconnected_components) | 元頂点を全て保持する所属関係の森。既存公開APIを再実装しない。 |
 | 2-SAT | [ACL公式仕様](https://atcoder.github.io/ac-library/production/document_ja/twosat.html)、[Library Checker](https://judge.yosupo.jp/problem/two_sat) | 節の真偽値指定を明確にし、既存の反復SCCから割当を復元。 |
 | Eulerian Trail | [Library Checker有向版](https://judge.yosupo.jp/problem/eulerian_trail_directed)、[無向版](https://judge.yosupo.jp/problem/eulerian_trail_undirected) | Hierholzer法を反復実装。論理辺ID、自己ループ、離れた辺成分、指定始点を検証。 |
 | 下限/選択フロー | [ACL公式MaxFlow仕様](https://atcoder.github.io/ac-library/production/document_ja/maxflow.html)、[AtCoder ABC193 F](https://atcoder.jp/contests/abc193/tasks/abc193_f) | Dinicを共有。下限は頂点需要へ変換し、s-tの負のvalueも許容。選択問題は費用/罰金/必須条件を分離し、soft総和+1で必須条件を扱う。 |

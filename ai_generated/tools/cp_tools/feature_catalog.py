@@ -32,7 +32,7 @@ _CATEGORIES = {
     "computational_geometry": "計算幾何", "combinatorial_optimization": "組合せ最適化",
     "game_theory": "ゲーム理論", "heuristic_search": "探索・ヒューリスティック",
     "numerical_analysis": "数値解析", "parsing": "構文解析", "data_structure": "旧データ構造",
-    "graph_theory": "旧グラフ・木", "test_generation": "テストケース生成・乱数生成",
+    "graph_theory": "旧グラフ・木", "graph": "旧グラフ（互換入口）", "test_generation": "テストケース生成・乱数生成",
     "development": "開発補助・差分テスト・検証", "legacy": "旧ライブラリ",
 }
 _SYNONYMS = [
@@ -132,7 +132,7 @@ def collect_features(repo=ROOT.parent):
                 doc = f"docs/{category}/README.md"
             title = metadata.get("title") or docrow.get("title") or Path(relative).stem
             text = (root / doc).read_text(encoding="utf-8") if doc else ""
-            is_legacy = area == "ai_generated" and category in {"data_structure", "graph_theory"}
+            is_legacy = area == "ai_generated" and category in {"data_structure", "graph_theory", "graph"}
             row = {"id": area + "." + str(Path(relative).with_suffix("")).replace("/", "."),
                    "name": Path(relative).stem.replace("_", " "),
                    "name_ja": title if re.search(r"[^\x00-\x7f]", title) else f"{_CATEGORIES.get(category, 'ライブラリ')}：{title}",

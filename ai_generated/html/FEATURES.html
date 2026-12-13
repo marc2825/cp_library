@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#basic-utility">basic-utility</a></li><li class="toc-h2"><a href="#combinatorial-optimization">combinatorial-optimization</a></li><li class="toc-h2"><a href="#combinatorics">combinatorics</a></li><li class="toc-h2"><a href="#computational-geometry">computational-geometry</a></li><li class="toc-h2"><a href="#convolution">convolution</a></li><li class="toc-h2"><a href="#data-structure">data-structure</a></li><li class="toc-h2"><a href="#development">development</a></li><li class="toc-h2"><a href="#dp-optimization">dp-optimization</a></li><li class="toc-h2"><a href="#fps">fps</a></li><li class="toc-h2"><a href="#game-theory">game-theory</a></li><li class="toc-h2"><a href="#graph">graph</a></li><li class="toc-h2"><a href="#graph-basic">graph-basic</a></li><li class="toc-h2"><a href="#graph-combinatorics">graph-combinatorics</a></li><li class="toc-h2"><a href="#graph-connectivity">graph-connectivity</a></li><li class="toc-h2"><a href="#graph-flow">graph-flow</a></li><li class="toc-h2"><a href="#graph-theory">graph-theory</a></li><li class="toc-h2"><a href="#heuristic-search">heuristic-search</a></li><li class="toc-h2"><a href="#legacy">legacy</a></li><li class="toc-h2"><a href="#linear-algebra">linear-algebra</a></li><li class="toc-h2"><a href="#linear-recurrence">linear-recurrence</a></li><li class="toc-h2"><a href="#number-theory-basic">number-theory-basic</a></li><li class="toc-h2"><a href="#number-theory-convolution">number-theory-convolution</a></li><li class="toc-h2"><a href="#numerical-analysis">numerical-analysis</a></li><li class="toc-h2"><a href="#offline-query">offline-query</a></li><li class="toc-h2"><a href="#ordered-structure">ordered-structure</a></li><li class="toc-h2"><a href="#parsing">parsing</a></li><li class="toc-h2"><a href="#range-query">range-query</a></li><li class="toc-h2"><a href="#set-function">set-function</a></li><li class="toc-h2"><a href="#static-query">static-query</a></li><li class="toc-h2"><a href="#string-algorithm">string-algorithm</a></li><li class="toc-h2"><a href="#test-generation">test-generation</a></li><li class="toc-h2"><a href="#tree">tree</a></li><li class="toc-h2"><a href="#union-find">union-find</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="実装済み機能一覧検索">実装済み機能一覧・検索</h1>
-<p>891 件。ブラウザのページ内検索（Ctrl/Cmd+F）で日本語・英語・API名を検索できます。</p>
+<p>894 件。ブラウザのページ内検索（Ctrl/Cmd+F）で日本語・英語・API名を検索できます。</p>
 <p><a href="catalog/README.html">利用方法・更新規約</a> / <a href="docs/development/generation.html">生成ライブラリ</a> / <a href="docs/development_records/README.html">検証台帳</a></p>
 <p>C++は公開ヘッダ単位、Pythonは公開関数・クラス単位です。クラスのメソッドは同じレコードの公開APIに含めます。
 <code>implemented</code> は実装の存在、<code>experimental</code> は旧構成、<code>deprecated</code> は旧版です。検証状態 <code>unknown</code> は実行証跡未登録、<code>partially_tested</code> はハッシュが一致するローカルテスト証跡ありを表します。AI生成という所属と検証状態は別です。
@@ -35,7 +35,7 @@
 <li><a href="#dp-optimization">動的計画法・DP最適化 / dp_optimization</a></li>
 <li><a href="#fps">形式的冪級数・多項式 / fps</a></li>
 <li><a href="#game-theory">ゲーム理論 / game_theory</a></li>
-<li><a href="#graph">graph / graph</a></li>
+<li><a href="#graph">旧グラフ（互換入口） / graph</a></li>
 <li><a href="#graph-basic">グラフ探索・最短路 / graph_basic</a></li>
 <li><a href="#graph-combinatorics">グラフ組合せ / graph_combinatorics</a></li>
 <li><a href="#graph-connectivity">グラフ連結性 / graph_connectivity</a></li>
@@ -190,6 +190,13 @@
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../basic_utility/grid.hpp">Source</a></td>
 <td><a href="docs/basic_utility/grid.html">Docs</a></td>
+</tr>
+<tr>
+<td>grid bfs / 基本ユーティリティ：grid_bfs / basic_utility / 基本ユーティリティ</td>
+<td>C++17、namespace cp。共通入口は basic_utility/all.hpp。各ヘッダを単独でincludeできます。図解 43 件（整数 k 乗根と商の列挙の 2 件は基本数論の図解）。</td>
+<td>ai_generated / implemented / unknown</td>
+<td><a href="../basic_utility/grid_bfs.hpp">Source</a></td>
+<td><a href="docs/basic_utility/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>hash map / 基本ユーティリティ：Open Addressing Hash Map / basic_utility / 基本ユーティリティ</td>
@@ -1607,35 +1614,35 @@
 <tr>
 <td>check_catalog / 開発補助・差分テスト・検証：check_catalog / development / 開発補助・差分テスト・検証</td>
 <td>feature_catalog.check_catalog</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/feature_catalog.py">Source</a></td>
 <td><a href="catalog/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>collect_features / 開発補助・差分テスト・検証：collect_features / development / 開発補助・差分テスト・検証</td>
 <td>feature_catalog.collect_features</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/feature_catalog.py">Source</a></td>
 <td><a href="catalog/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>main / 開発補助・差分テスト・検証：main / development / 開発補助・差分テスト・検証</td>
 <td>feature_catalog.main</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/feature_catalog.py">Source</a></td>
 <td><a href="catalog/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>render_markdown / 開発補助・差分テスト・検証：render_markdown / development / 開発補助・差分テスト・検証</td>
 <td>feature_catalog.render_markdown</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/feature_catalog.py">Source</a></td>
 <td><a href="catalog/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>search_features / 開発補助・差分テスト・検証：search_features / development / 開発補助・差分テスト・検証</td>
 <td>feature_catalog.search_features</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/feature_catalog.py">Source</a></td>
 <td><a href="catalog/README.html">Docs</a></td>
 </tr>
@@ -2478,7 +2485,7 @@
 </tbody>
 </table></div>
 <h2 id="graph">graph <a class="heading-anchor" href="#graph" aria-label="この見出しへのリンク">#</a></h2>
-<p>graph</p>
+<p>旧グラフ（互換入口）</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2491,142 +2498,142 @@
 </thead>
 <tbody>
 <tr>
-<td>all / ライブラリ：all / graph / グラフ</td>
+<td>all / 旧グラフ（互換入口）：all / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>all (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/all.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>bellman ford / ライブラリ：bellman_ford / Shortest Path / graph / shortest-path / グラフ / 最短経路 / 最短路</td>
+<td>bellman ford / 旧グラフ（互換入口）：bellman_ford / Shortest Path / graph / shortest-path / グラフ / 旧グラフ（互換入口） / 最短経路 / 最短路</td>
 <td>bellman_ford (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/bellman_ford.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>bfs / ライブラリ：bfs / graph / グラフ</td>
+<td>bfs / 旧グラフ（互換入口）：bfs / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>bfs (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/bfs.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>biconnected components / ライブラリ：biconnected_components / graph / グラフ</td>
+<td>biconnected components / 旧グラフ（互換入口）：biconnected_components / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>biconnected_components (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/biconnected_components.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>bipartite / ライブラリ：bipartite / graph / グラフ</td>
+<td>bipartite / 旧グラフ（互換入口）：bipartite / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>bipartite (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/bipartite.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>connected components / ライブラリ：connected_components / graph / グラフ</td>
+<td>connected components / 旧グラフ（互換入口）：connected_components / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>connected_components (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/connected_components.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>csr graph / CSR Graph・静的隣接リスト / graph / グラフ</td>
-<td>静的な隣接リストを、offset配列と連続したarc配列で保持します。元の辺は1回だけ保存し、無向辺の二方向は同じ論理辺IDを共有します。各頂点内のarcは入力順です。</td>
-<td>ai_generated / implemented / unknown</td>
+<td>csr graph / 旧グラフ（互換入口）：csr_graph / graph / グラフ / 旧グラフ（互換入口）</td>
+<td>csr_graph (ai_generated)</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/csr_graph.hpp">Source</a></td>
-<td><a href="docs/graph_basic/csr_graph.html">Docs</a></td>
+<td>—</td>
 </tr>
 <tr>
-<td>cycle / ライブラリ：cycle / graph / グラフ</td>
+<td>cycle / 旧グラフ（互換入口）：cycle / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>cycle (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/cycle.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>dfs / ライブラリ：dfs / graph / グラフ</td>
+<td>dfs / 旧グラフ（互換入口）：dfs / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>dfs (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/dfs.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>dijkstra / ライブラリ：dijkstra / Shortest Path / graph / shortest-path / グラフ / 最短経路 / 最短路</td>
+<td>dijkstra / 旧グラフ（互換入口）：dijkstra / Shortest Path / graph / shortest-path / グラフ / 旧グラフ（互換入口） / 最短経路 / 最短路</td>
 <td>dijkstra (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/dijkstra.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>floyd warshall / ライブラリ：floyd_warshall / Shortest Path / graph / shortest-path / グラフ / 最短経路 / 最短路</td>
+<td>floyd warshall / 旧グラフ（互換入口）：floyd_warshall / Shortest Path / graph / shortest-path / グラフ / 旧グラフ（互換入口） / 最短経路 / 最短路</td>
 <td>floyd_warshall (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/floyd_warshall.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>graph / ライブラリ：graph / グラフ</td>
+<td>graph / 旧グラフ（互換入口）：graph / グラフ / 旧グラフ（互換入口）</td>
 <td>graph (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/graph.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>grid bfs / ライブラリ：grid_bfs / graph / グラフ</td>
+<td>grid bfs / 旧グラフ（互換入口）：grid_bfs / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>grid_bfs (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/grid_bfs.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>input / ライブラリ：input / graph / グラフ</td>
+<td>input / 旧グラフ（互換入口）：input / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>input (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/input.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>low link / ライブラリ：low_link / graph / グラフ</td>
+<td>low link / 旧グラフ（互換入口）：low_link / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>low_link (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/low_link.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>minimum spanning forest / ライブラリ：minimum_spanning_forest / graph / グラフ</td>
+<td>minimum spanning forest / 旧グラフ（互換入口）：minimum_spanning_forest / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>minimum_spanning_forest (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/minimum_spanning_forest.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>shortest path / ライブラリ：shortest_path / Shortest Path / graph / shortest-path / グラフ / 最短経路 / 最短路</td>
+<td>shortest path / 旧グラフ（互換入口）：shortest_path / Shortest Path / graph / shortest-path / グラフ / 旧グラフ（互換入口） / 最短経路 / 最短路</td>
 <td>shortest_path (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/shortest_path.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>topological sort / ライブラリ：topological_sort / graph / グラフ</td>
+<td>topological sort / 旧グラフ（互換入口）：topological_sort / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>topological_sort (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/topological_sort.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>two edge connected components / ライブラリ：two_edge_connected_components / graph / グラフ</td>
+<td>two edge connected components / 旧グラフ（互換入口）：two_edge_connected_components / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>two_edge_connected_components (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/two_edge_connected_components.hpp">Source</a></td>
 <td>—</td>
 </tr>
 <tr>
-<td>zero one bfs / ライブラリ：zero_one_bfs / graph / グラフ</td>
+<td>zero one bfs / 旧グラフ（互換入口）：zero_one_bfs / graph / グラフ / 旧グラフ（互換入口）</td>
 <td>zero_one_bfs (ai_generated)</td>
-<td>ai_generated / implemented / unknown</td>
+<td>ai_generated / experimental / unknown</td>
 <td><a href="../graph/zero_one_bfs.hpp">Source</a></td>
 <td>—</td>
 </tr>
@@ -2681,11 +2688,11 @@
 <td><a href="docs/graph_basic/complement_bfs.html">Docs</a></td>
 </tr>
 <tr>
-<td>csr graph / グラフ探索・最短路：csr_graph / graph / graph_basic / グラフ / グラフ探索・最短路</td>
-<td>必要なアルゴリズムだけ include する C++17 ライブラリです。namespace cp、頂点・論理辺番号は 0 始まり。共通のグラフ表現と、頂点列・辺番号列を復元できる結果型を使います。</td>
+<td>csr graph / CSR Graph・静的隣接リスト / graph / graph_basic / グラフ / グラフ探索・最短路</td>
+<td>静的な隣接リストを、offset配列と連続したarc配列で保持します。元の辺は1回だけ保存し、無向辺の二方向は同じ論理辺IDを共有します。各頂点内のarcは入力順です。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../graph_basic/csr_graph.hpp">Source</a></td>
-<td><a href="docs/graph_basic/README.html">Docs</a></td>
+<td><a href="docs/graph_basic/csr_graph.html">Docs</a></td>
 </tr>
 <tr>
 <td>cycle / 閉路検出・復元 / graph / graph_basic / グラフ / グラフ探索・最短路</td>
@@ -2759,7 +2766,7 @@
 </tr>
 <tr>
 <td>graph / 共通のグラフ表現 / graph_basic / グラフ / グラフ探索・最短路</td>
-<td>cp::Graph&lt;T=long long&gt; はグラフ表現、cp::Edge&lt;T=long long&gt; は {from,to,cost,idx} を保持します。共有の本体は graph/graph.hpp、3.7 の入口は graph_basic/graph.hpp です。</td>
+<td>cp::Graph&lt;T=long long&gt; はグラフ表現、cp::Edge&lt;T=long long&gt; は {from,to,cost,idx} を保持します。本体は graph_basic/graph.hpp です（旧パス graph/graph.hpp も同じ本体を読み込みます）。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../graph_basic/graph.hpp">Source</a></td>
 <td><a href="docs/graph_basic/graph.html">Docs</a></td>
@@ -2773,7 +2780,7 @@
 </tr>
 <tr>
 <td>input / 辺リストの入力補助 / graph / graph_basic / グラフ / グラフ探索・最短路</td>
-<td>cp::read_graph&lt;T=long long&gt;(istream&amp;,n,m,GraphInputOptions={}) は m 本の辺を読み、Graph&lt;T&gt; を返します。共有の本体は graph/input.hpp です。</td>
+<td>cp::read_graph&lt;T=long long&gt;(istream&amp;,n,m,GraphInputOptions={}) は m 本の辺を読み、Graph&lt;T&gt; を返します。共有の本体は graph_basic/input.hpp です。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../graph_basic/input.hpp">Source</a></td>
 <td><a href="docs/graph_basic/input.html">Docs</a></td>
@@ -3152,6 +3159,13 @@
 <td><a href="docs/graph_connectivity/articulation_points.html">Docs</a></td>
 </tr>
 <tr>
+<td>biconnected components / グラフ連結性：biconnected_components / graph / graph_connectivity / グラフ / グラフ連結性</td>
+<td>共有の cp::Graph&lt;T&gt; を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。</td>
+<td>ai_generated / implemented / unknown</td>
+<td><a href="../graph_connectivity/biconnected_components.hpp">Source</a></td>
+<td><a href="docs/graph_connectivity/README.html">Docs</a></td>
+</tr>
+<tr>
 <td>bipartite / 二部グラフ判定・彩色 / graph / graph_connectivity / グラフ / グラフ連結性</td>
 <td>全ての辺が異なる色の頂点を結ぶよう、頂点を 0/1 に塗り分けます。 操作できる図解で入力と手順を変更できます。</td>
 <td>ai_generated / implemented / unknown</td>
@@ -3237,7 +3251,7 @@
 </tr>
 <tr>
 <td>graph / 連結性を調べるグラフ表現 / graph_connectivity / グラフ / グラフ連結性</td>
-<td>graph_connectivity/graph.hpp は共有の graph/graph.hpp を読み込みます。新しいグラフ型を重複して定義しません。基本 API は 3.7 の Graph ガイド と同じです。</td>
+<td>graph_connectivity/graph.hpp は共有の graph_basic/graph.hpp を読み込みます。新しいグラフ型を重複して定義しません。基本 API は 3.7 の Graph ガイド と同じです。</td>
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../graph_connectivity/graph.hpp">Source</a></td>
 <td><a href="docs/graph_connectivity/graph.html">Docs</a></td>
@@ -3297,6 +3311,13 @@
 <td>ai_generated / implemented / unknown</td>
 <td><a href="../graph_connectivity/tree_decomposition_width_2.hpp">Source</a></td>
 <td><a href="docs/graph_connectivity/tree_decomposition_width_2.html">Docs</a></td>
+</tr>
+<tr>
+<td>two edge connected components / グラフ連結性：two_edge_connected_components / graph / graph_connectivity / グラフ / グラフ連結性</td>
+<td>共有の cp::Graph&lt;T&gt; を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。</td>
+<td>ai_generated / implemented / unknown</td>
+<td><a href="../graph_connectivity/two_edge_connected_components.hpp">Source</a></td>
+<td><a href="docs/graph_connectivity/README.html">Docs</a></td>
 </tr>
 <tr>
 <td>two sat / グラフ連結性：2-SAT / graph / graph_connectivity / グラフ / グラフ連結性</td>
@@ -6139,245 +6160,245 @@
 <tr>
 <td>format_case / 標準入力レイアウト / test_generation / テストケース生成・乱数生成</td>
 <td>line flattens arrays/tuples once; rows emits records; edges shifts vertices.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/formatting.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>format_cases / テストケース生成・乱数生成：format_cases / test_generation / テストケース生成・乱数生成</td>
 <td>formatting.format_cases</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/formatting.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>expression / テストケース生成・乱数生成：expression / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Evaluate a restricted AST. No eval, attributes, subscripts or arbitrary calls.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generation.py">Source</a></td>
 <td><a href="docs/development/generation_json.html">Docs</a></td>
 </tr>
 <tr>
 <td>generate_cases / JSON制約から複数ケース生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Return dictionaries; case_index is zero-based and reproduces a batch case.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generation.py">Source</a></td>
 <td><a href="docs/development/generation_json.html">Docs</a></td>
 </tr>
 <tr>
 <td>generate_text / テストケース生成・乱数生成：generate_text / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>generation.generate_text</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generation.py">Source</a></td>
 <td><a href="docs/development/generation_json.html">Docs</a></td>
 </tr>
 <tr>
 <td>main / テストケース生成・乱数生成：main / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>generation.main</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generation.py">Source</a></td>
 <td><a href="docs/development/generation_json.html">Docs</a></td>
 </tr>
 <tr>
 <td>validate_config / テストケース生成・乱数生成：validate_config / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Validate schema, references and static constraints without sampling.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generation.py">Source</a></td>
 <td><a href="docs/development/generation_json.html">Docs</a></td>
 </tr>
 <tr>
 <td>adjacency_list / テストケース生成・乱数生成：adjacency_list / test_generation / テストケース生成・乱数生成</td>
 <td>structures.adjacency_list</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>parent_array / テストケース生成・乱数生成：parent_array / test_generation / テストケース生成・乱数生成</td>
 <td>Root parent is -1; validate an undirected connected tree first.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_anagram_pair / アナグラム対生成 / Random Generator / string / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成 / 文字列</td>
 <td>generators.random_anagram_pair</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_array / 整数配列生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>generators.random_array</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_array_with_sum / 総和制約付き配列生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>O(n) constructive bounded composition; not a uniform composition sampler.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_bipartite_graph / テストケース生成・乱数生成：random_bipartite_graph / Random Generator / graph / test_generation / グラフ / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>structures.random_bipartite_graph</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_bool / テストケース生成・乱数生成：random_bool / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>generators.random_bool</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_brackets / 正しい括弧列生成 / Random Generator / string / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成 / 文字列</td>
 <td>Balanced parentheses, random constructive walk or nested/alternating.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_char / テストケース生成・乱数生成：random_char / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>generators.random_char</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_dag / DAG生成 / Random Generator / graph / test_generation / グラフ / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>structures.random_dag</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_fixed / テストケース生成・乱数生成：random_fixed / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Decimal with exactly digits places, sampled on the decimal lattice.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_float / テストケース生成・乱数生成：random_float / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>53 random mantissa bits; finite inclusive bounds (rounding may reach high).</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_graph / 疎グラフ生成 / Random Generator / graph / test_generation / グラフ / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>O(n + m log(m+1)) time, O(n+m) space; never enumerates O(n²) candidates.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_grid / 到達可能性付きグリッド生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Exact wall count; S=(0,0), G=(h-1,w-1). Four-neighbour connectivity.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_int / 整数生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>generators.random_int</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_int_tuple / 複数整数・タプル生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Independent ranges with optional bounded rejection for custom predicates.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_interval / 区間生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Closed [l,r] or nonempty [l,r); both endpoints stay in [low,high].</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_intervals / テストケース生成・乱数生成：random_intervals / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>structures.random_intervals</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_matrix / 行列生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>structures.random_matrix</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_ordered_tuple / 順序制約付きタプル生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>generators.random_ordered_tuple</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_queries / 状態付きクエリ列生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>0-indexed point/range query tuples; range endpoints are half-open.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_records / テストケース生成・乱数生成：random_records / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>fields: callables taking rng; supports tuples with mixed types.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_sizes / ケース間総予算割当 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Allocate nonnegative case sizes, optionally sum(size**2) &lt;= cost_max.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_string / 文字列生成 / Random Generator / string / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成 / 文字列</td>
 <td>generators.random_string</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>random_tree / 木生成 / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>random reuses recursive tree(); uniform uses a uniform Prüfer sequence.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>sample_indices / テストケース生成・乱数生成：sample_indices / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>Ordered sample from range(population), O(count) time/memory, no enumeration.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/generators.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>stateful_queries / テストケース生成・乱数生成：stateful_queries / test_generation / テストケース生成・乱数生成</td>
 <td>Extension: available(state) -&gt; operations; transition(state, op, rng) -&gt; row.</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
 <tr>
 <td>weighted_edges / テストケース生成・乱数生成：weighted_edges / test_generation / テストケース生成・乱数生成</td>
 <td>structures.weighted_edges</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/structures.py">Source</a></td>
 <td><a href="docs/development/generation.html">Docs</a></td>
 </tr>
@@ -6391,7 +6412,7 @@
 <tr>
 <td>Random / 再現可能なSplitMix64乱数エンジン / Random.next_u64 / Random.below / Random.integer / Random.bits / Random.randbelow / Random.choice / Random.weighted_choice / Random.shuffle / Random.sample / Random Generator / test_generation / テストケース生成 / テストケース生成・乱数生成 / 乱数生成</td>
 <td>random_data.Random</td>
-<td>ai_generated / implemented / partially_tested</td>
+<td>ai_generated / implemented / unknown</td>
 <td><a href="../tools/cp_tools/random_data.py">Source</a></td>
 <td><a href="docs/development/random_data.html">Docs</a></td>
 </tr>

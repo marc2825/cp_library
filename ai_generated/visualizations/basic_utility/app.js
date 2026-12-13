@@ -623,7 +623,7 @@
     }),
     mode("grid", "Y", G5, {
       title: "グリッドの道具 grid_shape / neighbors / grid_rotate_clockwise / grid_bfs", keywords: "grid グリッド 盤面 回転 rotate 転置 transpose 近傍 neighbors bfs 迷路",
-      fields: [str("grid", "グリッド（行を空白で区切る）", "8 × 8 まで。「#」は grid_bfs の壁"), choice("operation", "操作", [["rotate", "grid_rotate_clockwise"], ["transpose", "grid_transpose"], ["bfs", "grid_bfs（graph/grid_bfs.hpp）"]]),
+      fields: [str("grid", "グリッド（行を空白で区切る）", "8 × 8 まで。「#」は grid_bfs の壁"), choice("operation", "操作", [["rotate", "grid_rotate_clockwise"], ["transpose", "grid_transpose"], ["bfs", "grid_bfs（basic_utility/grid_bfs.hpp）"]]),
         str("turns", "turns（rotate）", "負なら反時計回り"), str("row", "行 r（近傍と BFS の始点）"), str("col", "列 c"), choice("neighbors", "近傍", [["4", "neighbors4（右・下・左・上）"], ["8", "neighbors8"]])],
       stageNote: "座標は (行, 列)。回転は「転置して各行を反転」",
       resultLabels: {neighbors: "neighbors(r, c)", count: "近傍の数", result: "操作の結果"},

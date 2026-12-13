@@ -284,7 +284,7 @@ window.VisualizationEntries = [
 {"title":"最小全域木の感度解析（辺を強制・禁止したときの重み）","page":"graph_basic","mode":"mst_sensitivity","category":"グラフ探索・最短路・全域木","terms":"mst sensitivity 最小全域木の感度解析 graph graph_basic グラフ グラフ探索・最短路"},
 {"title":"2 番目に軽い全域木","page":"graph_basic","mode":"second_best_mst","category":"グラフ探索・最短路・全域木","terms":"second best mst 全域木の第二最小コスト graph graph_basic グラフ グラフ探索・最短路"},
 {"title":"最小直径全域木（絶対中心からの最短路木）","page":"graph_basic","mode":"minimum_diameter_spanning_tree","category":"グラフ探索・最短路・全域木","terms":"minimum diameter spanning tree グラフ探索・最短路：Minimum Diameter Spanning Tree graph graph_basic グラフ グラフ探索・最短路"},
-{"title":"CSR（Compressed Sparse Row）の隣接表","page":"graph_basic","mode":"csr_graph","category":"グラフ探索・最短路・全域木","terms":"csr graph CSR Graph・静的隣接リスト graph グラフ"},
+{"title":"CSR（Compressed Sparse Row）の隣接表","page":"graph_basic","mode":"csr_graph","category":"グラフ探索・最短路・全域木","terms":"csr graph CSR Graph・静的隣接リスト graph graph_basic グラフ グラフ探索・最短路"},
 {"title":"Segment Tree Graph（区間に張る辺）","page":"graph_basic","mode":"segment_tree_graph","category":"グラフ探索・最短路・全域木","terms":"segment tree graph 区間辺グラフ Segment Tree graph graph_basic segtree グラフ グラフ探索・最短路 セグメント木 セグ木"},
 {"title":"連結成分（connected_components）","page":"graph_connectivity","mode":"components","category":"グラフ連結性・分解","terms":"components connected components 無向グラフの連結成分 graph graph_connectivity グラフ グラフ連結性"},
 {"title":"二部グラフ判定（bipartite_coloring）","page":"graph_connectivity","mode":"bipartite","category":"グラフ連結性・分解","terms":"bipartite 二部グラフ判定・彩色 graph graph_connectivity グラフ グラフ連結性"},
