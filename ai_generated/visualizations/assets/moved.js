@@ -179,6 +179,10 @@
       utility_search: ["two_pointers", "maximum_subarray", "dynamic_mex", "meet_in_the_middle", "permutation", "unimodal_search", "collection_hash",
         "permutation_tree", "parentheses", "integer_partitions", "set_partitions", "partial_persistent_search", "retroactive_operations", "special_integer_enumeration"],
     },
+    development: {
+      // 開発・検証ツールの 4 件（ci・stress・random・bundle）は同じフォルダの新しいページにしたので、移すのは実行・観察の 3 件だけ
+      development_runtime: ["debug", "interactive", "benchmark"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -227,7 +231,8 @@
     fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
     linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム", parsing: "構文解析",
     computational_geometry: "計算幾何", combinatorial_optimization: "組合せ最適化", game_theory: "ゲーム理論",
-    heuristic_search: "探索・ヒューリスティック", basic_utility: "基本ユーティリティ"};
+    heuristic_search: "探索・ヒューリスティック", basic_utility: "基本ユーティリティ",
+    development: "開発補助・テスト・検証"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

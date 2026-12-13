@@ -5,7 +5,7 @@ documentation_of: //basic_utility/debug.hpp
 
 # デバッグ出力（V-05）
 
-[基本ユーティリティ](README.md) / [開発基盤](../development_runtime/README.md) / [図解](../../visualizations/development_runtime/index.html#debug) / [参考資料](../development_runtime/references.md)
+[基本ユーティリティ](README.md) / [開発基盤](../development_runtime/README.md) / [図解](../../visualizations/development/index.html#debug) / [参考資料](../development_runtime/references.md)
 
 ## 使用例
 

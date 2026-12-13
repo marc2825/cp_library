@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#設定">設定</a></li><li class="toc-h2"><a href="#保存再現集計">保存・再現・集計</a></li><li class="toc-h2"><a href="#計算量検証">計算量・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../tools/cp_tools/benchmark.py"><code>tools/cp_tools/benchmark.py</code></a></p><h1 id="ahc複数seed並列実行と設定比較v-07">AHC複数seed並列実行と設定比較（V-07）</h1>
-<p><a href="README.html">一覧</a> / <a href="../../../visualizations/development_runtime/index.html#benchmark">図解</a> / <a href="references.html">参考資料</a></p>
+<p><a href="README.html">一覧</a> / <a href="../../../visualizations/development/index.html#benchmark">図解</a> / <a href="references.html">参考資料</a></p>
 <p>外部生成器・solver・scorerを使い、全設定に同じseedと入力を渡して比較します。既存のC++ <a href="../../../heuristic_search/parameter_tuning.hpp">tune_parameters</a>は同一プロセスのcallback向けで、このツールは外部実行・並列化・保存を担当します。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">mkdir -p build/development_runtime

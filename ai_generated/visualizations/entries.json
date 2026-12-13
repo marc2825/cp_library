@@ -1127,47 +1127,61 @@
    "doc": "docs/basic_utility/fast_io.md"
   },
   {
-   "page": "development_runtime",
+   "page": "development",
    "mode": "debug",
    "code": "V-05",
-   "title": "デバッグ出力と無効化",
-   "summary": "入力を編集し、実行と観察の手順を追います。"
+   "title": "デバッグ出力 debug_string / CP_DEBUG",
+   "summary": "vector・tuple・optional・variant・文字列などを型ごとの規則で書き、max_depth・max_items・max_string で打ち切ります。値の木をたどる順と、CP_DEBUG が有効になる条件を示します。",
+   "category": "development",
+   "source": "basic_utility/debug.hpp",
+   "doc": "docs/basic_utility/debug.md"
   },
   {
-   "page": "development_runtime",
+   "page": "development",
    "mode": "interactive",
    "code": "V-06",
-   "title": "双方向ローカルジャッジ",
-   "summary": "入力を編集し、実行と観察の手順を追います。"
+   "title": "対話型のローカルジャッジ interactive",
+   "summary": "solver と judge の stdout を互いの stdin へ中継する様子を台本で再生します。EOF での stdin の閉じ方、broken_pipe・output_limit・idle_timeout・timeout・終了コードでの停止を追えます。",
+   "category": "development",
+   "source": "tools/cp_tools/interactive.py",
+   "doc": "docs/development_runtime/interactive.md"
   },
   {
-   "page": "development_runtime",
+   "page": "development",
    "mode": "benchmark",
    "code": "V-07",
-   "title": "複数seedのスコア比較",
-   "summary": "入力を編集し、実行と観察の手順を追います。"
+   "title": "複数 seed のスコア比較 benchmark",
+   "summary": "scorer の出力から score_regex の一致を 1 つだけ取り、float() で読みます。成功した seed の平均・中央値を Fraction で正確に求め、すべて成功した設定から best を選びます。",
+   "category": "development",
+   "source": "tools/cp_tools/benchmark.py",
+   "doc": "docs/development_runtime/benchmark.md"
   },
   {
    "page": "development",
    "mode": "ci",
    "code": "V-01",
-   "title": "CIと検証結果",
-   "summary": "入力を編集し、開発ツールの手順を追います。",
+   "title": "CI の検証の流れ verify_ci",
+   "summary": "targets.json の対象から Bundler で依存を集め、oj-resolve・verify・docs をつなぎます。未コミットの依存や空の verification で止まる所、--offline・--resolve-only の違いを追えます。",
+   "category": "development",
+   "source": "tools/verify_ci.py",
    "doc": "docs/development/ci.md"
   },
   {
    "page": "development",
    "mode": "stress",
    "code": "V-02",
-   "title": "差分テストと失敗の保存",
-   "summary": "入力を編集し、開発ツールの手順を追います。"
+   "title": "差分テスト stress",
+   "summary": "seed ごとに generator の出力を fast と naive に渡し、tokens か exact で比べます。fast_failed・naive_failed・mismatch の順に判定し、最初の失敗を .stress-failures/ に保存します。",
+   "category": "development",
+   "source": "tools/cp_tools/stress.py",
+   "doc": "docs/development/stress.md"
   },
   {
    "page": "development",
    "mode": "random",
    "code": "V-03",
-   "title": "共有データ生成器",
-   "summary": "入力を編集し、開発ツールの手順を追います。",
+   "title": "再現できるテストデータ random_data",
+   "summary": "SplitMix64 と棄却つきの below(n) で、木・森・無向グラフ・DAG・単純多角形を作ります。shuffle と sample の乱数の使い方を表で追え、同じ seed なら Python と同じ列になります。",
    "category": "development",
    "source": "tools/cp_tools/random_data.py",
    "doc": "docs/development/random_data.md"
@@ -1176,8 +1190,11 @@
    "page": "development",
    "mode": "bundle",
    "code": "V-04",
-   "title": "提出用バンドラ",
-   "summary": "入力を編集し、開発ツールの手順を追います。"
+   "title": "提出用バンドラ bundle",
+   "summary": "仮のファイルで #include を展開します。#pragma once の SHA-256 guard、全体の #ifndef guard、条件の中の include、guard 付きの循環、コメントや raw string の中の偽の include を追えます。",
+   "category": "development",
+   "source": "tools/cp_tools/bundle.py",
+   "doc": "docs/development/bundle.md"
   },
   {
    "page": "range_query",

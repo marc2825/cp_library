@@ -5,7 +5,7 @@ documentation_of: //tools/cp_tools/interactive.py
 
 # 対話問題用ローカルジャッジ（V-06）
 
-[一覧](README.md) / [図解](../../visualizations/development_runtime/index.html#interactive) / [参考資料](references.md)
+[一覧](README.md) / [図解](../../visualizations/development/index.html#interactive) / [参考資料](references.md)
 
 solver.stdoutをjudge.stdinへ、judge.stdoutをsolver.stdinへ転送します。stderrは通信に混ぜず保存します。改行を待たずbyteのまま流すため、binaryや部分書き込みにも対応します。
 

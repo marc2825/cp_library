@@ -29,47 +29,30 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const model=(await import('../../visualizations/development_runtime/model.js')).default;
-  const entries=model.modes.map(m=>({mode:m.id}));
-  const expected=Object.fromEntries(model.modes.map(m=>[m.id,model.trace(m.id,m.sample).result]));
+  // 図解は 3 件とも新しい UI の開発補助・テスト・検証のページへ移した（visualizations/assets/moved.js）。旧ページは移した先の一覧だけを出す。
+  // 移した先の図解（例・手順・入力の変更・Python や C++ との一致）は development_browser_test.mjs・development_model_test.js が確かめる。
+  // 旧ページのモデル（development_runtime/model.js）は development_runtime_model_test.js が引き続き確かめる
+  const require=(await import('node:module')).createRequire(import.meta.url);
+  const redirects=require('../../visualizations/assets/moved.js'),model=require('../../visualizations/development_runtime/model.js');
+  const page=pathToFileURL(path.join(root,'visualizations/development_runtime/index.html')).href,modes=model.modes.map(m=>m.id);
+  assert.equal(modes.length,3);
+  assert.ok(modes.every(mode=>!redirects.kept('development_runtime',mode)&&redirects.target('development_runtime',mode)));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
-  for(const {mode} of entries){
-    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/development_runtime/index.html')).href+'#'+mode});
-    await wait(`document.readyState==='complete'&&document.getElementById('mode')?.value===${JSON.stringify(mode)}&&document.getElementById('values')?.children.length>0`);
-    await check("document.getElementById('input-error').textContent===''");
-    assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),expected[mode]);
-    await click('finish');await check("document.getElementById('step-title').textContent==='最終結果'");
-    await click('previous');await click('first');await check("document.getElementById('previous').disabled");
-    await click('next');await check("!document.getElementById('previous').disabled");
-    await click('play');await new Promise(resolve=>setTimeout(resolve,750));await click('play');
-    for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),href);
-    await evaluate("document.getElementById('input').value='{' ");await click('run');
-    await check("document.getElementById('input-error').textContent.length>0");await click('sample');
-    await check("document.getElementById('input-error').textContent===''");
-    if(mode==='interactive'||mode==='benchmark'){
-      await click('finish');await click('previous');
-      if(mode==='interactive'){await click('previous');await click('previous');}
-      await check("document.getElementById('diagram').children.length>0");await shot(mode);
-    }
-    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await check('document.documentElement.scrollWidth<=391');
-    if(mode==='debug'){await click('finish');await evaluate("document.querySelector('.viewer').scrollIntoView()");await shot('mobile');}
-    await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+  await command('Page.navigate',{url:page});
+  await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+  assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),modes.length);
+  for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+  await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await check('document.documentElement.scrollWidth<=391');await shot('moved');
+  await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+  // 旧 URL は移した先へ転送する（名前の変わったモードは新しい名前へ）
+  for(const mode of modes){
+    const target=redirects.target('development_runtime',mode),renamed=redirects.renamed('development_runtime',mode);
+    await command('Page.navigate',{url:`${page}?case=${mode}#${mode}`});
+    await wait(`location.pathname.endsWith('/${target}/index.html')&&location.hash===${JSON.stringify('#'+renamed)}&&!!window.Viewer&&Viewer.current.mode===${JSON.stringify(renamed)}`);
   }
-  for(const [mode,input,want] of [
-    ['debug',{enabled:false,onlineJudge:false,maxDepth:4,maxItems:2,maxString:12,value:null},{enabled:false,output:'',evaluations:0}],
-    ['interactive',{timeout:2,idleTimeout:1,maxBytes:100,events:[{time:.1,from:'judge',stream:'exit',code:7}]},{status:'judge_exit',bytes:0}],
-    ['benchmark',{goal:'minimize',seeds:[0],configurations:[{name:'a',scores:[4]},{name:'b',scores:[2]}]},model.trace('benchmark',{goal:'minimize',seeds:[0],configurations:[{name:'a',scores:[4]},{name:'b',scores:[2]}]}).result]
-  ]){
-    await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'))`);
-    await evaluate(`document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);await click('run');
-    await check("document.getElementById('input-error').textContent===''");
-    assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
-  }
-  await evaluate("document.getElementById('mode').value='interactive';document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=JSON.stringify({timeout:0})");await click('run');
-  await check("document.getElementById('input-error').textContent.length>0");
   assert.deepEqual(errors,[]);
-  console.log('runtime browser: 3 modes, 3 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
+  console.log(`実行・観察ツール V-05〜V-07 browser: all ${modes.length} modes moved; moved-notice list, local links, 390px layout and ${modes.length} redirects passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

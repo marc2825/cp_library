@@ -4,7 +4,7 @@
  * page = {folder, category, categoryName, groupId, groupName, defaultMode, modes: [mode, ...]}
  * mode = {
  *   id, title, menuGroup?, keywords?, doc, source, // doc・source はページからの相対パス。keywords は検索用の別名
- *   fields: [{key, label, hint?, type, options?, empty?}],  // type: number | string | choice | numbers | strings | rows | lines | json
+ *   fields: [{key, label, hint?, type, options?, empty?, rows?}],  // type: number | string | choice | numbers | strings | rows | lines | json | text（複数行をそのまま）。rows はテキスト欄の行数
  *   ops?: {name: {label, args: [[key, label, type?]], query?, hint?}}, opsKey?,  // ops が無ければ一度に処理する図解
  *   addHint?, examples: [{name, input}], points: [...], omissions: [...],
  *   legend?: [[swatchClass, text]], stageNote?, resultLabels?: {key: label}, resultNames?: [配列の結果の各要素の名前],
@@ -106,6 +106,8 @@
       return value;
     }
     if (field.type === "string" || field.type === "choice") return raw === "" && "empty" in field ? field.empty : raw;
+    // 複数行の文字列（C++ のファイルの中身など）。前後の空白だけ落とし、行と字下げはそのまま渡す
+    if (field.type === "text") return raw;
     if (field.type === "lines") {
       const lines = raw ? raw.split("\n").map(line => line.trim()).filter(Boolean).map(line => line.split(/[\s,]+/)) : [];
       return lines.every(line => line.length === 1) ? lines.map(line => line[0]) : lines;
@@ -312,6 +314,10 @@
       a.hidden = b.hidden = !href;
       if (href) { a.href = href; b.href = href; }
     }
+    // 実装へのリンクの名前は言語に合わせる（開発ツールは Python）
+    const language = /\.py$/.test(mode.source || "") ? "Python" : "C++";
+    els.codeLink.textContent = `${language} 実装`;
+    els.sideCode.textContent = `${language} の実装`;
     textEditing = false;
     buildFields(); buildOpKinds(); buildExamples();
     els.points.replaceChildren(...(mode.points || []).map(text => h("li", {}, text)));
@@ -341,9 +347,9 @@
             field.options.map(([value, label]) => h("option", {value}, label))),
           field.hint && h("span", {class: "hint", id: `field-${field.key}-hint`}, field.hint));
       }
-      const multi = field.type === "rows" || field.type === "matrix" || field.type === "json" || field.type === "lines";
+      const multi = field.type === "rows" || field.type === "matrix" || field.type === "json" || field.type === "lines" || field.type === "text";
       const control = h(multi ? "textarea" : "input", {class: multi ? "textarea" : "input", id: `field-${field.key}`,
-        type: multi ? null : "text", rows: multi ? 4 : null, spellcheck: "false", autocomplete: "off",
+        type: multi ? null : "text", rows: multi ? field.rows || 4 : null, spellcheck: "false", autocomplete: "off",
         inputmode: field.type === "number" ? "numeric" : null, "aria-describedby": field.hint ? `field-${field.key}-hint` : null,
         onkeydown: event => { if (event.key === "Enter" && !multi) { event.preventDefault(); applyFields(); } }});
       return h("label", {class: "field"}, field.label, control, field.hint && h("span", {class: "hint", id: `field-${field.key}-hint`}, field.hint));

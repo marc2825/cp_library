@@ -5,7 +5,7 @@ documentation_of: //tools/cp_tools/benchmark.py
 
 # AHC複数seed並列実行と設定比較（V-07）
 
-[一覧](README.md) / [図解](../../visualizations/development_runtime/index.html#benchmark) / [参考資料](references.md)
+[一覧](README.md) / [図解](../../visualizations/development/index.html#benchmark) / [参考資料](references.md)
 
 外部生成器・solver・scorerを使い、全設定に同じseedと入力を渡して比較します。既存のC++ [tune_parameters](../../heuristic_search/parameter_tuning.hpp)は同一プロセスのcallback向けで、このツールは外部実行・並列化・保存を担当します。
 

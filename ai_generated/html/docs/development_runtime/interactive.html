@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#設定api">設定・API</a></li><li class="toc-h2"><a href="#終了規約">終了規約</a></li><li class="toc-h2"><a href="#計算量検証用途">計算量・検証・用途</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../tools/cp_tools/interactive.py"><code>tools/cp_tools/interactive.py</code></a></p><h1 id="対話問題用ローカルジャッジv-06">対話問題用ローカルジャッジ（V-06）</h1>
-<p><a href="README.html">一覧</a> / <a href="../../../visualizations/development_runtime/index.html#interactive">図解</a> / <a href="references.html">参考資料</a></p>
+<p><a href="README.html">一覧</a> / <a href="../../../visualizations/development/index.html#interactive">図解</a> / <a href="references.html">参考資料</a></p>
 <p>solver.stdoutをjudge.stdinへ、judge.stdoutをsolver.stdinへ転送します。stderrは通信に混ぜず保存します。改行を待たずbyteのまま流すため、binaryや部分書き込みにも対応します。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">mkdir -p build/development_runtime
