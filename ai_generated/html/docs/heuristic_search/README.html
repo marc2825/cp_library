@@ -43,30 +43,30 @@
 <tr>
 <td><a href="simulated_annealing.html">Simulated Annealing</a></td>
 <td>I回の提案・評価と状態コピー</td>
-<td><a href="../../../visualizations/heuristic_search/index.html#annealing">操作</a></td>
+<td><a href="../../../visualizations/heuristic_search/index.html#simulated_annealing">操作</a></td>
 </tr>
 <tr>
 <td><a href="beam_search.html">Beam Search</a></td>
 <td>各深さの候補数Cに対して通常O(C log C)</td>
-<td><a href="../../../visualizations/heuristic_search/index.html#beam">操作</a></td>
+<td><a href="../../../visualizations/heuristic_search/index.html#beam_search">操作</a></td>
 </tr>
 <tr>
 <td><a href="local_search.html">局所探索</a></td>
 <td>I回の近傍生成・評価、最大B近傍ならO(IB)回の評価</td>
-<td><a href="../../../visualizations/heuristic_search/index.html#local">操作</a></td>
+<td><a href="../../../visualizations/heuristic_search/index.html#local_search">操作</a></td>
 </tr>
 </tbody>
 </table></div>
 <p><a href="../search_parsing_extensions/README.html">E全8項目のAPI・使用例・検証</a>を追加しました。</p>
 <ul>
-<li><a href="../search_parsing_extensions/undo_manager.html">汎用Undo Manager・スコア検算</a></li>
-<li><a href="../search_parsing_extensions/index_set.html">IndexSet・一様ランダム選択</a></li>
-<li><a href="../search_parsing_extensions/tsp_neighborhood.html">TSPの2-opt・Or-opt</a></li>
-<li><a href="../search_parsing_extensions/fast_annealing_acceptance.html">SA受理判定の対数テーブル</a></li>
-<li><a href="../search_parsing_extensions/delta_beam_search.html">差分更新型Beam Search</a></li>
-<li><a href="../search_parsing_extensions/chokudai_search.html">Chokudai Search</a></li>
-<li><a href="../search_parsing_extensions/parallel_search.html">多点並列探索・並列Multi-Start SA</a></li>
-<li><a href="../search_parsing_extensions/distribution_sampling.html">Alias法・重み付き抽出・連続分布</a></li>
+<li><a href="../search_parsing_extensions/undo_manager.html">汎用Undo Manager・スコア検算</a> / <a href="../../../visualizations/heuristic_search/index.html#undo_manager">操作できる図解</a></li>
+<li><a href="../search_parsing_extensions/index_set.html">IndexSet・一様ランダム選択</a> / <a href="../../../visualizations/heuristic_search/index.html#index_set">操作できる図解</a></li>
+<li><a href="../search_parsing_extensions/tsp_neighborhood.html">TSPの2-opt・Or-opt</a> / <a href="../../../visualizations/heuristic_search/index.html#tsp_neighborhood">操作できる図解</a></li>
+<li><a href="../search_parsing_extensions/fast_annealing_acceptance.html">SA受理判定の対数テーブル</a> / <a href="../../../visualizations/heuristic_search/index.html#fast_annealing_acceptance">操作できる図解</a></li>
+<li><a href="../search_parsing_extensions/delta_beam_search.html">差分更新型Beam Search</a> / <a href="../../../visualizations/heuristic_search/index.html#delta_beam_search">操作できる図解</a></li>
+<li><a href="../search_parsing_extensions/chokudai_search.html">Chokudai Search</a> / <a href="../../../visualizations/heuristic_search/index.html#chokudai_search">操作できる図解</a></li>
+<li><a href="../search_parsing_extensions/parallel_search.html">多点並列探索・並列Multi-Start SA</a> / <a href="../../../visualizations/heuristic_search/index.html#parallel_search">操作できる図解</a></li>
+<li><a href="../search_parsing_extensions/distribution_sampling.html">Alias法・重み付き抽出・連続分布</a> / <a href="../../../visualizations/heuristic_search/index.html#distribution_sampling">操作できる図解</a></li>
 </ul>
 <h2 id="共通仕様">共通仕様 <a class="heading-anchor" href="#共通仕様" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
@@ -88,23 +88,24 @@ node verify/visualizations/heuristic_search_model_test.js
 node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>7ヘッダの単独・重複includeと不正型拒否、他カテゴリとの逆順include・複数翻訳単位、5使用例を検証。C++では局所探索24,060ケース、Beam 2,000ケース、SA 800ケースを独立シミュレーションと比較します。Pythonでは任意精度64ビット乱数・範囲と3探索の1,550ケースを照合。debug/release、ASan/UBSan対応。時計は待機せず模擬Clockで境界を検査し、20万回の改善、幅200・深さ200、64ビット極値も扱います。</p>
-<p>ヒューリスティックの解品質は固定出力のAC判定と異なるため、オンラインジャッジ用PROBLEMを仮置きせず、ローカルの決定的プロトコルで検証します。オンライン提出・ACやスコア改善は未確認です。図解は64ビット乱数、模擬時計、左右近傍を使う3探索の5モードです。</p>
-<p>通常・ASan/UBSan/LeakSanitizerのdebug/release、全24カテゴリの図解モデル、5モードのブラウザ検証が成功。図解モデルは26,367入力・110,981スナップショット・25拒否条件を独立解と比較します。ブラウザは採否・期限・同点と重複・候補削減・局所最適・再生・入力拒否、SVGの描画範囲と390px幅を確認しています。</p>
+<p>ヒューリスティックの解品質は固定出力のAC判定と異なるため、オンラインジャッジ用PROBLEMを仮置きせず、ローカルの決定的プロトコルで検証します。オンライン提出・ACやスコア改善は未確認です。通常・ASan/UBSan/LeakSanitizerのdebug/releaseで成功しています。</p>
+<p>図解は<a href="../../../visualizations/heuristic_search/index.html">探索・ヒューリスティックの図解</a>の 22 件です（乱数・Timer・分布からのサンプリング・IndexSet・Zobrist hash・Undo Manager、局所探索・焼きなまし・tabu search・TSP の近傍・差分評価の焼きなまし・表引きの採択判定・温度の調整・近傍の重み付き選択、多点スタート・並列の多点スタート・多腕バンディット・パラメータ調整、ビームサーチ・重複を除くビームサーチ・差分のビームサーチ・chokudai search）。C++ と同じ手順で、乱数は BigInt で 64 ビットの全域を、バンディットの UCB の値は long double の丸めまで計算します。探索の問題は位置ごとのスコアと移動幅の小さな地形、2 次元の点の巡回路、整数に手を足していく問題です。C++ ドライバと例・乱択入力（約 55 万件）で値・経路・例外の種類を突き合わせています（<code>node verify/visualizations/heuristic_search_model_test.js</code>）。long double の温度や平均は相対 10^−9、連続分布の値は相対 10^−15 程度まで許します。</p>
+<p>図解のモデルテストは C++ の出力 169 件とページの例 107 件のほか、SplitMix64 の既知の値と別実装・alias 表が表す確率（整数で正確に）・IndexSet・Undo・tabu search・ビームサーチの素朴な実装・巡回路の長さの再計算・局所最適と最良値の定義・並列と逐次の一致・chokudai search が探索し尽くしたときの深さごとの最適値（総当たり）と、乱択で 4,950 回比べます。</p>
 <h2 id="321325-a項目の補完">3.21〜3.25 A項目の補完 <a class="heading-anchor" href="#321325-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="zobrist_hash.html">Zobrist Hash</a> / <a href="../../../visualizations/final_a/index.html#zobrist">操作できる図解</a></li>
-<li><a href="tabu_search.html">Tabu Search</a> / <a href="../../../visualizations/final_a/index.html#tabu">操作できる図解</a></li>
-<li><a href="beam_search_unique.html">Beam Searchの重複除去</a> / <a href="../../../visualizations/final_a/index.html#beam_unique">操作できる図解</a></li>
-<li><a href="incremental_score.html">スコア差分更新とapply/undo</a> / <a href="../../../visualizations/final_a/index.html#incremental">操作できる図解</a></li>
+<li><a href="zobrist_hash.html">Zobrist Hash</a> / <a href="../../../visualizations/heuristic_search/index.html#zobrist_hash">操作できる図解</a></li>
+<li><a href="tabu_search.html">Tabu Search</a> / <a href="../../../visualizations/heuristic_search/index.html#tabu_search">操作できる図解</a></li>
+<li><a href="beam_search_unique.html">Beam Searchの重複除去</a> / <a href="../../../visualizations/heuristic_search/index.html#beam_search_unique">操作できる図解</a></li>
+<li><a href="incremental_score.html">スコア差分更新とapply/undo</a> / <a href="../../../visualizations/heuristic_search/index.html#incremental_score">操作できる図解</a></li>
 </ul>
 <p><a href="../final_a/README.html">追加APIの条件・検証一覧</a>。<code>python3 verify/run_final_a.py</code> / <code>--sanitize</code> / <code>make verify-final-a</code>。</p>
 <h2 id="321325-b項目">3.21〜3.25 B項目 <a class="heading-anchor" href="#321325-b項目" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="multi_start_sa.html">Multi-Start SA</a> / <a href="../../../visualizations/b_21_25/index.html#multi_start_sa">操作できる図解</a></li>
-<li><a href="temperature_control.html">温度制御・採用率の較正</a> / <a href="../../../visualizations/b_21_25/index.html#temperature_control">操作できる図解</a></li>
-<li><a href="parameter_tuning.html">パラメータチューニング</a> / <a href="../../../visualizations/b_21_25/index.html#parameter_tuning">操作できる図解</a></li>
-<li><a href="multi_armed_bandit.html">多腕バンディット</a> / <a href="../../../visualizations/b_21_25/index.html#multi_armed_bandit">操作できる図解</a></li>
-<li><a href="neighborhood_manager.html">焼きなましの近傍管理</a> / <a href="../../../visualizations/b_21_25/index.html#neighborhood_manager">操作できる図解</a></li>
+<li><a href="multi_start_sa.html">Multi-Start SA</a> / <a href="../../../visualizations/heuristic_search/index.html#multi_start_sa">操作できる図解</a></li>
+<li><a href="temperature_control.html">温度制御・採用率の較正</a> / <a href="../../../visualizations/heuristic_search/index.html#temperature_control">操作できる図解</a></li>
+<li><a href="parameter_tuning.html">パラメータチューニング</a> / <a href="../../../visualizations/heuristic_search/index.html#parameter_tuning">操作できる図解</a></li>
+<li><a href="multi_armed_bandit.html">多腕バンディット</a> / <a href="../../../visualizations/heuristic_search/index.html#multi_armed_bandit">操作できる図解</a></li>
+<li><a href="neighborhood_manager.html">焼きなましの近傍管理</a> / <a href="../../../visualizations/heuristic_search/index.html#neighborhood_manager">操作できる図解</a></li>
 </ul>
 <p><a href="../b_21_25/README.html">全28項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code> / <code>make verify-b-21-25</code>。</p>
 </main>

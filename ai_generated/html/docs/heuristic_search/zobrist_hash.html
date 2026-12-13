@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../heuristic_search/zobrist_hash.hpp"><code>heuristic_search/zobrist_hash.hpp</code></a></p><h1 id="zobrist-hash">Zobrist Hash</h1>
 <p>位置と値に乱数を割り当て、盤面の1位置の変更をXORだけで更新します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#zobrist">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/heuristic_search/index.html#zobrist_hash">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>ZobristHash(size_t positions, size_t values, uint64_t seed=0)</code>。各位置は0〜values−1の値を一つ持ち、0も普通の値として乱数を割り当てます。空きマスは必要なら値0で表してください。values&gt;=1。positions=0も可。</p>
 <p><code>positions()</code> / <code>values()</code>、<code>token(position,value) -&gt; uint64_t</code>、<code>hash(const vector&lt;Int&gt;&amp; state) -&gt; uint64_t</code>、<code>change(hash,position,old_value,new_value)</code>。stateは位置数と同じ長さで、bool以外のsize_t以下の整数型、値は非負の範囲内です。changeは元の値がold_valueであることと、同じseed/表のhashであることを呼出側が保証します。</p>

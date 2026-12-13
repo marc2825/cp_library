@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/parallel_search.hpp
 
 # E-20 多点並列探索・並列Multi-Start SA
 
-[一覧](README.md) / [ヘッダ](../../heuristic_search/parallel_search.hpp) / [実行例](../../examples/search_parsing_extensions/parallel_search.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#parallel_search) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../heuristic_search/parallel_search.hpp) / [実行例](../../examples/search_parsing_extensions/parallel_search.cpp) / [操作できる図解](../../visualizations/heuristic_search/index.html#parallel_search) / [出典](references.md)
 
 開始点ごとに乱数系列を固定して並列に探索し、終了後にrun番号順で最良解を選ぶ。
 

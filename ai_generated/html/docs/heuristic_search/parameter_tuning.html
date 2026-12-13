@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../heuristic_search/parameter_tuning.hpp"><code>heuristic_search/parameter_tuning.hpp</code></a></p><h1 id="パラメータチューニング">パラメータチューニング</h1>
 <p>設定のCartesian gridを作り、全設定に同じseed列を適用して平均スコアを比較します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#parameter_tuning">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/heuristic_search/index.html#parameter_tuning">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>parameter_grid(vector&lt;vector&lt;T&gt;&gt; axes)</code>、<code>tune_parameters(configs,seeds,evaluate,goal=minimize)</code>→<code>{best_index,mean_scores,scores}</code>。evaluate(config,seed)→有限な数値。</p>
 <p>空の軸列は空設定1つ、空の軸を含めば0設定。tuningは設定・seedとも非空が必要。目標と同点規約は既存探索と共通。平均はlong doubleの逐次平均で、非常に近い平均値の順位は丸めに依存します。訓練seed以外の品質・汎化を保証しません。</p>

@@ -19,7 +19,10 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <h1 id="321325-a項目の操作できる図解">3.21〜3.25 A項目の操作できる図解</h1>
-<p><a href="../../../visualizations/final_a/index.html">図解を開く</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="../../docs/final_a/README.html">API・検証一覧</a> / <a href="../../docs/final_a/references.html">一次資料</a></p>
+<p><a href="../../../visualizations/final_a/index.html">移した先の一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="../../docs/final_a/README.html">API・検証一覧</a> / <a href="../../docs/final_a/references.html">一次資料</a></p>
+<blockquote>
+<p>探索・ヒューリスティックの 4 件（<a href="../../../visualizations/heuristic_search/index.html#zobrist_hash">zobrist → zobrist_hash</a>・<a href="../../../visualizations/heuristic_search/index.html#tabu_search">tabu → tabu_search</a>・<a href="../../../visualizations/heuristic_search/index.html#beam_search_unique">beam_unique → beam_search_unique</a>・<a href="../../../visualizations/heuristic_search/index.html#incremental_score">incremental → incremental_score</a>）は、新しい UI の<a href="../../../visualizations/heuristic_search/index.html">探索・ヒューリスティックの図解</a>へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。これで 10 件すべてを移したので、このページは移した先の一覧を出し、古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述は移す前の記録です。移動先の「図で省略していること」が最新です。</p>
+</blockquote>
 <blockquote>
 <p>ゲーム理論の 2 件（<a href="../../../visualizations/game_theory/index.html#nim_product">nim_product</a>・<a href="../../../visualizations/game_theory/index.html#periodic_grundy">periodic_grundy</a>）は、新しい UI の<a href="../../../visualizations/game_theory/index.html">ゲーム理論の図解</a>へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。</p>
 </blockquote>
@@ -85,7 +88,7 @@
 <li>周期検出は64項まで。入力を<code>kind:&quot;observed&quot;, values:[...], repetitions:3</code>へ変えると候補検出になります。教材ではZ値を直接比較で作ります。引き算ゲームで証明できない未観測値はvalue:nullと表示します（C++のvalue関数はout_of_range）。</li>
 <li>Zobristのoldを取り消した直後は、一時的に盤面全体のhashではありません。次のnewを加えるまで同じ変更を続けます。</li>
 <li>探索のscoreは小さい整数、keyは整数の同値類です。Tabuのsize_t期限の飽和とstopコールバックはC++で検証します。Beamは同じ深さだけを統合します。</li>
-<li>差分スコアは二乗誤差を例にし、rule:&quot;improve&quot;またはmovesと同じ長さのaccept:[true,false,...]で採否を変えます。差分SAの温度・乱数は<a href="../../../visualizations/heuristic_search/index.html#annealing">既存SAの図解</a>とC++の再現検証を参照してください。</li>
+<li>差分スコアは二乗誤差を例にし、rule:&quot;improve&quot;またはmovesと同じ長さのaccept:[true,false,...]で採否を変えます。差分SAの温度・乱数は<a href="../../../visualizations/heuristic_search/index.html#simulated_annealing">既存SAの図解</a>とC++の再現検証を参照してください。</li>
 </ul>
 <h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">node verify/visualizations/final_a_model_test.js

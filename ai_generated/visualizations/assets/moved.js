@@ -159,6 +159,12 @@
       final_a: ["nim_product", "periodic_grundy"],
       optimization_extensions: ["omega_rational"],
     },
+    heuristic_search: {
+      search_parsing_extensions: ["undo_manager", "index_set", "tsp_neighborhood", "fast_annealing_acceptance", "delta_beam_search", "chokudai_search",
+        "parallel_search", "distribution_sampling"],
+      final_a: ["zobrist", "tabu", "beam_unique", "incremental"],
+      b_21_25: ["multi_start_sa", "temperature_control", "parameter_tuning", "multi_armed_bandit", "neighborhood_manager"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -193,7 +199,9 @@
     // 図解の名前をヘッダの名前にそろえる（string_extensions の S-01〜S-23、final_a の 3 件）
     string_extensions: {subsequence: "subsequence_automaton", lz77: "lempel_ziv", bwt: "burrows_wheeler", semi_local: "semi_local_lcs", borders: "border_tree",
       sam_utilities: "suffix_automaton_utilities", deque_eertree: "double_ended_eertree", generalized_sam: "generalized_suffix_automaton", period_queries: "substring_period"},
-    final_a: {lyndon: "lyndon_factorization", common_substring: "longest_common_substring", hash_2d: "rolling_hash_2d"},
+    // final_a の探索の 4 件もヘッダの名前にそろえる
+    final_a: {lyndon: "lyndon_factorization", common_substring: "longest_common_substring", hash_2d: "rolling_hash_2d",
+      zobrist: "zobrist_hash", tabu: "tabu_search", beam_unique: "beam_search_unique", incremental: "incremental_score"},
   };
   // 移した先のページの名前（旧ページがすべて移ったときの案内に使う）
   const NAMES = {range_query: "区間クエリ", union_find: "Union-Find", static_query: "静的クエリ・順序統計・集合管理",
@@ -203,7 +211,8 @@
     number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
     fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
     linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム", parsing: "構文解析",
-    computational_geometry: "計算幾何", combinatorial_optimization: "組合せ最適化", game_theory: "ゲーム理論"};
+    computational_geometry: "計算幾何", combinatorial_optimization: "組合せ最適化", game_theory: "ゲーム理論",
+    heuristic_search: "探索・ヒューリスティック"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

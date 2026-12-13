@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/tsp_neighborhood.hpp
 
 # E-03 TSPの2-opt・Or-opt
 
-[一覧](README.md) / [ヘッダ](../../heuristic_search/tsp_neighborhood.hpp) / [実行例](../../examples/search_parsing_extensions/tsp_neighborhood.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#tsp_neighborhood) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../heuristic_search/tsp_neighborhood.hpp) / [実行例](../../examples/search_parsing_extensions/tsp_neighborhood.cpp) / [操作できる図解](../../visualizations/heuristic_search/index.html#tsp_neighborhood) / [出典](references.md)
 
 取り除く辺と加える辺だけで差分を求め、列の反転・回転で巡回路を変更する。
 

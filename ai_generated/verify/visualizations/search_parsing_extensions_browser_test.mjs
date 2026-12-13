@@ -33,7 +33,7 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const entries=JSON.parse(fs.readFileSync(path.join(root,'verify/search_parsing_extensions/manifest.json'),'utf8')).algorithms.filter(e=>moved.kept('search_parsing_extensions',e.mode));
+  const all=JSON.parse(fs.readFileSync(path.join(root,'verify/search_parsing_extensions/manifest.json'),'utf8')).algorithms,entries=all.filter(e=>moved.kept('search_parsing_extensions',e.mode));
   const expected=JSON.parse(fs.readFileSync(path.join(root,'verify/search_parsing_extensions/visualization_expected.json'),'utf8'));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
   for(const {mode} of entries){
@@ -63,13 +63,31 @@ try{
     await click('run');await check("document.getElementById('input-error').textContent===''");
     assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
   }
+  // 移したモードの古い URL は移動先へ転送する
+  const movedModes=all.filter(e=>!moved.kept('search_parsing_extensions',e.mode)).map(e=>e.mode);
+  for(const mode of movedModes){
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/search_parsing_extensions/index.html')).href+'#'+mode});
+    const target=moved.target('search_parsing_extensions',mode);
+    await wait(`location.pathname.endsWith('/${target}/index.html')&&location.hash===${JSON.stringify('#'+moved.renamed('search_parsing_extensions',mode))}`);
+  }
+  if(entries.length){
+    // 選択肢は移していないモードだけで、既定はその先頭
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/search_parsing_extensions/index.html')).href+'?case=kept'});
+    await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
+    assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),entries.map(e=>e.mode));
+    assert.equal(await evaluate("document.getElementById('mode').value"),entries[0].mode);
+  }else{
+    // すべて移したあとは、移した先の一覧を出す
+    await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/search_parsing_extensions/index.html')).href});
+    await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+    assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),new Set(all.map(e=>e.mode)).size);
+    for(const href of await evaluate("[...document.querySelectorAll('#moved-list a')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await check('document.documentElement.scrollWidth<=391');await shot('moved');
+  }
   assert.deepEqual(errors,[]);
-  // 選択肢は移していないモードだけで、既定はその先頭
-  await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/search_parsing_extensions/index.html')).href+'?case=kept'});
-  await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");
-  assert.deepEqual(await evaluate("[...document.getElementById('mode').options].map(o=>o.value)"),entries.map(e=>e.mode));
-  assert.equal(await evaluate("document.getElementById('mode').value"),entries[0].mode);
-  console.log(`search/parsing browser: ${entries.length} modes (moved modes left out), ${edited.length} edited inputs, editable input, navigation, autoplay, errors, kept options, local links and 390px layout passed`);
+  console.log(entries.length?`search/parsing browser: ${entries.length} modes (moved modes left out), ${edited.length} edited inputs, ${movedModes.length} redirects, editable input, navigation, autoplay, errors, kept options, local links and 390px layout passed`:`search/parsing browser: every mode moved to the new pages; ${movedModes.length} redirects, moved-notice list, its links and 390px layout passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

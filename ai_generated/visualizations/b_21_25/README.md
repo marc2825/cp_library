@@ -1,6 +1,8 @@
 # 3.21〜3.25 B項目の図解
 
-[28モードを開く](index.html) / [API・使用例・検証](../../docs/b_21_25/README.md) / [出典と設計判断](../../docs/b_21_25/references.md) / [全図解](../index.html)。ローカルHTMLを直接開けます。
+[移した先の一覧](index.html) / [API・使用例・検証](../../docs/b_21_25/README.md) / [出典と設計判断](../../docs/b_21_25/references.md) / [全図解](../index.html)。ローカルHTMLを直接開けます。
+
+> 探索・ヒューリスティックの 5 件（[multi_start_sa](../heuristic_search/index.html#multi_start_sa)・[temperature_control](../heuristic_search/index.html#temperature_control)・[parameter_tuning](../heuristic_search/index.html#parameter_tuning)・[multi_armed_bandit](../heuristic_search/index.html#multi_armed_bandit)・[neighborhood_manager](../heuristic_search/index.html#neighborhood_manager)）は、新しい UI の[探索・ヒューリスティックの図解](../heuristic_search/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。これで 28 件すべてを移したので、このページは移した先の一覧を出し、古い URL で開くと移動先へ転送します。下の記述は移す前の記録です。移動先の「図で省略していること」が最新です。
 
 > ゲーム理論の 3 件（[nimber](../game_theory/index.html#nimber)・[graph_game](../game_theory/index.html#graph_game)・[partizan_game](../game_theory/index.html#partizan_game)）は、新しい UI の[ゲーム理論の図解](../game_theory/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 

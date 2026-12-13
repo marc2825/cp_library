@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/fast_annealing_acceptance.hpp
 
 # E-04 SA受理判定の対数テーブル
 
-[一覧](README.md) / [ヘッダ](../../heuristic_search/fast_annealing_acceptance.hpp) / [実行例](../../examples/search_parsing_extensions/fast_annealing_acceptance.cpp) / [操作できる図解](../../visualizations/search_parsing_extensions/index.html#fast_annealing_acceptance) / [出典](references.md)
+[一覧](README.md) / [ヘッダ](../../heuristic_search/fast_annealing_acceptance.hpp) / [実行例](../../examples/search_parsing_extensions/fast_annealing_acceptance.cpp) / [操作できる図解](../../visualizations/heuristic_search/index.html#fast_annealing_acceptance) / [出典](references.md)
 
 均等な確率区間の中点について−log(u)を前計算し、loss<T×閾値で採否を決める。
 

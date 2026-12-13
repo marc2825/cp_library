@@ -38,7 +38,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
 
-[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。マトロイド交差・グラフ的マトロイド・分割マトロイド・最大重み独立集合・線形マトロイドパリティの 5 件は[組合せ最適化の図解](combinatorial_optimization/index.html#matroid_intersection)へ、nimber・グラフゲーム・partizan game の 3 件は[ゲーム理論の図解](game_theory/index.html#nimber)へ移しました。
+[3.21〜3.25 B の移した先の一覧](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。28 件とも分野ごとのページへ移したので、旧ページは移した先の一覧です。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。マトロイド交差・グラフ的マトロイド・分割マトロイド・最大重み独立集合・線形マトロイドパリティの 5 件は[組合せ最適化の図解](combinatorial_optimization/index.html#matroid_intersection)へ、nimber・グラフゲーム・partizan game の 3 件は[ゲーム理論の図解](game_theory/index.html#nimber)へ移しました。
 
 [3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ、疎行列・ブラックボックス・Wiedemann・最小多項式・低ランク更新の 5 件は[線形代数の図解](linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です。
 
@@ -358,16 +358,16 @@ Nim・Misère Nim・Grundy 数・DAG ゲーム・周期・閉路のあるゲー�
 
 4モードでNimのXOR、Misèreの終盤と最後の一個、Kahn法と逆順のmex、独立成分のXOR・勝ち手を追います。山はBigIntでuint64の全ビットを保持し、表示する16ビットの区間を切り替えられます。山12個・DAG10局面45辺・駒12個まで。合法手や勝ち手を適用すると、次の手番の局面を最初から解析できます。
 
-## 3.25 探索・ヒューリスティック
+## 3.25 探索・ヒューリスティック（22 件）
 
-- [乱数生成器](heuristic_search/index.html#random)
-- [Timer](heuristic_search/index.html#timer)
-- [Simulated Annealing](heuristic_search/index.html#annealing)
-- [Beam Search](heuristic_search/index.html#beam)
-- [局所探索](heuristic_search/index.html#local)
-- [仕様・使用例・計算量・問題例](../docs/heuristic_search/README.md)
+[探索・ヒューリスティックの図解](heuristic_search/index.html) / [API・usage・計算量・問題例](../docs/heuristic_search/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 25 番目のページです。
 
-5モードでseed・上限・温度・幅・評価値・目的・近傍選択を変更できます。SplitMix64の加算／混合／棄却はBigInt、Timerは模擬時計。3探索は左右の位置を近傍とし、現在／最良・確率採否・保持候補・局所最適を戻る／次へ／再生で追います。乱数採用16個、21位置、SA／局所探索100反復、Beam幅6・深さ8、時計20更新まで。図解の温度・評価は小さな数値へ制限し、C++の全入力範囲を再現するものではありません。
+- 乱数・時間・データ構造：[乱数生成器（SplitMix64）](heuristic_search/index.html#random)、[Timer](heuristic_search/index.html#timer)、[分布からのサンプリング（Alias 法・非復元抽出・連続分布）](heuristic_search/index.html#distribution_sampling)、[IndexSet](heuristic_search/index.html#index_set)、[Zobrist hash](heuristic_search/index.html#zobrist_hash)、[Undo Manager](heuristic_search/index.html#undo_manager)
+- 局所探索・焼きなまし：[局所探索](heuristic_search/index.html#local_search)、[焼きなまし](heuristic_search/index.html#simulated_annealing)、[tabu search](heuristic_search/index.html#tabu_search)、[TSP の近傍（2-opt・Or-opt）](heuristic_search/index.html#tsp_neighborhood)、[差分評価の焼きなまし](heuristic_search/index.html#incremental_score)、[表引きの採択判定](heuristic_search/index.html#fast_annealing_acceptance)、[温度の調整](heuristic_search/index.html#temperature_control)、[近傍の重み付き選択](heuristic_search/index.html#neighborhood_manager)
+- 多点スタート・パラメータ調整：[多点スタートの焼きなまし](heuristic_search/index.html#multi_start_sa)、[並列の多点スタート](heuristic_search/index.html#parallel_search)、[多腕バンディット（UCB1・ε-greedy）](heuristic_search/index.html#multi_armed_bandit)、[パラメータ調整](heuristic_search/index.html#parameter_tuning)
+- ビームサーチ：[ビームサーチ](heuristic_search/index.html#beam_search)、[重複を除くビームサーチ](heuristic_search/index.html#beam_search_unique)、[差分のビームサーチ](heuristic_search/index.html#delta_beam_search)、[chokudai search](heuristic_search/index.html#chokudai_search)
+
+乱数・時間・データ構造の 7 件（TSP の近傍を含む）は `heuristic_search/basics_model.js`、焼きなましと多点スタートの 11 件は `annealing_model.js`、ビームサーチの 4 件は `beam_model.js` で計算します。search_parsing_extensions の 8 件、final_a の 4 件（Zobrist hash・tabu search・重複を除くビームサーチ・差分評価）、b_21_25 の 5 件（多点スタート・温度の調整・パラメータ調整・多腕バンディット・近傍の管理）を移しました。どれも C++ ドライバとの乱択の突き合わせで、値・経路・例外の種類が一致することを確かめています。SplitMix64 は BigInt で 64 ビットの全域を計算し、バンディットの UCB の値は long double の丸め（glibc の logl のずれを含む）まで再現します。C++ が long double で計算する温度・近傍の重み・平均は相対 10^−9、連続分布の値は JS の Math.log と glibc の log の差で相対 10^−15 程度まで違うことがあります。探索の問題は、位置ごとのスコアと移動幅で決まる小さな地形、2 次元の点の巡回路（距離は llround(√(dx² + dy²))）、整数に手を足して目標に近づける問題の 3 つです。このページの古い `#annealing`・`#beam`・`#local` は新しい名前（`simulated_annealing`・`beam_search`・`local_search`）で開きます。
 
 ## 検証
 
@@ -508,7 +508,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 ## 3.21〜3.25 A項目
 
-[10モードの操作できる図解](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。Zobrist・Tabu・Beam重複除去・差分スコアを追います。SAM・Lyndon 分解・最長共通部分文字列・二次元ハッシュの 4 件は[文字列アルゴリズムの図解](string_algorithm/index.html#suffix_automaton)へ、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](game_theory/index.html#nim_product)へ移しました。
+[移した先の一覧](final_a/index.html) / [範囲と教材モデルの違い](final_a/README.md) / [実装と検証](../docs/final_a/README.md)。SAM・Lyndon 分解・最長共通部分文字列・二次元ハッシュの 4 件は[文字列アルゴリズムの図解](string_algorithm/index.html#suffix_automaton)へ、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](game_theory/index.html#nim_product)へ、Zobrist hash・tabu search・重複を除くビームサーチ・差分評価の 4 件は[探索・ヒューリスティックの図解](heuristic_search/index.html#zobrist_hash)へ移しました。10 件とも移したので、旧ページは移した先の一覧です。
 
 [3.12〜3.15 B の移した先の一覧](b_12_15/index.html) / [図解モデルの範囲](b_12_15/README.md) / [公開API](../docs/b_12_15/README.md)。Min-Plus 畳み込み・Monge 最短路 2 件・LARSCH・オンライン DP・分枝限定ナップサック・Four Russians は[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、離散対数・mod 平方根・整数 k 乗根・テトレーション・商の列挙・線形合同式・Lucas・素数の個数は[基本数論の図解](number_theory_basic/index.html)へ、約数の個数の和・φ の総和・Mertens・素数の個数（Lucy DP）・乗法的関数の和・平方因子なしの個数は[高度な数論の図解](number_theory_convolution/index.html)へ、Eulerian・Bernoulli・Narayana・Lagrange 反転・Stirling 変換・二項変換・階乗冪基底・標本点シフト・二項係数の累積和は[組合せ論の図解](combinatorics/index.html#eulerian_numbers)へ移しました。図解はすべて分野ごとのページへ移したので、旧ページは移した先の一覧だけを出します。
 
@@ -540,4 +540,4 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 [O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。O の 8 件は[組合せ最適化の図解](combinatorial_optimization/index.html#linear_program)へ、B-20（Q(ω)）は[ゲーム理論の図解](game_theory/index.html#omega_rational)へ移したので、旧ページは移した先の一覧だけを出します。
 
-[E全8項目・X全3項目の11モード図解](search_parsing_extensions/README.md)：履歴と差分、深さ別queue、run別乱数、Alias。X の 3 件（式の構文解析・DFA/NFA・正規表現から NFA）は[構文解析の図解](parsing/index.html)へ移しました。
+[E全8項目・X全3項目の図解](search_parsing_extensions/README.md)：E の 8 件は[探索・ヒューリスティックの図解](heuristic_search/index.html#undo_manager)へ、X の 3 件（式の構文解析・DFA/NFA・正規表現から NFA）は[構文解析の図解](parsing/index.html)へ移したので、旧ページは移した先の一覧だけを出します。

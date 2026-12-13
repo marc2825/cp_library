@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#原理">原理</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../heuristic_search/tabu_search.hpp"><code>heuristic_search/tabu_search.hpp</code></a></p><h1 id="tabu-search">Tabu Search</h1>
 <p>最近訪問した状態への戻りを一時的に禁止し、悪化する手も採用して探索します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/final_a/index.html#tabu">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../visualizations/heuristic_search/index.html#tabu_search">操作できる図解</a> / <a href="../final_a/README.html">追加APIと検証</a> / <a href="../final_a/references.html">一次資料</a></p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>tabu_search(initial,evaluate,neighbors,key_of, options={}, hash={}, equal={}) -&gt; SearchResult&lt;State,Score&gt;</code>。基本のState・Score・stopの条件は<a href="README.html">探索の共通仕様</a>と同じです。key_of(const State&amp;)はコピー可能でhash/equalに対応するkeyを返します。keyが同じ状態は同じ禁止対象です。hashの衝突はequalで区別します。Zobrist値自体をkeyにした場合の状態衝突は利用側で管理してください。</p>
 <p><code>TabuSearchOptions : SearchOptions</code>にtenure（既定7）。初期状態は最初のtenure走査で禁止、走査sで訪問した状態は次のtenure走査で禁止です。tenure=0は無効化。size_tの期限超過は最大値へ飽和し、残りの走査中は禁止を維持します。</p>

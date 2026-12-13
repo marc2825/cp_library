@@ -7,7 +7,7 @@ documentation_of: //heuristic_search/parameter_tuning.hpp
 
 設定のCartesian gridを作り、全設定に同じseed列を適用して平均スコアを比較します。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#parameter_tuning) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#parameter_tuning) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

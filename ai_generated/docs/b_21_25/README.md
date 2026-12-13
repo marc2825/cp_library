@@ -1,6 +1,6 @@
 # 3.21〜3.25 B項目
 
-全28掲載箇所に公開実装・説明・usage・使用例・検証・図解を揃えました。[28モードの図解](../../visualizations/b_21_25/index.html) / [一次資料と設計判断](references.md)。幾何の 7 件は[計算幾何の図解](../../visualizations/computational_geometry/index.html)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](../../visualizations/graph_basic/index.html#manhattan_mst)へ、マトロイドの 5 件は[組合せ最適化の図解](../../visualizations/combinatorial_optimization/index.html#matroid_intersection)へ、ゲームの 3 件（nimber・グラフゲーム・partizan game）は[ゲーム理論の図解](../../visualizations/game_theory/index.html#nimber)へ移しました。これで3.1〜3.25のB全168掲載箇所を整備しています。
+全28掲載箇所に公開実装・説明・usage・使用例・検証・図解を揃えました。[図解](../../visualizations/b_21_25/index.html) / [一次資料と設計判断](references.md)。文字列の 7 件は[文字列アルゴリズムの図解](../../visualizations/string_algorithm/index.html#runs_enumeration)へ、幾何の 7 件は[計算幾何の図解](../../visualizations/computational_geometry/index.html)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](../../visualizations/graph_basic/index.html#manhattan_mst)へ、マトロイドの 5 件は[組合せ最適化の図解](../../visualizations/combinatorial_optimization/index.html#matroid_intersection)へ、ゲームの 3 件（nimber・グラフゲーム・partizan game）は[ゲーム理論の図解](../../visualizations/game_theory/index.html#nimber)へ、焼きなましまわりの 5 件（多点スタート・温度の調整・パラメータ調整・多腕バンディット・近傍の管理）は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#multi_start_sa)へ移しました（28 件すべて。旧ページは移した先の一覧です）。これで3.1〜3.25のB全168掲載箇所を整備しています。
 
 | カテゴリ | B掲載数 | 対応 |
 |---|---:|---|

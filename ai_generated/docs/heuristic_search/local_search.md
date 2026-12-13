@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/local_search.hpp
 
 # 局所探索
 
-[カテゴリ](README.md) / [実装](../../heuristic_search/local_search.hpp) / [使用例](../../examples/heuristic_search/local_search.cpp) / [図解](../../visualizations/heuristic_search/index.html#local) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../heuristic_search/local_search.hpp) / [使用例](../../examples/heuristic_search/local_search.cpp) / [図解](../../visualizations/heuristic_search/index.html#local_search) / [一次資料](references.md)
 
 現在解の近傍を列挙し、厳密に改善する候補へ移ります。最初の改善と最良改善を選択できます。同点へは移動せず、有限状態空間での同点巡回を防ぎます。局所最適は指定した近傍に対する結果で、大域最適を意味しません。
 

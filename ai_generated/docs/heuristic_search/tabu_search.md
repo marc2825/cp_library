@@ -7,7 +7,7 @@ documentation_of: //heuristic_search/tabu_search.hpp
 
 最近訪問した状態への戻りを一時的に禁止し、悪化する手も採用して探索します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#tabu) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#tabu_search) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

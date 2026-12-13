@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../heuristic_search/multi_armed_bandit.hpp"><code>heuristic_search/multi_armed_bandit.hpp</code></a></p><h1 id="多腕バンディット">多腕バンディット</h1>
 <p>各armの平均報酬を保持し、UCB1またはepsilon-greedyで次のarmを選びます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#multi_armed_bandit">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/heuristic_search/index.html#multi_armed_bandit">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>MultiArmedBandit(arms,exploration=sqrt(2))</code>、<code>select_ucb1()</code>、<code>select_epsilon_greedy(Random&amp;,epsilon)</code>、<code>update(arm,reward)</code>、<code>pulls/means/total_pulls/size</code>。</p>
 <p>報酬は有限な[0,1]。未観測armは小さい番号から優先。selectは記録を変更せず、選んだarmの報酬をupdateで確定します。同点は先のarm。UCB1の定常・独立報酬の理論条件と、非定常な近傍の実用的選択は区別してください。epsilon∈[0,1]、探索係数は有限・非負、回数超過は例外。大きな探索係数では全indexを同じ係数で割って比較し、積のoverflowを避けます。</p>

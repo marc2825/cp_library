@@ -5,7 +5,7 @@ documentation_of: //heuristic_search/beam_search.hpp
 
 # Beam Search
 
-[カテゴリ](README.md) / [実装](../../heuristic_search/beam_search.hpp) / [使用例](../../examples/heuristic_search/beam_search.cpp) / [図解](../../visualizations/heuristic_search/index.html#beam) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../heuristic_search/beam_search.hpp) / [使用例](../../examples/heuristic_search/beam_search.cpp) / [図解](../../visualizations/heuristic_search/index.html#beam_search) / [一次資料](references.md)
 
 各深さで全ての子を生成・評価し、評価順の上位width個を次のfrontierへ残します。同点は親のfrontier順、次に子の列挙順を保ちます。重複状態を自動統合しません。幅を狭めると最適解へ続く経路を落とす場合があります。
 
