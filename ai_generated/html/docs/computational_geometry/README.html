@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#数値と境界の契約">数値と境界の契約</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li><li class="toc-h2"><a href="#h追加22項目">H追加22項目</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#数値と境界の契約">数値と境界の契約</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#最小包含円円の交点凸層minkowski和manhattan-mst">最小包含円・円の交点・凸層・Minkowski和・Manhattan MST</a></li><li class="toc-h2"><a href="#和集合面積円平面埋め込みsweeph-01h-17h-20h-24">和集合面積・円・平面埋め込み・sweep（H-01〜H-17・H-20〜H-24）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="322-計算幾何">3.22 計算幾何</h1>
 <p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
 <p>入口は<a href="../../../computational_geometry/all.hpp">all.hpp</a>。整数の厳密計算は<code>cp::geometry::exact</code>、浮動小数点計算は<code>cp::geometry::floating</code>に分離しています。旧2D幾何はリポジトリ直下の <code>depricated/geometry/2D_geometry_template.hpp</code> に保存しています。</p>
@@ -128,7 +128,7 @@ node verify/visualizations/computational_geometry_browser_test.mjs --browser /pa
 <p><code>--compiler clang++</code>で切替可能。17ヘッダの単独・重複includeをdebug/releaseで確認し、混在includeと複数翻訳単位、12使用例、12ジャッジ形式・768ケースを実行します。Python Fractionの任意精度演算2,244ケースで四則・直線交点・射影・距離・凸包・偏角・切断・包含・最近／最遠距離を比較します。オンラインACは未確認です。</p>
 <p>C++では18,496組の有理数、729組のCCW、6,561組の線分、512点集合の凸包と12,800包含クエリ、300切断、600点群の全点対を確認。128ビットの上下限と拒否条件、EPSを使わないソート・最近距離も含みます。20万点の最近点対と20,001頂点のキャリパーは演算回数の上限も確認します。通常・ASan/UBSanのdebug/releaseが対象です。</p>
 <p><a href="../../../visualizations/computational_geometry/index.html">計算幾何の図解</a>は、ここの 12 件と B 項目・H 追加項目の 29 件をあわせた 41 件です。exact は BigInt の有理数、floating は double で計算し（C++ は long double）、どのモデルも C++ ドライバとの乱択の突き合わせで値と例外の種類が一致することを確かめています。点・多角形・問い合わせと EPS を変えて、途中の状態を 1 手順ずつ追えます。</p>
-<h2 id="321325-b項目">3.21〜3.25 B項目 <a class="heading-anchor" href="#321325-b項目" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="最小包含円円の交点凸層minkowski和manhattan-mst">最小包含円・円の交点・凸層・Minkowski和・Manhattan MST <a class="heading-anchor" href="#最小包含円円の交点凸層minkowski和manhattan-mst" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="minimum_enclosing_circle.html">Minimum Enclosing Circle</a> / <a href="../../../visualizations/computational_geometry/index.html#minimum_enclosing_circle">操作できる図解</a></li>
 <li><a href="circle_intersection.html">Circle-Line / Circle-Circle Intersection</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_intersection">操作できる図解</a></li>
@@ -140,7 +140,7 @@ node verify/visualizations/computational_geometry_browser_test.mjs --browser /pa
 <li><a href="half_plane_intersection.html">半平面交差（明示的な境界矩形内）</a> / <a href="../../../visualizations/computational_geometry/index.html#half_plane_intersection">操作できる図解</a></li>
 </ul>
 <p><a href="../b_21_25/README.html">全28項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code> / <code>make verify-b-21-25</code>。</p>
-<h2 id="h追加22項目">H追加22項目 <a class="heading-anchor" href="#h追加22項目" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="和集合面積円平面埋め込みsweeph-01h-17h-20h-24">和集合面積・円・平面埋め込み・sweep（H-01〜H-17・H-20〜H-24） <a class="heading-anchor" href="#和集合面積円平面埋め込みsweeph-01h-17h-20h-24" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../geometry_extensions/README.html">API・数値契約・比較検証</a> / <a href="../geometry_extensions/references.html">一次資料</a>。任意精度の有理計算は<code>cp::geometry::rational</code>、適応精度判定は<code>robust</code>、3Dは<code>spatial</code>へ分離しています。</p>
 <ul>
 <li>H-01 <a href="rectangle_area.html">長方形の和集合面積</a> / <a href="../../../visualizations/computational_geometry/index.html#rectangle_area">図解</a></li>

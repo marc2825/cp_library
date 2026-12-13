@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#選び方共通の契約">選び方・共通の契約</a></li><li class="toc-h2"><a href="#動く使用例">動く使用例</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#a項目の補完">A項目の補完</a></li><li class="toc-h2"><a href="#b項目">B項目</a></li><li class="toc-h2"><a href="#g-01g-15の追加">G-01〜G-15の追加</a></li><li class="toc-h2"><a href="#g-16g-20g-33の追加">G-16・G-20〜G-33の追加</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#選び方共通の契約">選び方・共通の契約</a></li><li class="toc-h2"><a href="#動く使用例">動く使用例</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#functional-graphblock-cut-tree2-sateuler路">Functional Graph・Block-Cut Tree・2-SAT・Euler路</a></li><li class="toc-h2"><a href="#b項目">B項目</a></li><li class="toc-h2"><a href="#st-numbering単閉路グラフの分解g-01g-15">st-numbering・単閉路グラフの分解（G-01〜G-15）</a></li><li class="toc-h2"><a href="#spqr木木分解cographg-16g-20g-33">SPQR木・木分解・cograph（G-16・G-20〜G-33）</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../graph_connectivity/all.hpp"><code>graph_connectivity/all.hpp</code></a></p><h1 id="38-グラフ連結成分構造分解">3.8 グラフ：連結成分・構造分解</h1>
 <p>共有の <code>cp::Graph&lt;T&gt;</code> を使い、連結成分、強連結成分、橋・関節点、二部グラフの彩色を求めます。C++17、0 始まりの頂点・論理辺 ID、外部ライブラリ不要です。</p>
 <div class="table-wrap"><table>
@@ -126,7 +126,7 @@ node verify/visualizations/graph_connectivity_browser_test.mjs --browser /path/t
 </ul>
 <p>図解は <a href="../../../visualizations/graph_connectivity/index.html">グラフの連結性・分解</a> の 1 ページに 22 件をまとめています。図解のモデルは作業中に C++ で出した値（141 件）・独立オラクル（1,559 ケース・37,101 スナップショットと、単純閉路・カット・順列・支配・誘導部分グラフの全探索）と比較し、ブラウザでは 22 件のすべての例・手順、入力の誤り、スマホ幅を検証します。仮削除は図解の機能で、入力を書き換えずに原理を確かめるものです。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">解説一覧</a></p>
-<h2 id="a項目の補完">A項目の補完 <a class="heading-anchor" href="#a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="functional-graphblock-cut-tree2-sateuler路">Functional Graph・Block-Cut Tree・2-SAT・Euler路 <a class="heading-anchor" href="#functional-graphblock-cut-tree2-sateuler路" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -212,7 +212,7 @@ node verify/visualizations/graph_connectivity_browser_test.mjs --browser /path/t
 </tr>
 </tbody>
 </table></div>
-<h2 id="g-01g-15の追加">G-01〜G-15の追加 <a class="heading-anchor" href="#g-01g-15の追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="st-numbering単閉路グラフの分解g-01g-15">st-numbering・単閉路グラフの分解（G-01〜G-15） <a class="heading-anchor" href="#st-numbering単閉路グラフの分解g-01g-15" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_extensions/README.html">対応範囲・検証</a> / <a href="../graph_extensions/references.html">出典</a>。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -235,7 +235,7 @@ node verify/visualizations/graph_connectivity_browser_test.mjs --browser /path/t
 </tr>
 </tbody>
 </table></div>
-<h2 id="g-16g-20g-33の追加">G-16・G-20〜G-33の追加 <a class="heading-anchor" href="#g-16g-20g-33の追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="spqr木木分解cographg-16g-20g-33">SPQR木・木分解・cograph（G-16・G-20〜G-33） <a class="heading-anchor" href="#spqr木木分解cographg-16g-20g-33" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_advanced/README.html">対応範囲・検証</a> / <a href="../graph_advanced/references.html">出典</a>。</p>
 <div class="table-wrap"><table>
 <thead>

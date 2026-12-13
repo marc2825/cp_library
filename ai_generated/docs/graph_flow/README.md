@@ -61,7 +61,7 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 
 [参考資料・設計判断](references.md) / [図解一覧](../../visualizations/index.html)
 
-## A項目の補完
+## 下限制約付きフロー・Project Selection
 
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
@@ -84,7 +84,7 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 | [bipartite_edge_coloring.hpp](../../graph_flow/bipartite_edge_coloring.hpp) | [二部グラフ辺彩色](bipartite_edge_coloring.md) | [図解](../../visualizations/graph_flow/index.html#bipartite_edge_coloring) |
 | [maximum_weight_bipartite_matching.hpp](../../graph_flow/maximum_weight_bipartite_matching.hpp) | [最大重み二部マッチング](maximum_weight_bipartite_matching.md) | [図解](../../visualizations/graph_flow/index.html#maximum_weight_bipartite_matching) |
 
-## G-01〜G-15の追加
+## 二部グラフの頂点被覆・Gomory–Hu木（G-01〜G-15）
 
 [対応範囲・検証](../graph_extensions/README.md) / [出典](../graph_extensions/references.md)。
 
@@ -93,7 +93,7 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 | [bipartite_vertex_cover.hpp](../../graph_flow/bipartite_vertex_cover.hpp) | [二部最小頂点被覆・最大独立集合](bipartite_vertex_cover.md) | [操作](../../visualizations/graph_flow/index.html#bipartite_vertex_cover) |
 | [gomory_hu_tree.hpp](../../graph_flow/gomory_hu_tree.hpp) | [Gomory–Hu Tree](gomory_hu_tree.md) | [操作](../../visualizations/graph_flow/index.html#gomory_hu_tree) |
 
-## G-16・G-20〜G-33の追加
+## コストスケーリング・一般グラフの重み付きマッチング・動的単位フロー（G-16・G-20〜G-33）
 
 [対応範囲・検証](../graph_advanced/README.md) / [出典](../graph_advanced/references.md)。
 

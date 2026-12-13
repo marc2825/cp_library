@@ -37,7 +37,7 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 
 `combinatorics/` の全33ヘッダ（detailを含む）の単独・逆順・混在includeと複数翻訳単位、6使用例、6ジャッジ形式・384ケース。361個の有効な階乗表と889個の拒否ケース、69,905集合族、Python任意精度186ブロック・6,531出力、小さい全列挙と独立した直接計算で比較します。200万階乗・1500行のPascal表・22集合の包除、0・整数極値・合成数法を含みます。オンラインACは未確認です。
 
-## 追加A項目（2026-10-17）
+## Stirling数・Bell数・分割数・Burnside・Pólya
 
 - [Stirling数（第1種・第2種）](stirling.md) — 順列のcycle数と集合分割のブロック数を数える三角表を構築します。
 - [Bell数](bell.md) — N要素の集合を、順序のない非空ブロックへ分ける方法を数えます。
@@ -48,7 +48,7 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 
 [追加分の契約・検証範囲](../math_a/README.md) / [図解](../../visualizations/combinatorics/index.html#stirling)。追加分は `python3 verify/run_math_a.py` / `--sanitize` で検証します。既存APIとカテゴリ検証は保持します。
 
-## B項目（2026-10-18）
+## Euler数・Bernoulli数・Lagrange反転・二項変換
 
 [30項目の対応範囲・比較検証](../b_12_15/README.md) / [一次資料と設計判断](../b_12_15/references.md)。`make verify-b-12-15`でまとめて検証します。
 
@@ -64,14 +64,14 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 | [shift_sample_points.hpp](../../combinatorics/shift_sample_points.hpp) | [標本点シフト](shift_sample_points.md) | [図解](../../visualizations/combinatorics/index.html#shift_sample_points) |
 | [binomial_prefix_sum.hpp](../../combinatorics/binomial_prefix_sum.hpp) | [二項係数のPrefix Sum](binomial_prefix_sum.md) | [図解](../../visualizations/combinatorics/index.html#binomial_prefix_sum) |
 
-## N追加項目（2026-10-26）
+## 大きな引数の二項係数・階乗（N-06・N-07）
 
 [N全19項目の条件・検証](../number_theory_extensions/README.md) / [図解](../../visualizations/combinatorics/index.html#prime_power_binomial)（下の 2 項目）。`make verify-number-theory-extensions`。
 
 - [大引数・任意mod二項係数](prime_power_binomial.md)（N-06）
 - [巨大なnの階乗 mod p](large_factorial.md)（N-07）
 
-## C追加項目（2026-10-26）
+## q類似・格子路・Young図形・RSK（C-01〜C-04・C-20〜C-23）
 
 [8項目の契約・検証](../combinatorics_extensions/README.md) / [図解](../../visualizations/combinatorics/index.html#q_binomial)。`make verify-combinatorics-extensions`。
 

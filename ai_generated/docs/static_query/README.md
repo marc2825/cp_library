@@ -42,13 +42,13 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 
 [動く使用例](../../examples/static_query/) / [ジャッジ用プログラム](../../verify/static_query/) / [参考資料・設計判断](references.md) / [すべての図解](../../visualizations/index.html)
 
-## 高度なアルゴリズムの追加
+## Wavelet Matrix
 
 - [Wavelet Matrix](wavelet_matrix.md) / [操作できる図解](../../visualizations/static_query/index.html#wavelet)
 
-追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
+この節の項目は `python3 verify/run_advanced.py`（`--sanitize`対応）で検証します。[高度なアルゴリズムと既存項目の対応表](../advanced/README.md)。
 
-## A項目の追加（2026-10-17）
+## Disjoint Sparse Table・Binary Trie・Fast Set
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
@@ -59,7 +59,7 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 
 3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
-## B項目の整備（2026-10-17）
+## Wavelet Tree・Priority Sum・簡潔ビットベクトル・Linear RMQ・Sqrt Tree・Cartesian Tree
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|
@@ -75,7 +75,7 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 
-## D項目の追加（2026-10-24）
+## 区間MEX・区間過半数（D-03・D-04）
 
 - [D-03：Static Range MEX](static_range_mex.md) / [図解](../../visualizations/static_query/index.html#static_range_mex)
 - [D-04：Range Majority](range_majority.md) / [図解](../../visualizations/static_query/index.html#range_majority)

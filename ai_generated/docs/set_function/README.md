@@ -87,9 +87,9 @@ node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chro
 
 [図解](../../visualizations/set_function/index.html)は、拡張 9 件も含めて 16 モードです。ビット列、列挙の次のmask、各ビット段階の配列、読み取り元と更新先、注目する集合への途中の寄与を表示します。表は4ビット、列挙は64ビット・自由ビット8個まで。基本 7 件は2,853入力・50,838スナップショットを、処理済みビットを制限した集合の定義から独立に照合します。拡張 9 件は C++ の出力と 2 万件の乱択入力で比べ、値と例外の種類が一致することを確かめています。
 
-## 追加の経緯
+## 拡張項目の一覧と検証
 
-基本 7 件のほかは、次の作業で追加し、ここへまとめました。それぞれの一覧と検証も残っています。
+基本 7 件のほかの項目は、次のまとまりごとの一覧と検証コマンドで確認できます。
 
 - 高度なアルゴリズムの追加：Subset Convolution（[対応表](../advanced/README.md)、`python3 verify/run_advanced.py`）
 - 3.16〜3.20 A 項目の補完：FWHT・AND/OR/XOR 畳み込み・Ranked Zeta（[補完一覧](../transform_a/README.md)、`python3 verify/run_transform_a.py`）

@@ -54,7 +54,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 図解のモデルテストは C++ の出力 169 件とページの例 107 件のほか、SplitMix64 の既知の値と別実装・alias 表が表す確率（整数で正確に）・IndexSet・Undo・tabu search・ビームサーチの素朴な実装・巡回路の長さの再計算・局所最適と最良値の定義・並列と逐次の一致・chokudai search が探索し尽くしたときの深さごとの最適値（総当たり）と、乱択で 4,950 回比べます。
 
-## 3.21〜3.25 A項目の補完
+## Zobrist Hash・Tabu Search・Beamの重複除去・差分更新
 
 - [Zobrist Hash](zobrist_hash.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#zobrist_hash)
 - [Tabu Search](tabu_search.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#tabu_search)

@@ -36,7 +36,7 @@ node verify/visualizations/linear_algebra_browser_test.mjs --browser /path/to/ch
 
 [図解](../../visualizations/linear_algebra/index.html)は、下の A・B・L の 21 件も含めて 26 モードです（行列木定理は[グラフの組合せ構造の図解](../../visualizations/graph_combinatorics/index.html#trees)）。行優先の保存と転置、内積の各項と部分和、二分累乗の不変条件、pivot・行交換・正規化・消去、特解と零空間、64ビットの基底に加え、逆行列・行列式・Pfaffian・標準形・特性多項式・ブラックボックス法の途中の行列や列を一段ずつ追えます。基本の 5 件は 2,413入力・27,172スナップショット・17拒否条件を独立に検証します。移してきた 21 件は C++ と同じ値・同じ例外の条件になるように作り、作業中に乱択入力 4 万件以上で C++ の出力と一致を確かめ、テストでは C++ の出力・ページの例と、順列の展開・完全マッチングの列挙・全探索などの素朴な計算と比べます。
 
-## 3.16〜3.20 A項目の補完
+## 逆行列・GF(2)のGauss消去・線形空間の交差・特性多項式
 
 - [逆行列](inverse.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#inverse)
 - [GF(2)上のBitset Gauss](gf2_gauss.md) / [操作できる図解](../../visualizations/linear_algebra/index.html#gf2_gauss)
@@ -56,7 +56,7 @@ node verify/visualizations/linear_algebra_browser_test.mjs --browser /path/to/ch
 
 [全31項目のAPI・条件・比較検証](../b_16_20/README.md)。`python3 verify/run_b_16_20.py` / `--sanitize` / `make verify-b-16-20`。
 
-## L全11項目の追加
+## 行列式・Pfaffian・標準形・有限体（L-01〜L-08・L-20〜L-22）
 
 [12公開ヘッダ・API条件・検証](../linear_algebra_extensions/README.md)。既存Matrixと体演算を共有します。
 

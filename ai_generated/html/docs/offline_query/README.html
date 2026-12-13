@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#最初の使い方">最初の使い方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#最初の使い方">最初の使い方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#offline-dynamic-connectivity更新付きmo">Offline Dynamic Connectivity・更新付きMo</a></li><li class="toc-h2"><a href="#二次元bitrange-setoffline-rmqmoの変種">二次元BIT・Range Set・Offline RMQ・Moの変種</a></li><li class="toc-h2"><a href="#長方形クエリkd-treerange-treehilbert順mo区間の種類数">長方形クエリ・Kd-Tree・Range Tree・Hilbert順Mo・区間の種類数</a></li><li class="toc-h2"><a href="#時間軸のセグメント木d-09">時間軸のセグメント木（D-09）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../offline_query/all.hpp"><code>offline_query/all.hpp</code></a></p><h1 id="36-オフラインクエリ二次元データ構造">3.6 オフラインクエリ・二次元データ構造</h1>
 <p>問い合わせを先に集め、処理順や状態の構築を共有する基本形です。C++17、<code>namespace cp</code>、0 始まり・半開区間を使います。</p>
 <div class="table-wrap"><table>
@@ -84,13 +84,13 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 </ul>
 <p>図解は配列・辺列・点・問い合わせ・操作列を編集し、戻る／次へ／再生できます。入力を反映するとバッチ全体から履歴を作り直します。基本の 4 件のモデルは 647 バッチ・53,364 スナップショットを、追加分 15 件のモデルは約 10,500 操作を素朴解と比較します（Kd 木の形は libstdc++ の nth_element と同じ手順で作り、C++ と一致させています）。</p>
 <p><a href="references.html">参考資料と設計判断</a> / <a href="../../../visualizations/index.html">すべての図解</a> / <a href="../README.html">カテゴリ一覧</a></p>
-<h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="offline-dynamic-connectivity更新付きmo">Offline Dynamic Connectivity・更新付きMo <a class="heading-anchor" href="#offline-dynamic-connectivity更新付きmo" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="offline_dynamic_connectivity.html">Offline Dynamic Connectivity</a> / <a href="../../../visualizations/union_find/index.html#offline_dynamic_connectivity">操作できる図解</a></li>
 <li><a href="mo_with_updates.html">Mo with Updates</a> / <a href="../../../visualizations/offline_query/index.html#mo_with_updates">操作できる図解</a></li>
 </ul>
-<p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
-<h2 id="a項目の追加2026-10-17">A項目の追加（2026-10-17） <a class="heading-anchor" href="#a項目の追加2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
+<p>この節の項目は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）で検証します。<a href="../advanced/README.html">高度なアルゴリズムと既存項目の対応表</a>。</p>
+<h2 id="二次元bitrange-setoffline-rmqmoの変種">二次元BIT・Range Set・Offline RMQ・Moの変種 <a class="heading-anchor" href="#二次元bitrange-setoffline-rmqmoの変種" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -134,7 +134,7 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 </tbody>
 </table></div>
 <p>3.1〜3.6 A項目の補完で追加したヘッダは <code>python3 verify/run_a_priority.py</code> / <code>--sanitize</code>（<code>make verify-a-priority</code>）で検証します。<a href="../a_priority/README.html">検証範囲・共有設計</a> / <a href="../a_priority/references.html">一次資料・問題例</a>。オンラインACは未確認です。</p>
-<h2 id="b項目の整備2026-10-17">B項目の整備（2026-10-17） <a class="heading-anchor" href="#b項目の整備2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="長方形クエリkd-treerange-treehilbert順mo区間の種類数">長方形クエリ・Kd-Tree・Range Tree・Hilbert順Mo・区間の種類数 <a class="heading-anchor" href="#長方形クエリkd-treerange-treehilbert順mo区間の種類数" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -190,7 +190,7 @@ node verify/visualizations/offline_query_browser_test.mjs --browser /path/to/chr
 </tbody>
 </table></div>
 <p>検証: <code>python3 verify/run_b_1_6.py</code> / <code>--sanitize</code> / <code>make verify-b-1-6</code>。<a href="../b_1_6/README.html">対応範囲・検証</a> / <a href="../b_1_6/references.html">一次資料</a>。</p>
-<h2 id="d項目の追加2026-10-24">D項目の追加（2026-10-24） <a class="heading-anchor" href="#d項目の追加2026-10-24" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="時間軸のセグメント木d-09">時間軸のセグメント木（D-09） <a class="heading-anchor" href="#時間軸のセグメント木d-09" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="segment_tree_over_time.html">D-09：Segment Tree over Time</a> / <a href="../../../visualizations/offline_query/index.html#segment_tree_over_time">図解</a></li>
 </ul>

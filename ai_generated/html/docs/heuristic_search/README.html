@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#321325-a項目の補完">3.21〜3.25 A項目の補完</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#zobrist-hashtabu-searchbeamの重複除去差分更新">Zobrist Hash・Tabu Search・Beamの重複除去・差分更新</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="325-探索ヒューリスティック">3.25 探索・ヒューリスティック</h1>
 <p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
 <p>S項目を<a href="../../../heuristic_search/all.hpp">heuristic_search/all.hpp</a>へまとめています。固定seedと反復上限で再現でき、<a href="timer.html">Timer</a>をstopへ接続して実時間でも打ち切れます。</p>
@@ -92,7 +92,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 <p>ヒューリスティックの解品質は固定出力のAC判定と異なるため、オンラインジャッジ用PROBLEMを仮置きせず、ローカルの決定的プロトコルで検証します。オンライン提出・ACやスコア改善は未確認です。通常・ASan/UBSan/LeakSanitizerのdebug/releaseで成功しています。</p>
 <p>図解は<a href="../../../visualizations/heuristic_search/index.html">探索・ヒューリスティックの図解</a>の 22 件です（乱数・Timer・分布からのサンプリング・IndexSet・Zobrist hash・Undo Manager、局所探索・焼きなまし・tabu search・TSP の近傍・差分評価の焼きなまし・表引きの採択判定・温度の調整・近傍の重み付き選択、多点スタート・並列の多点スタート・多腕バンディット・パラメータ調整、ビームサーチ・重複を除くビームサーチ・差分のビームサーチ・chokudai search）。C++ と同じ手順で、乱数は BigInt で 64 ビットの全域を、バンディットの UCB の値は long double の丸めまで計算します。探索の問題は位置ごとのスコアと移動幅の小さな地形、2 次元の点の巡回路、整数に手を足していく問題です。C++ ドライバと例・乱択入力（約 55 万件）で値・経路・例外の種類を突き合わせています（<code>node verify/visualizations/heuristic_search_model_test.js</code>）。long double の温度や平均は相対 10^−9、連続分布の値は相対 10^−15 程度まで許します。</p>
 <p>図解のモデルテストは C++ の出力 169 件とページの例 107 件のほか、SplitMix64 の既知の値と別実装・alias 表が表す確率（整数で正確に）・IndexSet・Undo・tabu search・ビームサーチの素朴な実装・巡回路の長さの再計算・局所最適と最良値の定義・並列と逐次の一致・chokudai search が探索し尽くしたときの深さごとの最適値（総当たり）と、乱択で 4,950 回比べます。</p>
-<h2 id="321325-a項目の補完">3.21〜3.25 A項目の補完 <a class="heading-anchor" href="#321325-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="zobrist-hashtabu-searchbeamの重複除去差分更新">Zobrist Hash・Tabu Search・Beamの重複除去・差分更新 <a class="heading-anchor" href="#zobrist-hashtabu-searchbeamの重複除去差分更新" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="zobrist_hash.html">Zobrist Hash</a> / <a href="../../../visualizations/heuristic_search/index.html#zobrist_hash">操作できる図解</a></li>
 <li><a href="tabu_search.html">Tabu Search</a> / <a href="../../../visualizations/heuristic_search/index.html#tabu_search">操作できる図解</a></li>

@@ -36,15 +36,15 @@ node verify/visualizations/ordered_structure_variants_model_test.js
 
 [動く使用例](../../examples/ordered_structure/) / [検証プログラム](../../verify/ordered_structure/) / [参考資料・設計判断](references.md) / [すべての図解](../../visualizations/index.html)
 
-## 高度なアルゴリズムの追加
+## 永続セグメント木・永続順序統計・Implicit Treap
 
 - [Persistent Segment Tree](persistent_segment_tree.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#persistent_segment_tree)
 - [Persistent Order Statistics](persistent_order_statistics.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#persistent_order_statistics)
 - [Implicit Treap](implicit_treap.md) / [操作できる図解](../../visualizations/ordered_structure/index.html#implicit_treap)
 
-追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
+この節の項目は `python3 verify/run_advanced.py`（`--sanitize`対応）で検証します。[高度なアルゴリズムと既存項目の対応表](../advanced/README.md)。
 
-## A項目の追加（2026-10-17）
+## Treap・RBST・Ordered Set・永続Stack/Queue
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
@@ -57,7 +57,7 @@ node verify/visualizations/ordered_structure_variants_model_test.js
 
 3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
-## B項目の整備（2026-10-17）
+## Splay・赤黒木・重み平衡木・永続平衡BST・ヒープ
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|
@@ -73,7 +73,7 @@ node verify/visualizations/ordered_structure_variants_model_test.js
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 
-## D項目の追加（2026-10-24）
+## 両端優先度付きキュー・永続Leftist Heap（D-02・D-06）
 
 - [D-02：Double-Ended Priority Queue](double_ended_priority_queue.md) / [図解](../../visualizations/ordered_structure/index.html#double_ended_priority_queue)
 - [D-06：Persistent Leftist Heap](persistent_leftist_heap.md) / [図解](../../visualizations/ordered_structure/index.html#persistent_leftist_heap)

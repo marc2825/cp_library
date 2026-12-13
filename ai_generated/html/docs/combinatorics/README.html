@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#追加a項目2026-10-17">追加A項目（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目2026-10-18">B項目（2026-10-18）</a></li><li class="toc-h2"><a href="#n追加項目2026-10-26">N追加項目（2026-10-26）</a></li><li class="toc-h2"><a href="#c追加項目2026-10-26">C追加項目（2026-10-26）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#stirling数bell数分割数burnsidepólya">Stirling数・Bell数・分割数・Burnside・Pólya</a></li><li class="toc-h2"><a href="#euler数bernoulli数lagrange反転二項変換">Euler数・Bernoulli数・Lagrange反転・二項変換</a></li><li class="toc-h2"><a href="#大きな引数の二項係数階乗n-06n-07">大きな引数の二項係数・階乗（N-06・N-07）</a></li><li class="toc-h2"><a href="#q類似格子路young図形rskc-01c-04c-20c-23">q類似・格子路・Young図形・RSK（C-01〜C-04・C-20〜C-23）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="315-組合せ論数え上げ">3.15 組合せ論・数え上げ</h1>
 <p>C++17・<code>namespace cp</code>。<a href="../../../combinatorics/all.hpp">all.hpp</a>でまとめて、個別のヘッダで必要な機能だけを使えます。</p>
 <p><a href="../../../combinatorics/prime_power_binomial.hpp">prime_power_binomial.hpp</a> と <a href="../../../combinatorics/large_factorial.hpp">large_factorial.hpp</a> は <code>number_theory_basic/detail/advanced_arithmetic.hpp</code> 経由で BigInt（Boost.Multiprecision）をincludeするため、この2つとall.hppにはBoostのヘッダが必要です。</p>
@@ -76,7 +76,7 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 </code></pre>
 <p><code>make verify-combinatorics</code>、全カテゴリの図解モデルは <code>make verify-visualizations</code>。<code>run_combinatorics.py</code> は全ヘッダをincludeするのでBoostのヘッダが必要です。追加のPython/npmパッケージは不要です。</p>
 <p><code>combinatorics/</code> の全33ヘッダ（detailを含む）の単独・逆順・混在includeと複数翻訳単位、6使用例、6ジャッジ形式・384ケース。361個の有効な階乗表と889個の拒否ケース、69,905集合族、Python任意精度186ブロック・6,531出力、小さい全列挙と独立した直接計算で比較します。200万階乗・1500行のPascal表・22集合の包除、0・整数極値・合成数法を含みます。オンラインACは未確認です。</p>
-<h2 id="追加a項目2026-10-17">追加A項目（2026-10-17） <a class="heading-anchor" href="#追加a項目2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="stirling数bell数分割数burnsidepólya">Stirling数・Bell数・分割数・Burnside・Pólya <a class="heading-anchor" href="#stirling数bell数分割数burnsidepólya" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="stirling.html">Stirling数（第1種・第2種）</a> — 順列のcycle数と集合分割のブロック数を数える三角表を構築します。</li>
 <li><a href="bell.html">Bell数</a> — N要素の集合を、順序のない非空ブロックへ分ける方法を数えます。</li>
@@ -86,7 +86,7 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 <li><a href="polya.html">Pólya Enumeration / Cycle Index</a> — 群の全置換からcycle indexを構築し、色数や重みを代入して軌道を数えます。</li>
 </ul>
 <p><a href="../math_a/README.html">追加分の契約・検証範囲</a> / <a href="../../../visualizations/combinatorics/index.html#stirling">図解</a>。追加分は <code>python3 verify/run_math_a.py</code> / <code>--sanitize</code> で検証します。既存APIとカテゴリ検証は保持します。</p>
-<h2 id="b項目2026-10-18">B項目（2026-10-18） <a class="heading-anchor" href="#b項目2026-10-18" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="euler数bernoulli数lagrange反転二項変換">Euler数・Bernoulli数・Lagrange反転・二項変換 <a class="heading-anchor" href="#euler数bernoulli数lagrange反転二項変換" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../b_12_15/README.html">30項目の対応範囲・比較検証</a> / <a href="../b_12_15/references.html">一次資料と設計判断</a>。<code>make verify-b-12-15</code>でまとめて検証します。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -144,13 +144,13 @@ node verify/visualizations/combinatorics_browser_test.mjs --browser /path/to/chr
 </tr>
 </tbody>
 </table></div>
-<h2 id="n追加項目2026-10-26">N追加項目（2026-10-26） <a class="heading-anchor" href="#n追加項目2026-10-26" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="大きな引数の二項係数階乗n-06n-07">大きな引数の二項係数・階乗（N-06・N-07） <a class="heading-anchor" href="#大きな引数の二項係数階乗n-06n-07" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../number_theory_extensions/README.html">N全19項目の条件・検証</a> / <a href="../../../visualizations/combinatorics/index.html#prime_power_binomial">図解</a>（下の 2 項目）。<code>make verify-number-theory-extensions</code>。</p>
 <ul>
 <li><a href="prime_power_binomial.html">大引数・任意mod二項係数</a>（N-06）</li>
 <li><a href="large_factorial.html">巨大なnの階乗 mod p</a>（N-07）</li>
 </ul>
-<h2 id="c追加項目2026-10-26">C追加項目（2026-10-26） <a class="heading-anchor" href="#c追加項目2026-10-26" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="q類似格子路young図形rskc-01c-04c-20c-23">q類似・格子路・Young図形・RSK（C-01〜C-04・C-20〜C-23） <a class="heading-anchor" href="#q類似格子路young図形rskc-01c-04c-20c-23" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../combinatorics_extensions/README.html">8項目の契約・検証</a> / <a href="../../../visualizations/combinatorics/index.html#q_binomial">図解</a>。<code>make verify-combinatorics-extensions</code>。</p>
 <ul>
 <li>C-01 <a href="q_binomial.html">q二項係数・q階乗</a></li>

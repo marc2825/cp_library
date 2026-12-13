@@ -48,7 +48,7 @@ C++では18,496組の有理数、729組のCCW、6,561組の線分、512点集合
 
 [計算幾何の図解](../../visualizations/computational_geometry/index.html)は、ここの 12 件と B 項目・H 追加項目の 29 件をあわせた 41 件です。exact は BigInt の有理数、floating は double で計算し（C++ は long double）、どのモデルも C++ ドライバとの乱択の突き合わせで値と例外の種類が一致することを確かめています。点・多角形・問い合わせと EPS を変えて、途中の状態を 1 手順ずつ追えます。
 
-## 3.21〜3.25 B項目
+## 最小包含円・円の交点・凸層・Minkowski和・Manhattan MST
 
 - [Minimum Enclosing Circle](minimum_enclosing_circle.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#minimum_enclosing_circle)
 - [Circle-Line / Circle-Circle Intersection](circle_intersection.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#circle_intersection)
@@ -61,7 +61,7 @@ C++では18,496組の有理数、729組のCCW、6,561組の線分、512点集合
 
 [全28項目のAPI・条件・比較検証](../b_21_25/README.md)。`python3 verify/run_b_21_25.py` / `--sanitize` / `make verify-b-21-25`。
 
-## H追加22項目
+## 和集合面積・円・平面埋め込み・sweep（H-01〜H-17・H-20〜H-24）
 
 [API・数値契約・比較検証](../geometry_extensions/README.md) / [一次資料](../geometry_extensions/references.md)。任意精度の有理計算は`cp::geometry::rational`、適応精度判定は`robust`、3Dは`spatial`へ分離しています。
 

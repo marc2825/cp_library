@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li><li class="toc-h2"><a href="#d項目の追加2026-10-24">D項目の追加（2026-10-24）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#rollback-dsu">Rollback DSU</a></li><li class="toc-h2"><a href="#永続化成分の集約二部判定区間マージ履歴">永続化・成分の集約・二部判定・区間・マージ履歴</a></li><li class="toc-h2"><a href="#辺の削除を含む連結性並列動的加算橋の連結性">辺の削除を含む連結性・並列・動的・加算・橋の連結性</a></li><li class="toc-h2"><a href="#併合のcallback巻き戻しデータd-10">併合のcallback・巻き戻しデータ（D-10）</a></li><li class="toc-h2"><a href="#動的永続多次元データ構造d-20d-35">動的・永続・多次元データ構造（D-20〜D-35）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="32-union-find連結性管理">3.2 Union-Find・連結性管理</h1>
 <div class="table-wrap"><table>
 <thead>
@@ -52,12 +52,12 @@
 <pre><code class="language-sh">python3 verify/run_union_find.py
 python3 verify/run_union_find.py --sanitize
 </code></pre>
-<h2 id="高度なアルゴリズムの追加">高度なアルゴリズムの追加 <a class="heading-anchor" href="#高度なアルゴリズムの追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="rollback-dsu">Rollback DSU <a class="heading-anchor" href="#rollback-dsu" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="rollback_disjoint_set_union.html">Rollback DSU</a> / <a href="../../../visualizations/union_find/index.html#rollback">操作できる図解</a></li>
 </ul>
-<p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
-<h2 id="a項目の追加2026-10-17">A項目の追加（2026-10-17） <a class="heading-anchor" href="#a項目の追加2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
+<p>この節の項目は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）で検証します。<a href="../advanced/README.html">高度なアルゴリズムと既存項目の対応表</a>。</p>
+<h2 id="永続化成分の集約二部判定区間マージ履歴">永続化・成分の集約・二部判定・区間・マージ履歴 <a class="heading-anchor" href="#永続化成分の集約二部判定区間マージ履歴" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -107,7 +107,7 @@ python3 verify/run_union_find.py --sanitize
 </tbody>
 </table></div>
 <p>3.1〜3.6 A項目の補完で追加したヘッダは <code>python3 verify/run_a_priority.py</code> / <code>--sanitize</code>（<code>make verify-a-priority</code>）で検証します。<a href="../a_priority/README.html">検証範囲・共有設計</a> / <a href="../a_priority/references.html">一次資料・問題例</a>。オンラインACは未確認です。</p>
-<h2 id="b項目の整備2026-10-17">B項目の整備（2026-10-17） <a class="heading-anchor" href="#b項目の整備2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="辺の削除を含む連結性並列動的加算橋の連結性">辺の削除を含む連結性・並列・動的・加算・橋の連結性 <a class="heading-anchor" href="#辺の削除を含む連結性並列動的加算橋の連結性" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -151,7 +151,7 @@ python3 verify/run_union_find.py --sanitize
 </tbody>
 </table></div>
 <p>検証: <code>python3 verify/run_b_1_6.py</code> / <code>--sanitize</code> / <code>make verify-b-1-6</code>。<a href="../b_1_6/README.html">対応範囲・検証</a> / <a href="../b_1_6/references.html">一次資料</a>。</p>
-<h2 id="d項目の追加2026-10-24">D項目の追加（2026-10-24） <a class="heading-anchor" href="#d項目の追加2026-10-24" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="併合のcallback巻き戻しデータd-10">併合のcallback・巻き戻しデータ（D-10） <a class="heading-anchor" href="#併合のcallback巻き戻しデータd-10" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="rollback_disjoint_set_union_with_data.html">D-10：DSU callback / Rollback data</a> / <a href="../../../visualizations/union_find/index.html#rollback_disjoint_set_union_with_data">図解</a></li>
 </ul>
