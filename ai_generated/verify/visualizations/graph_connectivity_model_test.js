@@ -55,4 +55,30 @@ assert.deepEqual(run("bridges",{n:2,edges:[[0,1],[0,1]]}).state.bridgeEdges,[]);
 assert.equal(run("bipartite",{n:1,edges:[[0,0]]}).state.bipartite,false);
 const isolated=run("articulation",{n:1,edges:[],remove:{kind:"vertex",id:0}}).state;
 assert.equal(isolated.before,1);assert.equal(isolated.after,0);assert.deepEqual(isolated.articulation,[]);
-console.log(`connectivity model: ${batches} batches / ${snapshots} snapshots, reachability, deletion, DAG multiplicity, root rules, coloring and snapshot isolation passed`);
+// 擬似コードの行（SCC・連結成分・二部グラフ）：初期状態のほかはどの手順も題から決まる行を指し、塗らないと決めた行のほかはどの行も一度は塗られる。ほかのモードは行を持たない
+{
+  const rules={
+    scc:[[/^正方向 DFS/,[1,2]],[/^finish に/,[5,6]],[/^辺 #\d+ から \d+ へ$/,[8,9,10]],[/^辺 #\d+: 訪問済み$/,[8,9]],[/^finish の逆順/,[11]],[/^成分 C\d+ を根/,[12]],[/^逆グラフの/,[13]],[/を C\d+ へ追加$/,[14,15]],[/^強連結成分が確定/,[17]]],
+    components:[[/^未訪問の根 \d+ から成分/,[2,3]],[/^スタックから/,[5,6]],[/にして積む$/,[9]],[/^連結成分が確定/,[10]]],
+    bipartite:[[/^未訪問の根 \d+ から開始/,[2]],[/^頂点 \d+ を処理/,[4]],[/両端が同じ色$/,[6,7]],[/を成分 \d+ へ追加$/,[10,11]],[/^全ての辺が異なる色/,[12]]],
+  };
+  // for・while の見出し、スタックの上を読むだけの行、成り立たないと何もしない if
+  const unused={scc:[3,4,7,16],components:[1,4,7,8],bipartite:[1,3,5,8,9]};
+  let x=362436069;const rand=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  for(const mode of Object.keys(rules)){
+    const hit=new Set(),code=M.code[mode];
+    for(let trial=0;trial<200;++trial){
+      const n=1+rand(7),edges=[];for(let i=0,m=rand(10);i<m;++i)edges.push([rand(n),rand(n)]);
+      const {frames}=M.trace(mode,{n,edges});
+      assert.equal(frames[0].line,undefined);
+      for(const f of frames.slice(1)){
+        const rule=rules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);
+        const lines=[].concat(f.line);assert.deepEqual(lines,rule[1],`${mode}: "${f.title}"`);
+        lines.forEach(line=>{assert.ok(line>=1&&line<=code.length);hit.add(line);});
+      }
+    }
+    assert.deepEqual(code.map((_,i)=>i+1).filter(line=>!hit.has(line)&&!unused[mode].includes(line)),[],`${mode}: lines never highlighted`);
+  }
+  for(const mode of ["condensation","lowlink","bridges","articulation"])assert.ok(M.trace(mode,{n:3,edges:[[0,1],[1,2],[2,0]]}).frames.every(f=>!("line" in f)),mode);
+}
+console.log(`connectivity model: ${batches} batches / ${snapshots} snapshots, reachability, deletion, DAG multiplicity, root rules, coloring, snapshot isolation and SCC/components/bipartite pseudo-code lines passed`);

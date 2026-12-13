@@ -1,39 +1,47 @@
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.GraphConnectivityModel=api;})(globalThis,function(){
   "use strict";
   const clone=x=>JSON.parse(JSON.stringify(x));
+  // 擬似コード（graph_connectivity/scc.hpp・connected_components.hpp・bipartite.hpp に沿う）。frame.line はこの行番号（1 始まり）
+  const CODE={
+    scc:["for r ← 0 .. n−1 で未訪問:","  visited[r] ← 1; stack に積む","  while stack が空でない:","    (v, i) ← stack の top","    if i = |g[v]|:","      finish += v; pop","    else:","      to ← g[v][i].to; i += 1","      if not visited[to]:","        visited[to] ← 1; push",
+      "for r in rev(finish) で未割当:","  comp[r] ← c; stack ← [r]","  while stack: v ← stack.pop()","    for 逆辺の先 to で未割当:","      comp[to] ← c; push(to)","  c += 1","return comp, groups"],
+    components:["for r ← 0 .. n−1 で未割当:","  c ← 新しい成分の番号","  comp[r] ← c; stack ← [r]","  while stack が空でない:","    v ← stack.pop()","    groups[c] += v","    for e = (v → to) in g[v]:","      if comp[to] = −1:","        comp[to] ← c; push(to)","return comp, groups"],
+    bipartite:["for r ← 0 .. n−1 で未着色:","  color[r] ← 0; queue.push(r)","  while queue が空でない:","    v ← queue.pop()","    for e = (v → to) in g[v]:","      if color[to] = color[v]:","        return nullopt","      if color[to] ≠ −1:","        continue","      color[to] ← color[v] ^ 1","      queue.push(to)","return color"],
+  };
   function trace(mode,input){
     const directed=["scc","condensation"].includes(mode),n=input.n;
     const s={...clone(input),mode,directed,component:Array(n).fill(-1),groups:[],ord:Array(n).fill(-1),low:Array(n).fill(-1),parent:Array(n).fill(-1),parentEdge:Array(n).fill(-1),children:Array(n).fill(0),subtree:Array(n).fill(1),visit:Array(n).fill(0),colors:Array(n).fill(-1),finish:[],order:[],roots:[],work:[],bridgeEdges:[],articulation:[],dagArcs:[],phase:"initial",reverse:false,activeVertex:-1,activeEdge:-1,rule:null,removal:null,conflictEdge:-1,bipartite:null};
     const adj=Array.from({length:n},()=>[]),reverse=Array.from({length:n},()=>[]),frames=[];
     input.edges.forEach(([u,v],id)=>{adj[u].push({to:v,id});reverse[v].push({to:u,id});if(!directed)adj[v].push({to:u,id});});
-    const frame=(title,detail,extra={})=>{Object.assign(s,extra,{title,detail});frames.push(clone(s));};
+    // 擬似コードのあるモードだけ行を持たせる（縮約 DAG は SCC と同じ手順を通るが、行は持たせない）
+    const frame=(title,detail,extra={},line=null)=>{Object.assign(s,extra,{title,detail});delete s.line;if(CODE[mode]&&line!==null)s.line=line;frames.push(clone(s));};
     let timer=0;
     frame("初期状態",directed?"有向辺で、行き来できる頂点をまとめます。":"無向辺の両方向は同じ論理辺 ID を持ちます。全成分を調べます。");
     if(directed){
       s.phase="forward";
       for(let root=0;root<n;++root){
         if(s.visit[root])continue;const stack=[[root,0]];s.visit[root]=1;s.ord[root]=timer++;s.work=[String(root)];
-        frame(`正方向 DFS: 根 ${root}`,"最初の DFS では、戻る順番を finish に保存します。",{activeVertex:root,activeEdge:-1});
+        frame(`正方向 DFS: 根 ${root}`,"最初の DFS では、戻る順番を finish に保存します。",{activeVertex:root,activeEdge:-1},[1,2]);
         while(stack.length){
           const top=stack[stack.length-1],v=top[0];
-          if(top[1]===adj[v].length){s.visit[v]=2;s.finish.push(v);stack.pop();s.work=stack.map(([u])=>String(u));frame(`finish に ${v} を追加`,"隣接先の探索が終わり、帰りがけ順へ記録します。",{activeVertex:v,activeEdge:-1});continue;}
+          if(top[1]===adj[v].length){s.visit[v]=2;s.finish.push(v);stack.pop();s.work=stack.map(([u])=>String(u));frame(`finish に ${v} を追加`,"隣接先の探索が終わり、帰りがけ順へ記録します。",{activeVertex:v,activeEdge:-1},[5,6]);continue;}
           const e=adj[v][top[1]++];
-          if(!s.visit[e.to]){s.visit[e.to]=1;s.ord[e.to]=timer++;s.parent[e.to]=v;s.parentEdge[e.to]=e.id;stack.push([e.to,0]);s.work=stack.map(([u])=>String(u));frame(`辺 #${e.id} から ${e.to} へ`,"未訪問の頂点を探索スタックへ入れます。",{activeVertex:e.to,activeEdge:e.id});}
-          else frame(`辺 #${e.id}: 訪問済み`,"この頂点の DFS を重ねて開始しません。",{activeVertex:v,activeEdge:e.id});
+          if(!s.visit[e.to]){s.visit[e.to]=1;s.ord[e.to]=timer++;s.parent[e.to]=v;s.parentEdge[e.to]=e.id;stack.push([e.to,0]);s.work=stack.map(([u])=>String(u));frame(`辺 #${e.id} から ${e.to} へ`,"未訪問の頂点を探索スタックへ入れます。",{activeVertex:e.to,activeEdge:e.id},[8,9,10]);}
+          else frame(`辺 #${e.id}: 訪問済み`,"この頂点の DFS を重ねて開始しません。",{activeVertex:v,activeEdge:e.id},[8,9]);
         }
       }
       s.reverse=true;s.phase="reverse";s.visit=Array(n).fill(0);s.parent=Array(n).fill(-1);s.parentEdge=Array(n).fill(-1);s.order=s.finish.slice().reverse();
-      frame("finish の逆順で、逆グラフを探索",`根候補: ${s.order.join(" → ")||"空列"}。辺の向きを全て反転します。`,{activeVertex:-1,activeEdge:-1});
+      frame("finish の逆順で、逆グラフを探索",`根候補: ${s.order.join(" → ")||"空列"}。辺の向きを全て反転します。`,{activeVertex:-1,activeEdge:-1},11);
       for(const root of s.order){
         if(s.component[root]>=0)continue;const c=s.groups.length,stack=[root];s.groups.push([root]);s.component[root]=c;s.visit[root]=1;s.work=[String(root)];
-        frame(`成分 C${c} を根 ${root} から作る`,"逆グラフで未割当の頂点へ進むと、一つの強連結成分を取り出せます。",{activeVertex:root,activeEdge:-1});
+        frame(`成分 C${c} を根 ${root} から作る`,"逆グラフで未割当の頂点へ進むと、一つの強連結成分を取り出せます。",{activeVertex:root,activeEdge:-1},12);
         while(stack.length){const v=stack.pop();s.visit[v]=2;s.work=stack.map(String);
-          frame(`逆グラフの ${v} を処理`,"元グラフでこの頂点へ入る辺を、逆向きに辿ります。",{activeVertex:v,activeEdge:-1});
-          for(const e of reverse[v])if(s.component[e.to]<0){s.component[e.to]=c;s.groups[c].push(e.to);s.visit[e.to]=1;s.parent[e.to]=v;s.parentEdge[e.to]=e.id;stack.push(e.to);s.work=stack.map(String);frame(`${e.to} を C${c} へ追加`,"別成分として確定した頂点へは進みません。",{activeVertex:e.to,activeEdge:e.id});}
+          frame(`逆グラフの ${v} を処理`,"元グラフでこの頂点へ入る辺を、逆向きに辿ります。",{activeVertex:v,activeEdge:-1},13);
+          for(const e of reverse[v])if(s.component[e.to]<0){s.component[e.to]=c;s.groups[c].push(e.to);s.visit[e.to]=1;s.parent[e.to]=v;s.parentEdge[e.to]=e.id;stack.push(e.to);s.work=stack.map(String);frame(`${e.to} を C${c} へ追加`,"別成分として確定した頂点へは進みません。",{activeVertex:e.to,activeEdge:e.id},[14,15]);}
         }
       }
       s.groups.forEach(group=>group.sort((a,b)=>a-b));s.reverse=false;s.phase="scc-done";s.work=[];
-      frame("強連結成分が確定",`${s.groups.length} 成分。異なる成分を結ぶ辺は、小さい成分 ID から大きい ID へ向かいます。`,{activeVertex:-1,activeEdge:-1});
+      frame("強連結成分が確定",`${s.groups.length} 成分。異なる成分を結ぶ辺は、小さい成分 ID から大きい ID へ向かいます。`,{activeVertex:-1,activeEdge:-1},17);
       if(mode==="condensation"){
         s.phase="condense";const seen=new Set();
         for(let from=0;from<s.groups.length;++from)for(const v of s.groups[from])for(const e of adj[v]){
@@ -89,33 +97,33 @@
       s.phase="search";
       for(let root=0;root<n;++root){
         if(s.component[root]>=0)continue;const c=s.groups.length,stack=[root];s.groups.push([]);s.component[root]=c;s.visit[root]=1;s.work=[String(root)];
-        frame(`未訪問の根 ${root} から成分 ${c} を始める`,"根に成分番号を付けてスタックに積みます。",{activeVertex:root,activeEdge:-1});
+        frame(`未訪問の根 ${root} から成分 ${c} を始める`,"根に成分番号を付けてスタックに積みます。",{activeVertex:root,activeEdge:-1},[2,3]);
         while(stack.length){const v=stack.pop();s.groups[c].push(v);s.visit[v]=2;s.work=stack.map(String);
-          frame(`スタックから ${v} を取り出す`,"取り出した順に groups の末尾へ足し、隣接先を調べます。",{activeVertex:v,activeEdge:-1});
+          frame(`スタックから ${v} を取り出す`,"取り出した順に groups の末尾へ足し、隣接先を調べます。",{activeVertex:v,activeEdge:-1},[5,6]);
           for(const e of adj[v]){
             if(s.component[e.to]>=0)continue;s.component[e.to]=c;s.visit[e.to]=1;stack.push(e.to);s.work=stack.map(String);
-            frame(`${e.to} を成分 ${c} にして積む`,"積むときに成分番号を付けるので、同じ頂点を 2 回は積みません。",{activeVertex:e.to,activeEdge:e.id});
+            frame(`${e.to} を成分 ${c} にして積む`,"積むときに成分番号を付けるので、同じ頂点を 2 回は積みません。",{activeVertex:e.to,activeEdge:e.id},9);
           }
         }
       }
-      s.phase="done";s.work=[];frame("連結成分が確定","component[v] は groups の添字です。groups の中は取り出した順（番号順とは限りません）。",{activeVertex:-1,activeEdge:-1});
+      s.phase="done";s.work=[];frame("連結成分が確定","component[v] は groups の添字です。groups の中は取り出した順（番号順とは限りません）。",{activeVertex:-1,activeEdge:-1},10);
     }else if(mode==="bipartite"){
       s.phase="search";s.bipartite=true;
       for(let root=0;root<n;++root){
         if(s.component[root]>=0)continue;const c=s.groups.length,queue=[root];s.groups.push([root]);s.component[root]=c;s.colors[root]=0;s.visit[root]=1;s.work=[String(root)];
-        frame(`未訪問の根 ${root} から開始`,mode==="bipartite"?"各連結成分の根を色 0 にし、隣接先を反対の色にします。":"この根とつながる頂点を同じ成分へ集めます。",{activeVertex:root,activeEdge:-1});
+        frame(`未訪問の根 ${root} から開始`,mode==="bipartite"?"各連結成分の根を色 0 にし、隣接先を反対の色にします。":"この根とつながる頂点を同じ成分へ集めます。",{activeVertex:root,activeEdge:-1},2);
         for(let p=0;p<queue.length;++p){const v=queue[p];s.visit[v]=2;s.work=queue.slice(p+1).map(String);
-          frame(`頂点 ${v} を処理`,"未処理の隣接先を探索します。",{activeVertex:v,activeEdge:-1});
+          frame(`頂点 ${v} を処理`,"未処理の隣接先を探索します。",{activeVertex:v,activeEdge:-1},4);
           for(const e of adj[v]){
-            if(mode==="bipartite"&&s.colors[e.to]===s.colors[v]){s.bipartite=false;s.conflictEdge=e.id;s.phase="done";frame(`辺 #${e.id} の両端が同じ色`,"二部グラフではありません。自己ループも同じ頂点を異なる色にはできないため失敗します。C++ は nullopt を返します。",{activeVertex:e.to,activeEdge:e.id});return {frames,state:clone(s)};}
+            if(mode==="bipartite"&&s.colors[e.to]===s.colors[v]){s.bipartite=false;s.conflictEdge=e.id;s.phase="done";frame(`辺 #${e.id} の両端が同じ色`,"二部グラフではありません。自己ループも同じ頂点を異なる色にはできないため失敗します。C++ は nullopt を返します。",{activeVertex:e.to,activeEdge:e.id},[6,7]);return {frames,state:clone(s)};}
             if(s.component[e.to]>=0)continue;s.component[e.to]=c;s.groups[c].push(e.to);s.visit[e.to]=1;s.colors[e.to]=s.colors[v]^1;queue.push(e.to);s.work=queue.slice(p+1).map(String);
-            frame(`${e.to} を成分 ${c} へ追加`,mode==="bipartite"?`色[${e.to}] = ${s.colors[v]} XOR 1 = ${s.colors[e.to]}。`:"同じ探索で到達できた頂点は同じ成分です。",{activeVertex:e.to,activeEdge:e.id});
+            frame(`${e.to} を成分 ${c} へ追加`,mode==="bipartite"?`色[${e.to}] = ${s.colors[v]} XOR 1 = ${s.colors[e.to]}。`:"同じ探索で到達できた頂点は同じ成分です。",{activeVertex:e.to,activeEdge:e.id},[10,11]);
           }
         }
       }
-      s.phase="done";s.work=[];frame(mode==="bipartite"?"全ての辺が異なる色を結ぶ":"連結成分が確定",mode==="bipartite"?"二部グラフです。孤立点を含め全頂点に 0/1 の色を返します。":"成分番号と、その成分に属する頂点一覧を返します。",{activeVertex:-1,activeEdge:-1});
+      s.phase="done";s.work=[];frame(mode==="bipartite"?"全ての辺が異なる色を結ぶ":"連結成分が確定",mode==="bipartite"?"二部グラフです。孤立点を含め全頂点に 0/1 の色を返します。":"成分番号と、その成分に属する頂点一覧を返します。",{activeVertex:-1,activeEdge:-1},mode==="bipartite"?12:10);
     }else throw new Error("unknown mode");
     return {frames,state:clone(s)};
   }
-  return {trace};
+  return {trace,code:CODE};
 });
