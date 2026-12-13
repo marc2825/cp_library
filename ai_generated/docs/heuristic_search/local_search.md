@@ -25,6 +25,12 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+3 0
+```
+
 `local_search(initial,evaluate,neighbors,options={})`。neighbors(const State&)は近傍の範囲を値で返します。vector<State>を推奨します。元の状態を変更せず、コピーを独立に保持できる必要があります。
 
 LocalSearchOptionsは共通SearchOptionsとmode。既定はLocalSearchMode::best_improvement（全近傍から最良改善）、first_improvementは列挙順で最初の改善を見つけて走査を終了します。最良候補が同点なら先の候補を保持します。firstでも近傍vectorの生成自体は全て行うため、短絡するのは評価だけです。

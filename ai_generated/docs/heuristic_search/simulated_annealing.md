@@ -29,6 +29,12 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+0 0
+```
+
 `simulated_annealing(initial,evaluate,propose,random,options={})`はSearchResult<State,Score>を返します。propose(const State&,Random&)は独立した候補を値で返し、元の状態を変更しません。近傍の合法性は利用側で保証します。採用しない場合のundoは不要です。コピーの重い状態を高速に差分更新する用途には利用側で専用ループを組む選択肢があります。
 
 AnnealingOptionsは共通SearchOptionsにstart_temperature=1、end_temperature=0.01、cooling=CoolingSchedule::geometric、任意のprogressコールバックを追加します。温度は有限・正。linearは(1−p)T0+pT1、geometricはexp((1−p)log T0+p log T1)。加熱する設定も許します。annealing_temperature(options,p)を単独でも使えます。pは有限の[0,1]、両端の温度は正確に元の値を返します。

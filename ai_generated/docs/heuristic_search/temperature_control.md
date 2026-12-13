@@ -13,7 +13,7 @@ documentation_of: //heuristic_search/temperature_control.hpp
 
 `calibrate_annealing_temperature(vector<long double> positive_losses,target)`。`AcceptanceTemperatureController(initial,target=.3,gain=1,min=1e-12,max=1e12)`、`observe(worsening,accepted)`、`update/temperature/observations`。
 
-較正はmean(exp(-loss/T))=targetを解きます。targetは(0,1)、lossは正の有限値。controllerは悪化手だけを集計し、採用率が目標より低ければ温度を上げます。改善・同点を採用率へ混ぜません。updateで窓をリセット、観測0なら変更なし。min/max内へclamp。既存のgeometric/linear scheduleは保持します。
+較正はmean(exp(-loss/T))=targetを、log Tの二分探索（160回）で解きます。targetは(0,1)、lossは正の有限値で、lossが空・targetが範囲外・lossが0以下か非有限ならinvalid_argument、解が正のlong doubleの範囲に収まらなければoverflow_error。controllerは悪化手だけを集計し、updateで log T ← clamp(log T + gain×(target − 採用率), log min, log max) とします。採用率が目標より低ければ温度が上がり、gain=0なら変わりません。改善・同点を採用率へ混ぜません。updateで窓をリセット、観測0なら変更なし。コンストラクタは min>0、min≦initial≦max、gain≧0、targetが(0,1)でなければinvalid_argument、observeの回数があふれるときはoverflow_error。既存のgeometric/linear scheduleは保持します。
 
 ## usage
 

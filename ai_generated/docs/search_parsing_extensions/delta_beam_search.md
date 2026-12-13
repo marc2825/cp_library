@@ -29,7 +29,7 @@ applyは例外なら状態を変えない強い保証、undoはnoexceptを要求
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "heuristic_search/delta_beam_search.hpp"

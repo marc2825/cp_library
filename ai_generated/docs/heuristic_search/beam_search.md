@@ -36,6 +36,12 @@ int main() {
 }
 ```
 
+出力:
+
+```text
+7 5
+```
+
 `beam_search(initial,evaluate,expand,options={})`。expand(const State&)は子状態の範囲を値で返します。vector<State>を推奨します。各子をコピー・ムーブでき、生成順が決定的である必要があります。経路復元が必要ならState内に経路や利用側の親IDを保持してください。
 
 BeamSearchOptionsはwidth=10（1以上）、max_depth=100（0も可）、goal=minimize、任意のstop。返値BeamSearchResultはfrontier（ScoredSearchState{state,score}のvector）、depth、evaluations、termination。best()はfrontier先頭へのconst参照で、返値オブジェクトの生存中だけ有効です。結果の公開frontierを空にした後にはbest()を呼べません。

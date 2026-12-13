@@ -1,8 +1,11 @@
 #pragma once
 #include "../numerical_analysis/common.hpp"
 #include "search_common.hpp"
+#include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <stdexcept>
+#include <type_traits>
 #include <utility>
 #include <vector>
 namespace cp {

@@ -22,16 +22,16 @@
 <p><a href="README.html">一覧</a> / <a href="../../../heuristic_search/undo_manager.hpp">ヘッダ</a> / <a href="../../../examples/search_parsing_extensions/undo_manager.cpp">実行例</a> / <a href="../../../visualizations/heuristic_search/index.html#undo_manager">操作できる図解</a> / <a href="references.html">出典</a></p>
 <p>変更前の値や逆操作を記録し、履歴の末尾から逆順に戻す。スコア差分は全再計算と照合する。</p>
 <h2 id="apiと条件">APIと条件 <a class="heading-anchor" href="#apiと条件" aria-label="この見出しへのリンク">#</a></h2>
-<p>snapshot・rollback・transaction・perform・set、audit_score。</p>
+<p>snapshot・rollback・undo_last・transaction・perform・set・clear_history・history_size、audit_score。</p>
 <p>undoはnoexcept。参照先は履歴より長生きし、performの復元関数は途中まで失敗したforwardも元へ戻す。transactionの例外で複合変更を戻す。managerのコピー/moveは禁止。破棄は履歴を捨て、現在値を保持。</p>
-<p>snapshot()は所有manager・履歴深さ・分岐識別子を保存します。別manager、rollback後に作り直した枝、clear_history()より前のsnapshotはinvalid_argument。transaction(F)はF(manager)の複合変更を例外時にまとめて戻し、入れ子を許します。transactionより前の履歴を消す操作は拒否します。成功時は履歴を残します。</p>
+<p>snapshot()は所有manager・履歴深さ・分岐識別子を保存します。別manager、rollback後に作り直した枝、clear_history()より前のsnapshotはinvalid_argument。transaction(F)はF(manager)の複合変更を例外時にまとめて戻し、入れ子を許します。成功時は履歴を残します。transactionの中で、その開始より前の履歴を消す操作は拒否します。例外は操作ごとに違い、rollbackはinvalid_argument、undo_last()はout_of_range（履歴が空のときも同じ）、clear_history()はlogic_errorです。undo_last()は最後の1件を戻し、history_size()は履歴の件数を返します。</p>
 <p>set(target,value)は変更前の値をコピーし、noexcept swapで変更します。perform(forward,backward)は履歴を確保してからforwardを呼び、forwardが途中で投げてもbackwardで復元します。forward内の再帰的な履歴変更はlogic_error。backwardは履歴managerを変更してはいけません。setの参照先の再配置にも注意してください。clear_history()とデストラクタは値を戻しません。</p>
-<p>audit_score(state,incremental,evaluate,tolerance)の返り値はincremental/recomputed/consistent。整数は完全一致、浮動数はnumerical::ErrorTolerance（絶対・相対誤差）で照合し、非有限scoreを拒否します。</p>
+<p>audit_score(state,incremental,evaluate,tolerance)の返り値はincremental/recomputed/consistent。incrementalはevaluateの戻り値と同じ型にします（違う型はコンパイルエラー）。整数は完全一致、浮動数はnumerical::ErrorTolerance（絶対・相対誤差）で照合し、非有限scoreを拒否します。</p>
 <h2 id="計算量用途">計算量・用途 <a class="heading-anchor" href="#計算量用途" aria-label="この見出しへのリンク">#</a></h2>
 <p>1変更はcallbackと値コピー以外で償却O(1)、rollbackは戻す件数に比例、履歴O(h)。auditは再評価の費用。</p>
 <p>問題例・用途: 複合近傍の棄却、バックトラック中の履歴、差分scoreの開発時検算。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
-<p>C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。</p>
+<p>C++17、namespace cp。</p>
 <pre><code class="language-cpp">#include &quot;heuristic_search/undo_manager.hpp&quot;
 #include &lt;iostream&gt;
 #include &lt;numeric&gt;

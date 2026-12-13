@@ -29,7 +29,7 @@ simulated_annealing_delta_acceptance(initial,evaluate,propose,delta,apply,undo,r
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "heuristic_search/fast_annealing_acceptance.hpp"

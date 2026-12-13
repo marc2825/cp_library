@@ -31,7 +31,7 @@
 <p>幅W・深さDで保存O(WD)個のmoveと祖先。各層は有効祖先のDFSと候補CのO(C log C)選抜。一時候補も含めた領域はO(WD+C)。祖先走査は全層で最悪O(WD²)。Stateコピーは最後の解保存時だけ。</p>
 <p>問題例・用途: 状態が大きく、各moveの適用/取消しが小さい構築型探索。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
-<p>C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。</p>
+<p>C++17、namespace cp。</p>
 <pre><code class="language-cpp">#include &quot;heuristic_search/delta_beam_search.hpp&quot;
 #include &lt;iostream&gt;
 using namespace cp;

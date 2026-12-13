@@ -1,6 +1,8 @@
 #pragma once
 #include <algorithm>
+#include <cstddef>
 #include <functional>
+#include <stdexcept>
 #include <type_traits>
 #include <unordered_set>
 #include <utility>

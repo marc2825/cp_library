@@ -1,7 +1,9 @@
 #pragma once
 #include "random.hpp"
 #include <climits>
+#include <cstddef>
 #include <optional>
+#include <stdexcept>
 #include <vector>
 namespace cp {
 // Fixed universe [0,n). Element IDs are stable; dense indices change on erase.

@@ -31,7 +31,7 @@ Alias前処理O(n)、抽出は整数の棄却法を含み期待O(1)。非復元k
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "heuristic_search/distribution_sampling.hpp"

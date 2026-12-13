@@ -26,12 +26,12 @@
 <p>巡回列vector<int>と距離callback。2-optは半開区間の反転、Or-optは非巡回blockを元添字afterの後へ移す。symmetric=trueは距離の対称性を要求。undoは同じmoveを正しく適用した直後に行う。</p>
 <p>TspTwoOpt{first,last}は[first,last)を反転します。空/1要素区間はdelta=0。全周反転は対称なら0、非対称ならすべての向きの変化を合計します。対称性は呼び出し側の条件で、距離行列全体を検査しません。</p>
 <p>TspOrOpt{first,count,after}は元の[first,first+count)を元添字afterの直後へ移します。countは1〜n−1、afterはblockの外側。元の直前の頂点（循環添字）を指定すると変更しません。通常の1〜3頂点移動以外も扱います。先頭を動かすと巡回列の代表位置が変わります。</p>
-<p>distance(u,v)は符号付き64bit以下の整数または浮動Scoreを返します。差分の途中の加減算もoverflowを検査し、浮動値は有限を要求します。undoは検査しないnoexcept操作です。apply前と同じmove/列長を使い、他の変更は先に逆順で戻してください。</p>
+<p>distance(u,v)は符号付き64bit以下の整数または浮動Scoreを返します。差分の途中の加減算もoverflowを検査し、浮動値は有限を要求します。例外は、2-optの区間とOr-optのblock [first,first+count) が列の外ならout_of_range、Or-optのcountが0かn、afterがn以上かblockの中ならinvalid_argument（afterが範囲外のときもout_of_rangeではありません）、整数のoverflowはoverflow_error、非有限な距離はinvalid_argumentです。undoは検査しないnoexcept操作です。apply前と同じmove/列長を使い、他の変更は先に逆順で戻してください。</p>
 <h2 id="計算量用途">計算量・用途 <a class="heading-anchor" href="#計算量用途" aria-label="この見出しへのリンク">#</a></h2>
 <p>全コストO(n)。対称2-optとOr-optのdeltaはO(1)、非対称2-optはO(k)。2-opt適用O(k)、Or-opt適用/復元O(n)、追加領域O(1)。</p>
 <p>問題例・用途: 巡回セールスマン問題の局所改善・焼きなまし。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
-<p>C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。</p>
+<p>C++17、namespace cp。</p>
 <pre><code class="language-cpp">#include &quot;heuristic_search/tsp_neighborhood.hpp&quot;
 #include &lt;iostream&gt;
 using namespace cp;
