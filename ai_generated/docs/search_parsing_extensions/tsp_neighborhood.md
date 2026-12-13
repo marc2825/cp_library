@@ -19,7 +19,7 @@ TspTwoOpt{first,last}は[first,last)を反転します。空/1要素区間はdel
 
 TspOrOpt{first,count,after}は元の[first,first+count)を元添字afterの直後へ移します。countは1〜n−1、afterはblockの外側。元の直前の頂点（循環添字）を指定すると変更しません。通常の1〜3頂点移動以外も扱います。先頭を動かすと巡回列の代表位置が変わります。
 
-distance(u,v)は符号付き64bit以下の整数または浮動Scoreを返します。差分の途中の加減算もoverflowを検査し、浮動値は有限を要求します。undoは検査しないnoexcept操作です。apply前と同じmove/列長を使い、他の変更は先に逆順で戻してください。
+distance(u,v)は符号付き64bit以下の整数または浮動Scoreを返します。差分の途中の加減算もoverflowを検査し、浮動値は有限を要求します。例外は、2-optの区間とOr-optのblock [first,first+count) が列の外ならout_of_range、Or-optのcountが0かn、afterがn以上かblockの中ならinvalid_argument（afterが範囲外のときもout_of_rangeではありません）、整数のoverflowはoverflow_error、非有限な距離はinvalid_argumentです。undoは検査しないnoexcept操作です。apply前と同じmove/列長を使い、他の変更は先に逆順で戻してください。
 
 ## 計算量・用途
 
@@ -29,7 +29,7 @@ distance(u,v)は符号付き64bit以下の整数または浮動Scoreを返しま
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "heuristic_search/tsp_neighborhood.hpp"

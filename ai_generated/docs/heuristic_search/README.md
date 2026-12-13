@@ -33,7 +33,7 @@ S項目を[heuristic_search/all.hpp](../../heuristic_search/all.hpp)へまとめ
 - SearchResultはbest_state/current_state、best_score/current_score、iterations、evaluations、accepted、terminationを保持。評価回数は初期解を含み、採用数にはSAの同点も含みます。局所探索の反復数には改善なしの完了した走査も含みます。
 - SearchTerminationはiteration_limit、depth_limit、local_optimum、exhausted、stopped。局所最適・候補枯渇・予算終了を区別します。最適解の証明や保証は返しません。
 - stopは協調的に確認します。コールバック・評価・コピー・ソートの途中には割り込めません。初期評価はstopより先です。時間制限は厳密な実行時間上限ではありません。
-- 不正な範囲・モード・温度・非有限評価値はinvalid_argument、評価回数のsize_t超過はoverflow_error。NDEBUGでも検査します。コールバックや確保の例外はそのまま伝播し、乱数・時計・利用側の副作用は巻き戻しません。
+- 不正な範囲・モード・温度・非有限評価値はinvalid_argument、評価回数のsize_t超過はoverflow_error（乱数・Timer・SA・局所探索・Beamの規約）。追加のヘッダは、存在しないID・位置にout_of_range、Undoの順序違反にlogic_error、全近傍が無効な選択にdomain_errorなども使うので、各ページを見てください。NDEBUGでも検査します。コールバックや確保の例外はそのまま伝播し、乱数・時計・利用側の副作用は巻き戻しません。
 - 状態の合法性・近傍の完全性は利用側が保証します。SAは制約違反の候補を自動修復せず、既存beam_searchは同一状態の統合をせず、追加のbeam_search_uniqueがkeyで統合します。探索の品質は目的関数、近傍、温度、幅、予算に依存します。
 
 ## 検証
@@ -45,7 +45,7 @@ node verify/visualizations/heuristic_search_model_test.js
 node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/chromium
 ```
 
-7ヘッダの単独・重複includeと不正型拒否、他カテゴリとの逆順include・複数翻訳単位、5使用例を検証。C++では局所探索24,060ケース、Beam 2,000ケース、SA 800ケースを独立シミュレーションと比較します。Pythonでは任意精度64ビット乱数・範囲と3探索の1,550ケースを照合。debug/release、ASan/UBSan対応。時計は待機せず模擬Clockで境界を検査し、20万回の改善、幅200・深さ200、64ビット極値も扱います。
+25ヘッダ（detail を含む）の単独・重複includeと、使う標準ヘッダを自分でincludeしていること、不正型拒否、他カテゴリとの逆順include・複数翻訳単位を検証。解説22ページのコードは使用例と同じで、runnerがコンパイルして解説に書いた出力と比べます（E の 8 件は docs/search_parsing_extensions のページ）。ローカルリンクも確かめます。C++では局所探索24,060ケース、Beam 2,000ケース、SA 800ケースを独立シミュレーションと比較します。Pythonでは任意精度64ビット乱数・範囲と3探索の1,550ケースを照合。[乱択比較](../../verify/heuristic_search/random_test.cpp)では約259万回、素朴な実装と比べます：Undo Managerの入れ子のtransaction・古いsnapshot・clear、非復元抽出の鍵の並べ直しと乱数の消費数、バンディットのUCB1（最初の最大）とepsilon-greedy、近傍の重みの更新式、温度の制御式と較正の採択率、パラメータの直積の順と平均・同点の扱い、tabu search・重複を除くビームサーチ・chokudai searchの素朴なシミュレーション。debug/release、ASan/UBSan対応。時計は待機せず模擬Clockで境界を検査し、20万回の改善、幅200・深さ200、64ビット極値も扱います。
 
 ヒューリスティックの解品質は固定出力のAC判定と異なるため、オンラインジャッジ用PROBLEMを仮置きせず、ローカルの決定的プロトコルで検証します。オンライン提出・ACやスコア改善は未確認です。通常・ASan/UBSan/LeakSanitizerのdebug/releaseで成功しています。
 

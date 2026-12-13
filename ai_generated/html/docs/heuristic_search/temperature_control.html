@@ -23,7 +23,7 @@
 <p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/heuristic_search/index.html#temperature_control">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>calibrate_annealing_temperature(vector&lt;long double&gt; positive_losses,target)</code>。<code>AcceptanceTemperatureController(initial,target=.3,gain=1,min=1e-12,max=1e12)</code>、<code>observe(worsening,accepted)</code>、<code>update/temperature/observations</code>。</p>
-<p>較正はmean(exp(-loss/T))=targetを解きます。targetは(0,1)、lossは正の有限値。controllerは悪化手だけを集計し、採用率が目標より低ければ温度を上げます。改善・同点を採用率へ混ぜません。updateで窓をリセット、観測0なら変更なし。min/max内へclamp。既存のgeometric/linear scheduleは保持します。</p>
+<p>較正はmean(exp(-loss/T))=targetを、log Tの二分探索（160回）で解きます。targetは(0,1)、lossは正の有限値で、lossが空・targetが範囲外・lossが0以下か非有限ならinvalid_argument、解が正のlong doubleの範囲に収まらなければoverflow_error。controllerは悪化手だけを集計し、updateで log T ← clamp(log T + gain×(target − 採用率), log min, log max) とします。採用率が目標より低ければ温度が上がり、gain=0なら変わりません。改善・同点を採用率へ混ぜません。updateで窓をリセット、観測0なら変更なし。コンストラクタは min&gt;0、min≦initial≦max、gain≧0、targetが(0,1)でなければinvalid_argument、observeの回数があふれるときはoverflow_error。既存のgeometric/linear scheduleは保持します。</p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;

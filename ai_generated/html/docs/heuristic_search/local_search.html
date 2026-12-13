@@ -34,6 +34,9 @@ int main() {
     std::cout &lt;&lt; result.best_state &lt;&lt; ' ' &lt;&lt; result.best_score &lt;&lt; '\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">3 0
+</code></pre>
 <p><code>local_search(initial,evaluate,neighbors,options={})</code>。neighbors(const State&amp;)は近傍の範囲を値で返します。vector<State>を推奨します。元の状態を変更せず、コピーを独立に保持できる必要があります。</p>
 <p>LocalSearchOptionsは共通SearchOptionsとmode。既定はLocalSearchMode::best_improvement（全近傍から最良改善）、first_improvementは列挙順で最初の改善を見つけて走査を終了します。最良候補が同点なら先の候補を保持します。firstでも近傍vectorの生成自体は全て行うため、短絡するのは評価だけです。</p>
 <p>返値はSearchResult。currentとbestは同じ状態・評価です。iterationsは完了した近傍走査数で、改善なしの最後の走査も含みます。acceptedは実際に移動した回数、evaluationsは初期評価と評価した近傍の数。改善なしならlocal_optimum、上限ならiteration_limit。最終反復で最適位置へ着いても、次の走査を行う予算がなければiteration_limitです。</p>

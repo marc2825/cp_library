@@ -13,7 +13,7 @@ documentation_of: //heuristic_search/multi_armed_bandit.hpp
 
 `MultiArmedBandit(arms,exploration=sqrt(2))`、`select_ucb1()`、`select_epsilon_greedy(Random&,epsilon)`、`update(arm,reward)`、`pulls/means/total_pulls/size`。
 
-報酬は有限な[0,1]。未観測armは小さい番号から優先。selectは記録を変更せず、選んだarmの報酬をupdateで確定します。同点は先のarm。UCB1の定常・独立報酬の理論条件と、非定常な近傍の実用的選択は区別してください。epsilon∈[0,1]、探索係数は有限・非負、回数超過は例外。大きな探索係数では全indexを同じ係数で割って比較し、積のoverflowを避けます。
+報酬は有限な[0,1]。未観測armは小さい番号から優先。selectは記録を変更せず、選んだarmの報酬をupdateで確定します。同点は先のarm。UCB1の定常・独立報酬の理論条件と、非定常な近傍の実用的選択は区別してください。epsilon∈[0,1]、探索係数は有限・非負、回数超過は例外。epsilon-greedyは未観測armがなければreal()<epsilonのときuniform(arms)で全armから選び（平均が最大のarmも含む）、そうでなければ平均が最大のarmです。大きな探索係数では全indexを同じ係数で割って比較し、積のoverflowを避けます。
 
 ## usage
 

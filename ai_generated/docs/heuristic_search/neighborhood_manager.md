@@ -13,7 +13,7 @@ documentation_of: //heuristic_search/neighborhood_manager.hpp
 
 `NeighborhoodManager(weights)`、`set_weight/select/observe/adapt_weights`、`weights/statistics/total_weight/size`。`managed_simulated_annealing(initial,evaluate,propose,manager,Random&,options)`。propose(current,id,rng)→候補。
 
-非負の有限重み、0は無効化。和はsegment treeで正の子同士から再計算し、大きい重みの削除による差し引きの桁落ちを避けます。抽選座標は各部分木の重み未満に丸め直し、0重みを選びません。和がoverflowする更新は変更前に例外を投げます。全無効ならselectはdomain_error、managed SAはexhausted。浮動小数点の比率は厳密な有理確率ではありません。改善は採用された最良更新を指し、improvedかつrejectedは拒否。adaptは無効近傍を維持し平滑化した改善率へ重みを変更。
+非負の有限重み、0は無効化。和はsegment treeで正の子同士から再計算し、大きい重みの削除による差し引きの桁落ちを避けます。抽選座標は各部分木の重み未満に丸め直し、0重みを選びません。和がoverflowする更新は変更前に例外を投げます。全無効ならselectはdomain_error、managed SAはexhausted。浮動小数点の比率は厳密な有理確率ではありません。改善は採用された最良更新を指し、improvedかつrejectedは拒否。adapt_weights(prior=1,floor=0.01)は重みが正の近傍だけを w = max(floor, (improved+prior)/(attempts+2·prior)) に変え、重み0の近傍は無効のままです。priorは正、floorは[0,1]でなければinvalid_argument。統計はadaptでリセットされず累積します。
 
 ## usage
 

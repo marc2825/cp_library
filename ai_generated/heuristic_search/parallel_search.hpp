@@ -1,10 +1,18 @@
 #pragma once
 #include "multi_start_sa.hpp"
+#include <algorithm>
 #include <atomic>
+#include <cstddef>
+#include <cstdint>
 #include <exception>
+#include <functional>
 #include <mutex>
 #include <optional>
+#include <stdexcept>
 #include <thread>
+#include <type_traits>
+#include <utility>
+#include <vector>
 namespace cp {
 struct ParallelSearchOptions {
     std::size_t workers = 2;

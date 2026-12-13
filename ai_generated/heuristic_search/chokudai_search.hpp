@@ -1,7 +1,14 @@
 #pragma once
 #include "beam_search.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <functional>
+#include <limits>
 #include <optional>
 #include <queue>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp {
 enum class ChokudaiTermination { expansion_limit, node_limit, exhausted, stopped };
 struct ChokudaiOptions {

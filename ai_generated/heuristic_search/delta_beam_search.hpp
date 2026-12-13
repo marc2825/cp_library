@@ -2,7 +2,13 @@
 #include "beam_search.hpp"
 #include "detail/reversible_path.hpp"
 #include "incremental_score.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <optional>
+#include <stdexcept>
+#include <type_traits>
+#include <utility>
+#include <vector>
 namespace cp {
 template <class State, class Move, class Score> struct DeltaBeamResult {
     State best_state;

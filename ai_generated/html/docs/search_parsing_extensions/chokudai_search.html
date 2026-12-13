@@ -24,14 +24,14 @@
 <h2 id="apiと条件">APIと条件 <a class="heading-anchor" href="#apiと条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>chokudai_search(initial,evaluate,expand,ChokudaiOptions)、深さ別best_at_depth。</p>
 <p>各深さのpriority queueを巡回し、expansions_per_depth個ずつ展開する。max_expansions・max_nodes・stopで停止。目標深さの解を保持し、未達なら最深の候補。重複除去・最適性保証はしない。</p>
-<p>ChokudaiOptionsはmax_depth/expansions_per_depth/max_expansions/max_nodes/goal/stop。expand(state)は子のvector<State>を返します。各深さから良い順に規定個数を取り出し、深いqueueへ送り、浅い深さへ戻って繰り返します。同点は生成順です。初期状態を含め、生成して評価した累積件数がmax_nodesです。</p>
+<p>ChokudaiOptionsはmax_depth=100/expansions_per_depth=1/max_expansions=10000/max_nodes=1000000/goal=minimize/stop（既定値）。既定のままでは10,000回の展開で止まります。expansions_per_depth=0・max_nodes=0・max_depth=SIZE_MAXはinvalid_argument。expand(state)は子のvector<State>を返します。各深さから良い順に規定個数を取り出し、深いqueueへ送り、浅い深さへ戻って繰り返します。同点は生成順です。初期状態を含め、生成して評価した累積件数がmax_nodesです。</p>
 <p>返り値はbest_at_depth（optional&lt;State/score&gt;）、deepest、expansions/evaluations/queued、termination。best().state/best().scoreで最深の保持解、reached_target()で目標深さ到達を確認できます。目標深さに到達しても予算まで他の枝を探索します。max_depth=0では初期状態が解です。</p>
 <p>terminationはexhausted/expansion_limit/node_limit/stopped。stopを時計callbackにすれば時間予算になりますが、一回のexpandやevaluate内部を中断しません。全探索相当の予算を与えた小さい木と比較し、有限予算でも深さ別の最良値を保持することを検証しています。</p>
 <h2 id="計算量用途">計算量・用途 <a class="heading-anchor" href="#計算量用途" aria-label="この見出しへのリンク">#</a></h2>
 <p>深さD・巡回R回・生成G個・最大queue数QでO(D(R+1)+G log(Q+1))と評価/コピー、領域O(G+D)。max_nodesは初期評価を含む累積生成予算。</p>
 <p>問題例・用途: 時間内に探索の候補を増やし、深さ別に良い状態を保持する探索。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
-<p>C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。</p>
+<p>C++17、namespace cp。</p>
 <pre><code class="language-cpp">#include &quot;heuristic_search/chokudai_search.hpp&quot;
 #include &lt;iostream&gt;
 using namespace cp;

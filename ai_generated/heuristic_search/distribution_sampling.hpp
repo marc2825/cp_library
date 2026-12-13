@@ -1,7 +1,12 @@
 #pragma once
 #include "random.hpp"
+#include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <cstdint>
 #include <queue>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 namespace cp {
 // Integer-weight Vose table: exact discrete probabilities, no floating threshold rounding.

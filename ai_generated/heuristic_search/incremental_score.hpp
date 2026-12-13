@@ -2,6 +2,7 @@
 #include "../number_theory_convolution/detail/arithmetic.hpp"
 #include "simulated_annealing.hpp"
 #include <cmath>
+#include <cstddef>
 #include <type_traits>
 #include <utility>
 

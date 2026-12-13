@@ -15,7 +15,7 @@ chokudai_search(initial,evaluate,expand,ChokudaiOptions)、深さ別best_at_dept
 
 各深さのpriority queueを巡回し、expansions_per_depth個ずつ展開する。max_expansions・max_nodes・stopで停止。目標深さの解を保持し、未達なら最深の候補。重複除去・最適性保証はしない。
 
-ChokudaiOptionsはmax_depth/expansions_per_depth/max_expansions/max_nodes/goal/stop。expand(state)は子のvector<State>を返します。各深さから良い順に規定個数を取り出し、深いqueueへ送り、浅い深さへ戻って繰り返します。同点は生成順です。初期状態を含め、生成して評価した累積件数がmax_nodesです。
+ChokudaiOptionsはmax_depth=100/expansions_per_depth=1/max_expansions=10000/max_nodes=1000000/goal=minimize/stop（既定値）。既定のままでは10,000回の展開で止まります。expansions_per_depth=0・max_nodes=0・max_depth=SIZE_MAXはinvalid_argument。expand(state)は子のvector<State>を返します。各深さから良い順に規定個数を取り出し、深いqueueへ送り、浅い深さへ戻って繰り返します。同点は生成順です。初期状態を含め、生成して評価した累積件数がmax_nodesです。
 
 返り値はbest_at_depth（optional<State/score>）、deepest、expansions/evaluations/queued、termination。best().state/best().scoreで最深の保持解、reached_target()で目標深さ到達を確認できます。目標深さに到達しても予算まで他の枝を探索します。max_depth=0では初期状態が解です。
 
@@ -29,7 +29,7 @@ terminationはexhausted/expansion_limit/node_limit/stopped。stopを時計callba
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "heuristic_search/chokudai_search.hpp"

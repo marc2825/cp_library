@@ -2,6 +2,9 @@
 #include "../basic_utility/safe_integer.hpp"
 #include "search_common.hpp"
 #include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <type_traits>
 #include <vector>
 namespace cp {
 namespace tsp_detail {

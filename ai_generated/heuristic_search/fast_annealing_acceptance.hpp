@@ -1,5 +1,8 @@
 #pragma once
 #include "incremental_score.hpp"
+#include <cmath>
+#include <cstddef>
+#include <stdexcept>
 #include <vector>
 namespace cp {
 // Midpoint quantization of a uniform variate. Probability error <= 1/(2*2^bits)

@@ -27,7 +27,7 @@ eraseは末尾IDを削除位置へ移すため、dense添字・配列への参�
 
 ## 使用例
 
-C++17、namespace cp。並列探索を含むプログラムは-pthreadでリンクします。
+C++17、namespace cp。
 
 ```cpp
 #include "heuristic_search/index_set.hpp"
