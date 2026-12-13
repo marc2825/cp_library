@@ -5,7 +5,7 @@ documentation_of: //graph_basic/spanning_forest.hpp
 
 # MinimumSpanningForestResult
 
-`cp::MinimumSpanningForestResult<T>` は Kruskal と Prim の共通結果です。
+`cp::MinimumSpanningForestResult<T>` は Kruskal と Prim の共通結果です。採用辺が決まる手順は図解の [Kruskal](../../visualizations/graph_basic/index.html#kruskal)・[Prim](../../visualizations/graph_basic/index.html#prim) で追えます。
 
 | フィールド・関数 | 意味 |
 |---|---|

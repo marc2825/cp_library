@@ -7,7 +7,7 @@ documentation_of: //graph_connectivity/two_edge_connected_components.hpp
 
 無向グラフを、橋（取り除くと連結成分が増える辺）で切り分けた成分に分けます。同じ成分の 2 頂点は、どの 1 本の辺を取り除いても行き来できます。成分を 1 頂点に縮めると橋だけが残り、森になります。
 
-[カテゴリ索引](README.md) / [実装](../../graph_connectivity/two_edge_connected_components.hpp) / [橋の列挙](bridges.md) / [LowLink](low_link.md)
+[カテゴリ索引](README.md) / [実装](../../graph_connectivity/two_edge_connected_components.hpp) / [橋の列挙](bridges.md) / [LowLink](low_link.md) / [図解：橋の判定（橋を除いた残りが成分）](../../visualizations/graph_connectivity/index.html#bridges)
 
 ## usage
 

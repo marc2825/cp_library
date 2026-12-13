@@ -5,7 +5,7 @@ documentation_of: //graph_basic/minimum_spanning_forest.hpp
 
 # 最小全域森の共通入口
 
-`#include "graph_basic/minimum_spanning_forest.hpp"` は [Kruskal](kruskal.md) と [Prim](prim.md) の両方を読み込みます。必要な側だけなら個別のヘッダを使えます。以前の `graph/minimum_spanning_forest.hpp` もこの入口へ転送します。
+`#include "graph_basic/minimum_spanning_forest.hpp"` は [Kruskal](kruskal.md) と [Prim](prim.md) の両方を読み込みます。必要な側だけなら個別のヘッダを使えます。手順は図解の [Kruskal](../../visualizations/graph_basic/index.html#kruskal)・[Prim](../../visualizations/graph_basic/index.html#prim) で追えます。以前の `graph/minimum_spanning_forest.hpp` もこの入口へ転送します。
 
 ```cpp
 #include <cassert>

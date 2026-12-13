@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../static_query/cartesian_tree.hpp"><code>static_query/cartesian_tree.hpp</code></a></p><h1 id="cartesian-tree">Cartesian Tree</h1>
 <p>数列から、通りがけ順（左の子 → 自分 → 右の子）に並べると添字の順 0, 1, …, N−1 になり、親の値が子の値以下になる二分木を O(N) で作ります。区間 [l, r) の最小値の位置は、l と r−1 の木の上での LCA です。「各要素が最小値になる区間」「最大長方形」など、最小値で区間を分割していく問題を木の問題に置き換えるときに使います。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../static_query/cartesian_tree.hpp">実装</a> / <a href="references.html">参考資料</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../static_query/cartesian_tree.hpp">実装</a> / <a href="references.html">参考資料</a> / <a href="../../../visualizations/static_query/index.html#stack">図解：単調スタック（構築に使う手順）</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;vector&gt;

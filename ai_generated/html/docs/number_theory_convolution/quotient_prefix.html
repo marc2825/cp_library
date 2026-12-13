@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量注意点">原理・計算量・注意点</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../number_theory_convolution/quotient_prefix.hpp"><code>number_theory_convolution/quotient_prefix.hpp</code></a></p><h1 id="商の点だけを持つ累積和の表quotientprefix">商の点だけを持つ累積和の表（QuotientPrefix）</h1>
 <p>累積和 F(x) = f(1) + … + f(x) を、x = ⌊N/j⌋（j = 1, 2, …, N）の形の点だけで持つ表です。この形の値は 2√N 個ほどしかないので、N が 10^12 程度でも表を作れます。素数の個数・和、乗法的関数の和、Dirichlet 積の累積和などはこの点の値だけで計算でき、このカテゴリの多くの関数がこの表を入力・出力に使います。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../../../number_theory_convolution/quotient_prefix.hpp">実装</a> / <a href="dirichlet_prefix_product.html">Dirichlet 積の累積和</a> / <a href="prime_sum.html">素数の和</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../../../number_theory_convolution/quotient_prefix.hpp">実装</a> / <a href="dirichlet_prefix_product.html">Dirichlet 積の累積和</a> / <a href="prime_sum.html">素数の和</a> / <a href="../../../visualizations/number_theory_basic/index.html#quotient_enumeration">図解：商 floor(n/i) の列挙（表が持つ点）</a></p>
 <h2 id="usage">usage <a class="heading-anchor" href="#usage" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;cstdint&gt;
 #include &lt;iostream&gt;
