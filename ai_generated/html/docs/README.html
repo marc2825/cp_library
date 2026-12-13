@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>説明・使用例・インタラクティブ解説の構成 | cp_library</title>
+<title>ドキュメント | cp_library</title>
 <link rel="stylesheet" href="../assets/docs.css">
 <script defer src="../assets/docs.js"></script>
 </head>
@@ -17,46 +17,19 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#カテゴリ索引">カテゴリ索引</a></li><li class="toc-h2"><a href="#木の追加項目">木の追加項目</a></li><li class="toc-h2"><a href="#組合せ-c全8項目">組合せ C全8項目</a></li></ol></nav><main id="content" class="markdown-body">
-<h1 id="説明使用例インタラクティブ解説の構成">説明・使用例・インタラクティブ解説の構成</h1>
-<p>ブラウザで読む場合は <a href="README.html">HTML 版</a>、図解は <a href="../../visualizations/index.html">図解一覧</a> から開けます。</p>
-<p><a href="../FEATURES.html">実装済み機能一覧・検索</a> / <a href="development/generation.html">制約付きテストケース生成</a> / <a href="development/generation_json.html">JSON・CLI</a></p>
-<p><a href="usage.html">競技での使い方</a> / <a href="graph_tree.html">グラフ・木のガイド</a> / <a href="development/testing.html">ローカル検証</a></p>
-<p><a href="development_runtime/README.html">実行・観察ツール V-05〜V-07</a> / <a href="../../visualizations/development/index.html#debug">図解</a>（3 件とも<a href="../../visualizations/development/index.html">開発補助・テスト・検証の図解</a>にあります）。<code>make verify-development-runtime</code>。</p>
-<p><a href="development/README.html">開発・検証基盤 V-01〜V-04</a> / <a href="../../visualizations/development/index.html">図解 7 件</a>（実行・観察ツールの 3 件を含む）。<code>make verify-development</code>。</p>
-<p><a href="foundation_tools/README.html">F-12〜F-17のAPI・使用例・検証</a> / <a href="../../visualizations/basic_utility/index.html#big_rational">図解</a>（6 件とも<a href="../../visualizations/basic_utility/index.html">基本ユーティリティの図解</a>にあります）。<code>make verify-foundation-tools</code>。</p>
-<p><a href="basic_utility/big_integer.html">F-11：多倍長整数のAPI・使用例・性能・検証</a> / <a href="../../visualizations/basic_utility/index.html#big_integer">図解</a>。<code>make verify-big-integer</code>。Boostヘッダが必要です。</p>
-<p><a href="foundation_structures/README.html">共通基盤 F-08〜F-10のAPI・使用例・検証</a> / <a href="../../visualizations/basic_utility/index.html#seeded_hash">図解</a>（F-08 は<a href="../../visualizations/basic_utility/index.html#hash_map">基本ユーティリティの図解</a>、F-09 は<a href="../../visualizations/graph_basic/index.html#csr_graph">グラフの図解</a>、F-10 は<a href="../../visualizations/range_query/index.html#monoid_catalog">区間クエリの図解</a>にあります）。<code>make verify-foundation-structures</code>。</p>
-<p><a href="basic_utility/foundation.html">共通基盤 F-01〜F-07のAPI・使用例・検証</a> / <a href="../../visualizations/basic_utility/index.html#static_modint">図解</a>（7 件とも基本ユーティリティの図解にあります）。<code>make verify-foundation</code>。</p>
-<p><a href="b_21_25/README.html">3.21〜3.25 B全28項目のAPI・検証</a> / 図解は 28 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-b-21-25</code>。</p>
-<p><a href="b_16_20/README.html">3.16〜3.20 B全31項目のAPI・比較検証</a> / 図解は 31 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-b-16-20</code>。</p>
-<p><a href="b_7_11/README.html">3.7〜3.11 B全36掲載箇所の整備・検証</a> / 図解は 36 モードとも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-b-7-11</code>。</p>
-<p><code>3.xx</code> ごとに1つの独立したカテゴリフォルダを用意します。説明はコードと同名の Markdown として、<code>docs/&lt;カテゴリ&gt;/</code> に配置します。</p>
-<pre><code class="language-text">union_find/                 # 3.2 の実装
-docs/union_find/            # 同じ名前の .md とカテゴリ索引
-visualizations/union_find/  # 図を操作できるアルゴリズム解説
-examples/union_find/        # コンパイルして動かす使用例
-verify/union_find/          # 差分テスト・ジャッジ形式のプログラム
-</code></pre>
-<p>以降の各アルゴリズムの説明には、次を揃えます。</p>
-<ol>
-<li>何を解くか、使用条件、API。</li>
-<li>最小の usage と動く使用例。</li>
-<li>構築・操作・メモリの計算量。</li>
-<li>使用する問題へのリンク、検証済み範囲。</li>
-<li>原理・境界条件・実装上の注意点。</li>
-<li>図解を組み合わせたインタラクティブな解説。</li>
-<li>参考にした一次資料。</li>
-</ol>
-<p>ヘッダ内には短い用途・重要な契約・説明への場所だけを残し、長い説明は移します。実装を Markdown に複製しません。<code>documentation_of: //カテゴリ/ファイル.hpp</code> により、公開用ドキュメント生成時に説明と実装を紐付けられます。</p>
-<p>インタラクティブ解説の実装言語は問いません。<code>visualizations/</code> に独立して置き、各説明・カテゴリ索引・<a href="../../visualizations/index.html">共通の解説一覧</a> から参照できるようにします。現状の HTML はローカルで直接開ける形式です。公開時には <code>visualizations/</code> と実装・Markdown を同じルート構成で配置します。</p>
-<p><a href="a_priority/README.html">3.1〜3.6 A項目の補完・検証</a> / 図解は 27 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）</p>
-<p><a href="graph_a/README.html">3.7〜3.11 A項目の補完・検証</a> / 図解は 14 モードとも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）</p>
-<p>3.16〜3.20のAは全29掲載箇所が実装済みです。<a href="transform_a/README.html">不足9掲載箇所の補完・検証</a> / 追加の図解（Karatsuba・FWHT・AND/OR/XOR は<a href="../../visualizations/convolution/index.html#karatsuba">畳み込みの図解</a>に、Ranked Zeta は<a href="../../visualizations/set_function/index.html#ranked_zeta_transform">集合関数の図解</a>に、逆行列・GF(2) 消去・空間の交差・特性多項式は<a href="../../visualizations/linear_algebra/index.html#inverse">線形代数の図解</a>にあります）。<code>make verify-transform-a</code> / <code>python3 verify/run_transform_a.py --sanitize</code>。</p>
-<p>3.21〜3.25のAは全25掲載箇所が実装済みです。<a href="final_a/README.html">不足10項目の補完・検証</a> / 図解は 10 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-final-a</code> / <code>python3 verify/run_final_a.py --sanitize</code>。</p>
-<p><a href="b_1_6/README.html">3.1〜3.6 B全43掲載箇所の整備・検証</a> / 図解は 35 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。</p>
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#はじめに">はじめに</a></li><li class="toc-h2"><a href="#カテゴリ索引">カテゴリ索引</a></li><li class="toc-h2"><a href="#共通基盤">共通基盤</a></li><li class="toc-h2"><a href="#開発検証ツール">開発・検証ツール</a></li><li class="toc-h2"><a href="#追加したまとまりごとの一覧">追加したまとまりごとの一覧</a></li><li class="toc-h3"><a href="#a-項目の補完">A 項目の補完</a></li><li class="toc-h3"><a href="#b-項目">B 項目</a></li><li class="toc-h3"><a href="#分野ごとの追加項目">分野ごとの追加項目</a></li><li class="toc-h2"><a href="#文書の構成">文書の構成</a></li></ol></nav><main id="content" class="markdown-body">
+<h1 id="ドキュメント">ドキュメント</h1>
+<p><code>ai_generated/</code> の C++17 競技プログラミング用ライブラリの説明です。ブラウザで読む場合は <a href="README.html">HTML 版</a>、図解は <a href="../../visualizations/index.html">図解一覧</a> から開けます。</p>
+<h2 id="はじめに">はじめに <a class="heading-anchor" href="#はじめに" aria-label="この見出しへのリンク">#</a></h2>
+<ul>
+<li><a href="usage.html">競技での使い方</a>：ヘッダの include の仕方、提出用の展開、旧ディレクトリとの対応。</li>
+<li><a href="../FEATURES.html">実装済み機能一覧・検索</a>：機能名やキーワードから、ヘッダ・説明・検証状況を探せます。</li>
+<li><a href="graph_tree.html">グラフ・木のガイド</a>：グラフ・木の型と、目的ごとに使うヘッダ。</li>
+<li><a href="../../visualizations/index.html">図解一覧</a>：入力を変えて手順を追える図解。</li>
+<li><a href="development/testing.html">ローカル検証</a>：テストの実行方法。</li>
+</ul>
 <h2 id="カテゴリ索引">カテゴリ索引 <a class="heading-anchor" href="#カテゴリ索引" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="advanced/README.html">高度なアルゴリズム20項目：追加・既存実装の対応表</a> / 追加分の図解は分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）</p>
+<p>各カテゴリの索引から、ヘッダごとの説明（API・使用例・計算量・注意点）へ進めます。</p>
 <ul>
 <li><a href="basic_utility/README.html">3.1 基本ユーティリティ・探索</a></li>
 <li><a href="union_find/README.html">3.2 Union-Find・連結性管理</a></li>
@@ -83,23 +56,82 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 <li><a href="combinatorial_optimization/README.html">3.23 組合せ最適化・マトロイド</a></li>
 <li><a href="game_theory/README.html">3.24 ゲーム理論</a></li>
 <li><a href="heuristic_search/README.html">3.25 探索・ヒューリスティック</a></li>
+<li><a href="numerical_analysis/README.html">数値解析</a>：求根・数値積分・安定な集計・実根分離・三重対角ソルバ。</li>
 <li><a href="parsing/README.html">構文解析・有限オートマトン</a></li>
-<li><a href="graph_tree.html">既存のグラフ・木のガイド</a></li>
+<li><a href="development/README.html">開発補助・テスト・検証</a>：制約付きテストケース生成・stress テスト連携・機能検索カタログなどの開発用ツール。</li>
 </ul>
-<p>既存ドキュメントは順次この構成へ揃えます。</p>
-<p><a href="math_a/README.html">3.12〜3.15 A項目の補完・検証</a>。図解 18 件は分野ごとのページにあります：<a href="../../visualizations/dp_optimization/index.html">動的計画法・DP最適化</a>・<a href="../../visualizations/number_theory_basic/index.html">基本数論</a>・<a href="../../visualizations/combinatorics/index.html#stirling">組合せ論</a>に 6 件ずつ。</p>
-<p><a href="b_12_15/README.html">3.12〜3.15 B全30掲載箇所の整備・検証</a>。図解 30 件は分野ごとのページにあります：<a href="../../visualizations/dp_optimization/index.html">動的計画法・DP最適化</a>に 7 件、<a href="../../visualizations/number_theory_basic/index.html">基本数論</a>に 8 件、<a href="../../visualizations/number_theory_convolution/index.html">高度な数論</a>に 6 件、<a href="../../visualizations/combinatorics/index.html#eulerian_numbers">組合せ論</a>に 9 件。<code>make verify-b-12-15</code>。</p>
+<p><a href="advanced/README.html">高度なアルゴリズム20項目の対応表</a> は、発展的なアルゴリズム 20 項目と、それを実装しているヘッダの対応表です。</p>
+<h2 id="共通基盤">共通基盤 <a class="heading-anchor" href="#共通基盤" aria-label="この見出しへのリンク">#</a></h2>
+<p>複数のカテゴリが使う型と部品です。</p>
 <ul>
-<li><a href="data_structure_advanced/README.html">D-20〜D-35: 動的・永続・多次元データ構造16項目</a>（使用例・比較検証・操作できる図解）。</li>
+<li><a href="basic_utility/foundation.html">F-01〜F-07：modint・FastIO・安全な整数演算</a> / <a href="../../visualizations/basic_utility/index.html#static_modint">図解</a>（7 件とも基本ユーティリティの図解にあります）。<code>make verify-foundation</code>。</li>
+<li><a href="foundation_structures/README.html">F-08〜F-10：ハッシュ表・CSR グラフ・モノイド</a> / <a href="../../visualizations/basic_utility/index.html#seeded_hash">図解</a>（F-08 は<a href="../../visualizations/basic_utility/index.html#hash_map">基本ユーティリティの図解</a>、F-09 は<a href="../../visualizations/graph_basic/index.html#csr_graph">グラフの図解</a>、F-10 は<a href="../../visualizations/range_query/index.html#monoid_catalog">区間クエリの図解</a>にあります）。<code>make verify-foundation-structures</code>。</li>
+<li><a href="basic_utility/big_integer.html">F-11：多倍長整数</a> / <a href="../../visualizations/basic_utility/index.html#big_integer">図解</a>。<code>make verify-big-integer</code>。Boost ヘッダが必要です。</li>
+<li><a href="foundation_tools/README.html">F-12〜F-17：多倍長有理数・Arena・ビット演算・グリッド・Rollback配列・基数ソート</a> / <a href="../../visualizations/basic_utility/index.html#big_rational">図解</a>（6 件とも<a href="../../visualizations/basic_utility/index.html">基本ユーティリティの図解</a>にあります）。<code>make verify-foundation-tools</code>。</li>
 </ul>
-<h2 id="木の追加項目">木の追加項目 <a class="heading-anchor" href="#木の追加項目" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="tree_extensions/README.html">T-01〜T-03・T-20〜T-23のAPI・検証</a> / <a href="../../visualizations/tree/index.html#tree_center">図解（木のページ）</a>。木の中心・Prüfer符号・根変更区間と、link/cutを伴うTop Tree・lazy・部分木集約・木DPを追加しました。<code>make verify-tree-extensions</code>でまとめて検証できます。</p>
-<p><a href="graph_extensions/README.html">グラフ追加G-01〜G-15のAPI・検証</a>を追加しました。区間辺・被覆・カット木・st順序・平均閉路・次数列・暗黙/増分MST・なもり・反鎖・辺彩色・差分制約・負閉路・最小費用素パスを扱います。</p>
-<p><a href="graph_advanced/README.html">G残り15項目のAPI・検証</a>を追加しました。Cost Scaling、少種類重み/群ラベル最短路、最小直径木、SPQR、一般木幅、cograph標準形、重み付き/順位matching、動的単位容量フロー、連結/強連結/Euler計数、厳密同型、二端子直並列分解を扱います。<code>make verify-graph-advanced</code>で検証できます。</p>
-<p><a href="dp_extensions/README.html">P全14項目のAPI・検証</a>を追加しました。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。<a href="../../visualizations/dp_optimization/index.html#frontier_dp">図解</a>。<code>make verify-dp-extensions</code>。</p>
-<p><a href="number_theory_extensions/README.html">N全19項目のAPI・検証</a>を追加しました。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。図解は分野ごとのページにあります（12 件は<a href="../../visualizations/number_theory_basic/index.html">基本数論の図解</a>、商prefix・素数和・Min_25 など 5 件は<a href="../../visualizations/number_theory_convolution/index.html">高度な数論の図解</a>、巨大二項係数・巨大階乗の 2 件は<a href="../../visualizations/combinatorics/index.html#prime_power_binomial">組合せ論の図解</a>）。<code>make verify-number-theory-extensions</code>。</p>
-<h2 id="組合せ-c全8項目">組合せ C全8項目 <a class="heading-anchor" href="#組合せ-c全8項目" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="combinatorics_extensions/README.html">C全8項目のAPI・検証</a>。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。図解 8 件は<a href="../../visualizations/combinatorics/index.html#q_binomial">組合せ論の図解</a>にあります。<code>make verify-combinatorics-extensions</code>。</p>
+<h2 id="開発検証ツール">開発・検証ツール <a class="heading-anchor" href="#開発検証ツール" aria-label="この見出しへのリンク">#</a></h2>
+<ul>
+<li><a href="development/README.html">開発・検証基盤 V-01〜V-04</a> / <a href="../../visualizations/development/index.html">図解 7 件</a>（実行・観察ツールの 3 件を含む）。<code>make verify-development</code>。</li>
+<li><a href="development_runtime/README.html">実行・観察ツール V-05〜V-07</a> / <a href="../../visualizations/development/index.html#debug">図解</a>（3 件とも<a href="../../visualizations/development/index.html">開発補助・テスト・検証の図解</a>にあります）。<code>make verify-development-runtime</code>。</li>
+<li><a href="development_records/README.html">出典・検証台帳と共通検証モード V-08〜V-10</a>。<code>make verify-development-records</code>。</li>
+<li><a href="development/generation.html">制約付きテストケース生成</a> / <a href="development/generation_json.html">JSON・CLI</a>。</li>
+</ul>
+<h2 id="追加したまとまりごとの一覧">追加したまとまりごとの一覧 <a class="heading-anchor" href="#追加したまとまりごとの一覧" aria-label="この見出しへのリンク">#</a></h2>
+<p>ここに並ぶ項目は、どれも上のカテゴリ索引から辿れます。このページでは、項目を追加した時のまとまりごとに、一覧・検証コマンド・図解の場所をまとめています。項目番号（A・B・D-20 など）は、実装計画の一覧表での番号です。</p>
+<h3 id="a-項目の補完">A 項目の補完 <a class="heading-anchor" href="#a-項目の補完" aria-label="この見出しへのリンク">#</a></h3>
+<ul>
+<li><a href="a_priority/README.html">3.1〜3.6</a> / 図解は 27 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-a-priority</code>。</li>
+<li><a href="graph_a/README.html">3.7〜3.11</a> / 図解は 14 モードとも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-graph-a</code>。</li>
+<li><a href="math_a/README.html">3.12〜3.15</a> / 図解 18 件は分野ごとのページにあります：<a href="../../visualizations/dp_optimization/index.html">動的計画法・DP最適化</a>・<a href="../../visualizations/number_theory_basic/index.html">基本数論</a>・<a href="../../visualizations/combinatorics/index.html#stirling">組合せ論</a>に 6 件ずつ。<code>make verify-math-a</code>。</li>
+<li><a href="transform_a/README.html">3.16〜3.20</a>（不足していた 9 掲載箇所）/ 図解（Karatsuba・FWHT・AND/OR/XOR は<a href="../../visualizations/convolution/index.html#karatsuba">畳み込みの図解</a>に、Ranked Zeta は<a href="../../visualizations/set_function/index.html#ranked_zeta_transform">集合関数の図解</a>に、逆行列・GF(2) 消去・空間の交差・特性多項式は<a href="../../visualizations/linear_algebra/index.html#inverse">線形代数の図解</a>にあります）。<code>make verify-transform-a</code>。</li>
+<li><a href="final_a/README.html">3.21〜3.25</a>（不足していた 10 項目）/ 図解は 10 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-final-a</code>。</li>
+</ul>
+<h3 id="b-項目">B 項目 <a class="heading-anchor" href="#b-項目" aria-label="この見出しへのリンク">#</a></h3>
+<ul>
+<li><a href="b_1_6/README.html">3.1〜3.6（43 掲載箇所）</a> / 図解は 35 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-b-1-6</code>。</li>
+<li><a href="b_7_11/README.html">3.7〜3.11（36 掲載箇所）</a> / 図解は 36 モードとも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-b-7-11</code>。</li>
+<li><a href="b_12_15/README.html">3.12〜3.15（30 掲載箇所）</a> / 図解 30 件は分野ごとのページにあります：<a href="../../visualizations/dp_optimization/index.html">動的計画法・DP最適化</a>に 7 件、<a href="../../visualizations/number_theory_basic/index.html">基本数論</a>に 8 件、<a href="../../visualizations/number_theory_convolution/index.html">高度な数論</a>に 6 件、<a href="../../visualizations/combinatorics/index.html#eulerian_numbers">組合せ論</a>に 9 件。<code>make verify-b-12-15</code>。</li>
+<li><a href="b_16_20/README.html">3.16〜3.20（31 項目）</a> / 図解は 31 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-b-16-20</code>。</li>
+<li><a href="b_21_25/README.html">3.21〜3.25（28 項目）</a> / 図解は 28 件とも分野ごとのページにあります（<a href="../../visualizations/index.html">図解の一覧</a>）。<code>make verify-b-21-25</code>。</li>
+</ul>
+<h3 id="分野ごとの追加項目">分野ごとの追加項目 <a class="heading-anchor" href="#分野ごとの追加項目" aria-label="この見出しへのリンク">#</a></h3>
+<ul>
+<li><a href="utility_search/README.html">U：基本ユーティリティ・列挙・探索（14 項目）</a>。<code>make verify-utility-search</code>。</li>
+<li><a href="data_structure_extensions/README.html">D-02〜D-10：データ構造（9 項目）</a>。<code>make verify-data-structure-extensions</code>。</li>
+<li><a href="data_structure_advanced/README.html">D-20〜D-35：動的・永続・多次元データ構造（16 項目）</a>（使用例・比較検証・操作できる図解）。<code>make verify-data-structure-advanced</code>。</li>
+<li><a href="tree_extensions/README.html">T：木（7 項目）</a> / <a href="../../visualizations/tree/index.html#tree_center">図解（木のページ）</a>。木の中心・Prüfer符号・根変更区間と、link/cut を伴う Top Tree・lazy・部分木集約・木DP。<code>make verify-tree-extensions</code>。</li>
+<li><a href="graph_extensions/README.html">G-01〜G-15：グラフ</a>。区間辺・被覆・カット木・st順序・平均閉路・次数列・暗黙/増分MST・なもり・反鎖・辺彩色・差分制約・負閉路・最小費用素パス。<code>make verify-graph-extensions</code>。</li>
+<li><a href="graph_advanced/README.html">G-16・G-20〜G-33：グラフ（15 項目）</a>。Cost Scaling、少種類重み/群ラベル最短路、最小直径木、SPQR、一般木幅、cograph標準形、重み付き/順位matching、動的単位容量フロー、連結/強連結/Euler計数、厳密同型、二端子直並列分解。<code>make verify-graph-advanced</code>。</li>
+<li><a href="dp_extensions/README.html">P：DP（14 項目）</a>。Frontier・bit並列LCS/Myers・Exact Cover・A*/IDA*/双方向BFS・SAT・ナップサック復元と個数・Monge積・重み付きSlope Trick・動的DP・少種類重量Knapsack。<a href="../../visualizations/dp_optimization/index.html#frontier_dp">図解</a>。<code>make verify-dp-extensions</code>。</li>
+<li><a href="number_theory_extensions/README.html">N：数論（19 項目）</a>。区間篩・位数・多項式Floor Sum・逆元・巨大二項係数/階乗・再利用BSGS・mod根・Gaussian整数・連分数/Pell/二平方数和・商prefix・素数和・Min_25・重み付きmod和。図解は分野ごとのページにあります（12 件は<a href="../../visualizations/number_theory_basic/index.html">基本数論の図解</a>、商prefix・素数和・Min_25 など 5 件は<a href="../../visualizations/number_theory_convolution/index.html">高度な数論の図解</a>、巨大二項係数・巨大階乗の 2 件は<a href="../../visualizations/combinatorics/index.html#prime_power_binomial">組合せ論の図解</a>）。<code>make verify-number-theory-extensions</code>。</li>
+<li><a href="combinatorics_extensions/README.html">C：組合せ（8 項目）</a>。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。図解 8 件は<a href="../../visualizations/combinatorics/index.html#q_binomial">組合せ論の図解</a>にあります。<code>make verify-combinatorics-extensions</code>。</li>
+<li><a href="polynomial_extensions/README.html">Q：畳み込み・多項式・母関数（31 項目）</a>。<code>make verify-polynomial-extensions</code>。</li>
+<li><a href="linear_algebra_extensions/README.html">L：線形代数・専門的代数（11 項目）</a>。<code>make verify-linear-algebra-extensions</code>。</li>
+<li><a href="string_extensions/README.html">S：文字列・圧縮索引（11 項目）</a>。<code>make verify-string-extensions</code>。</li>
+<li><a href="geometry_extensions/README.html">H：計算幾何・平面グラフ（22 項目）</a>。<code>make verify-geometry-extensions</code>。</li>
+<li><a href="optimization_extensions/README.html">O：最適化（8 項目）と B-20：ゲーム</a>。<code>make verify-optimization-extensions</code>。</li>
+<li><a href="search_parsing_extensions/README.html">E：ヒューリスティック探索と X：構文解析</a>。<code>make verify-search-parsing-extensions</code>。</li>
+</ul>
+<h2 id="文書の構成">文書の構成 <a class="heading-anchor" href="#文書の構成" aria-label="この見出しへのリンク">#</a></h2>
+<p>カテゴリごとに独立したフォルダがあり、説明はヘッダと同じ名前の Markdown として <code>docs/&lt;カテゴリ&gt;/</code> に置いています。</p>
+<pre><code class="language-text">union_find/                 # 3.2 の実装
+docs/union_find/            # 同じ名前の .md とカテゴリ索引
+visualizations/union_find/  # 図を操作できるアルゴリズム解説
+examples/union_find/        # コンパイルして動かす使用例
+verify/union_find/          # 差分テスト・ジャッジ形式のプログラム
+</code></pre>
+<p>各ヘッダの説明には、次を揃えています。</p>
+<ol>
+<li>何を解くか、使用条件、API。</li>
+<li>最小の usage と動く使用例。</li>
+<li>構築・操作・メモリの計算量。</li>
+<li>使用する問題へのリンク、検証済み範囲。</li>
+<li>原理・境界条件・実装上の注意点。</li>
+<li>図解を組み合わせたインタラクティブな解説。</li>
+<li>参考にした一次資料。</li>
+</ol>
+<p>ヘッダ内には短い用途・重要な契約・説明の場所だけを書き、長い説明は Markdown に置きます。実装を Markdown に複製しません。説明の先頭の <code>documentation_of: //カテゴリ/ファイル.hpp</code> で、説明と実装を紐付けています。</p>
+<p>図解は <code>visualizations/</code> に独立して置き、各説明・カテゴリ索引・<a href="../../visualizations/index.html">共通の解説一覧</a> から開けます。HTML はローカルで直接開ける形式です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../docs/README.md">docs/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

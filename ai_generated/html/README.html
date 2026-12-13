@@ -40,7 +40,7 @@ python3 &quot;$CP_LIBRARY/tools/cplib.py&quot; bundle main.cpp -o submission.cpp
 <li><strong>更新</strong>：Markdown や <a href="../visualizations/entries.json">visualizations/entries.json</a> を変えたら <code>make site</code> で再生成し、<code>make check-site</code> で最新か確認します（<code>python3 -m pip install markdown-it-py</code> が必要）。<code>html/</code> と <code>visualizations/index.html</code> は生成物なので直接編集しません。</li>
 </ul>
 <h2 id="カテゴリ別ライブラリ">カテゴリ別ライブラリ <a class="heading-anchor" href="#カテゴリ別ライブラリ" aria-label="この見出しへのリンク">#</a></h2>
-<p><code>3.xx</code> ごとに独立したカテゴリを設けます。実装はカテゴリフォルダ、説明は <code>docs/&lt;カテゴリ&gt;/</code>、インタラクティブな図解は <code>visualizations/&lt;カテゴリ&gt;/</code> に配置します。</p>
+<p>カテゴリごとに、実装はカテゴリフォルダ、説明は <code>docs/&lt;カテゴリ&gt;/</code>、インタラクティブな図解は <code>visualizations/&lt;カテゴリ&gt;/</code> にあります。分野ごとの追加項目（O・Y などの番号付きのまとまり）は<a href="docs/README.html#%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%9F%E3%81%BE%E3%81%A8%E3%81%BE%E3%82%8A%E3%81%94%E3%81%A8%E3%81%AE%E4%B8%80%E8%A6%A7">ドキュメント索引</a>から辿れます。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -51,18 +51,6 @@ python3 &quot;$CP_LIBRARY/tools/cplib.py&quot; bundle main.cpp -o submission.cpp
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>追加 O/B 最適化・超現実数</td>
-<td><a href="../combinatorial_optimization/">combinatorial_optimization/</a> / <a href="../game_theory/">game_theory/</a></td>
-<td><a href="docs/optimization_extensions/README.html">docs</a></td>
-<td><a href="../visualizations/combinatorial_optimization/index.html#linear_program">図解</a> / <a href="../visualizations/game_theory/index.html#omega_rational">Q(ω)</a></td>
-</tr>
-<tr>
-<td>追加 Y 数値解析</td>
-<td><a href="../numerical_analysis/">numerical_analysis/</a></td>
-<td><a href="docs/numerical_analysis/README.html">docs</a></td>
-<td><a href="../visualizations/numerical_analysis/index.html">図解</a></td>
-</tr>
 <tr>
 <td>3.1 基本ユーティリティ・探索</td>
 <td><a href="../basic_utility/">basic_utility/</a></td>
@@ -212,6 +200,24 @@ python3 &quot;$CP_LIBRARY/tools/cplib.py&quot; bundle main.cpp -o submission.cpp
 <td><a href="../heuristic_search/">heuristic_search/</a></td>
 <td><a href="docs/heuristic_search/README.html">docs</a></td>
 <td><a href="../visualizations/heuristic_search/index.html">図解</a></td>
+</tr>
+<tr>
+<td>数値解析</td>
+<td><a href="../numerical_analysis/">numerical_analysis/</a></td>
+<td><a href="docs/numerical_analysis/README.html">docs</a></td>
+<td><a href="../visualizations/numerical_analysis/index.html">図解</a></td>
+</tr>
+<tr>
+<td>構文解析・有限オートマトン</td>
+<td><a href="../parsing/">parsing/</a></td>
+<td><a href="docs/parsing/README.html">docs</a></td>
+<td><a href="../visualizations/parsing/index.html">図解</a></td>
+</tr>
+<tr>
+<td>開発補助・テスト・検証</td>
+<td><a href="../tools/">tools/</a></td>
+<td><a href="docs/development/README.html">docs</a></td>
+<td><a href="../visualizations/development/index.html">図解</a></td>
 </tr>
 </tbody>
 </table></div>
