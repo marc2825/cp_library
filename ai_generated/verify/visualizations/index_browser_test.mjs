@@ -177,7 +177,6 @@ try {
     const value = await evaluate(palette);
     lightPalette ??= value;
     assert.equal(value, lightPalette, `light palette differs on ${page}`);
-    if (page.startsWith("visualizations/union_find/")) continue;  // 図の中の SVG の文字は別に扱う
     const size = await evaluate(minFont);
     assert.ok(size >= 12, `text smaller than 12px on ${page}: ${size}px`);
   }

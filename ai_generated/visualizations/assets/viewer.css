@@ -212,14 +212,14 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .graph svg { display: block; max-width: 100%; height: auto; }
 .graph .edge { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
 .graph .edge.dashed { stroke-dasharray: 5 4; }
-.graph .edge-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 11px; stroke-linejoin: round; }
+.graph .edge-label { fill: var(--muted); font-size: 12px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 11px; stroke-linejoin: round; }
 .graph .edge-label.now, .graph .edge-label tspan.now { fill: var(--now); font-weight: 700; }
 .graph .node .shape { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
 .graph .node text { fill: var(--ink); font-size: 12px; font-family: var(--mono); }
 .graph .node.changed .shape { fill: var(--changed-soft); stroke: var(--changed); stroke-width: 2; }
 .graph .node.now .shape { fill: var(--now); stroke: var(--now); stroke-width: 2; }
 .graph .node.now text { fill: var(--on-now); }
-.graph .node .sub { fill: var(--muted); font-size: 10px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.graph .node .sub { fill: var(--muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .graph .node.now .sub { fill: var(--now); font-weight: 700; }
 .graph .edge.now { stroke: var(--now); stroke-width: 3; }
 .graph .node.root .shape { stroke-width: 3.5; }
@@ -242,12 +242,12 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .bar.probe { border: 2px dashed var(--line-strong); background: transparent; color: var(--muted); }
 .plane .frame { fill: none; stroke: var(--line); }
 .plane .grid-line { stroke: var(--line); stroke-width: 1; }
-.plane .tick { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.plane .tick { fill: var(--muted); font-size: 12px; font-family: var(--mono); }
 .plane .region { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
 .plane .region.dashed { stroke-dasharray: 5 4; }
 .plane .region.changed { fill: var(--changed-soft); fill-opacity: .55; stroke: var(--changed); stroke-width: 2; }
 .plane .region.now { fill: var(--now-soft); fill-opacity: .6; stroke: var(--now); stroke-width: 2.5; }
-.plane .region-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); }
+.plane .region-label { fill: var(--muted); font-size: 12px; font-family: var(--mono); }
 .plane .region-label.now { fill: var(--now); font-weight: 700; }
 .plane .region-label.changed { fill: var(--changed-ink); font-weight: 700; }
 .plane .cut { stroke: var(--changed); stroke-width: 2; stroke-dasharray: 6 4; }
@@ -255,13 +255,13 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .plane .seg.dashed { stroke-dasharray: 4 3; }
 .plane .seg.mark { stroke: var(--ink); stroke-width: 3; }
 .plane .seg.now { stroke: var(--now); stroke-width: 2.5; }
-.plane .cut-label { fill: var(--changed-ink); font-size: 11px; font-family: var(--mono); font-weight: 700; }
+.plane .cut-label { fill: var(--changed-ink); font-size: 12px; font-family: var(--mono); font-weight: 700; }
 .plane .pt .mark { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
 .plane .pt.now .mark { fill: var(--now); stroke: var(--now); }
 .plane .pt.changed .mark { fill: var(--changed-soft); stroke: var(--changed); stroke-width: 2.5; }
-.plane .pt-label { fill: var(--ink); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.plane .pt-label { fill: var(--ink); font-size: 12px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .plane .pt.now .pt-label { fill: var(--now); font-weight: 700; }
-.plane .pt-sub { fill: var(--muted); font-size: 10px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.plane .pt-sub { fill: var(--muted); font-size: 12px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 /* 実数の座標平面（Figures.geo、計算幾何） */
 .geo .grid-line.axis { stroke: var(--line-strong); }
 .geo .shape { fill: var(--surface-2); fill-opacity: .55; stroke: var(--line-strong); stroke-width: 1.6; }
@@ -278,7 +278,7 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .geo .seg.line.now, .geo .seg.line.changed, .geo .seg.line.mark { stroke-dasharray: none; }
 .geo .pt.muted .mark { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
 .geo .pt.changed .pt-label { fill: var(--changed-ink); font-weight: 700; }
-.geo .shape-label, .geo .seg-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.geo .shape-label, .geo .seg-label { fill: var(--muted); font-size: 12px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .geo .shape-label.now, .geo .seg-label.now { fill: var(--now); font-weight: 700; }
 .geo .shape-label.changed, .geo .seg-label.changed { fill: var(--changed-ink); font-weight: 700; }
 .swatch.geo-shape { border: 2px solid var(--line-strong); background: var(--surface-2); }
