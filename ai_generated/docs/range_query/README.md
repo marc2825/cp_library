@@ -37,13 +37,13 @@ node verify/visualizations/range_query_model_test.js
 
 [主要資料と設計判断](references.md) / [動く C++ 使用例](../../examples/range_query/) / [説明一覧](../README.md) / [すべての図解](../../visualizations/index.html)
 
-## 高度なアルゴリズムの追加
+## Segment Tree Beats
 
 - [Segment Tree Beats](segment_tree_beats.md) / [操作できる図解](../../visualizations/range_query/index.html#beats)
 
-追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
+この節の項目は `python3 verify/run_advanced.py`（`--sanitize`対応）で検証します。[高度なアルゴリズムと既存項目の対応表](../advanced/README.md)。
 
-## A項目の追加（2026-10-17）
+## 動的Segtree・作用付きモノイド・二次元Fenwick/Segtree
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
@@ -55,7 +55,7 @@ node verify/visualizations/range_query_model_test.js
 
 3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
-## B項目の整備（2026-10-17）
+## 疎な動的Segtree・Rollback・永続遅延・Sortable・Range Tree・2D Dual
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|
@@ -69,11 +69,11 @@ node verify/visualizations/range_query_model_test.js
 
 検証: `python3 verify/run_b_1_6.py` / `--sanitize` / `make verify-b-1-6`。[対応範囲・検証](../b_1_6/README.md) / [一次資料](../b_1_6/references.md)。
 
-## 共通基盤 F-10（2026-10-19）
+## モノイドカタログ・多項式加算（共通基盤 F-10）
 
 [Monoid／ActedMonoidカタログ](monoid_catalog.md)は、min/max＋個数・最大部分配列・行列・関数・一次分数・hashを既存Segtreeへ接続します。[等差数列・多項式加算と区間和](polynomial_add_sum.md)は座標のmomentを保持してLazySegtreeへ接続します。[操作できる図解](../../visualizations/range_query/index.html#monoid_catalog) / [追加分の検証](../foundation_structures/README.md)。`make verify-foundation-structures`。
 
-## D項目の追加（2026-10-24）
+## 頻度クエリ・merge/split・区間被覆（D-05・D-07・D-08）
 
 - [D-05：Point Set Range Frequency](point_set_range_frequency.md) / [図解](../../visualizations/range_query/index.html#point_set_range_frequency)
 - [D-07：Dynamic Segtree merge/split](dynamic_segtree_merge_split.md) / [図解](../../visualizations/range_query/index.html#dynamic_segtree_merge_split)

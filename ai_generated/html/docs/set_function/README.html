@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#一覧">一覧</a></li><li class="toc-h3"><a href="#部分集合上位集合の列挙">部分集合・上位集合の列挙</a></li><li class="toc-h3"><a href="#ゼータメビウス変換">ゼータ・メビウス変換</a></li><li class="toc-h3"><a href="#部分集合畳み込み">部分集合畳み込み</a></li><li class="toc-h3"><a href="#集合冪級数sps">集合冪級数（SPS）</a></li><li class="toc-h2"><a href="#共通仕様列挙sos4-変換">共通仕様（列挙・SOS・4 変換）</a></li><li class="toc-h2"><a href="#計算量と選び方">計算量と選び方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#追加の経緯">追加の経緯</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#一覧">一覧</a></li><li class="toc-h3"><a href="#部分集合上位集合の列挙">部分集合・上位集合の列挙</a></li><li class="toc-h3"><a href="#ゼータメビウス変換">ゼータ・メビウス変換</a></li><li class="toc-h3"><a href="#部分集合畳み込み">部分集合畳み込み</a></li><li class="toc-h3"><a href="#集合冪級数sps">集合冪級数（SPS）</a></li><li class="toc-h2"><a href="#共通仕様列挙sos4-変換">共通仕様（列挙・SOS・4 変換）</a></li><li class="toc-h2"><a href="#計算量と選び方">計算量と選び方</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#拡張項目の一覧と検証">拡張項目の一覧と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="319-集合関数bitmask変換">3.19 集合関数・Bitmask変換</h1>
 <p>部分集合・上位集合の列挙、SOS DP とゼータ・メビウス変換（部分集合・上位集合・要素数別・Hadamard）、AND/OR/XOR 畳み込み、部分集合畳み込み（素数 mod 版・交差の大きさ別・オンライン）、集合冪級数（inv・exp・log・合成・集合分割・Power Projection）を <code>set_function/</code> に 18 ページでまとめています。</p>
 <p>C++17・<code>namespace cp</code>。<a href="../../../set_function/all.hpp">all.hpp</a>でまとめて、個別ヘッダでも使えます。長さ N = 2^n の配列の添字 S を、ビット i が 1 なら要素 i を含む集合とみなします（添字 0 が空集合、N − 1 が全体集合）。<a href="../number_theory_convolution/README.html">3.14 の約数／倍数変換</a>とは添字の関係が異なります。</p>
@@ -207,8 +207,8 @@ node verify/visualizations/set_function_browser_test.mjs --browser /path/to/chro
 </ul>
 <p>旧 DP カテゴリも通常・サニタイザの debug/release で回帰確認します。オンライン AC は未確認です。</p>
 <p><a href="../../../visualizations/set_function/index.html">図解</a>は、拡張 9 件も含めて 16 モードです。ビット列、列挙の次のmask、各ビット段階の配列、読み取り元と更新先、注目する集合への途中の寄与を表示します。表は4ビット、列挙は64ビット・自由ビット8個まで。基本 7 件は2,853入力・50,838スナップショットを、処理済みビットを制限した集合の定義から独立に照合します。拡張 9 件は C++ の出力と 2 万件の乱択入力で比べ、値と例外の種類が一致することを確かめています。</p>
-<h2 id="追加の経緯">追加の経緯 <a class="heading-anchor" href="#追加の経緯" aria-label="この見出しへのリンク">#</a></h2>
-<p>基本 7 件のほかは、次の作業で追加し、ここへまとめました。それぞれの一覧と検証も残っています。</p>
+<h2 id="拡張項目の一覧と検証">拡張項目の一覧と検証 <a class="heading-anchor" href="#拡張項目の一覧と検証" aria-label="この見出しへのリンク">#</a></h2>
+<p>基本 7 件のほかの項目は、次のまとまりごとの一覧と検証コマンドで確認できます。</p>
 <ul>
 <li>高度なアルゴリズムの追加：Subset Convolution（<a href="../advanced/README.html">対応表</a>、<code>python3 verify/run_advanced.py</code>）</li>
 <li>3.16〜3.20 A 項目の補完：FWHT・AND/OR/XOR 畳み込み・Ranked Zeta（<a href="../transform_a/README.html">補完一覧</a>、<code>python3 verify/run_transform_a.py</code>）</li>

@@ -57,7 +57,7 @@ node verify/visualizations/dp_optimization_browser_test.mjs --browser /path/to/c
 - [SMAWK](smawk.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#smawk)
 - [凸 Min-Plus Convolution](min_plus_convolution.md) / [操作できる図解](../../visualizations/dp_optimization/index.html#min_plus_convolution)
 
-追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
+この節の項目は `python3 verify/run_advanced.py`（`--sanitize`対応）で検証します。[高度なアルゴリズムと既存項目の対応表](../advanced/README.md)。
 
 ## 分割統治DP・Knuth・CHT・Slope Trick・Aliens
 

@@ -34,7 +34,7 @@ Sotanishy の索引も確認しましたが、個別ページは取得できな�
 
 3.1〜3.6のA補完の[一次資料・問題例・設計判断](../a_priority/references.md)。各APIの条件と検証はカテゴリ索引から辿れます。
 
-## D-01: SWAG Deque（2026-10-20）
+## D-01: SWAG Deque
 
 [ebi-fly13のDeque Aggregation](https://ebi-fly13.github.io/Library/data_structure/deque_aggregation.hpp.html)で両端APIと半分ずつの再配置を確認しました。[Library Checkerの問題定義](https://raw.githubusercontent.com/yosupo06/library-checker-problems/master/data_structure/deque_operate_all_composite/task.md)に合わせ、両端push/pop・左から右へのaffine合成・空の恒等関数をジャッジ形式で検証します。
 

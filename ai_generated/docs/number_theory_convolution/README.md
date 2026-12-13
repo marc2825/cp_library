@@ -34,16 +34,16 @@ node verify/visualizations/number_theory_convolution_browser_test.mjs --browser 
 
 全 24 ヘッダ（detail を含む）の単独・逆順・混在includeと複数翻訳単位、7使用例、3ジャッジ形式・288ケース。三値列、全添字対、直接の約数／倍数和・μ、符号付き・mod・合成数法・行列・整数極値を照合します。100万上限で全出力と更新回数も確認します（全て 1 の列の変換は τ・[n=1]・floor(N/n)・Mertens 関数と比べます）。オンラインACは未確認です。
 
-## 高度なアルゴリズムの追加
+## 64bit素数判定・素因数分解
 
 - [64bit Miller–Rabin](miller_rabin.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#primality)
 - [64bit Pollard’s Rho](pollard_rho.md) / [操作できる図解](../../visualizations/number_theory_convolution/index.html#rho)
 
-追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
+この節の項目は `python3 verify/run_advanced.py`（`--sanitize`対応）で検証します。[高度なアルゴリズムと既存項目の対応表](../advanced/README.md)。
 
 3.14のA全5項目は既存実装を共有します。[3.12〜3.15の補完](../math_a/README.md)ではφ/μ・CRTなどを3.13へ追加し、Miller–Rabin/Pollard–Rhoを再利用。検証では既存カテゴリの検証も回帰実行します。
 
-## B項目（2026-10-18）
+## 商の点の累積和・約数関数・Mertens・素数計数
 
 [30項目の対応範囲・比較検証](../b_12_15/README.md) / [一次資料と設計判断](../b_12_15/references.md)。`make verify-b-12-15`でまとめて検証します。
 
@@ -57,7 +57,7 @@ node verify/visualizations/number_theory_convolution_browser_test.mjs --browser 
 | [multiplicative_function_sum.hpp](../../number_theory_convolution/multiplicative_function_sum.hpp) | [乗法的関数の総和](multiplicative_function_sum.md) | [図解](../../visualizations/number_theory_convolution/index.html#multiplicative_function_sum) |
 | [square_free_counting.hpp](../../number_theory_convolution/square_free_counting.hpp) | [Square-Free Counting](square_free_counting.md) | [図解](../../visualizations/number_theory_convolution/index.html#square_free_counting) |
 
-## N追加項目（2026-10-26）
+## Dirichlet積・素数和・Min_25（N-09・N-10・N-25〜N-27）
 
 [N全19項目の条件・検証](../number_theory_extensions/README.md)。下の 5 項目の図解は[高度な数論のページ](../../visualizations/number_theory_convolution/index.html)にあります。`make verify-number-theory-extensions`。
 

@@ -67,7 +67,7 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 
 [参考資料・設計判断](references.md) / [解説一覧](../../visualizations/index.html)
 
-## A項目の補完
+## Functional Graph・Block-Cut Tree・2-SAT・Euler路
 
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
@@ -92,7 +92,7 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 | [incremental_scc.hpp](../../graph_connectivity/incremental_scc.hpp) | [Incremental SCC](incremental_scc.md) | [図解](../../visualizations/graph_connectivity/index.html#incremental_scc) |
 | [dag_reachability.hpp](../../graph_connectivity/dag_reachability.hpp) | [DAG Reachability](dag_reachability.md) | [図解](../../visualizations/graph_connectivity/index.html#dag_reachability) |
 
-## G-01〜G-15の追加
+## st-numbering・単閉路グラフの分解（G-01〜G-15）
 
 [対応範囲・検証](../graph_extensions/README.md) / [出典](../graph_extensions/references.md)。
 
@@ -101,7 +101,7 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 | [st_numbering.hpp](../../graph_connectivity/st_numbering.hpp) | [st-Numbering・Bipolar Orientation](st_numbering.md) | [操作](../../visualizations/graph_connectivity/index.html#st_numbering) |
 | [unicyclic_decomposition.hpp](../../graph_connectivity/unicyclic_decomposition.hpp) | [無向なもり分解](unicyclic_decomposition.md) | [操作](../../visualizations/graph_connectivity/index.html#unicyclic_decomposition) |
 
-## G-16・G-20〜G-33の追加
+## SPQR木・木分解・cograph（G-16・G-20〜G-33）
 
 [対応範囲・検証](../graph_advanced/README.md) / [出典](../graph_advanced/references.md)。
 

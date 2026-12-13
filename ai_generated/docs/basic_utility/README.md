@@ -4,7 +4,7 @@ C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを
 
 [V-05：デバッグ出力](debug.md)：コンテナ・tuple・任意型の整形と、提出時に引数評価ごと消すCP_DEBUG。[図解](../../visualizations/development/index.html#debug)。`make verify-development-runtime`。
 
-## ユーティリティ U-01〜U-11・U-20〜U-22（2026-10-20）
+## 探索・列挙・順列・時刻列のユーティリティ（U-01〜U-11・U-20〜U-22）
 
 [14項目の対応範囲・検証](../utility_search/README.md)。`make verify-utility-search`。
 
@@ -25,29 +25,7 @@ C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを
 | U-21 | [過去の操作を編集する時刻列](retroactive_operations.md) | [操作](../../visualizations/basic_utility/index.html#retroactive_operations) |
 | U-22 | [特殊な整数の昇順列挙](special_integer_enumeration.md) | [操作](../../visualizations/basic_utility/index.html#special_integer_enumeration) |
 
-## 共通基盤 F-12〜F-17（2026-10-19）
-
-[追加範囲・検証](../foundation_tools/README.md)。`make verify-foundation-tools`。
-
-| ID | 説明・API | 図解 |
-|---|---|---|
-| F-12 | [多倍長有理数](big_rational.md) | [操作](../../visualizations/basic_utility/index.html#big_rational) |
-| F-13 | [型付きArena](arena.md) | [操作](../../visualizations/basic_utility/index.html#arena) |
-| F-14 | [ビット演算・固定popcount列挙](bit_operations.md) | [操作](../../visualizations/basic_utility/index.html#bit_operations) |
-| F-15 | [グリッド共通処理](grid.md) | [操作](../../visualizations/basic_utility/index.html#grid) |
-| — | [グリッド上の BFS（grid_bfs）](grid_bfs.md) | [操作](../../visualizations/basic_utility/index.html#grid) |
-| F-16 | [Rollback配列](rollback_array.md) | [操作](../../visualizations/basic_utility/index.html#rollback_array) |
-| F-17 | [安定基数ソート](radix_sort.md) | [操作](../../visualizations/basic_utility/index.html#radix_sort) |
-
-## 共通基盤 F-11（2026-10-19）
-
-[多倍長整数BigInt](big_integer.md) / [図解](../../visualizations/basic_utility/index.html#big_integer)。Boostヘッダが必要な符号付き任意精度整数です。加減乗除・剰余・GCD・LCM、厳密な10進／16進変換、128bitまでの範囲検査付き変換を扱います。入力1万桁・積2万桁まで独立比較。`make verify-big-integer`。
-
-## 共通基盤 F-08（2026-10-19）
-
-[seed付き複合キーハッシュ](seeded_hash.md) / [Open Addressing Hash Map](hash_map.md) / [操作できる図解](../../visualizations/basic_utility/index.html#hash_map)。整数・pair・tuple・列のhash、衝突・削除・再構築、固定seedでの再現に対応します。[検証範囲](../foundation_structures/README.md)。`make verify-foundation-structures`。
-
-## 共通基盤 F-01〜F-07（2026-10-19）
+## 共通基盤：modint・FastIO・安全な整数演算（F-01〜F-07）
 
 [対応範囲・検証](foundation.md) / [一次資料](references.md)。`make verify-foundation` / `python3 verify/run_foundation.py --sanitize`。
 
@@ -61,7 +39,29 @@ C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを
 | F-06 | [共通FastIO](fast_io.md) | [hpp](../../basic_utility/fast_io.hpp) | [操作](../../visualizations/basic_utility/index.html#fast_io) |
 | F-07 | [安全な整数演算](safe_integer.md) | [hpp](../../basic_utility/safe_integer.hpp) | [操作](../../visualizations/basic_utility/index.html#safe_integer) |
 
-## A項目の追加（2026-10-17）
+## 共通基盤：ハッシュとハッシュマップ（F-08）
+
+[seed付き複合キーハッシュ](seeded_hash.md) / [Open Addressing Hash Map](hash_map.md) / [操作できる図解](../../visualizations/basic_utility/index.html#hash_map)。整数・pair・tuple・列のhash、衝突・削除・再構築、固定seedでの再現に対応します。[検証範囲](../foundation_structures/README.md)。`make verify-foundation-structures`。
+
+## 共通基盤：多倍長整数（F-11）
+
+[多倍長整数BigInt](big_integer.md) / [図解](../../visualizations/basic_utility/index.html#big_integer)。Boostヘッダが必要な符号付き任意精度整数です。加減乗除・剰余・GCD・LCM、厳密な10進／16進変換、128bitまでの範囲検査付き変換を扱います。入力1万桁・積2万桁まで独立比較。`make verify-big-integer`。
+
+## 共通基盤：有理数・Arena・ビット演算・グリッド・Rollback配列・基数ソート（F-12〜F-17）
+
+[対応範囲・検証](../foundation_tools/README.md)。`make verify-foundation-tools`。
+
+| ID | 説明・API | 図解 |
+|---|---|---|
+| F-12 | [多倍長有理数](big_rational.md) | [操作](../../visualizations/basic_utility/index.html#big_rational) |
+| F-13 | [型付きArena](arena.md) | [操作](../../visualizations/basic_utility/index.html#arena) |
+| F-14 | [ビット演算・固定popcount列挙](bit_operations.md) | [操作](../../visualizations/basic_utility/index.html#bit_operations) |
+| F-15 | [グリッド共通処理](grid.md) | [操作](../../visualizations/basic_utility/index.html#grid) |
+| — | [グリッド上の BFS（grid_bfs）](grid_bfs.md) | [操作](../../visualizations/basic_utility/index.html#grid) |
+| F-16 | [Rollback配列](rollback_array.md) | [操作](../../visualizations/basic_utility/index.html#rollback_array) |
+| F-17 | [安定基数ソート](radix_sort.md) | [操作](../../visualizations/basic_utility/index.html#radix_sort) |
+
+## 循環列・区間・列挙・ダブリング
 
 | 機能 | 実装 | 説明・usage・計算量 | 図解 |
 |---|---|---|---|
@@ -83,7 +83,7 @@ C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを
 
 3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
-## B項目の整備（2026-10-17）
+## 分数・k乗根・平方分割・探索の補助
 
 | 機能 | 実装 | 詳細 | 図解 |
 |---|---|---|---|

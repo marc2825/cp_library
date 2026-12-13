@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の約束">共通の約束</a></li><li class="toc-h2"><a href="#既存コードからの移行">既存コードからの移行</a></li><li class="toc-h2"><a href="#動く使用例">動く使用例</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#a項目の補完">A項目の補完</a></li><li class="toc-h2"><a href="#b項目">B項目</a></li><li class="toc-h2"><a href="#g-01g-15の追加">G-01〜G-15の追加</a></li><li class="toc-h2"><a href="#g-16g-20g-33の追加">G-16・G-20〜G-33の追加</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通の約束">共通の約束</a></li><li class="toc-h2"><a href="#既存コードからの移行">既存コードからの移行</a></li><li class="toc-h2"><a href="#動く使用例">動く使用例</a></li><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#特殊な最短路k番目の経路補グラフbfsfunctional-graph">特殊な最短路・K番目の経路・補グラフBFS・Functional Graph</a></li><li class="toc-h2"><a href="#b項目">B項目</a></li><li class="toc-h2"><a href="#区間辺グラフ最小平均閉路borůvka差分制約負閉路g-01g-15">区間辺グラフ・最小平均閉路・Borůvka・差分制約・負閉路（G-01〜G-15）</a></li><li class="toc-h2"><a href="#重みの種類が少ない最短路非零経路最小直径全域木g-16g-20g-33">重みの種類が少ない最短路・非零経路・最小直径全域木（G-16・G-20〜G-33）</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../graph_basic/all.hpp"><code>graph_basic/all.hpp</code></a></p><h1 id="37-グラフ基本探索最短路mst">3.7 グラフ：基本探索・最短路・MST</h1>
 <p>必要なアルゴリズムだけ include する C++17 ライブラリです。<code>namespace cp</code>、頂点・論理辺番号は 0 始まり。共通のグラフ表現と、頂点列・辺番号列を復元できる結果型を使います。</p>
 <div class="table-wrap"><table>
@@ -105,7 +105,7 @@
 </tbody>
 </table></div>
 <p>まとめて使う場合は <code>#include &quot;graph_basic/all.hpp&quot;</code>。基本の型は <a href="graph.html">Graph</a>・<a href="input.html">入力補助</a>・<a href="spanning_forest.html">最小全域森の結果型</a> を参照してください。Kruskal と Prim の共通入口は <a href="minimum_spanning_forest.html">minimum_spanning_forest.hpp</a> です。</p>
-<p>F-09で追加したCSRGraphは<code>Graph</code>との相互変換を提供します。既存探索へ渡す場合は<code>to_graph()</code>でコピーします。<a href="../foundation_structures/README.html">追加分の検証</a>は<code>make verify-foundation-structures</code>。</p>
+<p>CSRGraph（F-09）は<code>Graph</code>との相互変換を提供します。既存探索へ渡す場合は<code>to_graph()</code>でコピーします。<a href="../foundation_structures/README.html">F-09の検証</a>は<code>make verify-foundation-structures</code>。</p>
 <h2 id="共通の約束">共通の約束 <a class="heading-anchor" href="#共通の約束" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><code>Graph</code> の既定は<strong>無向</strong>。有向なら <code>cp::GraphKind::Directed</code> を明示する。</li>
@@ -142,7 +142,7 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 <p>600 グラフでは辺数を制限した歩道 DP、負閉路からの伝播、復元経路の全辺と重み、再帰 DFS、順列による DAG 判定、全辺部分集合による最小全域森を照合します。20 万頂点の鎖、20 万孤立点を含む 1 辺の負閉路、多重辺・自己ループ・負辺・空グラフも含みます。debug/release 両方、ASan/UBSan で検査します。</p>
 <p>既存グラフ・木の検証でも 1,920 ランダムケース、旧 API、LowLink、LCA/HLD 等、20 万頂点の鎖を確認します。図解は <a href="../../../visualizations/graph_basic/index.html">グラフの探索・最短路・全域木</a> の 1 ページに 36 件をまとめています。図解のモデルは作業中に C++ で出した値（126 件）・独立オラクルと比較し、ブラウザでは 36 件のすべての例・手順、入力の誤り、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">解説一覧</a></p>
-<h2 id="a項目の補完">A項目の補完 <a class="heading-anchor" href="#a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="特殊な最短路k番目の経路補グラフbfsfunctional-graph">特殊な最短路・K番目の経路・補グラフBFS・Functional Graph <a class="heading-anchor" href="#特殊な最短路k番目の経路補グラフbfsfunctional-graph" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -253,7 +253,7 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 </tr>
 </tbody>
 </table></div>
-<h2 id="g-01g-15の追加">G-01〜G-15の追加 <a class="heading-anchor" href="#g-01g-15の追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="区間辺グラフ最小平均閉路borůvka差分制約負閉路g-01g-15">区間辺グラフ・最小平均閉路・Borůvka・差分制約・負閉路（G-01〜G-15） <a class="heading-anchor" href="#区間辺グラフ最小平均閉路borůvka差分制約負閉路g-01g-15" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_extensions/README.html">対応範囲・検証</a> / <a href="../graph_extensions/references.html">出典</a>。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -296,7 +296,7 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 </tr>
 </tbody>
 </table></div>
-<h2 id="g-16g-20g-33の追加">G-16・G-20〜G-33の追加 <a class="heading-anchor" href="#g-16g-20g-33の追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="重みの種類が少ない最短路非零経路最小直径全域木g-16g-20g-33">重みの種類が少ない最短路・非零経路・最小直径全域木（G-16・G-20〜G-33） <a class="heading-anchor" href="#重みの種類が少ない最短路非零経路最小直径全域木g-16g-20g-33" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_advanced/README.html">対応範囲・検証</a> / <a href="../graph_advanced/references.html">出典</a>。</p>
 <div class="table-wrap"><table>
 <thead>

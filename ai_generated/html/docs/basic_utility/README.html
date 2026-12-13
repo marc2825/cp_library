@@ -17,11 +17,11 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#ユーティリティ-u-01u-11u-20u-222026-10-20">ユーティリティ U-01〜U-11・U-20〜U-22（2026-10-20）</a></li><li class="toc-h2"><a href="#共通基盤-f-12f-172026-10-19">共通基盤 F-12〜F-17（2026-10-19）</a></li><li class="toc-h2"><a href="#共通基盤-f-112026-10-19">共通基盤 F-11（2026-10-19）</a></li><li class="toc-h2"><a href="#共通基盤-f-082026-10-19">共通基盤 F-08（2026-10-19）</a></li><li class="toc-h2"><a href="#共通基盤-f-01f-072026-10-19">共通基盤 F-01〜F-07（2026-10-19）</a></li><li class="toc-h2"><a href="#a項目の追加2026-10-17">A項目の追加（2026-10-17）</a></li><li class="toc-h2"><a href="#b項目の整備2026-10-17">B項目の整備（2026-10-17）</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#探索列挙順列時刻列のユーティリティu-01u-11u-20u-22">探索・列挙・順列・時刻列のユーティリティ（U-01〜U-11・U-20〜U-22）</a></li><li class="toc-h2"><a href="#共通基盤modintfastio安全な整数演算f-01f-07">共通基盤：modint・FastIO・安全な整数演算（F-01〜F-07）</a></li><li class="toc-h2"><a href="#共通基盤ハッシュとハッシュマップf-08">共通基盤：ハッシュとハッシュマップ（F-08）</a></li><li class="toc-h2"><a href="#共通基盤多倍長整数f-11">共通基盤：多倍長整数（F-11）</a></li><li class="toc-h2"><a href="#共通基盤有理数arenaビット演算グリッドrollback配列基数ソートf-12f-17">共通基盤：有理数・Arena・ビット演算・グリッド・Rollback配列・基数ソート（F-12〜F-17）</a></li><li class="toc-h2"><a href="#循環列区間列挙ダブリング">循環列・区間・列挙・ダブリング</a></li><li class="toc-h2"><a href="#分数k乗根平方分割探索の補助">分数・k乗根・平方分割・探索の補助</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="31-基本ユーティリティ探索">3.1 基本ユーティリティ・探索</h1>
 <p>C++17、namespace cp。共通入口は <code>basic_utility/all.hpp</code>。各ヘッダを単独でincludeできます。<a href="../../../visualizations/basic_utility/index.html">図解 43 件</a>（整数 k 乗根と商の列挙の 2 件は<a href="../../../visualizations/number_theory_basic/index.html#integer_kth_root">基本数論の図解</a>）。</p>
 <p><a href="debug.html">V-05：デバッグ出力</a>：コンテナ・tuple・任意型の整形と、提出時に引数評価ごと消すCP_DEBUG。<a href="../../../visualizations/development/index.html#debug">図解</a>。<code>make verify-development-runtime</code>。</p>
-<h2 id="ユーティリティ-u-01u-11u-20u-222026-10-20">ユーティリティ U-01〜U-11・U-20〜U-22（2026-10-20） <a class="heading-anchor" href="#ユーティリティ-u-01u-11u-20u-222026-10-20" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="探索列挙順列時刻列のユーティリティu-01u-11u-20u-22">探索・列挙・順列・時刻列のユーティリティ（U-01〜U-11・U-20〜U-22） <a class="heading-anchor" href="#探索列挙順列時刻列のユーティリティu-01u-11u-20u-22" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../utility_search/README.html">14項目の対応範囲・検証</a>。<code>make verify-utility-search</code>。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -104,59 +104,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="共通基盤-f-12f-172026-10-19">共通基盤 F-12〜F-17（2026-10-19） <a class="heading-anchor" href="#共通基盤-f-12f-172026-10-19" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="../foundation_tools/README.html">追加範囲・検証</a>。<code>make verify-foundation-tools</code>。</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>ID</th>
-<th>説明・API</th>
-<th>図解</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>F-12</td>
-<td><a href="big_rational.html">多倍長有理数</a></td>
-<td><a href="../../../visualizations/basic_utility/index.html#big_rational">操作</a></td>
-</tr>
-<tr>
-<td>F-13</td>
-<td><a href="arena.html">型付きArena</a></td>
-<td><a href="../../../visualizations/basic_utility/index.html#arena">操作</a></td>
-</tr>
-<tr>
-<td>F-14</td>
-<td><a href="bit_operations.html">ビット演算・固定popcount列挙</a></td>
-<td><a href="../../../visualizations/basic_utility/index.html#bit_operations">操作</a></td>
-</tr>
-<tr>
-<td>F-15</td>
-<td><a href="grid.html">グリッド共通処理</a></td>
-<td><a href="../../../visualizations/basic_utility/index.html#grid">操作</a></td>
-</tr>
-<tr>
-<td>—</td>
-<td><a href="grid_bfs.html">グリッド上の BFS（grid_bfs）</a></td>
-<td><a href="../../../visualizations/basic_utility/index.html#grid">操作</a></td>
-</tr>
-<tr>
-<td>F-16</td>
-<td><a href="rollback_array.html">Rollback配列</a></td>
-<td><a href="../../../visualizations/basic_utility/index.html#rollback_array">操作</a></td>
-</tr>
-<tr>
-<td>F-17</td>
-<td><a href="radix_sort.html">安定基数ソート</a></td>
-<td><a href="../../../visualizations/basic_utility/index.html#radix_sort">操作</a></td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="共通基盤-f-112026-10-19">共通基盤 F-11（2026-10-19） <a class="heading-anchor" href="#共通基盤-f-112026-10-19" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="big_integer.html">多倍長整数BigInt</a> / <a href="../../../visualizations/basic_utility/index.html#big_integer">図解</a>。Boostヘッダが必要な符号付き任意精度整数です。加減乗除・剰余・GCD・LCM、厳密な10進／16進変換、128bitまでの範囲検査付き変換を扱います。入力1万桁・積2万桁まで独立比較。<code>make verify-big-integer</code>。</p>
-<h2 id="共通基盤-f-082026-10-19">共通基盤 F-08（2026-10-19） <a class="heading-anchor" href="#共通基盤-f-082026-10-19" aria-label="この見出しへのリンク">#</a></h2>
-<p><a href="seeded_hash.html">seed付き複合キーハッシュ</a> / <a href="hash_map.html">Open Addressing Hash Map</a> / <a href="../../../visualizations/basic_utility/index.html#hash_map">操作できる図解</a>。整数・pair・tuple・列のhash、衝突・削除・再構築、固定seedでの再現に対応します。<a href="../foundation_structures/README.html">検証範囲</a>。<code>make verify-foundation-structures</code>。</p>
-<h2 id="共通基盤-f-01f-072026-10-19">共通基盤 F-01〜F-07（2026-10-19） <a class="heading-anchor" href="#共通基盤-f-01f-072026-10-19" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="共通基盤modintfastio安全な整数演算f-01f-07">共通基盤：modint・FastIO・安全な整数演算（F-01〜F-07） <a class="heading-anchor" href="#共通基盤modintfastio安全な整数演算f-01f-07" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="foundation.html">対応範囲・検証</a> / <a href="references.html">一次資料</a>。<code>make verify-foundation</code> / <code>python3 verify/run_foundation.py --sanitize</code>。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -212,7 +160,59 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="a項目の追加2026-10-17">A項目の追加（2026-10-17） <a class="heading-anchor" href="#a項目の追加2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="共通基盤ハッシュとハッシュマップf-08">共通基盤：ハッシュとハッシュマップ（F-08） <a class="heading-anchor" href="#共通基盤ハッシュとハッシュマップf-08" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="seeded_hash.html">seed付き複合キーハッシュ</a> / <a href="hash_map.html">Open Addressing Hash Map</a> / <a href="../../../visualizations/basic_utility/index.html#hash_map">操作できる図解</a>。整数・pair・tuple・列のhash、衝突・削除・再構築、固定seedでの再現に対応します。<a href="../foundation_structures/README.html">検証範囲</a>。<code>make verify-foundation-structures</code>。</p>
+<h2 id="共通基盤多倍長整数f-11">共通基盤：多倍長整数（F-11） <a class="heading-anchor" href="#共通基盤多倍長整数f-11" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="big_integer.html">多倍長整数BigInt</a> / <a href="../../../visualizations/basic_utility/index.html#big_integer">図解</a>。Boostヘッダが必要な符号付き任意精度整数です。加減乗除・剰余・GCD・LCM、厳密な10進／16進変換、128bitまでの範囲検査付き変換を扱います。入力1万桁・積2万桁まで独立比較。<code>make verify-big-integer</code>。</p>
+<h2 id="共通基盤有理数arenaビット演算グリッドrollback配列基数ソートf-12f-17">共通基盤：有理数・Arena・ビット演算・グリッド・Rollback配列・基数ソート（F-12〜F-17） <a class="heading-anchor" href="#共通基盤有理数arenaビット演算グリッドrollback配列基数ソートf-12f-17" aria-label="この見出しへのリンク">#</a></h2>
+<p><a href="../foundation_tools/README.html">対応範囲・検証</a>。<code>make verify-foundation-tools</code>。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>説明・API</th>
+<th>図解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-12</td>
+<td><a href="big_rational.html">多倍長有理数</a></td>
+<td><a href="../../../visualizations/basic_utility/index.html#big_rational">操作</a></td>
+</tr>
+<tr>
+<td>F-13</td>
+<td><a href="arena.html">型付きArena</a></td>
+<td><a href="../../../visualizations/basic_utility/index.html#arena">操作</a></td>
+</tr>
+<tr>
+<td>F-14</td>
+<td><a href="bit_operations.html">ビット演算・固定popcount列挙</a></td>
+<td><a href="../../../visualizations/basic_utility/index.html#bit_operations">操作</a></td>
+</tr>
+<tr>
+<td>F-15</td>
+<td><a href="grid.html">グリッド共通処理</a></td>
+<td><a href="../../../visualizations/basic_utility/index.html#grid">操作</a></td>
+</tr>
+<tr>
+<td>—</td>
+<td><a href="grid_bfs.html">グリッド上の BFS（grid_bfs）</a></td>
+<td><a href="../../../visualizations/basic_utility/index.html#grid">操作</a></td>
+</tr>
+<tr>
+<td>F-16</td>
+<td><a href="rollback_array.html">Rollback配列</a></td>
+<td><a href="../../../visualizations/basic_utility/index.html#rollback_array">操作</a></td>
+</tr>
+<tr>
+<td>F-17</td>
+<td><a href="radix_sort.html">安定基数ソート</a></td>
+<td><a href="../../../visualizations/basic_utility/index.html#radix_sort">操作</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="循環列区間列挙ダブリング">循環列・区間・列挙・ダブリング <a class="heading-anchor" href="#循環列区間列挙ダブリング" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -276,7 +276,7 @@
 <li><a href="../number_theory_basic/divisors.html">約数列挙</a></li>
 </ul>
 <p>3.1〜3.6 A項目の補完で追加したヘッダは <code>python3 verify/run_a_priority.py</code> / <code>--sanitize</code>（<code>make verify-a-priority</code>）で検証します。<a href="../a_priority/README.html">検証範囲・共有設計</a> / <a href="../a_priority/references.html">一次資料・問題例</a>。オンラインACは未確認です。</p>
-<h2 id="b項目の整備2026-10-17">B項目の整備（2026-10-17） <a class="heading-anchor" href="#b項目の整備2026-10-17" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="分数k乗根平方分割探索の補助">分数・k乗根・平方分割・探索の補助 <a class="heading-anchor" href="#分数k乗根平方分割探索の補助" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>

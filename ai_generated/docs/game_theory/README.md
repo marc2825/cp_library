@@ -49,7 +49,7 @@ C++では6山までの19,531列を通常／misèreの完全ゲーム木と比較
 
 図解のモデルテストは C++ の出力 148 件とページの例 53 件のほか、山・駒の局面の総当たり（Nim・Misère Nim・DAG ゲーム）・メモ化した再帰の mex・漸化式の直接の延長（周期）・勝ち負けと remoteness の定義の不動点（閉路のあるゲーム）・mex の定義から作った nim 積の表と体の公理・ゲーム木を実際に指す勝敗（partizan game）・大きな有理数での値の評価（Q(ω)）と、乱択で 7,287 回比べます。
 
-## 3.21〜3.25 A項目の補完
+## Nim積・周期的Grundy数列
 
 - [Nim Product](nim_product.md) / [操作できる図解](../../visualizations/game_theory/index.html#nim_product)
 - [周期的Grundy数列の検出](periodic_grundy.md) / [操作できる図解](../../visualizations/game_theory/index.html#periodic_grundy)

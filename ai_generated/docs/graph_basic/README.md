@@ -24,7 +24,7 @@ documentation_of: //graph_basic/all.hpp
 
 まとめて使う場合は `#include "graph_basic/all.hpp"`。基本の型は [Graph](graph.md)・[入力補助](input.md)・[最小全域森の結果型](spanning_forest.md) を参照してください。Kruskal と Prim の共通入口は [minimum_spanning_forest.hpp](minimum_spanning_forest.md) です。
 
-F-09で追加したCSRGraphは`Graph`との相互変換を提供します。既存探索へ渡す場合は`to_graph()`でコピーします。[追加分の検証](../foundation_structures/README.md)は`make verify-foundation-structures`。
+CSRGraph（F-09）は`Graph`との相互変換を提供します。既存探索へ渡す場合は`to_graph()`でコピーします。[F-09の検証](../foundation_structures/README.md)は`make verify-foundation-structures`。
 
 ## 共通の約束
 
@@ -75,7 +75,7 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 
 [参考資料・設計判断](references.md) / [解説一覧](../../visualizations/index.html)
 
-## A項目の補完
+## 特殊な最短路・K番目の経路・補グラフBFS・Functional Graph
 
 | 機能 | 実装 | 説明・使用例 | 図解 |
 |---|---|---|---|
@@ -104,7 +104,7 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 | [mst_sensitivity.hpp](../../graph_basic/mst_sensitivity.hpp) | [最小全域木の感度解析](mst_sensitivity.md) | [図解](../../visualizations/graph_basic/index.html#mst_sensitivity) |
 | [second_best_mst.hpp](../../graph_basic/second_best_mst.hpp) | [全域木の第二最小コスト](second_best_mst.md) | [図解](../../visualizations/graph_basic/index.html#second_best_mst) |
 
-## G-01〜G-15の追加
+## 区間辺グラフ・最小平均閉路・Borůvka・差分制約・負閉路（G-01〜G-15）
 
 [対応範囲・検証](../graph_extensions/README.md) / [出典](../graph_extensions/references.md)。
 
@@ -117,7 +117,7 @@ graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/t
 | [difference_constraints.hpp](../../graph_basic/difference_constraints.hpp) | [差分制約](difference_constraints.md) | [操作](../../visualizations/graph_basic/index.html#difference_constraints) |
 | [negative_cycle.hpp](../../graph_basic/negative_cycle.hpp) | [負閉路の抽出](negative_cycle.md) | [操作](../../visualizations/graph_basic/index.html#negative_cycle) |
 
-## G-16・G-20〜G-33の追加
+## 重みの種類が少ない最短路・非零経路・最小直径全域木（G-16・G-20〜G-33）
 
 [対応範囲・検証](../graph_advanced/README.md) / [出典](../graph_advanced/references.md)。
 

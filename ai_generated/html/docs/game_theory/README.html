@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#321325-a項目の補完">3.21〜3.25 A項目の補完</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#共通仕様">共通仕様</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li><li class="toc-h2"><a href="#nim積周期的grundy数列">Nim積・周期的Grundy数列</a></li><li class="toc-h2"><a href="#321325-b項目">3.21〜3.25 B項目</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="324-ゲーム理論">3.24 ゲーム理論</h1>
 <p>追加のB-20（有理関数Q(ω)の超現実数）は<a href="../optimization_extensions/README.html">追加API・使用例・検証</a>にまとめています（図解はこのカテゴリの<a href="../../../visualizations/game_theory/index.html#omega_rational">ゲーム理論の図解</a>にあります）。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。</p>
 <p><a href="../../README.html">ライブラリ一覧</a> / <a href="../../../visualizations/index.html">全図解</a> / <a href="references.html">一次資料・設計判断</a></p>
@@ -96,7 +96,7 @@ node verify/visualizations/game_theory_browser_test.mjs --browser /path/to/chrom
 <p><a href="../../../verify/game_theory/random_test.cpp">乱択比較</a>では全10ヘッダを約138万回、独立な素朴解と比べます。Nim・Misère Nim・DAGゲームの勝ち手の選び方（添字順で最初の候補、Misèreの最後の1個の山など）、閉路のあるゲームの勝敗とremotenessの定義の不動点（12頂点まで、自己辺・重複辺あり）、partizan gameの実際に指した勝敗と、定義どおり作った和・負号・整数の形、引き算ゲームの漸化式の直接の延長と周期の総当たり、観測列の始まりと周期の総当たり、Fermatの2冪の規則から作ったnim積と体の法則・位数2^64−1・平方根、Q(ω)の約分しないたすき掛けの値・符号・次数です。</p>
 <p>図解は<a href="../../../visualizations/game_theory/index.html">ゲーム理論の図解</a>の 10 件です（Nim・Misère Nim・Grundy 数・DAG ゲーム・周期的な Grundy 数列、閉路のあるゲーム・partizan game・Q(ω)、nim 積・nimber）。C++ と同じ手順で、石数と nimber は BigInt で uint64 の全域を、Q(ω) は BigInt の分数で計算します。C++ ドライバと例・乱択入力（約 9 万件）で値・勝ち手・例外の種類を突き合わせています（<code>node verify/visualizations/game_theory_model_test.js</code>）。</p>
 <p>図解のモデルテストは C++ の出力 148 件とページの例 53 件のほか、山・駒の局面の総当たり（Nim・Misère Nim・DAG ゲーム）・メモ化した再帰の mex・漸化式の直接の延長（周期）・勝ち負けと remoteness の定義の不動点（閉路のあるゲーム）・mex の定義から作った nim 積の表と体の公理・ゲーム木を実際に指す勝敗（partizan game）・大きな有理数での値の評価（Q(ω)）と、乱択で 7,287 回比べます。</p>
-<h2 id="321325-a項目の補完">3.21〜3.25 A項目の補完 <a class="heading-anchor" href="#321325-a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="nim積周期的grundy数列">Nim積・周期的Grundy数列 <a class="heading-anchor" href="#nim積周期的grundy数列" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="nim_product.html">Nim Product</a> / <a href="../../../visualizations/game_theory/index.html#nim_product">操作できる図解</a></li>
 <li><a href="periodic_grundy.html">周期的Grundy数列の検出</a> / <a href="../../../visualizations/game_theory/index.html#periodic_grundy">操作できる図解</a></li>

@@ -41,14 +41,14 @@ node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/
 
 base=257では、バイト列`0d 81 93 6e fc 1f 73 22`と8個の`00`が二つの法で同時に衝突することも検証しています。係数差の多項式が両法の積に等しくなる例です。
 
-## 高度なアルゴリズムの追加
+## Aho–Corasick・回文木
 
 - [Aho–Corasick](aho_corasick.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#aho_corasick)
 - [Eertree（回文木）](eertree.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#eertree)
 
-追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
+この節の項目は `python3 verify/run_advanced.py`（`--sanitize`対応）で検証します。[高度なアルゴリズムと既存項目の対応表](../advanced/README.md)。
 
-## 3.21〜3.25 A項目の補完
+## Suffix Automaton・Lyndon分解・最長共通部分文字列・2D Rolling Hash
 
 - [Suffix Automaton](suffix_automaton.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#suffix_automaton)
 - [Lyndon Factorization](lyndon_factorization.md) / [操作できる図解](../../visualizations/string_algorithm/index.html#lyndon_factorization)
@@ -69,7 +69,7 @@ base=257では、バイト列`0d 81 93 6e fc 1f 73 22`と8個の`00`が二つの
 
 [全28項目のAPI・条件・比較検証](../b_21_25/README.md)。`python3 verify/run_b_21_25.py` / `--sanitize` / `make verify-b-21-25`。
 
-## S追加項目（全11件）
+## 部分列オートマトン・LZ77・BWT/FM-index・周期（S-01〜S-07・S-20〜S-23）
 
 [対応表・共通条件・検証](../string_extensions/README.md) / [一次資料](../string_extensions/references.md) / [図解](../../visualizations/string_algorithm/index.html#subsequence_automaton)（11 件とも文字列アルゴリズムの図解にあります）
 

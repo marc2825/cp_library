@@ -51,7 +51,7 @@ node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
 - [DSU on Tree](dsu_on_tree.md) / [操作できる図解](../../visualizations/tree/index.html#dsu_on_tree)
 - [Link-Cut Tree](link_cut_tree.md) / [操作できる図解](../../visualizations/tree/index.html#link_cut_tree)
 
-追加分の検証は `python3 verify/run_advanced.py`（`--sanitize`対応）。[全追加項目と既存項目の対応表](../advanced/README.md)。
+この節の項目は `python3 verify/run_advanced.py`（`--sanitize`対応）で検証します。[高度なアルゴリズムと既存項目の対応表](../advanced/README.md)。
 
 ## 木のハッシュ
 
@@ -59,7 +59,7 @@ node verify/visualizations/tree_browser_test.mjs --browser /path/to/chromium
 |---|---|---|---|
 | 木のハッシュ | [hpp](../../tree/tree_hash.hpp) | [説明](tree_hash.md) | [操作](../../visualizations/tree/index.html#tree_hash) |
 
-検証は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
+`python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
 ## Top Tree・動的森・木の構造
 

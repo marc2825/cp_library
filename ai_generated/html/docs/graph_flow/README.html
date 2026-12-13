@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#dinic最小カット二部マッチングの条件">Dinic・最小カット・二部マッチングの条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例と検証">使用例と検証</a></li><li class="toc-h2"><a href="#a項目の補完">A項目の補完</a></li><li class="toc-h2"><a href="#b項目">B項目</a></li><li class="toc-h2"><a href="#g-01g-15の追加">G-01〜G-15の追加</a></li><li class="toc-h2"><a href="#g-16g-20g-33の追加">G-16・G-20〜G-33の追加</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#dinic最小カット二部マッチングの条件">Dinic・最小カット・二部マッチングの条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例と検証">使用例と検証</a></li><li class="toc-h2"><a href="#下限制約付きフローproject-selection">下限制約付きフロー・Project Selection</a></li><li class="toc-h2"><a href="#b項目">B項目</a></li><li class="toc-h2"><a href="#二部グラフの頂点被覆gomoryhu木g-01g-15">二部グラフの頂点被覆・Gomory–Hu木（G-01〜G-15）</a></li><li class="toc-h2"><a href="#コストスケーリング一般グラフの重み付きマッチング動的単位フローg-16g-20g-33">コストスケーリング・一般グラフの重み付きマッチング・動的単位フロー（G-16・G-20〜G-33）</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../graph_flow/all.hpp"><code>graph_flow/all.hpp</code></a></p><h1 id="39-グラフフローマッチング最適化">3.9 グラフ：フロー・マッチング・最適化</h1>
 <p>最大流・最小カット（Dinic／Push-Relabel／動的単位容量／Gomory–Hu／Stoer–Wagner）、下限付き流・最小費用 b-flow／循環流、二部・一般グラフのマッチングと応用（頂点被覆・DM 分解・辺彩色・rank-maximal）、Project Selection を扱います。C++17、<code>namespace cp</code>、0 始まりです。まとめて使う入口は <code>graph_flow/all.hpp</code> で、一般グラフの重み付きマッチングと rank-maximal matching のために Boost.Graph・Boost.Multiprecision のヘッダが必要です。Boost なしで使うときは個別のヘッダを include します。最小費用流などは GCC/Clang 拡張の <code>__int128</code> を使います。</p>
 <div class="table-wrap"><table>
@@ -112,7 +112,7 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 <p>graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単独 include（debug/release）、逆順 include、他カテゴリとの混在、複数翻訳単位、3 使用例、3 ジャッジ形式・192 ケースを確認します。C++ は 738 容量割当と 689 二部グラフの全探索、700 組のランダムケースを独立した全カット列挙・部分集合 DP と比較します。流量保存則、残余到達性、各辺の上限、上限停止／再開、リセット、容量型の極値も検証します。20 万頂点のフロー経路と 20 万左頂点の長い交互路を含みます。<strong>オンライン AC 済みという意味ではありません。</strong></p>
 <p>図解は <a href="../../../visualizations/graph_flow/index.html">フロー・マッチング</a> の 1 ページに 18 件をまとめています。図解のモデルは作業中に C++ で出した値（131 件。作業中は 18 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（2,320 回・14,914 手順と、カット・マッチング・流れ・選び方の全探索）と比較し、ブラウザでは 18 件のすべての例・手順、入力の誤り、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">図解一覧</a></p>
-<h2 id="a項目の補完">A項目の補完 <a class="heading-anchor" href="#a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="下限制約付きフローproject-selection">下限制約付きフロー・Project Selection <a class="heading-anchor" href="#下限制約付きフローproject-selection" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -186,7 +186,7 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 </tr>
 </tbody>
 </table></div>
-<h2 id="g-01g-15の追加">G-01〜G-15の追加 <a class="heading-anchor" href="#g-01g-15の追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="二部グラフの頂点被覆gomoryhu木g-01g-15">二部グラフの頂点被覆・Gomory–Hu木（G-01〜G-15） <a class="heading-anchor" href="#二部グラフの頂点被覆gomoryhu木g-01g-15" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_extensions/README.html">対応範囲・検証</a> / <a href="../graph_extensions/references.html">出典</a>。</p>
 <div class="table-wrap"><table>
 <thead>
@@ -209,7 +209,7 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 </tr>
 </tbody>
 </table></div>
-<h2 id="g-16g-20g-33の追加">G-16・G-20〜G-33の追加 <a class="heading-anchor" href="#g-16g-20g-33の追加" aria-label="この見出しへのリンク">#</a></h2>
+<h2 id="コストスケーリング一般グラフの重み付きマッチング動的単位フローg-16g-20g-33">コストスケーリング・一般グラフの重み付きマッチング・動的単位フロー（G-16・G-20〜G-33） <a class="heading-anchor" href="#コストスケーリング一般グラフの重み付きマッチング動的単位フローg-16g-20g-33" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_advanced/README.html">対応範囲・検証</a> / <a href="../graph_advanced/references.html">出典</a>。</p>
 <div class="table-wrap"><table>
 <thead>

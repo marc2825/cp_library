@@ -4,7 +4,7 @@
 
 [一次資料](references.md)。図解 18 件は分野ごとのページにあります：[動的計画法・DP最適化](../../visualizations/dp_optimization/index.html)・[基本数論](../../visualizations/number_theory_basic/index.html)・[組合せ論](../../visualizations/combinatorics/index.html#stirling)に 6 件ずつ。
 
-## 追加したAPIと使用例
+## APIと使用例
 
 | 項目 | 内容 |
 |---|---|
