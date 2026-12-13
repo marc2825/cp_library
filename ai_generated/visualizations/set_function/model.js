@@ -1,6 +1,23 @@
 (function(root){
 'use strict';
 const MODES=['submask','supermask','sos','subset-zeta','subset-mobius','superset-zeta','superset-mobius'];
+// 擬似コード（set_function/submask_enumeration.hpp・supermask_enumeration.hpp・sos_dp.hpp・detail/transform.hpp に沿う）。frame.line はこの行番号（1 始まり）
+const UP='for b ← 1, 2, 4, …, |f|/2:',DOWN='for b ← |f|/2, …, 4, 2, 1:',PAIR=['  for low で low & b = 0:','    high ← low + b'];
+const CODE={
+ submask:['sub ← mask','while true:','  if sub ≠ 0 or 空集合も含む:','    callback(sub)','  if sub = 0: break','  sub ← (sub − 1) & mask'],
+ supermask:['full ← 2^bits − 1','super ← mask','while true:','  callback(super)','  if super = full: break','  super ← (super + 1) | mask'],
+ sos:[UP,...PAIR,'    f[high] ← merge(','      f[high], f[low])'],
+ 'subset-zeta':[UP,...PAIR,'    f[high] ← f[high] + f[low]'],
+ 'subset-mobius':[DOWN,...PAIR,'    f[high] ← f[high] − f[low]'],
+ 'superset-zeta':[UP,...PAIR,'    f[low] ← f[low] + f[high]'],
+ 'superset-mobius':[DOWN,...PAIR,'    f[low] ← f[low] − f[high]'],
+};
+// 手順の段階 → 行。変換の「段階が完了」「変換の完了」と入力の手順は、対応する行がないので塗らない
+function lineOf(mode,stage,title){
+ if(mode==='submask')return {input:1,visit:title==='空集合を除外'?3:[3,4],next:6,done:5}[stage];
+ if(mode==='supermask')return {input:[1,2],visit:4,next:6,done:5}[stage];
+ return {start:1,update:mode==='sos'?[3,4,5]:[3,4]}[stage];
+}
 const norm=(x,p)=>p?(x%p+p)%p:x;
 function popcount(x){let n=0;for(;x;x&=x-1n)n++;return n;}
 function defaults(mode){return {mode,bits:'3',mask:mode==='supermask'?'2':'5',includeEmpty:true,values:mode==='subset-mobius'?'1 3 4 10 6 14 16 36':mode==='superset-mobius'?'36 20 22 12 26 14 15 8':'1 2 3 4 5 6 7 8',modulus:'integer',operation:'sum',focus:'5'};}
@@ -22,7 +39,7 @@ function parse(raw){
 }
 function run(raw){
  const config=parse(raw),{mode,enumeration,bits,mask,p,operation}=config,frames=[];
- const emit=(title,description,extra={})=>frames.push(structuredClone({title,description,result:null,...extra}));
+ const emit=(title,description,extra={})=>{const line=lineOf(mode,extra.stage,title);frames.push(structuredClone({title,description,result:null,...extra,...(line?{line}:{})}));};
  if(enumeration){
   const full=(1n<<BigInt(bits))-1n,visited=[];let current=mask;
   emit('列挙する集合と全体集合','ビットiの1は要素iを含むことを表します。',{current,visited,full,stage:'input'});
@@ -52,5 +69,5 @@ function run(raw){
  }
  emit('変換の完了',inverse?'交互和により、重複していた寄与を取り除きました。':'全ての対象集合を集約しました。',{values:f,columns,completed,updated:[],result:f,stage:'done'});return {config,frames,result:[...f]};
 }
-const api={MODES,defaults,scenario,parse,run};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SetFunctionModel=api;
+const api={MODES,defaults,scenario,parse,run,code:CODE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SetFunctionModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

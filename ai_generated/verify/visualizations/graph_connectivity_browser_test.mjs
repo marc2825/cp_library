@@ -248,6 +248,20 @@ try {
   await set("#op-kind","add_edge");await set("#op-arg-0",0);await set("#op-arg-1",3);await click("#op-add");
   await check("document.getElementById('add-error').textContent.includes('0〜2') && Viewer.current.input.ops.length===5");
 
+  // ---- 擬似コード：連結成分・二部グラフ・SCC は、初期状態のほかはどの手順でも行を塗る。最後は return の行（二部でなければ nullopt の行） ----
+  const nowLines="[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join()";
+  for(const [mode,count,first,last] of [["components",10,"2,3",["10"]],["bipartite",12,"2",["12","6,7"]],["scc",17,"1,2",["17"]]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count} && ${nowLines}===''`);
+    await check(`(()=>{for(let i=1;i<Viewer.current.steps;i++){document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));if(!document.querySelector('#code li.now'))return false;}return true;})()`);
+    await check(`${JSON.stringify(last)}.includes(${nowLines})`);
+    await key("Home");
+    await key("ArrowRight");
+    await check(`${nowLines}==='${first}'`);
+  }
+  for(const mode of ["condensation","lowlink"]){await load(mode);await check("document.getElementById('code-section').hidden");}
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("scc");
   await key("k",{ctrl:true});
@@ -266,7 +280,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`graph_connectivity browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/marked edges/articulation/extra figures, deletion check, input errors, search and 390px layout passed`);
+  console.log(`graph_connectivity browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, arrows/marked edges/articulation/extra figures, deletion check, pseudo-code lines, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

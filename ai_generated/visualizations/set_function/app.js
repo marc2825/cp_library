@@ -85,13 +85,13 @@
       const steps = out.frames.map((f, i) => ({title: f.title, detail: f.formula ? `${f.description}　式：${f.formula}` : f.description, op: i ? 0 : -1,
         state: ENUM.has(mode) ? {current: String(f.current), 列挙した個数: String(f.visited.length)}
           : {...(f.bit !== undefined ? {bit: String(f.bit)} : {}), 処理済みのビット: binary(f.completed, c.bits)},
-        panels: ENUM.has(mode) ? enumPanels(f, c, mode) : transformPanels(f, c, mode)}));
+        panels: ENUM.has(mode) ? enumPanels(f, c, mode) : transformPanels(f, c, mode), line: f.line}));
       if (ENUM.has(mode)) return {steps, answers: {}, result: {sets: list(out.result), count: String(out.result.length)}};
       return {steps, answers: {}, result: {values: list(out.result)}};
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   function variant(id, menuGroup, def) {
     return {legend: LEGEND, ...def, id, menuGroup, doc: docs(def.name || id), source: code(def.name || id), run: input => V.run(id, input), draw: drawPanels};

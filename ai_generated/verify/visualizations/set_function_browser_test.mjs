@@ -240,6 +240,21 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{values:"1 2 3 11"});
 
+  // ---- 擬似コード：列挙はどの手順でも行を塗る。変換は段階の開始で for の行、更新で代入の行を塗り、ほかの手順は塗らない ---------------
+  for(const [mode,count] of [["submask",6],["supermask",6],["sos",5],["subset-zeta",4],["subset-mobius",4],["superset-zeta",4],["superset-mobius",4]]){
+    await load(mode);
+    await key("Home");
+    await check(`!document.getElementById('code-section').hidden && document.querySelectorAll('#code li').length===${count}`);
+    await check(`(()=>{const enumeration=${mode.endsWith("mask")},update='${mode==="sos"?"3,4,5":"3,4"}';
+      for(let i=0;i<Viewer.current.steps;i++){if(i)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
+        const title=document.getElementById('step-title').textContent,now=[...document.querySelectorAll('#code li.now')].map(li=>li.dataset.line).join();
+        const want=enumeration?null:/段階を開始$/.test(title)?'1':/を更新$/.test(title)?update:'';
+        if(enumeration?now==='':now!==want)return false;}
+      return true;})()`);
+  }
+  await load("subset_convolution");
+  await check("document.getElementById('code-section').hidden");
+
   // ---- 名前で開く -----------------------------------------------------------------------------
   await load("submask");
   await key("k",{ctrl:true});
@@ -266,7 +281,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`set_function browser: ${modes.length} modes with every example and step, stage grids/strips/tables, 17 edited inputs, input errors, search and 390px layout passed`);
+  console.log(`set_function browser: ${modes.length} modes with every example and step, stage grids/strips/tables, pseudo-code lines, 17 edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

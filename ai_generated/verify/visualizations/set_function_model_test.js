@@ -35,4 +35,27 @@ for(const mode of ['submask','supermask'])check(M.scenario(mode,'highest'));
 for(const [mode,change,message]of [
  ['submask',{bits:'65'},'範囲外'],['supermask',{bits:'-1'},'範囲外'],['supermask',{mask:'8'},'収まり'],['submask',{mask:'-1'},'非負'],['submask',{mask:'18446744073709551616'},'uint64'],['submask',{bits:'9',mask:'511'},'自由'],['supermask',{bits:'9',mask:'0'},'自由'],['sos',{bits:'5'},'4ビット'],['subset-zeta',{values:''},'項が必要'],['superset-zeta',{values:'1 2'},'項が必要'],['subset-mobius',{values:'NaN'},'整数'],['sos',{focus:'8'},'範囲外'],['sos',{values:'9223372036854775808'},'範囲外'],['subset-zeta',{values:'1 9223372036854775807 0 0 0 0 0 0'},'long long'],['subset-mobius',{values:'1 0 0 0 -9223372036854775808 0 0 0'},'long long']
 ]){assert.throws(()=>M.run({...M.defaults(mode),...change}),e=>e.message.includes(message));rejections++;}
-console.log(`set function model: ${cases} inputs / ${snapshots} snapshots, ${rejections} rejections; bit-position enumeration and every intermediate transform/aggregate from restricted-set definitions passed`);
+// 擬似コードの行：列挙はどの手順も題から決まる行を指す。変換は段階の開始（for の行）と更新の手順だけが行を指し、入力・段階の完了・変換の完了は塗らない
+{
+  const enumRules={submask:[[/^列挙する集合/,[1]],[/^空集合を除外/,[3]],[/^現在の集合を列挙/,[3,4]],[/^次の集合へ進む/,[6]],[/^列挙の完了/,[5]]],
+    supermask:[[/^列挙する集合/,[1,2]],[/^現在の集合を列挙/,[4]],[/^次の集合へ進む/,[6]],[/^列挙の完了/,[5]]]};
+  const unused={submask:[2],supermask:[3]},hit={};
+  let x=2463534242;const rand=n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n;};
+  for(const mode of M.MODES){
+    hit[mode]=new Set();
+    for(let trial=0;trial<60;++trial){
+      const bits=rand(5),raw=enumRules[mode]?{...M.defaults(mode),bits:String(bits+1),mask:String(rand(2**(bits+1))),includeEmpty:!!rand(2)}
+        :{...M.defaults(mode),bits:String(bits),values:Array.from({length:2**bits},()=>rand(19)-9).join(' '),modulus:'integer',operation:mode==='sos'?['sum','min','max','or'][rand(4)]:'sum',focus:'0'};
+      for(const f of M.run(raw).frames){
+        let want;
+        if(enumRules[mode]){const rule=enumRules[mode].find(([re])=>re.test(f.title));assert.ok(rule,`${mode}: no rule for "${f.title}"`);want=rule[1];}
+        else want=/段階を開始$/.test(f.title)?[1]:/^f\[\d+\]を更新$/.test(f.title)?(mode==='sos'?[3,4,5]:[3,4]):undefined;
+        assert.deepEqual(f.line===undefined?undefined:[].concat(f.line),want,`${mode}: "${f.title}"`);
+        [].concat(f.line??[]).forEach(line=>{assert.ok(line>=1&&line<=M.code[mode].length);hit[mode].add(line);});
+      }
+    }
+    // 変換の 2 行目（for low）は見出しだけなので塗らない
+    assert.deepEqual(M.code[mode].map((_,i)=>i+1).filter(line=>!hit[mode].has(line)&&!(unused[mode]||[2]).includes(line)),[],`${mode}: lines never highlighted`);
+  }
+}
+console.log(`set function model: ${cases} inputs / ${snapshots} snapshots, ${rejections} rejections; bit-position enumeration, every intermediate transform/aggregate from restricted-set definitions and pseudo-code lines passed`);

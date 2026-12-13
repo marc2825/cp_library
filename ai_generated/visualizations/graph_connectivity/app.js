@@ -135,11 +135,11 @@
   function coreRun(mode) {
     return input => {
       const data = readCore(mode, input), {frames, state} = M.trace(mode, data);
-      return {steps: frames.map(s => ({title: s.title, detail: s.detail, op: 0, state: coreState(mode, s), panels: corePanels(mode, s, data)})), answers: {}, result: coreResult(mode, state, data)};
+      return {steps: frames.map(s => ({title: s.title, detail: s.detail, op: 0, state: coreState(mode, s), panels: corePanels(mode, s, data), line: s.line})), answers: {}, result: coreResult(mode, state, data)};
     };
   }
   function core(id, menuGroup, def) {
-    return {legend: GRAPH_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), run: coreRun(id), draw: drawPanels};
+    return {legend: GRAPH_LEGEND, answerHeads: ["操作", "戻り値"], ...def, id, menuGroup, doc: docs(def.name), source: code(def.name), code: M.code[id], run: coreRun(id), draw: drawPanels};
   }
   const removeFields = [{key: "check", label: "仮に除いて確かめる（C++ にはない確認）", type: "choice", options: [["none", "なし"], ["edge", "辺を 1 本除く"], ["vertex", "頂点を 1 つ除く"]]},
     {key: "check_id", label: "除く辺の番号・頂点", type: "number", hint: "最後に、これを除いたグラフの連結成分を数えます。"}];
