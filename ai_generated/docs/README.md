@@ -6,9 +6,9 @@
 
 [競技での使い方](usage.md) / [グラフ・木のガイド](graph_tree.md) / [ローカル検証](development/testing.md)
 
-[実行・観察ツール V-05〜V-07](development_runtime/README.md) / [3モードの図解](../visualizations/development_runtime/index.html)。`make verify-development-runtime`。
+[実行・観察ツール V-05〜V-07](development_runtime/README.md) / [図解](../visualizations/development/index.html#debug)（3 件とも[開発補助・テスト・検証の図解](../visualizations/development/index.html)へ移しました）。`make verify-development-runtime`。
 
-[開発・検証基盤 V-01〜V-04](development/README.md) / [4モードの図解](../visualizations/development/index.html)。`make verify-development`。
+[開発・検証基盤 V-01〜V-04](development/README.md) / [図解 7 件](../visualizations/development/index.html)（実行・観察ツールの 3 件を含む）。`make verify-development`。
 
 [F-12〜F-17のAPI・使用例・検証](foundation_tools/README.md) / [図解](../visualizations/basic_utility/index.html#big_rational)（6 件とも[基本ユーティリティの図解](../visualizations/basic_utility/index.html)へ移しました）。`make verify-foundation-tools`。
 

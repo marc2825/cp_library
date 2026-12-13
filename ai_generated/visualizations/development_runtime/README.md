@@ -1,6 +1,8 @@
 # 実行・観察ツールの3モード
 
-[図解を開く](index.html) / [API・使用例](../../docs/development_runtime/README.md) / [共通図解一覧](../README.md)
+[移した先の一覧](index.html) / [API・使用例](../../docs/development_runtime/README.md) / [共通図解一覧](../README.md)
+
+> 開発補助・テスト・検証の 3 件（[debug](../development/index.html#debug)・[interactive](../development/index.html#interactive)・[benchmark](../development/index.html#benchmark)）は、新しい UI の[開発補助・テスト・検証の図解](../development/index.html)へ移しました。新しいページは debug.hpp・interactive.py・benchmark.py と同じ手順で計算し、C++ と Python の実際の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述は移す前の記録です。移動先の「図で省略していること」が最新です。
 
 入力JSONを編集し、次へ・戻る・先頭・最後・再生で手順を追えます。
 

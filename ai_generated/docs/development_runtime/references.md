@@ -1,6 +1,6 @@
 # 実行・観察ツールの参考資料
 
-[一覧](README.md) / [図解](../../visualizations/development_runtime/index.html)
+[一覧](README.md) / [図解](../../visualizations/development/index.html#debug)
 
 2026-10-19確認。これらはAPIと挙動の確認資料で、実装はこのリポジトリ向けに作成しています。
 

@@ -1,78 +1,190 @@
-import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import {fileURLToPath,pathToFileURL} from 'node:url';
+// 追加パッケージ不要。Chromium と Node.js 22 以降で、開発補助・テスト・検証の図解（新しい共通 UI、7 件）を確かめる。
+// 共通の枠そのもの（操作の編集・URL・キー・再生など）は range_query_browser_test.mjs が詳しく確かめる。
+// node verify/visualizations/development_browser_test.mjs --browser /path/to/chromium [--screenshot out.png]
+import assert from "node:assert/strict";
+import {spawn} from "node:child_process";
+import fs from "node:fs";
+import {createRequire} from "node:module";
+import os from "node:os";
+import path from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
 
-const browserIndex=process.argv.indexOf('--browser');
-if(browserIndex<0)throw Error('--browser /path/to/chromium is required');
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
-const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'cp-development-browser-'));
-const browser=spawn(process.argv[browserIndex+1],['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-first-run','--disable-breakpad','--remote-debugging-port=0',`--user-data-dir=${temporary}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
-let socket,closeBrowser;
-try{
+const browserIndex=process.argv.indexOf("--browser");
+if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
+const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const pageUrl=pathToFileURL(path.join(root,"visualizations/development/index.html")).href;
+// 最初の例の結果は、同じモデルを Node.js で動かした値と比べる（モデルと Python・C++ の一致は development_model_test.js で確かめる）
+const require=createRequire(import.meta.url),V="../../visualizations/";
+globalThis.NTModular=require(V+"number_theory_basic/modular_model.js");globalThis.BUCommon=require(V+"basic_utility/common_model.js");
+for(const [name,file] of [["DevGeneration","generation"],["DevBuild","build"],["DevRuntime","runtime"]])globalThis[name]=require(V+"development/"+file+"_model.js");
+let nodePage;globalThis.Viewer={start:p=>{nodePage=p;}};globalThis.Figures={};globalThis.location={hash:""};globalThis.history={replaceState(){}};
+require(V+"development/app.js");delete globalThis.Viewer;delete globalThis.location;delete globalThis.history;
+const fieldsOf=(mode,input)=>Object.fromEntries(mode.fields.map(f=>[f.key,String(input[f.key]===undefined?"":input[f.key]).trim()]));
+const temporary=fs.mkdtempSync(path.join(os.tmpdir(),"cp-visualization-"));
+const browser=spawn(process.argv[browserIndex+1],["--headless","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--disable-breakpad","--remote-debugging-port=0",`--user-data-dir=${temporary}`,"about:blank"],{stdio:["ignore","ignore","pipe"]});
+let socket, closeBrowser;
+async function bounded(promise, milliseconds) {
+  let timeout;
+  try { return await Promise.race([promise, new Promise(resolve=>{timeout=setTimeout(resolve,milliseconds);})]); }
+  finally { clearTimeout(timeout); }
+}
+try {
   const endpoint=await new Promise((resolve,reject)=>{
-    let error='';const timeout=setTimeout(()=>reject(Error(`Chromium startup timeout: ${error}`)),10000);
-    browser.on('error',reject);browser.on('exit',code=>{clearTimeout(timeout);reject(Error(`Chromium exited ${code}: ${error}`));});
-    browser.stderr.on('data',data=>{error+=data;const match=error.match(/DevTools listening on (ws:\/\/\S+)/);if(match){clearTimeout(timeout);resolve(match[1]);}});
+    let error="";
+    const timeout=setTimeout(()=>reject(new Error(`Chromium startup timeout: ${error}`)),10000);
+    browser.on("error",reject);
+    browser.on("exit",code=>{clearTimeout(timeout);reject(new Error(`Chromium exited ${code}: ${error}`));});
+    browser.stderr.on("data",data=>{error+=data;const match=error.match(/DevTools listening on (ws:\/\/\S+)/);if(match){clearTimeout(timeout);resolve(match[1]);}});
   });
-  socket=new WebSocket(endpoint);await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true});});
-  let id=0;const pending=new Map(),errors=[];
-  socket.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);if(m.id){const r=pending.get(m.id);pending.delete(m.id);m.error?r.reject(Error(JSON.stringify(m.error))):r.resolve(m.result);}});
+  socket=new WebSocket(endpoint);
+  await new Promise((resolve,reject)=>{socket.addEventListener("open",resolve,{once:true});socket.addEventListener("error",reject,{once:true});});
+  let id=0;
+  const pending=new Map(),errors=[];
+  socket.addEventListener("message",event=>{
+    const message=JSON.parse(event.data);
+    if(message.method==="Runtime.exceptionThrown") errors.push(message.params.exceptionDetails.exception?.description||message.params.exceptionDetails.text);
+    if(message.id){const request=pending.get(message.id);pending.delete(message.id);message.error?request.reject(new Error(JSON.stringify(message.error))):request.resolve(message.result);}
+  });
   const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const next=++id;pending.set(next,{resolve,reject});socket.send(JSON.stringify({id:next,method,params,...(sessionId?{sessionId}:{})}));});
-  closeBrowser=()=>send('Browser.close');
-  const {targetId}=await send('Target.createTarget',{url:'about:blank'}),{sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
-  const command=(method,params={})=>send(method,params,sessionId);await command('Page.enable');await command('Runtime.enable');
-  const evaluate=async expression=>{const r=await command('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+  closeBrowser=()=>send("Browser.close");
+  const {targetId}=await send("Target.createTarget",{url:"about:blank"});
+  const {sessionId}=await send("Target.attachToTarget",{targetId,flatten:true});
+  const command=(method,params={})=>send(method,params,sessionId);
+  await command("Page.enable");await command("Runtime.enable");
+  const evaluate=async expression=>{
+    const result=await command("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});
+    if(result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
+    return result.result.value;
+  };
   const check=async expression=>assert.equal(await evaluate(expression),true,expression);
-  const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
-  const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
-  const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const model=(await import('../../visualizations/development/model.js')).default;
-  const entries=model.modes.map(m=>({mode:m.id}));
-  const expected=Object.fromEntries(model.modes.map(m=>[m.id,model.trace(m.id,m.sample).result]));
-  await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
-  for(const {mode} of entries){
-    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/development/index.html')).href+'#'+mode});
-    await wait(`document.readyState==='complete'&&document.getElementById('mode')?.value===${JSON.stringify(mode)}&&document.getElementById('values')?.children.length>0`);
-    await check("document.getElementById('input-error').textContent===''");
-    assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),expected[mode]);
-    await click('finish');await check("document.getElementById('step-title').textContent==='最終結果'");
-    await click('previous');await click('first');await check("document.getElementById('previous').disabled");
-    await click('next');await check("!document.getElementById('previous').disabled");
-    await click('play');await new Promise(resolve=>setTimeout(resolve,750));await click('play');
-    for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),href);
-    await evaluate("document.getElementById('input').value='{' ");await click('run');
-    await check("document.getElementById('input-error').textContent.length>0");await click('sample');
-    await check("document.getElementById('input-error').textContent===''");
-    if(mode==='random'||mode==='bundle'){
-      await click('finish');await click('previous');
-      if(mode==='bundle')await click('previous');
-      await check("document.getElementById('diagram').children.length>0");await shot(mode);
+  const click=async selector=>evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const set=async(selector,value)=>evaluate(`(el=>{el.value=${JSON.stringify(String(value))};el.dispatchEvent(new Event("change"));})(document.querySelector(${JSON.stringify(selector)}))`);
+  const text=async selector=>evaluate(`document.querySelector(${JSON.stringify(selector)})?.textContent ?? null`);
+  const current=()=>evaluate("Viewer.current");
+  const key=async(keyName,options={})=>evaluate(`document.body.dispatchEvent(new KeyboardEvent("keydown",{key:${JSON.stringify(keyName)},bubbles:true,cancelable:true,shiftKey:${!!options.shift},ctrlKey:${!!options.ctrl}}))`);
+  const waitFor=async expression=>{for(let i=0;i<200;++i){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw new Error(`timeout: ${expression}`);};
+  const desktop=()=>command("Emulation.setDeviceMetricsOverride",{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+  const mobile=()=>command("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  const screenshotIndex=process.argv.indexOf("--screenshot");
+  const shot=async suffix=>{if(screenshotIndex<0)return;const image=await command("Page.captureScreenshot",{format:"png"});fs.writeFileSync(process.argv[screenshotIndex+1].replace(/\.png$/,`${suffix?`-${suffix}`:""}.png`),Buffer.from(image.data,"base64"));};
+  let revision=0;
+  const load=async(hash,{url=pageUrl}={})=>{
+    await command("Page.navigate",{url:`${url}?case=${++revision}#${hash}`});
+    await waitFor("document.readyState==='complete' && !!window.Viewer && Viewer.current.steps>0 && document.getElementById('figure').childElementCount>0");
+  };
+  const errorsShown=async()=>evaluate("['fields-error','ops-error','add-error'].map(id=>document.getElementById(id).textContent).join('')");
+  const checkLinks=async()=>{
+    for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith('file:'))")){
+      const file=fileURLToPath(href.split("#")[0].split("?")[0]);
+      assert.ok(fs.existsSync(file),`broken link: ${href}`);
     }
-    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await check('document.documentElement.scrollWidth<=391');
-    if(mode==='stress'){await click('finish');await evaluate("document.querySelector('.viewer').scrollIntoView()");await shot('mobile');}
-    await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+  };
+
+  // 390px で右にはみ出した要素（失敗したときの手がかり）
+  const overflow="JSON.stringify([document.documentElement.scrollWidth,document.body.getBoundingClientRect().right,[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>390.5||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).overflowX==='visible').map(e=>{let d=0;for(let x=e;x;x=x.parentElement)d++;return [d,e.tagName+'.'+(typeof e.className==='string'?e.className:e.className.baseVal)+'#'+e.id,Math.round(e.getBoundingClientRect().right),e.scrollWidth];}).sort((a,b)=>a[0]-b[0]).slice(0,8)])";
+  let state;
+  // ---- すべての図解：最初の例・結果・すべての手順・リンク・例の切り替え・390px -------------------------
+  const walkExpression=`(()=>{for(let i=0;i<Viewer.current.steps;i++){const figure=document.getElementById('figure');if(figure.textContent.includes('図を描けませんでした')||!figure.childElementCount)return i+': '+figure.textContent.slice(0,300);document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));}return '';})()`;
+  const walk=async label=>{await key("Home");assert.equal(await evaluate(walkExpression),"",`${label}: figure`);};
+  await desktop();
+  await load("random");
+  const modes=await evaluate("Viewer.modes");
+  assert.equal(modes.length,7);
+  assert.deepEqual(modes.map(m=>m.id),nodePage.modes.map(m=>m.id));
+  // 旧 development の 4 件は同じフォルダの新しいページになった。development_runtime の 3 件を転送する
+  const redirects=Object.entries(moved.MOVED.development).flatMap(([page,list])=>list.map(mode=>[page,mode,moved.renamed(page,mode),"development"]));
+  assert.equal(redirects.length,3);
+  for(const mode of modes){
+    await load(mode.id);
+    state=await current();
+    assert.equal(state.mode,mode.id);
+    assert.equal(await text("#mode-name"),mode.title);
+    assert.equal(await errorsShown(),"",`${mode.id}: error on first example`);
+    const local=nodePage.modes.find(m=>m.id===mode.id);
+    assert.deepEqual(state.result,JSON.parse(JSON.stringify(local.run(fieldsOf(local,local.examples[0].input)).result)),`${mode.id} result`);
+    await walk(mode.id);
+    await key("End");
+    await check("Viewer.current.position===Viewer.current.steps-1 && document.getElementById('next').disabled");
+    await check("!document.getElementById('results-section').hidden");
+    await checkLinks();
+    for(let i=1;i<mode.examples;++i){
+      await click(`[data-example="${i}"]`);
+      const shown=await errorsShown();
+      // Python が最初に例外を送出する例（名前に例外の種類）は、図を出さずに理由を出す
+      if(shown){assert.match(shown,/Python は \w+ を送出します/,`${mode.id}: example ${i}`);assert.match(local.examples[i].name,/ValueError/,`${mode.id}: example ${i} name`);continue;}
+      await check(`Viewer.current.steps>0 && document.querySelector('[data-example="${i}"]').getAttribute('aria-pressed')==='true'`);
+      await walk(`${mode.id} example ${i}`);
+    }
+    await mobile();
+    for(let i=0;i<mode.examples;++i){
+      await click(`[data-example="${i}"]`);
+      for(const where of ["End","Home"]){
+        await key(where);
+        assert.equal(await evaluate("window.innerWidth===390 && document.documentElement.scrollWidth<=391"),true,`${mode.id} example ${i} ${where}: 390px ${await evaluate(overflow)}`);
+      }
+    }
+    await desktop();
+    await click('[data-example="0"]');await key("End");await key("ArrowLeft");await shot(mode.id);
   }
-  for(const [mode,input,want] of [
-    ['ci',{online:false,local:'success'},{status:'success',tests:1,artifacts:['resolved.json','result.json','docs/']}],
-    ['stress',{compare:'exact',cases:[{seed:9,input:'',fast:'ok',naive:'ok'}]},{status:'ok',executed:1}],
-    ['random',{seed:'0',kind:'tree',n:1},{n:1,edges:[],directed:false}],
-    ['bundle',{entry:'a',files:{a:['b','b'],b:[]}},{order:['b','a'],files:2}]
+
+  // ---- 入力を変える（期待値は同じモデルを Node.js で動かした値。モデルと Python・C++ の一致は development_model_test.js）------
+  for(const [mode,edits] of [
+    ["random", {kind:"dag",n:"7",m:"10",seed:"42"}],
+    ["random", {kind:"simple_polygon",n:"5",bound:"3",seed:"-9"}],
+    ["stress", {compare:"exact",runs:"1 | 2\\n | 2\n2 | 3 | 3"}],
+    ["bundle", {files:"=== main.cpp\n#include \"a.hpp\"\n#include \"a.hpp\"\nint main() {}\n=== a.hpp\n#ifndef A\n#define A\nint a;\n#endif"}],
+    ["ci", {run:"resolve_only",online:""}],
+    ["debug", {values:"t = tuple(1, 'x', \"s\", vector{optional(2.5)})",max_items:"3"}],
+    ["interactive", {script:"judge: 1\nsolver: 2\nwait 2.5",idle_timeout:"2"}],
+    ["benchmark", {goal:"minimize"}],
   ]){
-    await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'))`);
-    await evaluate(`document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);await click('run');
-    await check("document.getElementById('input-error').textContent===''");
-    assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
+    await load(mode);
+    const local=nodePage.modes.find(m=>m.id===mode),want=JSON.parse(JSON.stringify(local.run(fieldsOf(local,{...local.examples[0].input,...edits})).result));
+    for(const [field,value] of Object.entries(edits))await set(`#field-${field}`,value);
+    await click("#apply-fields");
+    assert.equal(await errorsShown(),"",`${mode} ${JSON.stringify(edits)}`);
+    assert.deepEqual((await current()).result,want,`${mode} ${JSON.stringify(edits)}`);
+    await walk(`${mode} edited`);
   }
-  await evaluate("document.getElementById('mode').value='random';document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=JSON.stringify({seed:'0',kind:'tree',n:-1})");await click('run');
-  await check("document.getElementById('input-error').textContent.length>0");
+
+  // ---- 入力の誤り：Python の例外の種類や入力の範囲を出し、図は変えない -----------------------------------------------------
+  for(const [mode,edits,message] of [["random",{n:"30"},"0〜24"],["random",{kind:"forest",components:"9"},"ValueError"],["stress",{runs:"1 | 2"},"3 つ"],
+    ["stress",{timeout:"-1"},"ValueError"],["bundle",{files:"int x;"},"最初の行"],["ci",{local:"a b c d e f g"},"6 個"],["debug",{values:"v = vector{1, 'a'}"},"同じ型"],
+    ["interactive",{script:"hello"},"読めません"],["benchmark",{seeds:""},"1〜8 個"]]){
+    await load(mode);
+    const was=(await current()).result;
+    for(const [field,value] of Object.entries(edits))await set(`#field-${field}`,value);
+    await click("#apply-fields");
+    await check(`document.getElementById('fields-error').textContent.includes(${JSON.stringify(message)})`);
+    assert.deepEqual((await current()).result,was);
+  }
+
+  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  await load("random");
+  await key("k",{ctrl:true});
+  for(const [word,mode] of [["SplitMix64","random"],["差分テスト","stress"],["pragma","bundle"],["oj-resolve","ci"],["CP_DEBUG","debug"],["インタラクティブ","interactive"],["中央値","benchmark"]]){
+    await set("#search-input",word);
+    await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
+    await check(`[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#${mode}')`);
+  }
+  await evaluate("document.getElementById('search-dialog').close()");
+  for(const [page,mode,renamed,target] of redirects){
+    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`?case=${mode}#${mode}`});
+    await waitFor(`location.pathname.endsWith('/${target}/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
+  }
+
   assert.deepEqual(errors,[]);
-  console.log('development browser: 4 modes, 4 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
-}finally{
-  if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
-  if(browser.exitCode===null)browser.kill('SIGKILL');
-  await new Promise(resolve=>setTimeout(resolve,100));fs.rmSync(temporary,{recursive:true,force:true});
+  console.log(`development browser: ${modes.length} modes with every example and step, edited inputs, error messages, search, ${redirects.length} redirects and 390px layout passed`);
+} finally {
+  const exited=new Promise(resolve=>browser.once("exit",resolve));
+  const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;
+  if(running() && closeBrowser && socket?.readyState===WebSocket.OPEN) {
+    await bounded(closeBrowser().catch(()=>{}),3000);
+    if(running()) await bounded(exited,3000);
+  }
+  if(running()){browser.kill("SIGTERM");await bounded(exited,2000);}
+  if(running()){browser.kill("SIGKILL");await exited;}
+  if(socket)socket.close();
+  await fs.promises.rm(temporary,{recursive:true,force:true,maxRetries:10,retryDelay:100});
 }

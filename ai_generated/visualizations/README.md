@@ -26,9 +26,9 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 ## ページ別の説明
 
-[実行・観察ツールの3モード](development_runtime/index.html) / [図の範囲](development_runtime/README.md) / [API・使用例](../docs/development_runtime/README.md)。デバッグ無効化、双方向通信、スコア集計を追えます。
+[実行・観察ツール V-05〜V-07 の移した先の一覧](development_runtime/index.html) / [図の範囲・検証](development_runtime/README.md) / [API・使用例](../docs/development_runtime/README.md)。3 件（デバッグ出力・対話型のローカルジャッジ・複数 seed のスコア比較）とも[開発補助・テスト・検証の図解](development/index.html#debug)へ移したので、旧ページは移した先の一覧です。
 
-[開発・検証基盤の4モード](development/index.html) / [図の範囲](development/README.md) / [API・使用例](../docs/development/README.md)。CI・差分テスト・seed付き生成・include展開を追えます。
+[開発・検証基盤 V-01〜V-04](development/index.html) / [API・使用例](../docs/development/README.md)。4 件（CI・差分テスト・seed 付き生成・include 展開）は同じフォルダの新しいページにしました（下の「3.27 開発補助・テスト・検証」）。
 
 [F-12〜F-17 の移した先の一覧](foundation_tools/index.html) / [図の範囲・検証](foundation_tools/README.md) / [API・使用例](../docs/foundation_tools/README.md)。6 件（有理数・Arena・ビット演算・グリッド・巻き戻せる配列・基数ソート）とも[基本ユーティリティの図解](basic_utility/index.html#big_rational)へ移したので、旧ページは移した先の一覧です。
 
@@ -392,6 +392,16 @@ Nim・Misère Nim・Grundy 数・DAG ゲーム・周期・閉路のあるゲー�
 
 C++ はすべて long double（x86-64 の 80 ビット拡張倍精度、仮数 64 ビット）で計算するので、`numerical_analysis/long_double.js` で long double を BigInt で再現しました。四則・fma・sqrt・frexp・ldexp・10 進の読み書きは最近接偶数丸め（非正規化数・±0・±∞・NaN を含む）で、C++ とビット単位で一致します。exp と log1p は正しく丸めた値を返します（glibc の expl・log1pl は x87 の命令を使うので、約 9% の引数で最後の 1 ulp が違います）。求根の 5 件は `roots_model.js`（判別式と Sturm 列は BigInt の有理数）、Simpson 則の 2 件は `integration_model.js`（適応 Simpson の優先度付きキューは libstdc++ の push_heap・pop_heap と同じ並び）、補償和・log-sum-exp・許容誤差・三重対角の 4 件は `arithmetic_model.js` で計算し、共通の部品は `common_model.js` です。C++ ドライバとの乱択の突き合わせで、値・status・例外の種類が一致することを確かめています。C++ のコールバック（関数）の代わりに、係数で決まる 4 つの形（多項式・有理関数・√・exp）から選びます。関数のグラフは `Figures.geo` の `free`（x と y を別の縮尺）で描きます。
 
+## 3.27 開発補助・テスト・検証（7 件）
+
+[開発補助・テスト・検証の図解](development/index.html) / [API・使用例](../docs/development/README.md)・[実行・観察ツール](../docs/development_runtime/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 28 番目のページです。
+
+- テスト生成・差分テスト：[再現できるテストデータ random_data](development/index.html#random)、[差分テスト stress](development/index.html#stress)
+- 提出・CI：[提出用バンドラ bundle](development/index.html#bundle)、[CI の検証の流れ verify_ci](development/index.html#ci)
+- 実行・観察：[デバッグ出力 debug_string / CP_DEBUG](development/index.html#debug)、[対話型のローカルジャッジ interactive](development/index.html#interactive)、[複数 seed のスコア比較 benchmark](development/index.html#benchmark)
+
+テストデータの生成と差分テストの 2 件は `development/generation_model.js`、提出用バンドラと CI の 2 件は `build_model.js`、デバッグ出力・対話の中継・複数 seed の評価の 3 件は `runtime_model.js` で計算します。旧 development の 4 件は同じフォルダ（URL もそのまま）の新しいページにし、development_runtime の 3 件を移しました。どれも `tools/` の Python（random_data・stress・bundle・verify_ci・benchmark・interactive）と `basic_utility/debug.hpp` を実際に動かした結果との乱択の突き合わせで、出力が一致することを確かめています。bundle の正規表現は Python の re と同じ意味（`\s` は Python の空白、`\w` は Unicode の文字）に書き直し、guard の名前の SHA-256 も計算します。debug の double は printf の %g と同じ最近接偶数丸め、benchmark の平均・中央値は Fraction と同じ正確な有理数から double への丸め、float() と repr は Python と同じ書式です。外部のプロセスは動かさないので、stress・benchmark はプロセスの出力と終了のしかたを、ci は competitive-verifier の結果を欄に書きます。interactive は「誰が何をしたか」の台本を再生します（時間は wait の行だけ進みます）。
+
 ## 検証
 
 ```sh
@@ -463,11 +473,15 @@ node verify/visualizations/heuristic_search_model_test.js
 node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/basic_utility_model_test.js
 node verify/visualizations/basic_utility_browser_test.mjs --browser /path/to/chromium
+node verify/visualizations/development_model_test.js
+node verify/visualizations/development_browser_test.mjs --browser /path/to/chromium
 ```
 
 モデルの状態は独立した BFS オラクルと比較します。ブラウザ検証は Node.js 22 以降と、必要な OS ライブラリが揃った Chromium で実行できます。追加の npm パッケージは不要です。
 
 3.1 のモデル（`basic_utility_model_test.js`）は、C++ ドライバで記録した出力 387 件（43 件すべて）に一致することを確かめ、BigInt での剰余・多倍長整数・有理数、Gray 符号・部分集合の組・倍数・整数の分割の総当たり、順列の番号、最大部分配列・半分全列挙・しゃくとり法の総当たり、区間の集合・動的 MEX・循環列・平方分割・基数ソートの素朴な実装、HashMap と辞書、集合のハッシュと多重集合の一致、Arena の値と容量、グリッドの回転、整数の読み取りと乱択で比べます（5,449 件）。ページの例 157 件、入力の誤り 32 件、どの手順にも図があることも確かめます。ブラウザでは 43 件のすべての例と手順、入力の変更 13 件、誤りの表示、名前で開く検索、旧ページからの転送 47 件と 390px 幅を確かめます。
+
+3.27 のモデル（`development_model_test.js`）は、Python と C++ を実際に動かして記録した結果 402 件（7 件すべて）に一致することを確かめ、生成したグラフの形（木・森の成分の数・無向グラフの制約・DAG・凸多角形）、差分テストの判定、SHA-256（node:crypto）、分数から double への最近接の丸め、%g の書式、Python の float()・repr と乱択で比べます（11,668 件）。ページの例 60 件、入力の誤り 51 件、どの手順にも図があることも確かめます。ブラウザでは 7 件のすべての例と手順、入力の変更 8 件、誤りの表示、名前で開く検索、旧ページからの転送 3 件と 390px 幅を確かめます。
 
 3.3 のモデルは 500 個の系列・50,000 操作を独立した素朴配列と比較します。各ブラウザ検証に `--screenshot /tmp/visualization.png` を付けると、デスクトップとモバイルの画像を保存できます。
 
