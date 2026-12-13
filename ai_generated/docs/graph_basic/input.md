@@ -5,7 +5,7 @@ documentation_of: //graph_basic/input.hpp
 
 # read_graph
 
-`cp::read_graph<T=long long>(istream&,n,m,GraphInputOptions={})` は m 本の辺を読み、`Graph<T>` を返します。共有の本体は [graph/input.hpp](../../graph/input.hpp) です。
+`cp::read_graph<T=long long>(istream&,n,m,GraphInputOptions={})` は m 本の辺を読み、`Graph<T>` を返します。共有の本体は [graph_basic/input.hpp](../../graph_basic/input.hpp) です。
 
 GraphInputOptions の既定値は `kind=Undirected`、`weighted=false`、`index_base=1`。重み付きなら u v cost、それ以外なら u v を読みます。入力頂点から index_base を引いて 0 始まりへ直します。m≥0、有効な変換後頂点を前提とします。
 

@@ -1,8 +1,8 @@
 // 入力: n m s t、その後 m 行に 0-indexed の有向辺 u v cost (cost >= 0)。
 // 出力: 到達不能なら -1。それ以外は距離と、経路上の頂点列。
 #include <iostream>
-#include "graph/dijkstra.hpp"
-#include "graph/input.hpp"
+#include "graph_basic/dijkstra.hpp"
+#include "graph_basic/input.hpp"
 
 int main() {
     int n, m, s, t;

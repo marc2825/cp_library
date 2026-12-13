@@ -1,6 +1,6 @@
 ---
 title: CSR Graph・静的隣接リスト
-documentation_of: //graph/csr_graph.hpp
+documentation_of: //graph_basic/csr_graph.hpp
 ---
 
 # CSR Graph・静的隣接リスト
@@ -11,7 +11,7 @@ documentation_of: //graph/csr_graph.hpp
 
 ```cpp
 #include <iostream>
-#include "graph/csr_graph.hpp"
+#include "graph_basic/csr_graph.hpp"
 int main() {
     cp::CSRGraph<int> graph(3, {{0, 1, 5}, {1, 1, 2}, {0, 1, 7}});
     std::cout << graph.edge_count() << " " << graph.arc_count() << "\n";
@@ -35,7 +35,7 @@ int main() {
 
 ## API・使用条件・計算量
 
-実体は`graph/csr_graph.hpp`、`graph_basic/csr_graph.hpp`も共通入口です。`CSRGraph<T=long long>`、頂点・論理辺ID・arc番号は0始まり。構築後の頂点／辺追加APIはありません。
+実体は`graph_basic/csr_graph.hpp`です（旧パス`graph/csr_graph.hpp`も転送します）。`CSRGraph<T=long long>`、頂点・論理辺ID・arc番号は0始まり。構築後の頂点／辺追加APIはありません。
 
 | API | 意味 |
 |---|---|

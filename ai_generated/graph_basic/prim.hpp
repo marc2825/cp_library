@@ -5,7 +5,7 @@
 #include <utility>
 #include <vector>
 #include "spanning_forest.hpp"
-#include "../graph/detail/distance.hpp"
+#include "detail/distance.hpp"
 
 // Docs: docs/graph_basic/prim.md
 namespace cp {

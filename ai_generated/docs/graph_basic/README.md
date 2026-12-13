@@ -9,7 +9,7 @@ documentation_of: //graph_basic/all.hpp
 
 | やりたいこと | 説明・usage | ヘッダ | 図解 |
 |---|---|---|---|
-| 静的隣接リスト・辺ID・逆向きarc | [CSR Graph](csr_graph.md) | [csr_graph.hpp](../../graph/csr_graph.hpp) | [辺の配置](../../visualizations/graph_basic/index.html#csr_graph) |
+| 静的隣接リスト・辺ID・逆向きarc | [CSR Graph](csr_graph.md) | [csr_graph.hpp](../../graph_basic/csr_graph.hpp) | [辺の配置](../../visualizations/graph_basic/index.html#csr_graph) |
 | 最小の辺数 | [BFS](bfs.md) | [bfs.hpp](../../graph_basic/bfs.hpp) | [FIFO](../../visualizations/graph_basic/index.html#bfs) |
 | 到達探索・行きがけ順・帰りがけ順 | [DFS](dfs.md) | [dfs.hpp](../../graph_basic/dfs.hpp) | [スタック](../../visualizations/graph_basic/index.html#dfs) |
 | 重み 0/1 の最短路 | [0-1 BFS](zero_one_bfs.md) | [zero_one_bfs.hpp](../../graph_basic/zero_one_bfs.hpp) | [deque](../../visualizations/graph_basic/index.html#zero-one) |
@@ -42,7 +42,7 @@ F-09で追加したCSRGraphは`Graph`との相互変換を提供します。既�
 
 ## 既存コードからの移行
 
-アルゴリズムの本体は `graph_basic/` に整理しました。`graph/bfs.hpp` 等の既存パスは新しい本体へ転送し、関数名・結果型は維持しています。共有の `Graph` と入力補助は `graph/graph.hpp`・`graph/input.hpp` に保持し、`graph_basic/` にも入口を用意しました。`tree/`、LowLink 等、`graph_theory/` の旧 API も引き続き利用できます。
+アルゴリズムの本体は `graph_basic/` に整理しました。共有の `Graph`・`CSRGraph` と入力補助も `graph_basic/graph.hpp`・`graph_basic/csr_graph.hpp`・`graph_basic/input.hpp` が本体です。`graph/bfs.hpp`・`graph/graph.hpp` 等の既存パスは転送だけの互換入口で、関数名・結果型は維持しています。`tree/`、LowLink 等、`graph_theory/` の旧 API も引き続き利用できます。
 
 今回の追加は `dfs_forest` と、Kruskal／Prim の個別ヘッダです。Bellman–Ford は元の辺列を直接走査し、孤立点の多いグラフでも各周に V 個の頂点を走査しないようにしました。同距離で選ぶ経路の順序は API の保証に含めません。
 

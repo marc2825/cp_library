@@ -1,5 +1,5 @@
 #include <iostream>
-#include "graph/csr_graph.hpp"
+#include "graph_basic/csr_graph.hpp"
 int main() {
     cp::CSRGraph<int> graph(3, {{0, 1, 5}, {1, 1, 2}, {0, 1, 7}});
     std::cout << graph.edge_count() << " " << graph.arc_count() << "\n";

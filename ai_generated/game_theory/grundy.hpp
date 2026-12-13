@@ -3,7 +3,7 @@
 #include <limits>
 #include <stdexcept>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 
 namespace cp {
 // Nonnegative values; large labels are ignored without allocating by their magnitude.

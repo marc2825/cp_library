@@ -2,7 +2,7 @@
 #include <optional>
 #include <stdexcept>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 #include "../combinatorial_optimization/general_matching.hpp"
 #include "../graph_flow/bipartite_vertex_cover.hpp"
 

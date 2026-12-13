@@ -24,7 +24,7 @@ python3 tools/cplib.py catalog --check
 - 既存のドキュメントfrontmatter、contestのheader_catalog、verifyのmanifestから名前・説明・API要約・制約・計算量を再利用します。
 - C++を正規表現で解析して全関数を公開APIと推測しません。個別関数・メソッドの契約は各ドキュメントを参照します。public_apiが空でもヘッダ単位の機能は登録済みです。
 - 新生成器は公開関数を定義し `__all__` に追加すると収集されます。日本語名・同義語の追加はfeature_catalog.pyのメタデータ表を更新してください。
-- `ai_generated/` の旧data_structure・graph_theoryもexperimentalとして収集します。`depricated/` はdeprecated、`completed/` は現在.gitkeepのみです。
+- `ai_generated/` の旧data_structure・graph_theory・graph（互換入口）もexperimentalとして収集します。`depricated/` はdeprecated、`completed/` は現在.gitkeepのみです。
 
 JSONの全パスは **リポジトリルートから** の相対パスです（`path_base=repository_root`）。
 FEATURES.mdへのリンク生成時に `ai_generated/` からの相対パスへ変換し、旧版への `../depricated/` も検査します。

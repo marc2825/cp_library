@@ -4,7 +4,7 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 #include "determinant_mod.hpp"
 
 namespace cp {

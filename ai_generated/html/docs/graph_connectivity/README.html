@@ -87,7 +87,7 @@
 <li>頂点・辺・向きの使用条件は assert。<code>NDEBUG</code> では無効になるため、利用者が入力条件を満たしてください（A・B・G 項目の多くは、向きや単純性の違反を <code>invalid_argument</code> で知らせます）。</li>
 <li>結果の公開配列は読み取り用です。入力グラフを変更したら再計算します。</li>
 </ul>
-<p>既存 <code>graph/low_link.hpp</code>・<code>graph/bipartite.hpp</code>・<code>graph/connected_components.hpp</code> は互換入口として残しています。共有 Graph は <code>graph/graph.hpp</code> のままで、3.7 や木、既存の二重辺／頂点連結成分と共用できます。<code>graph/all.hpp</code> からも今回の関数を利用できます。既存の二重連結分解は <a href="../graph_tree.html">グラフ・木ガイド</a> に記載しています。</p>
+<p>既存 <code>graph/low_link.hpp</code>・<code>graph/bipartite.hpp</code>・<code>graph/connected_components.hpp</code> は互換入口として残しています。共有 Graph は <code>graph_basic/graph.hpp</code> にあり、3.7 や木、二重辺／頂点連結成分（<code>two_edge_connected_components.hpp</code>・<code>biconnected_components.hpp</code>）と共用できます。<code>graph/all.hpp</code> からも今回の関数を利用できます。既存の二重連結分解は <a href="../graph_tree.html">グラフ・木ガイド</a> に記載しています。</p>
 <h2 id="動く使用例">動く使用例 <a class="heading-anchor" href="#動く使用例" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
 <li><a href="../../../examples/graph_connectivity/scc.cpp">SCC と同成分判定</a></li>

@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 namespace cp {
 // 独立集合による集合分割DP。係数は昇冪順。Ringは整数から構築可能な環。
 template<class Ring, class T> std::vector<Ring> chromatic_polynomial(const Graph<T>& g) {

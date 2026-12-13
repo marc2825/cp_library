@@ -18,11 +18,11 @@
 </header>
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#api使用条件計算量">API・使用条件・計算量</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
-<p class="doc-target">対象ファイル：<a href="../../../graph/csr_graph.hpp"><code>graph/csr_graph.hpp</code></a></p><h1 id="csr-graph静的隣接リスト">CSR Graph・静的隣接リスト</h1>
+<p class="doc-target">対象ファイル：<a href="../../../graph_basic/csr_graph.hpp"><code>graph_basic/csr_graph.hpp</code></a></p><h1 id="csr-graph静的隣接リスト">CSR Graph・静的隣接リスト</h1>
 <p>静的な隣接リストを、offset配列と連続したarc配列で保持します。元の辺は1回だけ保存し、無向辺の二方向は同じ論理辺IDを共有します。各頂点内のarcは入力順です。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
-#include &quot;graph/csr_graph.hpp&quot;
+#include &quot;graph_basic/csr_graph.hpp&quot;
 int main() {
     cp::CSRGraph&lt;int&gt; graph(3, {{0, 1, 5}, {1, 1, 2}, {0, 1, 7}});
     std::cout &lt;&lt; graph.edge_count() &lt;&lt; &quot; &quot; &lt;&lt; graph.arc_count() &lt;&lt; &quot;\n&quot;;
@@ -41,7 +41,7 @@ int main() {
 1
 </code></pre>
 <h2 id="api使用条件計算量">API・使用条件・計算量 <a class="heading-anchor" href="#api使用条件計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>実体は<code>graph/csr_graph.hpp</code>、<code>graph_basic/csr_graph.hpp</code>も共通入口です。<code>CSRGraph&lt;T=long long&gt;</code>、頂点・論理辺ID・arc番号は0始まり。構築後の頂点／辺追加APIはありません。</p>
+<p>実体は<code>graph_basic/csr_graph.hpp</code>です（旧パス<code>graph/csr_graph.hpp</code>も転送します）。<code>CSRGraph&lt;T=long long&gt;</code>、頂点・論理辺ID・arc番号は0始まり。構築後の頂点／辺追加APIはありません。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>

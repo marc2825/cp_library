@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include "basic_utility/grid.hpp"
-#include "graph/grid_bfs.hpp"
+#include "basic_utility/grid_bfs.hpp"
 int main() {
     std::vector<std::string> grid{"abc", "def"};
     for (const auto& row : cp::grid_rotate_clockwise(grid)) std::cout << row << "\n";

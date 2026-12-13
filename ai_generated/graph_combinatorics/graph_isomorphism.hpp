@@ -7,7 +7,7 @@
 #include <optional>
 #include <stdexcept>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 namespace cp {
 // exact yes/no。重みは無視し、向き/多重度/ループ/任意の頂点色を区別する。
 // 同時色精緻化 + individualization/backtracking。最悪は指数時間。

@@ -4,7 +4,7 @@
 // matroid subset search with separately written oracles, rank mod p, lattice search,
 // greedy bases over all permutations and subset minima of submodular functions.
 #include "combinatorial_optimization/all.hpp"
-#include "graph/graph.hpp"
+#include "graph_basic/graph.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>

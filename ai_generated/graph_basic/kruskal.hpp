@@ -4,7 +4,7 @@
 #include <numeric>
 #include <vector>
 #include "spanning_forest.hpp"
-#include "../graph/detail/distance.hpp"
+#include "detail/distance.hpp"
 #include "../union_find/disjoint_set_union.hpp"
 
 // Docs: docs/graph_basic/kruskal.md

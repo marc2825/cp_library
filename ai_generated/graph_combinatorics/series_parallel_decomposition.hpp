@@ -6,7 +6,7 @@
 #include <queue>
 #include <stdexcept>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 namespace cp {
 struct SeriesParallelDecomposition {
     enum class Kind { edge,series,parallel };

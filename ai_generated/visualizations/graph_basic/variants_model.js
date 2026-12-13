@@ -1002,7 +1002,7 @@
       allPaths: range(0, n).map(restorePath)}; // allPaths はテストが C++ の path(v) と比べるためのもの
   }
 
-  // ---- CSR（graph/csr_graph.hpp）。辺は入力順、各頂点の arc は offsets[v] 以上 offsets[v + 1] 未満に詰める ------------------------
+  // ---- CSR（graph_basic/csr_graph.hpp）。辺は入力順、各頂点の arc は offsets[v] 以上 offsets[v + 1] 未満に詰める ------------------------
   function csrGraph(input) {
     const g = readGraph(input, {maxN: 6, maxM: 8}), n = g.n, factor = g.directed ? 1 : 2;
     const offsets = Array(n + 1).fill(0), arcs = Array(g.edges.length * factor).fill(null);

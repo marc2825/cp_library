@@ -2,7 +2,7 @@
 // 説明: docs/graph_combinatorics/euler_circuit_count.md
 #include <stdexcept>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 #include "determinant_mod.hpp"
 namespace cp {
 // 始点 root の辺ID列を数える。first_edge>=0 は先頭の辺を固定。素数法。

@@ -358,7 +358,7 @@
     }),
     variant("block_cut_tree", G_LOW, {
       title: "Block-Cut Tree（2 重頂点連結成分）", keywords: "block cut tree ブロックカット木 biconnected 二重頂点連結 関節点 edge stack",
-      name: "block_cut_tree", source: "../../graph/biconnected_components.hpp",
+      name: "block_cut_tree", source: "../../graph_connectivity/biconnected_components.hpp",
       fields: [nField(8), UNDIRECTED_EDGES], stageNote: "Lowlink の DFS 木をたどり直して辺を積み、low[子] ≥ ord[親] で親の辺までを 1 つのブロックとして取り出す",
       resultLabels: {blocks: "blocks", forest_size: "forest.size()", forest_edge_count: "forest.edge_count()"},
       examples: [

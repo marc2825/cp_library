@@ -5,7 +5,7 @@ documentation_of: //graph_basic/graph.hpp
 
 # Graph と Edge
 
-`cp::Graph<T=long long>` はグラフ表現、`cp::Edge<T=long long>` は `{from,to,cost,idx}` を保持します。共有の本体は [graph/graph.hpp](../../graph/graph.hpp)、3.7 の入口は [graph_basic/graph.hpp](../../graph_basic/graph.hpp) です。
+`cp::Graph<T=long long>` はグラフ表現、`cp::Edge<T=long long>` は `{from,to,cost,idx}` を保持します。本体は [graph_basic/graph.hpp](../../graph_basic/graph.hpp) です（旧パス `graph/graph.hpp` も同じ本体を読み込みます）。
 
 | API | 意味・計算量 |
 |---|---|

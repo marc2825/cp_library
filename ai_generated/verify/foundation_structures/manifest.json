@@ -22,7 +22,7 @@
       "id": "F-09",
       "mode": "csr_graph",
       "title": "CSR Graph・静的隣接リスト",
-      "header": "graph/csr_graph.hpp",
+      "header": "graph_basic/csr_graph.hpp",
       "doc": "graph_basic/csr_graph.md",
       "example": "graph_basic/csr_graph.cpp",
       "output": "3 6\n0 0\n1 4\n1 3\n2 1\n1\n"

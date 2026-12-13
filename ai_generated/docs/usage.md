@@ -136,6 +136,25 @@ cplib snippet fenwick modint --check -o library_two.hpp
 
 カテゴリの `all.hpp` は探索・試作時に便利です。提出コードのサイズやコンパイル時間を抑えるなら、実際に使う個別ヘッダへ絞ります。bundleは未使用関数やクラスを削るツールではなく、指定したincludeを展開します。
 
+## 旧ディレクトリ（data_structure/・graph_theory/・graph/）
+
+この 3 つは以前の構成のパスです。既存のコードがそのままコンパイルできるように残していますが、新しいコードでは各カテゴリのヘッダを使ってください。機能カタログでは `experimental`（旧構成）に分類しています。同じ機能の実装を二重に持つことはせず、旧パスは新しい本体を読み込むだけにしています。
+
+| ディレクトリ | 中身 | 新しい入口 |
+|---|---|---|
+| `graph/` | 転送だけ（`graph/all.hpp` は一括 include） | `graph_basic/`（`Graph`・`CSRGraph`・入力補助も含む）・`graph_connectivity/`・`basic_utility/grid_bfs.hpp` |
+| `graph_theory/` | 旧 `Graph`／`Tree` クラスの互換層（`detail/legacy_*.hpp`。中身は新しい関数の呼び出し）と転送 | `graph_basic/`・`tree/`（[移行表](graph_tree.md#旧apiからの移行)） |
+| `data_structure/` | 転送 5 件（`UnionFind`・`disjoint_set_union`・`segment_tree`・`segtree_beats`・`DynamicConectivity`）と、下の 4 件 | 下の表 |
+
+`data_structure/` に実装が残っている 4 件は、新しいカテゴリに同じものがないか、旧 API の公開メンバまで残す必要があるものです。
+
+| ファイル | 残している理由 | 新しいコードで使うもの |
+|---|---|---|
+| `binary_indexed_tree.hpp` | 公開メンバ `n`・`bit`・`val` を互換のまま残すため | [`range_query/fenwick_tree.hpp`](range_query/fenwick_tree.md) |
+| `ConvexHullTrick.hpp` | 直線を任意の順に追加できる CHT（KACTL の LineContainer 系）。x の範囲を決めずに使える | 区間への線分追加や x 座標が決まっているなら [`dp_optimization/li_chao_tree.hpp`](dp_optimization/li_chao_tree.md) |
+| `cartesian_tree.hpp` | 同じ機能のヘッダがほかにない | — |
+| `radix_heap_iwiwi.hpp` | 外部由来のコード（[出典と変更点](development_records/provenance.md)）。`ordered_structure/radix_heap.hpp` と `graph_basic/radix_heap_dijkstra.hpp` が内部で使う | [`ordered_structure/radix_heap.hpp`](ordered_structure/radix_heap.md) |
+
 ## VS Codeでincludeを補完する
 
 VS Codeで開いている **問題用フォルダ** のターミナルで実行します。

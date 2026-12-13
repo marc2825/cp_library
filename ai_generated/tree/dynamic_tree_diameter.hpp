@@ -7,7 +7,7 @@
 #include <utility>
 #include <vector>
 #include "static_top_tree.hpp"
-#include "../graph/detail/distance.hpp"
+#include "../graph_basic/detail/distance.hpp"
 namespace cp {
 template<class T> struct DynamicTreeDiameterResult {T length=T(0);int first=-1,second=-1;};
 template<class T> struct TreeDiameterSpec {

@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 
 namespace cp {
 struct VizingEdgeColoring { int max_degree=0,color_count=0; std::vector<int> color; };

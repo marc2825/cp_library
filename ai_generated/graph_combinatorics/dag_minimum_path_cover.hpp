@@ -1,7 +1,7 @@
 #pragma once
 // 説明: docs/graph_combinatorics/dag_minimum_path_cover.md
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 #include "../graph_connectivity/dag_reachability.hpp"
 #include "../graph_flow/bipartite_matching.hpp"
 namespace cp {

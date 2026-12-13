@@ -5,7 +5,7 @@ documentation_of: //basic_utility/grid.hpp
 
 # グリッド共通処理（F-15）
 
-4／8近傍、境界判定、転置、90度単位の回転を共有します。既存[grid_bfs](../../graph/grid_bfs.hpp)も方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。
+4／8近傍、境界判定、転置、90度単位の回転を共有します。既存[grid_bfs](../../basic_utility/grid_bfs.hpp)も方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。
 
 ## 使用例
 
@@ -14,7 +14,7 @@ documentation_of: //basic_utility/grid.hpp
 #include <string>
 #include <vector>
 #include "basic_utility/grid.hpp"
-#include "graph/grid_bfs.hpp"
+#include "basic_utility/grid_bfs.hpp"
 int main() {
     std::vector<std::string> grid{"abc", "def"};
     for (const auto& row : cp::grid_rotate_clockwise(grid)) std::cout << row << "\n";

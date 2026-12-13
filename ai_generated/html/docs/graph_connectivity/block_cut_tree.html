@@ -34,7 +34,7 @@ int main() {
 </code></pre>
 <p>出力: <code>2 6 5</code>。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>graph/biconnected_components.hppに既に完成した公開APIがあったため、新しい入口と説明/検証だけを追加。DFSのlow[child]&gt;=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。</p>
+<p>biconnected_components.hpp（旧パス graph/biconnected_components.hpp）に既に完成した公開APIがあったため、新しい入口と説明/検証だけを追加。DFSのlow[child]&gt;=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。</p>
 <p>O(N+M)時間・領域。</p>
 <h2 id="問題例検証参考資料">問題例・検証・参考資料 <a class="heading-anchor" href="#問題例検証参考資料" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../graph_a/references.html">一次資料・対象ごとの問題例</a>。<code>python3 verify/run_graph_a.py</code> / <code>--sanitize</code> で単独/重複include、複数翻訳単位、使用例、独立した全探索/素朴解と比較します。<a href="../graph_a/README.html">検証範囲</a>。オンラインACは未確認です。</p>

@@ -30,7 +30,7 @@ int main() {
 
 ## 原理・計算量
 
-graph/biconnected_components.hppに既に完成した公開APIがあったため、新しい入口と説明/検証だけを追加。DFSのlow[child]>=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。
+biconnected_components.hpp（旧パス graph/biconnected_components.hpp）に既に完成した公開APIがあったため、新しい入口と説明/検証だけを追加。DFSのlow[child]>=ord[parent]で辺スタックからブロックを取り出し、各所属を森の辺とする。
 
 O(N+M)時間・領域。
 

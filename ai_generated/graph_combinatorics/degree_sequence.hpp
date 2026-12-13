@@ -5,7 +5,7 @@
 #include <queue>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 
 namespace cp {
 // Erdos-Gallai; simple undirected graph, including empty graph. O(n log n).

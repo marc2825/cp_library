@@ -56,7 +56,7 @@
     }
   ],
   "extra_headers": [
-    "graph/grid_bfs.hpp"
+    "basic_utility/grid_bfs.hpp"
   ],
   "verification": "local-only"
 }

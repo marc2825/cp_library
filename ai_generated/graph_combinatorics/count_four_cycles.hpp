@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
-#include "../graph/graph.hpp"
+#include "../graph_basic/graph.hpp"
 #include "../combinatorial_optimization/detail/arithmetic.hpp"
 namespace cp {
 // 単純無向グラフ。弦があっても長さ4の閉路として数える。

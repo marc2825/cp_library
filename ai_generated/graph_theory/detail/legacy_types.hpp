@@ -5,7 +5,7 @@
 #include <cstddef>
 #include <utility>
 #include <vector>
-#include "../../graph/graph.hpp"
+#include "../../graph_basic/graph.hpp"
 
 // 旧ヘッダ間で型を共有する。新しいコードでは cp::Graph / cp::Edge を使う。
 template <class T = long long>

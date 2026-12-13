@@ -19,13 +19,13 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../basic_utility/grid.hpp"><code>basic_utility/grid.hpp</code></a></p><h1 id="グリッド共通処理f-15">グリッド共通処理（F-15）</h1>
-<p>4／8近傍、境界判定、転置、90度単位の回転を共有します。既存<a href="../../../graph/grid_bfs.hpp">grid_bfs</a>も方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。</p>
+<p>4／8近傍、境界判定、転置、90度単位の回転を共有します。既存<a href="../../../basic_utility/grid_bfs.hpp">grid_bfs</a>も方向配列と境界判定を使います。BFSの探索自体は既存実装を保持しています。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 #include &quot;basic_utility/grid.hpp&quot;
-#include &quot;graph/grid_bfs.hpp&quot;
+#include &quot;basic_utility/grid_bfs.hpp&quot;
 int main() {
     std::vector&lt;std::string&gt; grid{&quot;abc&quot;, &quot;def&quot;};
     for (const auto&amp; row : cp::grid_rotate_clockwise(grid)) std::cout &lt;&lt; row &lt;&lt; &quot;\n&quot;;
