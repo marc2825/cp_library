@@ -1,6 +1,9 @@
 #pragma once
 #include "../basic_utility/binary_rational.hpp"
 #include "common.hpp"
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
 #include <vector>
 namespace cp::numerical {
 struct QuadraticRoots {

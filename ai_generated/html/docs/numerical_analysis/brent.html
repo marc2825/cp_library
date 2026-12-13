@@ -23,12 +23,12 @@
 <p>逆二次補間・割線の候補を進行条件で採否し、不適切な候補では二分法へ戻る。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>brent(f, lower, upper, RootOptions)</code> → RootResult。</p>
-<p>RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。Newtonは微分0・停滞・循環を失敗として返し、区間保証なし。二分/Brentは有限の連続関数・符号反転が前提で、x_toleranceによる停止も可能。コールバック例外は伝播。</p>
-<p><code>brent(f,lower,upper,RootOptions)</code>。二分法と同じ連続性・異符号区間の条件です。端点の関数値による割線補間、3つの異なる関数値による逆二次補間を候補にします。候補が区間の十分内側にあり、以前のステップより十分小さい場合だけ採用し、それ以外は二分します。</p>
+<p>RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。Brent法は有限の連続関数と端点の符号反転が前提で、x_toleranceによる停止も可能。コールバック例外は伝播。</p>
+<p><code>brent(f,lower,upper,RootOptions)</code>。二分法と同じ連続性・異符号区間の条件です。端点の関数値による割線補間、3つの異なる関数値による逆二次補間を候補にします。候補は、有限で (3a+b)/4 と b の間（両端を含まない）にあり、|s−b| が前回二分したなら |b−c|/2 未満、前回補間したなら |c−d|/2 未満で、比べる2点（b,c または c,d）が x_tolerance で almost_equal でないときだけ採用し、それ以外は二分します。b は残差が小さい側の端点、a は反対側、c・d は1つ・2つ前の b です。</p>
 <p>異符号区間を保持しながら根の近くで加速します。停止した <code>root</code> は残差が小さい側の端点です。<code>criterion</code> と許容誤差の意味は<a href="bisection.html">二分法</a>と共通です。</p>
 <p>RootOptionsの既定はx_tolerance={1e−12,1e−12}、value_tolerance=0、max_iterations=128、max_evaluations=512。RootResultはstatus/criterion/root/value/lower/upper/iterations/evaluations/bracketedを持ちます。評価前に終了した場合valueはNaNです。max_iterations/max_evaluations、丸め停止stagnation、非有限評価non_finite、異符号でないinvalid_bracketを区別します。callbackからの例外はそのまま伝播します。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
-<p>反復I・関数/導関数の評価費用FとしてO(IF)、O(1)追加領域。反復上限はoptionsで指定。</p>
+<p>反復I・評価費用FとしてO(IF)、O(1)追加領域。反復上限はoptionsで指定。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &quot;numerical_analysis/root_finding.hpp&quot;
 #include &lt;iomanip&gt;
@@ -48,7 +48,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>微分を用意できない連続関数の区間求根。 特定ジャッジでのオンラインACは未確認です。</p>
-<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>と<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
+<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>・<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>・<a href="../../../verify/numerical_analysis/random_test.cpp">乱択テスト</a>で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/brent.md">docs/numerical_analysis/brent.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

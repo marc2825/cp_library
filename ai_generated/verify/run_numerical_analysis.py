@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Y: numerical APIs, exact and high-precision oracles, examples, and header integration."""
+"""Y: numerical APIs, exact and high-precision oracles, examples, and header integration.
+
+Also (issue #3 review): every numerical_analysis header includes its own standard headers, each doc shows its
+example once and the output it prints, and random_test.cpp runs ~530k checks against exact oracles."""
 import argparse
 import json
 import os
@@ -11,6 +14,8 @@ import shlex
 import subprocess
 import tempfile
 from urllib.parse import unquote
+
+from include_check import check_includes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -141,6 +146,11 @@ def main():
     flags = shlex.split(args.compiler) + ['-std=c++17', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-I', ROOT]
     runtime = ['-O1', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover=all', '-fno-omit-frame-pointer', '-fno-pie', '-no-pie'] if args.sanitize else ['-O2']
     headers = sorted({e['header'] for e in entries} | {'basic_utility/binary_rational.hpp', 'numerical_analysis/all.hpp'})
+    own = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'numerical_analysis').glob('*.hpp'))
+    assert set(own) <= set(headers), sorted(set(own) - set(headers))
+    check_includes(ROOT, own)  # 使う std:: の名前の標準ヘッダを各ヘッダ自身が include する（#53）
+    docs = sorted(p.name for p in (ROOT / 'docs/numerical_analysis').glob('*.md'))
+    assert docs == sorted(['README.md', 'references.md'] + [e['doc'].split('/', 1)[1] for e in entries]), docs
     for header in headers:
         for extra in [[], ['-DNDEBUG']]:
             run(flags + extra + ['-x', 'c++', '-fsyntax-only', '-'], input=f'#include "{header}"\n#include "{header}"\nint main(){{}}\n')
@@ -162,15 +172,22 @@ def main():
             source = ROOT / 'examples' / e['example']
             doc = (ROOT / 'docs' / e['doc']).read_text()
             assert 'documentation_of: //' + e['header'] in doc
-            assert re.search(r'```cpp\n(.*?)```', doc, re.S).group(1) == source.read_text(), e['doc']
+            blocks = re.findall(r'```cpp\n(.*?)```', doc, re.S)
+            assert len(blocks) == 1 and blocks[0] == source.read_text(), e['doc']
+            shown = re.findall(r'^出力:\n\n```text\n(.*?)```', doc, re.S | re.M)
+            assert len(shown) == 1, (e['doc'], 'the doc must show the example output once')
+            same = lambda x: [line.rstrip() for line in x.rstrip('\n').split('\n')]
+            assert same(shown[0]) == same(e['output']), (e['doc'], shown[0], e['output'])
             output = run([compile(source, e['mode'])])
             assert output == e['output'], (e['mode'], output)
             observed[e['mode']] = output.split()
         assert observed == json.loads((ROOT / 'verify/numerical_analysis/visualization_expected.json').read_text())
-        print('all-category translation units and 11 documented/visualization examples passed', flush=True)
+        print(f'{len(own)} headers with their own standard includes, all-category translation units and '
+              f'{len(entries)} documented/visualization examples (doc code, shown output) passed', flush=True)
         for extra in [[], ['-DNDEBUG']]:
-            for name in ['unit_test']:
-                print(run([compile(ROOT / f'verify/numerical_analysis/{name}.cpp', name, extra)]).strip(), flush=True)
+            for name in ['unit_test', 'random_test']:
+                label = ('release ' if extra else 'debug ') if name == 'random_test' else ''
+                print(label + run([compile(ROOT / f'verify/numerical_analysis/{name}.cpp', name, extra)]).strip(), flush=True)
             independent(compile, extra, run)
     links(entries)
 

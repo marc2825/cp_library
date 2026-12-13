@@ -17,7 +17,7 @@ documentation_of: //numerical_analysis/integration.hpp
 
 `simpson(f,a,b,n)` のnは正の偶数の小区間数です。h=(b−a)/nとして、重み1,4,2,…,4,1の和へh/3を掛けます。`evaluations=n+1`、`panels=n/2`。a=bなら評価せず0、a>bなら積分の符号が反転します。
 
-`converged` は指定された等間隔評価の完了を表し、誤差目標の達成を意味しません。`error_estimate` は未設定です。十分滑らかな関数では誤差はO(h⁴)、等間隔の三次以下の多項式には数学的に厳密ですが丸め誤差は残ります。格子点が丸めで重なる場合は `stagnation`。
+`converged` は指定された等間隔評価の完了を表し、誤差目標の達成を意味しません。`error_estimate` は未設定です。十分滑らかな関数では誤差はO(h⁴)、等間隔の三次以下の多項式には数学的に厳密ですが丸め誤差は残ります。格子点が丸めで重なる場合やhが0にunderflowした場合は `stagnation`。途中で止まったときは value=0・panels=0 で、evaluationsはそこまでの評価数（失敗した評価を含む）です。
 
 小さい区間幅と大きい関数値の積は指数を分離して計算し、和には補償和を使います。それでも途中の積や総和が表現不能なら `non_finite` になります。
 
@@ -49,4 +49,4 @@ int main() {
 
 滑らかな曲線下の面積や固定メッシュ積分。 特定ジャッジでのオンラインACは未確認です。
 
-[検証runner](../../verify/run_numerical_analysis.py)と[境界・比較テスト](../../verify/numerical_analysis/unit_test.cpp)で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは[カテゴリREADME](README.md)を参照してください。
+[検証runner](../../verify/run_numerical_analysis.py)・[境界・比較テスト](../../verify/numerical_analysis/unit_test.cpp)・[乱択テスト](../../verify/numerical_analysis/random_test.cpp)で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは[カテゴリREADME](README.md)を参照してください。

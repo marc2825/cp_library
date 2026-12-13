@@ -24,7 +24,7 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>KahanSum</code> / <code>CompensatedSum</code> のadd/value/clear、<code>compensated_sum(first,last)</code>。</p>
 <p>有限値。非有限入力はinvalid_argument、途中overflowはoverflow_error。失敗したaddは状態を保つ。どちらも全ての順序で正しく丸められた和を保証しない。fast-math不可。</p>
-<p><code>KahanSum</code> と <code>CompensatedSum</code> は add(long double)、value()、clear() を公開します。<code>compensated_sum(first,last)</code> は反復子区間のNeumaier補償和です。どちらも空和は0、有限入力のみ。内部overflowでは例外を投げ、失敗したaddは元の状態を維持します。</p>
+<p><code>KahanSum</code> と <code>CompensatedSum</code> は add(long double)、value()、clear() を公開します。<code>compensated_sum(first,last)</code> は反復子区間のNeumaier補償和です。どちらも空和は0、有限入力のみ。内部overflowでは例外を投げ、失敗したaddは元の状態を維持します。KahanSumは新しい和と補正値が非有限のとき、CompensatedSumはそれに加えてvalue()に当たる和＋補正値が非有限のときもoverflow_errorです。</p>
 <p>Kahanは前回加算で失われた量を次の入力から引きます。Neumaierは累積値と入力のどちらが大きいかに応じて誤差を回収するため、1e30,1,−1e30のような例でも1を保持します。ただし任意順序・任意入力で正確な最終丸めを保証しません。<code>-ffast-math</code> のような式の再結合を許す設定では補償式が壊れます。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>1追加O(1)、列nでO(n)、O(1)領域。</p>
@@ -49,7 +49,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>多数の面積・確率・重みの合算。 特定ジャッジでのオンラインACは未確認です。</p>
-<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>と<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
+<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>・<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>・<a href="../../../verify/numerical_analysis/random_test.cpp">乱択テスト</a>で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/summation.md">docs/numerical_analysis/summation.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

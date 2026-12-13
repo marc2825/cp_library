@@ -2,6 +2,10 @@
 #include "../basic_utility/binary_rational.hpp"
 #include "../basic_utility/detail/rational_polynomial.hpp"
 #include "common.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <limits>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 namespace cp::numerical {

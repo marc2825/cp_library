@@ -13,7 +13,7 @@ documentation_of: //numerical_analysis/stable_arithmetic.hpp
 
 `log_sum_exp(vector<long double>)`。
 
-空・全て−∞は−∞、+∞を含めば+∞、NaNは拒否。指数のunderflowは寄与0として扱う。最終値が表現範囲外ならoverflow_error。
+空・全て−∞は−∞、+∞を含めば+∞、NaNはinvalid_argument（±∞より先に検査）。指数のunderflowは寄与0として扱う。最終値が表現範囲外ならoverflow_error。
 
 `log_sum_exp(values)` は log(Σexp(values[i])) を返します。m=max(values)を引き、m+log(Σexp(x−m))へ変形して指数のoverflowを避けます。最大項を1個取り除いた補償和に `log1p` を適用するため、残りの寄与が小さい場合にも対応します。
 
@@ -46,4 +46,4 @@ int main() {
 
 対数尤度、対数空間DP、確率の混合。 特定ジャッジでのオンラインACは未確認です。
 
-[検証runner](../../verify/run_numerical_analysis.py)と[境界・比較テスト](../../verify/numerical_analysis/unit_test.cpp)で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは[カテゴリREADME](README.md)を参照してください。
+[検証runner](../../verify/run_numerical_analysis.py)・[境界・比較テスト](../../verify/numerical_analysis/unit_test.cpp)・[乱択テスト](../../verify/numerical_analysis/random_test.cpp)で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは[カテゴリREADME](README.md)を参照してください。

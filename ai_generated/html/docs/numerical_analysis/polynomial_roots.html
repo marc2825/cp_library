@@ -24,9 +24,9 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>real_polynomial_roots(vector&lt;long double&gt;, options)</code>、<code>isolate_real_roots(vector&lt;BigRational&gt;,options)</code>。係数は昇べき順。</p>
 <p>実際の二進係数を厳密に有理数へ変換。異なる実根を一度ずつ数え、重複度は返さない。全0はall_real。根区間は(a,b]、完全一致は一点。予算超過でも未分離clusterのcountを含め全根を保持。valueは近似値で、証明は有理区間。</p>
-<p>係数は定数項から昇べき順です。末尾の0は除去します。<code>real_polynomial_roots</code> は受け取ったlong doubleの実際の二進値を厳密な有理数に変換し、<code>isolate_real_roots</code> と同じ実体を使います。10進入力の理想値に対する証明ではありません。有限体の根計算とは別APIで、Boostヘッダが必要です。</p>
-<p>f/gcd(f,f′)で重根を除いた多項式のSturm列を作り、0を除いた符号変化数V(a)−V(b)で区間(a,b]の相異なる実根数を厳密に数えます。Cauchy上界の内側に全根を囲み、区間を二分します。1根かつ幅≤absolute+relative*max(|a|,|b|)なら分離完了。右端がその根に一致すればlower=upperの一点区間です。近い2根を許容誤差で同じ根にまとめません。</p>
-<p>結果は <code>distinct_roots</code>、<code>subdivisions</code> と昇順の <code>intervals</code>。区間ごとにlower/upper/count/valueがあります。valueは中点の近似であり、count&gt;1のclusterでは特定の根を近似しません。<code>max_subdivisions</code> を使い切ると <code>max_iterations</code> になり、全未処理区間もcount付きで返します。count=1でも予算終了時には幅が許容誤差を満たさない場合があります。近似がoverflowしたときは <code>non_finite</code> ですが、有理区間は保持します。全0はall_real、非零定数は空列です。</p>
+<p>係数は定数項から昇べき順です。末尾の0は除去します。<code>real_polynomial_roots</code> は受け取ったlong doubleの実際の二進値を厳密な有理数に変換し、<code>isolate_real_roots</code> と同じ実体を使います。10進入力の理想値に対する証明ではありません。非有限な係数はinvalid_argumentです。有限体の根計算とは別APIで、Boostヘッダが必要です。</p>
+<p>f/gcd(f,f′)で重根を除いた多項式のSturm列を作り、0を除いた符号変化数V(a)−V(b)で区間(a,b]の相異なる実根数を厳密に数えます。Cauchy上界の内側に全根を囲み、区間を二分します。1根かつ幅≤absolute+relative*max(|a|,|b|)なら分離完了。toleranceの既定は{1e−12,1e−12}で、{0,0}では無理数根が分離完了せず <code>max_iterations</code> になります。右端がその根に一致すればlower=upperの一点区間です。近い2根を許容誤差で同じ根にまとめません。</p>
+<p>結果は <code>distinct_roots</code>、<code>subdivisions</code> と昇順の <code>intervals</code>。区間ごとにlower/upper/count/valueがあります。valueは中点の近似であり、count&gt;1のclusterでは特定の根を近似しません。<code>max_subdivisions</code> を使い切ると <code>max_iterations</code> になり、全未処理区間もcount付きで返します。count=1でも予算終了時には幅が許容誤差を満たさない場合があります。近似がoverflowしたときは <code>non_finite</code>（<code>max_iterations</code> より優先）ですが、有理区間は保持します。全0はall_real、非零定数は空列です。</p>
 <p>次数上限超過はlength_error。厳密演算のbit数は増大し得るので、大次数の高速数値固有値法の代用にはしません。特に小さい許容誤差と極端な係数は、次数が低くても重くなります。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>次数d、細分化SとしてO((S+1)d²)回の有理演算、O(d²)領域。bit成長は別。既定max_degree=64、max_subdivisions=100000は厳密な時間・メモリ予算ではない。</p>
@@ -48,7 +48,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>低次数多項式の全実根、重根・接触を含む交点の分離。 特定ジャッジでのオンラインACは未確認です。</p>
-<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>と<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
+<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>・<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>・<a href="../../../verify/numerical_analysis/random_test.cpp">乱択テスト</a>で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/polynomial_roots.md">docs/numerical_analysis/polynomial_roots.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

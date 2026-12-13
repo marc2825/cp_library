@@ -1,5 +1,10 @@
 #pragma once
 #include "stable_arithmetic.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 namespace cp::numerical {
 struct TridiagonalResult {

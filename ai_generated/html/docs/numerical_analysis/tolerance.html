@@ -24,7 +24,7 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>ErrorTolerance{absolute,relative}</code>、<code>almost_equal(a,b,tolerance)</code>。</p>
 <p>|a−b| ≤ absolute+relative·max(|a|,|b|)。許容誤差は有限・非負。NaNは常にfalse、同一の無限大はtrue。比較は非推移的なのでsort順序や同値関係として使わない。幾何の絶対Toleranceとは別API。</p>
-<p><code>ErrorTolerance{absolute,relative}</code> の既定は両方1e−12です。validate()は有限・非負を検査し、threshold(scale)はabsolute+relative*abs(scale)を返します。threshold自体はoverflowで∞となる場合があります。</p>
+<p><code>ErrorTolerance{absolute,relative}</code> の既定は両方1e−12です。コンストラクタとvalidate()は有限・非負を検査し（違反はinvalid_argument。almost_equalも最初にvalidateします）、threshold(scale)はabsolute+relative*abs(scale)を返します。threshold自体はoverflowで∞となる場合があります。</p>
 <p><code>almost_equal(a,b,tolerance)</code> は差のoverflowを避けて比較します。NaNは常にfalse、同じ符号の無限大同士はtrue、有限値と無限大はfalse。0付近には絶対誤差、大きい値には相対誤差を使います。非推移的なので、連想配列の同値判定や比較関数には使えません。幾何の向き・交差判定には<a href="../computational_geometry/robust_predicates.html">厳密な幾何判定</a>を使用します。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>O(1)時間・領域。</p>
@@ -43,7 +43,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>数値結果の比較と反復の停止判定。 特定ジャッジでのオンラインACは未確認です。</p>
-<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>と<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
+<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>・<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>・<a href="../../../verify/numerical_analysis/random_test.cpp">乱択テスト</a>で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/tolerance.md">docs/numerical_analysis/tolerance.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

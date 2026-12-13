@@ -25,7 +25,7 @@
 <p><code>quadratic_roots(a,b,c)</code> → status / all_real / roots。</p>
 <p>a=0の一次・定数へ退化可。重根は1回、昇順。判別式の符号は入力の二進値をBigRationalへ変換して厳密判定。根は近似値で、normalizationのunderflow・表現範囲外はnon_finite。</p>
 <p><code>quadratic_roots(a,b,c)</code> は a x²+b x+c=0 の実根を昇順で返します。一次式・定数式へ退化しても呼び出せます。全0では <code>all_real=true</code>、実根がなければ空列、二重根は1回です。相異なる根でも丸め後の近似値が同じになる場合があります。</p>
-<p>判別式の符号は入力の二進値をBigRationalへ変換して厳密に判定します。正なら係数を最大絶対値でスケーリングし、q=−(b+copysign(√D,b))/2、根をq/aとc/qで求めます。通常の解の公式で生じる、近い二数の減算を避けます。係数のスケーリングや判別式の近似がunderflowした場合は <code>non_finite</code>。近似根の精度を一律に保証するAPIではありません。Boostヘッダが必要です。</p>
+<p>判別式の符号は入力の二進値をBigRationalへ変換して厳密に判定します。正なら係数を最大絶対値でスケーリングし、q=−(b+copysign(√D,b))/2、根をq/aとc/qで求めます。通常の解の公式で生じる、近い二数の減算を避けます。係数のスケーリングや判別式の近似がunderflowした場合、根がoverflowした場合は <code>non_finite</code> で、rootsは空です。実根がない場合（<code>converged</code> の空列）とはstatusで区別してください。近似根の精度を一律に保証するAPIではありません。Boostヘッダが必要です。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>O(1)回の多倍長演算、bit費用は入力の指数と仮数に依存。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
@@ -46,7 +46,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>放物線との交点、運動の到達時刻。 特定ジャッジでのオンラインACは未確認です。</p>
-<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>と<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
+<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>・<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>・<a href="../../../verify/numerical_analysis/random_test.cpp">乱択テスト</a>で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/quadratic.md">docs/numerical_analysis/quadratic.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>
