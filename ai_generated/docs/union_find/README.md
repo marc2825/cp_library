@@ -52,5 +52,10 @@ python3 verify/run_union_find.py --sanitize
 - [D-10：DSU callback / Rollback data](rollback_disjoint_set_union_with_data.md) / [図解](../../visualizations/union_find/index.html#rollback_disjoint_set_union_with_data)
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
-- [非可換群上のPotentialized DSU](./group_potentialized_disjoint_set_union.md)（D-20） / [図解](../../visualizations/union_find/index.html#group_potentialized_disjoint_set_union)
-- [Fully Dynamic Connectivity](./fully_dynamic_connectivity.md)（D-21） / [図解](../../visualizations/union_find/index.html#fully_dynamic_connectivity)
+
+## 動的・永続・多次元データ構造（D-20〜D-35）
+
+次の2項目は[動的・永続・多次元データ構造の検証](../data_structure_advanced/README.md)（`make verify-data-structure-advanced`）で検証しています。
+
+- [非可換群上のPotentialized DSU](group_potentialized_disjoint_set_union.md)（D-20） / [図解](../../visualizations/union_find/index.html#group_potentialized_disjoint_set_union)：群の順序を保持する差分制約、矛盾判定。
+- [Fully Dynamic Connectivity](fully_dynamic_connectivity.md)（D-21） / [図解](../../visualizations/union_find/index.html#fully_dynamic_connectivity)：ETTの全域森・小成分の代替辺走査、多重辺・自己ループ。

@@ -80,10 +80,12 @@ node verify/visualizations/ordered_structure_variants_model_test.js
 
 [共通の検証・共有設計](../data_structure_extensions/README.md)。`make verify-data-structure-extensions`。
 
-次の5項目は[動的・永続・多次元データ構造の検証](../data_structure_advanced/README.md)（`python3 verify/run_data_structure_advanced.py`）で検証しています。
+## 動的・永続・多次元データ構造（D-20〜D-35）
 
-- [RBST-based Segment Tree](./rbst_segment_tree.md)（D-23）
-- [Dynamic Rank/Select Bit Vector](./dynamic_bit_vector.md)（D-29）
-- [Measured Persistent Finger Tree](./finger_tree.md)（D-30）
-- [Partially Retroactive Priority Queue](./partially_retroactive_priority_queue.md)（D-31）
-- [Fully Persistent Lazy RBST](./persistent_lazy_rbst.md)（D-32）
+次の5項目は[動的・永続・多次元データ構造の検証](../data_structure_advanced/README.md)（`make verify-data-structure-advanced`）で検証しています。
+
+- [RBST-based Segment Tree](rbst_segment_tree.md)（D-23） / [図解](../../visualizations/ordered_structure/index.html#rbst_segment_tree)：動的列の点更新・区間積・反転・split/concat。
+- [Dynamic Rank/Select Bit Vector](dynamic_bit_vector.md)（D-29） / [図解](../../visualizations/ordered_structure/index.html#dynamic_bit_vector)：挿入・削除・rank/select、ノードを再利用。
+- [Measured Persistent Finger Tree](finger_tree.md)（D-30） / [図解](../../visualizations/ordered_structure/index.html#finger_tree)：計測付き永続2–3木、両端・split/concat。
+- [Partially Retroactive Priority Queue](partially_retroactive_priority_queue.md)（D-31） / [図解](../../visualizations/ordered_structure/index.html#partially_retroactive_priority_queue)：bridge法、登録時刻で過去操作を編集、更新O(log m)。
+- [Fully Persistent Lazy RBST](persistent_lazy_rbst.md)（D-32） / [図解](../../visualizations/ordered_structure/index.html#persistent_lazy_rbst)：完全永続の列、monoid作用・反転、過去版の分岐。
