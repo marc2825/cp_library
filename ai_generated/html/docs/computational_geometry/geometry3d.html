@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../computational_geometry/geometry3d.hpp"><code>computational_geometry/geometry3d.hpp</code></a></p><h1 id="三次元幾何h-24">三次元幾何（H-24）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../geometry_extensions/README.html">H全22項目</a> / <a href="../../../computational_geometry/geometry3d.hpp">実装</a> / <a href="../../../visualizations/geometry_extensions/index.html#geometry3d">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../geometry_extensions/README.html">H全22項目</a> / <a href="../../../computational_geometry/geometry3d.hpp">実装</a> / <a href="../../../visualizations/computational_geometry/index.html#geometry3d">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>spatial::Point/Line/Segment/Plane/Sphere</code>、dot/cross/projection/distance/intersection、<code>spatial::exact::convex_hull</code>、<code>spatial::convex_hull</code>。</p>
 <p>ユーザー承認済み範囲。Lineはorigin/direction、Planeはnormal·x=offset。交差は直線×平面、平面×平面、直線×球、平面×球、球×球。距離は点対、直線/線分/平面対点、直線対直線。凸包は厳密有理座標、dimension=-1/0/1/2/3、外向き三角形とvolume。浮動点の凸包も実際のdyadic値で厳密計算する。</p>
@@ -51,7 +51,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>三次元幾何を必要とする領域処理・幾何クエリ。競技用途では入力規模と退化条件を先に確認してください。</p>
 <p><a href="../geometry_extensions/README.html#%E6%A4%9C%E8%A8%BC">比較検証一覧</a>。格子の全列挙・独立数値積分・空円条件・Eulerの式・面の向きと体積などで照合し、Debug/NDEBUG・libstdc++ debug mode・sanitizerを確認します。オンライン提出ACは未確認です。</p>
-<p><a href="../geometry_extensions/references.html">一次資料・設計判断</a> / <a href="../../visualizations/geometry_extensions/README.html">図解の対応範囲</a>。</p>
+<p><a href="../geometry_extensions/references.html">一次資料・設計判断</a> / <a href="../../../visualizations/computational_geometry/index.html#geometry3d">図解で省略していること</a>。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/computational_geometry/geometry3d.md">docs/computational_geometry/geometry3d.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

@@ -4,6 +4,8 @@
 
 > 文字列アルゴリズムの 7 件（[runs_enumeration](../string_algorithm/index.html#runs_enumeration)・[suffix_tree](../string_algorithm/index.html#suffix_tree)・[wildcard_pattern_matching](../string_algorithm/index.html#wildcard_pattern_matching)・[dynamic_rolling_hash](../string_algorithm/index.html#dynamic_rolling_hash)・[minimum_rotation](../string_algorithm/index.html#minimum_rotation)・[multi_string_compare](../string_algorithm/index.html#multi_string_compare)・[palindrome_partition](../string_algorithm/index.html#palindrome_partition)）は、新しい UI の[文字列アルゴリズムの図解](../string_algorithm/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します（名前の変わったモードは新しい名前へ）。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
+> 計算幾何の 7 件（[minimum_enclosing_circle](../computational_geometry/index.html#minimum_enclosing_circle)・[circle_intersection](../computational_geometry/index.html#circle_intersection)・[convex_layers](../computational_geometry/index.html#convex_layers)・[minkowski_sum](../computational_geometry/index.html#minkowski_sum)・[farthest_pair](../computational_geometry/index.html#farthest_pair)・[pick](../computational_geometry/index.html#pick)・[half_plane_intersection](../computational_geometry/index.html#half_plane_intersection)）は、新しい UI の[計算幾何の図解](../computational_geometry/index.html)へ移しました。manhattan_mst は計算幾何からの共通入口で同じ関数なので、[グラフの探索・最短路・全域木の manhattan_mst](../graph_basic/index.html#manhattan_mst) へ転送します。
+
 JSON入力の変更、最初・戻る・次へ・最後・再生、サンプル復元に対応します。係数やDPのセル図に加えて、幾何の点・多角形・円、交換グラフやゲームの遷移を操作できます。
 
 ## 範囲と簡略化

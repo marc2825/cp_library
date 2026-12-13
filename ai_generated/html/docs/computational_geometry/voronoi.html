@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../computational_geometry/voronoi.hpp"><code>computational_geometry/voronoi.hpp</code></a></p><h1 id="voronoi図h-21">Voronoi図（H-21）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../geometry_extensions/README.html">H全22項目</a> / <a href="../../../computational_geometry/voronoi.hpp">実装</a> / <a href="../../../visualizations/geometry_extensions/index.html#voronoi">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../geometry_extensions/README.html">H全22項目</a> / <a href="../../../computational_geometry/voronoi.hpp">実装</a> / <a href="../../../visualizations/computational_geometry/index.html#voronoi">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>rational::voronoi_diagram(points)</code>、<code>voronoi_cells(diagram,lower,upper)</code>。</p>
 <p>真の非有界辺をsegment/ray/lineで返す。origin+t·direction、tは[0,1]/[0,∞)/全実数。共円三角形間の長さ0の双対辺は省略。有限cellは明示矩形内で、sorted unique siteごと。重複対応はdelaunayのmap参照。</p>
@@ -50,7 +50,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>Voronoi図を必要とする領域処理・幾何クエリ。競技用途では入力規模と退化条件を先に確認してください。</p>
 <p><a href="../geometry_extensions/README.html#%E6%A4%9C%E8%A8%BC">比較検証一覧</a>。格子の全列挙・独立数値積分・空円条件・Eulerの式・面の向きと体積などで照合し、Debug/NDEBUG・libstdc++ debug mode・sanitizerを確認します。オンライン提出ACは未確認です。</p>
-<p><a href="../geometry_extensions/references.html">一次資料・設計判断</a> / <a href="../../visualizations/geometry_extensions/README.html">図解の対応範囲</a>。</p>
+<p><a href="../geometry_extensions/references.html">一次資料・設計判断</a> / <a href="../../../visualizations/computational_geometry/index.html#voronoi">図解で省略していること</a>。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/computational_geometry/voronoi.md">docs/computational_geometry/voronoi.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

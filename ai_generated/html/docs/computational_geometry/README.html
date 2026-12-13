@@ -126,45 +126,44 @@ node verify/visualizations/computational_geometry_browser_test.mjs --browser /pa
 </code></pre>
 <p><code>--compiler clang++</code>で切替可能。17ヘッダの単独・重複includeをdebug/releaseで確認し、混在includeと複数翻訳単位、12使用例、12ジャッジ形式・768ケースを実行します。Python Fractionの任意精度演算2,244ケースで四則・直線交点・射影・距離・凸包・偏角・切断・包含・最近／最遠距離を比較します。オンラインACは未確認です。</p>
 <p>C++では18,496組の有理数、729組のCCW、6,561組の線分、512点集合の凸包と12,800包含クエリ、300切断、600点群の全点対を確認。128ビットの上下限と拒否条件、EPSを使わないソート・最近距離も含みます。20万点の最近点対と20,001頂点のキャリパーは演算回数の上限も確認します。通常・ASan/UBSanのdebug/releaseが対象です。</p>
-<p>図解は12モード。整数版はBigInt有理数、浮動小数点版はJavaScript Numberを使います。C++の固定128ビットやlong doubleの再現ではなく、小さな入力で境界・途中状態を追う教材です。点・多角形・問い合わせとEPSを変更できます。</p>
-<p>図解モデルは5,016入力・38,475スナップショット、13拒否条件を独立解で検証します。</p>
+<p><a href="../../../visualizations/computational_geometry/index.html">計算幾何の図解</a>は、ここの 12 件と B 項目・H 追加項目の 29 件をあわせた 41 件です。exact は BigInt の有理数、floating は double で計算し（C++ は long double）、どのモデルも C++ ドライバとの乱択の突き合わせで値と例外の種類が一致することを確かめています。点・多角形・問い合わせと EPS を変えて、途中の状態を 1 手順ずつ追えます。</p>
 <h2 id="321325-b項目">3.21〜3.25 B項目 <a class="heading-anchor" href="#321325-b項目" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="minimum_enclosing_circle.html">Minimum Enclosing Circle</a> / <a href="../../../visualizations/b_21_25/index.html#minimum_enclosing_circle">操作できる図解</a></li>
-<li><a href="circle_intersection.html">Circle-Line / Circle-Circle Intersection</a> / <a href="../../../visualizations/b_21_25/index.html#circle_intersection">操作できる図解</a></li>
-<li><a href="convex_layers.html">Convex Layers</a> / <a href="../../../visualizations/b_21_25/index.html#convex_layers">操作できる図解</a></li>
-<li><a href="minkowski_sum.html">Minkowski Sum</a> / <a href="../../../visualizations/b_21_25/index.html#minkowski_sum">操作できる図解</a></li>
-<li><a href="farthest_pair.html">Farthest Pair</a> / <a href="../../../visualizations/b_21_25/index.html#farthest_pair">操作できる図解</a></li>
-<li><a href="manhattan_mst.html">Manhattan MST（共通入口）</a> / <a href="../../../visualizations/b_21_25/index.html#manhattan_mst">操作できる図解</a></li>
-<li><a href="pick.html">格子点数（Pickの定理）</a> / <a href="../../../visualizations/b_21_25/index.html#pick">操作できる図解</a></li>
-<li><a href="half_plane_intersection.html">半平面交差（明示的な境界矩形内）</a> / <a href="../../../visualizations/b_21_25/index.html#half_plane_intersection">操作できる図解</a></li>
+<li><a href="minimum_enclosing_circle.html">Minimum Enclosing Circle</a> / <a href="../../../visualizations/computational_geometry/index.html#minimum_enclosing_circle">操作できる図解</a></li>
+<li><a href="circle_intersection.html">Circle-Line / Circle-Circle Intersection</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_intersection">操作できる図解</a></li>
+<li><a href="convex_layers.html">Convex Layers</a> / <a href="../../../visualizations/computational_geometry/index.html#convex_layers">操作できる図解</a></li>
+<li><a href="minkowski_sum.html">Minkowski Sum</a> / <a href="../../../visualizations/computational_geometry/index.html#minkowski_sum">操作できる図解</a></li>
+<li><a href="farthest_pair.html">Farthest Pair</a> / <a href="../../../visualizations/computational_geometry/index.html#farthest_pair">操作できる図解</a></li>
+<li><a href="manhattan_mst.html">Manhattan MST（共通入口）</a> / <a href="../../../visualizations/graph_basic/index.html#manhattan_mst">操作できる図解</a></li>
+<li><a href="pick.html">格子点数（Pickの定理）</a> / <a href="../../../visualizations/computational_geometry/index.html#pick">操作できる図解</a></li>
+<li><a href="half_plane_intersection.html">半平面交差（明示的な境界矩形内）</a> / <a href="../../../visualizations/computational_geometry/index.html#half_plane_intersection">操作できる図解</a></li>
 </ul>
 <p><a href="../b_21_25/README.html">全28項目のAPI・条件・比較検証</a>。<code>python3 verify/run_b_21_25.py</code> / <code>--sanitize</code> / <code>make verify-b-21-25</code>。</p>
 <h2 id="h追加22項目">H追加22項目 <a class="heading-anchor" href="#h追加22項目" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../geometry_extensions/README.html">API・数値契約・比較検証</a> / <a href="../geometry_extensions/references.html">一次資料</a>。任意精度の有理計算は<code>cp::geometry::rational</code>、適応精度判定は<code>robust</code>、3Dは<code>spatial</code>へ分離しています。</p>
 <ul>
-<li>H-01 <a href="rectangle_area.html">長方形の和集合面積</a> / <a href="../../../visualizations/geometry_extensions/index.html#rectangle_area">図解</a></li>
-<li>H-02 <a href="rectangle_perimeter.html">長方形の和集合周長</a> / <a href="../../../visualizations/geometry_extensions/index.html#rectangle_perimeter">図解</a></li>
-<li>H-03 <a href="circle_tangents.html">円の接線</a> / <a href="../../../visualizations/geometry_extensions/index.html#circle_tangents">図解</a></li>
-<li>H-04 <a href="triangle_centers.html">三角形の外接円・内接円・垂心</a> / <a href="../../../visualizations/geometry_extensions/index.html#triangle_centers">図解</a></li>
-<li>H-05 <a href="polygon_centroid.html">多角形の重心</a> / <a href="../../../visualizations/geometry_extensions/index.html#polygon_centroid">図解</a></li>
-<li>H-06 <a href="circle_polygon_area.html">円と多角形の共通部分面積</a> / <a href="../../../visualizations/geometry_extensions/index.html#circle_polygon_area">図解</a></li>
-<li>H-07 <a href="circle_intersection_area.html">2円の共通部分面積</a> / <a href="../../../visualizations/geometry_extensions/index.html#circle_intersection_area">図解</a></li>
-<li>H-08 <a href="circle_union_area.html">円の和集合面積</a> / <a href="../../../visualizations/geometry_extensions/index.html#circle_union_area">図解</a></li>
-<li>H-09 <a href="planar_embedding.html">平面埋め込みの面列挙・双対</a> / <a href="../../../visualizations/geometry_extensions/index.html#planar_embedding">図解</a></li>
-<li>H-10 <a href="rational_lattice.html">有理凸領域の格子点・整数凸包</a> / <a href="../../../visualizations/geometry_extensions/index.html#rational_lattice">図解</a></li>
-<li>H-11 <a href="origin_rectangle_union.html">原点共有矩形の増分和集合</a> / <a href="../../../visualizations/geometry_extensions/index.html#origin_rectangle_union">図解</a></li>
-<li>H-12 <a href="segment_arrangement.html">線分sweep・交点列挙・Arrangement</a> / <a href="../../../visualizations/geometry_extensions/index.html#segment_arrangement">図解</a></li>
-<li>H-13 <a href="convex_polygon_intersection.html">凸多角形の共通部分</a> / <a href="../../../visualizations/geometry_extensions/index.html#convex_polygon_intersection">図解</a></li>
-<li>H-14 <a href="robust_predicates.html">適応精度・厳密幾何判定</a> / <a href="../../../visualizations/geometry_extensions/index.html#robust_predicates">図解</a></li>
-<li>H-15 <a href="triangle_point_count.html">三角形内の点数クエリ</a> / <a href="../../../visualizations/geometry_extensions/index.html#triangle_point_count">図解</a></li>
-<li>H-16 <a href="convex_farthest_neighbors.html">凸多角形の全頂点の最遠点</a> / <a href="../../../visualizations/geometry_extensions/index.html#convex_farthest_neighbors">図解</a></li>
-<li>H-17 <a href="polygon_union_area.html">一般・凸多角形の和集合面積</a> / <a href="../../../visualizations/geometry_extensions/index.html#polygon_union_area">図解</a></li>
-<li>H-20 <a href="delaunay.html">Delaunay三角形分割</a> / <a href="../../../visualizations/geometry_extensions/index.html#delaunay">図解</a></li>
-<li>H-21 <a href="voronoi.html">Voronoi図</a> / <a href="../../../visualizations/geometry_extensions/index.html#voronoi">図解</a></li>
-<li>H-22 <a href="dynamic_convex_hull.html">動的凸包</a> / <a href="../../../visualizations/geometry_extensions/index.html#dynamic_convex_hull">図解</a></li>
-<li>H-23 <a href="polygon_triangulation.html">多角形の三角形分割</a> / <a href="../../../visualizations/geometry_extensions/index.html#polygon_triangulation">図解</a></li>
-<li>H-24 <a href="geometry3d.html">三次元幾何</a> / <a href="../../../visualizations/geometry_extensions/index.html#geometry3d">図解</a></li>
+<li>H-01 <a href="rectangle_area.html">長方形の和集合面積</a> / <a href="../../../visualizations/computational_geometry/index.html#rectangle_area">図解</a></li>
+<li>H-02 <a href="rectangle_perimeter.html">長方形の和集合周長</a> / <a href="../../../visualizations/computational_geometry/index.html#rectangle_perimeter">図解</a></li>
+<li>H-03 <a href="circle_tangents.html">円の接線</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_tangents">図解</a></li>
+<li>H-04 <a href="triangle_centers.html">三角形の外接円・内接円・垂心</a> / <a href="../../../visualizations/computational_geometry/index.html#triangle_centers">図解</a></li>
+<li>H-05 <a href="polygon_centroid.html">多角形の重心</a> / <a href="../../../visualizations/computational_geometry/index.html#polygon_centroid">図解</a></li>
+<li>H-06 <a href="circle_polygon_area.html">円と多角形の共通部分面積</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_polygon_area">図解</a></li>
+<li>H-07 <a href="circle_intersection_area.html">2円の共通部分面積</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_intersection_area">図解</a></li>
+<li>H-08 <a href="circle_union_area.html">円の和集合面積</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_union_area">図解</a></li>
+<li>H-09 <a href="planar_embedding.html">平面埋め込みの面列挙・双対</a> / <a href="../../../visualizations/computational_geometry/index.html#planar_embedding">図解</a></li>
+<li>H-10 <a href="rational_lattice.html">有理凸領域の格子点・整数凸包</a> / <a href="../../../visualizations/computational_geometry/index.html#rational_lattice">図解</a></li>
+<li>H-11 <a href="origin_rectangle_union.html">原点共有矩形の増分和集合</a> / <a href="../../../visualizations/computational_geometry/index.html#origin_rectangle_union">図解</a></li>
+<li>H-12 <a href="segment_arrangement.html">線分sweep・交点列挙・Arrangement</a> / <a href="../../../visualizations/computational_geometry/index.html#segment_arrangement">図解</a></li>
+<li>H-13 <a href="convex_polygon_intersection.html">凸多角形の共通部分</a> / <a href="../../../visualizations/computational_geometry/index.html#convex_polygon_intersection">図解</a></li>
+<li>H-14 <a href="robust_predicates.html">適応精度・厳密幾何判定</a> / <a href="../../../visualizations/computational_geometry/index.html#robust_predicates">図解</a></li>
+<li>H-15 <a href="triangle_point_count.html">三角形内の点数クエリ</a> / <a href="../../../visualizations/computational_geometry/index.html#triangle_point_count">図解</a></li>
+<li>H-16 <a href="convex_farthest_neighbors.html">凸多角形の全頂点の最遠点</a> / <a href="../../../visualizations/computational_geometry/index.html#convex_farthest_neighbors">図解</a></li>
+<li>H-17 <a href="polygon_union_area.html">一般・凸多角形の和集合面積</a> / <a href="../../../visualizations/computational_geometry/index.html#polygon_union_area">図解</a></li>
+<li>H-20 <a href="delaunay.html">Delaunay三角形分割</a> / <a href="../../../visualizations/computational_geometry/index.html#delaunay">図解</a></li>
+<li>H-21 <a href="voronoi.html">Voronoi図</a> / <a href="../../../visualizations/computational_geometry/index.html#voronoi">図解</a></li>
+<li>H-22 <a href="dynamic_convex_hull.html">動的凸包</a> / <a href="../../../visualizations/computational_geometry/index.html#dynamic_convex_hull">図解</a></li>
+<li>H-23 <a href="polygon_triangulation.html">多角形の三角形分割</a> / <a href="../../../visualizations/computational_geometry/index.html#polygon_triangulation">図解</a></li>
+<li>H-24 <a href="geometry3d.html">三次元幾何</a> / <a href="../../../visualizations/computational_geometry/index.html#geometry3d">図解</a></li>
 </ul>
 </main>
 </div>

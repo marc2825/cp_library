@@ -286,6 +286,27 @@ kbd { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px s
 .plane .pt-label { fill: var(--ink); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .plane .pt.now .pt-label { fill: var(--now); font-weight: 700; }
 .plane .pt-sub { fill: var(--muted); font-size: 10px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+/* 実数の座標平面（Figures.geo、計算幾何） */
+.geo .grid-line.axis { stroke: var(--line-strong); }
+.geo .shape { fill: var(--surface-2); fill-opacity: .55; stroke: var(--line-strong); stroke-width: 1.6; }
+.geo .shape.open { fill: none; }
+.geo .shape.dashed { fill: none; stroke-dasharray: 5 4; }
+.geo .shape.muted { fill: none; stroke: var(--line); }
+.geo .shape.mark { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+.geo .shape.changed { fill: var(--changed-soft); fill-opacity: .6; stroke: var(--changed); stroke-width: 2.2; }
+.geo .shape.now { fill: var(--now-soft); fill-opacity: .55; stroke: var(--now); stroke-width: 2.4; }
+.geo .shape.open.changed, .geo .shape.open.now { fill: none; }
+.geo .seg.muted { stroke: var(--line); }
+.geo .seg.changed { stroke: var(--changed); stroke-width: 2.5; }
+.geo .seg.line { stroke-dasharray: 8 3 2 3; }
+.geo .seg.line.now, .geo .seg.line.changed, .geo .seg.line.mark { stroke-dasharray: none; }
+.geo .pt.muted .mark { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+.geo .pt.changed .pt-label { fill: var(--changed-ink); font-weight: 700; }
+.geo .shape-label, .geo .seg-label { fill: var(--muted); font-size: 11px; font-family: var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.geo .shape-label.now, .geo .seg-label.now { fill: var(--now); font-weight: 700; }
+.geo .shape-label.changed, .geo .seg-label.changed { fill: var(--changed-ink); font-weight: 700; }
+.swatch.geo-shape { border: 2px solid var(--line-strong); background: var(--surface-2); }
+.swatch.geo-line { height: 0; border: 0; border-top: 2px dashed var(--line-strong); border-radius: 0; vertical-align: middle; }
 .figure-empty { margin: 0; color: var(--muted); }
 
 /* ---- 図解を名前で開く ------------------------------------------------------- */

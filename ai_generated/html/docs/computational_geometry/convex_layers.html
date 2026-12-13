@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../computational_geometry/convex_layers.hpp"><code>computational_geometry/convex_layers.hpp</code></a></p><h1 id="convex-layers">Convex Layers</h1>
 <p>凸包の全境界点を1層として取り除く操作を繰り返し、元の各点の層番号を返します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#convex_layers">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/computational_geometry/index.html#convex_layers">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>geometry::exact::convex_layers(points)</code>→vector<int>。最外層0、重複座標は同じ層。</p>
 <p>境界上の共線点も同じ層で除きます。全共線・同一点群は1層です。既存の整数凸包を共有し、128bit中間値の条件と超過例外を引き継ぎます。</p>

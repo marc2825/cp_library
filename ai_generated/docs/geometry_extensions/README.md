@@ -1,33 +1,33 @@
 # 計算幾何・平面グラフ H全22項目
 
-[一次資料](references.md) / [22モードの図解](../../visualizations/geometry_extensions/index.html)
+[一次資料](references.md) / [図解](../../visualizations/computational_geometry/index.html)（22 件とも[計算幾何の図解](../../visualizations/computational_geometry/index.html)へ移しました。表の「図解」も移動先を指します）
 
 H-01〜H-17・H-20〜H-24の22項目を19公開ヘッダ・22使用例・22図解で整備しています。H-18/H-19の行はありません。H-01/H-02はrectangle_union、H-06/H-07/H-08はcircle_areaを共有します。
 
 | ID | API・説明 | ヘッダ | 図解 |
 |---|---|---|---|
-| H-01 | [長方形の和集合面積](../computational_geometry/rectangle_area.md) | [rectangle_union.hpp](../../computational_geometry/rectangle_union.hpp) | [図解](../../visualizations/geometry_extensions/index.html#rectangle_area) |
-| H-02 | [長方形の和集合周長](../computational_geometry/rectangle_perimeter.md) | [rectangle_union.hpp](../../computational_geometry/rectangle_union.hpp) | [図解](../../visualizations/geometry_extensions/index.html#rectangle_perimeter) |
-| H-03 | [円の接線](../computational_geometry/circle_tangents.md) | [circle_tangents.hpp](../../computational_geometry/circle_tangents.hpp) | [図解](../../visualizations/geometry_extensions/index.html#circle_tangents) |
-| H-04 | [三角形の外接円・内接円・垂心](../computational_geometry/triangle_centers.md) | [triangle_centers.hpp](../../computational_geometry/triangle_centers.hpp) | [図解](../../visualizations/geometry_extensions/index.html#triangle_centers) |
-| H-05 | [多角形の重心](../computational_geometry/polygon_centroid.md) | [polygon_centroid.hpp](../../computational_geometry/polygon_centroid.hpp) | [図解](../../visualizations/geometry_extensions/index.html#polygon_centroid) |
-| H-06 | [円と多角形の共通部分面積](../computational_geometry/circle_polygon_area.md) | [circle_area.hpp](../../computational_geometry/circle_area.hpp) | [図解](../../visualizations/geometry_extensions/index.html#circle_polygon_area) |
-| H-07 | [2円の共通部分面積](../computational_geometry/circle_intersection_area.md) | [circle_area.hpp](../../computational_geometry/circle_area.hpp) | [図解](../../visualizations/geometry_extensions/index.html#circle_intersection_area) |
-| H-08 | [円の和集合面積](../computational_geometry/circle_union_area.md) | [circle_area.hpp](../../computational_geometry/circle_area.hpp) | [図解](../../visualizations/geometry_extensions/index.html#circle_union_area) |
-| H-09 | [平面埋め込みの面列挙・双対](../computational_geometry/planar_embedding.md) | [planar_embedding.hpp](../../computational_geometry/planar_embedding.hpp) | [図解](../../visualizations/geometry_extensions/index.html#planar_embedding) |
-| H-10 | [有理凸領域の格子点・整数凸包](../computational_geometry/rational_lattice.md) | [rational_lattice.hpp](../../computational_geometry/rational_lattice.hpp) | [図解](../../visualizations/geometry_extensions/index.html#rational_lattice) |
-| H-11 | [原点共有矩形の増分和集合](../computational_geometry/origin_rectangle_union.md) | [origin_rectangle_union.hpp](../../computational_geometry/origin_rectangle_union.hpp) | [図解](../../visualizations/geometry_extensions/index.html#origin_rectangle_union) |
-| H-12 | [線分sweep・交点列挙・Arrangement](../computational_geometry/segment_arrangement.md) | [segment_arrangement.hpp](../../computational_geometry/segment_arrangement.hpp) | [図解](../../visualizations/geometry_extensions/index.html#segment_arrangement) |
-| H-13 | [凸多角形の共通部分](../computational_geometry/convex_polygon_intersection.md) | [convex_polygon_intersection.hpp](../../computational_geometry/convex_polygon_intersection.hpp) | [図解](../../visualizations/geometry_extensions/index.html#convex_polygon_intersection) |
-| H-14 | [適応精度・厳密幾何判定](../computational_geometry/robust_predicates.md) | [robust_predicates.hpp](../../computational_geometry/robust_predicates.hpp) | [図解](../../visualizations/geometry_extensions/index.html#robust_predicates) |
-| H-15 | [三角形内の点数クエリ](../computational_geometry/triangle_point_count.md) | [triangle_point_count.hpp](../../computational_geometry/triangle_point_count.hpp) | [図解](../../visualizations/geometry_extensions/index.html#triangle_point_count) |
-| H-16 | [凸多角形の全頂点の最遠点](../computational_geometry/convex_farthest_neighbors.md) | [convex_farthest_neighbors.hpp](../../computational_geometry/convex_farthest_neighbors.hpp) | [図解](../../visualizations/geometry_extensions/index.html#convex_farthest_neighbors) |
-| H-17 | [一般・凸多角形の和集合面積](../computational_geometry/polygon_union_area.md) | [polygon_union_area.hpp](../../computational_geometry/polygon_union_area.hpp) | [図解](../../visualizations/geometry_extensions/index.html#polygon_union_area) |
-| H-20 | [Delaunay三角形分割](../computational_geometry/delaunay.md) | [delaunay.hpp](../../computational_geometry/delaunay.hpp) | [図解](../../visualizations/geometry_extensions/index.html#delaunay) |
-| H-21 | [Voronoi図](../computational_geometry/voronoi.md) | [voronoi.hpp](../../computational_geometry/voronoi.hpp) | [図解](../../visualizations/geometry_extensions/index.html#voronoi) |
-| H-22 | [動的凸包](../computational_geometry/dynamic_convex_hull.md) | [dynamic_convex_hull.hpp](../../computational_geometry/dynamic_convex_hull.hpp) | [図解](../../visualizations/geometry_extensions/index.html#dynamic_convex_hull) |
-| H-23 | [多角形の三角形分割](../computational_geometry/polygon_triangulation.md) | [polygon_triangulation.hpp](../../computational_geometry/polygon_triangulation.hpp) | [図解](../../visualizations/geometry_extensions/index.html#polygon_triangulation) |
-| H-24 | [三次元幾何](../computational_geometry/geometry3d.md) | [geometry3d.hpp](../../computational_geometry/geometry3d.hpp) | [図解](../../visualizations/geometry_extensions/index.html#geometry3d) |
+| H-01 | [長方形の和集合面積](../computational_geometry/rectangle_area.md) | [rectangle_union.hpp](../../computational_geometry/rectangle_union.hpp) | [図解](../../visualizations/computational_geometry/index.html#rectangle_area) |
+| H-02 | [長方形の和集合周長](../computational_geometry/rectangle_perimeter.md) | [rectangle_union.hpp](../../computational_geometry/rectangle_union.hpp) | [図解](../../visualizations/computational_geometry/index.html#rectangle_perimeter) |
+| H-03 | [円の接線](../computational_geometry/circle_tangents.md) | [circle_tangents.hpp](../../computational_geometry/circle_tangents.hpp) | [図解](../../visualizations/computational_geometry/index.html#circle_tangents) |
+| H-04 | [三角形の外接円・内接円・垂心](../computational_geometry/triangle_centers.md) | [triangle_centers.hpp](../../computational_geometry/triangle_centers.hpp) | [図解](../../visualizations/computational_geometry/index.html#triangle_centers) |
+| H-05 | [多角形の重心](../computational_geometry/polygon_centroid.md) | [polygon_centroid.hpp](../../computational_geometry/polygon_centroid.hpp) | [図解](../../visualizations/computational_geometry/index.html#polygon_centroid) |
+| H-06 | [円と多角形の共通部分面積](../computational_geometry/circle_polygon_area.md) | [circle_area.hpp](../../computational_geometry/circle_area.hpp) | [図解](../../visualizations/computational_geometry/index.html#circle_polygon_area) |
+| H-07 | [2円の共通部分面積](../computational_geometry/circle_intersection_area.md) | [circle_area.hpp](../../computational_geometry/circle_area.hpp) | [図解](../../visualizations/computational_geometry/index.html#circle_intersection_area) |
+| H-08 | [円の和集合面積](../computational_geometry/circle_union_area.md) | [circle_area.hpp](../../computational_geometry/circle_area.hpp) | [図解](../../visualizations/computational_geometry/index.html#circle_union_area) |
+| H-09 | [平面埋め込みの面列挙・双対](../computational_geometry/planar_embedding.md) | [planar_embedding.hpp](../../computational_geometry/planar_embedding.hpp) | [図解](../../visualizations/computational_geometry/index.html#planar_embedding) |
+| H-10 | [有理凸領域の格子点・整数凸包](../computational_geometry/rational_lattice.md) | [rational_lattice.hpp](../../computational_geometry/rational_lattice.hpp) | [図解](../../visualizations/computational_geometry/index.html#rational_lattice) |
+| H-11 | [原点共有矩形の増分和集合](../computational_geometry/origin_rectangle_union.md) | [origin_rectangle_union.hpp](../../computational_geometry/origin_rectangle_union.hpp) | [図解](../../visualizations/computational_geometry/index.html#origin_rectangle_union) |
+| H-12 | [線分sweep・交点列挙・Arrangement](../computational_geometry/segment_arrangement.md) | [segment_arrangement.hpp](../../computational_geometry/segment_arrangement.hpp) | [図解](../../visualizations/computational_geometry/index.html#segment_arrangement) |
+| H-13 | [凸多角形の共通部分](../computational_geometry/convex_polygon_intersection.md) | [convex_polygon_intersection.hpp](../../computational_geometry/convex_polygon_intersection.hpp) | [図解](../../visualizations/computational_geometry/index.html#convex_polygon_intersection) |
+| H-14 | [適応精度・厳密幾何判定](../computational_geometry/robust_predicates.md) | [robust_predicates.hpp](../../computational_geometry/robust_predicates.hpp) | [図解](../../visualizations/computational_geometry/index.html#robust_predicates) |
+| H-15 | [三角形内の点数クエリ](../computational_geometry/triangle_point_count.md) | [triangle_point_count.hpp](../../computational_geometry/triangle_point_count.hpp) | [図解](../../visualizations/computational_geometry/index.html#triangle_point_count) |
+| H-16 | [凸多角形の全頂点の最遠点](../computational_geometry/convex_farthest_neighbors.md) | [convex_farthest_neighbors.hpp](../../computational_geometry/convex_farthest_neighbors.hpp) | [図解](../../visualizations/computational_geometry/index.html#convex_farthest_neighbors) |
+| H-17 | [一般・凸多角形の和集合面積](../computational_geometry/polygon_union_area.md) | [polygon_union_area.hpp](../../computational_geometry/polygon_union_area.hpp) | [図解](../../visualizations/computational_geometry/index.html#polygon_union_area) |
+| H-20 | [Delaunay三角形分割](../computational_geometry/delaunay.md) | [delaunay.hpp](../../computational_geometry/delaunay.hpp) | [図解](../../visualizations/computational_geometry/index.html#delaunay) |
+| H-21 | [Voronoi図](../computational_geometry/voronoi.md) | [voronoi.hpp](../../computational_geometry/voronoi.hpp) | [図解](../../visualizations/computational_geometry/index.html#voronoi) |
+| H-22 | [動的凸包](../computational_geometry/dynamic_convex_hull.md) | [dynamic_convex_hull.hpp](../../computational_geometry/dynamic_convex_hull.hpp) | [図解](../../visualizations/computational_geometry/index.html#dynamic_convex_hull) |
+| H-23 | [多角形の三角形分割](../computational_geometry/polygon_triangulation.md) | [polygon_triangulation.hpp](../../computational_geometry/polygon_triangulation.hpp) | [図解](../../visualizations/computational_geometry/index.html#polygon_triangulation) |
+| H-24 | [三次元幾何](../computational_geometry/geometry3d.md) | [geometry3d.hpp](../../computational_geometry/geometry3d.hpp) | [図解](../../visualizations/computational_geometry/index.html#geometry3d) |
 
 既存BigInt/BigRational、幾何の凸包共通処理、Circle/Tolerance、MECの外接円計算を共有しています。旧2D幾何はリポジトリ直下の `depricated/geometry/2D_geometry_template.hpp` に保存し、AI版の128bit exact APIはこのカテゴリで提供しています。新しいrational kernelは全演算を任意精度で行い、交点・平面グラフ・多角形・Delaunay/Voronoiから共用します。
 

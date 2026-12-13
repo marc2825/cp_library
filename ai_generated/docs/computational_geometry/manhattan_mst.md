@@ -7,7 +7,7 @@ documentation_of: //computational_geometry/manhattan_mst.hpp
 
 3.7の4方向sweepとKruskalによるManhattan距離MSTを幾何から共有します。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#manhattan_mst) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/graph_basic/index.html#manhattan_mst) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

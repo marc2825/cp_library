@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../computational_geometry/circle_intersection.hpp"><code>computational_geometry/circle_intersection.hpp</code></a></p><h1 id="circle-line--circle-circle-intersection">Circle-Line / Circle-Circle Intersection</h1>
 <p>円と直線、円同士の交点を求めます。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#circle_intersection">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_intersection">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>geometry::floating::Circle(center={},radius=0)</code>、<code>circle_line_intersection(circle,line,tol)</code>、<code>circle_circle_intersection(a,b,tol)</code>→<code>{coincident,points}</code>。</p>
 <p>半径は有限・非負。交点なしは空、接する場合は1点、交差は2点。同一の正半径円はcoincident=trueかつ空。零半径の同一点は1交点。Toleranceは中心距離・半径の比較と高さ二乗の判定へ適用する絶対値です。尺度を調整し、非有限途中値や数値的に潰れた直線は例外です。</p>

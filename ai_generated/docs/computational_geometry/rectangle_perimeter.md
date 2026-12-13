@@ -4,7 +4,7 @@ documentation_of: //computational_geometry/rectangle_union.hpp
 
 # 長方形の和集合周長（H-02）
 
-[カテゴリ](README.md) / [H全22項目](../geometry_extensions/README.md) / [実装](../../computational_geometry/rectangle_union.hpp) / [操作できる図解](../../visualizations/geometry_extensions/index.html#rectangle_perimeter)
+[カテゴリ](README.md) / [H全22項目](../geometry_extensions/README.md) / [実装](../../computational_geometry/rectangle_union.hpp) / [操作できる図解](../../visualizations/computational_geometry/index.html#rectangle_perimeter)
 
 ## API・使用条件
 
@@ -49,4 +49,4 @@ int main() {
 
 [比較検証一覧](../geometry_extensions/README.md#検証)。格子の全列挙・独立数値積分・空円条件・Eulerの式・面の向きと体積などで照合し、Debug/NDEBUG・libstdc++ debug mode・sanitizerを確認します。オンライン提出ACは未確認です。
 
-[一次資料・設計判断](../geometry_extensions/references.md) / [図解の対応範囲](../../visualizations/geometry_extensions/README.md)。
+[一次資料・設計判断](../geometry_extensions/references.md) / [図解で省略していること](../../visualizations/computational_geometry/index.html#rectangle_perimeter)。

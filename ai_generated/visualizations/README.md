@@ -38,7 +38,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
 
-[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。
+[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。
 
 [3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ、疎行列・ブラックボックス・Wiedemann・最小多項式・低ランク更新の 5 件は[線形代数の図解](linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です。
 
@@ -322,23 +322,18 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 3 件とも `parsing/model.js` で計算します（search_parsing_extensions から移しました）。C++ と同じ節点の番号・状態の番号・同じ例外の条件（ParseError の種類とバイト位置を含む）になるように作り、C++ の出力と比べています。式は 40 バイト、正規表現は 24 バイト、DFA は 12 状態までにしています。C++ にこの上限はありません。
 
-## 3.22 計算幾何
+## 3.22 計算幾何（41 件）
 
-- [Point / Vector・CCW](computational_geometry/index.html#vectors)
-- [線分交差判定](computational_geometry/index.html#segments)
-- [直線交点](computational_geometry/index.html#lines)
-- [射影・距離](computational_geometry/index.html#projection)
-- [Convex Hull](computational_geometry/index.html#hull)
-- [点の偏角ソート](computational_geometry/index.html#angle)
-- [Polygon Area](computational_geometry/index.html#area)
-- [Point in Polygon](computational_geometry/index.html#inside)
-- [Convex Polygon Contains](computational_geometry/index.html#convex)
-- [Convex Polygon Cut](computational_geometry/index.html#cut)
-- [Rotating Calipers](computational_geometry/index.html#calipers)
-- [最近点対](computational_geometry/index.html#closest)
-- [仕様・使用例・計算量・問題例](../docs/computational_geometry/README.md)
+[計算幾何の図解](computational_geometry/index.html) / [API・usage・計算量・問題例](../docs/computational_geometry/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 22 番目のページです。
 
-12モードで整数のBigInt有理数と浮動小数点のNumber・絶対EPSを切り替えます。分数の交点・垂足・切断、凸包のpop、面積の途中和、windingと扇形の二分探索、対蹠点と最近点対の帯を追えます。入力は20点・座標絶対値100万まで。C++版の固定128ビットとlong doubleの精度・範囲を再現するものではありません。
+- 点・線分・直線：[点とベクトル](computational_geometry/index.html#vectors)、[線分の交差](computational_geometry/index.html#segments)、[直線の交点](computational_geometry/index.html#lines)、[射影と距離](computational_geometry/index.html#projection)、[頑健な判定](computational_geometry/index.html#robust_predicates)
+- 凸包・凸多角形：[凸包](computational_geometry/index.html#hull)、[偏角ソート](computational_geometry/index.html#angle)、[凸多角形の包含判定](computational_geometry/index.html#convex)、[凸多角形の切断](computational_geometry/index.html#cut)、[回転キャリパー](computational_geometry/index.html#calipers)、[最遠点対](computational_geometry/index.html#farthest_pair)、[凸包の層](computational_geometry/index.html#convex_layers)、[ミンコフスキー和](computational_geometry/index.html#minkowski_sum)、[凸多角形の共通部分](computational_geometry/index.html#convex_polygon_intersection)、[凸多角形の各頂点の最遠点](computational_geometry/index.html#convex_farthest_neighbors)、[半平面の共通部分](computational_geometry/index.html#half_plane_intersection)、[動的凸包](computational_geometry/index.html#dynamic_convex_hull)、[三次元の凸包](computational_geometry/index.html#geometry3d)
+- 多角形・格子点：[多角形の面積](computational_geometry/index.html#area)、[点と多角形の位置](computational_geometry/index.html#inside)、[多角形の重心](computational_geometry/index.html#polygon_centroid)、[格子多角形の格子点](computational_geometry/index.html#pick)、[有理凸多角形の格子点](computational_geometry/index.html#rational_lattice)、[三角形内の点の数](computational_geometry/index.html#triangle_point_count)、[多角形の三角形分割](computational_geometry/index.html#polygon_triangulation)、[多角形の和集合の面積](computational_geometry/index.html#polygon_union_area)
+- 円：[最小包含円](computational_geometry/index.html#minimum_enclosing_circle)、[円の交点](computational_geometry/index.html#circle_intersection)、[円の接線](computational_geometry/index.html#circle_tangents)、[三角形の外接円・内接円・重心・垂心](computational_geometry/index.html#triangle_centers)、[円と多角形の共通部分の面積](computational_geometry/index.html#circle_polygon_area)、[2 円の共通部分の面積](computational_geometry/index.html#circle_intersection_area)、[円の和集合の面積](computational_geometry/index.html#circle_union_area)
+- 点集合・平面分割：[最近点対](computational_geometry/index.html#closest)、[Delaunay 三角形分割](computational_geometry/index.html#delaunay)、[Voronoi 図](computational_geometry/index.html#voronoi)、[線分の arrangement](computational_geometry/index.html#segment_arrangement)、[平面埋め込みの面](computational_geometry/index.html#planar_embedding)
+- 長方形の和集合：[長方形の和集合の面積](computational_geometry/index.html#rectangle_area)、[長方形の和集合の周長](computational_geometry/index.html#rectangle_perimeter)、[原点を角とする長方形の和集合](computational_geometry/index.html#origin_rectangle_union)
+
+基本の 12 件（点とベクトル・線分の交差・直線の交点・射影と距離・凸包・偏角ソート・凸多角形の包含と切断・回転キャリパー・面積・点と多角形・最近点対）は `computational_geometry/model.js` で計算し、`core_model.js` で手順と図に直します。exact（BigInt の有理数）と floating（double と EPS）を切り替えられます。geometry_extensions の 22 件と b_21_25 の 7 件を移した 29 件は、円の 7 件を `circle_model.js`、凸包・凸多角形の 8 件を `hull_model.js`、長方形と格子点の 5 件を `region_model.js`、平面分割の 6 件を `structure_model.js`、動的凸包・頑健な判定・三次元の凸包を `misc_model.js` で計算します（共通の計算は `kernel.js`）。どれも C++ ドライバとの乱択の突き合わせで、値と例外の種類が一致することを確かめています。floating の C++ は long double、図は double です。exact の C++ は 64 ビット整数と 128 ビットの有理数なので、図では座標を小さくしてあふれない範囲にしています。b_21_25#manhattan_mst は計算幾何からの共通入口で同じ関数なので、[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ転送します。
 
 ## 3.23 組合せ最適化・マトロイド
 
@@ -433,6 +428,7 @@ node verify/visualizations/string_algorithm_browser_test.mjs --browser /path/to/
 node verify/visualizations/parsing_model_test.js
 node verify/visualizations/parsing_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/computational_geometry_model_test.js
+node verify/visualizations/computational_geometry_variants_model_test.js
 node verify/visualizations/computational_geometry_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/combinatorial_optimization_model_test.js
 node verify/visualizations/combinatorial_optimization_browser_test.mjs --browser /path/to/chromium
@@ -536,7 +532,7 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 [C全8項目のAPI・検証](../docs/combinatorics_extensions/README.md)。q二項係数、上下境界付き列、小素数法Stirling、ラベルなし木、RSK、Young盤、Hook-Length、Lah/Euler変換と逆変換。図解 8 件はすべて[組合せ論の図解](combinatorics/index.html#q_binomial)へ移しました（[旧ページ](combinatorics_extensions/index.html)は移した先の一覧を出します）。`make verify-combinatorics-extensions`。
 
-[H全22項目の幾何図解](geometry_extensions/README.md)：矩形・円・平面グラフ・有理領域・Delaunay/Voronoi・動的凸包・3D。
+[H全22項目の幾何図解](geometry_extensions/README.md)：矩形・円・平面グラフ・有理領域・Delaunay/Voronoi・動的凸包・3D。22 件とも[計算幾何の図解](computational_geometry/index.html#rectangle_area)へ移し、旧ページは移した先の一覧です。
 
 [Y全5項目・11モードの数値解析図解](numerical_analysis/README.md)：求根・積分・補償和・実根分離・三重対角消去。
 
