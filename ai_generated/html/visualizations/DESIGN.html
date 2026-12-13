@@ -271,6 +271,7 @@
 <li>文章：<code>&quot;Hiragino Sans&quot;, &quot;Yu Gothic UI&quot;, &quot;Meiryo&quot;, &quot;Noto Sans JP&quot;, system-ui, sans-serif</code>。</li>
 <li>数値・添字・コード：<code>ui-monospace, &quot;Cascadia Code&quot;, Menlo, Consolas, monospace</code>。</li>
 <li>最小 12px。本文 14px、説明欄の題 17px、図の中の値 20px を基準にします。</li>
+<li>図の中の SVG の文字（辺の重み、頂点の上下の文、目盛り、点の番号と座標）も 12px です。<code>figures.js</code> は文字の幅を見積もって頂点の間を広げます。平面の点の番号と座標は、ほかの文字や点と重なるときだけ、点の左・真上・下に回します。目盛りの数は、となりと重なるものを省きます。</li>
 <li>英大文字に字間を空けた小見出しや、内容を表さない標語の見出しは使いません。ページの見出しは図解名、図の見出しは「いま行っている操作」にします。</li>
 </ul>
 <h2 id="操作">操作 <a class="heading-anchor" href="#操作" aria-label="この見出しへのリンク">#</a></h2>

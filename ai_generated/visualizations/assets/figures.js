@@ -116,6 +116,11 @@
   function graph(el, {n, edges, tree, undirected, circle, columns, labels, sublabels, topLabels, activeVertices, activeEdges, nodeClasses}, prev, {title, dashed = () => false} = {}) {
     const label = i => text(labels && labels[i] !== undefined ? labels[i] : i);
     const widths = Array.from({length: n}, (_, i) => Math.max(44, label(i).length * 8 + 18));
+    // 頂点の上下の文（12px の等幅。全角は 1 文字 12px と見積もる）が、となりの頂点の文と重ならないのに要る幅
+    const textWidth = value => [...text(value)].reduce((w, c) => w + (c.charCodeAt(0) > 0x2e7f ? 12 : 7.3), 0);
+    const room = list => (list ? Math.max(0, ...list.map(t => (t === undefined || t === null || t === "" ? 0 : textWidth(t)))) : 0);
+    const labelRoom = Math.ceil(Math.max(room(sublabels), room(topLabels)));
+    const edgeRoom = Math.ceil(room(edges.filter(e => e[3] !== "hidden").map(e => e[2])));
     let positions, width, height, loopDirs = [];
     const top = topLabels && topLabels.some(t => t !== undefined && t !== null && t !== "") ? 18 : 0;
     // 頂点の下に文があるときは、木の辺をその下から始める（辺の文字と重ならない）
@@ -124,9 +129,10 @@
       // 葉を深さ優先の順に並べ、親を子の真ん中に置く（辺が交差しない）
       const indegree = Array(n).fill(0), children = Array.from({length: n}, () => []), depth = Array(n).fill(-1), slot = Array(n);
       for (const [u, v] of edges) { if (v < n && u < n && u !== v) { indegree[v]++; children[u].push(v); } }
-      // 辺の数は子の側（6 割の位置）に書くので、隣り合う兄弟の辺の数（11px の等幅と白い縁）が重ならない幅にする
+      // 辺の数は子の側（6 割の位置）に書くので、隣り合う兄弟の辺の数（12px の等幅と白い縁）が重ならない幅にする。
+      // 頂点の上下の文も、となりの頂点の文と重ならない幅にする
       const edgeChars = Math.max(0, ...edges.map(e => (e[2] === undefined || e[2] === null ? 0 : text(e[2]).length)));
-      const slotWidth = Math.max(...widths, 44, edgeChars ? Math.ceil((edgeChars * 6.7 + 13) / 0.6) - 14 : 0) + 14;
+      const slotWidth = Math.max(...widths, 44, edgeChars ? Math.ceil((edgeChars * 7.3 + 13) / 0.6) - 14 : 0, labelRoom + 8) + 14;
       let leaves = 0;
       const place = (v, d) => {
         if (depth[v] >= 0) return;
@@ -147,13 +153,18 @@
       // 列ごとに上から並べる。列の高さがそろわないときは縦の真ん中に寄せる
       const listed = new Set(columns.flat()), rest = Array.from({length: n}, (_, i) => i).filter(i => !listed.has(i));
       const cols = [...columns, ...(rest.length ? [rest] : [])].filter(c => c.length), rows = Math.max(1, ...cols.map(c => c.length));
-      const widest = Math.max(...widths, 44), gap = Math.max(130, widest + 70), step = 64 + (sublabels ? 12 : 0);
+      // 辺の文字は始点から 3 割の位置に書くので、その文字が始点の頂点の枠にかからない列の間隔にする
+      const widest = Math.max(...widths, 44), clear = Math.ceil(44 + (widest / 2 + edgeRoom / 2 + 4 - 22) / 0.3);
+      const gap = Math.max(130, widest + 70, labelRoom + 24, clear), step = 64 + (sublabels ? 12 : 0);
       width = Math.max(320, (cols.length - 1) * gap + widest + 60); height = rows * step + 16 + top;
       positions = Array(n);
       cols.forEach((col, c) => col.forEach((v, k) => { positions[v] = {x: 30 + widest / 2 + c * gap, y: 28 + top + (k + (rows - col.length) / 2) * step}; }));
       loopDirs = Array.from({length: n}, () => ({x: 0, y: -1}));
     } else if (undirected || circle) {
-      const radius = n < 2 ? 0 : Math.max(80, n * 17), widest = Math.max(...widths, 44);
+      // となりの頂点（円周上の距離 2r·sin(π/n)）の上下の文が重ならない半径にする。辺の中点に書く文字が
+      // となりの頂点の下の文にかからないよう、下の文があるときは「下の文の幅 + 辺の文字の幅」より大きくする
+      const spread = sublabels ? labelRoom + edgeRoom + 10 : 0;
+      const radius = n < 2 ? 0 : Math.max(80, n * 17, (labelRoom + 16) / (2 * Math.sin(Math.PI / n)), spread), widest = Math.max(...widths, 44, labelRoom);
       const angle = i => -Math.PI / 2 + 2 * Math.PI * i / Math.max(1, n);
       // 自己ループは円の外向きに描く（下半分の頂点では頂点の下の文と重ならないよう横向き）
       loopDirs = Array.from({length: n}, (_, i) => {
@@ -167,7 +178,7 @@
       positions = Array.from({length: n}, (_, i) => ({x: width / 2 + radius * Math.cos(angle(i)), y: 28 + top + over + radius + radius * Math.sin(angle(i))}));
     } else {
       const per = Math.min(6, Math.max(1, n));
-      width = Math.max(560, per * 130); height = Math.ceil(n / per) * 100 + 20 + top;
+      width = Math.max(560, per * Math.max(130, labelRoom + 24)); height = Math.ceil(n / per) * 100 + 20 + top;
       positions = Array.from({length: n}, (_, i) => ({x: (i % per + 0.5) * width / per, y: 50 + top + Math.floor(i / per) * 100}));
     }
     const box = svg("svg", {viewBox: `0 0 ${width} ${height}`, width, role: "img", "aria-label": title || "頂点と辺の図"});
@@ -395,20 +406,37 @@
     const defs = svg("defs", {}), clip = svg("clipPath", {id: clipId});
     clip.append(svg("rect", {x: left, y: top, width: w, height: hgt})); defs.append(clip); box.append(defs);
     box.append(svg("rect", {class: "frame", x: left, y: top, width: w, height: hgt}));
+    // 文字の占める箱（等幅 12px の英数字はおよそ 0.61 em、全角は 1 em と見積もる）。置いた文字・点・目盛りの箱を taken に集め、
+    // 点の番号や線の名前は、既定の位置がそれらと重なるときだけ点の左や下に回す（どこも重なるなら既定の位置）
+    const SIZE = 12, taken = [];
+    let right = left + w + 24;
+    const boxOf = (x, y, s, anchor) => { let wd = 0; for (const ch of String(s)) wd += ch.codePointAt(0) > 0x2e80 ? SIZE : SIZE * 0.61;
+      const a = anchor === "end" ? x - wd : anchor === "middle" ? x - wd / 2 : x; return [a, y - SIZE * 0.8, a + wd, y + SIZE * 0.25]; };
+    const hits = b => taken.some(t => b[0] < t[2] + 1 && t[0] < b[2] + 1 && b[1] < t[3] + 1 && t[1] < b[3] + 1);
+    // 候補は「何とも重ならず、いちばん近い点が自分の点」＞「何とも重ならない」＞先頭の順に選ぶ（mine は文字の持ち主の点）
+    const marks = [];
+    const gap = (b, [px, py]) => Math.hypot(Math.max(b[0] - px, 0, px - b[2]), Math.max(b[1] - py, 0, py - b[3]));
+    const put = (parent, cls, s, cands, mine) => {
+      const ok = ([cx, cy, ca]) => { const b = boxOf(cx, cy, s, ca); return b[0] >= 0 && !hits(b); };
+      const near = ([cx, cy, ca]) => { const b = boxOf(cx, cy, s, ca), d = gap(b, mine); return marks.every(m => m === mine || gap(b, m) >= d); };
+      const [x, y, anchor] = (mine && cands.find(c => ok(c) && near(c))) || cands.find(ok) || cands[0];
+      const b = boxOf(x, y, s, anchor);
+      taken.push(b); right = Math.max(right, b[2] + 6);
+      parent.append(svg("text", {class: cls, x, y, "text-anchor": anchor}, s));
+    };
+    // 目盛りの数は、となりの目盛りの数や左下の隅で縦横の目盛りどうしが重なるなら書かない（線は引く）
+    const tick = (x, y, s, anchor) => { const b = boxOf(x, y, s, anchor); if (hits(b)) return; taken.push(b); box.append(svg("text", {class: "tick", x, y, "text-anchor": anchor}, s)); };
     for (let v = Math.ceil(x0 / stepSize) * stepSize; v <= x1 + 1e-9 * stepSize; v += stepSize) {
       box.append(svg("line", {class: `grid-line${Math.abs(v) < stepSize / 2 ? " axis" : ""}`, x1: X(v), y1: top, x2: X(v), y2: top + hgt}));
-      box.append(svg("text", {class: "tick", x: X(v), y: top + hgt + 16, "text-anchor": "middle"}, fmt(v)));
+      tick(X(v), top + hgt + 16, fmt(v), "middle");
     }
     for (let v = Math.ceil(y0 / stepY) * stepY; v <= y1 + 1e-9 * stepY; v += stepY) {
       box.append(svg("line", {class: `grid-line${Math.abs(v) < stepY / 2 ? " axis" : ""}`, x1: left, y1: Y(v), x2: left + w, y2: Y(v)}));
-      box.append(svg("text", {class: "tick", x: left - 6, y: Y(v) + 4, "text-anchor": "end"}, fmtY(v)));
+      tick(left - 6, Y(v) + 4, fmtY(v), "end");
     }
     const layer = svg("g", {"clip-path": `url(#${clipId})`});
     box.append(layer);
     const labels = [];
-    // 等幅 11px の英数字はおよそ 0.61 em、全角は 1 em として文字列の右端を見積もる
-    let right = left + w + 24;
-    const reach = (x, s, size) => { let width = 0; for (const ch of String(s)) width += ch.codePointAt(0) > 0x2e80 ? size : size * 0.61; right = Math.max(right, x + width + 6); };
     const rank = {muted: 0, dashed: 1, "": 2, mark: 3, changed: 4, now: 5};
     const byRank = list => list.map((q, k) => k).sort((a, b) => (rank[list[a].state || ""] ?? 2) - (rank[list[b].state || ""] ?? 2) || a - b).map(k => list[k]);
     for (const g of byRank(polygons)) {
@@ -416,24 +444,24 @@
       if (!pts.length) continue;
       const d = pts.map(([x, y]) => `${X(x).toFixed(2)},${Y(y).toFixed(2)}`).join(" ");
       layer.append(svg(g.open ? "polyline" : "polygon", {class: `shape${g.open ? " open" : ""} ${g.state || ""}`.trim(), points: d}));
-      if (g.label) { const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length; labels.push(["shape-label", g.state, X(cx), Y(cy), g.label, "middle"]); }
+      if (g.label) { const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length; labels.push(["shape-label", g.state, g.label, [[X(cx), Y(cy), "middle"], [X(cx), Y(cy) + 16, "middle"]]]); }
     }
     for (const c of byRank(circles)) {
       if (![c.x, c.y, c.r].every(finite) || sx !== sy) continue;
       layer.append(svg("circle", {class: `shape ${c.state || ""}`.trim(), cx: X(c.x), cy: Y(c.y), r: Math.max(c.r * scale, 0.5)}));
-      if (c.label) labels.push(["shape-label", c.state, X(c.x), Y(c.y + c.r) - 4, c.label, "middle"]);
+      if (c.label) labels.push(["shape-label", c.state, c.label, [[X(c.x), Y(c.y + c.r) - 4, "middle"], [X(c.x), Y(c.y + c.r) + 14, "middle"]]]);
     }
     for (const q of byRank(lines)) {
       const dx = q.x2 - q.x1, dy = q.y2 - q.y1;
       if (![q.x1, q.y1, q.x2, q.y2].every(finite) || (!dx && !dy)) continue;
       const far = 4 * (Math.abs(x1 - x0) + Math.abs(y1 - y0) + Math.abs(q.x1 - x0) + Math.abs(q.y1 - y0)) / Math.hypot(dx, dy);
       layer.append(svg("line", {class: `seg line ${q.state || ""}`.trim(), x1: X(q.x1 - dx * far), y1: Y(q.y1 - dy * far), x2: X(q.x1 + dx * far), y2: Y(q.y1 + dy * far)}));
-      if (q.label) labels.push(["seg-label", q.state, X(q.x2), Y(q.y2) - 6, q.label, "start"]);
+      if (q.label) { const lx = X(q.x2), ly = Y(q.y2); labels.push(["seg-label", q.state, q.label, [[lx, ly - 6, "start"], [lx, ly + 16, "start"], [lx, ly - 6, "end"], [lx, ly + 16, "end"]]]); }
     }
     for (const q of byRank(segments)) {
       if (![q.x1, q.y1, q.x2, q.y2].every(finite)) continue;
       layer.append(svg("line", {class: `seg ${q.state || ""}`.trim(), x1: X(q.x1), y1: Y(q.y1), x2: X(q.x2), y2: Y(q.y2)}));
-      if (q.label) labels.push(["seg-label", q.state, X((q.x1 + q.x2) / 2) + 4, Y((q.y1 + q.y2) / 2) - 4, q.label, "start"]);
+      if (q.label) { const mx = X((q.x1 + q.x2) / 2), my = Y((q.y1 + q.y2) / 2); labels.push(["seg-label", q.state, q.label, [[mx + 4, my - 4, "start"], [mx - 4, my - 4, "end"], [mx + 4, my + 14, "start"], [mx - 4, my + 14, "end"]]]); }
     }
     // 同じ位置の点は 1 つにまとめる（free のときは 8px 以内の点も。関数のグラフでは収束した点が重なるため）
     const groups = new Map();
@@ -446,18 +474,22 @@
       if (p.sub !== undefined && p.sub !== "") g.subs.push(text(p.sub));
       g.states.push(p.state || ""); groups.set(key, g);
     }
-    for (const g of groups.values()) {
-      const x = X(g.x), y = Y(g.y), state = ["now", "changed", "", "muted"].find(s => g.states.includes(s)) ?? "";
+    // 点の印をすべて先に置いてから、番号（右上、だめなら左上・真上・右下・左下・真下・左右）と座標（右下から同じように）を置く
+    const pts = [...groups.values()].map(g => {
+      const x = X(g.x), y = Y(g.y), state = ["now", "changed", "", "muted"].find(s => g.states.includes(s)) ?? "", r = state === "now" || state === "changed" ? 6 : state === "muted" ? 3.5 : 4.5;
+      taken.push([x - r, y - r, x + r, y + r]); marks.push([x, y]);
+      return {g, x, y, state, mine: marks[marks.length - 1]};
+    });
+    for (const {g, x, y, state, mine} of pts) {
       const node = svg("g", {class: `pt ${state}`.trim()});
       node.append(state === "changed" ? svg("rect", {class: "mark", x: x - 5, y: y - 5, width: 10, height: 10, transform: `rotate(45 ${x} ${y})`}) : svg("circle", {class: "mark", cx: x, cy: y, r: state === "now" ? 6 : state === "muted" ? 3.5 : 4.5}));
-      if (g.labels.length) { const s = g.labels.join("・"); node.append(svg("text", {class: "pt-label", x: x + 7, y: y - 6}, s)); reach(x + 7, s, 11); }
-      if (g.subs.length) { const s = g.subs.join("・"); node.append(svg("text", {class: "pt-sub", x: x + 7, y: y + 13}, s)); reach(x + 7, s, 10); }
+      const above = [[x + 7, y - 6, "start"], [x - 7, y - 6, "end"], [x, y - 10, "middle"]], below = [[x + 7, y + 14, "start"], [x - 7, y + 14, "end"], [x, y + 17, "middle"]];
+      const side = [[x + 10, y + 4, "start"], [x - 10, y + 4, "end"]];
+      if (g.labels.length) put(node, "pt-label", g.labels.join("・"), [...above, ...below, ...side], mine);
+      if (g.subs.length) put(node, "pt-sub", g.subs.join("・"), [...below, ...above, ...side], mine);
       box.append(node);
     }
-    for (const [cls, state, x, y, label, anchor] of labels) {
-      box.append(svg("text", {class: `${cls} ${state || ""}`.trim(), x, y, "text-anchor": anchor}, label));
-      if (anchor === "start") reach(x, label, 11); else reach(x, String(label).slice(0, Math.ceil(String(label).length / 2)), 11);
-    }
+    for (const [cls, state, label, cands] of labels) put(box, `${cls} ${state || ""}`.trim(), label, cands);
     // 右端の点の番号・座標が切れないよう、はみ出す分だけ幅を広げる
     if (right > left + w + 24) { box.setAttribute("viewBox", `0 0 ${right} ${top + hgt + 30}`); box.setAttribute("width", Math.round(right)); }
     el.append(block(title, h("div", {class: "graph plane geo", style: "overflow-x: auto"}, box)));
