@@ -57,4 +57,4 @@ DFS分岐、分割統治、オフライン処理の状態復元。1万操作を�
 
 `make verify-foundation-tools` / `python3 verify/run_foundation_tools.py --sanitize`でDebug/Release、単独include、全カテゴリ混在、説明内使用例、独立比較を検証します。オンラインACは未確認です。
 
-[追加範囲・検証](../foundation_tools/README.md) / [一次資料](../foundation_tools/references.md) / [カテゴリ索引](README.md) / [図解](../../visualizations/foundation_tools/index.html#rollback_array) / [図の範囲](../../visualizations/foundation_tools/README.md)
+[追加範囲・検証](../foundation_tools/README.md) / [一次資料](../foundation_tools/references.md) / [カテゴリ索引](README.md) / [図解](../../visualizations/basic_utility/index.html#rollback_array)

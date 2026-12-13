@@ -1,10 +1,12 @@
 # 共通基盤 F-08〜F-10の図解
 
-[図を開く](index.html) / [API・使用例・検証](../../docs/foundation_structures/README.md) / [図解一覧](../index.html)
+[移した先の一覧](index.html) / [API・使用例・検証](../../docs/foundation_structures/README.md) / [図解一覧](../index.html)
 
 > 区間クエリの 2 件（[monoid_catalog](../range_query/index.html#monoid_catalog)・[polynomial_add_sum](../range_query/index.html#polynomial_add_sum)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
 >
 > グラフの探索・最短路・全域木の 1 件（[csr_graph](../graph_basic/index.html#csr_graph)）は、新しい UI の[グラフの探索・最短路・全域木の図解](../graph_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+>
+> 基本ユーティリティの 2 件（[seeded_hash](../basic_utility/index.html#seeded_hash)・[hash_map](../basic_utility/index.html#hash_map)）は、新しい UI の[基本ユーティリティの図解](../basic_utility/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 JSONを編集し、先頭・戻る・次へ・最後・自動再生で内部状態を追えます。各モードにサンプル復元と説明へのリンクがあります。
 

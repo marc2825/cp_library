@@ -29,44 +29,30 @@ try{
   const click=async id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(resolve=>setTimeout(resolve,50));}throw Error(`timeout: ${expression}`);};
   const shot=async suffix=>{const i=process.argv.indexOf('--screenshot');if(i>=0){const screenshot=await command('Page.captureScreenshot',{format:'png'});fs.writeFileSync(process.argv[i+1].replace(/\.png$/,`-${suffix}.png`),Buffer.from(screenshot.data,'base64'));}};
-  const entries=['parse','arithmetic','division','gcd'].map(mode=>({mode}));
-  const expected=JSON.parse(fs.readFileSync(path.join(root,'verify/big_integer/visualization_expected.json'),'utf8'));
+  // 図解は 4 件とも新しい UI の分野ごとのページへ移した（visualizations/assets/moved.js）。旧ページは移した先の一覧だけを出す。
+  // 移した先の図解（例・手順・入力の変更・C++ との一致）は basic_utility_browser_test.mjs・basic_utility_model_test.js などの移した先のテストが確かめる。
+  // 旧ページのモデル（big_integer/model.js）は big_integer_model_test.js が引き続き確かめる
+  const require=(await import('node:module')).createRequire(import.meta.url);
+  const redirects=require('../../visualizations/assets/moved.js'),model=require('../../visualizations/big_integer/model.js');
+  const page=pathToFileURL(path.join(root,'visualizations/big_integer/index.html')).href,modes=model.modes.map(m=>m.id);
+  assert.equal(modes.length,4);
+  assert.ok(modes.every(mode=>!redirects.kept('big_integer',mode)&&redirects.target('big_integer',mode)));
   await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
-  for(const {mode} of entries){
-    await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/big_integer/index.html')).href+'#'+mode});
-    await wait(`document.readyState==='complete'&&document.getElementById('mode')?.value===${JSON.stringify(mode)}&&document.getElementById('values')?.children.length>0`);
-    await check("document.getElementById('input-error').textContent===''");
-    assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),expected[mode]);
-    await click('finish');await check("document.getElementById('step-title').textContent==='最終結果'");
-    await click('previous');await click('first');await check("document.getElementById('previous').disabled");
-    await click('next');await check("!document.getElementById('previous').disabled");
-    await click('play');await new Promise(resolve=>setTimeout(resolve,750));await click('play');
-    for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href)),href);
-    await evaluate("document.getElementById('input').value='{' ");await click('run');
-    await check("document.getElementById('input-error').textContent.length>0");await click('sample');
-    await check("document.getElementById('input-error').textContent===''");
-    if(mode==='arithmetic'){await click('finish');await click('previous');await check("document.querySelectorAll('.limb').length>0");await shot('desktop');}
-    await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-    await check('document.documentElement.scrollWidth<=391');
-    if(mode==='division'){await click('finish');await evaluate("document.querySelector('.viewer').scrollIntoView()");await shot('mobile');}
-    await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+  await command('Page.navigate',{url:page});
+  await wait("document.readyState==='complete'&&!!document.getElementById('moved-notice')");
+  assert.equal(await evaluate("document.querySelectorAll('#moved-list a').length"),modes.length);
+  for(const href of await evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)"))assert.ok(fs.existsSync(fileURLToPath(href.split('#')[0])),href);
+  await command('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await check('document.documentElement.scrollWidth<=391');await shot('moved');
+  await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1000,deviceScaleFactor:1,mobile:false});
+  // 旧 URL は移した先へ転送する（4 つのモードは 1 つの図解 big_integer にまとめた）
+  for(const mode of modes){
+    const target=redirects.target('big_integer',mode),renamed=redirects.renamed('big_integer',mode);
+    await command('Page.navigate',{url:`${page}?case=${mode}#${mode}`});
+    await wait(`location.pathname.endsWith('/${target}/index.html')&&location.hash===${JSON.stringify('#'+renamed)}&&!!window.Viewer&&Viewer.current.mode===${JSON.stringify(renamed)}`);
   }
-  for(const [mode,input,want] of [
-    ['arithmetic',{a:'1000000',b:'1',op:'-'},{value:'999999'}],
-    ['arithmetic',{a:'-999',b:'-1',op:'+'},{value:'-1000'}],
-    ['division',{a:'17',b:'-5'},{quotient:'-3',remainder:'2'}],
-    ['gcd',{a:'0',b:'0'},{gcd:'0'}],
-    ['parse',{text:'+000009',base:10},{decimal:'9',hex:'9'}]
-  ]){
-    await evaluate(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('mode').dispatchEvent(new Event('change'))`);
-    await evaluate(`document.getElementById('input').value=${JSON.stringify(JSON.stringify(input))}`);await click('run');
-    await check("document.getElementById('input-error').textContent===''");
-    assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),want);
-  }
-  await evaluate("document.getElementById('mode').value='division';document.getElementById('mode').dispatchEvent(new Event('change'));document.getElementById('input').value=JSON.stringify({a:'1',b:'0'})");await click('run');
-  await check("document.getElementById('input-error').textContent.length>0");
   assert.deepEqual(errors,[]);
-  console.log('BigInt browser: 4 modes, 5 edited inputs, editable input, navigation, autoplay, errors, local links and 390px layout passed');
+  console.log(`big integer browser: all ${modes.length} modes moved; moved-notice list, local links, 390px layout and ${modes.length} redirects passed`);
 }finally{
   if(closeBrowser&&socket?.readyState===WebSocket.OPEN){await Promise.race([closeBrowser(),new Promise(resolve=>setTimeout(resolve,1500))]).catch(()=>{});socket.close();}
   if(browser.exitCode===null)browser.kill('SIGKILL');

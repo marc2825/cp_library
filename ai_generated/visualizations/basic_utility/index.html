@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="基本ユーティリティの図解（modint・Barrett・Montgomery・多倍長整数と有理数・ビット演算と列挙・しゃくとり法・半分全列挙・分数の二分探索・区間の集合・平方分割・順列木・seed つきハッシュ・ハッシュ表・Arena・グリッド・高速入出力など 43 件）を、入力を変えながら 1 手順ずつ追える図解">
+<title>基本ユーティリティの図解 | cp_library</title>
+<link rel="stylesheet" href="../assets/viewer.css">
+</head>
+<!-- 画面は ../assets/viewer.js が組み立てる。図解ごとの定義は app.js。共通の部品は common_model.js、
+     剰余と多倍長の 9 件は modint_model.js、ビット・列挙の 10 件は enumeration_model.js、探索の 8 件は search_model.js、
+     区間・列・データ構造の 10 件は structure_model.js、ハッシュ・メモリ・入出力の 6 件は memory_model.js。
+     画面の部品は ../number_theory_basic/modular_model.js の helpers、long double は ../numerical_analysis/long_double.js。 -->
+<body>
+<noscript><p class="noscript panel">この図解は JavaScript で動きます。JavaScript を有効にしてください。<a href="../index.html">図解一覧</a>・<a href="../../docs/basic_utility/README.md">基本ユーティリティの解説</a></p></noscript>
+<script src="../number_theory_basic/modular_model.js"></script>
+<script src="../numerical_analysis/long_double.js"></script>
+<script src="common_model.js"></script>
+<script src="modint_model.js"></script>
+<script src="enumeration_model.js"></script>
+<script src="search_model.js"></script>
+<script src="structure_model.js"></script>
+<script src="memory_model.js"></script>
+<script src="../assets/entries.js"></script>
+<script src="../assets/viewer.js"></script>
+<script src="../assets/figures.js"></script>
+<script src="app.js"></script>
+<script src="../assets/doc-links.js"></script>
+</body>
+</html>

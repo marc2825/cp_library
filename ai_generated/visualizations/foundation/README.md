@@ -1,6 +1,8 @@
 # 共通基盤 F-01〜F-07 の図解
 
-[index.html](index.html)を直接開き、モードとJSON入力を選んで実行します。先頭・戻る・次へ・最後・再生で計算過程を追えます。整数はJavaScript Numberへ変換せず、文字列とBigIntで扱います。
+[移した先の一覧](index.html)。移す前は、モードとJSON入力を選んで実行するページでした。先頭・戻る・次へ・最後・再生で計算過程を追えます。整数はJavaScript Numberへ変換せず、文字列とBigIntで扱います。
+
+> 基本ユーティリティの 7 件（[static_modint](../basic_utility/index.html#static_modint)・[dynamic_modint](../basic_utility/index.html#dynamic_modint)・[barrett_reduction](../basic_utility/index.html#barrett_reduction)・[montgomery_modint](../basic_utility/index.html#montgomery_modint)・[modint61](../basic_utility/index.html#modint61)・[fast_io](../basic_utility/index.html#fast_io)・[safe_integer](../basic_utility/index.html#safe_integer)）は、新しい UI の[基本ユーティリティの図解](../basic_utility/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 | モード | 観察できること |
 |---|---|

@@ -1,6 +1,6 @@
 # 3.1〜3.6 B項目の図解
 
-[図解を開く](index.html) / [公開API・検証一覧](../../docs/b_1_6/README.md) / [一次資料](../../docs/b_1_6/references.md)。43掲載箇所に対する42モードのうち、35モードをこのページに置きます。Range Treeは3.3／3.6の同じ実体・同じモードを共有します。
+[移した先の一覧](index.html) / [公開API・検証一覧](../../docs/b_1_6/README.md) / [一次資料](../../docs/b_1_6/references.md)。43掲載箇所に対する42モードのうち、35モードをこのページに置きます。Range Treeは3.3／3.6の同じ実体・同じモードを共有します。
 
 > 区間クエリの 7 件（[sparse_dynamic_segtree](../range_query/index.html#sparse_dynamic_segtree)・[rollback_segtree](../range_query/index.html#rollback_segtree)・[persistent_lazy_segtree](../range_query/index.html#persistent_lazy_segtree)・[sortable_segtree](../range_query/index.html#sortable_segtree)・[range_tree](../range_query/index.html#range_tree)・[segtree_fractional_cascading](../range_query/index.html#segtree_fractional_cascading)・[dual_segtree_2d](../range_query/index.html#dual_segtree_2d)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
 >
@@ -11,6 +11,10 @@
 > 平衡二分探索木・永続データ構造の 9 件（[splay_tree](../ordered_structure/index.html#splay_tree)・[red_black_tree](../ordered_structure/index.html#red_black_tree)・[weight_balanced_tree](../ordered_structure/index.html#weight_balanced_tree)・[lazy_balanced_bst](../ordered_structure/index.html#lazy_balanced_bst)・[persistent_balanced_bst](../ordered_structure/index.html#persistent_balanced_bst)・[skew_heap](../ordered_structure/index.html#skew_heap)・[leftist_heap](../ordered_structure/index.html#leftist_heap)・[radix_heap](../ordered_structure/index.html#radix_heap)・[erasable_priority_queue](../ordered_structure/index.html#erasable_priority_queue)）は、新しい UI の[平衡二分探索木・永続データ構造の図解](../ordered_structure/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 >
 > オフラインクエリ・二次元データ構造の 6 件（[rectangle_add_rectangle_sum](../offline_query/index.html#rectangle_add_rectangle_sum)・[rectangle_add_point_get](../offline_query/index.html#rectangle_add_point_get)・[kd_tree](../offline_query/index.html#kd_tree)・[hilbert_order_mo](../offline_query/index.html#hilbert_order_mo)・[static_range_count_distinct](../offline_query/index.html#static_range_count_distinct)・[dynamic_rectangle_affine_sum](../offline_query/index.html#dynamic_rectangle_affine_sum)）は、新しい UI の[オフラインクエリ・二次元データ構造の図解](../offline_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+>
+> 基本ユーティリティの 6 件（[fractional_cascading](../basic_utility/index.html#fractional_cascading)・[stern_brocot_tree](../basic_utility/index.html#stern_brocot_tree)・[fraction_binary_search](../basic_utility/index.html#fraction_binary_search)・[sqrt_decomposition](../basic_utility/index.html#sqrt_decomposition)・[nonmonotone_search](../basic_utility/index.html#nonmonotone_search)・[range_set](../basic_utility/index.html#range_set)）は、新しい UI の[基本ユーティリティの図解](../basic_utility/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+>
+> 基本数論の 1 件（[integer_kth_root](../number_theory_basic/index.html#integer_kth_root)）は、同じヘッダの図解がある[基本数論の図解](../number_theory_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 入力はJSONです。アルゴリズムを選び、入力を反映してから「戻る」「次へ」「再生」で確認できます。各snapshotは説明・内部状態の表・配列または木の図を持ちます。入力を変更すると全履歴を作り直すため、処理途中の木に別の操作を適用することはありません。外部通信・CDN・npm導入は不要です。
 

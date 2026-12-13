@@ -4,12 +4,12 @@
 
 | ID | API・使用例 | ヘッダ | 図解 |
 |---|---|---|---|
-| F-12 | [多倍長有理数](../basic_utility/big_rational.md) | [hpp](../../basic_utility/big_rational.hpp) | [操作](../../visualizations/foundation_tools/index.html#big_rational) |
-| F-13 | [型付きArena](../basic_utility/arena.md) | [hpp](../../basic_utility/arena.hpp) | [操作](../../visualizations/foundation_tools/index.html#arena) |
-| F-14 | [ビット演算・固定popcount列挙](../basic_utility/bit_operations.md) | [hpp](../../basic_utility/bit_operations.hpp) | [操作](../../visualizations/foundation_tools/index.html#bit_operations) |
-| F-15 | [グリッド共通処理](../basic_utility/grid.md) | [hpp](../../basic_utility/grid.hpp) | [操作](../../visualizations/foundation_tools/index.html#grid) |
-| F-16 | [Rollback配列](../basic_utility/rollback_array.md) | [hpp](../../basic_utility/rollback_array.hpp) | [操作](../../visualizations/foundation_tools/index.html#rollback_array) |
-| F-17 | [安定基数ソート](../basic_utility/radix_sort.md) | [hpp](../../basic_utility/radix_sort.hpp) | [操作](../../visualizations/foundation_tools/index.html#radix_sort) |
+| F-12 | [多倍長有理数](../basic_utility/big_rational.md) | [hpp](../../basic_utility/big_rational.hpp) | [操作](../../visualizations/basic_utility/index.html#big_rational) |
+| F-13 | [型付きArena](../basic_utility/arena.md) | [hpp](../../basic_utility/arena.hpp) | [操作](../../visualizations/basic_utility/index.html#arena) |
+| F-14 | [ビット演算・固定popcount列挙](../basic_utility/bit_operations.md) | [hpp](../../basic_utility/bit_operations.hpp) | [操作](../../visualizations/basic_utility/index.html#bit_operations) |
+| F-15 | [グリッド共通処理](../basic_utility/grid.md) | [hpp](../../basic_utility/grid.hpp) | [操作](../../visualizations/basic_utility/index.html#grid) |
+| F-16 | [Rollback配列](../basic_utility/rollback_array.md) | [hpp](../../basic_utility/rollback_array.hpp) | [操作](../../visualizations/basic_utility/index.html#rollback_array) |
+| F-17 | [安定基数ソート](../basic_utility/radix_sort.md) | [hpp](../../basic_utility/radix_sort.hpp) | [操作](../../visualizations/basic_utility/index.html#radix_sort) |
 
 ## 検証
 
@@ -30,6 +30,6 @@ node verify/visualizations/foundation_tools_browser_test.mjs --browser /path/to/
 - 10整数型×150ケースの安定ソート、極値、projection／コピー例外、20万要素。
 - Pythonの独立比較はFraction・bit・signed128bit整列の計1,916出力。Debug/Releaseで実行。
 
-オンライン提出・ACは未確認です。図解は6モードのC++参照値とモデルの独立比較を使います。
+オンライン提出・ACは未確認です。図解の 6 件は[基本ユーティリティの図解](../../visualizations/basic_utility/index.html)へ移し、そちらのモデルテストで C++ の出力と比べます。
 
-[一次資料](references.md) / [図の範囲](../../visualizations/foundation_tools/README.md)
+[一次資料](references.md)

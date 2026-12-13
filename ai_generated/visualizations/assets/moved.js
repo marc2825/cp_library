@@ -90,6 +90,9 @@
         "mod_kth_root", "gaussian_integer", "continued_fraction", "pell_equation", "sum_two_squares", "mod_sum_polynomial"],
       b_12_15: ["discrete_log", "mod_sqrt", "integer_kth_root", "mod_tetration", "quotient_enumeration", "linear_congruence", "lucas", "prime_count"],
       math_a: ["euler_phi", "mobius", "crt", "garner", "floor_sum", "primitive_root"],
+      // 基本ユーティリティの整数 k 乗根と商の列挙は、同じヘッダ（basic_utility/）の図解が基本数論にある
+      a_priority: ["quotient_enumeration"],
+      b_1_6: ["integer_kth_root"],
     },
     number_theory_convolution: {
       number_theory_extensions: ["dirichlet_prefix_product", "dirichlet_inverse", "prime_sum", "min25_sieve", "multiplicative_summatory"],
@@ -165,6 +168,17 @@
       final_a: ["zobrist", "tabu", "beam_unique", "incremental"],
       b_21_25: ["multi_start_sa", "temperature_control", "parameter_tuning", "multi_armed_bandit", "neighborhood_manager"],
     },
+    basic_utility: {
+      foundation: ["static_modint", "dynamic_modint", "barrett_reduction", "montgomery_modint", "modint61", "fast_io", "safe_integer"],
+      foundation_structures: ["seeded_hash", "hash_map"],
+      foundation_tools: ["big_rational", "arena", "bit_operations", "grid", "rollback_array", "radix_sort"],
+      // big_integer の 4 つのモードは、どれも basic_utility#big_integer の 1 つの図解にまとめた
+      big_integer: ["parse", "arithmetic", "division", "gcd"],
+      a_priority: ["cyclic_sequence", "interval_operations", "multiple_enumeration", "gray_code", "subset_pairs", "permutation_rank"],
+      b_1_6: ["fractional_cascading", "stern_brocot_tree", "fraction_binary_search", "sqrt_decomposition", "nonmonotone_search", "range_set"],
+      utility_search: ["two_pointers", "maximum_subarray", "dynamic_mex", "meet_in_the_middle", "permutation", "unimodal_search", "collection_hash",
+        "permutation_tree", "parentheses", "integer_partitions", "set_partitions", "partial_persistent_search", "retroactive_operations", "special_integer_enumeration"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -200,6 +214,7 @@
     string_extensions: {subsequence: "subsequence_automaton", lz77: "lempel_ziv", bwt: "burrows_wheeler", semi_local: "semi_local_lcs", borders: "border_tree",
       sam_utilities: "suffix_automaton_utilities", deque_eertree: "double_ended_eertree", generalized_sam: "generalized_suffix_automaton", period_queries: "substring_period"},
     // final_a の探索の 4 件もヘッダの名前にそろえる
+    big_integer: {parse: "big_integer", arithmetic: "big_integer", division: "big_integer", gcd: "big_integer"},
     final_a: {lyndon: "lyndon_factorization", common_substring: "longest_common_substring", hash_2d: "rolling_hash_2d",
       zobrist: "zobrist_hash", tabu: "tabu_search", beam_unique: "beam_search_unique", incremental: "incremental_score"},
   };
@@ -212,7 +227,7 @@
     fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
     linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム", parsing: "構文解析",
     computational_geometry: "計算幾何", combinatorial_optimization: "組合せ最適化", game_theory: "ゲーム理論",
-    heuristic_search: "探索・ヒューリスティック"};
+    heuristic_search: "探索・ヒューリスティック", basic_utility: "基本ユーティリティ"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

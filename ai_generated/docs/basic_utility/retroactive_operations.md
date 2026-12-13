@@ -5,7 +5,7 @@ documentation_of: //basic_utility/retroactive_operations.hpp
 
 # 過去の操作を編集する時刻列（U-21）
 
-[ユーティリティ索引](README.md) / [Uの全14項目](../utility_search/README.md) / [操作できる図解](../../visualizations/utility_search/index.html#retroactive_operations)
+[ユーティリティ索引](README.md) / [Uの全14項目](../utility_search/README.md) / [操作できる図解](../../visualizations/basic_utility/index.html#retroactive_operations)
 
 時刻順の操作をMonoidとして合成し、過去への追加・置換・削除を任意時点の結果に反映します。例えば、時刻10の「2倍して1加える」と時刻30の「3倍する」の間に「4加える」を挿入すると、初期値1の現在値は9から21へ変わります。
 

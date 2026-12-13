@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li><li class="toc-h2"><a href="#参考資料">参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../basic_utility/permutation_tree.hpp"><code>basic_utility/permutation_tree.hpp</code></a></p><h1 id="順列木共通区間分解u-08">順列木・共通区間分解（U-08）</h1>
-<p><a href="README.html">ユーティリティ索引</a> / <a href="../utility_search/README.html">今回の14項目</a> / <a href="../../../visualizations/utility_search/index.html#permutation_tree">入力を変えられる図解</a></p>
+<p><a href="README.html">ユーティリティ索引</a> / <a href="../utility_search/README.html">今回の14項目</a> / <a href="../../../visualizations/basic_utility/index.html#permutation_tree">入力を変えられる図解</a></p>
 <p>右端を進めながら単調スタックで区間の最大・最小の変化を追い、区間加算・最小値セグメント木で共通区間になれる左端を検出します。隣接値域の結合とPrime節点の形成を繰り返します。hitonanodeのMIT実装を既存LazySegtreeとcp規約に適合させました。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;

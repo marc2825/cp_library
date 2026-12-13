@@ -5,7 +5,7 @@ documentation_of: //basic_utility/collection_hash.hpp
 
 # 集合・多重集合ハッシュ（U-07）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/utility_search/index.html#collection_hash)
+[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#collection_hash)
 
 要素の順序に依存しない可換演算でhashを集約し、追加・削除の差分だけを更新します。頻度表を持つことで二重削除や集合の重複追加がfingerprintを壊さないようにします。
 

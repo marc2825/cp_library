@@ -1,6 +1,6 @@
 # 3.1〜3.6 A項目の操作できる解説
 
-[index.html](index.html) をブラウザで直接開きます。27モードの入力・操作列をJSONで編集し、「入力を反映」から履歴を作り直します。「最初・戻る・次へ・最後・再生」で状態を追えます。[APIとC++検証](../../docs/a_priority/README.md) / [一次資料](../../docs/a_priority/references.md)。
+[移した先の一覧](index.html)。移す前の記録：27モードの入力・操作列をJSONで編集し、「入力を反映」から履歴を作り直します。「最初・戻る・次へ・最後・再生」で状態を追えます。[APIとC++検証](../../docs/a_priority/README.md) / [一次資料](../../docs/a_priority/references.md)。
 
 > 区間クエリの 5 件（[dynamic_segtree](../range_query/index.html#dynamic_segtree)・[dynamic_lazy_segtree](../range_query/index.html#dynamic_lazy_segtree)・[range_actions](../range_query/index.html#range_actions)・[fenwick_tree_2d](../range_query/index.html#fenwick_tree_2d)・[segtree_2d](../range_query/index.html#segtree_2d)）は、新しい UI の[区間クエリの図解](../range_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移動先の「図で省略していること」が最新です。
 >
@@ -11,6 +11,10 @@
 > 平衡二分探索木・永続データ構造の 6 件（[treap](../ordered_structure/index.html#treap)・[rbst](../ordered_structure/index.html#rbst)・[ordered_set](../ordered_structure/index.html#ordered_set)・[lazy_reversible_treap](../ordered_structure/index.html#lazy_reversible_treap)・[persistent_stack](../ordered_structure/index.html#persistent_stack)・[persistent_queue](../ordered_structure/index.html#persistent_queue)）は、新しい UI の[平衡二分探索木・永続データ構造の図解](../ordered_structure/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
 >
 > オフラインクエリ・二次元データ構造の 5 件（[compressed_fenwick_tree_2d](../offline_query/index.html#compressed_fenwick_tree_2d)・[range_set](../offline_query/index.html#range_set)・[offline_rmq](../offline_query/index.html#offline_rmq)・[rollback_mo](../offline_query/index.html#rollback_mo)・[mo_on_tree](../offline_query/index.html#mo_on_tree)）は、新しい UI の[オフラインクエリ・二次元データ構造の図解](../offline_query/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。
+>
+> 基本ユーティリティの 6 件（[cyclic_sequence](../basic_utility/index.html#cyclic_sequence)・[interval_operations](../basic_utility/index.html#interval_operations)・[multiple_enumeration](../basic_utility/index.html#multiple_enumeration)・[gray_code](../basic_utility/index.html#gray_code)・[subset_pairs](../basic_utility/index.html#subset_pairs)・[permutation_rank](../basic_utility/index.html#permutation_rank)）は、新しい UI の[基本ユーティリティの図解](../basic_utility/index.html)へ移しました。新しいページは C++ と同じ手順で計算し、C++ の出力と乱択で比べています。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+>
+> 基本数論の 1 件（[quotient_enumeration](../number_theory_basic/index.html#quotient_enumeration)）は、同じヘッダの図解がある[基本数論の図解](../number_theory_basic/index.html)へ移しました。このページの古い URL で開くと移動先へ転送します。下の記述のうちこれらのモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
 
 各モードのサンプルが入力形式を示します。演算は区間和/アフィン変換、集合は数値の昇順、木上Moは頂点集合の例です。任意のC++コールバックを実行する画面ではありません。配列は原則16要素、操作40個、Grayは6bit、部分集合対はn<=5、順列はn<=10。FastSetは10000以下、商列挙は10000以下、二次元は8×8以下。入力と途中結果はJavaScriptの安全な整数の範囲に制限します。
 

@@ -1,25 +1,25 @@
 # 基本ユーティリティ・列挙・探索 U-01〜U-22
 
-[カテゴリ](../basic_utility/README.md) / [参考資料](references.md) / [図解の範囲](../../visualizations/utility_search/README.md)
+[カテゴリ](../basic_utility/README.md) / [参考資料](references.md) / [図解](../../visualizations/basic_utility/index.html)（14 件とも基本ユーティリティの図解へ移しました）
 
 今回の範囲は一覧に掲載されたU-01〜U-11とU-20〜U-22の14項目です。U-12〜U-19という行はありません。U-20は「最新版への点代入・過去版の参照・単調条件が初めて成立する版の検索」と仕様を定め、既存の部分永続Union-Findへの検索アダプタも追加しました。U-21は固定時刻上の操作合成の編集、U-22は回文・数字制限・指定因子の積の昇順列挙と仕様を定めました。全14項目が実装済みです。
 
 | ID | 説明・使用例・条件 | ヘッダ | 図解 |
 |---|---|---|---|
-| U-01 | [尺取り法](../basic_utility/two_pointers.md) | [two_pointers.hpp](../../basic_utility/two_pointers.hpp) | [図解](../../visualizations/utility_search/index.html#two_pointers) |
-| U-02 | [最大部分配列和・区間復元](../basic_utility/maximum_subarray.md) | [maximum_subarray.hpp](../../basic_utility/maximum_subarray.hpp) | [図解](../../visualizations/utility_search/index.html#maximum_subarray) |
-| U-03 | [重複付き動的MEX](../basic_utility/dynamic_mex.md) | [dynamic_mex.hpp](../../basic_utility/dynamic_mex.hpp) | [図解](../../visualizations/utility_search/index.html#dynamic_mex) |
-| U-04 | [半分全列挙・部分和の個数と復元](../basic_utility/meet_in_the_middle.md) | [meet_in_the_middle.hpp](../../basic_utility/meet_in_the_middle.hpp) | [図解](../../visualizations/utility_search/index.html#meet_in_the_middle) |
-| U-05 | [順列の合成・逆・サイクル・符号・冪](../basic_utility/permutation.md) | [permutation.hpp](../../basic_utility/permutation.hpp) | [図解](../../visualizations/utility_search/index.html#permutation) |
-| U-06 | [黄金分割探索・整数フィボナッチ探索](../basic_utility/unimodal_search.md) | [unimodal_search.hpp](../../basic_utility/unimodal_search.hpp) | [図解](../../visualizations/utility_search/index.html#unimodal_search) |
-| U-07 | [集合・多重集合ハッシュ](../basic_utility/collection_hash.md) | [collection_hash.hpp](../../basic_utility/collection_hash.hpp) | [図解](../../visualizations/utility_search/index.html#collection_hash) |
-| U-08 | [順列木・共通区間分解](../basic_utility/permutation_tree.md) | [permutation_tree.hpp](../../basic_utility/permutation_tree.hpp) | [図解](../../visualizations/utility_search/index.html#permutation_tree) |
-| U-09 | [括弧列・順序木・辞書順k番目](../basic_utility/parentheses.md) | [parentheses.hpp](../../basic_utility/parentheses.hpp) | [図解](../../visualizations/utility_search/index.html#parentheses) |
-| U-10 | [整数分割の列挙](../basic_utility/integer_partitions.md) | [integer_partitions.hpp](../../basic_utility/integer_partitions.hpp) | [図解](../../visualizations/utility_search/index.html#integer_partitions) |
-| U-11 | [集合分割・Restricted Growth列挙](../basic_utility/set_partitions.md) | [set_partitions.hpp](../../basic_utility/set_partitions.hpp) | [図解](../../visualizations/utility_search/index.html#set_partitions) |
-| U-20 | [部分永続配列と最初の成立時刻の探索](../basic_utility/partial_persistent_search.md) | [partial_persistent_search.hpp](../../basic_utility/partial_persistent_search.hpp) | [図解](../../visualizations/utility_search/index.html#partial_persistent_search) |
-| U-21 | [過去の操作を編集する時刻列](../basic_utility/retroactive_operations.md) | [retroactive_operations.hpp](../../basic_utility/retroactive_operations.hpp) | [図解](../../visualizations/utility_search/index.html#retroactive_operations) |
-| U-22 | [特殊な整数の昇順列挙](../basic_utility/special_integer_enumeration.md) | [special_integer_enumeration.hpp](../../basic_utility/special_integer_enumeration.hpp) | [図解](../../visualizations/utility_search/index.html#special_integer_enumeration) |
+| U-01 | [尺取り法](../basic_utility/two_pointers.md) | [two_pointers.hpp](../../basic_utility/two_pointers.hpp) | [図解](../../visualizations/basic_utility/index.html#two_pointers) |
+| U-02 | [最大部分配列和・区間復元](../basic_utility/maximum_subarray.md) | [maximum_subarray.hpp](../../basic_utility/maximum_subarray.hpp) | [図解](../../visualizations/basic_utility/index.html#maximum_subarray) |
+| U-03 | [重複付き動的MEX](../basic_utility/dynamic_mex.md) | [dynamic_mex.hpp](../../basic_utility/dynamic_mex.hpp) | [図解](../../visualizations/basic_utility/index.html#dynamic_mex) |
+| U-04 | [半分全列挙・部分和の個数と復元](../basic_utility/meet_in_the_middle.md) | [meet_in_the_middle.hpp](../../basic_utility/meet_in_the_middle.hpp) | [図解](../../visualizations/basic_utility/index.html#meet_in_the_middle) |
+| U-05 | [順列の合成・逆・サイクル・符号・冪](../basic_utility/permutation.md) | [permutation.hpp](../../basic_utility/permutation.hpp) | [図解](../../visualizations/basic_utility/index.html#permutation) |
+| U-06 | [黄金分割探索・整数フィボナッチ探索](../basic_utility/unimodal_search.md) | [unimodal_search.hpp](../../basic_utility/unimodal_search.hpp) | [図解](../../visualizations/basic_utility/index.html#unimodal_search) |
+| U-07 | [集合・多重集合ハッシュ](../basic_utility/collection_hash.md) | [collection_hash.hpp](../../basic_utility/collection_hash.hpp) | [図解](../../visualizations/basic_utility/index.html#collection_hash) |
+| U-08 | [順列木・共通区間分解](../basic_utility/permutation_tree.md) | [permutation_tree.hpp](../../basic_utility/permutation_tree.hpp) | [図解](../../visualizations/basic_utility/index.html#permutation_tree) |
+| U-09 | [括弧列・順序木・辞書順k番目](../basic_utility/parentheses.md) | [parentheses.hpp](../../basic_utility/parentheses.hpp) | [図解](../../visualizations/basic_utility/index.html#parentheses) |
+| U-10 | [整数分割の列挙](../basic_utility/integer_partitions.md) | [integer_partitions.hpp](../../basic_utility/integer_partitions.hpp) | [図解](../../visualizations/basic_utility/index.html#integer_partitions) |
+| U-11 | [集合分割・Restricted Growth列挙](../basic_utility/set_partitions.md) | [set_partitions.hpp](../../basic_utility/set_partitions.hpp) | [図解](../../visualizations/basic_utility/index.html#set_partitions) |
+| U-20 | [部分永続配列と最初の成立時刻の探索](../basic_utility/partial_persistent_search.md) | [partial_persistent_search.hpp](../../basic_utility/partial_persistent_search.hpp) | [図解](../../visualizations/basic_utility/index.html#partial_persistent_search) |
+| U-21 | [過去の操作を編集する時刻列](../basic_utility/retroactive_operations.md) | [retroactive_operations.hpp](../../basic_utility/retroactive_operations.hpp) | [図解](../../visualizations/basic_utility/index.html#retroactive_operations) |
+| U-22 | [特殊な整数の昇順列挙](../basic_utility/special_integer_enumeration.md) | [special_integer_enumeration.hpp](../../basic_utility/special_integer_enumeration.hpp) | [図解](../../visualizations/basic_utility/index.html#special_integer_enumeration) |
 
 C++17、namespace cp、原則0始まり・半開区間です。黄金分割探索の実数区間だけは端点を含みます。個別ヘッダとbasic_utility/all.hppから利用できます。括弧列・分割数では既存BigInt経由でBoostが必要です。半分全列挙と整数探索はGCC/Clangの128bit整数拡張を使います。
 

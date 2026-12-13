@@ -88,4 +88,4 @@ node verify/visualizations/big_integer_browser_test.mjs --browser /path/to/chrom
 
 単独・重複include、全カテゴリall.hppの混在、複数翻訳単位、説明と一致するusageを確認します。Debug/Releaseとも65,536組の小整数全探索、各整数型と128bitの変換境界、不正入力・EOF・例外付きistream、自己代入演算、コピー／ムーブ、負数・ゼロ、FastIO接続を検証します。Python任意精度整数を独立オラクルに、ランダム・2冪境界・10,000桁の5,207出力を比較します。オンライン提出・ACは未確認です。
 
-[ヘッダ](../../basic_utility/big_integer.hpp) / [動く使用例](../../examples/basic_utility/big_integer.cpp) / [カテゴリ索引](README.md) / [図解](../../visualizations/big_integer/index.html) / [図解の範囲](../../visualizations/big_integer/README.md)
+[ヘッダ](../../basic_utility/big_integer.hpp) / [動く使用例](../../examples/basic_utility/big_integer.cpp) / [カテゴリ索引](README.md) / [図解](../../visualizations/basic_utility/index.html#big_integer)

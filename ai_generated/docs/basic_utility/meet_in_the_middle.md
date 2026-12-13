@@ -5,7 +5,7 @@ documentation_of: //basic_utility/meet_in_the_middle.hpp
 
 # 半分全列挙・部分和の個数と復元（U-04）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/utility_search/index.html#meet_in_the_middle)
+[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#meet_in_the_middle)
 
 半分ごとに全ての部分和を整列し、片側を昇順、もう片側の境界を降順に動かします。全体の2^n組を作らずに個数と最適な組を求めます。
 

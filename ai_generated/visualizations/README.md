@@ -21,7 +21,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [D-01：SWAG Deque](../docs/static_query/swag_deque.md)を追加しました。両端push/popと順序を保つ全体積。[半分ずつの再構築を追う図解](static_query/index.html#swag_deque)。`make verify-static-query`。
 
-[U-01〜U-11・U-20〜U-22の14項目](../docs/utility_search/README.md)を追加しました。区間・MEX・部分和・順列・単峰探索・集合hash・順列木・括弧・分割列挙・過去版検索・過去操作編集・特殊整数列挙。[14モードの図解](utility_search/index.html)。`make verify-utility-search`。
+[U-01〜U-11・U-20〜U-22の14項目](../docs/utility_search/README.md)を追加しました。区間・MEX・部分和・順列・単峰探索・集合hash・順列木・括弧・分割列挙・過去版検索・過去操作編集・特殊整数列挙。図解は 14 件とも[基本ユーティリティの図解](basic_utility/index.html#two_pointers)へ移しました。`make verify-utility-search`。
 
 
 ## ページ別の説明
@@ -30,13 +30,13 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [開発・検証基盤の4モード](development/index.html) / [図の範囲](development/README.md) / [API・使用例](../docs/development/README.md)。CI・差分テスト・seed付き生成・include展開を追えます。
 
-[F-12〜F-17の6モード](foundation_tools/index.html) / [図の範囲・検証](foundation_tools/README.md) / [API・使用例](../docs/foundation_tools/README.md)。値の正規化、ノード共有、固定popcount、回転、巻き戻し、安定整列を操作できます。
+[F-12〜F-17 の移した先の一覧](foundation_tools/index.html) / [図の範囲・検証](foundation_tools/README.md) / [API・使用例](../docs/foundation_tools/README.md)。6 件（有理数・Arena・ビット演算・グリッド・巻き戻せる配列・基数ソート）とも[基本ユーティリティの図解](basic_utility/index.html#big_rational)へ移したので、旧ページは移した先の一覧です。
 
-[F-11：多倍長整数の4モード](big_integer/index.html) / [図の範囲・検証](big_integer/README.md) / [API・使用例](../docs/basic_utility/big_integer.md)。桁の筆算、符号付きの商と余り、GCDを操作できます。
+[F-11：多倍長整数の移した先の一覧](big_integer/index.html) / [図の範囲・検証](big_integer/README.md) / [API・使用例](../docs/basic_utility/big_integer.md)。4 つのモードは[基本ユーティリティの図解](basic_utility/index.html#big_integer)の 1 件にまとめたので、旧ページは移した先の一覧です。
 
-[共通基盤 F-08〜F-09の2モード](foundation_structures/index.html) / [図の範囲・検証](foundation_structures/README.md) / [API・使用例](../docs/foundation_structures/README.md)。Hash Mapの探索を追えます。CSR の辺配置は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#csr_graph)にあります。F-10 の Monoid と多項式作用は[区間クエリの図解](range_query/index.html#monoid_catalog)にあります。
+[共通基盤 F-08〜F-10 の移した先の一覧](foundation_structures/index.html) / [図の範囲・検証](foundation_structures/README.md) / [API・使用例](../docs/foundation_structures/README.md)。SeededHash と Hash Map は[基本ユーティリティの図解](basic_utility/index.html#seeded_hash)へ移しました。CSR の辺配置は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#csr_graph)にあります。F-10 の Monoid と多項式作用は[区間クエリの図解](range_query/index.html#monoid_catalog)にあります。旧ページは移した先の一覧です。
 
-[共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
+[共通基盤 F-01〜F-07 の移した先の一覧](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。7 件（modint・高速剰余・高速入出力・整数境界）とも[基本ユーティリティの図解](basic_utility/index.html#static_modint)へ移したので、旧ページは移した先の一覧です。
 
 [3.21〜3.25 B の移した先の一覧](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。28 件とも分野ごとのページへ移したので、旧ページは移した先の一覧です。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。マトロイド交差・グラフ的マトロイド・分割マトロイド・最大重み独立集合・線形マトロイドパリティの 5 件は[組合せ最適化の図解](combinatorial_optimization/index.html#matroid_intersection)へ、nimber・グラフゲーム・partizan game の 3 件は[ゲーム理論の図解](game_theory/index.html#nimber)へ移しました。
 
@@ -46,13 +46,25 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [すべての解説を開く](index.html)
 
-[3.1〜3.6 B：7モード](b_1_6/index.html) / [モデルの範囲と簡略化](b_1_6/README.md) / [公開API・使用例・検証](../docs/b_1_6/README.md)。整数の k 乗根・Stern–Brocot 木と分数の二分探索・非単調探索・平方分割・Fractional Cascading・Range Set を入力から追えます。セグメント木系の7件（Sparse・Rollback・Persistent Lazy・Sortable・Range Tree・Fractional Cascading・2D Dual）は[区間クエリの図解](range_query/index.html)へ、DSU の5件（Offline Dynamic Connectivity・Parallel・動的・加算・Incremental Bridge）は [Union-Find の図解](union_find/index.html)へ、Wavelet 系・Trie・Bitset などの8件（重み付き Wavelet Matrix・Wavelet Tree・永続 Binary Trie・Priority Sum・Dynamic Bitset・Succinct Bit Vector・Linear RMQ・Sqrt Tree）は[静的クエリの図解](static_query/index.html)へ、平衡木・heap の9件（Splay Tree・赤黒木・重み平衡木・Lazy Balanced BST・永続平衡 BST・Skew Heap・Leftist Heap・Radix Heap・削除できる優先度付きキュー）は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、二次元の長方形・Kd 木・Hilbert Mo などの6件（Rectangle Add Rectangle Sum・Rectangle Add Point Get・Kd Tree・Hilbert Order Mo・静的区間種類数・動的長方形 Affine）は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html)へ移しました。
+[3.1〜3.6 B の移した先の一覧](b_1_6/index.html) / [モデルの範囲と簡略化](b_1_6/README.md) / [公開API・使用例・検証](../docs/b_1_6/README.md)。42 件とも分野ごとのページへ移したので、旧ページは移した先の一覧です。Stern–Brocot 木・分数の二分探索・非単調探索・平方分割・Fractional Cascading・Range Set の 6 件は[基本ユーティリティの図解](basic_utility/index.html#stern_brocot_tree)へ、整数の k 乗根は[基本数論の図解](number_theory_basic/index.html#integer_kth_root)へ、セグメント木系の7件（Sparse・Rollback・Persistent Lazy・Sortable・Range Tree・Fractional Cascading・2D Dual）は[区間クエリの図解](range_query/index.html)へ、DSU の5件（Offline Dynamic Connectivity・Parallel・動的・加算・Incremental Bridge）は [Union-Find の図解](union_find/index.html)へ、Wavelet 系・Trie・Bitset などの8件（重み付き Wavelet Matrix・Wavelet Tree・永続 Binary Trie・Priority Sum・Dynamic Bitset・Succinct Bit Vector・Linear RMQ・Sqrt Tree）は[静的クエリの図解](static_query/index.html)へ、平衡木・heap の9件（Splay Tree・赤黒木・重み平衡木・Lazy Balanced BST・永続平衡 BST・Skew Heap・Leftist Heap・Radix Heap・削除できる優先度付きキュー）は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、二次元の長方形・Kd 木・Hilbert Mo などの6件（Rectangle Add Rectangle Sum・Rectangle Add Point Get・Kd Tree・Hilbert Order Mo・静的区間種類数・動的長方形 Affine）は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html)へ移しました。
 
 検証: `node verify/visualizations/b_1_6_model_test.js` / `node verify/visualizations/b_1_6_browser_test.mjs --browser /path/to/chromium`。
 
 [高度なアルゴリズムの追加：2モード](advanced/index.html) / [図の範囲と操作方法](advanced/README.md)。Aho–Corasick・回文木は[文字列アルゴリズムの図解](string_algorithm/index.html#aho_corasick)へ移しました。Subset Convolution は[集合関数の図解](set_function/index.html#subset_convolution)へ、任意 mod 畳み込み（CRT）は[畳み込みの図解](convolution/index.html#convolution_mod)へ、64bit の Miller–Rabin・Pollard–Rho は[高度な数論の図解](number_theory_convolution/index.html#primality)へ、Li Chao・Monotone Minima・SMAWK・凸 Min-Plus 畳み込みは[動的計画法・DP最適化の図解](dp_optimization/index.html)へ、Virtual Tree・DSU on Tree・Link-Cut Tree は[木の図解](tree/index.html)へ、Segment Tree Beats は[区間クエリの図解](range_query/index.html#beats)へ、Rollback DSU と時間区間木の動的連結性は [Union-Find の図解](union_find/index.html#rollback)へ、更新付き Mo は[オフラインクエリの図解](offline_query/index.html#mo_with_updates)へ、Wavelet Matrix は[静的クエリの図解](static_query/index.html#wavelet)へ、永続セグメント木・永続 k 番目・Implicit Treap は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ移しました。
 
 各カテゴリのフォルダに実装を置きます。実装言語は自由ですが、このカテゴリは外部通信や追加パッケージなしで開ける HTML / CSS / JavaScript / SVG で作っています。
+
+## 3.1 基本ユーティリティ（43 件）
+
+[基本ユーティリティの図解](basic_utility/index.html) / [API・usage・計算量・問題例](../docs/basic_utility/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 27 番目のページです。
+
+- 剰余と多倍長：[固定法の modint](basic_utility/index.html#static_modint)、[実行時に法を決める modint](basic_utility/index.html#dynamic_modint)、[Barrett reduction](basic_utility/index.html#barrett_reduction)、[Montgomery 乗算](basic_utility/index.html#montgomery_modint)、[法 2^61 − 1 の modint](basic_utility/index.html#modint61)、[溢れを検出する整数演算](basic_utility/index.html#safe_integer)、[多倍長整数](basic_utility/index.html#big_integer)、[多倍長有理数](basic_utility/index.html#big_rational)、[long double の二進の値と有理数](basic_utility/index.html#binary_rational)
+- ビット・列挙：[ビット演算と popcount 固定の列挙](basic_utility/index.html#bit_operations)、[Gray 符号](basic_utility/index.html#gray_code)、[部分集合の組の列挙](basic_utility/index.html#subset_pairs)、[倍数の列挙](basic_utility/index.html#multiple_enumeration)、[整数の分割](basic_utility/index.html#integer_partitions)、[集合の分割](basic_utility/index.html#set_partitions)、[回文・使える数字・素因数を限った整数の列挙](basic_utility/index.html#special_integer_enumeration)、[順列の演算](basic_utility/index.html#permutation)、[順列の辞書順の番号](basic_utility/index.html#permutation_rank)、[正しい括弧列](basic_utility/index.html#parentheses)
+- 探索：[しゃくとり法](basic_utility/index.html#two_pointers)、[最大部分配列（Kadane 法）](basic_utility/index.html#maximum_subarray)、[半分全列挙](basic_utility/index.html#meet_in_the_middle)、[単峰関数の最小（Fibonacci 探索・黄金分割探索）](basic_utility/index.html#unimodal_search)、[分数の二分探索](basic_utility/index.html#fraction_binary_search)、[Stern–Brocot 木](basic_utility/index.html#stern_brocot_tree)、[下界を使う最小の探索](basic_utility/index.html#nonmonotone_search)、[部分永続配列と版の二分探索](basic_utility/index.html#partial_persistent_search)
+- 区間・列・データ構造：[区間の集合 RangeSet](basic_utility/index.html#range_set)、[区間の併合と分割](basic_utility/index.html#interval_operations)、[循環列](basic_utility/index.html#cyclic_sequence)、[Fractional Cascading](basic_utility/index.html#fractional_cascading)、[平方分割](basic_utility/index.html#sqrt_decomposition)、[順列木](basic_utility/index.html#permutation_tree)、[過去を編集できる操作列](basic_utility/index.html#retroactive_operations)、[巻き戻せる配列](basic_utility/index.html#rollback_array)、[動的 MEX](basic_utility/index.html#dynamic_mex)、[安定な基数ソート](basic_utility/index.html#radix_sort)
+- ハッシュ・メモリ・入出力：[seed を明示するハッシュ](basic_utility/index.html#seeded_hash)、[開番地法のハッシュ表 HashMap](basic_utility/index.html#hash_map)、[集合と多重集合のハッシュ](basic_utility/index.html#collection_hash)、[型付き Arena](basic_utility/index.html#arena)、[グリッドの道具](basic_utility/index.html#grid)、[高速入出力](basic_utility/index.html#fast_io)
+
+剰余と多倍長の 9 件は `basic_utility/modint_model.js`、ビット・列挙の 10 件は `enumeration_model.js`、探索の 8 件は `search_model.js`、区間・列・データ構造の 10 件は `structure_model.js`、ハッシュ・メモリ・入出力の 6 件は `memory_model.js` で計算します（入力の読み取りと例外の表し方は `common_model.js` に共通化）。foundation の 7 件、foundation_structures の 2 件、foundation_tools の 6 件、big_integer の 4 モード（1 件にまとめました）、a_priority の 6 件、b_1_6 の 6 件、utility_search の 14 件を移し、long double の二進の値と有理数を新しく加えました。整数の k 乗根と商の列挙は同じヘッダの図解が[基本数論の図解](number_theory_basic/index.html#integer_kth_root)にあるので、そちらへ転送します。どれも C++ ドライバとの乱択の突き合わせで、値・順序・例外の種類が一致することを確かめています。HashMap は for_each で回るスロットの順まで、FastScanner は strtod の丸め・ERANGE・128 ビット整数まで C++ と一致します。long double は `numerical_analysis/long_double.js` を使います。C++ で debug assert になる入力（倍数の列挙の step 0、逆向きの区間など）は、図解では入力エラーとして示します。
 
 ## 3.2 Union-Find（素集合データ構造 17 件）
 
@@ -449,9 +461,13 @@ node verify/visualizations/game_theory_model_test.js
 node verify/visualizations/game_theory_browser_test.mjs --browser /path/to/chromium
 node verify/visualizations/heuristic_search_model_test.js
 node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/chromium
+node verify/visualizations/basic_utility_model_test.js
+node verify/visualizations/basic_utility_browser_test.mjs --browser /path/to/chromium
 ```
 
 モデルの状態は独立した BFS オラクルと比較します。ブラウザ検証は Node.js 22 以降と、必要な OS ライブラリが揃った Chromium で実行できます。追加の npm パッケージは不要です。
+
+3.1 のモデル（`basic_utility_model_test.js`）は、C++ ドライバで記録した出力 387 件（43 件すべて）に一致することを確かめ、BigInt での剰余・多倍長整数・有理数、Gray 符号・部分集合の組・倍数・整数の分割の総当たり、順列の番号、最大部分配列・半分全列挙・しゃくとり法の総当たり、区間の集合・動的 MEX・循環列・平方分割・基数ソートの素朴な実装、HashMap と辞書、集合のハッシュと多重集合の一致、Arena の値と容量、グリッドの回転、整数の読み取りと乱択で比べます（5,449 件）。ページの例 157 件、入力の誤り 32 件、どの手順にも図があることも確かめます。ブラウザでは 43 件のすべての例と手順、入力の変更 13 件、誤りの表示、名前で開く検索、旧ページからの転送 47 件と 390px 幅を確かめます。
 
 3.3 のモデルは 500 個の系列・50,000 操作を独立した素朴配列と比較します。各ブラウザ検証に `--screenshot /tmp/visualization.png` を付けると、デスクトップとモバイルの画像を保存できます。
 
@@ -501,7 +517,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 ## 3.1〜3.6 A項目の補完
 
-[7モードを操作](a_priority/index.html)（Dynamic Segtree・Dynamic Lazy・Add/Assign/Affine・二次元 Fenwick／Segtree は[区間クエリの図解](range_query/index.html)へ、Union-Find の6件は [Union-Find の図解](union_find/index.html)へ、Disjoint Sparse Table・Binary Trie・Fast Set は[静的クエリの図解](static_query/index.html)へ、Treap・RBST・Ordered Set・Lazy Reversible Treap・永続 Stack・永続 Queue は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、圧縮二次元 Fenwick・Range Set・Offline RMQ・Rollback Mo・木上の Mo は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html)へ移しました） / [図の範囲・実装との差](a_priority/README.md) / [API・検証](../docs/a_priority/README.md)。モデル検証は `node verify/visualizations/a_priority_model_test.js`、ブラウザ検証は `node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium`。
+[移した先の一覧](a_priority/index.html)（循環列・区間の併合と分割・倍数の列挙・Gray 符号・部分集合の組・順列の番号は[基本ユーティリティの図解](basic_utility/index.html#cyclic_sequence)へ、商の列挙は[基本数論の図解](number_theory_basic/index.html#quotient_enumeration)へ、Dynamic Segtree・Dynamic Lazy・Add/Assign/Affine・二次元 Fenwick／Segtree は[区間クエリの図解](range_query/index.html)へ、Union-Find の6件は [Union-Find の図解](union_find/index.html)へ、Disjoint Sparse Table・Binary Trie・Fast Set は[静的クエリの図解](static_query/index.html)へ、Treap・RBST・Ordered Set・Lazy Reversible Treap・永続 Stack・永続 Queue は[平衡二分探索木・永続データ構造の図解](ordered_structure/index.html)へ、圧縮二次元 Fenwick・Range Set・Offline RMQ・Rollback Mo・木上の Mo は[オフラインクエリ・二次元データ構造の図解](offline_query/index.html)へ移しました） / [図の範囲・実装との差](a_priority/README.md) / [API・検証](../docs/a_priority/README.md)。モデル検証は `node verify/visualizations/a_priority_model_test.js`、ブラウザ検証は `node verify/visualizations/a_priority_browser_test.mjs --browser /path/to/chromium`。
 
 ## 3.7〜3.11 A項目の補完
 
