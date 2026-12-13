@@ -7,7 +7,7 @@ documentation_of: //number_theory_convolution/quotient_prefix.hpp
 
 累積和 F(x) = f(1) + … + f(x) を、x = ⌊N/j⌋（j = 1, 2, …, N）の形の点だけで持つ表です。この形の値は 2√N 個ほどしかないので、N が 10^12 程度でも表を作れます。素数の個数・和、乗法的関数の和、Dirichlet 積の累積和などはこの点の値だけで計算でき、このカテゴリの多くの関数がこの表を入力・出力に使います。
 
-[カテゴリ索引](README.md) / [実装](../../number_theory_convolution/quotient_prefix.hpp) / [Dirichlet 積の累積和](dirichlet_prefix_product.md) / [素数の和](prime_sum.md)
+[カテゴリ索引](README.md) / [実装](../../number_theory_convolution/quotient_prefix.hpp) / [Dirichlet 積の累積和](dirichlet_prefix_product.md) / [素数の和](prime_sum.md) / [図解：商 floor(n/i) の列挙（表が持つ点）](../../visualizations/number_theory_basic/index.html#quotient_enumeration)
 
 ## usage
 

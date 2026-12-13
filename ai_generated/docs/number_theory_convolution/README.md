@@ -49,7 +49,7 @@ node verify/visualizations/number_theory_convolution_browser_test.mjs --browser 
 
 | API | 説明・条件 | 操作できる図解 |
 |---|---|---|
-| [quotient_prefix.hpp](../../number_theory_convolution/quotient_prefix.hpp) | [商の点だけを持つ累積和の表（QuotientPrefix）](quotient_prefix.md)。下の関数の多くが入出力に使う | — |
+| [quotient_prefix.hpp](../../number_theory_convolution/quotient_prefix.hpp) | [商の点だけを持つ累積和の表（QuotientPrefix）](quotient_prefix.md)。下の関数の多くが入出力に使う | [表が持つ点（商の列挙）](../../visualizations/number_theory_basic/index.html#quotient_enumeration) |
 | [divisor_count_sum.hpp](../../number_theory_convolution/divisor_count_sum.hpp) | [約数個数和](divisor_count_sum.md) | [図解](../../visualizations/number_theory_convolution/index.html#divisor_count_sum) |
 | [summatory_totient.hpp](../../number_theory_convolution/summatory_totient.hpp) | [Euler φの総和](summatory_totient.md) | [図解](../../visualizations/number_theory_convolution/index.html#summatory_totient) |
 | [mertens.hpp](../../number_theory_convolution/mertens.hpp) | [Mertens Function](mertens.md) | [図解](../../visualizations/number_theory_convolution/index.html#mertens) |

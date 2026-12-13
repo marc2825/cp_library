@@ -7,7 +7,7 @@ documentation_of: //static_query/cartesian_tree.hpp
 
 数列から、通りがけ順（左の子 → 自分 → 右の子）に並べると添字の順 0, 1, …, N−1 になり、親の値が子の値以下になる二分木を O(N) で作ります。区間 [l, r) の最小値の位置は、l と r−1 の木の上での LCA です。「各要素が最小値になる区間」「最大長方形」など、最小値で区間を分割していく問題を木の問題に置き換えるときに使います。
 
-[カテゴリ索引](README.md) / [実装](../../static_query/cartesian_tree.hpp) / [参考資料](references.md)
+[カテゴリ索引](README.md) / [実装](../../static_query/cartesian_tree.hpp) / [参考資料](references.md) / [図解：単調スタック（構築に使う手順）](../../visualizations/static_query/index.html#stack)
 
 ## usage
 

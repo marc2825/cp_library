@@ -6815,7 +6815,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/graph_basic/minimum_spanning_forest.hpp",
       "documentation": "ai_generated/docs/graph_basic/minimum_spanning_forest.md",
-      "description": "#include \"graph_basic/minimum_spanning_forest.hpp\" は Kruskal と Prim の両方を読み込みます。必要な側だけなら個別のヘッダを使えます。以前の graph/minimum_spanning_forest.hpp もこの入口へ転送します。",
+      "description": "#include \"graph_basic/minimum_spanning_forest.hpp\" は Kruskal と Prim の両方を読み込みます。必要な側だけなら個別のヘッダを使えます。手順は図解の Kruskal・Prim で追えます。以前の graph/minimum_spanning_forest.hpp もこの入口へ転送します。",
       "keywords": [
         "graph",
         "graph_basic",
@@ -7092,7 +7092,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/graph_basic/spanning_forest.hpp",
       "documentation": "ai_generated/docs/graph_basic/spanning_forest.md",
-      "description": "cp::MinimumSpanningForestResult<T> は Kruskal と Prim の共通結果です。",
+      "description": "cp::MinimumSpanningForestResult<T> は Kruskal と Prim の共通結果です。採用辺が決まる手順は図解の Kruskal・Prim で追えます。",
       "keywords": [
         "graph",
         "graph_basic",

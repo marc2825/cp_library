@@ -7,7 +7,7 @@ documentation_of: //graph_connectivity/biconnected_components.hpp
 
 無向グラフを、どの 1 頂点を取り除いても内部が連結のまま残る極大な部分（ブロック）に分けます。関節点は複数のブロックに属します。ブロックと元の頂点の所属関係を森にしたいときは [Block-Cut Tree](block_cut_tree.md) を使います。
 
-[カテゴリ索引](README.md) / [実装](../../graph_connectivity/biconnected_components.hpp) / [Block-Cut Tree](block_cut_tree.md) / [LowLink](low_link.md)
+[カテゴリ索引](README.md) / [実装](../../graph_connectivity/biconnected_components.hpp) / [Block-Cut Tree](block_cut_tree.md) / [LowLink](low_link.md) / [図解：辺のスタックでブロックを切り出す](../../visualizations/graph_connectivity/index.html#block_cut_tree)
 
 ## usage
 
