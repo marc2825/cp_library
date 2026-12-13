@@ -7,7 +7,7 @@
 - [3.9 フロー・最適化](../graph_flow/README.md)
 - [3.10 組合せグラフ](../graph_combinatorics/README.md)
 - [3.11 木](../tree/README.md)
-- 図解は 14 モードとも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)） / [一次資料・問題例](references.md)
+- 図解は 14 モードとも分野ごとのページにあります（[図解の一覧](../../visualizations/index.html)） / [一次資料・問題例](references.md)
 
 ```sh
 python3 verify/run_graph_a.py
@@ -24,4 +24,4 @@ python3 verify/run_graph_a.py --sanitize
 
 全てローカル検証です。オンラインACは未確認。Yen法は頂点重複なし、Eppstein法は繰り返しを許すwalkです。木ハッシュは衝突し得ます。各APIの計算量と算術条件は個別説明を参照してください。
 
-今回の確認結果：通常・ASan/UBSan/LeakSanitizer、全26カテゴリの混在/複数翻訳単位、既存5カテゴリ＋graph/treeの回帰が成功。図解モデルは2,319入力・20,682状態、ブラウザは全14モード・390px表示が成功。関連索引を含むローカルリンク1,093件も確認済みです。
+追加時の確認結果：通常・ASan/UBSan/LeakSanitizer、全26カテゴリの混在/複数翻訳単位、既存5カテゴリ＋graph/treeの回帰が成功。図解モデルは2,319入力・20,682状態、ブラウザは全14モード・390px表示が成功。関連索引を含むローカルリンク1,093件も確認済みです。

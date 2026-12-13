@@ -81,7 +81,7 @@ C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを
 - [XOR基底](../linear_algebra/xor_basis.md)
 - [約数列挙](../number_theory_basic/divisors.md)
 
-今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
+3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
 ## B項目の整備（2026-10-17）
 

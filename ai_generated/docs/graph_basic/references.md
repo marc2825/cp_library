@@ -2,7 +2,7 @@
 
 2026-10-15 に以下の一次資料・ライブラリの著者が公開する解説と問題仕様を確認しました。以前に整理したグラフ実装をカテゴリ化し、以下の原理・境界条件と照合しました。この追加で外部ライブラリのソースを転載していません。
 
-| 参照先 | 確認した点・今回の扱い |
+| 参照先 | 確認した点・このライブラリの扱い |
 |---|---|
 | [CP-Algorithms: BFS](https://cp-algorithms.com/graph/breadth-first-search.html) / [DFS](https://cp-algorithms.com/graph/depth-first-search.html) | 層順の最短辺数と DFS の訪問順。再帰を避け、単一始点と全成分 DFS を分離 |
 | [CP-Algorithms: 0-1 BFS](https://cp-algorithms.com/graph/01_bfs.html) | 0 の先頭追加・1 の末尾追加。古い候補を破棄 |

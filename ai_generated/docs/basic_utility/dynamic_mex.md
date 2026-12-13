@@ -5,7 +5,7 @@ documentation_of: //basic_utility/dynamic_mex.hpp
 
 # 重複付き動的MEX（U-03）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#dynamic_mex)
+[ユーティリティ索引](README.md) / [U-01〜U-22 の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#dynamic_mex)
 
 キーごとの個数を管理し、非負値の個数が0と1の間で変化する時だけ既存のRangeSetを更新します。0を含む被覆区間の右端がMEXです。
 

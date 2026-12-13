@@ -35,7 +35,7 @@ accept(state,started) -> bool
 
 upperは空でない十進数字列。先頭0を許容し、非数字／空はinvalid_argument。state_count>0、initial_stateは有効な状態番号。遷移先は-1（拒否）か[0,state_count)が条件でassert検査。
 
-startedは既に非0桁を選んだか、next_startedは今回を含むフラグです。**先頭0もtransitionへ渡す**ので、桁に関する状態を変えたくなければ利用者がフラグで分岐します。整数0は最後までstarted=false。0を含めるかはacceptで選びます。各整数をupperと同じ桁数へ0埋めした経路として1回ずつ数えます。
+startedは既に非0桁を選んだか、next_startedはこの桁を含めたフラグです。**先頭0もtransitionへ渡す**ので、桁に関する状態を変えたくなければ利用者がフラグで分岐します。整数0は最後までstarted=false。0を含めるかはacceptで選びます。各整数をupperと同じ桁数へ0埋めした経路として1回ずつ数えます。
 
 CountはCount(0)、Count(1)、コピー、==、+=を持つ型。標準整数は自動の超過検査（bool不可）。法を取る場合は+=等を定義した型を渡します。[ジャッジ形式](../../verify/dp_optimization/digit_dp.test.cpp)にmod 10^9+7の例があります。
 

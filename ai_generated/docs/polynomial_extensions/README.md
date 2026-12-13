@@ -1,6 +1,6 @@
 # 畳み込み・多項式・母関数 Q全31項目
 
-[一次資料](references.md) / 図解は 31 モードとも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)）
+[一次資料](references.md) / 図解は 31 モードとも分野ごとのページにあります（[図解の一覧](../../visualizations/index.html)）
 
 Q-01〜Q-09、Q-20〜Q-31、Q-33〜Q-42の31項目。Q-10〜Q-19とQ-32は欠番です。実装は既存の `convolution/`、`fps/`、`linear_recurrence/`、`set_function/` に置き、通常NTT・任意mod畳み込み・FPS・Kitamasa・集合畳み込みを共有します。
 

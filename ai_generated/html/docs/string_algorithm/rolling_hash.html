@@ -79,7 +79,7 @@ int main() {
 </table></div>
 <p>区間違反はout_of_range。オブジェクトを比較するequal/lcpはbaseが違えば、空区間同士でもinvalid_argument。raw Hashには長さ・baseを格納しないので、concatには同じbaseで作った値と正しい右側の長さを渡してください。right_lengthは0〜size()、正規化されていない剰余はinvalid_argumentです。</p>
 <p><strong>ハッシュ一致は文字列一致を保証しません。</strong> 二重でも衝突はあり、equalや二分探索のlcpが誤る可能性があります。固定baseに対して単純な独立一様の衝突確率は保証しません。厳密な一致検索にはKMP、厳密な辞書順やLCPにはSuffix Array / LCP Arrayを使えます。</p>
-<p>旧グローバルRollingHash<Str>はリポジトリ直下の <code>depricated/string/rolling_hash.hpp</code> に保存した別APIです。今回のcp::RollingHashは独立・自己完結した新実装で、旧61ビット法の数値とは互換ではありません。</p>
+<p>旧グローバルRollingHash<Str>はリポジトリ直下の <code>depricated/string/rolling_hash.hpp</code> に保存した別APIです。cp::RollingHashは独立・自己完結した新実装で、旧61ビット法の数値とは互換ではありません。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>H[i+1]=H[i]*base+(byte+1)とbase^iを前計算し、get(l,r)=H[r]−H[l]*base^(r−l)を各法で求めます。各法の積はuint64_tに収まり、非標準の128ビット整数を使いません。</p>
 <p>構築O(n)時間・O(n)領域、get/concat/equalはO(1)。hash_stringは対象長に比例、lcpはO(log(min(区間長)+1))です。前計算は4個のuint32_t値／位置で、配列本体は約16(n+1)バイトです。</p>

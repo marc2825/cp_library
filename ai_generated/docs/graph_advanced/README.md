@@ -1,6 +1,6 @@
 # グラフの残り G-16・G-20〜G-33
 
-2026-10-25。G-16・G-20〜G-33の15項目を整備しました。G-17〜G-19の行はありません。 C++17、namespace cp、0始まり。
+2026-10-25。G-16・G-20〜G-33の15項目を扱います。G-17〜G-19の行はありません。 C++17、namespace cp、0始まり。
 
 | ID | API・説明 | 操作できる図解 |
 |---|---|---|
@@ -47,6 +47,6 @@ python3 -m tools.cp_tools.provenance
 - 5頂点以下の全単純グラフでSPQR・木幅・cographを検査。Rの三重連結、仮想辺対・分解木・実辺一意性、全消去順序とbag連結性、誘導P4を確認。多重SPQR250例、16頂点cliqueも追加。
 - 一般同型350全頂点置換比較、二端子SP250辺部分集合DPと2万頂点の直列式木。
 - 無向n<=6・有向n<=4の全グラフ、合成数mod、Euler辺列800全探索、自己ループ・先頭固定の階乗を確認。
-- 図解は15モードとも分野ごとの新しいページ（[探索・最短路・全域木](../../visualizations/graph_basic/index.html)・[連結性・分解](../../visualizations/graph_connectivity/index.html)・[フロー・マッチング](../../visualizations/graph_flow/index.html)・[組合せ構造・数え上げ](../../visualizations/graph_combinatorics/index.html)）へ移しました。
+- 図解は15モードとも分野ごとの新しいページ（[探索・最短路・全域木](../../visualizations/graph_basic/index.html)・[連結性・分解](../../visualizations/graph_connectivity/index.html)・[フロー・マッチング](../../visualizations/graph_flow/index.html)・[組合せ構造・数え上げ](../../visualizations/graph_combinatorics/index.html)）にあります。
 
 。オンラインACとGitHub Actions上の実行は未確認です。

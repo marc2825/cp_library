@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/infer_nth.hpp"><code>linear_recurrence/infer_nth.hpp</code></a></p><h1 id="線形漸化式の推定と第n項">線形漸化式の推定と第N項</h1>
 <p>既存のBMによる推定とKitamasaによる延長の公開APIを共有します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#infer_nth">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">3.16〜3.20 B項目の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#infer_nth">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>linear_recurrence_from_prefix&lt;Mod&gt;(samples,uint64 n)</code> → 観測を延長した a[n]。Mod は 2〜2×10^9 の素数（static_assert）。係数 c[0] が直前の項に掛かります。</p>
 <p><a href="berlekamp_massey.html">Berlekamp–Massey</a> で最短の式を求め、<a href="kitamasa.html">Kitamasa</a> で延長します。n &lt; samples.size() なら観測そのもの（法で正規化）を返し、空・全 0 の観測は零列として延長します。真の列が次数 d 以下の線形漸化式を持つなら、2d 項の観測で復元できます。有限の観測だけでは未知の将来は保証しません。例外は投げません。</p>

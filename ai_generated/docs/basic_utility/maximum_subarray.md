@@ -5,7 +5,7 @@ documentation_of: //basic_utility/maximum_subarray.hpp
 
 # 最大部分配列和・区間復元（U-02）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#maximum_subarray)
+[ユーティリティ索引](README.md) / [U-01〜U-22 の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#maximum_subarray)
 
 Kadane法で、各右端に終わる最大和の区間を保持します。現在の和が負なら次の要素から再開し、和0なら左端を保持して同点規則を満たします。
 

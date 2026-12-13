@@ -20,7 +20,7 @@ documentation_of: //graph_flow/all.hpp
 - Dinic は容量と残余辺を内部管理する独立したクラスです。3.7 / 3.8 の `Graph` とは別に構築します。容量は距離・コストと異なり、非負の整数です。
 - `Dinic<Cap>` は `bool` 以外の整数型。通常は `int` / `long long` を使います。各辺容量と問題全体の最大流量・カット容量を表せる型を選びます。
 - フローは有向辺を登録し、残余逆辺を自動で作ります。平行辺・逆向きの元辺・自己ループ・容量 0・非連結に対応します。
-- `max_flow(s,t,limit)` の戻り値は**今回追加した量**です。残余状態を保持します。同じ s,t で繰り返せますが、始点・終点を変える前には `reset_flow()` が必要です。上限 0 の最初の呼出しでも s,t を固定します。
+- `max_flow(s,t,limit)` の戻り値は**この呼び出しで追加した量**です。残余状態を保持します。同じ s,t で繰り返せますが、始点・終点を変える前には `reset_flow()` が必要です。上限 0 の最初の呼出しでも s,t を固定します。
 - `min_cut(s)` は現在の残余到達範囲だけを返します。上限付き最大流の直後には、最小カットとは限りません。`minimum_cut(network,s,t)` は残りを流してから容量・頂点側・元辺 ID を復元します。
 - 二部最大マッチングは左右の分割を入力で指定します。左右それぞれ 0 始まり。3.8 の [二部グラフ判定](../graph_connectivity/bipartite.md) と用途が異なります。最大数を保証し、辞書順の最小性は保証しません。
 - この 3 つの頂点番号・非負条件・s≠t は assert による使用条件です。`NDEBUG` 時は利用者が条件を守ります。返された配列は値のスナップショットです。他の API の多くは不正入力を `invalid_argument`／`out_of_range` で知らせます（各解説を参照）。
@@ -68,7 +68,7 @@ graph_flow/ の全ヘッダ（all.hpp を含むので Boost が必要）の単�
 | 下限制約付きフロー | [hpp](../../graph_flow/lower_bound_flow.hpp) | [説明](lower_bound_flow.md) | [操作](../../visualizations/graph_flow/index.html#lower_bound_flow) |
 | Project Selection Problem | [hpp](../../graph_flow/project_selection.hpp) | [説明](project_selection.md) | [操作](../../visualizations/graph_flow/index.html#project_selection) |
 
-今回の追加/共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
+3.7〜3.11 A項目の補完で追加したヘッダと共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
 ## B項目
 

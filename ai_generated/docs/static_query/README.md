@@ -57,7 +57,7 @@ D-01は追加で長さ8までの全履歴1,092,253状態、24万のランダム�
 | Fast Set / Predecessor Set | [hpp](../../static_query/fast_set.hpp) | [説明](fast_set.md) | [操作](../../visualizations/static_query/index.html#fast_set) |
 | Ordered Setの共通入口 | [hpp](../../static_query/ordered_set.hpp) | [説明](ordered_set.md) | [操作](../../visualizations/ordered_structure/index.html#ordered_set) |
 
-今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
+3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
 ## B項目の整備（2026-10-17）
 

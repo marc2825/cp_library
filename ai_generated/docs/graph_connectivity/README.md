@@ -34,7 +34,7 @@ documentation_of: //graph_connectivity/all.hpp
 - 頂点・辺・向きの使用条件は assert。`NDEBUG` では無効になるため、利用者が入力条件を満たしてください（A・B・G 項目の多くは、向きや単純性の違反を `invalid_argument` で知らせます）。
 - 結果の公開配列は読み取り用です。入力グラフを変更したら再計算します。
 
-既存 `graph/low_link.hpp`・`graph/bipartite.hpp`・`graph/connected_components.hpp` は互換入口として残しています。共有 Graph は `graph_basic/graph.hpp` にあり、3.7 や木、二重辺／頂点連結成分（`two_edge_connected_components.hpp`・`biconnected_components.hpp`）と共用できます。`graph/all.hpp` からも今回の関数を利用できます。既存の二重連結分解は [グラフ・木ガイド](../graph_tree.md) に記載しています。
+既存 `graph/low_link.hpp`・`graph/bipartite.hpp`・`graph/connected_components.hpp` は互換入口として残しています。共有 Graph は `graph_basic/graph.hpp` にあり、3.7 や木、二重辺／頂点連結成分（`two_edge_connected_components.hpp`・`biconnected_components.hpp`）と共用できます。`graph/all.hpp` からもこれらの関数を利用できます。既存の二重連結分解は [グラフ・木ガイド](../graph_tree.md) に記載しています。
 
 ## 動く使用例
 
@@ -76,7 +76,7 @@ graph_connectivity/ の全ヘッダの単独 include（debug/release）、逆順
 | 2-SAT | [hpp](../../graph_connectivity/two_sat.hpp) | [説明](two_sat.md) | [操作](../../visualizations/graph_connectivity/index.html#two_sat) |
 | Eulerian Trail | [hpp](../../graph_connectivity/eulerian_trail.hpp) | [説明](eulerian_trail.md) | [操作](../../visualizations/graph_connectivity/index.html#eulerian_trail) |
 
-今回の追加/共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
+3.7〜3.11 A項目の補完で追加したヘッダと共有入口は `python3 verify/run_graph_a.py` / `--sanitize`（`make verify-graph-a`）で検証します。[検証範囲・共有設計](../graph_a/README.md) / [一次資料と問題例](../graph_a/references.md)。オンラインACは未確認です。
 
 ## B項目
 

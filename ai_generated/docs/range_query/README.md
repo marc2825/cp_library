@@ -53,7 +53,7 @@ node verify/visualizations/range_query_model_test.js
 | 二次元Fenwick Tree | [hpp](../../range_query/fenwick_tree_2d.hpp) | [説明](fenwick_tree_2d.md) | [操作](../../visualizations/range_query/index.html#fenwick_tree_2d) |
 | 二次元Segtree | [hpp](../../range_query/segtree_2d.hpp) | [説明](segtree_2d.md) | [操作](../../visualizations/range_query/index.html#segtree_2d) |
 
-今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
+3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
 ## B項目の整備（2026-10-17）
 

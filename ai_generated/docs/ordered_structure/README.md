@@ -1,6 +1,6 @@
 # 3.5 平衡二分探索木・永続データ構造
 
-今回の S 項目は、標準連想コンテナの典型操作と、座標圧縮＋BIT による順位管理です。C++17、`namespace cp`、0 始まりの順位を使います。必要なヘッダだけ include でき、まとめる場合は `ordered_structure/all.hpp` を指定します。
+基本の入口は、標準連想コンテナの典型操作と、座標圧縮＋BIT による順位管理です。C++17、`namespace cp`、0 始まりの順位を使います。必要なヘッダだけ include でき、まとめる場合は `ordered_structure/all.hpp` を指定します。
 
 | やりたいこと | 入口 | 説明 | 図解 |
 |---|---|---|---|
@@ -55,7 +55,7 @@ node verify/visualizations/ordered_structure_variants_model_test.js
 | 永続Stack | [hpp](../../ordered_structure/persistent_stack.hpp) | [説明](persistent_stack.md) | [操作](../../visualizations/ordered_structure/index.html#persistent_stack) |
 | 永続Queue | [hpp](../../ordered_structure/persistent_queue.hpp) | [説明](persistent_queue.md) | [操作](../../visualizations/ordered_structure/index.html#persistent_queue) |
 
-今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
+3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
 ## B項目の整備（2026-10-17）
 

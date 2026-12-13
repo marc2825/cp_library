@@ -7,7 +7,7 @@
 | [ACL DSU の仕様](https://atcoder.github.io/ac-library/production/document_en/dsu.html)・[実装](https://github.com/atcoder/ac-library/blob/master/atcoder/dsu.hpp) | 経路圧縮、サイズによる併合、代表元・成分サイズ・成分一覧 |
 | [Luzhiled: Union Find](https://ei1333.github.io/library/structure/union-find/union-find.hpp) | bool の併合結果と、find/same/size/groups の構成 |
 | [Nyaan: Union Find](https://nyaannyaan.github.io/library/data-structure/union-find.hpp) | 短い通常版と成分サイズの保持 |
-| [maspypy: Potentialized UnionFind](https://maspypy.github.io/library/ds/unionfind/potentialized_unionfind.hpp) | 根間の相対値、接続方向反転、成分数の更新。群全般の汎用版は今回の可換加法版より広い対象 |
+| [maspypy: Potentialized UnionFind](https://maspypy.github.io/library/ds/unionfind/potentialized_unionfind.hpp) | 根間の相対値、接続方向反転、成分数の更新。群全般の汎用版はこのライブラリの可換加法版より広い対象 |
 | [hitonanode: Potentialized UnionFind](https://hitonanode.github.io/cplib-cpp/unionfind/potentialized_unionfind.hpp) | p[t] = p[s] + diff の符号、既存制約との矛盾判定、整数以外の型 |
 | [noshi91: Potentialized Union Find](https://noshi91.github.io/Library/data_structure/potentialized_union_find.cpp) | 経路圧縮と相対値の更新、代表元・差分・サイズの API |
 | [KACTL: UnionFind](https://github.com/kth-competitive-programming/kactl/blob/main/content/data-structures/UnionFind.h) | 短い union by size + path compression の構成 |

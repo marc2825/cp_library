@@ -2,7 +2,7 @@
 
 [組合せ最適化](../combinatorial_optimization/README.md) / [ゲーム理論](../game_theory/README.md) / [図解：O の 8 件は組合せ最適化の図解](../../visualizations/combinatorial_optimization/index.html#linear_program)・[B-20（Q(ω)）](../../visualizations/game_theory/index.html#omega_rational) / [一次資料](references.md)
 
-O-01〜O-04・O-20〜O-23の8項目とB-20を整備しました。O-05〜O-19、B-01〜B-19の行はありません。C++17、namespace cp。Oはcombinatorial_optimization/all.hpp、Bはgame_theory/all.hppへ追加しています。
+O-01〜O-04・O-20〜O-23の8項目とB-20を扱います。O-05〜O-19、B-01〜B-19の行はありません。C++17、namespace cp。Oはcombinatorial_optimization/all.hpp、Bはgame_theory/all.hppへ追加しています。
 
 | ID | API・説明 | 主な用途 |
 |---|---|---|
@@ -37,4 +37,4 @@ python3 -m tools.cp_tools.suite --sanitize --runners optimization_extensions
 
 [manifest](../../verify/optimization_extensions/manifest.json)に9項目のヘッダ・説明・実行例・参照出力を対応付けています。単独／重複include、全カテゴリ2翻訳単位、Debug/NDEBUGで検証します。C++は240件のLP頂点列挙・主双対/Farkas/ray条件・浮動比較、80低次元LP、400重み付き交差・100unionの全探索、100劣モジュラ最小値、120整数計画、200比率、200組のQ(ω)体恒等式を比較します。Pythonは独立Fraction・全列挙で540件を比較します。
 
-O の 8 件の図解は[組合せ最適化の図解](../../visualizations/combinatorial_optimization/index.html#linear_program)へ移しました。C++ と同じ BigRational の値（BigInt の分数）で計算し、例と乱択入力で C++ の出力と比べています（`node verify/visualizations/combinatorial_optimization_model_test.js`）。B-20（Q(ω)）の図解は[ゲーム理論の図解](../../visualizations/game_theory/index.html#omega_rational)へ移し、C++ ドライバとの乱択の突き合わせで値と例外の種類が一致することを確かめています（`node verify/visualizations/game_theory_model_test.js`）。旧ページと、そこにあった図解モデル・テストは #22 の仕上げで削除しました。オンラインACとGitHub Actions上の実行は未確認です。
+O の 8 件の図解は[組合せ最適化の図解](../../visualizations/combinatorial_optimization/index.html#linear_program)にあります。C++ と同じ BigRational の値（BigInt の分数）で計算し、例と乱択入力で C++ の出力と比べています（`node verify/visualizations/combinatorial_optimization_model_test.js`）。B-20（Q(ω)）の図解は[ゲーム理論の図解](../../visualizations/game_theory/index.html#omega_rational)にあり、C++ ドライバとの乱択の突き合わせで値と例外の種類が一致することを確かめています（`node verify/visualizations/game_theory_model_test.js`）。旧ページと、そこにあった図解モデル・テストは #22 の仕上げで削除しました。オンラインACとGitHub Actions上の実行は未確認です。

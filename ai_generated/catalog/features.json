@@ -4978,7 +4978,7 @@
       "role": "public_header",
       "verification_note": "テストの存在・説明文は実行証跡ではありません。検証台帳で現在の記録を確認してください。",
       "complexity": "O(n²)時間・O(n)領域。",
-      "constraints": "今回の具体化はf(x/(1−cx)) mod x^n。逆変換はcを−cに置換。除算がなく小標数でも可。"
+      "constraints": "計算するのはf(x/(1−cx)) mod x^n。逆変換はcを−cに置換。除算がなく小標数でも可。"
     },
     {
       "id": "ai_generated.fps.interpolation",
@@ -11194,7 +11194,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/all.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/README.md",
-      "description": "今回のA項目は、正整数の添字を持つ算術関数の変換と畳み込みです。入力の係数列が乗法的関数である必要はありません。C++17・namespace cp、all.hppからまとめて使えます。",
+      "description": "このカテゴリは、正整数の添字を持つ算術関数の変換と畳み込みを扱います。入力の係数列が乗法的関数である必要はありません。C++17・namespace cp、all.hppからまとめて使えます。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -12329,7 +12329,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/ordered_structure/all.hpp",
       "documentation": "ai_generated/docs/ordered_structure/README.md",
-      "description": "今回の S 項目は、標準連想コンテナの典型操作と、座標圧縮＋BIT による順位管理です。C++17、namespace cp、0 始まりの順位を使います。必要なヘッダだけ include でき、まとめる場合は ordered_structure/all.hpp を指定します。",
+      "description": "基本の入口は、標準連想コンテナの典型操作と、座標圧縮＋BIT による順位管理です。C++17、namespace cp、0 始まりの順位を使います。必要なヘッダだけ include でき、まとめる場合は ordered_structure/all.hpp を指定します。",
       "keywords": [
         "ordered_structure",
         "平衡木・永続データ構造"

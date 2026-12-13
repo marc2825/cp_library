@@ -120,7 +120,7 @@
       "title": "FPS合成逆関数",
       "summary": "f(g(x))=xとなる級数gをNewton法で求めます。",
       "api": "`fps_compositional_inverse<Mod,Root>(f,n)`。n>0ではf[0]=0,f[1]≠0。n≤fps_max_size。",
-      "cost": "合成の費用C(n)としてO(Σ C(2^j))時間、最大段の作業領域。今回の合成ではO(n²+n^(3/2)log(n+1))程度の上界。",
+      "cost": "合成の費用C(n)としてO(Σ C(2^j))時間、最大段の作業領域。このライブラリの合成ではO(n²+n^(3/2)log(n+1))程度の上界。",
       "notes": "g←g−(f(g)−x)/f'(g)で精度を倍にします。n=0では条件を検査せず空。微分係数がunitであるため小標数でも代数的に定義されますがNTT容量は既存制限を受けます。",
       "problem": "[Compositional Inverse of Formal Power Series](https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series)。",
       "output": "1 998244352 2\n",
@@ -418,7 +418,7 @@
       "notes": "重み付きは各全域木の辺重みの積の総和。自己辺は無視し、多重辺は別の選択肢。空グラフ0、1頂点1。[既存条件と説明](../graph_combinatorics/matrix_tree.md)を共有し、誤った有向入力やremovedは既存assert契約です。",
       "problem": "[Counting Spanning Trees (Undirected)](https://judge.yosupo.jp/problem/counting_spanning_tree_undirected)。",
       "output": "31\n",
-      "test": "既存の辺subset全列挙・行列木検証と今回の共通入口を共有。"
+      "test": "辺subsetの全列挙による行列木の既存検証を、共通入口でも共有。"
     },
     {
       "header": "linear_algebra/low_rank_update.hpp",

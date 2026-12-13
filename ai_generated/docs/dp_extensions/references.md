@@ -1,6 +1,6 @@
 # P追加項目の一次資料・設計判断
 
-2026-10-25〜26確認。今回の14項目は理論・公開仕様を参照した独立実装です。外部実装のソースは取り込んでいません。既存のBigInt、SMAWK、DP安全演算と品物型を共有します。
+2026-10-25〜26確認。このカテゴリの14項目は理論・公開仕様を参照した独立実装です。外部実装のソースは取り込んでいません。既存のBigInt、SMAWK、DP安全演算と品物型を共有します。
 
 | 項目 | 一次資料と採用した内容 |
 |---|---|
@@ -11,7 +11,7 @@
 | A* | [Hart–Nilsson–Raphael (1968)](https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf)。許容下界による最適性。非整合heuristicでも改善時の再展開と不変親履歴を許容します。 |
 | IDA* | [Korf (1985)](https://www.sciencedirect.com/science/article/pii/0004370285900840)。最小の閾値超過に従う反復探索。経路上の循環除去と明示stackへ適用します。 |
 | SAT | [Eén–Sörensson, An Extensible SAT-solver](https://research.chalmers.se/en/publication/74325) / [著者PDF](https://minisat.se/downloads/MiniSat.pdf)。watched literalsの伝播を参考に、DPLLを独立実装。本実装はCDCLの学習節を持ちません。 |
-| Monge積 | [Aggarwal–Klawe–Moran–Shor–Wilber](https://doi.org/10.1145/10515.10546)。全単調行列のargminを既存SMAWKで処理します。任意A×Monge Bの密な長方形出力が今回の範囲です。 |
+| Monge積 | [Aggarwal–Klawe–Moran–Shor–Wilber](https://doi.org/10.1145/10515.10546)。全単調行列のargminを既存SMAWKで処理します。任意A×Monge Bの密な長方形出力が対象です。 |
 
 双方向BFSは層全体の探索と最短合流、復元Knapsackは剰余類単調queueと段階別選択表、解数は添字解集合の和/差、重み付きSlope Trickは既存の単位hingeを重み付きmapへ拡張しました。動的DPはmin-plus行列の結合、少種類重量Knapsackは降順価値prefixの凹性と単調argmaxを使います。これらはAPI条件と計算量を[個別説明](README.md)で定義しています。
 

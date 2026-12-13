@@ -36,8 +36,8 @@
 <p><a id="range"></a></p>
 <h2 id="区間静的クエリ">区間・静的クエリ <a class="heading-anchor" href="#区間静的クエリ" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="https://ei1333.github.io/library/structure/segment-tree/segment-tree-fractional-cascading.hpp">Luzhiled: Segment Tree Fractional Cascading</a>: 根での二分探索と子prefixへの対応。今回の木はstable merge時のprefix個数を直接保持します。連鎖catalogのFractionalCascadingも別APIで提供します。</li>
-<li><a href="https://cp-algorithms.com/data_structures/sqrt-tree.html">CP-Algorithms: Sqrt Tree</a>: prefix・suffix・between、最高相違bitによる層選択。今回は静的版に絞り、更新用の内部Sqrt Treeは追加していません。</li>
+<li><a href="https://ei1333.github.io/library/structure/segment-tree/segment-tree-fractional-cascading.hpp">Luzhiled: Segment Tree Fractional Cascading</a>: 根での二分探索と子prefixへの対応。このライブラリの木はstable merge時のprefix個数を直接保持します。連鎖catalogのFractionalCascadingも別APIで提供します。</li>
+<li><a href="https://cp-algorithms.com/data_structures/sqrt-tree.html">CP-Algorithms: Sqrt Tree</a>: prefix・suffix・between、最高相違bitによる層選択。このライブラリでは静的版に絞り、更新用の内部Sqrt Treeは追加していません。</li>
 <li><a href="https://github.com/atcoder/ac-library/blob/master/atcoder/lazysegtree.hpp">ACL: Lazy Segtree</a>: 作用の合成順とモノイドの条件。Persistent Lazyはcarry検索、2D Dualは可換作用として公開します。</li>
 <li><a href="https://ei1333.github.io/library/structure/wavelet/wavelet-matrix.hpp">Luzhiled: Wavelet Matrix</a>: bitごとのstable partition。重み和版は各partitionのprefixを持ち、同値keyのk選択を元の添字順にします。</li>
 <li><a href="https://github.com/yosupo06/library-checker-problems/issues/818">出題者のRange Sort構造の設計</a>: sorted runの値域木split/meldと外側の区間積。点のkey・payload更新も提供します。</li>
@@ -46,17 +46,17 @@
 <p><a id="ordered"></a></p>
 <h2 id="平衡木heap">平衡木・heap <a class="heading-anchor" href="#平衡木heap" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/RedBlackBST.java">Sedgewick/Wayne: RedBlackBST</a>: 左傾赤黒木の色・回転・move-redの不変条件。今回はC++の添字所有・多重集合・部分木サイズとして実装し、全操作列で黒高さを検査します。</li>
-<li><a href="https://www.cs.cmu.edu/~sleator/papers/self-adjusting.pdf">Sleator/Tarjan: Self-Adjusting Binary Search Trees</a>: Splayの自己調整と償却評価。今回はkey多重集合として提供します。</li>
+<li><a href="https://github.com/kevin-wayne/algs4/blob/master/src/main/java/edu/princeton/cs/algs4/RedBlackBST.java">Sedgewick/Wayne: RedBlackBST</a>: 左傾赤黒木の色・回転・move-redの不変条件。このライブラリではC++の添字所有・多重集合・部分木サイズとして実装し、全操作列で黒高さを検査します。</li>
+<li><a href="https://www.cs.cmu.edu/~sleator/papers/self-adjusting.pdf">Sleator/Tarjan: Self-Adjusting Binary Search Trees</a>: Splayの自己調整と償却評価。このライブラリではkey多重集合として提供します。</li>
 <li>Weight-Balanced Treeは特定の回転定数に依存せず、3/4の節点数条件を破った部分木を再構築します。説明の更新上界は保守的に償却O(log² N)とします。永続版は既存mutable木をコピーせず、不変Treap節点を共有します。</li>
 <li><a href="https://github.com/iwiwi/radix-heap/blob/master/README_ja.md">iwiwi: Radix Heap</a>: 単調keyのbucket分配。既存 <code>data_structure/radix_heap_iwiwi.hpp</code> を共有し、新しい入口は符号なし整数だけに制限します。</li>
-<li><a href="https://ei1333.github.io/luzhiled/snippets/structure/priority-sum-structure.html">Luzhiled: Priority Sum Structure</a>: 上位k個の分割。今回のcp版は二つのmultisetで不在削除も扱います。</li>
+<li><a href="https://ei1333.github.io/luzhiled/snippets/structure/priority-sum-structure.html">Luzhiled: Priority Sum Structure</a>: 上位k個の分割。このライブラリの版は二つのmultisetで不在削除も扱います。</li>
 </ul>
 <p><a id="spatial"></a></p>
 <h2 id="二次元オフライン">二次元・オフライン <a class="heading-anchor" href="#二次元オフライン" aria-label="この見出しへのリンク">#</a></h2>
 <ul>
-<li><a href="https://maspypy.github.io/library/ds/offline_query/rectangle_add_rectangle_sum.hpp.html">maspypy: Rectangle Add Rectangle Sum</a>: 二次元差分と係数queryの考え方。今回は更新矩形の四隅を登録した疎なBITでオンラインに処理し、境界の±1は使いません。</li>
-<li><a href="https://maspypy.github.io/library/ds/kdtree/kdtree_monoid.hpp">maspypy: KdTree Monoid</a>: 閉bounding boxと半開矩形の使い分け。今回は静的な報告／最近点と、オンライン挿入・lazy affine・部分再構築の別APIを用意します。</li>
+<li><a href="https://maspypy.github.io/library/ds/offline_query/rectangle_add_rectangle_sum.hpp.html">maspypy: Rectangle Add Rectangle Sum</a>: 二次元差分と係数queryの考え方。このライブラリでは更新矩形の四隅を登録した疎なBITでオンラインに処理し、境界の±1は使いません。</li>
+<li><a href="https://maspypy.github.io/library/ds/kdtree/kdtree_monoid.hpp">maspypy: KdTree Monoid</a>: 閉bounding boxと半開矩形の使い分け。このライブラリでは静的な報告／最近点と、オンライン挿入・lazy affine・部分再構築の別APIを用意します。</li>
 <li><a href="https://www.cs.princeton.edu/courses/archive/spring19/cos226/demos/99DemoKdTree.pdf">Princeton: Kd-Trees</a>: 空間の分割と矩形・最近点の枝刈り。最近点の距離はlong doubleの近似値であることを明記します。</li>
 <li>Range TreeはxのSegtreeと各節点のyのFenwick Treeを組み合わせ、登録点IDの更新を扱います。Hilbert順はMoの操作契約を保ち、全格子の連続性を検証します。種類数は右端走査と最後の出現のBITです。</li>
 </ul>

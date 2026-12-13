@@ -27,7 +27,7 @@
 <li><a href="../static_query/README.html">3.4 静的クエリ・整数集合</a></li>
 <li><a href="../ordered_structure/README.html">3.5 平衡木・永続構造</a></li>
 <li><a href="../offline_query/README.html">3.6 オフライン・二次元</a></li>
-<li>図解は 27 件とも分野ごとのページへ移しました（<a href="../../../visualizations/index.html">図解の一覧</a>） / <a href="references.html">一次資料・問題例・設計判断</a></li>
+<li>図解は 27 件とも分野ごとのページにあります（<a href="../../../visualizations/index.html">図解の一覧</a>） / <a href="references.html">一次資料・問題例・設計判断</a></li>
 </ul>
 <pre><code class="language-sh">python3 verify/run_a_priority.py
 python3 verify/run_a_priority.py --sanitize
@@ -41,8 +41,8 @@ node verify/visualizations/a_priority_model_test.js
 <li>順序: Treap/RBST/OrderedSetとstd::multiset/set、BinaryTrieとソート列、64/4096境界のFastSet、1万回の列操作、非可換な反転と作用、4万永続分岐、10万要素Queue。</li>
 <li>オフライン: 3種類のブロック幅でRMQとRollback Mo、1万RangeSet編集、3万木パスを独立BFSと比較、森/空入力/20万頂点のパス。</li>
 </ul>
-<p>オンラインACは未確認です。既存カテゴリのランナーは従来のS項目と先行追加分を検証し、今回の追加分は上記の専用ランナーでまとめて検証します。旧2D SegtreeのWIPは変更せず、新しい公開APIを説明から案内します。</p>
-<p>今回の確認結果：通常・ASan/UBSan/LeakSanitizerの全検証、既存5カテゴリの回帰、全26カテゴリall.hppの混在コンパイルが成功。図解モデルは2,586入力・87,734状態、ブラウザは全32モードと390px表示が成功。関連索引を含むローカルリンク1,162件も確認しました。</p>
+<p>オンラインACは未確認です。各カテゴリのランナーはS項目とそれ以前に追加した分を検証し、この補完で追加した分は上記の専用ランナーでまとめて検証します。旧2D SegtreeのWIPは変更せず、新しい公開APIを説明から案内します。</p>
+<p>追加時の確認結果：通常・ASan/UBSan/LeakSanitizerの全検証、既存5カテゴリの回帰、全26カテゴリall.hppの混在コンパイルが成功。図解モデルは2,586入力・87,734状態、ブラウザは全32モードと390px表示が成功。関連索引を含むローカルリンク1,162件も確認しました。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/a_priority/README.md">docs/a_priority/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

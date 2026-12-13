@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/p_recursive.hpp"><code>linear_recurrence/p_recursive.hpp</code></a></p><h1 id="p-recursive数列">P-recursive数列</h1>
 <p>多項式係数を持つ既知の線形漸化式からprefixを逐次生成します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#p_recursive">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">3.16〜3.20 B項目の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#p_recursive">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>p_recursive_prefix&lt;Mod&gt;(initial,p,count)</code> → 先頭 count 項。式は <code>Σ_(j=0..r) p[j](t)·a[t+j] = 0</code>、p[j] は昇冪の係数、r = p.size() − 1 ≥ 1、initial は r 項です。</p>
 <p>Mod は 2〜2×10^9 の素数（static_assert）。p.size() &lt; 2 か initial.size() ≠ p.size() − 1 なら <code>invalid_argument</code>。t = 0, 1, … の各ステップで <code>p[r](t)</code> ≡ 0 になれば <code>domain_error</code> です（その先を割り出せません。非一意や矛盾は判定しません）。count が r 未満なら initial の先頭 count 項を返します。大きな添字は <a href="holonomic.html">holonomic_nth</a>、観測からの式の推定は <a href="holonomic.html">infer_holonomic</a> を使います。</p>

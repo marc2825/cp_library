@@ -68,7 +68,7 @@ offline_query/ の全ヘッダの単独 include・逆順 include・複数翻訳�
 | Rollback Mo | [hpp](../../offline_query/rollback_mo.hpp) | [説明](rollback_mo.md) | [操作](../../visualizations/offline_query/index.html#rollback_mo) |
 | Mo on Tree | [hpp](../../offline_query/mo_on_tree.hpp) | [説明](mo_on_tree.md) | [操作](../../visualizations/offline_query/index.html#mo_on_tree) |
 
-今回の追加分は `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
+3.1〜3.6 A項目の補完で追加したヘッダは `python3 verify/run_a_priority.py` / `--sanitize`（`make verify-a-priority`）で検証します。[検証範囲・共有設計](../a_priority/README.md) / [一次資料・問題例](../a_priority/references.md)。オンラインACは未確認です。
 
 ## B項目の整備（2026-10-17）
 

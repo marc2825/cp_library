@@ -5,7 +5,7 @@ documentation_of: //basic_utility/integer_partitions.hpp
 
 # 整数分割の列挙（U-10）
 
-[ユーティリティ索引](README.md) / [今回の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#integer_partitions)
+[ユーティリティ索引](README.md) / [U-01〜U-22 の14項目](../utility_search/README.md) / [入力を変えられる図解](../../visualizations/basic_utility/index.html#integer_partitions)
 
 現在の分割の末尾の1をまとめ、最後に残った部分を1減らします。余りをその部分以下になるよう大きい順に分配すると次の分割になります。反復実装なので大きなnで早期停止しても再帰スタックを使いません。
 

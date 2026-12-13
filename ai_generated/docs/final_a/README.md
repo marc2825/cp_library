@@ -2,7 +2,7 @@
 
 3.21〜3.25の不足10項目を補完し、対象のA全25掲載箇所が実装済みです。3.22・3.23、Aho–Corasick・Eertree、ゲームの直和、Hill Climbingは既存実装を共有します。10公開ヘッダ・10個別説明・10使用例を追加しました。
 
-[一次資料](references.md)。文字列の 4 件は[文字列アルゴリズムの図解](../../visualizations/string_algorithm/index.html#suffix_automaton)へ、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](../../visualizations/game_theory/index.html#nim_product)へ、探索の 4 件（Zobrist hash・tabu search・重複を除くビームサーチ・差分評価）は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#zobrist_hash)へ移しました。
+[一次資料](references.md)。文字列の 4 件は[文字列アルゴリズムの図解](../../visualizations/string_algorithm/index.html#suffix_automaton)に、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](../../visualizations/game_theory/index.html#nim_product)に、探索の 4 件（Zobrist hash・tabu search・重複を除くビームサーチ・差分評価）は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#zobrist_hash)にあります。
 
 | 項目 | 公開API |
 |---|---|
@@ -21,7 +21,7 @@
 
 - 文字列は任意のbyteを扱い、入力へ番兵を混ぜません。SAMの出現数キャッシュは追加で無効化し、cloneと重複出現を扱います。LCSは連続部分文字列です。
 - 2D Rolling HashとZobristには衝突があります。同じhashだけでは厳密な等値判定になりません。Beam/Tabuのkeyのhash衝突はequalで比較しますが、64bit Zobrist値自体をkeyにした場合の衝突は利用側が管理します。
-- Nim Productは普通の整数積ではなく、nim加算=XORと組み合わせる積です。有限体の逆元・除算は今回のA項目の対象外です。
+- Nim Productは普通の整数積ではなく、nim加算=XORと組み合わせる積です。有限体の逆元・除算は提供していません。
 - 一般の観測列の周期候補を、未観測Grundy値の証明として扱いません。固定の有限引き算ゲームは最大手M個の同一窓でのみ外挿を許可し、検出できなければ指定項数で停止します。
 - 既存beam_searchは重複を保持します。新しいbeam_search_uniqueは同じ深さだけで統合し、全候補の評価後に最良代表を選びます。
 - Tabuは訪問状態のkeyを禁止します。tenure=0も可、期限を超えて再訪した場合の履歴更新とaspirationを扱います。品質や最適性は保証しません。
@@ -41,7 +41,7 @@ Pythonの独立した9,505ケースをdebug/releaseで比較します。全部�
 
 C++では400系列のSAM追加・キャッシュ再構築、全256byte、100,000文字、2D矩形と境界、64×64のmex定義、600組の全幅の体の法則、Fermatの2冪、256個の引き算手集合、巨大手による誤った外挿の拒否、2,000回のZobrist差分、hashが常に0のkey、期限切れ・aspiration、200組の既存SAとの完全な乱数再現、棄却・accept例外時のundo・整数超過を確認します。
 
-図解の 10 件は文字列アルゴリズム・ゲーム理論・探索・ヒューリスティックの各ページへ移し、そちらのモデルテストで C++ の出力と比べます。
+図解の 10 件は文字列アルゴリズム・ゲーム理論・探索・ヒューリスティックの各ページにあり、そちらのモデルテストで C++ の出力と比べます。
 
 既存 `run_string_algorithm.py`、`run_game_theory.py`、`run_heuristic_search.py`、`run_computational_geometry.py`、`run_combinatorial_optimization.py`、`run_advanced.py` を回帰検証します。サニタイザとChromiumは環境のptrace/socket制限により、制限外実行が必要になる場合があります。
 

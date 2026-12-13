@@ -2,7 +2,7 @@
 
 2026-10-16に以下の実装・仕様を読み、境界条件と公開APIを検討しました。アルゴリズムの原理を参考に独立に実装し、外部ソースのコードを転載していません。
 
-| 資料 | 参考箇所 | 今回の設計 |
+| 資料 | 参考箇所 | このライブラリの設計 |
 |---|---|---|
 | [C++標準草案 numeric.ops.gcd](https://eel.is/c++draft/numeric.ops.gcd) | 絶対値を共通型で表現できるという事前条件 | long longの最小値も扱うため、新GCDは符号なしの大きさと結果を使う |
 | [ACL mathの公式仕様](https://atcoder.github.io/ac-library/production/document_ja/math.html) | pow_modの指数・法、inv_modの代表元・法1 | 累乗の法もlong longへ拡大。逆元が存在しない入力はoptionalで表す |

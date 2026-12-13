@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#検証">検証</a></li><li class="toc-h2"><a href="#高度なアルゴリズムの追加">高度なアルゴリズムの追加</a></li><li class="toc-h2"><a href="#b項目2026-10-18">B項目（2026-10-18）</a></li><li class="toc-h2"><a href="#n追加項目2026-10-26">N追加項目（2026-10-26）</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="314-数論乗法的関数高度な整数問題">3.14 数論：乗法的関数・高度な整数問題</h1>
-<p>今回のA項目は、正整数の添字を持つ算術関数の変換と畳み込みです。入力の係数列が乗法的関数である必要はありません。C++17・<code>namespace cp</code>、<a href="../../../number_theory_convolution/all.hpp">all.hpp</a>からまとめて使えます。</p>
+<p>このカテゴリは、正整数の添字を持つ算術関数の変換と畳み込みを扱います。入力の係数列が乗法的関数である必要はありません。C++17・<code>namespace cp</code>、<a href="../../../number_theory_convolution/all.hpp">all.hpp</a>からまとめて使えます。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -69,7 +69,7 @@
 <p><a href="../../../visualizations/number_theory_convolution/index.html">操作できる図解：21 モード</a> / <a href="../../../examples/number_theory_convolution/">動く使用例</a> / <a href="references.html">一次資料・設計判断</a></p>
 <p>正整数1〜Nに対して長さN+1の <code>vector&lt;T&gt;</code> を用意します。変換はin-placeで添字0を保持し、畳み込みは入力の添字0を無視して結果の0をゼロにします。空も扱えます。畳み込みの出力長は両入力の最大長、短い入力は0で補い、DirichletとLCMで上限を超えた組は捨てます。GCDは大きい入力の添字が小さい結果にも寄与するため、入力を先に切らないでください。</p>
 <p>係数型は整数やmod型等を使います。割り算・逆元・素数法の条件はありません。乗算順は <code>a[i]*b[j]</code> で、加算が可換な群・乗算が分配的なら行列等も扱えます。zetaだけなら加算だけ、mobiusだけなら減算だけのAPI条件です。標準整数の全ての途中値は表現可能である必要があり、超過は例外です。符号なしの折り返しも行いません。独自型の算術条件は利用者が管理します。</p>
-<p>素数列は <a href="../number_theory_basic/prime_sieve.html">3.13のPrimeSieve</a> を再利用します。既存の数論・部分集合の変換とは別のAPIです。整数のμやφの表を構築する機能は今回の項目には含めず、φの例は約数メビウス変換で計算します。</p>
+<p>素数列は <a href="../number_theory_basic/prime_sieve.html">3.13のPrimeSieve</a> を再利用します。既存の数論・部分集合の変換とは別のAPIです。整数のμやφの表は3.13の<a href="../number_theory_basic/mobius.html">mobius_sieve</a>・<a href="../number_theory_basic/euler_phi.html">euler_phi_sieve</a>で作れます。φの例は約数メビウス変換で計算します。</p>
 <h2 id="検証">検証 <a class="heading-anchor" href="#検証" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-sh">python3 verify/run_number_theory_convolution.py
 python3 verify/run_number_theory_convolution.py --sanitize
@@ -85,7 +85,7 @@ node verify/visualizations/number_theory_convolution_browser_test.mjs --browser 
 <li><a href="pollard_rho.html">64bit Pollard’s Rho</a> / <a href="../../../visualizations/number_theory_convolution/index.html#rho">操作できる図解</a></li>
 </ul>
 <p>追加分の検証は <code>python3 verify/run_advanced.py</code>（<code>--sanitize</code>対応）。<a href="../advanced/README.html">全追加項目と既存項目の対応表</a>。</p>
-<p>3.14のA全5項目は既存実装を共有します。<a href="../math_a/README.html">3.12〜3.15の補完</a>ではφ/μ・CRTなどを3.13へ追加し、Miller–Rabin/Pollard–Rhoを再利用。今回も既存カテゴリ検証を回帰実行します。</p>
+<p>3.14のA全5項目は既存実装を共有します。<a href="../math_a/README.html">3.12〜3.15の補完</a>ではφ/μ・CRTなどを3.13へ追加し、Miller–Rabin/Pollard–Rhoを再利用。検証では既存カテゴリの検証も回帰実行します。</p>
 <h2 id="b項目2026-10-18">B項目（2026-10-18） <a class="heading-anchor" href="#b項目2026-10-18" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../b_12_15/README.html">30項目の対応範囲・比較検証</a> / <a href="../b_12_15/references.html">一次資料と設計判断</a>。<code>make verify-b-12-15</code>でまとめて検証します。</p>
 <div class="table-wrap"><table>

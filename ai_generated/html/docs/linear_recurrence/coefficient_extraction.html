@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証範囲">使用する問題・検証範囲</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../linear_recurrence/coefficient_extraction.hpp"><code>linear_recurrence/coefficient_extraction.hpp</code></a></p><h1 id="母関数の係数抽出">母関数の係数抽出</h1>
 <p>有理式のprefixと、有限多項式の積の指定次数を抽出します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">今回の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#coefficient_extraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_16_20/README.html">3.16〜3.20 B項目の一覧</a> / <a href="../../../visualizations/linear_recurrence/index.html#coefficient_extraction">操作できる図解</a> / <a href="../b_16_20/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>generating_function_coefficients&lt;Mod,Root&gt;(P,Q,n)</code> → P/Q の先頭 n 項。<code>product_coefficient&lt;Mod,Root&gt;(factors,degree)</code> → 多項式の積の [x^degree]。</p>
 <p>generating_function_coefficients は n &gt; fps_max_size なら <code>length_error</code>、n = 0 なら空（Q は確かめません）、Q が空か Q[0] ≡ 0 なら <code>domain_error</code>。product_coefficient は degree ≥ fps_max_size なら <code>length_error</code>。空の因子列は 1 とみなし（degree = 0 なら 1、それ以外は 0）、空の多項式を含む積は 0 です。各段で degree + 1 項より上を切りながら 2 つずつ掛け合わせます。遠い係数は <a href="bostan_mori.html">bostan_mori</a> を使います。</p>

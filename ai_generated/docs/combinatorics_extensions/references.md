@@ -2,7 +2,7 @@
 
 2026-10-26確認。コードは本リポジトリ向けに実装し、既存のLucas、NTT/FPS、BigInt、SPF、mod演算を共有しています。外部ライブラリのソースを移植していません。
 
-| 対象 | 一次資料 | 今回の設計 |
+| 対象 | 一次資料 | このライブラリの設計 |
 |---|---|---|
 | q二項係数 | [NIST DLMF 26.16](https://dlmf.nist.gov/26.16)（q多項係数） | 有限体のq-Lucasで消失する因子を分離し、小素数全表の予算を明示 |
 | 境界付き列 | [Library Checker問題](https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences)、[Krattenthalerの格子路論文](https://www.mat.univie.ac.at/~kratt/artikel/count1.pdf) | 格子路への変換を基に、長方形の4境界転送カーネルを独立導出。一般の非単調入力を正規化し、座標幅の上限を明示 |

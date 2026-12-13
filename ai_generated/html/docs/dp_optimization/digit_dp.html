@@ -39,7 +39,7 @@ transition(state,digit,started,next_started) -&gt; 次の状態 または -1
 accept(state,started) -&gt; bool
 </code></pre>
 <p>upperは空でない十進数字列。先頭0を許容し、非数字／空はinvalid_argument。state_count&gt;0、initial_stateは有効な状態番号。遷移先は-1（拒否）か[0,state_count)が条件でassert検査。</p>
-<p>startedは既に非0桁を選んだか、next_startedは今回を含むフラグです。<strong>先頭0もtransitionへ渡す</strong>ので、桁に関する状態を変えたくなければ利用者がフラグで分岐します。整数0は最後までstarted=false。0を含めるかはacceptで選びます。各整数をupperと同じ桁数へ0埋めした経路として1回ずつ数えます。</p>
+<p>startedは既に非0桁を選んだか、next_startedはこの桁を含めたフラグです。<strong>先頭0もtransitionへ渡す</strong>ので、桁に関する状態を変えたくなければ利用者がフラグで分岐します。整数0は最後までstarted=false。0を含めるかはacceptで選びます。各整数をupperと同じ桁数へ0埋めした経路として1回ずつ数えます。</p>
 <p>CountはCount(0)、Count(1)、コピー、==、+=を持つ型。標準整数は自動の超過検査（bool不可）。法を取る場合は+=等を定義した型を渡します。<a href="../../../verify/dp_optimization/digit_dp.test.cpp">ジャッジ形式</a>にmod 10^9+7の例があります。</p>
 <h2 id="原理計算量注意点">原理・計算量・注意点 <a class="heading-anchor" href="#原理計算量注意点" aria-label="この見出しへのリンク">#</a></h2>
 <p>桁数D、状態数Sとして、遷移・Count操作がO(1)なら時間O(10DS)、空間O(S)。tight（上限一致）×startedの4状態をローリングします。コールバックの呼出し順や回数に依存しないでください。</p>

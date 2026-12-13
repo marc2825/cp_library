@@ -8,7 +8,7 @@
 - [3.4 静的クエリ・整数集合](../static_query/README.md)
 - [3.5 平衡木・永続構造](../ordered_structure/README.md)
 - [3.6 オフライン・二次元](../offline_query/README.md)
-- 図解は 27 件とも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)） / [一次資料・問題例・設計判断](references.md)
+- 図解は 27 件とも分野ごとのページにあります（[図解の一覧](../../visualizations/index.html)） / [一次資料・問題例・設計判断](references.md)
 
 ```sh
 python3 verify/run_a_priority.py
@@ -24,6 +24,6 @@ C++17・警告をエラーとして、33ヘッダの単独/重複include（debug
 - 順序: Treap/RBST/OrderedSetとstd::multiset/set、BinaryTrieとソート列、64/4096境界のFastSet、1万回の列操作、非可換な反転と作用、4万永続分岐、10万要素Queue。
 - オフライン: 3種類のブロック幅でRMQとRollback Mo、1万RangeSet編集、3万木パスを独立BFSと比較、森/空入力/20万頂点のパス。
 
-オンラインACは未確認です。既存カテゴリのランナーは従来のS項目と先行追加分を検証し、今回の追加分は上記の専用ランナーでまとめて検証します。旧2D SegtreeのWIPは変更せず、新しい公開APIを説明から案内します。
+オンラインACは未確認です。各カテゴリのランナーはS項目とそれ以前に追加した分を検証し、この補完で追加した分は上記の専用ランナーでまとめて検証します。旧2D SegtreeのWIPは変更せず、新しい公開APIを説明から案内します。
 
-今回の確認結果：通常・ASan/UBSan/LeakSanitizerの全検証、既存5カテゴリの回帰、全26カテゴリall.hppの混在コンパイルが成功。図解モデルは2,586入力・87,734状態、ブラウザは全32モードと390px表示が成功。関連索引を含むローカルリンク1,162件も確認しました。
+追加時の確認結果：通常・ASan/UBSan/LeakSanitizerの全検証、既存5カテゴリの回帰、全26カテゴリall.hppの混在コンパイルが成功。図解モデルは2,586入力・87,734状態、ブラウザは全32モードと390px表示が成功。関連索引を含むローカルリンク1,162件も確認しました。

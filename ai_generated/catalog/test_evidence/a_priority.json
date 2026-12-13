@@ -422,7 +422,7 @@
     "ai_generated/verify/a_priority/basic_test.cpp": "6ebdaf578a74ebea77dd0514d111d7bfe4741f3392f94524529b03fea5c4a3d7",
     "ai_generated/verify/a_priority/dsu_test.cpp": "5c79840b067e87672865c783a8c1dc1a832c41825d685aeaee0a0813e1b1ac37",
     "ai_generated/verify/a_priority/headers.json": "93c5a381e6ced4e6c512b03937b983c5349bedf3299b746e68bb26f54f046892",
-    "ai_generated/verify/a_priority/manifest.json": "9829fff8391bc7d178cbc79203ce808fc63f430b888671bc196478db0068dd1f",
+    "ai_generated/verify/a_priority/manifest.json": "47925c65c09f93469641c0c5886485081acc9495c70b7988bff9e79552e959a8",
     "ai_generated/verify/a_priority/offline_test.cpp": "bbae0abcb9bde5b7d7b05a972336dd15ce4cd303e104a56ff2a7c30aa066c874",
     "ai_generated/verify/a_priority/ordered_test.cpp": "891c45c514476694f5cce47541602df5a03544bb37e9c541f549449f78010142",
     "ai_generated/verify/a_priority/persistent_queue.test.cpp": "8d93595b0555ccea486cae4ca8e077fcb647d9176f04dc6e15e3c5f6ffc8e0cd",

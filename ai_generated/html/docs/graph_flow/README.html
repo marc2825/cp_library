@@ -56,7 +56,7 @@
 <li>Dinic は容量と残余辺を内部管理する独立したクラスです。3.7 / 3.8 の <code>Graph</code> とは別に構築します。容量は距離・コストと異なり、非負の整数です。</li>
 <li><code>Dinic&lt;Cap&gt;</code> は <code>bool</code> 以外の整数型。通常は <code>int</code> / <code>long long</code> を使います。各辺容量と問題全体の最大流量・カット容量を表せる型を選びます。</li>
 <li>フローは有向辺を登録し、残余逆辺を自動で作ります。平行辺・逆向きの元辺・自己ループ・容量 0・非連結に対応します。</li>
-<li><code>max_flow(s,t,limit)</code> の戻り値は<strong>今回追加した量</strong>です。残余状態を保持します。同じ s,t で繰り返せますが、始点・終点を変える前には <code>reset_flow()</code> が必要です。上限 0 の最初の呼出しでも s,t を固定します。</li>
+<li><code>max_flow(s,t,limit)</code> の戻り値は<strong>この呼び出しで追加した量</strong>です。残余状態を保持します。同じ s,t で繰り返せますが、始点・終点を変える前には <code>reset_flow()</code> が必要です。上限 0 の最初の呼出しでも s,t を固定します。</li>
 <li><code>min_cut(s)</code> は現在の残余到達範囲だけを返します。上限付き最大流の直後には、最小カットとは限りません。<code>minimum_cut(network,s,t)</code> は残りを流してから容量・頂点側・元辺 ID を復元します。</li>
 <li>二部最大マッチングは左右の分割を入力で指定します。左右それぞれ 0 始まり。3.8 の <a href="../graph_connectivity/bipartite.html">二部グラフ判定</a> と用途が異なります。最大数を保証し、辞書順の最小性は保証しません。</li>
 <li>この 3 つの頂点番号・非負条件・s≠t は assert による使用条件です。<code>NDEBUG</code> 時は利用者が条件を守ります。返された配列は値のスナップショットです。他の API の多くは不正入力を <code>invalid_argument</code>／<code>out_of_range</code> で知らせます（各解説を参照）。</li>
@@ -137,7 +137,7 @@ node verify/visualizations/graph_flow_browser_test.mjs --browser /path/to/chromi
 </tr>
 </tbody>
 </table></div>
-<p>今回の追加/共有入口は <code>python3 verify/run_graph_a.py</code> / <code>--sanitize</code>（<code>make verify-graph-a</code>）で検証します。<a href="../graph_a/README.html">検証範囲・共有設計</a> / <a href="../graph_a/references.html">一次資料と問題例</a>。オンラインACは未確認です。</p>
+<p>3.7〜3.11 A項目の補完で追加したヘッダと共有入口は <code>python3 verify/run_graph_a.py</code> / <code>--sanitize</code>（<code>make verify-graph-a</code>）で検証します。<a href="../graph_a/README.html">検証範囲・共有設計</a> / <a href="../graph_a/references.html">一次資料と問題例</a>。オンラインACは未確認です。</p>
 <h2 id="b項目">B項目 <a class="heading-anchor" href="#b項目" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../b_7_11/README.html">全体の対応範囲・比較検証</a> / <a href="../b_7_11/references.html">一次資料・設計判断</a>。<code>make verify-b-7-11</code>でまとめて検証します。</p>
 <div class="table-wrap"><table>
