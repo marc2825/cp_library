@@ -12,7 +12,7 @@ S項目を[heuristic_search/all.hpp](../../heuristic_search/all.hpp)へまとめ
 | [Beam Search](beam_search.md) | 各深さの候補数Cに対して通常O(C log C) | [操作](../../visualizations/heuristic_search/index.html#beam_search) |
 | [局所探索](local_search.md) | I回の近傍生成・評価、最大B近傍ならO(IB)回の評価 | [操作](../../visualizations/heuristic_search/index.html#local_search) |
 
-[E全8項目のAPI・使用例・検証](../search_parsing_extensions/README.md)を追加しました。
+追加項目 E（8 項目）のAPI・使用例・検証は[ヒューリスティック探索E・構文解析X](../search_parsing_extensions/README.md)にあります。
 
 - [汎用Undo Manager・スコア検算](../search_parsing_extensions/undo_manager.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#undo_manager)
 - [IndexSet・一様ランダム選択](../search_parsing_extensions/index_set.md) / [操作できる図解](../../visualizations/heuristic_search/index.html#index_set)

@@ -40,4 +40,4 @@ int main() {
 
 [操作できる図解](../../visualizations/range_query/index.html#dynamic_segtree) / [カテゴリ索引](README.md) / [動く例](../../examples/range_query/dynamic_segtree.cpp)
 
-2026-10-24に、不変ノード共有によるコピーとmerge/splitを追加しました。[新API・所有権・重複点の規約](dynamic_segtree_merge_split.md)。旧APIは保持し、node_countは現在の版から到達するノード数です。
+不変ノード共有によるコピーとmerge/splitも使えます（[API・所有権・重複点の規約](dynamic_segtree_merge_split.md)）。従来のAPIもそのまま使え、node_countは現在の版から到達するノード数です。

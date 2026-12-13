@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#問題例検証参考資料">問題例・検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../range_query/dynamic_segtree.hpp"><code>range_query/dynamic_segtree.hpp</code></a></p><h1 id="dynamic-segtree-mergesplitd-07">Dynamic Segtree merge/split（D-07）</h1>
-<p>既存 DynamicSegtree に、座標域を保持する split と、重複点の結合規約を指定できる merge を追加しました。コピー後に別々の更新を行えます。</p>
+<p>DynamicSegtree の、座標域を保持する split と、重複点の結合規約を指定できる merge です。コピー後に別々の更新を行えます。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p>既存の <code>DynamicSegtree&lt;S,op,e&gt;(n)</code>、set/get/prod/all_prod/size/node_count は維持します。<code>split_copy(p)</code> は [0,p) と [p,n) の2本を返し、<code>split(p)</code> は自身を左側にして右側を返します。いずれも長さ n の同じ座標域です。右側の座標を詰め直しません。</p>
 <p><code>merged(other,combine=op)</code> は新しい木を返し、両入力を保持します。<code>merge(other,combine=op)</code> は自身を結果にして other を空にします。他に保存したコピーは保持します。同一オブジェクトを消費する merge と、異なる n の結合は invalid_argument。<code>a.merged(a)</code> は利用可能です。</p>

@@ -2,7 +2,7 @@
 
 C++17、namespace cp。共通入口は `basic_utility/all.hpp`。各ヘッダを単独でincludeできます。[図解 43 件](../../visualizations/basic_utility/index.html)（整数 k 乗根と商の列挙の 2 件は[基本数論の図解](../../visualizations/number_theory_basic/index.html#integer_kth_root)）。
 
-[V-05：デバッグ出力](debug.md)を追加しました。コンテナ・tuple・任意型の整形と、提出時に引数評価ごと消すCP_DEBUG。[図解](../../visualizations/development/index.html#debug)。`make verify-development-runtime`。
+[V-05：デバッグ出力](debug.md)：コンテナ・tuple・任意型の整形と、提出時に引数評価ごと消すCP_DEBUG。[図解](../../visualizations/development/index.html#debug)。`make verify-development-runtime`。
 
 ## ユーティリティ U-01〜U-11・U-20〜U-22（2026-10-20）
 

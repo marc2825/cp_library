@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#apiと使用条件">APIと使用条件</a></li><li class="toc-h2"><a href="#使用する問題と検証">使用する問題と検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../basic_utility/safe_integer.hpp"><code>basic_utility/safe_integer.hpp</code></a></p><h1 id="安全な整数演算">安全な整数演算</h1>
-<p>数学的な結果が型の範囲に収まるかを確認し、オーバーフローによる未定義動作を避ける共通APIです。カテゴリ内の既存detailを一括置換せず、利用者が明示的に選べる公開部品を追加しました。</p>
+<p>数学的な結果が型の範囲に収まるかを確認し、オーバーフローによる未定義動作を避ける共通APIです。各カテゴリ内部の検査はそのままで、利用者が明示的に選んで使う公開部品です。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;limits&gt;

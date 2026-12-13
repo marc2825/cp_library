@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">Usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#問題例検証参考資料">問題例・検証・参考資料</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../union_find/rollback_disjoint_set_union_with_data.hpp"><code>union_find/rollback_disjoint_set_union_with_data.hpp</code></a></p><h1 id="dsu-callback--rollback-datad-10">DSU callback / Rollback data（D-10）</h1>
-<p>通常 DSU と Rollback DSU に併合 callback を追加し、任意の付随情報を同時に巻き戻すラッパーを用意しました。付随情報は成分集約だけに限定しません。</p>
+<p>通常 DSU と Rollback DSU の併合 callback と、任意の付随情報を同時に巻き戻すラッパーです。付随情報は成分集約だけに限定しません。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>DisjointSetUnion::merge(u,v,callback)</code> と <code>RollbackDisjointSetUnion::merge(u,v,callback)</code> は、異なる成分のときだけ callback(残る根,吸収される根) を構造変更直前に呼びます。union by size、同サイズなら第1引数側を残します。旧2引数 merge はそのまま使えます。callback が投げたとき分割は変わらず、Rollback DSU の merge 履歴も追加しません。通常 DSU の経路圧縮は起こり得ます。</p>
 <p><code>RollbackDisjointSetUnionWithData&lt;Data&gt;(n,data)</code> は外部 Data を借用します。Data は const snapshot() と rollback(token) を持ち、ラッパーより長く生存すること。データ更新には必ず Data 自身の履歴に記録する API を使います。既存 RollbackArray とそのまま組み合わせられます。コピー・ムーブ不可。</p>

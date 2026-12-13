@@ -38,7 +38,7 @@ int main() {
 
 `IncrementalMSF<T>(n)`、`add_edge(u,v,w)`。返却Insertionのidは登録ID、selectedはその時点で採用したか、removedは交換で外れた辺IDまたは−1。`cost()`は128bit総重み、`components()`、`selected_edges()`、`edges()`も公開。
 
-固定頂点・無向の辺追加のみ。負重み・平行辺・loop可（loopは不採用）。同重みなら既存辺を保持し、パス最大辺が複数ならID最大を外します。型Tはbool以外64bit以下整数。棄却辺もIDを持ちます。edges()の参照は追加で無効化され得ます。切り離した辺ノードは再利用。LCTにも孤立頂点の`add_vertex(value)`を追加しました。
+固定頂点・無向の辺追加のみ。負重み・平行辺・loop可（loopは不採用）。同重みなら既存辺を保持し、パス最大辺が複数ならID最大を外します。型Tはbool以外64bit以下整数。棄却辺もIDを持ちます。edges()の参照は追加で無効化され得ます。切り離した辺ノードは再利用。LCTには孤立頂点を加える`add_vertex(value)`があります。
 
 ## 計算量
 

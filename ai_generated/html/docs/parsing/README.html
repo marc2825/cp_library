@@ -20,7 +20,7 @@
 <main id="content" class="markdown-body">
 <h1 id="構文解析有限オートマトン">構文解析・有限オートマトン</h1>
 <p><a href="../README.html">カテゴリ索引</a> / <a href="../../../parsing/all.hpp">all.hpp</a></p>
-<p><a href="../search_parsing_extensions/README.html">X全3項目のAPI・使用例・独立比較・図解</a>を追加しました。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は<a href="../../../visualizations/parsing/index.html">構文解析の図解</a>（3 件）にあります。</p>
+<p>追加項目 X（3 項目）のAPI・使用例・独立比較は<a href="../search_parsing_extensions/README.html">ヒューリスティック探索E・構文解析X</a>にあります。式parser/AST、DFA/NFAの決定化・最小化・積・桁DP、Thompson正規表現を扱います。図解は<a href="../../../visualizations/parsing/index.html">構文解析の図解</a>（3 件）にあります。</p>
 <p>旧parsing_template.hpp/parse_tree.hppは新しい式parserをincludeする入口です。問題専用mainと旧グローバル定義は除去しています。<a href="../search_parsing_extensions/expression_parser.html">移行と対応文法</a>を参照してください。</p>
 <p>式 parser などが投げる <code>ParseError</code>（<code>std::invalid_argument</code> の派生。<code>kind()</code> で <code>ParseErrorKind</code>、<code>position()</code> で入力の何バイト目か）と、木の大きさと深さの上限 <code>ParseLimits{max_nodes=1000000, max_depth=256}</code> は <a href="../../../parsing/parse_error.hpp">parse_error.hpp</a> にあります。</p>
 <h2 id="ローカル検証">ローカル検証 <a class="heading-anchor" href="#ローカル検証" aria-label="この見出しへのリンク">#</a></h2>

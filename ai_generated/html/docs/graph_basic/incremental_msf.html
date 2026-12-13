@@ -42,7 +42,7 @@ int main() {
 </code></pre>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>IncrementalMSF&lt;T&gt;(n)</code>、<code>add_edge(u,v,w)</code>。返却Insertionのidは登録ID、selectedはその時点で採用したか、removedは交換で外れた辺IDまたは−1。<code>cost()</code>は128bit総重み、<code>components()</code>、<code>selected_edges()</code>、<code>edges()</code>も公開。</p>
-<p>固定頂点・無向の辺追加のみ。負重み・平行辺・loop可（loopは不採用）。同重みなら既存辺を保持し、パス最大辺が複数ならID最大を外します。型Tはbool以外64bit以下整数。棄却辺もIDを持ちます。edges()の参照は追加で無効化され得ます。切り離した辺ノードは再利用。LCTにも孤立頂点の<code>add_vertex(value)</code>を追加しました。</p>
+<p>固定頂点・無向の辺追加のみ。負重み・平行辺・loop可（loopは不採用）。同重みなら既存辺を保持し、パス最大辺が複数ならID最大を外します。型Tはbool以外64bit以下整数。棄却辺もIDを持ちます。edges()の参照は追加で無効化され得ます。切り離した辺ノードは再利用。LCTには孤立頂点を加える<code>add_vertex(value)</code>があります。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>追加ならしO(log(n+1))、総重み・成分数O(1)、採用辺列挙O(m)。記憶O(n+m)、LCTノードは高々2n−1。</p>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
