@@ -6,7 +6,7 @@
     "ai_generated": 851,
     "depricated": 44
   },
-  "evidence": "stale",
+  "evidence": "current",
   "features": [
     {
       "id": "ai_generated.basic_utility.all",
@@ -17506,7 +17506,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/formatting.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "line flattens arrays/tuples once; rows emits records; edges shifts vertices.",
@@ -17519,7 +17519,7 @@
       ],
       "line": 25,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "formatting.format_cases",
@@ -17529,7 +17529,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/formatting.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "formatting.format_cases",
@@ -17542,7 +17542,7 @@
       ],
       "line": 63,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generation.expression",
@@ -17552,7 +17552,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "Evaluate a restricted AST. No eval, attributes, subscripts or arbitrary calls.",
@@ -17568,7 +17568,7 @@
       ],
       "line": 68,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generation.generate_cases",
@@ -17578,7 +17578,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "Return dictionaries; case_index is zero-based and reproduces a batch case.",
@@ -17594,7 +17594,7 @@
       ],
       "line": 336,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generation.generate_text",
@@ -17604,7 +17604,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "generation.generate_text",
@@ -17620,7 +17620,7 @@
       ],
       "line": 354,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generation.main",
@@ -17630,7 +17630,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "generation.main",
@@ -17646,7 +17646,7 @@
       ],
       "line": 360,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generation.validate_config",
@@ -17656,7 +17656,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generation.py",
       "documentation": "ai_generated/docs/development/generation_json.md",
       "description": "Validate schema, references and static constraints without sampling.",
@@ -17672,7 +17672,7 @@
       ],
       "line": 183,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.adjacency_list",
@@ -17682,7 +17682,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.adjacency_list",
@@ -17695,7 +17695,7 @@
       ],
       "line": 212,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.parent_array",
@@ -17705,7 +17705,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Root parent is -1; validate an undirected connected tree first.",
@@ -17718,7 +17718,7 @@
       ],
       "line": 221,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_anagram_pair",
@@ -17728,7 +17728,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_anagram_pair",
@@ -17746,7 +17746,7 @@
       ],
       "line": 319,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_array",
@@ -17756,7 +17756,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_array",
@@ -17772,7 +17772,7 @@
       ],
       "line": 176,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_array_with_sum",
@@ -17782,7 +17782,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "O(n) constructive bounded composition; not a uniform composition sampler.",
@@ -17798,7 +17798,7 @@
       ],
       "line": 223,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_bipartite_graph",
@@ -17808,7 +17808,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_bipartite_graph",
@@ -17826,7 +17826,7 @@
       ],
       "line": 199,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_bool",
@@ -17836,7 +17836,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_bool",
@@ -17852,7 +17852,7 @@
       ],
       "line": 113,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_brackets",
@@ -17862,7 +17862,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Balanced parentheses, random constructive walk or nested/alternating.",
@@ -17880,7 +17880,7 @@
       ],
       "line": 326,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_char",
@@ -17890,7 +17890,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_char",
@@ -17906,7 +17906,7 @@
       ],
       "line": 117,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_dag",
@@ -17916,7 +17916,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_dag",
@@ -17934,7 +17934,7 @@
       ],
       "line": 190,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_fixed",
@@ -17944,7 +17944,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Decimal with exactly digits places, sampled on the decimal lattice.",
@@ -17960,7 +17960,7 @@
       ],
       "line": 95,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_float",
@@ -17970,7 +17970,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "53 random mantissa bits; finite inclusive bounds (rounding may reach high).",
@@ -17986,7 +17986,7 @@
       ],
       "line": 87,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_graph",
@@ -17996,7 +17996,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "O(n + m log(m+1)) time, O(n+m) space; never enumerates O(n²) candidates.",
@@ -18014,7 +18014,7 @@
       ],
       "line": 155,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_grid",
@@ -18024,7 +18024,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Exact wall count; S=(0,0), G=(h-1,w-1). Four-neighbour connectivity.",
@@ -18040,7 +18040,7 @@
       ],
       "line": 54,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_int",
@@ -18050,7 +18050,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_int",
@@ -18066,7 +18066,7 @@
       ],
       "line": 43,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_int_tuple",
@@ -18076,7 +18076,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Independent ranges with optional bounded rejection for custom predicates.",
@@ -18092,7 +18092,7 @@
       ],
       "line": 123,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_interval",
@@ -18102,7 +18102,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Closed [l,r] or nonempty [l,r); both endpoints stay in [low,high].",
@@ -18118,7 +18118,7 @@
       ],
       "line": 155,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_intervals",
@@ -18128,7 +18128,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_intervals",
@@ -18144,7 +18144,7 @@
       ],
       "line": 239,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_matrix",
@@ -18154,7 +18154,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.random_matrix",
@@ -18170,7 +18170,7 @@
       ],
       "line": 16,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_ordered_tuple",
@@ -18180,7 +18180,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_ordered_tuple",
@@ -18196,7 +18196,7 @@
       ],
       "line": 147,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_queries",
@@ -18206,7 +18206,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "0-indexed point/range query tuples; range endpoints are half-open.",
@@ -18222,7 +18222,7 @@
       ],
       "line": 249,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_records",
@@ -18232,7 +18232,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "fields: callables taking rng; supports tuples with mixed types.",
@@ -18248,7 +18248,7 @@
       ],
       "line": 169,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_sizes",
@@ -18258,7 +18258,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Allocate nonnegative case sizes, optionally sum(size**2) <= cost_max.",
@@ -18274,7 +18274,7 @@
       ],
       "line": 246,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_string",
@@ -18284,7 +18284,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "generators.random_string",
@@ -18302,7 +18302,7 @@
       ],
       "line": 274,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.random_tree",
@@ -18312,7 +18312,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "random reuses recursive tree(); uniform uses a uniform Prüfer sequence.",
@@ -18328,7 +18328,7 @@
       ],
       "line": 96,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.sample_indices",
@@ -18338,7 +18338,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/generators.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Ordered sample from range(population), O(count) time/memory, no enumeration.",
@@ -18354,7 +18354,7 @@
       ],
       "line": 28,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.stateful_queries",
@@ -18364,7 +18364,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "Extension: available(state) -> operations; transition(state, op, rng) -> row.",
@@ -18377,7 +18377,7 @@
       ],
       "line": 333,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "generator.weighted_edges",
@@ -18387,7 +18387,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/structures.py",
       "documentation": "ai_generated/docs/development/generation.md",
       "description": "structures.weighted_edges",
@@ -18400,7 +18400,7 @@
       ],
       "line": 207,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "random.Graph",
@@ -18439,7 +18439,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/random_data.py",
       "documentation": "ai_generated/docs/development/random_data.md",
       "description": "random_data.Random",
@@ -18464,7 +18464,7 @@
       ],
       "line": 7,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "random.dag",
@@ -19254,7 +19254,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.check_catalog",
@@ -19267,7 +19267,7 @@
       ],
       "line": 231,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "tool.feature_catalog.collect_features",
@@ -19277,7 +19277,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.collect_features",
@@ -19290,7 +19290,7 @@
       ],
       "line": 106,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "tool.feature_catalog.main",
@@ -19300,7 +19300,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.main",
@@ -19311,9 +19311,9 @@
       "public_api": [
         "main"
       ],
-      "line": 264,
+      "line": 268,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "tool.feature_catalog.render_markdown",
@@ -19323,7 +19323,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.render_markdown",
@@ -19336,7 +19336,7 @@
       ],
       "line": 194,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "tool.feature_catalog.search_features",
@@ -19346,7 +19346,7 @@
       "language": "Python",
       "area": "ai_generated",
       "status": "implemented",
-      "verification": "unknown",
+      "verification": "partially_tested",
       "source": "ai_generated/tools/cp_tools/feature_catalog.py",
       "documentation": "ai_generated/catalog/README.md",
       "description": "feature_catalog.search_features",
@@ -19359,7 +19359,7 @@
       ],
       "line": 220,
       "role": "public_api",
-      "verification_note": "実行証跡未登録"
+      "verification_note": "現在のソースと一致するローカルテスト証跡あり。全入力の正しさを保証するものではありません。"
     },
     {
       "id": "tool.interactive.load_config",

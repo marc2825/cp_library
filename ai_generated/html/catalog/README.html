@@ -54,6 +54,7 @@ python3 tools/cplib.py catalog --check
 <p><a href="../../catalog/test_evidence.json">test_evidence.json</a> は実行が成功したコマンドとソース・テストのSHA256を持ちます。
 全入力の網羅は主張せずpartially_testedとして登録します。対象ソースが変わると証跡は失効し、
 再生成後の検証状態はunknownになります。失敗時は以前の証跡を削除してから停止します。
+証跡が失効したままにならないよう、<code>cplib catalog --check</code>（CI の <code>make verify-feature-catalog</code>）は失効を検出すると失敗します。対象のツールやテストを変えたら <code>python3 verify/run_generation.py --record-evidence</code> で記録し直してください。
 通常の <code>make verify-generation</code> はテストだけを実行し、証跡・カタログを書き換えません。</p>
 <p><code>--check</code> は再生成結果の一致、重複ID、登録漏れ、消えた実装・説明、READMEと索引の相対リンク、
 frontmatterが指す公開ヘッダを検査します。任意Markdownの意味上の孤立や、C++の全メソッドの登録漏れを判定する機能ではありません。
