@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/weighted_matroid_intersection.hpp
 
 # O-20 重み付きマトロイド交差
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/weighted_matroid_intersection.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#weighted_matroid_intersection) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/weighted_matroid_intersection.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#weighted_matroid_intersection) / [一次資料](references.md)
 
 追加要素に−w、削除要素に+wの費用を置き、費用・辺数の順で最短の増加路を選ぶ。
 

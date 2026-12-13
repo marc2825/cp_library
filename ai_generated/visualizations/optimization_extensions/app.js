@@ -1,8 +1,11 @@
 (function () {
   'use strict';
   const model=window.OptimizationModel,$=id=>document.getElementById(id);
+  // omega_rational（ゲーム理論の Q(ω)）以外は組合せ最適化の新しいページへ移した。古い URL は転送する
+  const moved=window.MovedVisualizations;if(moved.redirect('optimization_extensions'))return;
+  const modes=model.modes.filter(mode=>moved.kept('optimization_extensions',mode.id));
   let state=null,index=0,timer=null;
-  for(const mode of model.modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
+  for(const mode of modes){const option=document.createElement('option');option.value=mode.id;option.textContent=mode.title;$('mode').append(option);}
   function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='再生';}
   function render(){
     if(!state)return;
@@ -52,7 +55,7 @@
   function run(){stop();try{state=model.trace($('mode').value,JSON.parse($('input').value));index=0;$('input-error').textContent='';render();}
     catch(error){$('input-error').textContent=error.message;}}
   function select(){
-    stop();const selected=model.modes.find(x=>x.id===$('mode').value);
+    stop();const selected=modes.find(x=>x.id===$('mode').value);
     $('title').textContent=selected.title;$('input-hint').textContent=selected.principle+' 要素は0始まりです。サンプルを編集して実行してください。';$('doc-link').href=`../../docs/${selected.doc}`;
     $('input').value=JSON.stringify(selected.sample,null,2);run();
   }
@@ -66,6 +69,6 @@
     if(index===state.steps.length-1)index=0;render();$('play').textContent='停止';
     timer=setInterval(()=>{index=Math.min(index+1,state.steps.length-1);render();if(index===state.steps.length-1)stop();},650);
   });
-  function fromHash(){const id=location.hash.slice(1);$('mode').value=model.modes.some(x=>x.id===id)?id:model.modes[0].id;select();}
+  function fromHash(){if(moved.redirect('optimization_extensions'))return;const id=location.hash.slice(1);$('mode').value=modes.some(x=>x.id===id)?id:modes[0].id;select();}
   window.addEventListener('hashchange',fromHash);window.addEventListener('resize',()=>{if(state)drawState(state.steps[index]);});fromHash();
 })();

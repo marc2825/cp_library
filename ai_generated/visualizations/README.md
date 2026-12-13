@@ -38,7 +38,7 @@ GitHub 上では HTML が表示されないため、手元に clone して開い
 
 [共通基盤 F-01〜F-07の7モード](foundation/index.html) / [図の範囲・検証](foundation/README.md) / [API・使用例](../docs/basic_utility/foundation.md)。modint・高速剰余・入力バッファ・整数境界を操作できます。
 
-[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。
+[3.21〜3.25 B全28モード](b_21_25/index.html) / [モデルの範囲・検証](b_21_25/README.md) / [API・使用例](../docs/b_21_25/README.md)。Runs・接尾辞木・ワイルドカード照合・動的ローリングハッシュ・最小巡回シフト・複数文字列の比較・回文分割の 7 件は[文字列アルゴリズムの図解](string_algorithm/index.html#runs_enumeration)へ移しました。最小包含円・円の交点・凸包の層・ミンコフスキー和・最遠点対・Pick の定理・半平面の共通部分の 7 件は[計算幾何の図解](computational_geometry/index.html#minimum_enclosing_circle)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ移しました。マトロイド交差・グラフ的マトロイド・分割マトロイド・最大重み独立集合・線形マトロイドパリティの 5 件は[組合せ最適化の図解](combinatorial_optimization/index.html#matroid_intersection)へ移しました。
 
 [3.16〜3.20 B の図解](b_16_20/index.html) / [図の範囲・操作・検証](b_16_20/README.md) / [API・使用例](../docs/b_16_20/README.md)。Relaxed・GCD/LCM・Min-Plus・多次元・巨大配列・中間積・Chirp-Z の 7 件は[畳み込みの図解](convolution/index.html#relaxed_convolution)へ、合成・合成逆関数・疎な FPS・オンライン FPS・多項式 GCD・剰余つき累乗・積木・部分分数分解の 8 件は[多項式・形式的冪級数の図解](fps/index.html#composition)へ、漸化式の推定と第 N 項・P-recursive・EGF・係数抽出・有理母関数・多項式重みの等比和の 6 件は[線形漸化式・母関数の図解](linear_recurrence/index.html#infer_nth)へ、SPS の exp・log・inv、SPS の合成、集合分割、素数 mod の部分集合畳み込みの 4 件は[集合関数の図解](set_function/index.html#set_power_series)へ、疎行列・ブラックボックス・Wiedemann・最小多項式・低ランク更新の 5 件は[線形代数の図解](linear_algebra/index.html#sparse_matrix)へ、Matrix Tree は[グラフの組合せ構造の図解](graph_combinatorics/index.html#trees)へ移しました。31 件とも移したので、旧ページは移した先の一覧です。
 
@@ -335,16 +335,16 @@ NTT・FFT と mod p・整数の畳み込みの 6 件は `convolution/model.js`�
 
 基本の 12 件（点とベクトル・線分の交差・直線の交点・射影と距離・凸包・偏角ソート・凸多角形の包含と切断・回転キャリパー・面積・点と多角形・最近点対）は `computational_geometry/model.js` で計算し、`core_model.js` で手順と図に直します。exact（BigInt の有理数）と floating（double と EPS）を切り替えられます。geometry_extensions の 22 件と b_21_25 の 7 件を移した 29 件は、円の 7 件を `circle_model.js`、凸包・凸多角形の 8 件を `hull_model.js`、長方形と格子点の 5 件を `region_model.js`、平面分割の 6 件を `structure_model.js`、動的凸包・頑健な判定・三次元の凸包を `misc_model.js` で計算します（共通の計算は `kernel.js`）。どれも C++ ドライバとの乱択の突き合わせで、値と例外の種類が一致することを確かめています。floating の C++ は long double、図は double です。exact の C++ は 64 ビット整数と 128 ビットの有理数なので、図では座標を小さくしてあふれない範囲にしています。b_21_25#manhattan_mst は計算幾何からの共通入口で同じ関数なので、[グラフの探索・最短路・全域木の図解](graph_basic/index.html#manhattan_mst)へ転送します。
 
-## 3.23 組合せ最適化・マトロイド
+## 3.23 組合せ最適化（17 件）
 
-- [Hungarian Algorithm](combinatorial_optimization/index.html#hungarian)
-- [Assignment Problem](combinatorial_optimization/index.html#assignment)
-- [一般最大マッチング](combinatorial_optimization/index.html#matching)
-- [二部最大マッチング](combinatorial_optimization/index.html#bipartite)
-- [最小費用流](combinatorial_optimization/index.html#flow)
-- [仕様・使用例・計算量・問題例](../docs/combinatorial_optimization/README.md)
+[組合せ最適化の図解](combinatorial_optimization/index.html) / [API・usage・計算量・問題例](../docs/combinatorial_optimization/README.md)。新しい共通 UI（[DESIGN.md](DESIGN.md)）の 23 番目のページです。
 
-5モードでpotential/slack、禁止辺・負費用・全行の最小／最大割当、Blossomのbase、Hopcroft–Karpの層と交互路、最小費用流の残余逆辺・追加費用・slopeを操作できます。費用はBigInt。行列5×6、一般グラフ10頂点・二部各6頂点24辺、フロー8頂点16辺・容量9・上限20まで。C++の固定整数型の上限を再現するものではありません。
+- 割当・マッチング・フロー：[ハンガリアン法](combinatorial_optimization/index.html#hungarian)、[割当問題（最小化・最大化）](combinatorial_optimization/index.html#assignment_problem)、[一般グラフの最大マッチング](combinatorial_optimization/index.html#general_matching)、[最小費用流](combinatorial_optimization/index.html#min_cost_flow)
+- マトロイド：[マトロイド交差](combinatorial_optimization/index.html#matroid_intersection)、[グラフ的マトロイド](combinatorial_optimization/index.html#graphic_matroid)、[分割マトロイド](combinatorial_optimization/index.html#partition_matroid)、[最大重み独立集合](combinatorial_optimization/index.html#maximum_weight_independent_set)、[線形マトロイドパリティ](combinatorial_optimization/index.html#linear_matroid_parity)、[マトロイド和・分割](combinatorial_optimization/index.html#matroid_union)、[重み付きマトロイド交差](combinatorial_optimization/index.html#weighted_matroid_intersection)
+- 線形計画・整数計画：[線形計画（二段階単体法）](combinatorial_optimization/index.html#linear_program)、[低次元の線形計画](combinatorial_optimization/index.html#low_dimensional_lp)、[整数計画（分枝限定）](combinatorial_optimization/index.html#integer_program)、[分数計画](combinatorial_optimization/index.html#fractional_programming)
+- 劣モジュラ関数：[基多面体の貪欲法・Lovász 拡張](combinatorial_optimization/index.html#base_polyhedron)、[劣モジュラ最適化](combinatorial_optimization/index.html#submodular_optimization)
+
+割当・マッチング・最小費用流の 4 件は `combinatorial_optimization/assignment_model.js`、マトロイドの 7 件は `matroid_model.js`、線形計画・整数計画・分数計画・劣モジュラ関数の 6 件は `lp_model.js` で計算します。optimization_extensions の 8 件と b_21_25 のマトロイド 5 件を移しました。どれも C++ ドライバとの乱択の突き合わせで、値と例外の種類が一致することを確かめています。C++ の独立性オラクルは任意の関数なので、図では一様・分割・グラフ的マトロイドを文で書いて渡します。BigRational（多倍長の有理数）と __int128 の途中の計算は BigInt で同じ値を計算し、分数計画だけは C++ と同じ double で計算します。旧ページの二部最大マッチング（combinatorial_optimization#bipartite）は C++ に同じ名前のヘッダがなく、[フロー・マッチングの二部マッチング](graph_flow/index.html#matching)へ転送します。
 
 ## 3.24 ゲーム理論
 
@@ -480,7 +480,7 @@ node verify/visualizations/heuristic_search_browser_test.mjs --browser /path/to/
 
 3.22のモデルは5,016入力・38,475スナップショット・13拒否条件を検証します。gift wrapping・直線方程式・射線交差・実行可能な切断頂点の列挙・全点対が独立オラクルです。鎖の凸性、面積の部分和、分数の保持、EPSと近接距離、スナップショット独立性も確認します。
 
-3.23のモデルは2,782入力・27,955スナップショット、16拒否条件・719回のBlossom縮約を検証します。全単射・頂点部分集合DP・全整数フローを独立オラクルとし、途中の双対条件・slackの定義・mate/base・流量保存・逆辺経路・slopeとスナップショット独立性も確認します。
+3.23のモデル（`combinatorial_optimization_model_test.js`）は C++ の出力 74 件とページの例 72 件に一致することを確かめ、割当の全列挙・頂点の部分集合の DP・辺の流量の総当たり・マトロイドの部分集合の総当たり・線形計画の頂点の列挙と双対／Farkas／ray の証拠・整数計画の格子点の総当たり・全順列の貪欲基・劣モジュラ関数の部分集合の最小値と乱択で 4,100 回比べます。
 
 3.24のモデルは5,366入力・93,244スナップショット・3,057合法勝ち手・19拒否条件を検証。完全ゲーム木・集合のmex・積ゲーム・到達性による閉路判定を独立オラクルにし、XOR接頭辞・入次数・mexの記録・独立和・勝ち手適用・スナップショット独立性も確認します。
 
@@ -536,6 +536,6 @@ D&C/Knuth・CHT/Li Chao DP・Slope Trick・WQS は[動的計画法・DP最適化
 
 [Y全5項目・11モードの数値解析図解](numerical_analysis/README.md)：求根・積分・補償和・実根分離・三重対角消去。
 
-[O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。
+[O全8項目・B-20の9モード図解](optimization_extensions/README.md)：Simplexのpivot、交換路、貪欲基、上下界と分枝、無限大・無限小。O の 8 件は[組合せ最適化の図解](combinatorial_optimization/index.html#linear_program)へ移し、旧ページに残るのは B-20（Q(ω)）だけです。
 
 [E全8項目・X全3項目の11モード図解](search_parsing_extensions/README.md)：履歴と差分、深さ別queue、run別乱数、Alias。X の 3 件（式の構文解析・DFA/NFA・正規表現から NFA）は[構文解析の図解](parsing/index.html)へ移しました。

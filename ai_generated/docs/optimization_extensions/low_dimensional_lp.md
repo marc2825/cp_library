@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/low_dimensional_lp.hpp
 
 # O-02 固定1〜3次元の厳密LP
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/low_dimensional_lp.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#low_dimensional_lp) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/low_dimensional_lp.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#low_dimensional_lp) / [一次資料](references.md)
 
 仮想的な[-M,M]^dの頂点をu+Mvとして解き、Mの係数を優先して比較する。
 

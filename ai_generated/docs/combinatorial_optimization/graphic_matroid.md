@@ -7,7 +7,7 @@ documentation_of: //combinatorial_optimization/graphic_matroid.hpp
 
 無向多重グラフの辺集合が森を成すかを、既存DSUで判定する独立性オラクルです。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#graphic_matroid) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#graphic_matroid) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

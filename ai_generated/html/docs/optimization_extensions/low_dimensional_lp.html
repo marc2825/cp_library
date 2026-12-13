@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/low_dimensional_lp.hpp"><code>combinatorial_optimization/low_dimensional_lp.hpp</code></a></p><h1 id="o-02-固定13次元の厳密lp">O-02 固定1〜3次元の厳密LP</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/low_dimensional_lp.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#low_dimensional_lp">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/low_dimensional_lp.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#low_dimensional_lp">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>仮想的な[-M,M]^dの頂点をu+Mvとして解き、Mの係数を優先して比較する。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>low_dimensional_lp&lt;D&gt;</code> はD=1,2,3をコンパイル時に指定します。各行は <code>array&lt;BigRational,D&gt;</code>、変数は符号自由です。A·x≤bでc·xを最大化し、浮動のepsilonを使いません。</p>

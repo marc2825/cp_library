@@ -9,10 +9,10 @@
 | API・usage | 計算量 | 図解 |
 |---|---|---|
 | [Hungarian Algorithm](hungarian.md) | O(n²m+n+m) 時間・O(n+m) 作業領域（入力・出力を除く） | [操作](../../visualizations/combinatorial_optimization/index.html#hungarian) |
-| [Assignment Problem](assignment_problem.md) | 構築 O(nm)・set/forbid/cost O(1)・solve O(n²m+n+m) 時間 | [操作](../../visualizations/combinatorial_optimization/index.html#assignment) |
-| [一般グラフの最大マッチング（Blossom）](general_matching.md) | O(V³+E) 時間・O(V+E) 領域 | [操作](../../visualizations/combinatorial_optimization/index.html#matching) |
-| [二部最大マッチング（共通API）](bipartite_matching.md) | O((V+E)√(V+1)) 時間・O(V+E) 領域 | [操作](../../visualizations/combinatorial_optimization/index.html#bipartite) |
-| [最小費用流](min_cost_flow.md) | 初期化 O(V+VE)、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E) | [操作](../../visualizations/combinatorial_optimization/index.html#flow) |
+| [Assignment Problem](assignment_problem.md) | 構築 O(nm)・set/forbid/cost O(1)・solve O(n²m+n+m) 時間 | [操作](../../visualizations/combinatorial_optimization/index.html#assignment_problem) |
+| [一般グラフの最大マッチング（Blossom）](general_matching.md) | O(V³+E) 時間・O(V+E) 領域 | [操作](../../visualizations/combinatorial_optimization/index.html#general_matching) |
+| [二部最大マッチング（共通API）](bipartite_matching.md) | O((V+E)√(V+1)) 時間・O(V+E) 領域 | [操作](../../visualizations/graph_flow/index.html#matching) |
+| [最小費用流](min_cost_flow.md) | 初期化 O(V+VE)、探索 O((A+1)(V+E) log(V+E+1))、保持・作業 O(V+E) | [操作](../../visualizations/combinatorial_optimization/index.html#min_cost_flow) |
 
 ## 選び方
 
@@ -50,16 +50,16 @@ node verify/visualizations/combinatorial_optimization_browser_test.mjs --browser
 
 C++では禁止辺付き行列4,458種類と800ランダム割当、6頂点までの単純グラフ全33,868個、1,400シャッフル多重グラフ、二部版との100比較、1,130ネットワークの全整数フローを検証します。最適性の双対証明、負費用・逆辺の組替え・全流量の折れ線・追加送流・リセット・全成分の負閉路拒否・型の上下限も含みます。350×500割当、500頂点の密グラフ、20万頂点の反復送流も実行します。
 
-図解は5モード。費用をBigIntで計算し、potential／slack、禁止辺と最大化、奇数閉路のbase、交互路、残余逆辺と送流の単位費用を追えます。C++の固定整数型の上限を再現するものではありません。
+図解は[組合せ最適化の図解](../../visualizations/combinatorial_optimization/index.html)の 17 件です（割当・マッチング・最小費用流の 4 件、マトロイドの 7 件、線形計画・整数計画・分数計画の 4 件、劣モジュラ関数の 2 件）。BigInt（__int128 と BigRational の代わり）で C++ と同じ値を計算し、C++ ドライバと例・乱択入力で値と例外の種類が一致することを確かめています。二部最大マッチングは 3.9 と共通の API なので、[フロー・マッチングの図解](../../visualizations/graph_flow/index.html#matching)で追えます。
 
-図解モデルは2,782入力・27,955スナップショット・16拒否条件を検証。719回のBlossom縮約、双対・slack、各頂点のmate/base、流量保存・逆辺経路・費用の折れ線と、スナップショットの独立性も確認します。
+図解のモデルテストは C++ の出力 74 件とページの例 72 件のほか、割当の全列挙・頂点の部分集合の DP・辺の流量の総当たり・部分集合の総当たり（マトロイド）・頂点の列挙と双対／Farkas／ray の証拠・格子点の総当たり・全順列の貪欲基・部分集合の最小値と、乱択で 4,100 回比べます。
 
 ## 3.21〜3.25 B項目
 
-- [Matroid Intersection](matroid_intersection.md) / [操作できる図解](../../visualizations/b_21_25/index.html#matroid_intersection)
-- [Graphic Matroid](graphic_matroid.md) / [操作できる図解](../../visualizations/b_21_25/index.html#graphic_matroid)
-- [Partition Matroid](partition_matroid.md) / [操作できる図解](../../visualizations/b_21_25/index.html#partition_matroid)
-- [Maximum Weight Independent Set](maximum_weight_independent_set.md) / [操作できる図解](../../visualizations/b_21_25/index.html#maximum_weight_independent_set)
-- [Linear Matroid Parity](linear_matroid_parity.md) / [操作できる図解](../../visualizations/b_21_25/index.html#linear_matroid_parity)
+- [Matroid Intersection](matroid_intersection.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#matroid_intersection)
+- [Graphic Matroid](graphic_matroid.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#graphic_matroid)
+- [Partition Matroid](partition_matroid.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#partition_matroid)
+- [Maximum Weight Independent Set](maximum_weight_independent_set.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#maximum_weight_independent_set)
+- [Linear Matroid Parity](linear_matroid_parity.md) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#linear_matroid_parity)
 
 [全28項目のAPI・条件・比較検証](../b_21_25/README.md)。`python3 verify/run_b_21_25.py` / `--sanitize` / `make verify-b-21-25`。

@@ -2,6 +2,8 @@
 
 [開く](index.html) / [API・検証](../../docs/optimization_extensions/README.md) / [図解一覧](../index.html)
 
+> 組合せ最適化の 8 件（[linear_program](../combinatorial_optimization/index.html#linear_program)・[low_dimensional_lp](../combinatorial_optimization/index.html#low_dimensional_lp)・[matroid_union](../combinatorial_optimization/index.html#matroid_union)・[fractional_programming](../combinatorial_optimization/index.html#fractional_programming)・[weighted_matroid_intersection](../combinatorial_optimization/index.html#weighted_matroid_intersection)・[base_polyhedron](../combinatorial_optimization/index.html#base_polyhedron)・[submodular_optimization](../combinatorial_optimization/index.html#submodular_optimization)・[integer_program](../combinatorial_optimization/index.html#integer_program)）は、新しい UI の[組合せ最適化の図解](../combinatorial_optimization/index.html)へ移しました。新しいページは C++ と同じ BigRational（BigInt の分数）で計算し、C++ の出力と比べています。このページに残るのは omega_rational（Q(ω)）だけで、古い URL で開くと移動先へ転送します。下の記述のうち移したモードの部分は、移す前の記録です。移動先の「図で省略していること」が最新です。
+
 O全8項目・B-20を9モードで追います。JSONを編集し、予算や制約、重みを変えて再実行できます。前後移動・先頭／最後・自動再生で、pivot表、分配の交換路、要素数別の重み、貪欲基、cutting-planeの上下界、整数分枝、Q(ω)の約分を表示します。
 
 図解のLP・低次元LP・分枝限定はJavaScript Numberと小さいepsilonを用いる説明モデルです。C++のBigRationalによる証明を再現するものではありません。通常の整数係数・有理入力を小規模で比較する教材として使います。分数計画もNumberです。Q(ω)の多項式だけは既存の[BigInt有理数モデル](../computational_geometry/model.js)を共有します。

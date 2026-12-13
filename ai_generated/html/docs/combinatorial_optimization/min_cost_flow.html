@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量数値の条件">計算量・数値の条件</a></li><li class="toc-h2"><a href="#問題検証">問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/min_cost_flow.hpp"><code>combinatorial_optimization/min_cost_flow.hpp</code></a></p><h1 id="最小費用流">最小費用流</h1>
-<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#flow">操作できる図解</a> / <a href="references.html">参考資料</a></p>
+<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#min_cost_flow">操作できる図解</a> / <a href="references.html">参考資料</a></p>
 <p><code>MinCostFlow&lt;Cap=long long,Cost=long long&gt;(n)</code>へ<code>add_edge(from,to,capacity,cost)</code>で有向辺を追加すると、登録順のint IDが返ります。容量は非負、費用は符号付き。Capはbool以外の64ビット以下の整数（符号なしも可）、Costは符号付き64ビット以下の整数です。自己ループ・平行辺・逆向きの元辺・容量0に対応します。</p>
 <p><code>flow(s,t,limit=Capの最大値)</code>は上限まで、または到達不能まで送流し、<code>Result {Cap flow; Cost cost;}</code>に<strong>今回追加した流量と費用</strong>を返します。希望量を満たしたかはresult.flow==limitで判定します。最大限送った中で費用を最小化するので、正の費用を避けて早く止まることはありません。</p>
 <p><code>slope(s,t,limit)</code>は今回の(0,0)からの追加流量と追加費用の折れ点vector<Result>。同じ単位費用の区間はまとめます。流量は増加し、単位費用は狭義増加します。<strong>負費用を許すので総費用は単調増加とは限りません。</strong> 各区間を直線補間すれば整数流量ごとの最小費用になります。</p>

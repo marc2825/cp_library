@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/matroid_union.hpp
 
 # O-03 Matroid Union・Partition
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/matroid_union.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#matroid_union) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/matroid_union.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#matroid_union) / [一次資料](references.md)
 
 未割当要素からBFSで交換先を探し、増加路に沿って所属する集合を組み替える。
 

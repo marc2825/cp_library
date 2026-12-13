@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/submodular_optimization.hpp"><code>combinatorial_optimization/submodular_optimization.hpp</code></a></p><h1 id="o-22-劣モジュラ最適化">O-22 劣モジュラ最適化</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/submodular_optimization.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#submodular_optimization">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/submodular_optimization.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#submodular_optimization">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>Lovász拡張のepigraphをLPで下から近似し、重み順の貪欲基を制約として追加する。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>submodular_minimize(n,F,SubmodularOptions)</code> は一般の劣モジュラ関数を制約なしで最小化します。Fの値はBigRational、空集合値は0でなくても構いません。内部で<a href="base_polyhedron.html">基多面体の貪欲法</a>と<a href="linear_program.html">厳密Simplex</a>を共用します。</p>

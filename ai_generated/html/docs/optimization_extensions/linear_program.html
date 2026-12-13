@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api条件">API・条件</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/linear_program.hpp"><code>combinatorial_optimization/linear_program.hpp</code></a></p><h1 id="o-01-二段階simplex線形計画">O-01 二段階Simplex・線形計画</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/linear_program.hpp">実装</a> / <a href="../../../visualizations/optimization_extensions/index.html#linear_program">操作できる図解</a> / <a href="references.html">一次資料</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../../../combinatorial_optimization/linear_program.hpp">実装</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#linear_program">操作できる図解</a> / <a href="references.html">一次資料</a></p>
 <p>人工変数の総和を最小化し、実行可能基底を得て元の目的を改善する。</p>
 <h2 id="api条件">API・条件 <a class="heading-anchor" href="#api条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>linear_program&lt;T&gt;(A,b,c,SimplexOptions)</code> は c·x を最大化します。Aの各行とcの長さが変数数n、bの長さが制約数mです。通常は x≥0。<code>free_linear_program</code> は x=x⁺−x⁻ と変換して符号自由な変数を扱います。最小化はcの符号を反転してください。等式は互いに逆向きの2不等式で指定できます。</p>

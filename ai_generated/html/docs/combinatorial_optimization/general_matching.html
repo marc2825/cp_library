@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量数値の条件">計算量・数値の条件</a></li><li class="toc-h2"><a href="#問題検証">問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/general_matching.hpp"><code>combinatorial_optimization/general_matching.hpp</code></a></p><h1 id="一般グラフの最大マッチングblossom">一般グラフの最大マッチング（Blossom）</h1>
-<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#matching">操作できる図解</a> / <a href="references.html">参考資料</a></p>
+<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#general_matching">操作できる図解</a> / <a href="references.html">参考資料</a></p>
 <p><code>GeneralMatching(n)</code>へ無向辺を<code>add_edge(u,v)</code>で登録し、<code>maximum_matching() const</code>で最大<strong>組数</strong>のGeneralMatchingResultを得ます。奇数閉路を含む一般グラフに対応します。重み付き一般マッチングではありません。</p>
 <p>結果は<code>cardinality</code>、長さnの<code>mate</code>（未対応−1、mate[mate[v]]=v）、<code>pairs</code>です。pairsの各辺は小さい頂点を先にし、最初の頂点の昇順で並びます。同じ最大数の中で辞書順最小の対応を保証せず、辺の登録順に依存する場合があります。</p>
 <p>各自由頂点から交互木をBFSで探索し、二つの外側頂点を結ぶ辺で奇数閉路を発見したら、共通祖先をbaseとして縮約します。baseとparentを更新し、自由な終点へ到達したら元の頂点上で増加路を反転します。探索・縮約・復元に再帰は使いません。</p>

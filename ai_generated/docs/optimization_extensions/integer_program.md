@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/integer_program.hpp
 
 # O-23 有限上下限付き整数線形計画
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/integer_program.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#integer_program) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/integer_program.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#integer_program) / [一次資料](references.md)
 
 LP緩和の目的値を上界とし、分数の変数をfloor/ceilで分けて探索する。
 

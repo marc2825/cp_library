@@ -5,7 +5,7 @@ documentation_of: //combinatorial_optimization/base_polyhedron.hpp
 
 # O-21 Base Polyhedron・Lovász拡張
 
-[カテゴリ](README.md) / [実装](../../combinatorial_optimization/base_polyhedron.hpp) / [操作できる図解](../../visualizations/optimization_extensions/index.html#base_polyhedron) / [一次資料](references.md)
+[カテゴリ](README.md) / [実装](../../combinatorial_optimization/base_polyhedron.hpp) / [操作できる図解](../../visualizations/combinatorial_optimization/index.html#base_polyhedron) / [一次資料](references.md)
 
 重み順のprefixでFの増分を座標へ割り当てると、基多面体上の線形目的が最適になる。
 

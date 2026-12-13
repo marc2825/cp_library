@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量数値の条件">計算量・数値の条件</a></li><li class="toc-h2"><a href="#問題検証">問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../combinatorial_optimization/bipartite_matching.hpp"><code>combinatorial_optimization/bipartite_matching.hpp</code></a></p><h1 id="二部最大マッチング共通api">二部最大マッチング（共通API）</h1>
-<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/combinatorial_optimization/index.html#bipartite">操作できる図解</a> / <a href="references.html">参考資料</a></p>
+<p><a href="README.html">カテゴリ・使用条件</a> / <a href="../../../visualizations/graph_flow/index.html#matching">操作できる図解</a> / <a href="references.html">参考資料</a></p>
 <p><code>BipartiteMatching(left_size,right_size)</code>と<code>add_edge(left,right)</code>、<code>maximum_matching()</code>は<a href="../graph_flow/bipartite_matching.html">3.9の共通実装</a>です。このカテゴリのヘッダはその実装をincludeし、重複した別実装は作りません。</p>
 <p>左右それぞれ0始まり。結果はcardinality、left_match、right_match（未対応−1）、左頂点順のpairsです。全ての行を埋める必要はなく、費用も扱わず、組数だけを最大化します。重複辺と空の片側を許します。呼ぶたびに空の対応から解きます。</p>
 <p>この既存APIの次元・頂点番号はassertによる使用条件です。NDEBUGで無効になるため、利用者が条件を守ります。新しいGeneralMatchingとMinCostFlowの例外による境界検査とは契約が異なります。詳細は3.9を参照してください。</p>
