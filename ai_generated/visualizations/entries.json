@@ -198,158 +198,332 @@
    "summary": "最大絶対値のpivotを隣接2行から選び、交換で生じる第2上対角も保存して後退代入する。"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "rectangle_area",
-   "code": "H-01",
-   "title": "長方形の和集合面積",
-   "summary": "x方向に走査し、圧縮したy座標の被覆長を積分する。"
+   "page": "computational_geometry",
+   "mode": "vectors",
+   "title": "点とベクトル dot / cross / ccw",
+   "summary": "u = b − a と v = q − a の内積・外積と、ccw(a, b, q) の 5 つの場合（左・右・後方・前方・線分上）を分けます。",
+   "source": "computational_geometry/exact/primitives.hpp",
+   "doc": "docs/computational_geometry/point_vector.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "rectangle_perimeter",
-   "code": "H-02",
-   "title": "長方形の和集合周長",
-   "summary": "被覆の連結区間数から水平境界を、イベントでの被覆長変化から垂直境界を数える。"
+   "page": "computational_geometry",
+   "mode": "segments",
+   "title": "線分の交差 segments_intersect",
+   "summary": "4 回の向きの判定と、共線のときの範囲の重なりで、閉じた線分どうしが交わるかを決めます。",
+   "source": "computational_geometry/exact/primitives.hpp",
+   "doc": "docs/computational_geometry/segment_intersection.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "circle_tangents",
-   "code": "H-03",
-   "title": "円の接線",
-   "summary": "2円の半径差・半径和と中心間距離から接線の法線を求め、同じ直線を統合する。"
+   "page": "computational_geometry",
+   "mode": "lines",
+   "title": "直線の交点 line_intersection",
+   "summary": "方向ベクトルの外積から、1 点で交わる・平行・同じ直線を分け、交点を有理数で求めます。",
+   "source": "computational_geometry/exact/primitives.hpp",
+   "doc": "docs/computational_geometry/line_intersection.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "triangle_centers",
-   "code": "H-04",
-   "title": "三角形の外接円・内接円・垂心",
-   "summary": "外心は2本の垂直二等分線、内心は辺長の重み付き平均、垂心はA+B+C−2O。"
+   "page": "computational_geometry",
+   "mode": "projection",
+   "title": "射影と距離 projection / squared_distance",
+   "summary": "射影の係数 t から垂線の足を求め、直線と線分（t を [0, 1] に制限）までの距離² を比べます。",
+   "source": "computational_geometry/exact/primitives.hpp",
+   "doc": "docs/computational_geometry/projection_distance.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "polygon_centroid",
-   "code": "H-05",
-   "title": "多角形の重心",
-   "summary": "有向辺ごとの外積で、原点との三角形の面積と重心を加重する。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "circle_polygon_area",
-   "code": "H-06",
-   "title": "円と多角形の共通部分面積",
-   "summary": "円内の部分は三角形の外積、円外はatan2による扇形の境界積分に置き換える。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "circle_intersection_area",
-   "code": "H-07",
-   "title": "2円の共通部分面積",
-   "summary": "重なる2つの円弧から、扇形と三角形の差を足す。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "circle_union_area",
-   "code": "H-08",
-   "title": "円の和集合面積",
-   "summary": "他の円に覆われる角度区間を統合し、露出する円弧の境界積分を足す。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "planar_embedding",
-   "code": "H-09",
-   "title": "平面埋め込みの面列挙・双対",
-   "summary": "偏角順のhalf-edgeを左側の面に沿って歩き、負向き境界を包含する最小の正向き境界へ所属させる。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "rational_lattice",
-   "code": "H-10",
-   "title": "有理凸領域の格子点・整数凸包",
-   "summary": "上下境界の一次式にfloor-sumを適用する。整数凸包は各整数x列の最下端・最上端だけを凸包へ入れる。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "origin_rectangle_union",
-   "code": "H-11",
-   "title": "原点共有矩形の増分和集合",
-   "summary": "x昇順・高さ降順のskylineをmapで保持し、新しい矩形に隠れた角を削除する。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "segment_arrangement",
-   "code": "H-12",
-   "title": "線分sweep・交点列挙・Arrangement",
-   "summary": "x区間の開始・終了で候補を絞り、厳密な交点で全線分を分割して重複辺をまとめる。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "convex_polygon_intersection",
-   "code": "H-13",
-   "title": "凸多角形の共通部分",
-   "summary": "片方の各辺の左側で他方を切断し、点・線分に退化した交差も厳密に残す。"
-  },
-  {
-   "page": "geometry_extensions",
+   "page": "computational_geometry",
    "mode": "robust_predicates",
-   "code": "H-14",
-   "title": "適応精度・厳密幾何判定",
-   "summary": "符号が0を跨ぐかを外向きの区間演算で確かめ、不確かな場合だけ全bitを使う。"
+   "title": "頑健な判定 robust::orientation / incircle",
+   "summary": "向きと外接円の判定を、整数なら多倍長で、浮動小数点なら区間で絞ってから厳密な有理数で計算します。",
+   "source": "computational_geometry/robust_predicates.hpp",
+   "doc": "docs/computational_geometry/robust_predicates.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "triangle_point_count",
-   "code": "H-15",
-   "title": "三角形内の点数クエリ",
-   "summary": "三角形の各有向辺とKD-treeの矩形4隅を比較し、完全に内側なら個数をまとめて加える。"
+   "page": "computational_geometry",
+   "mode": "hull",
+   "title": "凸包 convex_hull",
+   "summary": "辞書順に並べた点から、外積の符号で下側と上側の鎖を作ります（Andrew の単調鎖）。",
+   "source": "computational_geometry/convex_hull.hpp",
+   "doc": "docs/computational_geometry/convex_hull.md"
   },
   {
-   "page": "geometry_extensions",
+   "page": "computational_geometry",
+   "mode": "angle",
+   "title": "偏角ソート angular_sort",
+   "summary": "原点を先頭に、+x 軸から反時計回りの偏角の順に、半平面と外積で並べます。",
+   "source": "computational_geometry/angular_sort.hpp",
+   "doc": "docs/computational_geometry/angular_sort.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "convex",
+   "title": "凸多角形の包含判定 ConvexPolygon::contains",
+   "summary": "凸包の頂点 0 から見た扇形を二分探索し、内側・周上・外側を O(log n) で判定します。",
+   "source": "computational_geometry/polygon.hpp",
+   "doc": "docs/computational_geometry/convex_polygon_contains.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "cut",
+   "title": "凸多角形の切断 convex_polygon_cut",
+   "summary": "有向直線の左側の頂点を残し、符号が変わる辺に交点を足して凸多角形を切ります。",
+   "source": "computational_geometry/convex_cut.hpp",
+   "doc": "docs/computational_geometry/convex_polygon_cut.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "calipers",
+   "title": "回転キャリパー convex_diameter",
+   "summary": "辺ごとに対蹠点を進める回転キャリパーで、凸包の直径を O(n) で求めます。",
+   "source": "computational_geometry/rotating_calipers.hpp",
+   "doc": "docs/computational_geometry/rotating_calipers.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "farthest_pair",
+   "title": "最遠点対 farthest_pair",
+   "summary": "strict な凸包の上の回転キャリパーで最遠点対を求め、入力で最初に現れる添字に戻します。",
+   "source": "computational_geometry/farthest_pair.hpp",
+   "doc": "docs/computational_geometry/farthest_pair.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "convex_layers",
+   "title": "凸包の層 convex_layers",
+   "summary": "残っている点の凸包（辺上の点を含む）を 1 層ずつ取り除き、各点の層の番号を返します。",
+   "source": "computational_geometry/convex_layers.hpp",
+   "doc": "docs/computational_geometry/convex_layers.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "minkowski_sum",
+   "title": "ミンコフスキー和 minkowski_sum",
+   "summary": "2 つの凸包の辺を偏角の順にマージして、ミンコフスキー和の凸包を作ります。",
+   "source": "computational_geometry/minkowski_sum.hpp",
+   "doc": "docs/computational_geometry/minkowski_sum.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "convex_polygon_intersection",
+   "title": "凸多角形の共通部分 convex_polygon_intersection",
+   "summary": "A の凸包を B の凸包の各辺の左側で順に切り、共通部分を有理数で求めます。",
+   "source": "computational_geometry/convex_polygon_intersection.hpp",
+   "doc": "docs/computational_geometry/convex_polygon_intersection.md"
+  },
+  {
+   "page": "computational_geometry",
    "mode": "convex_farthest_neighbors",
-   "code": "H-16",
-   "title": "凸多角形の全頂点の最遠点",
-   "summary": "凸包上の最遠点添字の巡回単調性を使い、行最大値を分割統治で求める。"
+   "title": "凸多角形の各頂点の最遠点 convex_farthest_neighbors",
+   "summary": "最遠点の番号の単調性を使った分割統治で、凸多角形の各頂点から最も遠い頂点を求めます。",
+   "source": "computational_geometry/convex_farthest_neighbors.hpp",
+   "doc": "docs/computational_geometry/convex_farthest_neighbors.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "polygon_union_area",
-   "code": "H-17",
-   "title": "一般・凸多角形の和集合面積",
-   "summary": "全境界を分割し、各有界面の内点がどれかの領域に含まれる場合にだけ面積を足す。"
+   "page": "computational_geometry",
+   "mode": "half_plane_intersection",
+   "title": "半平面の共通部分 half_plane_intersection",
+   "summary": "境界矩形から始めて有向直線の左側を残していき、半平面の共通部分を求めます。",
+   "source": "computational_geometry/half_plane_intersection.hpp",
+   "doc": "docs/computational_geometry/half_plane_intersection.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "delaunay",
-   "code": "H-20",
-   "title": "Delaunay三角形分割",
-   "summary": "凸包の三角形分割へ点を挿入し、空円条件に違反する対角線を局所的に交換する。"
-  },
-  {
-   "page": "geometry_extensions",
-   "mode": "voronoi",
-   "code": "H-21",
-   "title": "Voronoi図",
-   "summary": "Delaunayの隣接三角形の外心を結び、凸包辺には外向きのrayを付ける。cellは隣接siteとの垂直二等分線で切断する。"
-  },
-  {
-   "page": "geometry_extensions",
+   "page": "computational_geometry",
    "mode": "dynamic_convex_hull",
-   "code": "H-22",
-   "title": "動的凸包",
-   "summary": "点をブロックに分けて上下凸鎖を保持し、更新対象だけ再構築する。方向別の最大値は各鎖で二分探索する。"
+   "title": "動的凸包 DynamicConvexHull",
+   "summary": "点を辞書順のブロックに分けて凸包を持ち、挿入・削除・support・包含判定を追います。",
+   "source": "computational_geometry/dynamic_convex_hull.hpp",
+   "doc": "docs/computational_geometry/dynamic_convex_hull.md"
   },
   {
-   "page": "geometry_extensions",
-   "mode": "polygon_triangulation",
-   "code": "H-23",
-   "title": "多角形の三角形分割",
-   "summary": "凸な耳の三角形内に他の頂点がないことを確かめて切り取り、両隣だけ耳候補を更新する。"
-  },
-  {
-   "page": "geometry_extensions",
+   "page": "computational_geometry",
    "mode": "geometry3d",
-   "code": "H-24",
-   "title": "三次元幾何",
-   "summary": "3Dの内積・外積で距離と交差を計算し、凸包は可視面を除いて境界と新点を結ぶ。"
+   "title": "三次元の凸包 spatial::exact::convex_hull",
+   "summary": "最初の四面体から、点ごとに見える面を消して地平線の辺に新しい面を張り、三次元の凸包と体積を求めます。",
+   "source": "computational_geometry/geometry3d.hpp",
+   "doc": "docs/computational_geometry/geometry3d.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "area",
+   "title": "多角形の面積 signed_area2 / polygon_area",
+   "summary": "頂点 0 を基点に符号付きの三角形の面積を足し、符号付き面積の 2 倍と面積を求めます。",
+   "source": "computational_geometry/polygon.hpp",
+   "doc": "docs/computational_geometry/polygon_area.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "inside",
+   "title": "点と多角形の位置 point_in_polygon",
+   "summary": "辺上かを先に調べ、上下を横切る辺を半開区間で数えて、点の位置（内側・周上・外側）を決めます。",
+   "source": "computational_geometry/polygon.hpp",
+   "doc": "docs/computational_geometry/point_in_polygon.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "polygon_centroid",
+   "title": "多角形の重心 polygon_centroid",
+   "summary": "辺ごとの外積で重みをつけた和から、多角形の重心を有理数で求めます。",
+   "source": "computational_geometry/polygon_centroid.hpp",
+   "doc": "docs/computational_geometry/polygon_centroid.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "pick",
+   "title": "格子多角形の格子点 lattice_polygon_count（Pick の定理）",
+   "summary": "靴ひも公式の 2S と辺ごとの gcd から、Pick の定理で内部と境界の格子点を数えます。",
+   "source": "computational_geometry/pick.hpp",
+   "doc": "docs/computational_geometry/pick.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "rational_lattice",
+   "title": "有理凸多角形の格子点 count_lattice_points / integer_hull",
+   "summary": "有理数の凸多角形の格子点を x の帯ごとの floor sum で数え、列ごとの上下端から整数凸包を作ります。",
+   "source": "computational_geometry/rational_lattice.hpp",
+   "doc": "docs/computational_geometry/rational_lattice.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "triangle_point_count",
+   "title": "三角形内の点の数 TrianglePointCounter",
+   "summary": "Kd 木の節点の箱を三角形と比べ、三角形に含まれる点の数を境界込み・境界なしで数えます。",
+   "source": "computational_geometry/triangle_point_count.hpp",
+   "doc": "docs/computational_geometry/triangle_point_count.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "polygon_triangulation",
+   "title": "多角形の三角形分割 triangulate_polygon",
+   "summary": "凸で他の頂点を含まない耳を切り取っていき、単純多角形を三角形に分けます。",
+   "source": "computational_geometry/polygon_triangulation.hpp",
+   "doc": "docs/computational_geometry/polygon_triangulation.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "polygon_union_area",
+   "title": "多角形の和集合の面積 polygon_union_area",
+   "summary": "全部の辺の arrangement の面のうち、どれかの多角形の内側にある面の面積を足します。",
+   "source": "computational_geometry/polygon_union_area.hpp",
+   "doc": "docs/computational_geometry/polygon_union_area.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "minimum_enclosing_circle",
+   "title": "最小包含円 minimum_enclosing_circle",
+   "summary": "固定 seed の std::shuffle の順に点を足し、外に出た点を周に通る円を作り直します（Welzl）。",
+   "source": "computational_geometry/minimum_enclosing_circle.hpp",
+   "doc": "docs/computational_geometry/minimum_enclosing_circle.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "circle_intersection",
+   "title": "円の交点 circle_circle_intersection / circle_line_intersection",
+   "summary": "中心線上の足と高さ² から、円と円・円と直線の交点を求めて辞書順に並べます。",
+   "source": "computational_geometry/circle_intersection.hpp",
+   "doc": "docs/computational_geometry/circle_intersection.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "circle_tangents",
+   "title": "円の接線 common_tangents / tangents_from_point",
+   "summary": "2 円の外接線・内接線と、点から円への接線を、単位法線と offset で求めます。",
+   "source": "computational_geometry/circle_tangents.hpp",
+   "doc": "docs/computational_geometry/circle_tangents.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "triangle_centers",
+   "title": "三角形の外接円・内接円・重心・垂心 triangle_centers",
+   "summary": "三角形の外接円・内接円・重心・垂心をまとめて求めます。",
+   "source": "computational_geometry/triangle_centers.hpp",
+   "doc": "docs/computational_geometry/triangle_centers.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "circle_polygon_area",
+   "title": "円と多角形の共通部分の面積 circle_polygon_intersection_area",
+   "summary": "各辺を円との交点で区切り、中心から見た三角形と扇形の符号付き面積を足します。",
+   "source": "computational_geometry/circle_area.hpp",
+   "doc": "docs/computational_geometry/circle_polygon_area.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "circle_intersection_area",
+   "title": "2 円の共通部分の面積 circle_intersection_area",
+   "summary": "中心の距離で場合分けし、2 つの弓形の和で 2 円の共通部分の面積を求めます。",
+   "source": "computational_geometry/circle_area.hpp",
+   "doc": "docs/computational_geometry/circle_intersection_area.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "circle_union_area",
+   "title": "円の和集合の面積 circle_union_area",
+   "summary": "他の円に覆われていない弧について境界の線積分を足し、円の和集合の面積を求めます。",
+   "source": "computational_geometry/circle_area.hpp",
+   "doc": "docs/computational_geometry/circle_union_area.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "closest",
+   "title": "最近点対 closest_pair",
+   "summary": "x 順の分割統治と、境界の帯の中だけを y 順に照合して、最近点対を求めます。",
+   "source": "computational_geometry/closest_pair.hpp",
+   "doc": "docs/computational_geometry/closest_pair.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "delaunay",
+   "title": "Delaunay 三角形分割 delaunay_triangulation",
+   "summary": "凸包の扇形から点を 1 つずつ挿入し、厳密な外接円の判定で辺を反転して Delaunay 三角形分割を作ります。",
+   "source": "computational_geometry/delaunay.hpp",
+   "doc": "docs/computational_geometry/delaunay.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "voronoi",
+   "title": "Voronoi 図 voronoi_diagram / voronoi_cells",
+   "summary": "Delaunay の辺の双対から Voronoi の辺を作り、矩形を垂直二等分線で切って各サイトの領域を求めます。",
+   "source": "computational_geometry/voronoi.hpp",
+   "doc": "docs/computational_geometry/voronoi.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "segment_arrangement",
+   "title": "線分の arrangement segment_arrangement",
+   "summary": "x の範囲が重なる線分の組だけ交点を求め、端点と交点で区切って頂点と辺にします。",
+   "source": "computational_geometry/segment_arrangement.hpp",
+   "doc": "docs/computational_geometry/segment_arrangement.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "planar_embedding",
+   "title": "平面埋め込みの面 planar_embedding",
+   "summary": "半辺を各頂点で偏角の順に並べて周回をたどり、面積の符号で面と穴に分けて双対を作ります。",
+   "source": "computational_geometry/planar_embedding.hpp",
+   "doc": "docs/computational_geometry/planar_embedding.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "rectangle_area",
+   "title": "長方形の和集合の面積 rectangle_union_area",
+   "summary": "x の順に走査し、区間木で覆われた y の長さ × 幅を足して、長方形の和集合の面積を求めます。",
+   "source": "computational_geometry/rectangle_union.hpp",
+   "doc": "docs/computational_geometry/rectangle_area.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "rectangle_perimeter",
+   "title": "長方形の和集合の周長 rectangle_union_perimeter",
+   "summary": "覆われた長さの変化（縦の辺）と連結成分の数（横の辺）から、長方形の和集合の周長を求めます。",
+   "source": "computational_geometry/rectangle_union.hpp",
+   "doc": "docs/computational_geometry/rectangle_perimeter.md"
+  },
+  {
+   "page": "computational_geometry",
+   "mode": "origin_rectangle_union",
+   "title": "原点を角とする長方形の和集合 OriginRectangleUnion",
+   "summary": "原点を角とする長方形の階段を std::map で持ち、追加のたびに和集合の面積を差分で更新します。",
+   "source": "computational_geometry/origin_rectangle_union.hpp",
+   "doc": "docs/computational_geometry/origin_rectangle_union.md"
   },
   {
    "page": "linear_recurrence",
@@ -843,54 +1017,6 @@
    "code": "F-07",
    "title": "安全な整数演算",
    "summary": "入力を変えて演算の中間値と境界条件を追います。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "minimum_enclosing_circle",
-   "title": "Minimum Enclosing Circle",
-   "summary": "全入力点を含む最小円をランダム増分法で求めます。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "circle_intersection",
-   "title": "Circle-Line / Circle-Circle Intersection",
-   "summary": "円と直線、円同士の交点を求めます。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "convex_layers",
-   "title": "Convex Layers",
-   "summary": "凸包の全境界点を1層として取り除く操作を繰り返し、元の各点の層番号を返します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "minkowski_sum",
-   "title": "Minkowski Sum",
-   "summary": "二つの入力点群の凸包のMinkowski和を、辺方向のmergeで計算します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "farthest_pair",
-   "title": "Farthest Pair",
-   "summary": "点群の凸包を求め、既存のRotating Calipersで最遠点対を返します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "manhattan_mst",
-   "title": "Manhattan MST（共通入口）",
-   "summary": "3.7の4方向sweepとKruskalによるManhattan距離MSTを幾何から共有します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "pick",
-   "title": "格子点数（Pickの定理）",
-   "summary": "単純な整数多角形について、辺上と内部の格子点数を求めます。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "half_plane_intersection",
-   "title": "半平面交差（明示的な境界矩形内）",
-   "summary": "各有向直線の左側の共通部分を、指定した有限の閉矩形内で求めます。"
   },
   {
    "page": "b_21_25",
@@ -4980,78 +5106,6 @@
    "summary": "Thompson 構成で正規表現の断片を ε 遷移でつなぎ、状態の集合を進めて全体一致を判定します。",
    "source": "parsing/regex_nfa.hpp",
    "doc": "docs/search_parsing_extensions/regex_nfa.md"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "vectors",
-   "title": "Point / Vector・CCW",
-   "summary": "内積と外積から、左右と共線の位置を分けます。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "segments",
-   "title": "線分交差判定",
-   "summary": "接触・重なり・点への退化を閉線分として判定します。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "lines",
-   "title": "直線交点",
-   "summary": "一意な交点・平行・同一直線を区別します。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "projection",
-   "title": "射影・距離",
-   "summary": "有理数の垂足と、直線・線分までの距離を求めます。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "hull",
-   "title": "Convex Hull",
-   "summary": "辞書順から曲がる方向を調べ、候補の鎖を更新します。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "angle",
-   "title": "点の偏角ソート",
-   "summary": "原点から+x軸、反時計回りに向きを並べます。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "area",
-   "title": "Polygon Area",
-   "summary": "符号付き三角形の面積を順に足します。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "inside",
-   "title": "Point in Polygon",
-   "summary": "辺上と射線の横切りから内外を判定します。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "convex",
-   "title": "Convex Polygon Contains",
-   "summary": "strictな凸包の扇形を二分探索します。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "cut",
-   "title": "Convex Polygon Cut",
-   "summary": "有向直線の左側を残し、分数の交点を保持します。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "calipers",
-   "title": "Rotating Calipers",
-   "summary": "辺と対蹠点を進め、最遠点対を求めます。"
-  },
-  {
-   "page": "computational_geometry",
-   "mode": "closest",
-   "title": "最近点対",
-   "summary": "分割統治とy順の帯で、近い候補だけを調べます。"
   },
   {
    "page": "combinatorial_optimization",

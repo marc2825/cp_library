@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#原理計算量">原理・計算量</a></li><li class="toc-h2"><a href="#使用例">使用例</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../computational_geometry/circle_area.hpp"><code>computational_geometry/circle_area.hpp</code></a></p><h1 id="円と多角形の共通部分面積h-06">円と多角形の共通部分面積（H-06）</h1>
-<p><a href="README.html">カテゴリ</a> / <a href="../geometry_extensions/README.html">H全22項目</a> / <a href="../../../computational_geometry/circle_area.hpp">実装</a> / <a href="../../../visualizations/geometry_extensions/index.html#circle_polygon_area">操作できる図解</a></p>
+<p><a href="README.html">カテゴリ</a> / <a href="../geometry_extensions/README.html">H全22項目</a> / <a href="../../../computational_geometry/circle_area.hpp">実装</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_polygon_area">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>floating::circle_polygon_intersection_area(circle,polygon)</code>。</p>
 <p>単純多角形、CW/CCW可、点円・面積0の領域は0。辺を円との交点で分割し、接触も扱う。穴はringごとの符号付き差を呼出側で合成する。</p>
@@ -48,7 +48,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>円と多角形の共通部分面積を必要とする領域処理・幾何クエリ。競技用途では入力規模と退化条件を先に確認してください。</p>
 <p><a href="../geometry_extensions/README.html#%E6%A4%9C%E8%A8%BC">比較検証一覧</a>。格子の全列挙・独立数値積分・空円条件・Eulerの式・面の向きと体積などで照合し、Debug/NDEBUG・libstdc++ debug mode・sanitizerを確認します。オンライン提出ACは未確認です。</p>
-<p><a href="../geometry_extensions/references.html">一次資料・設計判断</a> / <a href="../../visualizations/geometry_extensions/README.html">図解の対応範囲</a>。</p>
+<p><a href="../geometry_extensions/references.html">一次資料・設計判断</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_polygon_area">図解で省略していること</a>。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/computational_geometry/circle_polygon_area.md">docs/computational_geometry/circle_polygon_area.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

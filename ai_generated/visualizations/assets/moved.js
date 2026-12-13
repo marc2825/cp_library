@@ -51,6 +51,8 @@
       graph_advanced: ["few_weight_shortest_path", "shortest_nonzero_path", "minimum_diameter_spanning_tree"],
       b_7_11: ["directed_mst", "manhattan_mst", "shortest_directed_cycle", "shortest_undirected_cycle", "mst_sensitivity", "second_best_mst"],
       foundation_structures: ["csr_graph"],
+      // b_21_25#manhattan_mst は計算幾何からの共通入口で、graph_basic#manhattan_mst と同じ関数（computational_geometry/manhattan_mst.hpp）
+      b_21_25: ["manhattan_mst"],
     },
     graph_connectivity: {
       graph_a: ["block_cut_tree", "two_sat", "eulerian_trail"],
@@ -140,6 +142,13 @@
     parsing: {
       search_parsing_extensions: ["expression_parser", "automata", "regex_nfa"],
     },
+    computational_geometry: {
+      geometry_extensions: ["rectangle_area", "rectangle_perimeter", "circle_tangents", "triangle_centers", "polygon_centroid", "circle_polygon_area",
+        "circle_intersection_area", "circle_union_area", "planar_embedding", "rational_lattice", "origin_rectangle_union", "segment_arrangement",
+        "convex_polygon_intersection", "robust_predicates", "triangle_point_count", "convex_farthest_neighbors", "polygon_union_area", "delaunay",
+        "voronoi", "dynamic_convex_hull", "polygon_triangulation", "geometry3d"],
+      b_21_25: ["minimum_enclosing_circle", "circle_intersection", "convex_layers", "minkowski_sum", "farthest_pair", "pick", "half_plane_intersection"],
+    },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
   const RENAMED = {
@@ -183,7 +192,8 @@
     graph_combinatorics: "グラフの組合せ構造・数え上げ", tree: "木", dp_optimization: "動的計画法・DP最適化",
     number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
     fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
-    linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム", parsing: "構文解析"};
+    linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム", parsing: "構文解析",
+    computational_geometry: "計算幾何"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

@@ -45,20 +45,18 @@ node verify/visualizations/computational_geometry_browser_test.mjs --browser /pa
 
 C++では18,496組の有理数、729組のCCW、6,561組の線分、512点集合の凸包と12,800包含クエリ、300切断、600点群の全点対を確認。128ビットの上下限と拒否条件、EPSを使わないソート・最近距離も含みます。20万点の最近点対と20,001頂点のキャリパーは演算回数の上限も確認します。通常・ASan/UBSanのdebug/releaseが対象です。
 
-図解は12モード。整数版はBigInt有理数、浮動小数点版はJavaScript Numberを使います。C++の固定128ビットやlong doubleの再現ではなく、小さな入力で境界・途中状態を追う教材です。点・多角形・問い合わせとEPSを変更できます。
-
-図解モデルは5,016入力・38,475スナップショット、13拒否条件を独立解で検証します。
+[計算幾何の図解](../../visualizations/computational_geometry/index.html)は、ここの 12 件と B 項目・H 追加項目の 29 件をあわせた 41 件です。exact は BigInt の有理数、floating は double で計算し（C++ は long double）、どのモデルも C++ ドライバとの乱択の突き合わせで値と例外の種類が一致することを確かめています。点・多角形・問い合わせと EPS を変えて、途中の状態を 1 手順ずつ追えます。
 
 ## 3.21〜3.25 B項目
 
-- [Minimum Enclosing Circle](minimum_enclosing_circle.md) / [操作できる図解](../../visualizations/b_21_25/index.html#minimum_enclosing_circle)
-- [Circle-Line / Circle-Circle Intersection](circle_intersection.md) / [操作できる図解](../../visualizations/b_21_25/index.html#circle_intersection)
-- [Convex Layers](convex_layers.md) / [操作できる図解](../../visualizations/b_21_25/index.html#convex_layers)
-- [Minkowski Sum](minkowski_sum.md) / [操作できる図解](../../visualizations/b_21_25/index.html#minkowski_sum)
-- [Farthest Pair](farthest_pair.md) / [操作できる図解](../../visualizations/b_21_25/index.html#farthest_pair)
-- [Manhattan MST（共通入口）](manhattan_mst.md) / [操作できる図解](../../visualizations/b_21_25/index.html#manhattan_mst)
-- [格子点数（Pickの定理）](pick.md) / [操作できる図解](../../visualizations/b_21_25/index.html#pick)
-- [半平面交差（明示的な境界矩形内）](half_plane_intersection.md) / [操作できる図解](../../visualizations/b_21_25/index.html#half_plane_intersection)
+- [Minimum Enclosing Circle](minimum_enclosing_circle.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#minimum_enclosing_circle)
+- [Circle-Line / Circle-Circle Intersection](circle_intersection.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#circle_intersection)
+- [Convex Layers](convex_layers.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#convex_layers)
+- [Minkowski Sum](minkowski_sum.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#minkowski_sum)
+- [Farthest Pair](farthest_pair.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#farthest_pair)
+- [Manhattan MST（共通入口）](manhattan_mst.md) / [操作できる図解](../../visualizations/graph_basic/index.html#manhattan_mst)
+- [格子点数（Pickの定理）](pick.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#pick)
+- [半平面交差（明示的な境界矩形内）](half_plane_intersection.md) / [操作できる図解](../../visualizations/computational_geometry/index.html#half_plane_intersection)
 
 [全28項目のAPI・条件・比較検証](../b_21_25/README.md)。`python3 verify/run_b_21_25.py` / `--sanitize` / `make verify-b-21-25`。
 
@@ -66,25 +64,25 @@ C++では18,496組の有理数、729組のCCW、6,561組の線分、512点集合
 
 [API・数値契約・比較検証](../geometry_extensions/README.md) / [一次資料](../geometry_extensions/references.md)。任意精度の有理計算は`cp::geometry::rational`、適応精度判定は`robust`、3Dは`spatial`へ分離しています。
 
-- H-01 [長方形の和集合面積](rectangle_area.md) / [図解](../../visualizations/geometry_extensions/index.html#rectangle_area)
-- H-02 [長方形の和集合周長](rectangle_perimeter.md) / [図解](../../visualizations/geometry_extensions/index.html#rectangle_perimeter)
-- H-03 [円の接線](circle_tangents.md) / [図解](../../visualizations/geometry_extensions/index.html#circle_tangents)
-- H-04 [三角形の外接円・内接円・垂心](triangle_centers.md) / [図解](../../visualizations/geometry_extensions/index.html#triangle_centers)
-- H-05 [多角形の重心](polygon_centroid.md) / [図解](../../visualizations/geometry_extensions/index.html#polygon_centroid)
-- H-06 [円と多角形の共通部分面積](circle_polygon_area.md) / [図解](../../visualizations/geometry_extensions/index.html#circle_polygon_area)
-- H-07 [2円の共通部分面積](circle_intersection_area.md) / [図解](../../visualizations/geometry_extensions/index.html#circle_intersection_area)
-- H-08 [円の和集合面積](circle_union_area.md) / [図解](../../visualizations/geometry_extensions/index.html#circle_union_area)
-- H-09 [平面埋め込みの面列挙・双対](planar_embedding.md) / [図解](../../visualizations/geometry_extensions/index.html#planar_embedding)
-- H-10 [有理凸領域の格子点・整数凸包](rational_lattice.md) / [図解](../../visualizations/geometry_extensions/index.html#rational_lattice)
-- H-11 [原点共有矩形の増分和集合](origin_rectangle_union.md) / [図解](../../visualizations/geometry_extensions/index.html#origin_rectangle_union)
-- H-12 [線分sweep・交点列挙・Arrangement](segment_arrangement.md) / [図解](../../visualizations/geometry_extensions/index.html#segment_arrangement)
-- H-13 [凸多角形の共通部分](convex_polygon_intersection.md) / [図解](../../visualizations/geometry_extensions/index.html#convex_polygon_intersection)
-- H-14 [適応精度・厳密幾何判定](robust_predicates.md) / [図解](../../visualizations/geometry_extensions/index.html#robust_predicates)
-- H-15 [三角形内の点数クエリ](triangle_point_count.md) / [図解](../../visualizations/geometry_extensions/index.html#triangle_point_count)
-- H-16 [凸多角形の全頂点の最遠点](convex_farthest_neighbors.md) / [図解](../../visualizations/geometry_extensions/index.html#convex_farthest_neighbors)
-- H-17 [一般・凸多角形の和集合面積](polygon_union_area.md) / [図解](../../visualizations/geometry_extensions/index.html#polygon_union_area)
-- H-20 [Delaunay三角形分割](delaunay.md) / [図解](../../visualizations/geometry_extensions/index.html#delaunay)
-- H-21 [Voronoi図](voronoi.md) / [図解](../../visualizations/geometry_extensions/index.html#voronoi)
-- H-22 [動的凸包](dynamic_convex_hull.md) / [図解](../../visualizations/geometry_extensions/index.html#dynamic_convex_hull)
-- H-23 [多角形の三角形分割](polygon_triangulation.md) / [図解](../../visualizations/geometry_extensions/index.html#polygon_triangulation)
-- H-24 [三次元幾何](geometry3d.md) / [図解](../../visualizations/geometry_extensions/index.html#geometry3d)
+- H-01 [長方形の和集合面積](rectangle_area.md) / [図解](../../visualizations/computational_geometry/index.html#rectangle_area)
+- H-02 [長方形の和集合周長](rectangle_perimeter.md) / [図解](../../visualizations/computational_geometry/index.html#rectangle_perimeter)
+- H-03 [円の接線](circle_tangents.md) / [図解](../../visualizations/computational_geometry/index.html#circle_tangents)
+- H-04 [三角形の外接円・内接円・垂心](triangle_centers.md) / [図解](../../visualizations/computational_geometry/index.html#triangle_centers)
+- H-05 [多角形の重心](polygon_centroid.md) / [図解](../../visualizations/computational_geometry/index.html#polygon_centroid)
+- H-06 [円と多角形の共通部分面積](circle_polygon_area.md) / [図解](../../visualizations/computational_geometry/index.html#circle_polygon_area)
+- H-07 [2円の共通部分面積](circle_intersection_area.md) / [図解](../../visualizations/computational_geometry/index.html#circle_intersection_area)
+- H-08 [円の和集合面積](circle_union_area.md) / [図解](../../visualizations/computational_geometry/index.html#circle_union_area)
+- H-09 [平面埋め込みの面列挙・双対](planar_embedding.md) / [図解](../../visualizations/computational_geometry/index.html#planar_embedding)
+- H-10 [有理凸領域の格子点・整数凸包](rational_lattice.md) / [図解](../../visualizations/computational_geometry/index.html#rational_lattice)
+- H-11 [原点共有矩形の増分和集合](origin_rectangle_union.md) / [図解](../../visualizations/computational_geometry/index.html#origin_rectangle_union)
+- H-12 [線分sweep・交点列挙・Arrangement](segment_arrangement.md) / [図解](../../visualizations/computational_geometry/index.html#segment_arrangement)
+- H-13 [凸多角形の共通部分](convex_polygon_intersection.md) / [図解](../../visualizations/computational_geometry/index.html#convex_polygon_intersection)
+- H-14 [適応精度・厳密幾何判定](robust_predicates.md) / [図解](../../visualizations/computational_geometry/index.html#robust_predicates)
+- H-15 [三角形内の点数クエリ](triangle_point_count.md) / [図解](../../visualizations/computational_geometry/index.html#triangle_point_count)
+- H-16 [凸多角形の全頂点の最遠点](convex_farthest_neighbors.md) / [図解](../../visualizations/computational_geometry/index.html#convex_farthest_neighbors)
+- H-17 [一般・凸多角形の和集合面積](polygon_union_area.md) / [図解](../../visualizations/computational_geometry/index.html#polygon_union_area)
+- H-20 [Delaunay三角形分割](delaunay.md) / [図解](../../visualizations/computational_geometry/index.html#delaunay)
+- H-21 [Voronoi図](voronoi.md) / [図解](../../visualizations/computational_geometry/index.html#voronoi)
+- H-22 [動的凸包](dynamic_convex_hull.md) / [図解](../../visualizations/computational_geometry/index.html#dynamic_convex_hull)
+- H-23 [多角形の三角形分割](polygon_triangulation.md) / [図解](../../visualizations/computational_geometry/index.html#polygon_triangulation)
+- H-24 [三次元幾何](geometry3d.md) / [図解](../../visualizations/computational_geometry/index.html#geometry3d)

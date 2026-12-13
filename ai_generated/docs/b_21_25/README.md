@@ -1,6 +1,6 @@
 # 3.21〜3.25 B項目
 
-全28掲載箇所に公開実装・説明・usage・使用例・検証・図解を揃えました。[28モードの図解](../../visualizations/b_21_25/index.html) / [一次資料と設計判断](references.md)。これで3.1〜3.25のB全168掲載箇所を整備しています。
+全28掲載箇所に公開実装・説明・usage・使用例・検証・図解を揃えました。[28モードの図解](../../visualizations/b_21_25/index.html) / [一次資料と設計判断](references.md)。幾何の 7 件は[計算幾何の図解](../../visualizations/computational_geometry/index.html)へ、manhattan_mst は[グラフの探索・最短路・全域木の図解](../../visualizations/graph_basic/index.html#manhattan_mst)へ移しました。これで3.1〜3.25のB全168掲載箇所を整備しています。
 
 | カテゴリ | B掲載数 | 対応 |
 |---|---:|---|

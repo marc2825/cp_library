@@ -2,7 +2,7 @@
 
 図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は [issue #20](https://github.com/marc2825/cp_library/issues/20) にあります。
 
-共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）・[オフラインクエリ・二次元データ構造](offline_query/index.html)（19 件）・[グラフの探索・最短路・全域木](graph_basic/index.html)（36 件）・[グラフの連結性・分解](graph_connectivity/index.html)（22 件）・[フロー・マッチング](graph_flow/index.html)（18 件）・[グラフの組合せ構造・数え上げ](graph_combinatorics/index.html)（23 件）・[木](tree/index.html)（25 件）・[動的計画法・DP最適化](dp_optimization/index.html)（42 件）・[基本数論](number_theory_basic/index.html)（34 件）・[高度な数論](number_theory_convolution/index.html)（21 件）・[組合せ論](combinatorics/index.html)（32 件）・[畳み込み](convolution/index.html)（28 件）・[多項式・形式的冪級数](fps/index.html)（33 件）・[線形漸化式・母関数](linear_recurrence/index.html)（14 件）・[集合関数](set_function/index.html)（16 件）・[線形代数](linear_algebra/index.html)（26 件）・[文字列アルゴリズム](string_algorithm/index.html)（32 件）・[構文解析](parsing/index.html)（3 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
+共通の枠は `assets/` にあり、[区間クエリ](range_query/index.html)（28 件）・[Union-Find](union_find/index.html)（17 件）・[静的クエリ](static_query/index.html)（22 件）・[平衡二分探索木・永続データ構造](ordered_structure/index.html)（30 件）・[オフラインクエリ・二次元データ構造](offline_query/index.html)（19 件）・[グラフの探索・最短路・全域木](graph_basic/index.html)（36 件）・[グラフの連結性・分解](graph_connectivity/index.html)（22 件）・[フロー・マッチング](graph_flow/index.html)（18 件）・[グラフの組合せ構造・数え上げ](graph_combinatorics/index.html)（23 件）・[木](tree/index.html)（25 件）・[動的計画法・DP最適化](dp_optimization/index.html)（42 件）・[基本数論](number_theory_basic/index.html)（34 件）・[高度な数論](number_theory_convolution/index.html)（21 件）・[組合せ論](combinatorics/index.html)（32 件）・[畳み込み](convolution/index.html)（28 件）・[多項式・形式的冪級数](fps/index.html)（33 件）・[線形漸化式・母関数](linear_recurrence/index.html)（14 件）・[集合関数](set_function/index.html)（16 件）・[線形代数](linear_algebra/index.html)（26 件）・[文字列アルゴリズム](string_algorithm/index.html)（32 件）・[構文解析](parsing/index.html)（3 件）・[計算幾何](computational_geometry/index.html)（41 件）が移ったページです。ほかのページは分野ごとに順に移します（[issue #22](https://github.com/marc2825/cp_library/issues/22)）。
 
 ## 見本
 
@@ -60,6 +60,7 @@
 | 区間の横棒の探索位置（`F.bars` の probe） | `--line-strong` の太い破線の枠で、地は塗らない。いま見ている区間（hot）は `--now` の枠と太字 |
 | 区間の横棒の色を付けない（`F.bars` の plain） | 線分木の節点のように並べて見せるだけの帯は `--line-strong` の枠で、地は塗らない（値が変わった帯の色を使わない） |
 | 平面の線分（`F.plane` の segments） | 辺の候補などを線で描く。ふつうは `--line-strong` の細線、`dashed` は破線、`mark`（選んだ辺）は `--ink` の太い実線、`now` は `--now` の太線。mark と now は上に重ねる |
+| 平面の図形（`F.geo`） | 計算幾何の図。x と y を同じ縮尺で描き（等倍）、目盛りは 1・2・5 × 10^k。点・線分・直線（枠で切る）・多角形（`open` は折れ線）・円を描き、状態は `now`（`--now` の太線・塗り）・`changed`（`--changed` の枠と薄い地）・`mark`（`--ink` の太い枠）・`dashed`（破線。補助線や外接円）・`muted`（薄い線。入力の輪郭）。手順の間で縮尺がずれないよう、view に全体の範囲を渡す |
 | グラフの自己ループ・多重辺（`F.graph`） | 自己ループは頂点の外側（円周の外向き。下半分の頂点は横向き）に輪を描く。同じ 2 頂点を結ぶ辺は左右へ膨らませ、重みは 2 頂点の真ん中に 1 行ずつ重ねて書く。辺の文字はすべての辺の上に描き、太い縁取りで下の線を隠す |
 | グラフの列の並べ方（`F.graph` の columns） | 二部グラフの左右やフローの層のように頂点の並びに意味があるときは、`columns` に列ごとの頂点を渡して左から右へ並べる（載っていない頂点は最後の列）。同じ列どうしの辺は横へ膨らませ、列をまたぐ辺の文字は真ん中に集まらないよう始点から 3 割の位置に書く |
 

@@ -101,8 +101,9 @@ try {
   await desktop();
   await load("bfs");
   const modes=await evaluate("Viewer.modes");
-  // 旧 graph_basic の 11 件、旧ページから移した 24 件（graph_extensions#boruvka は xor_minimum_spanning_tree に）、新しく足した boruvka
-  const movedCount=Object.values(moved.MOVED.graph_basic).flat().length;
+  // 旧 graph_basic の 11 件、旧ページから移した 24 件（graph_extensions#boruvka は xor_minimum_spanning_tree に）、新しく足した boruvka。
+  // b_21_25#manhattan_mst は b_7_11 から移した manhattan_mst への転送なので、転送先の数で数える
+  const movedCount=new Set(Object.entries(moved.MOVED.graph_basic).flatMap(([page,list])=>list.map(mode=>moved.renamed(page,mode)))).size;
   assert.equal(modes.length,11+movedCount+1);
   const ids=new Set(modes.map(mode=>mode.id));
   for(const [page,list] of Object.entries(moved.MOVED.graph_basic)) for(const mode of list) assert.ok(ids.has(moved.renamed(page,mode)),`moved mode missing: ${page}#${mode}`);

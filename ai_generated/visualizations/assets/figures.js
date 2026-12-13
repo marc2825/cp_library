@@ -350,5 +350,102 @@
     el.append(block(title, h("div", {class: "graph plane", style: "overflow-x: auto"}, box)));
   }
 
-  root.Figures = {cell, levels, strip, grid, cards, table, graph, bars, plane, block, svg, LEGEND};
+  /** 実数の座標平面（計算幾何）。x と y を同じ縮尺で描き、目盛りは 1・2・5 × 10^k の間隔。
+   *  view = [xmin, ymin, xmax, ymax]（手順の間で縮尺を揃えるために図解が渡す。無ければ中身から決める）。
+   *  points[k] = {x, y, label?, sub?, state?}、segments[k] = {x1, y1, x2, y2, label?, state?}、
+   *  lines[k] = {x1, y1, x2, y2, label?, state?}（2 点を通る直線。枠で切る）、
+   *  polygons[k] = {points: [[x, y], …], label?, state?, open?}（open は閉じない折れ線）、circles[k] = {x, y, r, label?, state?}。
+   *  state は now（いま見ている）・changed（この手順で変わった・結果）・mark（太線）・dashed（補助）・muted（薄く）。 */
+  function geo(el, {view, points = [], segments = [], lines = [], polygons = [], circles = [], title, empty = "図形がありません。"}) {
+    const finite = v => typeof v === "number" && Number.isFinite(v);
+    const xs = [], ys = [];
+    const add = (x, y) => { if (finite(x) && finite(y)) { xs.push(x); ys.push(y); } };
+    if (view) { add(view[0], view[1]); add(view[2], view[3]); } else {
+      points.forEach(p => add(p.x, p.y)); segments.concat(lines).forEach(s => { add(s.x1, s.y1); add(s.x2, s.y2); });
+      polygons.forEach(g => g.points.forEach(([x, y]) => add(x, y))); circles.forEach(c => { add(c.x - c.r, c.y - c.r); add(c.x + c.r, c.y + c.r); });
+    }
+    if (!xs.length && !points.length && !segments.length && !polygons.length && !circles.length) { el.append(block(title, h("p", {class: "figure-empty"}, empty))); return; }
+    if (!xs.length) add(0, 0);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const span = Math.max(x1 - x0, y1 - y0) || Math.max(Math.abs(x0), Math.abs(y0), 1);
+    const pad = span * 0.08;
+    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+    if (x1 - x0 < span * 0.3) { const c = (x0 + x1) / 2; x0 = c - span * 0.15; x1 = c + span * 0.15; }
+    if (y1 - y0 < span * 0.3) { const c = (y0 + y1) / 2; y0 = c - span * 0.15; y1 = c + span * 0.15; }
+    const maxW = 460, maxH = 340, scale = Math.min(maxW / (x1 - x0), maxH / (y1 - y0));
+    const left = 46, top = 14, w = (x1 - x0) * scale, hgt = (y1 - y0) * scale;
+    const X = x => left + (x - x0) * scale, Y = y => top + (y1 - y) * scale;
+    const raw = (x1 - x0) / 6, mag = 10 ** Math.floor(Math.log10(raw)), stepSize = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
+    const fmt = v => { const r = Math.round(v / stepSize) * stepSize; return String(Number(Math.abs(r) < stepSize / 2 ? 0 : r.toPrecision(10))); };
+    const box = svg("svg", {viewBox: `0 0 ${left + w + 24} ${top + hgt + 30}`, width: Math.round(left + w + 24), height: Math.round(top + hgt + 30), role: "img", "aria-label": title || "平面"});
+    const clipId = `geo-clip-${geo.count = (geo.count || 0) + 1}`;
+    const defs = svg("defs", {}), clip = svg("clipPath", {id: clipId});
+    clip.append(svg("rect", {x: left, y: top, width: w, height: hgt})); defs.append(clip); box.append(defs);
+    box.append(svg("rect", {class: "frame", x: left, y: top, width: w, height: hgt}));
+    for (let v = Math.ceil(x0 / stepSize) * stepSize; v <= x1 + 1e-9 * stepSize; v += stepSize) {
+      box.append(svg("line", {class: `grid-line${Math.abs(v) < stepSize / 2 ? " axis" : ""}`, x1: X(v), y1: top, x2: X(v), y2: top + hgt}));
+      box.append(svg("text", {class: "tick", x: X(v), y: top + hgt + 16, "text-anchor": "middle"}, fmt(v)));
+    }
+    for (let v = Math.ceil(y0 / stepSize) * stepSize; v <= y1 + 1e-9 * stepSize; v += stepSize) {
+      box.append(svg("line", {class: `grid-line${Math.abs(v) < stepSize / 2 ? " axis" : ""}`, x1: left, y1: Y(v), x2: left + w, y2: Y(v)}));
+      box.append(svg("text", {class: "tick", x: left - 6, y: Y(v) + 4, "text-anchor": "end"}, fmt(v)));
+    }
+    const layer = svg("g", {"clip-path": `url(#${clipId})`});
+    box.append(layer);
+    const labels = [];
+    // 等幅 11px の英数字はおよそ 0.61 em、全角は 1 em として文字列の右端を見積もる
+    let right = left + w + 24;
+    const reach = (x, s, size) => { let width = 0; for (const ch of String(s)) width += ch.codePointAt(0) > 0x2e80 ? size : size * 0.61; right = Math.max(right, x + width + 6); };
+    const rank = {muted: 0, dashed: 1, "": 2, mark: 3, changed: 4, now: 5};
+    const byRank = list => list.map((q, k) => k).sort((a, b) => (rank[list[a].state || ""] ?? 2) - (rank[list[b].state || ""] ?? 2) || a - b).map(k => list[k]);
+    for (const g of byRank(polygons)) {
+      const pts = g.points.filter(([x, y]) => finite(x) && finite(y));
+      if (!pts.length) continue;
+      const d = pts.map(([x, y]) => `${X(x).toFixed(2)},${Y(y).toFixed(2)}`).join(" ");
+      layer.append(svg(g.open ? "polyline" : "polygon", {class: `shape${g.open ? " open" : ""} ${g.state || ""}`.trim(), points: d}));
+      if (g.label) { const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length; labels.push(["shape-label", g.state, X(cx), Y(cy), g.label, "middle"]); }
+    }
+    for (const c of byRank(circles)) {
+      if (![c.x, c.y, c.r].every(finite)) continue;
+      layer.append(svg("circle", {class: `shape ${c.state || ""}`.trim(), cx: X(c.x), cy: Y(c.y), r: Math.max(c.r * scale, 0.5)}));
+      if (c.label) labels.push(["shape-label", c.state, X(c.x), Y(c.y + c.r) - 4, c.label, "middle"]);
+    }
+    for (const q of byRank(lines)) {
+      const dx = q.x2 - q.x1, dy = q.y2 - q.y1;
+      if (![q.x1, q.y1, q.x2, q.y2].every(finite) || (!dx && !dy)) continue;
+      const far = 4 * (Math.abs(x1 - x0) + Math.abs(y1 - y0) + Math.abs(q.x1 - x0) + Math.abs(q.y1 - y0)) / Math.hypot(dx, dy);
+      layer.append(svg("line", {class: `seg line ${q.state || ""}`.trim(), x1: X(q.x1 - dx * far), y1: Y(q.y1 - dy * far), x2: X(q.x1 + dx * far), y2: Y(q.y1 + dy * far)}));
+      if (q.label) labels.push(["seg-label", q.state, X(q.x2), Y(q.y2) - 6, q.label, "start"]);
+    }
+    for (const q of byRank(segments)) {
+      if (![q.x1, q.y1, q.x2, q.y2].every(finite)) continue;
+      layer.append(svg("line", {class: `seg ${q.state || ""}`.trim(), x1: X(q.x1), y1: Y(q.y1), x2: X(q.x2), y2: Y(q.y2)}));
+      if (q.label) labels.push(["seg-label", q.state, X((q.x1 + q.x2) / 2) + 4, Y((q.y1 + q.y2) / 2) - 4, q.label, "start"]);
+    }
+    const groups = new Map();
+    for (const p of points) {
+      if (!finite(p.x) || !finite(p.y)) continue;
+      const key = `${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`, g = groups.get(key) || {x: p.x, y: p.y, labels: [], subs: [], states: []};
+      if (p.label !== undefined && p.label !== "") g.labels.push(text(p.label));
+      if (p.sub !== undefined && p.sub !== "") g.subs.push(text(p.sub));
+      g.states.push(p.state || ""); groups.set(key, g);
+    }
+    for (const g of groups.values()) {
+      const x = X(g.x), y = Y(g.y), state = ["now", "changed", "", "muted"].find(s => g.states.includes(s)) ?? "";
+      const node = svg("g", {class: `pt ${state}`.trim()});
+      node.append(state === "changed" ? svg("rect", {class: "mark", x: x - 5, y: y - 5, width: 10, height: 10, transform: `rotate(45 ${x} ${y})`}) : svg("circle", {class: "mark", cx: x, cy: y, r: state === "now" ? 6 : state === "muted" ? 3.5 : 4.5}));
+      if (g.labels.length) { const s = g.labels.join("・"); node.append(svg("text", {class: "pt-label", x: x + 7, y: y - 6}, s)); reach(x + 7, s, 11); }
+      if (g.subs.length) { const s = g.subs.join("・"); node.append(svg("text", {class: "pt-sub", x: x + 7, y: y + 13}, s)); reach(x + 7, s, 10); }
+      box.append(node);
+    }
+    for (const [cls, state, x, y, label, anchor] of labels) {
+      box.append(svg("text", {class: `${cls} ${state || ""}`.trim(), x, y, "text-anchor": anchor}, label));
+      if (anchor === "start") reach(x, label, 11); else reach(x, String(label).slice(0, Math.ceil(String(label).length / 2)), 11);
+    }
+    // 右端の点の番号・座標が切れないよう、はみ出す分だけ幅を広げる
+    if (right > left + w + 24) { box.setAttribute("viewBox", `0 0 ${right} ${top + hgt + 30}`); box.setAttribute("width", Math.round(right)); }
+    el.append(block(title, h("div", {class: "graph plane geo", style: "overflow-x: auto"}, box)));
+  }
+
+  root.Figures = {cell, levels, strip, grid, cards, table, graph, bars, plane, geo, block, svg, LEGEND};
 })(typeof window !== "undefined" ? window : globalThis);
