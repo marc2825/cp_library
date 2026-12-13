@@ -1,4 +1,6 @@
 #pragma once
+#include <cstddef>
+#include <stdexcept>
 #include <vector>
 #include "polygon.hpp"
 namespace cp { namespace geometry { namespace exact {

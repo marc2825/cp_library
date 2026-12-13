@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <stdexcept>
 #include <vector>
 #include "convex_cut.hpp"
 namespace cp { namespace geometry {

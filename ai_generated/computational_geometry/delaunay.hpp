@@ -1,8 +1,13 @@
 #pragma once
 #include "robust_predicates.hpp"
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <map>
 #include <set>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::rational {
 struct DelaunayTriangulation {
     std::vector<Point> vertices; // sorted unique sites

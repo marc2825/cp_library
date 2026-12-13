@@ -23,8 +23,7 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>exact::convex_farthest_neighbors(points)</code> → 各入力に<code>{index,squared_distance}</code>。</p>
 <p>点集合は重複なし・strict凸位置。入力順は任意、凸包へ正規化し元添字へ戻す。空可、一点は自分。等距離のどれか1点を返し、全tie列挙はしない。距離はBigInt。</p>
-<p>C++17、namespace <code>cp::geometry</code>。整数・有理・浮動の型を分離しています。<code>rational::Scalar</code>は既存BigRational、<code>rational::Point</code>は任意精度の有理点で、<code>exact::Point</code>（int64）や旧<code>exact::RationalPoint</code>から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。</p>
-<p>浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
+<p>C++17、namespace <code>cp::geometry::exact</code>。座標はint64で、距離の二乗は任意精度の整数<code>BigInt</code>です。EPSを使わず厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>凸包上の最遠点添字の巡回単調性を使い、行最大値を分割統治で求める。</p>
 <p>正規化と単調行最大値探索でO(n log n)演算、O(n)領域。</p>

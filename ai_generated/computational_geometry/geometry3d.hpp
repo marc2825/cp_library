@@ -1,8 +1,14 @@
 #pragma once
 #include "robust_predicates.hpp"
+#include <algorithm>
 #include <array>
+#include <cmath>
+#include <cstddef>
 #include <map>
 #include <optional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::spatial {
 struct Point {
     long double x = 0, y = 0, z = 0;

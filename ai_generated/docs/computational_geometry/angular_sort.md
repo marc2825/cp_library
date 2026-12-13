@@ -26,6 +26,16 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+0 0
+1 0
+0 1
+-1 0
+0 -1
+```
+
 [実行できる例](../../examples/computational_geometry/angular_sort.cpp)。整数・浮動小数点の型とnamespaceは混ぜず、使用する方を明示してください。
 
 ## 条件・計算量

@@ -4,6 +4,9 @@
 #include "../exact/point.hpp"
 #include "../floating/point.hpp"
 #include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
 #include <vector>
 
 namespace cp::geometry::rational {

@@ -213,7 +213,8 @@
       const pieces = [];
       for (let j = 1; j < ts.length; ++j) {
         const p = add(a, mul(v, ts[j - 1])), q = add(a, mul(v, ts[j])), mid = add(a, mul(v, (ts[j - 1] + ts[j]) / 2));
-        const inside = norm2(mid) <= r2, part = inside ? cross(p, q) : fin(r2 * Math.atan2(cross(p, q), dot(p, q)));
+        // 直線が開いた円板を通らない（height2 ≤ 0、接する辺など）なら区間は円の外側
+        const inside = height2 > 0 && norm2(mid) <= r2, part = inside ? cross(p, q) : fin(r2 * Math.atan2(cross(p, q), dot(p, q)));
         sum = fin(sum + part);
         pieces.push({p: add(p, circle.c), q: add(q, circle.c), inside, part});
       }

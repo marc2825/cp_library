@@ -1,5 +1,6 @@
 #pragma once
 #include <cmath>
+#include <cstddef>
 #include <utility>
 #include <vector>
 #include "convex_hull.hpp"

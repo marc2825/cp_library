@@ -23,8 +23,7 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>rational::planar_embedding(vertices,edges,check=true)</code>、<code>planar_embedding(arrangement)</code>。</p>
 <p>直線辺の交差は分割済み、同一座標頂点・自己辺・重複辺は禁止。half_edgesにfrom/to/twin/next/face。faces[0]が唯一の外面。穴・橋・孤立点・非連結成分を同じ面へまとめる。双対は橋のloopと平行辺を保持。外面のareaは0。</p>
-<p>C++17、namespace <code>cp::geometry</code>。整数・有理・浮動の型を分離しています。<code>rational::Scalar</code>は既存BigRational、<code>rational::Point</code>は任意精度の有理点で、<code>exact::Point</code>（int64）や旧<code>exact::RationalPoint</code>から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。</p>
-<p>浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
+<p>C++17、namespace <code>cp::geometry::rational</code>。<code>rational::Point</code>は座標が任意精度の有理数<code>BigRational</code>（<code>rational::Scalar</code>）の点で、<code>exact::Point</code>（int64）や<code>exact::RationalPoint</code>から明示的に変換できます。EPSを使わず厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>偏角順のhalf-edgeを左側の面に沿って歩き、負向き境界を包含する最小の正向き境界へ所属させる。</p>
 <p>E辺・V頂点でO((E+V) log(E+V+1)+E²+VE)演算、O(E+V)領域。検査を省略しても面包含の費用は残る。</p>

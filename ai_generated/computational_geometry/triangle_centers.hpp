@@ -1,5 +1,7 @@
 #pragma once
 #include "minimum_enclosing_circle.hpp"
+#include <cmath>
+#include <optional>
 namespace cp::geometry::floating {
 struct TriangleCenters {
     Circle circumcircle, incircle;

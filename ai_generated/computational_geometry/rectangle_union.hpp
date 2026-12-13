@@ -2,6 +2,7 @@
 #include "../basic_utility/big_integer.hpp"
 #include <algorithm>
 #include <cstdint>
+#include <stdexcept>
 #include <vector>
 namespace cp::geometry::exact {
 struct Rectangle {

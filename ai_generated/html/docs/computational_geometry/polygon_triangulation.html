@@ -23,8 +23,7 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>rational::triangulate_polygon(polygon)</code> → vector&lt;array&lt;size_t,3&gt;&gt;。</p>
 <p>穴なし単純ring。CW可、連続重複・閉点再掲・辺上の冗長点を除去し、元入力添字のCCW三角形を返す。空・全共線は空。自己交差・重なる辺は拒否。穴のbridge生成は含めない。</p>
-<p>C++17、namespace <code>cp::geometry</code>。整数・有理・浮動の型を分離しています。<code>rational::Scalar</code>は既存BigRational、<code>rational::Point</code>は任意精度の有理点で、<code>exact::Point</code>（int64）や旧<code>exact::RationalPoint</code>から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。</p>
-<p>浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
+<p>C++17、namespace <code>cp::geometry::rational</code>。<code>rational::Point</code>は座標が任意精度の有理数<code>BigRational</code>（<code>rational::Scalar</code>）の点で、<code>exact::Point</code>（int64）や<code>exact::RationalPoint</code>から明示的に変換できます。EPSを使わず厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>凸な耳の三角形内に他の頂点がないことを確かめて切り取り、両隣だけ耳候補を更新する。</p>
 <p>O(n²)演算、O(n)追加領域。</p>

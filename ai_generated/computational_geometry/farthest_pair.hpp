@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <cstddef>
 #include <optional>
 #include <vector>
 #include "rotating_calipers.hpp"

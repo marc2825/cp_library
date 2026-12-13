@@ -1,6 +1,12 @@
 #pragma once
 #include "robust_predicates.hpp"
+#include <algorithm>
 #include <array>
+#include <cstddef>
+#include <limits>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::exact {
 // Static kd-tree; duplicates count separately. O(n log n) build, worst O(n) per triangle.
 class TrianglePointCounter {

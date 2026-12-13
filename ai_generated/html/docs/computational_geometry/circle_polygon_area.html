@@ -22,9 +22,8 @@
 <p><a href="README.html">カテゴリ</a> / <a href="../geometry_extensions/README.html">H全22項目</a> / <a href="../../../computational_geometry/circle_area.hpp">実装</a> / <a href="../../../visualizations/computational_geometry/index.html#circle_polygon_area">操作できる図解</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>floating::circle_polygon_intersection_area(circle,polygon)</code>。</p>
-<p>単純多角形、CW/CCW可、点円・面積0の領域は0。辺を円との交点で分割し、接触も扱う。穴はringごとの符号付き差を呼出側で合成する。</p>
-<p>C++17、namespace <code>cp::geometry</code>。整数・有理・浮動の型を分離しています。<code>rational::Scalar</code>は既存BigRational、<code>rational::Point</code>は任意精度の有理点で、<code>exact::Point</code>（int64）や旧<code>exact::RationalPoint</code>から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。</p>
-<p>浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
+<p>単純多角形、CW/CCW可、点円・面積0の領域は0。辺を円との交点で分割する。辺の直線が円に接する（中心からの距離が半径に等しい）ときは、その辺を円の外側として数える（正方形の内接円はπr²、外から接する円は0）。穴はringごとの符号付き差を呼出側で合成する。</p>
+<p>C++17、namespace <code>cp::geometry::floating</code>。Toleranceは取らず、long doubleの値をそのまま比べます。有限で区別できる尺度の入力が条件で、丸め・underflowをすべて検出する保証はありません。外部ライブラリは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>円内の部分は三角形の外積、円外はatan2による扇形の境界積分に置き換える。</p>
 <p>O(n)時間、1辺あたりO(1)追加領域。</p>

@@ -24,6 +24,12 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+3 3/2
+```
+
 [実行できる例](../../examples/computational_geometry/polygon_area.cpp)。整数・浮動小数点の型とnamespaceは混ぜず、使用する方を明示してください。
 
 ## 条件・計算量

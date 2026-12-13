@@ -155,7 +155,7 @@
       "doc": "computational_geometry/circle_polygon_area.md",
       "example": "geometry_extensions/circle_polygon_area.cpp",
       "api": "`floating::circle_polygon_intersection_area(circle,polygon)`。",
-      "condition": "単純多角形、CW/CCW可、点円・面積0の領域は0。辺を円との交点で分割し、接触も扱う。穴はringごとの符号付き差を呼出側で合成する。",
+      "condition": "単純多角形、CW/CCW可、点円・面積0の領域は0。辺を円との交点で分割する。辺の直線が円に接する（中心からの距離が半径に等しい）ときは、その辺を円の外側として数える（正方形の内接円はπr²、外から接する円は0）。穴はringごとの符号付き差を呼出側で合成する。",
       "complexity": "O(n)時間、1辺あたりO(1)追加領域。",
       "principle": "円内の部分は三角形の外積、円外はatan2による扇形の境界積分に置き換える。",
       "sample": {
@@ -330,7 +330,7 @@
       "doc": "computational_geometry/rational_lattice.md",
       "example": "geometry_extensions/rational_lattice.cpp",
       "api": "`rational::count_lattice_points(points)`、`integer_hull(points,max_columns=1000000)`。",
-      "condition": "ユーザー承認済みの有理凸領域。点集合を凸包に正規化し、境界込み。空・点・線分も扱う。計数結果BigInt。整数凸包だけは整数x列を走査し、予算超過をlength_errorで拒否する。",
+      "condition": "任意の有理点の集合を受け取り、その凸包（境界込み）を領域とする。空・点・線分も扱う。計数結果BigInt。整数凸包だけは整数x列を走査し、予算超過をlength_errorで拒否する。",
       "complexity": "頂点n、floor-sumのEuclid反復数Lとして計数O(n²+nL)。整数凸包は走査列WでO(n²+W log(W+1))、O(n+W)領域。bit計算量は別。",
       "principle": "上下境界の一次式にfloor-sumを適用する。整数凸包は各整数x列の最下端・最上端だけを凸包へ入れる。",
       "sample": {
@@ -440,7 +440,7 @@
       "example": "geometry_extensions/convex_polygon_intersection.cpp",
       "api": "`rational::convex_polygon_intersection(a,b)`。",
       "condition": "入力の凸頂点集合をstrict CCWへ正規化する。戻り値は空・一点・線分・凸多角形を区別できる頂点列。整数・旧128bit有理点はrational::Pointへ明示変換できる。",
-      "complexity": "入力n,mの凸包構築を含めO(n log n+m log m+nm)、O(n+m)追加領域。",
+      "complexity": "入力n,mの凸包構築を含めO(n log n+m log m+m(n+m))（bの各辺でaを切り、途中の多角形は高々n+m頂点）、O(n+m)追加領域。",
       "principle": "片方の各辺の左側で他方を切断し、点・線分に退化した交差も厳密に残す。",
       "sample": {
         "a": [
@@ -698,7 +698,7 @@
       "example": "geometry_extensions/voronoi.cpp",
       "api": "`rational::voronoi_diagram(points)`、`voronoi_cells(diagram,lower,upper)`。",
       "condition": "真の非有界辺をsegment/ray/lineで返す。origin+t·direction、tは[0,1]/[0,∞)/全実数。共円三角形間の長さ0の双対辺は省略。有限cellは明示矩形内で、sorted unique siteごと。重複対応はdelaunayのmap参照。",
-      "complexity": "Delaunay構築＋双対O(n log n)。有限cell切断はΣ degree²、最悪O(n²)演算、全cellの出力O(n)。",
+      "complexity": "Delaunay構築（最悪O(n² log n)）＋双対O(n log n)。有限cell切断はΣ degree²、最悪O(n²)演算、全cellの出力O(n)。",
       "principle": "Delaunayの隣接三角形の外心を結び、凸包辺には外向きのrayを付ける。cellは隣接siteとの垂直二等分線で切断する。",
       "sample": {
         "points": [
@@ -829,7 +829,7 @@
       "doc": "computational_geometry/geometry3d.md",
       "example": "geometry_extensions/geometry3d.cpp",
       "api": "`spatial::Point/Line/Segment/Plane/Sphere`、dot/cross/projection/distance/intersection、`spatial::exact::convex_hull`、`spatial::convex_hull`。",
-      "condition": "ユーザー承認済み範囲。Lineはorigin/direction、Planeはnormal·x=offset。交差は直線×平面、平面×平面、直線×球、平面×球、球×球。距離は点対、直線/線分/平面対点、直線対直線。凸包は厳密有理座標、dimension=-1/0/1/2/3、外向き三角形とvolume。浮動点の凸包も実際のdyadic値で厳密計算する。",
+      "condition": "Lineはorigin/direction、Planeはnormal·x=offset。交差は直線×平面、平面×平面、直線×球、平面×球、球×球。距離は点対、直線/線分/平面対点、直線対直線。凸包は厳密有理座標、dimension=-1/0/1/2/3、外向き三角形とvolume（facesの頂点には、凸包の辺や面の上にある端点でない入力点が入ることがある。どれが入るかは整列後の挿入順で決まる。次元2ではfacesはboundaryの凸多角形をboundary[0]から扇形に分けた三角形で、volumeは0）。浮動点の凸包も実際のdyadic値で厳密計算する。",
       "complexity": "基本操作O(1)、3D凸包O(n² log n)演算、O(n)領域。任意精度のbit計算量は別。",
       "principle": "3Dの内積・外積で距離と交差を計算し、凸包は可視面を除いて境界と新点を結ぶ。",
       "sample": {

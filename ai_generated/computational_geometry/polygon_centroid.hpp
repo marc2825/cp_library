@@ -1,6 +1,8 @@
 #pragma once
 #include "rational/kernel.hpp"
+#include <cstddef>
 #include <optional>
+#include <vector>
 namespace cp::geometry {
 namespace rational {
 inline std::optional<Point> polygon_centroid(const std::vector<Point> &p) {

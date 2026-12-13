@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
-"""3.22: independent Fraction geometry, judge protocols, standalone headers and sanitizers."""
+"""3.22: independent Fraction geometry, judge protocols, oracle test, docs, standalone headers and sanitizers."""
 import argparse
+import json
 from fractions import Fraction as Q
 from functools import cmp_to_key
 import math
 import os
 from pathlib import Path
 import random
+import re
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import unquote
 ROOT=Path(__file__).resolve().parents[1]
-EXAMPLES={'point_vector':'5 5\n1\n','segment_intersection':'1\n0\n','line_intersection':'4/3 4/3\n','projection_distance':'8/5 4/5 9/5\n1\n','convex_hull':'0 0\n2 0\n2 2\n0 2\n','angular_sort':'0 0\n1 0\n0 1\n-1 0\n0 -1\n','polygon_area':'3 3/2\n','point_in_polygon':'2\n1\n0\n','convex_polygon_contains':'2 0\n','convex_polygon_cut':'8/3\n7/6\n','rotating_calipers':'25\n','closest_pair':'0 2 2\n'}
+# Standard headers a geometry header must include itself when it names these (no reliance on transitive includes).
+STANDARD={
+ 'algorithm':r'std::(min|max|minmax|sort|stable_sort|unique|max_element|min_element|fill|reverse|find|find_if|lower_bound|upper_bound|nth_element|rotate|remove_if|all_of|any_of|none_of|count|count_if|equal|copy|partition|clamp|next_permutation|binary_search|merge|is_sorted|minmax_element)\b',
+ 'array':r'std::array\b','cmath':r'std::(sqrt|abs|fabs|atan2|hypot|acos|asin|cos|sin|fma|isfinite|isnan|nextafter|floor|ceil|round|ldexp|frexp|copysign|signbit|llround|trunc|pow|fmax|fmin)\b',
+ 'cstddef':r'std::(size_t|ptrdiff_t|nullptr_t)\b','cstdint':r'std::u?int(8|16|32|64)_t\b','functional':r'std::(function|less|greater|hash)\b','limits':r'std::numeric_limits\b',
+ 'map':r'std::(multi)?map\b','set':r'std::(multi)?set\b','unordered_map':r'std::unordered_map\b','unordered_set':r'std::unordered_set\b','numeric':r'std::(iota|accumulate|gcd|lcm|partial_sum)\b',
+ 'queue':r'std::(queue|priority_queue)\b','deque':r'std::deque\b','optional':r'std::(optional|nullopt)\b',
+ 'stdexcept':r'std::(invalid_argument|out_of_range|length_error|logic_error|overflow_error|domain_error|runtime_error)\b','string':r'std::(string|to_string)\b(?!_view)',
+ 'tuple':r'std::(tuple|tie|make_tuple)\b','utility':r'std::(move|pair|swap|make_pair|exchange|forward)\b','vector':r'std::vector\b','iterator':r'std::(prev|next|advance|distance|back_inserter)\b',
+ 'random':r'std::(mt19937(_64)?|uniform_int_distribution|uniform_real_distribution|shuffle)\b',
+}
+
 def run(command,**kwargs):
  r=subprocess.run(command,text=True,capture_output=True,**kwargs)
  if r.returncode:raise RuntimeError(f'{shlex.join(map(str,command))}\n{r.stdout}{r.stderr}')
@@ -141,24 +155,70 @@ def protocol(name,binary):
     want=[float(v)for line in segments for v in intersection(*line)]if name=='line_intersection'else [math.sqrt(float(distance(*v)))for v in segments]
     assert len(got)==len(want)and all(math.isclose(float(x),y,abs_tol=1e-8)for x,y in zip(got,want)),(name,got,want)
 
+def check_includes(headers):
+ """Each header includes the standard headers for the std:: names it uses."""
+ for header in headers:
+  text=(ROOT/header).read_text(encoding='utf-8');code=re.sub(r'"(?:[^"\\\n]|\\.)*"','""',re.sub(r'//[^\n]*','',text))
+  for name,pattern in STANDARD.items():
+   if re.search(pattern,code):assert f'#include <{name}>' in text,f'{header}: uses {pattern} without #include <{name}>'
+
+def same_lines(actual,shown):return [line.rstrip() for line in actual.splitlines()]==shown.splitlines()
+
+def pages():
+ return sorted(p for p in (ROOT/'docs/computational_geometry').glob('*.md') if p.stem not in ('README','references'))
+
+def documented_examples():
+ """Each page's single cpp block is its example and shows its output once. Returns {example: output} for the 12 core pages;
+ the other 30 examples are compiled by run_geometry_extensions.py / run_b_21_25.py against their manifests, so their pages must show the manifest output."""
+ manifest={}
+ for name in ['geometry_extensions','b_21_25']:
+  for entry in json.loads((ROOT/f'verify/{name}/manifest.json').read_text(encoding='utf-8'))['algorithms']:
+   if entry['doc'].startswith('computational_geometry/'):manifest[Path(entry['doc']).stem]=(entry['example'],entry['output'])
+ core={}
+ for doc in pages():
+  text=doc.read_text(encoding='utf-8');header=re.search(r'documentation_of: //(\S+)',text);assert header and (ROOT/header.group(1)).exists(),doc.name
+  blocks=re.findall(r'```cpp\n(.*?)```',text,re.S);links=sorted(set(re.findall(r'\]\(\.\./\.\./examples/([^)#]+\.cpp)\)',text)))
+  assert len(blocks)==1 and len(links)==1,f'{doc.name}: one usage block and one example link'
+  example=ROOT/'examples'/links[0];assert blocks[0]==example.read_text(encoding='utf-8'),f'{doc.name}: doc block differs from {links[0]}'
+  outputs=re.findall(r'^出力:\n\n```text\n(.*?)```',text,re.S|re.M);assert len(outputs)==1,f'{doc.name}: the doc must show the example output once'
+  if doc.stem in manifest:assert manifest[doc.stem][0]==links[0] and same_lines(manifest[doc.stem][1],outputs[0]),(doc.name,manifest[doc.stem],outputs[0])
+  else:core[example]=outputs[0]
+ assert len(pages())==42 and len(core)==12,(len(pages()),len(core))
+ return core
+
+def check_links():
+ """Local links in the category docs (outside code) must point at existing files."""
+ count=0
+ for doc in sorted((ROOT/'docs/computational_geometry').glob('*.md')):
+  prose=re.sub(r'`[^`\n]*`','',re.sub(r'```.*?```','',doc.read_text(encoding='utf-8'),flags=re.S))
+  for target in re.findall(r'\]\(([^)\s]+)\)',prose):
+   target=target.split('#')[0]
+   if not target or re.match(r'[a-z]+:',target):continue
+   assert (doc.parent/unquote(target)).exists(),(doc.name,target);count+=1
+ return count
+
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--compiler',default=os.environ.get('CXX','g++'));parser.add_argument('--sanitize',action='store_true');args=parser.parse_args();compiler=shlex.split(args.compiler)
  flags=['-std=c++17','-Wall','-Wextra','-Wpedantic','-Werror','-I',str(ROOT)];runtime=['-O2','-g']if not args.sanitize else ['-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer','-fno-sanitize-recover=all','-fno-pie','-no-pie']
  headers=sorted(str(p.relative_to(ROOT))for p in (ROOT/'computational_geometry').rglob('*.hpp'))
  for header in headers:
   for extra in [[],['-DNDEBUG']]:run(compiler+flags+extra+['-fsyntax-only','-x','c++','-'],input=f'#include "{header}"\n#include "{header}"\nint main(){{}}\n')
- print(f'{len(headers)} standalone headers (debug/release) passed',flush=True)
+ check_includes(headers)
+ print(f'{len(headers)} standalone headers (debug/release) with their own standard includes passed',flush=True)
+ print(f'{check_links()} local document links passed',flush=True)
  with tempfile.TemporaryDirectory(prefix='cp-computational-geometry-')as directory:
   temp=Path(directory)
   def compile(source,suffix='',extra=()):
    binary=temp/(source.stem+suffix);run(compiler+flags+list(extra)+runtime+[str(source),'-o',str(binary)]);return binary
   includes=''.join(f'#include "{h}"\n'for h in reversed(headers))+'#include "string_algorithm/all.hpp"\n#include "linear_algebra/all.hpp"\n#include "set_function/all.hpp"\n'
   (temp/'one.cpp').write_text(includes+'int one(){return cp::geometry::exact::orientation({0,0},{1,0},{0,1})-1;}\n');(temp/'two.cpp').write_text('#include "string_algorithm/all.hpp"\n'+includes+'int one();int main(){return one();}\n');run(compiler+flags+runtime+[str(temp/'one.cpp'),str(temp/'two.cpp'),'-o',str(temp/'multi')]);run([str(temp/'multi')])
-  for name,want in EXAMPLES.items():
-   got=run([str(compile(ROOT/f'examples/computational_geometry/{name}.cpp'))]);assert got==want,(name,got,want)
+  core=documented_examples()
+  for example,want in core.items():
+   got=run([str(compile(example))]);assert same_lines(got,want),(example.name,got,want)
   for source in sorted((ROOT/'verify/computational_geometry').glob('*.test.cpp')):protocol(source.name.removesuffix('.test.cpp'),compile(source))
-  print('mixed includes, multiple TUs, 12 examples, 12 judge wrappers / 768 cases passed',flush=True)
+  print('mixed includes, multiple TUs, 42 doc blocks equal their examples, 12 core example outputs match the docs (30 more match their manifests), 12 judge wrappers / 768 cases passed',flush=True)
   for suffix,extra in [('_debug',[]),('_release',['-DNDEBUG'])]:
    count=arbitrary_precision(compile(ROOT/'verify/computational_geometry/query_driver.cpp',suffix,extra));print(f'{suffix[1:]}: {count} Python Fraction geometry cases passed',flush=True)
    print(run([str(compile(ROOT/'verify/computational_geometry/unit_test.cpp',suffix,extra))]),end='',flush=True)
+   print(f'{suffix[1:]}: '+run([str(compile(ROOT/'verify/computational_geometry/random_test.cpp',suffix,extra))]),end='',flush=True)
 if __name__=='__main__':main()

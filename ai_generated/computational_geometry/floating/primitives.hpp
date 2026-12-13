@@ -1,6 +1,8 @@
 #pragma once
 #include <algorithm>
+#include <cmath>
 #include <optional>
+#include <stdexcept>
 #include "point.hpp"
 namespace cp { namespace geometry { namespace floating {
 struct Segment {Point a,b;};

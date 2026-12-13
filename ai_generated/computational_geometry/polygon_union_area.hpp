@@ -1,5 +1,7 @@
 #pragma once
 #include "planar_embedding.hpp"
+#include <cstddef>
+#include <vector>
 namespace cp::geometry::rational {
 struct PolygonRegion {
     std::vector<Point> outer;

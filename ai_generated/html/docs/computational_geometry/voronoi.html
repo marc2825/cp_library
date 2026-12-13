@@ -23,11 +23,10 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>rational::voronoi_diagram(points)</code>、<code>voronoi_cells(diagram,lower,upper)</code>。</p>
 <p>真の非有界辺をsegment/ray/lineで返す。origin+t·direction、tは[0,1]/[0,∞)/全実数。共円三角形間の長さ0の双対辺は省略。有限cellは明示矩形内で、sorted unique siteごと。重複対応はdelaunayのmap参照。</p>
-<p>C++17、namespace <code>cp::geometry</code>。整数・有理・浮動の型を分離しています。<code>rational::Scalar</code>は既存BigRational、<code>rational::Point</code>は任意精度の有理点で、<code>exact::Point</code>（int64）や旧<code>exact::RationalPoint</code>から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。</p>
-<p>浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
+<p>C++17、namespace <code>cp::geometry::rational</code>。<code>rational::Point</code>は座標が任意精度の有理数<code>BigRational</code>（<code>rational::Scalar</code>）の点で、<code>exact::Point</code>（int64）や<code>exact::RationalPoint</code>から明示的に変換できます。EPSを使わず厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>Delaunayの隣接三角形の外心を結び、凸包辺には外向きのrayを付ける。cellは隣接siteとの垂直二等分線で切断する。</p>
-<p>Delaunay構築＋双対O(n log n)。有限cell切断はΣ degree²、最悪O(n²)演算、全cellの出力O(n)。</p>
+<p>Delaunay構築（最悪O(n² log n)）＋双対O(n log n)。有限cell切断はΣ degree²、最悪O(n²)演算、全cellの出力O(n)。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../../examples/geometry_extensions/voronoi.cpp">コンパイル可能なソース</a>。</p>
 <pre><code class="language-cpp">#include &quot;computational_geometry/voronoi.hpp&quot;

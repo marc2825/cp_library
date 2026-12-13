@@ -23,11 +23,10 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>rational::convex_polygon_intersection(a,b)</code>。</p>
 <p>入力の凸頂点集合をstrict CCWへ正規化する。戻り値は空・一点・線分・凸多角形を区別できる頂点列。整数・旧128bit有理点はrational::Pointへ明示変換できる。</p>
-<p>C++17、namespace <code>cp::geometry</code>。整数・有理・浮動の型を分離しています。<code>rational::Scalar</code>は既存BigRational、<code>rational::Point</code>は任意精度の有理点で、<code>exact::Point</code>（int64）や旧<code>exact::RationalPoint</code>から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。</p>
-<p>浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
+<p>C++17、namespace <code>cp::geometry::rational</code>。<code>rational::Point</code>は座標が任意精度の有理数<code>BigRational</code>（<code>rational::Scalar</code>）の点で、<code>exact::Point</code>（int64）や<code>exact::RationalPoint</code>から明示的に変換できます。EPSを使わず厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>片方の各辺の左側で他方を切断し、点・線分に退化した交差も厳密に残す。</p>
-<p>入力n,mの凸包構築を含めO(n log n+m log m+nm)、O(n+m)追加領域。</p>
+<p>入力n,mの凸包構築を含めO(n log n+m log m+m(n+m))（bの各辺でaを切り、途中の多角形は高々n+m頂点）、O(n+m)追加領域。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="../../../examples/geometry_extensions/convex_polygon_intersection.cpp">コンパイル可能なソース</a>。</p>
 <pre><code class="language-cpp">#include &quot;computational_geometry/convex_polygon_intersection.hpp&quot;

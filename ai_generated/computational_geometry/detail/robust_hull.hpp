@@ -2,6 +2,9 @@
 #include "../exact/primitives.hpp"
 #include "../robust_predicates.hpp"
 #include "algorithms.hpp"
+#include <algorithm>
+#include <utility>
+#include <vector>
 namespace cp::geometry::robust {
 struct IntegerKernel {
     using P = exact::Point;

@@ -23,8 +23,7 @@
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>rational::polygon_union_area(polygons)</code>、<code>polygon_union_area(regions)</code>。<code>PolygonRegion{outer,holes}</code>。</p>
 <p>各ringは単純、穴はouter内部で互いに内部が重ならないこと。ringの向きは任意。複数領域の重複・境界接触を統合。退化ringは面積0。自己交差ringの塗り規則は扱わない。</p>
-<p>C++17、namespace <code>cp::geometry</code>。整数・有理・浮動の型を分離しています。<code>rational::Scalar</code>は既存BigRational、<code>rational::Point</code>は任意精度の有理点で、<code>exact::Point</code>（int64）や旧<code>exact::RationalPoint</code>から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。</p>
-<p>浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
+<p>C++17、namespace <code>cp::geometry::rational</code>。<code>rational::Point</code>は座標が任意精度の有理数<code>BigRational</code>（<code>rational::Scalar</code>）の点で、<code>exact::Point</code>（int64）や<code>exact::RationalPoint</code>から明示的に変換できます。EPSを使わず厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。</p>
 <h2 id="原理計算量">原理・計算量 <a class="heading-anchor" href="#原理計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>全境界を分割し、各有界面の内点がどれかの領域に含まれる場合にだけ面積を足す。</p>
 <p>元辺数n、分割後A辺・V頂点としてO(n²+(A+V)A+nA)演算と整列費用、O(n+K+A+V)領域。交点・候補予算はArrangementと共通。</p>

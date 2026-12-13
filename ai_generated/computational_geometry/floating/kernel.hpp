@@ -1,5 +1,6 @@
 #pragma once
 #include "primitives.hpp"
+#include <cmath>
 namespace cp { namespace geometry { namespace floating {
 struct Kernel {
     using P=Point;using Metric=long double;Tolerance tolerance;

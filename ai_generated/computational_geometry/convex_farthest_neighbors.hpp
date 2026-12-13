@@ -1,6 +1,10 @@
 #pragma once
 #include "detail/robust_hull.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <map>
+#include <stdexcept>
+#include <vector>
 namespace cp::geometry::exact {
 struct FarthestNeighbor {
     std::size_t index;
