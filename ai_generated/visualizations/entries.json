@@ -140,79 +140,90 @@
   {
    "page": "numerical_analysis",
    "mode": "quadratic",
-   "code": "Y-01",
-   "title": "安定な二次方程式",
-   "summary": "符号の確定した判別式とq=−(b+sign(b)√D)/2から、q/aとc/qを求めて桁落ちを避ける。"
+   "title": "安定な二次方程式 quadratic_roots",
+   "summary": "判別式の符号を入力の二進値から有理数で正確に決め、q = −(b + sign(b)√D)/2 から q/a と c/q を求めて桁落ちを避けます。素朴な解の公式との違いも並べます。",
+   "source": "numerical_analysis/quadratic.hpp",
+   "doc": "docs/numerical_analysis/quadratic.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "bisection",
-   "code": "Y-01",
-   "title": "二分法による求根",
-   "summary": "符号の異なる端点を維持し区間を半減する。"
+   "title": "二分法 bisection",
+   "summary": "f の符号（signbit）が違う端点を保ち、溢れない中点で区間を半分にします。value_tolerance・x_tolerance・反復と評価の上限・丸めでの停止を status で追えます。",
+   "source": "numerical_analysis/root_finding.hpp",
+   "doc": "docs/numerical_analysis/bisection.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "newton",
-   "code": "Y-01",
-   "title": "Newton法",
-   "summary": "接線のx切片へ移り、関数値・微分・進行の停止を調べる。"
+   "title": "Newton 法 newton",
+   "summary": "接線の x 切片 x − f/f′ へ移ります。微分 0・丸めで進めない・値が有限でないことを失敗として返し、区間の保証はありません。",
+   "source": "numerical_analysis/root_finding.hpp",
+   "doc": "docs/numerical_analysis/newton.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "brent",
-   "code": "Y-01",
-   "title": "Brent法",
-   "summary": "逆二次補間・割線の候補を進行条件で採否し、不適切な候補では二分法へ戻る。"
+   "title": "Brent 法 brent",
+   "summary": "逆二次補間か割線の候補が (3a + b)/4 と b の間にあり十分に縮むときだけ使い、だめなら二分します。候補を退けた理由を毎回示します。",
+   "source": "numerical_analysis/root_finding.hpp",
+   "doc": "docs/numerical_analysis/brent.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "simpson",
-   "code": "Y-02",
-   "title": "複合Simpson積分",
-   "summary": "隣接3点の放物線を積分し、1・4・2・…・4・1の重みを補償和で集める。"
+   "title": "合成 Simpson 則 simpson",
+   "summary": "2 つの小区間ごとに端・中点・端を通る放物線を積分し（重み 1, 4, 2, …, 4, 1）、各項を補償和で足します。",
+   "source": "numerical_analysis/integration.hpp",
+   "doc": "docs/numerical_analysis/simpson.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "adaptive_simpson",
-   "code": "Y-02",
-   "title": "適応Simpson積分",
-   "summary": "粗いSimpsonと二分したSimpsonの差/15を推定誤差にし、全体の誤差予算を超える間、最大誤差の区間を細分化する。"
+   "title": "適応 Simpson 則 adaptive_simpson",
+   "summary": "区間ごとの推定誤差 |fine − coarse|/15 を優先度付きキューに入れ、全体の推定誤差が許容以下になるまで最も大きい区間から 2 つに割ります。",
+   "source": "numerical_analysis/integration.hpp",
+   "doc": "docs/numerical_analysis/adaptive_simpson.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "summation",
-   "code": "Y-03",
-   "title": "Kahan和・Neumaier補償和",
-   "summary": "加算で失われた下位桁を別に保持し、次の加算または最後の結果へ補う。"
+   "title": "補償和 KahanSum / CompensatedSum（Neumaier）",
+   "summary": "足し算で失った下位の桁を補正の変数に取っておき、Kahan は次の値から引き、Neumaier は最後に足します。通常の和・正確な和と並べて比べます。",
+   "source": "numerical_analysis/stable_arithmetic.hpp",
+   "doc": "docs/numerical_analysis/summation.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "log_sum_exp",
-   "code": "Y-03",
-   "title": "Log-Sum-Exp",
-   "summary": "最大値を引いてexpのoverflowを防ぎ、最大項以外の和にlog1pを使う。"
+   "title": "log-sum-exp log_sum_exp",
+   "summary": "最大値 M を引いて M + log1p(Σ exp(x_i − M)) とし、exp の溢れと小さな和の精度落ちを避けます。",
+   "source": "numerical_analysis/stable_arithmetic.hpp",
+   "doc": "docs/numerical_analysis/log_sum_exp.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "tolerance",
-   "code": "Y-03",
-   "title": "絶対＋相対誤差比較",
-   "summary": "値を共通の尺度で正規化し、差や相対誤差の積のoverflowを避けて比較する。"
+   "title": "許容誤差での比較 almost_equal / ErrorTolerance",
+   "summary": "|a − b| ≤ absolute + relative·max(|a|, |b|) を割り算の形で調べ、差が溢れるときは scale で割ってから比べます。",
+   "source": "numerical_analysis/common.hpp",
+   "doc": "docs/numerical_analysis/tolerance.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "polynomial_roots",
-   "code": "Y-04",
-   "title": "多項式の実根列挙・Sturm分離",
-   "summary": "fとf′のGCDで重複因子を除き、Sturm列の符号変化数の差を保ちながら二分する。"
+   "title": "多項式の実根の分離 real_polynomial_roots（Sturm 列）",
+   "summary": "係数を有理数に直して平方因子を除き、Sturm 列の符号変化の数の差で (a, b] の実根を数え、1 個ずつになるまで区間を半分にします。",
+   "source": "numerical_analysis/polynomial_roots.hpp",
+   "doc": "docs/numerical_analysis/polynomial_roots.md"
   },
   {
    "page": "numerical_analysis",
    "mode": "tridiagonal",
-   "code": "Y-05",
-   "title": "pivot付き三重対角ソルバ",
-   "summary": "最大絶対値のpivotを隣接2行から選び、交換で生じる第2上対角も保存して後退代入する。"
+   "title": "三重対角の連立一次方程式 TridiagonalFactorization",
+   "summary": "隣の行との部分ピボット選択つきで LU 分解し（行交換で生じる 2 つ右の成分も保持）、fma で前進代入・後退代入します。特異なら singular_index を返します。",
+   "source": "numerical_analysis/tridiagonal.hpp",
+   "doc": "docs/numerical_analysis/tridiagonal.md"
   },
   {
    "page": "computational_geometry",
