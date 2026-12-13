@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 // 旧ページの C++ で確かめた期待値（C++ のブリッジが書く visualization_expected.json）。新しいページの最初の例は C++ の使用例と同じ入力。
 const expected={};
 for (const page of ["data_structure_extensions","data_structure_advanced"]) {
@@ -246,7 +246,7 @@ try {
   await check("document.getElementById('step-detail').textContent.includes('作り直し')");
   await shot("kd");
 
-  // ---- 名前で開く・旧 URL の転送（名前の変わった advanced#mo も） --------------------------------------------
+  // ---- 名前で開く（名前の変わった advanced#mo も） --------------------------------------------
   await load("mo");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -254,12 +254,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#hilbert_order_mo')");
   await evaluate("document.getElementById('search-dialog').close()");
-  const redirects=Object.entries(moved.MOVED.offline_query).map(([page,list])=>[page,list[0]]);
-  for(const [page,mode] of redirects){
-    const target=moved.renamed(page,mode);
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/offline_query/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(target)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("sweep");
@@ -270,7 +264,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`offline-query browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, Mo windows, interval bars, PBS graph, plane figures, kd builds/rebuilds, input errors, search, ${redirects.length} old-URL redirects and 390px passed`);
+  console.log(`offline-query browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, Mo windows, interval bars, PBS graph, plane figures, kd builds/rebuilds, input errors, search and 390px passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

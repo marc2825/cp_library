@@ -24,7 +24,6 @@ python3 -m tools.cp_tools.suite --runners data_structure_extensions
 python3 -m tools.cp_tools.suite --runners data_structure_extensions --stdlib-debug
 python3 -m tools.cp_tools.suite --runners data_structure_extensions --sanitize
 node verify/visualizations/data_structure_extensions_model_test.js
-node verify/visualizations/data_structure_extensions_browser_test.mjs --browser /path/to/chromium
 ```
 
 単独・重複 include の debug/release、全カテゴリ混在と2翻訳単位、本文と完全一致する9使用例、C++/図解9サンプル、2ジャッジ形式×12入力を検証します。
@@ -33,6 +32,6 @@ node verify/visualizations/data_structure_extensions_browser_test.mjs --browser 
 - 永続 heap 12,000分岐・20万要素構築/削除・共有版の自己 meld・size overflow。動的セグ木6,000分岐と非可換な文字列積、例外時保持、巨大座標。
 - 付随情報 DSU 80,000分岐操作、101時刻長の時間軸を BFS と比較。古い枝/別個体 snapshot、callback/apply/visit の例外、move-only Event。
 - 既存 graph_a/paths、a_priority/range、a_priority/dsu、b_1_6/spatial の比較検証も debug/release で回帰実行します。
-- 図解モデルは2,718比較。ブラウザは6モード・4変更入力・390px幅・再生/移動/エラーを検証します。区間クエリへ移した3件は `range_query_browser_test.mjs` で確認します。
+- 図解モデル（区間クエリのページが読み込む旧モデル）は2,718比較です。ブラウザでの表示は、移した先の各ページのテスト（区間クエリは `range_query_browser_test.mjs`）で確認します。
 
-[一次資料・設計判断](references.md) / [図解の範囲](../../visualizations/data_structure_extensions/README.md)
+[一次資料・設計判断](references.md)

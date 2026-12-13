@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const model=require('../../visualizations/data_structure_advanced/model.js');
+const model=require('../../visualizations/range_query/legacy/data_structure_advanced/model.js');
 const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'../data_structure_advanced/visualization_expected.json'),'utf8'));
 let checks=0;
 for(const mode of model.modes){const state=model.trace(mode.id,mode.sample);assert.deepEqual(state.result,expected[mode.id],mode.id);assert.ok(state.steps.length);checks++;}

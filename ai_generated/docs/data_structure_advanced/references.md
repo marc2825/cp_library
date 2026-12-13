@@ -16,4 +16,4 @@
 - D-33 / D-35: [Fenwickの原論文](https://doi.org/10.1002/spe.4380240306)。圧縮Fenwickを次元方向に再帰化し、2^D個のprefixを包除します。D-33は重みと個数で同じ公開実装を共有。
 - D-34: [BentleyのKD-tree](https://doi.org/10.1145/361002.361007)。静的KDと更新buffer・世代番号・平方分割での再構築を組み合わせます。浮動小数点距離と最悪線形探索を明示。
 
-図解は各APIの意味・集約量・更新の原理を操作できる参照モデルです。C++のポインタ配置・RBST乱数・Seaweed積・HDTを再現するものではありません。[図解の対応範囲](../../visualizations/data_structure_advanced/README.md)を参照してください。
+図解は各APIの意味・集約量・更新の原理を操作できる参照モデルです。C++のポインタ配置・RBST乱数・Seaweed積・HDTを再現するものではありません。

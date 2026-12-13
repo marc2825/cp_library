@@ -2,7 +2,7 @@
 
 3.21〜3.25の不足10項目を補完し、対象のA全25掲載箇所が実装済みです。3.22・3.23、Aho–Corasick・Eertree、ゲームの直和、Hill Climbingは既存実装を共有します。10公開ヘッダ・10個別説明・10使用例を追加しました。
 
-[図解](../../visualizations/final_a/index.html) / [一次資料](references.md)。文字列の 4 件は[文字列アルゴリズムの図解](../../visualizations/string_algorithm/index.html#suffix_automaton)へ、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](../../visualizations/game_theory/index.html#nim_product)へ、探索の 4 件（Zobrist hash・tabu search・重複を除くビームサーチ・差分評価）は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#zobrist_hash)へ移しました。旧ページは移した先の一覧です。
+[一次資料](references.md)。文字列の 4 件は[文字列アルゴリズムの図解](../../visualizations/string_algorithm/index.html#suffix_automaton)へ、nim 積・周期 Grundy の 2 件は[ゲーム理論の図解](../../visualizations/game_theory/index.html#nim_product)へ、探索の 4 件（Zobrist hash・tabu search・重複を除くビームサーチ・差分評価）は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#zobrist_hash)へ移しました。
 
 | 項目 | 公開API |
 |---|---|
@@ -33,8 +33,6 @@
 python3 verify/run_final_a.py
 python3 verify/run_final_a.py --sanitize
 make verify-final-a
-node verify/visualizations/final_a_model_test.js
-node verify/visualizations/final_a_browser_test.mjs --browser /path/to/chromium
 ```
 
 10公開入口の単独・重複include（debug/release）、全カテゴリ混在の複数翻訳単位、10使用例と説明中usageの完全一致、5ジャッジ形式各24入力を検証します。ヒューリスティックやゲーム固有の証明に架空のPROBLEMは付けません。オンラインAC・スコア改善は未確認です。
@@ -43,7 +41,7 @@ Pythonの独立した9,505ケースをdebug/releaseで比較します。全部�
 
 C++では400系列のSAM追加・キャッシュ再構築、全256byte、100,000文字、2D矩形と境界、64×64のmex定義、600組の全幅の体の法則、Fermatの2冪、256個の引き算手集合、巨大手による誤った外挿の拒否、2,000回のZobrist差分、hashが常に0のkey、期限切れ・aspiration、200組の既存SAとの完全な乱数再現、棄却・accept例外時のundo・整数超過を確認します。
 
-図解の 10 件は文字列アルゴリズム・ゲーム理論・探索・ヒューリスティックの各ページへ移し、そちらのモデルテストで C++ の出力と比べます（旧ページは移した先の一覧です）。
+図解の 10 件は文字列アルゴリズム・ゲーム理論・探索・ヒューリスティックの各ページへ移し、そちらのモデルテストで C++ の出力と比べます。
 
 既存 `run_string_algorithm.py`、`run_game_theory.py`、`run_heuristic_search.py`、`run_computational_geometry.py`、`run_combinatorial_optimization.py`、`run_advanced.py` を回帰検証します。サニタイザとChromiumは環境のptrace/socket制限により、制限外実行が必要になる場合があります。
 

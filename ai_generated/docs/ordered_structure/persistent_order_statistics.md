@@ -36,4 +36,4 @@ int main() {
 
 [追加分の検証入口](../../verify/run_advanced.py)で、長さ100未満・`LLONG_MIN`/`LLONG_MAX`を含む150列について`kth_smallest`・`count_less`・`range_freq`を整列した部分列と比較します（`structures_test.cpp`の`static_order()`）。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。

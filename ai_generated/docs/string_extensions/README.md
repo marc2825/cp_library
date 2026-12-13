@@ -29,14 +29,12 @@ make verify-string-extensions
 python3 -m tools.cp_tools.suite --runners string_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners string_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners string_extensions
-node verify/visualizations/string_extensions_model_test.js
-node verify/visualizations/string_extensions_browser_test.mjs --browser /path/to/chromium
 ```
 
 - [索引](../../verify/string_extensions/index_test.cpp)：355全探索・全byte文字列で部分列集合、greedy LZ77長、直接整列したBWT、逆変換、FM出現とsampling、k番目・全出現位置を照合。90文書の逐次追加で境界を跨がないunion・出現・文書IDを比較。256種byte・uint64最大法・空入力・不正入力・10万byteの繰返しも確認します。
 - [構造](../../verify/string_extensions/structure_test.cpp)：511文字列の全prefixについてborder・全period・Z値・出現数、全区間の反復周期を定義と比較。961文字列対で4種類のSemi-localとPrefix-Substring全問い合わせを通常LCSに照合。共通化したStatic Range LISの200列、20万追記のOnline Zも確認します。
 - [両端回文木](../../verify/string_extensions/deque_test.cpp)：3万ランダム操作を全回文の直接列挙と比較。1,020種類の追加・削除履歴、同一byteの20万両端更新、4万のnode再利用操作を検証します。
 - 全11ヘッダの単独・重複include、全カテゴリ混在2翻訳単位、11使用例を実行。Python任意精度とbyte列の直接比較による96クエリ、Number of Substringsのジャッジ形式24入力も確認します。
-- 図解は実C++使用例の11参照値と独立モデル比較、11モードの入力変更・前後移動・再生・エラー復帰・390px表示を検証します。
+- 旧ページと、そこにあった図解モデル・テストは #22 の仕上げで削除しました。図解は移した先の各ページのテストで確かめます。
 
 実行記録の保存先と集計方法は[検証台帳の使い方](../development_records/verification.md)を参照してください。

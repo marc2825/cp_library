@@ -71,7 +71,7 @@ def oracle(binary):
 
 def links():
     files=['README.md','docs/README.md','docs/basic_utility/README.md','docs/basic_utility/big_integer.md','docs/basic_utility/references.md',
-        'visualizations/README.md','visualizations/big_integer/README.md']
+        'visualizations/README.md']
     count=0
     for name in files:
         file=ROOT/name;text=re.sub(r'```.*?```','',file.read_text(),flags=re.S);text=re.sub(r'`[^`]*`','',text)

@@ -24,7 +24,7 @@ def links(entries):
     names = ['README.md', 'docs/README.md', 'docs/graph_basic/README.md', 'docs/graph_connectivity/README.md',
              'docs/graph_flow/README.md', 'docs/graph_combinatorics/README.md',
              'docs/graph_advanced/README.md', 'docs/graph_advanced/references.md',
-             'visualizations/README.md', 'visualizations/graph_advanced/README.md']
+             'visualizations/README.md']
     names += ['docs/' + e['doc'] for e in entries]
     count = 0
     for name in names:

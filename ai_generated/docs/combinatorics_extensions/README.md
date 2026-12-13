@@ -22,8 +22,6 @@ make verify-combinatorics-extensions
 python3 -m tools.cp_tools.suite --runners combinatorics_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners combinatorics_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners combinatorics_extensions
-node verify/visualizations/combinatorics_extensions_model_test.js
-node verify/visualizations/combinatorics_extensions_browser_test.mjs --browser /path/to/chromium
 ```
 
 8ヘッダの単独/重複includeをDebug/Releaseでコンパイルし、全カテゴリ混在2翻訳単位、8個の説明と同一の使用例を検査します。C++/図解の固定参照値は同じmanifestから照合。3つの比較テストはNDEBUGでも有効なCHECKを使います。

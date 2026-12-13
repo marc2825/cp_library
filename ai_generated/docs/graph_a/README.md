@@ -7,13 +7,11 @@
 - [3.9 フロー・最適化](../graph_flow/README.md)
 - [3.10 組合せグラフ](../graph_combinatorics/README.md)
 - [3.11 木](../tree/README.md)
-- [図解](../../visualizations/graph_a/index.html)（14 モードとも分野ごとの新しいページへ移しました。旧ページは移した先の一覧を出します） / [一次資料・問題例](references.md)
+- 図解は 14 モードとも分野ごとのページへ移しました（[図解の一覧](../../visualizations/index.html)） / [一次資料・問題例](references.md)
 
 ```sh
 python3 verify/run_graph_a.py
 python3 verify/run_graph_a.py --sanitize
-node verify/visualizations/graph_a_model_test.js
-node verify/visualizations/graph_a_browser_test.mjs --browser /path/to/chromium
 ```
 
 16公開ヘッダ（共通結果型・共有入口2本を含む）の単独/重複include（debug/release）、逆順/全26カテゴリ混在、複数翻訳単位、16使用例とMarkdown usageの一致、6ジャッジ形式×24ケースを確認します。差分検証5本をdebug/releaseで実行し、`--sanitize`はASan/UBSanを有効にします。

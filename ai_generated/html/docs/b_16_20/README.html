@@ -19,7 +19,7 @@
 <div class="page has-toc">
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#適用条件">適用条件</a></li><li class="toc-h2"><a href="#公開api">公開API</a></li><li class="toc-h2"><a href="#ローカル検証">ローカル検証</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="316320-b項目">3.16〜3.20 B項目</h1>
-<p>対象全31掲載箇所を整備しました。<a href="../../../visualizations/b_16_20/index.html">図解</a>（畳み込みの 7 件は<a href="../../../visualizations/convolution/index.html#relaxed_convolution">畳み込みの図解</a>へ、多項式・形式的冪級数の 8 件は<a href="../../../visualizations/fps/index.html#composition">多項式・形式的冪級数の図解</a>へ、線形漸化式・母関数の 6 件は<a href="../../../visualizations/linear_recurrence/index.html#infer_nth">線形漸化式・母関数の図解</a>へ、集合関数の 4 件は<a href="../../../visualizations/set_function/index.html#set_power_series">集合関数の図解</a>へ、線形代数の 5 件は<a href="../../../visualizations/linear_algebra/index.html#sparse_matrix">線形代数の図解</a>へ、Matrix Tree は<a href="../../../visualizations/graph_combinatorics/index.html#trees">グラフの組合せ構造の図解</a>へ移しました。31 件とも移したので、旧ページは移した先の一覧です） / <a href="references.html">一次資料と設計判断</a>。既存のGCD/LCM・Min-Plus・BMと第N項・Matrix Tree・Subset Convolutionは共通利用し、公開入口と不足機能を補っています。</p>
+<p>対象全31掲載箇所を整備しました。図解（畳み込みの 7 件は<a href="../../../visualizations/convolution/index.html#relaxed_convolution">畳み込みの図解</a>へ、多項式・形式的冪級数の 8 件は<a href="../../../visualizations/fps/index.html#composition">多項式・形式的冪級数の図解</a>へ、線形漸化式・母関数の 6 件は<a href="../../../visualizations/linear_recurrence/index.html#infer_nth">線形漸化式・母関数の図解</a>へ、集合関数の 4 件は<a href="../../../visualizations/set_function/index.html#set_power_series">集合関数の図解</a>へ、線形代数の 5 件は<a href="../../../visualizations/linear_algebra/index.html#sparse_matrix">線形代数の図解</a>へ、Matrix Tree は<a href="../../../visualizations/graph_combinatorics/index.html#trees">グラフの組合せ構造の図解</a>へ移しました。31 件すべてです） / <a href="references.html">一次資料と設計判断</a>。既存のGCD/LCM・Min-Plus・BMと第N項・Matrix Tree・Subset Convolutionは共通利用し、公開入口と不足機能を補っています。</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -263,8 +263,6 @@
 python3 verify/run_b_16_20.py --sanitize
 python3 verify/run_b_16_20.py --links-only
 make verify-b-16-20
-node verify/visualizations/b_16_20_model_test.js
-node verify/visualizations/b_16_20_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>31公開入口の単独・重複include（debug/release）、全カテゴリall.hppを混在させる複数翻訳単位、31使用例と文書usageの一致を検証します。CHECKはNDEBUGでも有効。--sanitizeはASan/UBSan/LeakSanitizerです。</p>
 <ul>
@@ -273,7 +271,7 @@ node verify/visualizations/b_16_20_browser_test.mjs --browser /path/to/chromium
 <li><a href="../../../verify/b_16_20/set_algebra_test.cpp">集合・代数比較</a>：restricted-growth stringで全分割を独立列挙、全submask積、標数2/3のSPS、CSRと密行列、射影列の消去、法3で低次数monic多項式を全探索、密行列逆と置換和の行列式によるWoodbury比較。</li>
 <li><a href="../../../verify/b_16_20/">ジャッジ形式</a>：Convolution、Composition of FPS、Exp of SPS、Online Exp of FPS。各24入力をPython整数の定義から生成し、debug/releaseで比較します。</li>
 </ul>
-<p>オンライン提出・ACと、全ジャッジ最大制約での時間内完了は未確認です。図解の簡略化は<a href="../../visualizations/b_16_20/README.html">図解README</a>へ記載しています。</p>
+<p>オンライン提出・ACと、全ジャッジ最大制約での時間内完了は未確認です。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/b_16_20/README.md">docs/b_16_20/README.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

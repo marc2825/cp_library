@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const model=require('../../visualizations/data_structure_extensions/model.js');
+const model=require('../../visualizations/range_query/legacy/data_structure_extensions/model.js');
 const expected=require('../data_structure_extensions/visualization_expected.json');
 const manifest=require('../data_structure_extensions/manifest.json').algorithms;
 assert.deepEqual(model.modes.map(x=>x.id),manifest.map(x=>x.mode));

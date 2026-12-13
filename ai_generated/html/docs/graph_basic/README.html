@@ -140,7 +140,7 @@ node verify/visualizations/graph_basic_browser_test.mjs --browser /path/to/chrom
 </code></pre>
 <p>graph_basic/ の全ヘッダを debug/release で単独 include、既存 graph/tree と混在 include、逆順 include、複数翻訳単位で検証します。4 使用例と、10 ジャッジ形式・250 ケースを独立した Python 解で確認します。</p>
 <p>600 グラフでは辺数を制限した歩道 DP、負閉路からの伝播、復元経路の全辺と重み、再帰 DFS、順列による DAG 判定、全辺部分集合による最小全域森を照合します。20 万頂点の鎖、20 万孤立点を含む 1 辺の負閉路、多重辺・自己ループ・負辺・空グラフも含みます。debug/release 両方、ASan/UBSan で検査します。</p>
-<p>既存グラフ・木の検証でも 1,920 ランダムケース、旧 API、LowLink、LCA/HLD 等、20 万頂点の鎖を確認します。図解は <a href="../../../visualizations/graph_basic/index.html">グラフの探索・最短路・全域木</a> の 1 ページに 36 件をまとめています。図解のモデルは作業中に C++ で出した値（126 件）・独立オラクルと比較し、ブラウザでは 36 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
+<p>既存グラフ・木の検証でも 1,920 ランダムケース、旧 API、LowLink、LCA/HLD 等、20 万頂点の鎖を確認します。図解は <a href="../../../visualizations/graph_basic/index.html">グラフの探索・最短路・全域木</a> の 1 ページに 36 件をまとめています。図解のモデルは作業中に C++ で出した値（126 件）・独立オラクルと比較し、ブラウザでは 36 件のすべての例・手順、入力の誤り、スマホ幅を検証します。<strong>オンライン提出・AC を実施したという意味ではありません。</strong></p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">解説一覧</a></p>
 <h2 id="a項目の補完">A項目の補完 <a class="heading-anchor" href="#a項目の補完" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>

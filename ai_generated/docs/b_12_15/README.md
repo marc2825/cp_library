@@ -22,8 +22,6 @@ python3 verify/run_b_12_15.py
 python3 verify/run_b_12_15.py --sanitize
 python3 verify/run_b_12_15.py --links-only
 make verify-b-12-15
-node verify/visualizations/b_12_15_model_test.js
-node verify/visualizations/b_12_15_browser_test.mjs --browser /path/to/chromium
 ```
 
 30ヘッダの単独・重複includeをdebug/releaseで検査します。全カテゴリall.hppを混在させた複数翻訳単位、30例と文書usage、以下のC++比較、4ジャッジ形式×24入力を実行します。CHECKはNDEBUGでも有効。--sanitizeはASan/UBSan/LeakSanitizerを使います。

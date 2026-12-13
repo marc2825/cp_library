@@ -1,6 +1,6 @@
 # データ構造 D-20〜D-35
 
-[前回のD-02〜D-10](../data_structure_extensions/README.md) / [出典・設計判断](references.md) / [11モードの図解](../../visualizations/data_structure_advanced/index.html)（区間クエリの5件は[区間クエリの図解](../../visualizations/range_query/index.html)）。
+[前回のD-02〜D-10](../data_structure_extensions/README.md) / [出典・設計判断](references.md) / 図解は分野ごとのページへ移しました（区間クエリの5件は[区間クエリの図解](../../visualizations/range_query/index.html)、ほかは[図解の一覧](../../visualizations/index.html)から）。
 
 ## 実装一覧
 
@@ -33,7 +33,6 @@ python3 -m tools.cp_tools.suite --runners data_structure_advanced
 python3 -m tools.cp_tools.suite --stdlib-debug --runners data_structure_advanced
 python3 -m tools.cp_tools.suite --sanitize --runners data_structure_advanced
 node verify/visualizations/data_structure_advanced_model_test.js
-node verify/visualizations/data_structure_advanced_browser_test.mjs --browser /path/to/chromium
 ```
 
 - 16ヘッダの単独・重複includeをDebug/Releaseで確認し、全カテゴリ混在の2翻訳単位をリンクします。
@@ -42,4 +41,4 @@ node verify/visualizations/data_structure_advanced_browser_test.mjs --browser /p
 - [sequence_test.cpp](../../verify/data_structure_advanced/sequence_test.cpp): 7,000回の永続版分岐とaffine作用、非可換文字列の反転、Finger Treeの10,000操作と3万要素、rank/selectの2万操作、bit幅1/7/32/64のWavelet Matrixをソート・配列と比較。16bitの5千要素の回転更新も確認します。
 - [retroactive_spatial_test.cpp](../../verify/data_structure_advanced/retroactive_spatial_test.cpp): 5万登録挿入＋5万delete-min（stdlib-debugのみ各千）、2比較順で各5万回の過去編集とmultisetの全履歴再生、長さ7までの全有効履歴に対する操作削除、1/2/3/5/10次元の3,000更新と全点距離比較。
 - Static Range LIS / Static Range Inversionsの2ジャッジ形式を、各12入力の独立Python計算と比較します。
-- 図解モデルは3,016比較、ブラウザは全11モード・4変更入力・再生・入力エラー・ローカルリンク・390px表示を確認します。区間クエリへ移した5件は `range_query_browser_test.mjs` で確認します。
+- 図解モデル（区間クエリのページが読み込む旧モデル）は3,016比較です。ブラウザでの表示は、移した先の各ページのテスト（区間クエリは `range_query_browser_test.mjs`）で確認します。

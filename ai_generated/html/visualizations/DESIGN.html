@@ -17,7 +17,7 @@
 </div>
 </header>
 <div class="page has-toc">
-<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#見本">見本</a></li><li class="toc-h2"><a href="#画面の構成">画面の構成</a></li><li class="toc-h3"><a href="#狭い画面">狭い画面</a></li><li class="toc-h2"><a href="#状態の表し方">状態の表し方</a></li><li class="toc-h2"><a href="#配色変数">配色変数</a></li><li class="toc-h2"><a href="#文字">文字</a></li><li class="toc-h2"><a href="#操作">操作</a></li><li class="toc-h2"><a href="#入力">入力</a></li><li class="toc-h2"><a href="#文言">文言</a></li><li class="toc-h2"><a href="#任意の部品">任意の部品</a></li><li class="toc-h2"><a href="#実装の構成">実装の構成</a></li><li class="toc-h3"><a href="#分野を移すとき">分野を移すとき</a></li><li class="toc-h2"><a href="#実装するときの注意">実装するときの注意</a></li><li class="toc-h2"><a href="#採用しなかった案">採用しなかった案</a></li></ol></nav><main id="content" class="markdown-body">
+<nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#見本">見本</a></li><li class="toc-h2"><a href="#画面の構成">画面の構成</a></li><li class="toc-h3"><a href="#狭い画面">狭い画面</a></li><li class="toc-h2"><a href="#状態の表し方">状態の表し方</a></li><li class="toc-h2"><a href="#配色変数">配色変数</a></li><li class="toc-h2"><a href="#文字">文字</a></li><li class="toc-h2"><a href="#操作">操作</a></li><li class="toc-h2"><a href="#入力">入力</a></li><li class="toc-h2"><a href="#文言">文言</a></li><li class="toc-h2"><a href="#任意の部品">任意の部品</a></li><li class="toc-h2"><a href="#実装の構成">実装の構成</a></li><li class="toc-h3"><a href="#図解を足すとき">図解を足すとき</a></li><li class="toc-h2"><a href="#実装するときの注意">実装するときの注意</a></li><li class="toc-h2"><a href="#採用しなかった案">採用しなかった案</a></li></ol></nav><main id="content" class="markdown-body">
 <h1 id="図解-ui-の設計メモ">図解 UI の設計メモ</h1>
 <p>図解ページを作り直すときの共通仕様です。2026-11-24 に、プレーヤー型（図が主役）とデバッガ型（操作列・タイムライン・コード）を統合した案を採用しました。現状の問題点、進め方、進捗は <a href="https://github.com/marc2825/cp_library/issues/20">issue #20</a> にあります。</p>
 <p>共通の枠は <code>assets/</code> にあり、<a href="../../visualizations/range_query/index.html">区間クエリ</a>（28 件）・<a href="../../visualizations/union_find/index.html">Union-Find</a>（17 件）・<a href="../../visualizations/static_query/index.html">静的クエリ</a>（22 件）・<a href="../../visualizations/ordered_structure/index.html">平衡二分探索木・永続データ構造</a>（30 件）・<a href="../../visualizations/offline_query/index.html">オフラインクエリ・二次元データ構造</a>（19 件）・<a href="../../visualizations/graph_basic/index.html">グラフの探索・最短路・全域木</a>（36 件）・<a href="../../visualizations/graph_connectivity/index.html">グラフの連結性・分解</a>（22 件）・<a href="../../visualizations/graph_flow/index.html">フロー・マッチング</a>（18 件）・<a href="../../visualizations/graph_combinatorics/index.html">グラフの組合せ構造・数え上げ</a>（23 件）・<a href="../../visualizations/tree/index.html">木</a>（25 件）・<a href="../../visualizations/dp_optimization/index.html">動的計画法・DP最適化</a>（42 件）・<a href="../../visualizations/number_theory_basic/index.html">基本数論</a>（34 件）・<a href="../../visualizations/number_theory_convolution/index.html">高度な数論</a>（21 件）・<a href="../../visualizations/combinatorics/index.html">組合せ論</a>（32 件）・<a href="../../visualizations/convolution/index.html">畳み込み</a>（28 件）・<a href="../../visualizations/fps/index.html">多項式・形式的冪級数</a>（33 件）・<a href="../../visualizations/linear_recurrence/index.html">線形漸化式・母関数</a>（14 件）・<a href="../../visualizations/set_function/index.html">集合関数</a>（16 件）・<a href="../../visualizations/linear_algebra/index.html">線形代数</a>（26 件）・<a href="../../visualizations/string_algorithm/index.html">文字列アルゴリズム</a>（32 件）・<a href="../../visualizations/parsing/index.html">構文解析</a>（3 件）・<a href="../../visualizations/computational_geometry/index.html">計算幾何</a>（41 件）・<a href="../../visualizations/combinatorial_optimization/index.html">組合せ最適化</a>（17 件）・<a href="../../visualizations/game_theory/index.html">ゲーム理論</a>（10 件）・<a href="../../visualizations/heuristic_search/index.html">探索・ヒューリスティック</a>（22 件）・<a href="../../visualizations/numerical_analysis/index.html">数値解析</a>（11 件）・<a href="../../visualizations/basic_utility/index.html">基本ユーティリティ</a>（43 件）・<a href="../../visualizations/development/index.html">開発補助・テスト・検証</a>（7 件）が移ったページです。ほかのページは分野ごとに順に移します（<a href="https://github.com/marc2825/cp_library/issues/22">issue #22</a>）。</p>
@@ -356,11 +356,7 @@
 </tr>
 <tr>
 <td><a href="../../visualizations/assets/adapters.js">assets/adapters.js</a></td>
-<td>旧ページの計算モデル（<code>build</code> / <code>trace</code>）を手順の列に変える。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める</td>
-</tr>
-<tr>
-<td><a href="../../visualizations/assets/moved.js">assets/moved.js</a></td>
-<td>新しいページへ移した図解の一覧。旧ページはそのモードを選択肢から外し、古い URL を転送する</td>
+<td>旧ページの計算モデル（<code>range_query/legacy/*/model.js</code> の <code>build</code> / <code>trace</code>）を手順の列に変える。区間クエリのページだけが使う。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める</td>
 </tr>
 <tr>
 <td><a href="../../visualizations/assets/entries.js">assets/entries.js</a></td>
@@ -369,13 +365,13 @@
 </tbody>
 </table></div>
 <p>各ページの <code>app.js</code> は図解ごとの定義（入力欄、操作、例、押さえること、図で省略していること、図の描き方）だけを持ちます。定義の項目は <code>viewer.js</code> の先頭にまとめています。</p>
-<h3 id="分野を移すとき">分野を移すとき <a class="heading-anchor" href="#分野を移すとき" aria-label="この見出しへのリンク">#</a></h3>
+<h3 id="図解を足すとき">図解を足すとき <a class="heading-anchor" href="#図解を足すとき" aria-label="この見出しへのリンク">#</a></h3>
+<p>作業単位ごとのページから分野ごとのページへの移行（issue #22）は終わり、旧ページは削除しました。図解を足すときは次の順に進めます。</p>
 <ol>
-<li>新しいページの <code>app.js</code> に定義を書きます。旧ページのモデルを使うなら <code>Adapters.batch</code> / <code>Adapters.trace</code> で包みます。最初の例は旧ページの見本と同じ入力にし、C++ で確かめた期待値（<code>verify/*/visualization_expected.json</code>）をそのまま使えるようにします。</li>
-<li><code>assets/moved.js</code> に移したモードを足し、旧ページの <code>index.html</code> で <code>../assets/moved.js</code> を読みます。</li>
-<li><code>entries.json</code> の <code>page</code> を新しいページに直し、<code>docs/</code> からのリンクを <code>grep</code> で探して直します。</li>
-<li>新しいページの browser test を書き、旧ページの browser test は <code>moved.kept()</code> で移したモードを外します。旧ページの図解がすべて移ったときは、旧ページは移動先の一覧（<code>#moved-notice</code>）だけを表示します。旧ページの test はその一覧のリンク先がすべてあることを確かめます。</li>
-<li>図解ごとに、C++ の実装・解説と図を突き合わせ、違いを「図で省略していること」に書きます。</li>
+<li>分野のページの <code>app.js</code> に定義を書きます。例の入力は、C++ で確かめた期待値（<code>verify/*/visualization_expected.json</code> や C++ ドライバの出力）と比べられるものにします。</li>
+<li><code>entries.json</code> に項目を足し、<code>docs/</code> の説明から図解へリンクします。</li>
+<li>そのページの model test と browser test に、例・手順・入力の誤りの確認を足します。</li>
+<li>C++ の実装・解説と図を突き合わせ、違いを「図で省略していること」に書きます。</li>
 </ol>
 <h2 id="実装するときの注意">実装するときの注意 <a class="heading-anchor" href="#実装するときの注意" aria-label="この見出しへのリンク">#</a></h2>
 <ul>

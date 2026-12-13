@@ -23,8 +23,6 @@ FastIOは非所有のFILE*とインスタンスごとのバッファを使いま
 ```sh
 make verify-foundation
 python3 verify/run_foundation.py --sanitize
-node verify/visualizations/foundation_model_test.js
-node verify/visualizations/foundation_browser_test.mjs --browser /path/to/chromium
 ```
 
 - 公開7ヘッダ・内部2ヘッダの単独／重複include、Debug/Release、全カテゴリall.hppとの混在・複数翻訳単位を検証します。

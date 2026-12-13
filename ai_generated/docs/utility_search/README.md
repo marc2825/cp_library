@@ -30,8 +30,6 @@ python3 verify/run_utility_search.py
 python3 -m tools.cp_tools.suite --runners utility_search
 python3 -m tools.cp_tools.suite --stdlib-debug --runners utility_search
 python3 -m tools.cp_tools.suite --sanitize --runners utility_search
-node verify/visualizations/utility_search_model_test.js
-node verify/visualizations/utility_search_browser_test.mjs --browser /path/to/chromium
 ```
 
 以下の項目を検証します。

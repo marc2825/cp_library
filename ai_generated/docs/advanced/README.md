@@ -1,6 +1,6 @@
 # 高度なアルゴリズムの追加
 
-[カテゴリ一覧](../README.md) / [操作できる解説](../../visualizations/advanced/index.html) / [一次資料と設計判断](references.md)
+[カテゴリ一覧](../README.md) / [一次資料と設計判断](references.md)
 
 指定された20項目を確認し、既存実装のあるものは再実装せず、不足分を11カテゴリ・21ヘッダとして追加しました。新しい機能は各カテゴリの `all.hpp` から利用できます。
 
@@ -36,7 +36,6 @@ python3 verify/run_advanced.py
 python3 verify/run_advanced.py --sanitize
 make verify-advanced
 node verify/visualizations/advanced_model_test.js
-node verify/visualizations/advanced_browser_test.mjs --browser /path/to/chromium
 ```
 
 追加のPython/npmパッケージは不要。`--compiler clang++` でコンパイラを変更できます。ヘッダ単独／重複includeのdebug/release、カテゴリall.hppの混在・逆順・複数翻訳単位、21使用例とMarkdown usageの一致、ジャッジ形式のサンプル、独立した素朴解との比較を実行します。オンラインACの確認はしていません。
@@ -46,4 +45,4 @@ node verify/visualizations/advanced_browser_test.mjs --browser /path/to/chromium
 - 最適化・数論・畳み込み：凸／片凸の二重ループ、Monge行列の全行探索、SMAWKの評価回数、最左同点、Li Chaoの全直線／線分走査、10万未満の素数篩、強擬素数、uint64上限・大きい半素数の正確な分解。任意modの二重ループ・64bit超のCRT係数、全submaskによるSubset Convolutionと比較。
 - 文字列：長さ9までの全二値列と任意byte列で回文を全列挙。ACは空・重複・再build・追記・NUL／FFを直接比較し、20万文字の深いTrie／回文木も検証。
 
-図解は小さい入力の学習用モデルです。C++実装の性能や全内部ポインタ配置を再現するものではなく、[簡略化範囲](../../visualizations/advanced/README.md)を明記しています。Virtual Tree・DSU on Tree・Link-Cut Tree の図解は [木](../../visualizations/tree/index.html) のページへ移し、C++ と同じ手順で動かしています。任意 mod 畳み込み（3 素数の CRT）の図解は[畳み込み](../../visualizations/convolution/index.html#convolution_mod)のページへ移し、C++ と同じ値・同じ例外の条件で動かしています。
+図解は小さい入力の学習用モデルです。C++実装の性能や全内部ポインタ配置は再現しません。Virtual Tree・DSU on Tree・Link-Cut Tree の図解は [木](../../visualizations/tree/index.html) のページへ移し、C++ と同じ手順で動かしています。任意 mod 畳み込み（3 素数の CRT）の図解は[畳み込み](../../visualizations/convolution/index.html#convolution_mod)のページへ移し、C++ と同じ値・同じ例外の条件で動かしています。

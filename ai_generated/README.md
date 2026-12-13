@@ -33,7 +33,7 @@ python3 "$CP_LIBRARY/tools/cplib.py" bundle main.cpp -o submission.cpp --check
 
 | カテゴリ | 実装 | 説明・使用例・計算量・問題例 | インタラクティブ解説 |
 |---|---|---|---|
-| 追加 O/B 最適化・超現実数 | [combinatorial_optimization/](combinatorial_optimization/) / [game_theory/](game_theory/) | [docs](docs/optimization_extensions/README.md) | [図解](visualizations/optimization_extensions/index.html) |
+| 追加 O/B 最適化・超現実数 | [combinatorial_optimization/](combinatorial_optimization/) / [game_theory/](game_theory/) | [docs](docs/optimization_extensions/README.md) | [図解](visualizations/combinatorial_optimization/index.html#linear_program) / [Q(ω)](visualizations/game_theory/index.html#omega_rational) |
 | 追加 Y 数値解析 | [numerical_analysis/](numerical_analysis/) | [docs](docs/numerical_analysis/README.md) | [図解](visualizations/numerical_analysis/index.html) |
 | 3.1 基本ユーティリティ・探索 | [basic_utility/](basic_utility/) | [docs](docs/basic_utility/README.md) | [図解](visualizations/basic_utility/index.html) |
 | 3.2 Union-Find・連結性管理 | [union_find/](union_find/) | [docs](docs/union_find/README.md) | [図解](visualizations/union_find/index.html) |

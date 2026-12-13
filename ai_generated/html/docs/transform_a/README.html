@@ -20,7 +20,7 @@
 <main id="content" class="markdown-body">
 <h1 id="316320-a項目の補完">3.16〜3.20 A項目の補完</h1>
 <p>3.16〜3.20の不足9掲載箇所（8系統）を補完しました。対象のAは全29掲載箇所が実装済みです。3.17・3.18の既存APIは共有し、3.16と3.19の集合畳み込みも共通実装です。10公開ヘッダ・10個別説明・10使用例を用意しています。</p>
-<p><a href="../../../visualizations/transform_a/index.html">操作できる図解</a>（Karatsuba・FWHT・AND/OR/XOR の 3 件は<a href="../../../visualizations/convolution/index.html#karatsuba">畳み込みの図解</a>へ、Ranked Zeta は<a href="../../../visualizations/set_function/index.html#ranked_zeta_transform">集合関数の図解</a>へ、逆行列・GF(2) 消去・空間の交差・特性多項式の 4 件は<a href="../../../visualizations/linear_algebra/index.html#inverse">線形代数の図解</a>へ移しました。8 件とも移したので、旧ページは移した先の一覧です） / <a href="references.html">一次資料</a></p>
+<p>図解（Karatsuba・FWHT・AND/OR/XOR の 3 件は<a href="../../../visualizations/convolution/index.html#karatsuba">畳み込みの図解</a>へ、Ranked Zeta は<a href="../../../visualizations/set_function/index.html#ranked_zeta_transform">集合関数の図解</a>へ、逆行列・GF(2) 消去・空間の交差・特性多項式の 4 件は<a href="../../../visualizations/linear_algebra/index.html#inverse">線形代数の図解</a>へ移しました。8 件すべてです） / <a href="references.html">一次資料</a></p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -76,13 +76,11 @@
 <pre><code class="language-sh">python3 verify/run_transform_a.py
 python3 verify/run_transform_a.py --sanitize
 make verify-transform-a
-node verify/visualizations/transform_a_model_test.js
-node verify/visualizations/transform_a_browser_test.mjs --browser /path/to/chromium
 </code></pre>
 <p>10入口の単独・重複include（debug/release）、全カテゴリ混在の複数翻訳単位、10使用例と説明中usageの完全一致、8ジャッジ形式各24ケースを検証します。</p>
 <p>C++では300組の通常積、再帰乗算回数、除算のないmod12環、直接Hadamard和と逆、3種bitwiseの二重ループ、rank逆変換、Subset Convolutionの再利用、65,536項のXOR単位元、129ビットのGF(2)独立行・全自由変数、実数・複素数、空次元・不正形状・整数超過を確認します。</p>
 <p>Python任意精度の7,336ケースをdebug/releaseの両方で比較します。通常積・Hadamardの符号付き和・bitwiseとrankの定義、素数2/3/5/998244353での置換和による行列式と多項式、逆行列の左右の積、素数2/3の生成空間全列挙、3変数3方程式の全4,096系と追加系の全解、64ビットXOR空間の列挙を使います。オンラインACは未確認です。</p>
-<p>図解モデルは1,924入力・31,226状態・15拒否条件を独立に検証します。rank各段、[A|I]の行同値性、相似変形後の多項式不変性、主小行列の多項式、全生成空間と全二値解を含みます。<a href="../../visualizations/transform_a/README.html">教材モデルとの差</a>も明記しています。</p>
+<p>旧ページと、そこにあった図解モデル・テストは #22 の仕上げで削除しました。</p>
 <p>回帰検証は既存の <code>run_convolution.py</code>、<code>run_fps.py</code>、<code>run_linear_recurrence.py</code>、<code>run_set_function.py</code>、<code>run_linear_algebra.py</code>、<code>run_advanced.py</code> を使用します。サニタイザとChromiumは環境のptrace/socket制限により、制限外実行が必要になる場合があります。</p>
 <p>検証結果（2026-10-17）：上記の通常・ASan/UBSan/LeakSanitizer（debug/release）、6カテゴリの既存回帰、全図解モデル、ブラウザ8モードと390px表示が成功しました。関連ローカルリンク1,001件に欠落なし。デスクトップ・モバイルの画像も確認しました。</p>
 </main>

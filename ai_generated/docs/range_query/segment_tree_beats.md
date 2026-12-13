@@ -39,4 +39,4 @@ int main() {
 
 [追加分の検証入口](../../verify/run_advanced.py)で、chmin/chmax/add と sum/min/max/get を配列への直接操作と比較し、20万要素の場合も検査します。実際の範囲は[検証一覧](../advanced/README.md)を参照。オンライン提出のACは未確認です。
 
-図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。[簡略化の範囲](../../visualizations/advanced/README.md)を参照してください。
+図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。

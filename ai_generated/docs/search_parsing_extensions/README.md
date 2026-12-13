@@ -1,6 +1,6 @@
 # ヒューリスティック探索E・構文解析X
 
-[探索カテゴリ](../heuristic_search/README.md) / [構文解析カテゴリ](../parsing/README.md) / [図解](../../visualizations/search_parsing_extensions/index.html)（E の 8 件は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#undo_manager)へ、X の 3 件は[構文解析の図解](../../visualizations/parsing/index.html)へ移しました。旧ページは移した先の一覧です） / [一次資料](references.md)
+[探索カテゴリ](../heuristic_search/README.md) / [構文解析カテゴリ](../parsing/README.md) / 図解（E の 8 件は[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#undo_manager)へ、X の 3 件は[構文解析の図解](../../visualizations/parsing/index.html)へ移しました） / [一次資料](references.md)
 
 E-01〜E-06・E-20〜E-21の8項目とX-01〜X-03の3項目を整備しました。E-07〜E-19の行はありません。E-21のAlias法・重み付き非復元抽出・正規/指数/切断指数分布はユーザー承認済みの範囲です。C++17・namespace cp、0始まり/半開区間、Eはheuristic_search/all.hpp、Xはparsing/all.hppで公開します。
 
@@ -35,10 +35,8 @@ make verify-search-parsing-extensions
 python3 -m tools.cp_tools.suite --runners search_parsing_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners search_parsing_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners search_parsing_extensions
-node verify/visualizations/search_parsing_extensions_model_test.js
-node verify/visualizations/search_parsing_extensions_browser_test.mjs --browser /path/to/chromium --screenshot /tmp/search-parsing.png
 ```
 
 単独/重複include・全カテゴリの2翻訳単位・11使用例/文書内C++/図解参照値を確認します。C++はDebug/NDEBUGでUndoの例外・stale snapshot、IndexSet対set、TSP全近傍の再計算、受理確率境界、既存Beamとの比較、Chokudaiの全探索、1/2/4workerと逐次SAの一致・同時実行・join、Aliasの確率質量の完全一致、分布のモーメント・乱数消費、式の評価/失敗位置、独立NFA探索・最小DFAの状態識別・std::regexとの言語比較を行います。
 
-Pythonは別実装の配列・集合・heap・任意精度式・状態×入力位置の探索・正規表現・SplitMix64からの変換と870入力を比較します。図解は E の 8 件を[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#undo_manager)へ、X の 3 件を[構文解析の図解](../../visualizations/parsing/index.html)へ移し、そちらのモデルテストで C++ の出力と比べます。旧ページのテストは移した先の一覧と転送を確かめます。[対数テーブルの実測](benchmark.md)は採否率・乱数消費・前計算を含む条件を記録します。オンラインACとGitHub Actions上の実行は未確認です。
+Pythonは別実装の配列・集合・heap・任意精度式・状態×入力位置の探索・正規表現・SplitMix64からの変換と870入力を比較します。図解は E の 8 件を[探索・ヒューリスティックの図解](../../visualizations/heuristic_search/index.html#undo_manager)へ、X の 3 件を[構文解析の図解](../../visualizations/parsing/index.html)へ移し、そちらのモデルテストで C++ の出力と比べます。[対数テーブルの実測](benchmark.md)は採否率・乱数消費・前計算を含む条件を記録します。オンラインACとGitHub Actions上の実行は未確認です。

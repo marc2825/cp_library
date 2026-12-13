@@ -18,11 +18,11 @@
 
 [共通基盤 F-01〜F-07のAPI・使用例・検証](basic_utility/foundation.md) / [図解](../visualizations/basic_utility/index.html#static_modint)（7 件とも基本ユーティリティの図解へ移しました）。`make verify-foundation`。
 
-[3.21〜3.25 B全28項目のAPI・検証](b_21_25/README.md) / [図解](../visualizations/b_21_25/index.html)（28 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。`make verify-b-21-25`。
+[3.21〜3.25 B全28項目のAPI・検証](b_21_25/README.md) / 図解は 28 件とも分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）。`make verify-b-21-25`。
 
-[3.16〜3.20 B全31項目のAPI・比較検証](b_16_20/README.md) / [図解](../visualizations/b_16_20/index.html)（31 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。`make verify-b-16-20`。
+[3.16〜3.20 B全31項目のAPI・比較検証](b_16_20/README.md) / 図解は 31 件とも分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）。`make verify-b-16-20`。
 
-[3.7〜3.11 B全36掲載箇所の整備・検証](b_7_11/README.md) / [図解（36 モードとも分野ごとの新しいページへ移しました）](../visualizations/b_7_11/index.html)。`make verify-b-7-11`。
+[3.7〜3.11 B全36掲載箇所の整備・検証](b_7_11/README.md) / 図解は 36 モードとも分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）。`make verify-b-7-11`。
 
 `3.xx` ごとに1つの独立したカテゴリフォルダを用意します。説明はコードと同名の Markdown として、`docs/<カテゴリ>/` に配置します。
 
@@ -48,19 +48,19 @@ verify/union_find/          # 差分テスト・ジャッジ形式のプログ�
 
 インタラクティブ解説の実装言語は問いません。`visualizations/` に独立して置き、各説明・カテゴリ索引・[共通の解説一覧](../visualizations/index.html) から参照できるようにします。現状の HTML はローカルで直接開ける形式です。公開時には `visualizations/` と実装・Markdown を同じルート構成で配置します。
 
-[3.1〜3.6 A項目の補完・検証](a_priority/README.md) / [図解](../visualizations/a_priority/index.html)（27 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）
+[3.1〜3.6 A項目の補完・検証](a_priority/README.md) / 図解は 27 件とも分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）
 
-[3.7〜3.11 A項目の補完・検証](graph_a/README.md) / [図解（14 モードとも分野ごとの新しいページへ移しました）](../visualizations/graph_a/index.html)
+[3.7〜3.11 A項目の補完・検証](graph_a/README.md) / 図解は 14 モードとも分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）
 
-3.16〜3.20のAは全29掲載箇所が実装済みです。[不足9掲載箇所の補完・検証](transform_a/README.md) / [追加の図解](../visualizations/transform_a/index.html)（Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](../visualizations/convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](../visualizations/set_function/index.html#ranked_zeta_transform)へ、逆行列・GF(2) 消去・空間の交差・特性多項式は[線形代数の図解](../visualizations/linear_algebra/index.html#inverse)へ移しました）。`make verify-transform-a` / `python3 verify/run_transform_a.py --sanitize`。
+3.16〜3.20のAは全29掲載箇所が実装済みです。[不足9掲載箇所の補完・検証](transform_a/README.md) / 追加の図解（Karatsuba・FWHT・AND/OR/XOR は[畳み込みの図解](../visualizations/convolution/index.html#karatsuba)へ、Ranked Zeta は[集合関数の図解](../visualizations/set_function/index.html#ranked_zeta_transform)へ、逆行列・GF(2) 消去・空間の交差・特性多項式は[線形代数の図解](../visualizations/linear_algebra/index.html#inverse)へ移しました）。`make verify-transform-a` / `python3 verify/run_transform_a.py --sanitize`。
 
-3.21〜3.25のAは全25掲載箇所が実装済みです。[不足10項目の補完・検証](final_a/README.md) / [図解](../visualizations/final_a/index.html)（10 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。`make verify-final-a` / `python3 verify/run_final_a.py --sanitize`。
+3.21〜3.25のAは全25掲載箇所が実装済みです。[不足10項目の補完・検証](final_a/README.md) / 図解は 10 件とも分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）。`make verify-final-a` / `python3 verify/run_final_a.py --sanitize`。
 
-[3.1〜3.6 B全43掲載箇所の整備・検証](b_1_6/README.md) / [図解](../visualizations/b_1_6/index.html)（35 件とも分野ごとのページへ移しました。旧ページは移した先の一覧です）。
+[3.1〜3.6 B全43掲載箇所の整備・検証](b_1_6/README.md) / 図解は 35 件とも分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）。
 
 ## カテゴリ索引
 
-[高度なアルゴリズム20項目：追加・既存実装の対応表](advanced/README.md) / [追加分の図解](../visualizations/advanced/index.html)（Aho–Corasick・回文木は[文字列アルゴリズムの図解](../visualizations/string_algorithm/index.html#aho_corasick)へ）
+[高度なアルゴリズム20項目：追加・既存実装の対応表](advanced/README.md) / 追加分の図解は分野ごとのページへ移しました（[図解の一覧](../visualizations/index.html)）
 
 - [3.1 基本ユーティリティ・探索](basic_utility/README.md)
 - [3.2 Union-Find・連結性管理](union_find/README.md)

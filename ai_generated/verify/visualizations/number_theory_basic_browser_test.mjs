@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const pageUrl=pathToFileURL(path.join(root,"visualizations/number_theory_basic/index.html")).href;
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),"cp-visualization-"));
 const browser=spawn(process.argv[browserIndex+1],["--headless","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--disable-breakpad","--remote-debugging-port=0",`--user-data-dir=${temporary}`,"about:blank"],{stdio:["ignore","ignore","pipe"]});
@@ -85,7 +85,7 @@ try {
   await load("gcd");
   const modes=await evaluate("Viewer.modes");
   // 旧 number_theory_basic の 8 件と、旧ページ（number_theory_extensions 12 件・b_12_15 8 件・math_a 6 件）から移した 26 件。
-  // 基本ユーティリティの旧ページ（a_priority の商の列挙・b_1_6 の整数の k 乗根）も、b_12_15 から移した同じ図解へ転送する
+  // 基本ユーティリティの旧ページ（a_priority の商の列挙・b_1_6 の整数の k 乗根）も、b_12_15 から移した同じ図解に移した
   const redirects=Object.entries(moved.MOVED.number_theory_basic).flatMap(([page,list])=>list.map(mode=>[page,mode]));
   assert.equal(redirects.length,28);
   assert.equal(modes.length,8+new Set(redirects.map(([,mode])=>mode)).size);
@@ -243,7 +243,7 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{result:"6"});
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("gcd");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -251,10 +251,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#mod_sqrt')");
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,mode] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/number_theory_basic/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(mode)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("mod_kth_root");
@@ -265,7 +261,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`number_theory_basic browser: ${modes.length} modes with every example and step, strips/grids/tables/details, edited inputs, input errors, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`number_theory_basic browser: ${modes.length} modes with every example and step, strips/grids/tables/details, edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

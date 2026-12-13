@@ -37,8 +37,6 @@ make verify-number-theory-extensions
 python3 -m tools.cp_tools.suite --runners number_theory_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners number_theory_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners number_theory_extensions
-node verify/visualizations/number_theory_extensions_model_test.js
-node verify/visualizations/number_theory_extensions_browser_test.mjs --browser /path/to/chromium
 ```
 
 | テスト | 独立比較・境界 |

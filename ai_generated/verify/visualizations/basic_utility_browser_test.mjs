@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const pageUrl=pathToFileURL(path.join(root,"visualizations/basic_utility/index.html")).href;
 // 最初の例の結果は、同じモデルを Node.js で動かした値と比べる（モデルと C++ の一致は basic_utility_model_test.js で確かめる）
 const require=createRequire(import.meta.url),V="../../visualizations/";
@@ -93,7 +93,7 @@ try {
   assert.equal(modes.length,43);
   assert.deepEqual(modes.map(m=>m.id),nodePage.modes.map(m=>m.id));
   // foundation・foundation_structures・foundation_tools・big_integer・a_priority・b_1_6・utility_search から移した（big_integer の 4 モードは 1 件に）。
-  // a_priority の商の列挙と b_1_6 の整数の k 乗根は、同じヘッダの図解がある基本数論のページへ転送する
+  // a_priority の商の列挙と b_1_6 の整数の k 乗根は、同じヘッダの図解がある基本数論のページへ移した
   const redirects=[...Object.entries(moved.MOVED.basic_utility).flatMap(([page,list])=>list.map(mode=>[page,mode,moved.renamed(page,mode),"basic_utility"])),
     ["a_priority","quotient_enumeration","quotient_enumeration","number_theory_basic"],["b_1_6","integer_kth_root","integer_kth_root","number_theory_basic"]];
   assert.equal(redirects.length,47);
@@ -166,7 +166,7 @@ try {
     assert.deepEqual((await current()).result,was);
   }
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("static_modint");
   await key("k",{ctrl:true});
   for(const [word,mode] of [["montgomery","montgomery_modint"],["多倍長","big_integer"],["popcount","bit_operations"],["カタラン","parentheses"],["kadane","maximum_subarray"],
@@ -176,13 +176,9 @@ try {
     await check(`[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#${mode}')`);
   }
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,mode,renamed,target] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`?case=${mode}#${mode}`});
-    await waitFor(`location.pathname.endsWith('/${target}/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
-  }
 
   assert.deepEqual(errors,[]);
-  console.log(`basic utility browser: ${modes.length} modes with every example and step, edited inputs, error messages, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`basic utility browser: ${modes.length} modes with every example and step, edited inputs, error messages, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

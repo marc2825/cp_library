@@ -38,7 +38,7 @@ int main() {
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p><a href="https://judge.yosupo.jp/problem/unionfind">関連問題</a>（併合と同一判定だけなので、このAPIでそのまま解けます。巻き戻しが必要なのはオフラインの辺削除などです）。</p>
 <p><a href="../../../verify/run_advanced.py">追加分の検証入口</a>で、素朴解との比較、空・重複・境界、非可換集約、履歴分岐、繰返し実行、20万要素の主要構造を検査します。実際の範囲は<a href="../advanced/README.html">検証一覧</a>を参照。オンライン提出のACは未確認です。</p>
-<p>図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。<a href="../../visualizations/advanced/README.html">簡略化の範囲</a>を参照してください。</p>
+<p>図解は学習用の小さい入力で内部状態・候補・論理的な操作を追えます。</p>
 <p>2026-10-24にmerge(u,v,callback)と<a href="rollback_disjoint_set_union_with_data.html">任意Dataを同時に戻すラッパー</a>を追加しました。元クラスのsnapshotは引き続き履歴長です。</p>
 </main>
 </div>

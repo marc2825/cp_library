@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {build,specs}=require('../../visualizations/a_priority/model.js');
+const {build,specs}=require('../../visualizations/range_query/legacy/a_priority/model.js');
 let batches=0,frames=0,seed=712367;
 const rng=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
 function run(m,input){const x=build(m,input);batches++;frames+=x.frames.length;assert.equal(x.frames.at(-1).title,'完了');for(const f of x.frames){assert.ok(f.rows.length);assert.ok(Array.isArray(f.columns));}return x.result;}

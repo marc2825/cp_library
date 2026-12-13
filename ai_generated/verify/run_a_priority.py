@@ -113,7 +113,7 @@ def main():
             for name,extra in [('debug',[]),('release',['-DNDEBUG'])]:
                 binary=compile(source,source.stem+name,extra);print(name+' '+run([binary]),end='',flush=True)
     documents=[ROOT/'docs'/e['header'].replace('.hpp','.md') for e in algorithms]
-    documents+=[ROOT/'docs/a_priority/README.md',ROOT/'docs/a_priority/references.md',ROOT/'visualizations/a_priority/index.html',ROOT/'visualizations/a_priority/README.md']
+    documents+=[ROOT/'docs/a_priority/README.md',ROOT/'docs/a_priority/references.md']
     count=0
     for doc in documents:
         prose=re.sub(r'```.*?```','',doc.read_text(),flags=re.S)

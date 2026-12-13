@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 const pageUrl=pathToFileURL(path.join(root,"visualizations/linear_recurrence/index.html")).href;
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),"cp-visualization-"));
 const browser=spawn(process.argv[browserIndex+1],["--headless","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--no-first-run","--disable-breakpad","--remote-debugging-port=0",`--user-data-dir=${temporary}`,"about:blank"],{stdio:["ignore","ignore","pipe"]});
@@ -232,7 +232,7 @@ try {
   assert.equal(await errorsShown(),"");
   assert.deepEqual((await current()).result,{value:"55"});
 
-  // ---- 名前で開く・旧 URL の転送 -----------------------------------------------------------------------------
+  // ---- 名前で開く -----------------------------------------------------------------------------
   await load("matrix");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -244,10 +244,6 @@ try {
   await evaluate("document.getElementById('search-dialog').close()");
   // 名前の変わったモード（polynomial_extensions#labelled → combinatorial_composition）は新しい名前へ
   assert.ok(redirects.some(([page,mode,renamed])=>page==="polynomial_extensions" && mode==="labelled" && renamed==="combinatorial_composition"));
-  for(const [page,mode,renamed] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/linear_recurrence/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(renamed)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("matrix");
@@ -258,7 +254,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`linear_recurrence browser: ${modes.length} modes with every example and step, matrices/strips/tables, 20 edited inputs, input errors, search, ${redirects.length} redirects and 390px layout passed`);
+  console.log(`linear_recurrence browser: ${modes.length} modes with every example and step, matrices/strips/tables, 20 edited inputs, input errors, search and 390px layout passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

@@ -24,7 +24,6 @@ MonoidSegtree／ActedMonoidLazySegtreeは既存Segtree／LazySegtreeの別名で
 make verify-foundation-structures
 python3 verify/run_foundation_structures.py --sanitize
 node verify/visualizations/foundation_structures_model_test.js
-node verify/visualizations/foundation_structures_browser_test.mjs --browser /path/to/chromium
 ```
 
 - 共通入口を含む6ヘッダの単独／重複include、全カテゴリall.hppとの混在、複数翻訳単位を検証します。5つの説明内usageはexamplesと内容・出力を照合します。

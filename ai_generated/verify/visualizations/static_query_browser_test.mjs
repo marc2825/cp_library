@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 // 旧ページの C++ で確かめた期待値（C++ のブリッジが書く visualization_expected.json）。新しいページの最初の例は旧ページの見本と同じ入力。
 const expected={};
 for (const page of ["data_structure_extensions","data_structure_advanced"]) {
@@ -226,7 +226,7 @@ try {
   await load("wavelet");
   await check("document.querySelector('#figure .levels')!==null && document.querySelector('#figure table')!==null");
 
-  // ---- 名前で開く・旧 URL の転送 ------------------------------------------------------------------------
+  // ---- 名前で開く ------------------------------------------------------------------------
   await load("sparse");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -234,11 +234,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#wavelet')");
   await evaluate("document.getElementById('search-dialog').close()");
-  for(const [page,modesOnPage] of Object.entries(moved.MOVED.static_query)){
-    const mode=modesOnPage[0];
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/static_query/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(mode)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("sparse");
@@ -249,7 +244,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`static-query browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, sparse/stack/queue/window/SWAG checks, levels/grid/tree figures, input errors, search, ${Object.keys(moved.MOVED.static_query).length} old-URL redirects and 390px passed`);
+  console.log(`static-query browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, sparse/stack/queue/window/SWAG checks, levels/grid/tree figures, input errors, search and 390px passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

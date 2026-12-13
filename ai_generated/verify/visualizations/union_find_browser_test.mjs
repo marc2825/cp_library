@@ -12,7 +12,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 // 旧ページの C++ で確かめた期待値。新しいページの最初の例は旧ページの見本と同じ入力。
 const expected={};
 for (const page of ["data_structure_extensions","data_structure_advanced"]) {
@@ -244,7 +244,7 @@ try {
   state=await current();
   assert.deepEqual(state.result,{parent:[0,0,2,3,4,5],component_count:5});
 
-  // ---- 名前で開く・旧 URL の転送 ------------------------------------------------------------------------
+  // ---- 名前で開く ------------------------------------------------------------------------
   await load("ordinary");
   await key("k",{ctrl:true});
   await check(`document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===${modes.length}`);
@@ -252,11 +252,6 @@ try {
   await evaluate("document.getElementById('search-input').dispatchEvent(new Event('input'))");
   await check("[...document.querySelectorAll('#search-results a')].some(a=>a.getAttribute('href')==='#potential')");
   await evaluate("document.getElementById('search-dialog').close()");
-  const redirects=Object.entries(moved.MOVED.union_find).map(([page,modesOnPage])=>[page,modesOnPage[0]]).concat([["advanced","connectivity"]]);
-  for(const [page,mode] of redirects){
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/union_find/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(moved.renamed(page,mode))}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("ordinary");
@@ -267,7 +262,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`union-find browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, ${Object.keys(variants).length} variant answer sets, forest/path compression/potential checks, dashed/undirected/strip/grid/levels figures, validation, search, ${Object.keys(moved.MOVED.union_find).length} old-page redirects, links and desktop/mobile passed`);
+  console.log(`union-find browser: ${modes.length} modes with every example and step, ${Object.keys(expected).length} C++ expected results, ${Object.keys(variants).length} variant answer sets, forest/path compression/potential checks, dashed/undirected/strip/grid/levels figures, validation, search, links and desktop/mobile passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

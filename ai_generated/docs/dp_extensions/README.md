@@ -32,8 +32,6 @@ make verify-dp-extensions
 python3 -m tools.cp_tools.suite --runners dp_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners dp_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners dp_extensions
-node verify/visualizations/dp_extensions_model_test.js
-node verify/visualizations/dp_extensions_browser_test.mjs --browser /path/to/chromium
 ```
 
 14公開ヘッダと探索共通型、単独/重複include、全カテゴリ混在2翻訳単位、14件の説明と一致する使用例、図解参照値を検査します。4比較テストをDebug/NDEBUGの両方で実行します。

@@ -230,7 +230,7 @@
       "reviewed_at": "2026-10-25",
       "local_sha256": {
         "graph_combinatorics/vizing_edge_coloring.hpp": "f1aae5d1f8cd81831697fd47b6146afb2c55e02620929ed634f1097f8d33ac4e",
-        "visualizations/graph_extensions/model.js": "25adb01e67ecafa325fa48e6b414802e2cfbbbc39830888cc05c4d1586c44e60"
+        "visualizations/graph_combinatorics/variants_model.js": "583de8f4a3e9bd6a14fba81b74fda5ade2dcb38e85df37cd87eb68f336f2e93e"
       },
       "reviewed_upstream": {
         "commit": "b3548e973f8772010c1ef84e6d427c749733fd2c",

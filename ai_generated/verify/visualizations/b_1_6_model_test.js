@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {build,specs}=require('../../visualizations/b_1_6/model.js');
+const {build,specs}=require('../../visualizations/range_query/legacy/b_1_6/model.js');
 let state=3162026,inputs=0,frames=0;
 const rand=n=>{state^=state<<13;state^=state>>>17;state^=state<<5;return(state>>>0)%n;};
 const equal=(a,b)=>assert.deepEqual(a,b),sum=a=>a.reduce((s,x)=>s+x,0),sort=a=>a.slice().sort((a,b)=>a-b);

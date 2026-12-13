@@ -140,7 +140,7 @@ node verify/visualizations/graph_combinatorics_browser_test.mjs --browser /path/
 </code></pre>
 <p>graph_combinatorics/ の全ヘッダ（detail/ を含む）の単独 include・debug/release・逆順 include・既存カテゴリとの混在・複数翻訳単位・4 使用例を確認します（残りの使用例は run_b_7_11.py・run_graph_extensions.py・run_graph_advanced.py が文書との一致と出力を検査します）。Library Checker 5形式と AtCoder 1形式のラッパーに対して、計288ケースを独立した Python オラクルで確認します。<strong>オンライン AC 済みという意味ではありません。</strong></p>
 <p>C++ では5頂点までの全1,100単純グラフと240ランダムグラフを、全頂点部分集合・彩色の直接探索と比較します。240多重グラフ／行列では、全辺部分集合による全域木数と全順列による行列式を比較します。全ての余因子、負の重み、符号付き／符号なし極値、素数2・101・998244353・2147483647、行交換・特異行列、64ビット境界、22頂点の彩色、20万頂点の疎グラフを含みます。</p>
-<p>図解は <a href="../../../visualizations/graph_combinatorics/index.html">グラフの組合せ構造・数え上げ</a> の 1 ページに 23 件をまとめています。列挙上限・極大のみ・空集合・重み・素数mod・除く行列の頂点などを切り替えられます。図解のモデルは作業中に C++ で出した値（138 件。作業中は 23 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（5,372 回・34,353 手順と、彩色・閉路・辺部分集合・パスの組・頂点置換・グラフの全列挙）と比較し、ブラウザでは 23 件のすべての例・手順、入力の誤り、旧ページからの転送、スマホ幅を検証します。</p>
+<p>図解は <a href="../../../visualizations/graph_combinatorics/index.html">グラフの組合せ構造・数え上げ</a> の 1 ページに 23 件をまとめています。列挙上限・極大のみ・空集合・重み・素数mod・除く行列の頂点などを切り替えられます。図解のモデルは作業中に C++ で出した値（138 件。作業中は 23 件それぞれ 2,000 件の乱択入力でも一致を確認）・独立オラクル（5,372 回・34,353 手順と、彩色・閉路・辺部分集合・パスの組・頂点置換・グラフの全列挙）と比較し、ブラウザでは 23 件のすべての例・手順、入力の誤り、スマホ幅を検証します。</p>
 <p><a href="references.html">参考資料・設計判断</a> / <a href="../../../visualizations/index.html">図解一覧</a></p>
 <p>A 項目の回帰検証は <code>python3 verify/run_graph_combinatorics.py</code> です。</p>
 <h2 id="b項目">B項目 <a class="heading-anchor" href="#b項目" aria-label="この見出しへのリンク">#</a></h2>

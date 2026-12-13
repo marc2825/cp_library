@@ -11,7 +11,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 const browserIndex=process.argv.indexOf("--browser");
 if (browserIndex<0 || !process.argv[browserIndex+1]) throw new Error("--browser /path/to/chromium is required");
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../..");
-const moved=createRequire(import.meta.url)("../../visualizations/assets/moved.js");
+const moved=createRequire(import.meta.url)("./moved_modes.js");
 // 旧ページの C++ で確かめた期待値。新しいページの最初の例は旧ページの見本と同じ入力。
 const expected={};
 for (const page of ["data_structure_extensions","foundation_structures","data_structure_advanced"]) {
@@ -235,7 +235,7 @@ try {
   await click("#op-text-toggle");await set("#op-text","set 0 5\nset 99 1");await click("#op-text-apply");
   await check("document.getElementById('ops-error').textContent.length>0");
 
-  // ---- 名前で開く・表示の切り替え・旧 URL の転送 -------------------------------------------------------
+  // ---- 名前で開く・表示の切り替え -------------------------------------------------------
   await load("fenwick");
   await key("k",{ctrl:true});
   await check("document.getElementById('search-dialog').open && Number(document.getElementById('search-results').dataset.count)===28");
@@ -260,11 +260,6 @@ try {
   assert.equal(await evaluate("document.documentElement.dataset.theme"),after,"theme persists");
   if(after==="dark") await shot("dark");
   await click("#theme-toggle");
-  for(const [page,modesOnPage] of Object.entries(moved.MOVED.range_query)){
-    const mode=modesOnPage[0];
-    await command("Page.navigate",{url:pathToFileURL(path.join(root,`visualizations/${page}/index.html`)).href+`#${mode}`});
-    await waitFor(`location.pathname.endsWith('/range_query/index.html') && !!window.Viewer && Viewer.current.mode===${JSON.stringify(mode)}`);
-  }
 
   // ---- 390px：縦に並び、図は横に流せる -----------------------------------------------------------------
   await load("lazy");
@@ -275,7 +270,7 @@ try {
   await desktop();
 
   assert.deepEqual(errors,[]);
-  console.log(`range query browser: ${modes.length} modes with every example, ${Object.keys(expected).length} C++ expected results, ${edited.length} edited inputs, op add/remove/text, validation, URL, keys, timeline, autoplay, search, theme, ${Object.keys(moved.MOVED.range_query).length} old-page redirects, links and desktop/mobile passed`);
+  console.log(`range query browser: ${modes.length} modes with every example, ${Object.keys(expected).length} C++ expected results, ${edited.length} edited inputs, op add/remove/text, validation, URL, keys, timeline, autoplay, search, theme, links and desktop/mobile passed`);
 } finally {
   const exited=new Promise(resolve=>browser.once("exit",resolve));
   const running=()=>browser.pid && browser.exitCode===null && browser.signalCode===null;

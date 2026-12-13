@@ -27,8 +27,6 @@ make verify-graph-extensions
 python3 -m tools.cp_tools.suite --runners graph_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners graph_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners graph_extensions
-node verify/visualizations/graph_extensions_model_test.js
-node verify/visualizations/graph_extensions_browser_test.mjs --browser /path/to/chromium
 python3 -m tools.cp_tools.provenance
 ```
 
@@ -40,8 +38,8 @@ runnerは`--compiler`、`--sanitize`、`--links-only`対応。15公開ヘッダ�
 - 160区間辺グラフを完全展開して全点対距離を比較。MSTは22,100個の挿入prefixをKruskalと比較し、全64bitのXOR完全グラフも照合。
 - 1,000グラフ×辺素/頂点素×k=0..3の8,000条件を全単純パスの組合せと比較。零費用・逆向き辺・平行辺・復元したパスの費用と素性を確認。
 - 5万頂点の長いグラフ、LCT追加・ノード再利用、4,096頂点XOR-MST、空・孤立・非連結・loop・不正入力・整数の極値を確認。
-- 図解は15モードとも分野ごとの新しいページ（[探索・最短路・全域木](../../visualizations/graph_basic/index.html)・[連結性・分解](../../visualizations/graph_connectivity/index.html)・[フロー・マッチング](../../visualizations/graph_flow/index.html)・[組合せ構造・数え上げ](../../visualizations/graph_combinatorics/index.html)）へ移しました。旧ページは移した先の一覧を出し、旧 URL を転送します。
+- 図解は15モードとも分野ごとの新しいページ（[探索・最短路・全域木](../../visualizations/graph_basic/index.html)・[連結性・分解](../../visualizations/graph_connectivity/index.html)・[フロー・マッチング](../../visualizations/graph_flow/index.html)・[組合せ構造・数え上げ](../../visualizations/graph_combinatorics/index.html)）へ移しました。
 
 G-15は非負整数費用で、指定本数の総費用を最小化します。負費用一般の単純パス最適化へは拡張しません。G-05は仮想st辺を許す仕様、G-03は一般/二部のloopなし、G-10は連結な1閉路グラフです。型・空入力・返却値の詳細は各ページを参照してください。
 
-[一次資料・ライセンス](references.md) / [図解のモデル範囲](../../visualizations/graph_extensions/README.md)。オンラインACは未確認です。
+[一次資料・ライセンス](references.md)。オンラインACは未確認です。

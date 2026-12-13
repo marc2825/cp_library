@@ -42,4 +42,4 @@
 - [Princeton: Kd-Trees](https://www.cs.princeton.edu/courses/archive/spring19/cos226/demos/99DemoKdTree.pdf): 空間の分割と矩形・最近点の枝刈り。最近点の距離はlong doubleの近似値であることを明記します。
 - Range TreeはxのSegtreeと各節点のyのFenwick Treeを組み合わせ、登録点IDの更新を扱います。Hilbert順はMoの操作契約を保ち、全格子の連続性を検証します。種類数は右端走査と最後の出現のBITです。
 
-[追加APIと検証](README.md) / [図解のモデル範囲](../../visualizations/b_1_6/README.md)
+[追加APIと検証](README.md)

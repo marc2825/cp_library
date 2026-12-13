@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {modes,trace}=require('../../visualizations/foundation_structures/model.js');
+const {modes,trace}=require('../../visualizations/range_query/legacy/foundation_structures/model.js');
 const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'../foundation_structures/visualization_expected.json'),'utf8'));
 for(const mode of modes){const run=trace(mode.id,mode.sample);assert.deepEqual(run.result,expected[mode.id]);assert.equal(run.steps.at(-1).title,'最終結果');}
 let random=123456;

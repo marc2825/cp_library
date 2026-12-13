@@ -40,8 +40,6 @@ make verify-geometry-extensions
 python3 -m tools.cp_tools.suite --runners geometry_extensions
 python3 -m tools.cp_tools.suite --stdlib-debug --runners geometry_extensions
 python3 -m tools.cp_tools.suite --sanitize --runners geometry_extensions
-node verify/visualizations/geometry_extensions_model_test.js
-node verify/visualizations/geometry_extensions_browser_test.mjs --browser /path/to/chromium
 ```
 
 - [面積・円](../../verify/geometry_extensions/measure_test.cpp)：300矩形集合を単位格子と比較、5,000増分追加、int64極値、接線の接点・法線、三角形の中心、独立な縦切片の数値積分、大きな平行移動と円全周の桁落ち対策。
