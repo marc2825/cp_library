@@ -23,9 +23,9 @@
 <p>符号の異なる端点を維持し区間を半減する。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>bisection(f, lower, upper, RootOptions)</code> → RootResult。</p>
-<p>RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。Newtonは微分0・停滞・循環を失敗として返し、区間保証なし。二分/Brentは有限の連続関数・符号反転が前提で、x_toleranceによる停止も可能。コールバック例外は伝播。</p>
-<p><code>bisection(f,lower,upper,RootOptions)</code>。連続な実関数と昇順の有限区間を与えます。端点が許容残差を満たす場合を除き、両端の関数値が異符号であることが必要です。根が複数ある場合の選択や、不連続関数の零点は保証しません。</p>
-<p>両端の符号を保って中点へ縮めます。停止した近似は区間端点のうち残差が小さい側です。<code>criterion=interval</code> では区間幅が絶対＋相対許容誤差以下、<code>residual</code> では |f(x)| が <code>value_tolerance</code> 以下、<code>exact</code> では評価値が0です。小さい残差だけでは根の位置の誤差は保証されません。</p>
+<p>RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。二分法は有限の連続関数と端点の符号反転が前提で、x_toleranceによる停止も可能。コールバック例外は伝播。</p>
+<p><code>bisection(f,lower,upper,RootOptions)</code>。連続な実関数と昇順の有限区間を与えます。端点が許容残差を満たす場合を除き、両端の関数値が異符号であることが必要です。根が複数ある場合の選択や、不連続関数の零点は保証しません。lower&gt;upperはinvalid_argument、lower=upperは端点が残差条件を満たさなければ <code>invalid_bracket</code> です。</p>
+<p>両端の符号を保って中点へ縮めます。停止した近似は区間端点のうち残差が小さい側です。<code>criterion=interval</code> では区間幅が絶対＋相対許容誤差以下、<code>residual</code> では |f(x)| が <code>value_tolerance</code> 以下、<code>exact</code> では評価値が0です。小さい残差だけでは根の位置の誤差は保証されません。<code>x_tolerance={0,0}</code> では隣接する浮動小数点数まで縮めた後、中点が端点と一致して <code>stagnation</code> で終わります（lower/upperが最後の区間です）。</p>
 <p>RootOptionsの既定はx_tolerance={1e−12,1e−12}、value_tolerance=0、max_iterations=128、max_evaluations=512。RootResultはstatus/criterion/root/value/lower/upper/iterations/evaluations/bracketedを持ちます。評価前に終了した場合valueはNaNです。max_iterations/max_evaluations、丸め停止stagnation、非有限評価non_finite、異符号でないinvalid_bracketを区別します。callbackからの例外はそのまま伝播します。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>反復I・評価費用FとしてO(IF)、O(1)追加領域。二分法は区間幅を各反復で半減。</p>
@@ -48,7 +48,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>単調な連続量のしきい値、方程式の区間内の根。 特定ジャッジでのオンラインACは未確認です。</p>
-<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>と<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
+<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>・<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>・<a href="../../../verify/numerical_analysis/random_test.cpp">乱択テスト</a>で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/bisection.md">docs/numerical_analysis/bisection.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

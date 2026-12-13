@@ -1,5 +1,9 @@
 #pragma once
 #include "common.hpp"
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <stdexcept>
 #include <vector>
 namespace cp::numerical {
 class KahanSum {

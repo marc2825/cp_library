@@ -23,10 +23,10 @@
 <p>接線のx切片へ移り、関数値・微分・進行の停止を調べる。</p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>newton(f, derivative, start, RootOptions)</code> → RootResult。</p>
-<p>RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。Newtonは微分0・停滞・循環を失敗として返し、区間保証なし。二分/Brentは有限の連続関数・符号反転が前提で、x_toleranceによる停止も可能。コールバック例外は伝播。</p>
-<p><code>newton(f,derivative,start,RootOptions)</code>。x←x−f(x)/f′(x) で更新します。単純根の近傍では速く収束しますが、初期値からの大域収束・区間内への保持は保証しません。<code>bracketed=false</code>、lower/upperは最後の評価点です。</p>
+<p>RootResultはstatus・criterion・root/value・反復/評価数を保持。value_toleranceの既定は0（計算された値が0のみ）。Newton法が検出する失敗は導関数0（zero_derivative）と更新の停止（stagnation）だけです。循環は検出せず、反復・評価の上限で止まります。区間の保証はありません。コールバック例外は伝播。</p>
+<p><code>newton(f,derivative,start,RootOptions)</code>。x←x−f(x)/f′(x) で更新します。単純根の近傍では速く収束しますが、初期値からの大域収束・区間内への保持は保証しません。<code>bracketed=false</code>、lower=upper=root（最後に受け入れた反復点。次の点のf(x)が非有限なら1つ前の点のまま）です。</p>
 <p>停止は評価値0または <code>value_tolerance</code> 以下の残差だけです。既定の <code>value_tolerance=0</code> は厳しいため、丸めで更新できなくなれば近い根でも <code>stagnation</code> になります。用途に合う残差許容値を設定してください。<code>x_tolerance</code> はNewtonでは使いません。微小な更新だけを根の証拠にしない設計です。導関数0は <code>zero_derivative</code>、循環は反復予算で停止します。導関数評価も <code>evaluations</code> に数えます。</p>
-<p>RootOptionsの既定はx_tolerance={1e−12,1e−12}、value_tolerance=0、max_iterations=128、max_evaluations=512。RootResultはstatus/criterion/root/value/lower/upper/iterations/evaluations/bracketedを持ちます。評価前に終了した場合valueはNaNです。max_iterations/max_evaluations、丸め停止stagnation、非有限評価non_finite、異符号でないinvalid_bracketを区別します。callbackからの例外はそのまま伝播します。</p>
+<p>RootOptionsの既定はx_tolerance={1e−12,1e−12}、value_tolerance=0、max_iterations=128、max_evaluations=512。RootResultはstatus/criterion/root/value/lower/upper/iterations/evaluations/bracketedを持ちます。評価前に終了した場合valueはNaNです。max_iterations/max_evaluations、導関数0のzero_derivative、丸め停止stagnation、非有限な評価・更新non_finiteを区別します（invalid_bracketは返しません）。callbackからの例外はそのまま伝播します。</p>
 <h2 id="計算量">計算量 <a class="heading-anchor" href="#計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>反復I・関数/導関数の評価費用FとしてO(IF)、O(1)追加領域。反復上限はoptionsで指定。</p>
 <h2 id="使用例">使用例 <a class="heading-anchor" href="#使用例" aria-label="この見出しへのリンク">#</a></h2>
@@ -48,7 +48,7 @@ int main() {
 </code></pre>
 <h2 id="使用する問題検証">使用する問題・検証 <a class="heading-anchor" href="#使用する問題検証" aria-label="この見出しへのリンク">#</a></h2>
 <p>微分できる滑らかな式の局所求根。 特定ジャッジでのオンラインACは未確認です。</p>
-<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>と<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>で、解析解・Python Decimal/Fraction・既存の厳密Gauss–Jordanとの比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
+<p><a href="../../../verify/run_numerical_analysis.py">検証runner</a>・<a href="../../../verify/numerical_analysis/unit_test.cpp">境界・比較テスト</a>・<a href="../../../verify/numerical_analysis/random_test.cpp">乱択テスト</a>で、解析解・Python Decimal/Fraction・BigRationalによる厳密計算との比較を行います。図解のサンプルはこのC++使用例の出力と照合します。共通の例外・丸め条件と検証コマンドは<a href="README.html">カテゴリREADME</a>を参照してください。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/numerical_analysis/newton.md">docs/numerical_analysis/newton.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

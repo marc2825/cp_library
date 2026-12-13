@@ -833,7 +833,7 @@ graph
 
 | 機能 / API / 検索語 | 説明 | 所属 / 実装状態 / 検証状態 | 実装 | ドキュメント |
 |---|---|---|---|---|
-| all / 数値解析：all / numerical_analysis / 数値解析 | 実数の求根、積分、安定な集計、実根分離、三重対角ソルバを cp::numerical にまとめました。C++17・long doubleを使います。既存のBigRationalと幾何の二進有理数変換を共有し、一般の密行列Gaussや有限体の多項式とは別の入口です。 | ai_generated / implemented / unknown | [Source](numerical_analysis/all.hpp) | [Docs](docs/numerical_analysis/README.md) |
+| all / 数値解析：all / numerical_analysis / 数値解析 | 実数の求根、積分、安定な集計、実根分離、三重対角ソルバを cp::numerical にまとめました。C++17・long doubleを使います。既存のBigRationalとbasic_utilityの二進有理数変換（計算幾何と共有）を使い、一般の密行列Gaussや有限体の多項式とは別の入口です。 | ai_generated / implemented / unknown | [Source](numerical_analysis/all.hpp) | [Docs](docs/numerical_analysis/README.md) |
 | common / 絶対＋相対誤差比較 / numerical_analysis / 数値解析 | 値を共通の尺度で正規化し、差や相対誤差の積のoverflowを避けて比較する。 | ai_generated / implemented / unknown | [Source](numerical_analysis/common.hpp) | [Docs](docs/numerical_analysis/tolerance.md) |
 | integration / 複合Simpson積分 / numerical_analysis / 数値解析 | 隣接3点の放物線を積分し、1・4・2・…・4・1の重みを補償和で集める。 | ai_generated / implemented / unknown | [Source](numerical_analysis/integration.hpp) | [Docs](docs/numerical_analysis/simpson.md) |
 | polynomial roots / 多項式の実根列挙・Sturm分離 / numerical_analysis / 数値解析 | fとf′のGCDで重複因子を除き、Sturm列の符号変化数の差を保ちながら二分する。 | ai_generated / implemented / unknown | [Source](numerical_analysis/polynomial_roots.hpp) | [Docs](docs/numerical_analysis/polynomial_roots.md) |

@@ -1,7 +1,12 @@
 #pragma once
 #include "stable_arithmetic.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <limits>
 #include <optional>
 #include <queue>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 namespace cp::numerical {

@@ -2,7 +2,7 @@
 
 [全ヘッダ](../../numerical_analysis/all.hpp) / [図解11モード](../../visualizations/numerical_analysis/index.html) / [一次資料](references.md)
 
-実数の求根、積分、安定な集計、実根分離、三重対角ソルバを `cp::numerical` にまとめました。C++17・long doubleを使います。既存のBigRationalと幾何の二進有理数変換を共有し、一般の密行列Gaussや有限体の多項式とは別の入口です。
+実数の求根、積分、安定な集計、実根分離、三重対角ソルバを `cp::numerical` にまとめました。C++17・long doubleを使います。既存のBigRationalとbasic_utilityの二進有理数変換（計算幾何と共有）を使い、一般の密行列Gaussや有限体の多項式とは別の入口です。
 
 | ID | 説明・使用例 | 主な処理 |
 |---|---|---|
@@ -20,7 +20,7 @@
 
 ## 共通の数値契約
 
-有限値の入力・許容誤差・次元を満たさない呼び出しはinvalid_argument、次数上限はlength_error。計算を始めた後の予算超過・非有限値・特異pivotは結果のstatusで返します。補償和とLogSumExpの内部overflowだけはoverflow_errorです。ユーザーcallbackが投げた例外は伝播します。`Status` の列挙値を `status_name` で文字列化できます。
+有限値の入力・許容誤差・次元を満たさない呼び出し、求根の逆順区間（lower>upper）、Simpsonの0・奇数分割はinvalid_argument、次数上限はlength_error（log_sum_expは±∞を受け付け、NaNだけを拒否します）。計算を始めた後の予算超過・非有限値・特異pivotは結果のstatusで返します。補償和とLogSumExpの内部overflowだけはoverflow_errorです。ユーザーcallbackが投げた例外は伝播します。`Status` の列挙値を `status_name` で文字列化できます。
 
 `converged` の意味はAPIごとに異なります。求根はcriterion、積分はerror_estimate、実根分離は有理区間、行列は残差も確認してください。誤差推定・近似解を厳密な前進誤差保証とは扱いません。浮動小数点の桁数・指数範囲は環境依存です。通常の丸めモードを前提とし、`-ffast-math` や浮動小数点例外トラップは使いません。予算は評価回数・分割回数を数え、callbackの実行時間や任意精度整数のbit成長を制限しません。
 
@@ -37,6 +37,6 @@ node verify/visualizations/numerical_analysis_model_test.js
 node verify/visualizations/numerical_analysis_browser_test.mjs --browser /path/to/chromium
 ```
 
-[manifest](../../verify/numerical_analysis/manifest.json)に11使用例・公開ヘッダ・説明・C++出力を対応付けています。runnerは単独／重複include、全カテゴリ2翻訳単位、Debug/NDEBUG、500件の独立Python Decimal/Fraction比較、境界テストを行います。厳密Gaussとの160系比較、20万行の帯行列、300求根比較、近接根・重根・予算終了、非有限値・subnormal・相殺を含みます。二進有理変換の共通化は既存Hテストでも回帰検証します。オンラインACは未確認です。
+[manifest](../../verify/numerical_analysis/manifest.json)に11使用例・公開ヘッダ・説明・C++出力を対応付けています。runnerは単独／重複include、全カテゴリ2翻訳単位、Debug/NDEBUG、500件の独立Python Decimal/Fraction比較、境界テストを行います。厳密Gaussとの160系比較、20万行の帯行列、300求根比較、近接根・重根・予算終了、非有限値・subnormal・相殺を含みます。二進有理変換の共通化は計算幾何のテストでも回帰検証します。[乱択テスト](../../verify/numerical_analysis/random_test.cpp)は約53万件を、BigRationalによる厳密計算（二次方程式の根の位置・Simpson和・三重対角の残差・既知の根から作った多項式）、__float128の参照値（log-sum-exp）、素朴な再実装（二分法・Newton法）と比べます。オンラインACは未確認です。
 
 [図解](../../visualizations/numerical_analysis/index.html)は long double（x86-64 の 80 ビット拡張倍精度）を BigInt で再現し、11 件とも C++ とビット単位で同じ値・status・例外を出します（exp・log1p を使う所だけ、glibc の x87 命令と最後の 1 ulp が違うことがあります）。C++ のドライバとの乱択の突き合わせ・解説の出力との一致・別の方法との比較は `verify/visualizations/numerical_analysis_model_test.js`、画面の操作は `numerical_analysis_browser_test.mjs` で確かめています。
