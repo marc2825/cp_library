@@ -4,7 +4,7 @@ documentation_of: //game_theory/dag_game.hpp
 ---
 # DAGゲーム・独立和と勝ち手
 
-[カテゴリ索引・共通仕様](README.md) / [操作できる図解](../../visualizations/game_theory/index.html#dag) / [一次資料・設計判断](references.md)
+[カテゴリ索引・共通仕様](README.md) / [操作できる図解](../../visualizations/game_theory/index.html#dag_game) / [一次資料・設計判断](references.md)
 
 `DAGGame(moves)`または`DAGGame(directed_graph)`は、移動先とGrundy数を保持して問い合わせに答えます。入力検査は[Grundy計算](grundy.md)と同じです。構築後は変更せず、別のグラフを解くときは作り直します。`size()`、`transitions()`、`grundy()`、`topological_order()`の配列取得はconst参照です。
 

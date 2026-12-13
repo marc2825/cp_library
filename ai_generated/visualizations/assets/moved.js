@@ -150,10 +150,14 @@
       b_21_25: ["minimum_enclosing_circle", "circle_intersection", "convex_layers", "minkowski_sum", "farthest_pair", "pick", "half_plane_intersection"],
     },
     combinatorial_optimization: {
-      // optimization_extensions#omega_rational（ゲーム理論の Q(ω)）は残す
       optimization_extensions: ["linear_program", "low_dimensional_lp", "matroid_union", "fractional_programming", "weighted_matroid_intersection",
         "base_polyhedron", "submodular_optimization", "integer_program"],
       b_21_25: ["matroid_intersection", "graphic_matroid", "partition_matroid", "maximum_weight_independent_set", "linear_matroid_parity"],
+    },
+    game_theory: {
+      b_21_25: ["nimber", "graph_game", "partizan_game"],
+      final_a: ["nim_product", "periodic_grundy"],
+      optimization_extensions: ["omega_rational"],
     },
   };
   // 移した先で名前を変えたモード（旧ページ → {旧モード: 新モード}）。同じ名前が別の構造を指していたものなど
@@ -199,7 +203,7 @@
     number_theory_basic: "基本数論", number_theory_convolution: "高度な数論", combinatorics: "組合せ論", convolution: "畳み込み",
     fps: "多項式・形式的冪級数", linear_recurrence: "線形漸化式・母関数", set_function: "集合関数",
     linear_algebra: "線形代数", string_algorithm: "文字列アルゴリズム", parsing: "構文解析",
-    computational_geometry: "計算幾何", combinatorial_optimization: "組合せ最適化"};
+    computational_geometry: "計算幾何", combinatorial_optimization: "組合せ最適化", game_theory: "ゲーム理論"};
   const table = {};
   for (const [target, pages] of Object.entries(MOVED)) {
     for (const [page, modes] of Object.entries(pages)) for (const mode of modes) (table[page] = table[page] || {})[mode] = target;

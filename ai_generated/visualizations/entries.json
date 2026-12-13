@@ -194,13 +194,6 @@
    "doc": "docs/optimization_extensions/submodular_optimization.md"
   },
   {
-   "page": "optimization_extensions",
-   "mode": "omega_rational",
-   "code": "B-20",
-   "title": "Q(ω)の超現実数・無限小",
-   "summary": "ωを全ての有理定数より大きい正数とし、既約有理関数の最高次係数で符号を決める。"
-  },
-  {
    "page": "numerical_analysis",
    "mode": "quadratic",
    "code": "Y-01",
@@ -1100,24 +1093,6 @@
   },
   {
    "page": "b_21_25",
-   "mode": "nimber",
-   "title": "Nimberの体演算",
-   "summary": "既存uint64のnim積に、加減算・冪・逆元・除算・平方根を加えます。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "graph_game",
-   "title": "グラフゲーム（閉路・引き分け）",
-   "summary": "閉路を持つ有限局面グラフを通常ルールで解析し、勝ち・負け・引き分けを分類します。"
-  },
-  {
-   "page": "b_21_25",
-   "mode": "partizan_game",
-   "title": "Partizan Gameの基本操作",
-   "summary": "左右で異なる選択肢を持つ有限short gameを保持し、和・負号・差・ゲーム値の部分順序を計算します。"
-  },
-  {
-   "page": "b_21_25",
    "mode": "multi_start_sa",
    "title": "Multi-Start SA",
    "summary": "独立した乱数streamで初期解を生成し、複数回のSAを実行して最良runを選びます。"
@@ -1187,18 +1162,6 @@
    "mode": "range_set",
    "title": "連続区間集合の管理",
    "summary": "3.6のRangeSetを共有し、半開区間の和集合を動的に管理します。接している区間も統合します。"
-  },
-  {
-   "page": "final_a",
-   "mode": "nim_product",
-   "title": "Nim Product",
-   "summary": "uint64_t全域でnim積を計算します。nim加算はXORで、この積と合わせて有限体をなします。"
-  },
-  {
-   "page": "final_a",
-   "mode": "periodic_grundy",
-   "title": "周期的Grundy数列の検出",
-   "summary": "観測列の反復候補を探し、有限の引き算ゲームでは十分な窓一致から未来の周期も証明します。"
   },
   {
    "page": "final_a",
@@ -5160,26 +5123,82 @@
   {
    "page": "game_theory",
    "mode": "nim",
-   "title": "Nim",
-   "summary": "64ビットの山のXORを追い、0を相手へ渡す手を探します。"
+   "title": "Nim nim_sum / nim_winning / nim_winning_move",
+   "summary": "山の石数の XOR を桁ごとに追い、XOR が 0 でなければ、山 ⊕ XOR が元の石数より小さい山をその数に減らして XOR を 0 にする手を探します。",
+   "source": "game_theory/nim.hpp",
+   "doc": "docs/game_theory/nim.md"
   },
   {
    "page": "game_theory",
-   "mode": "misere",
-   "title": "Misère Nim",
-   "summary": "最後を取ると負け。大きい山を減らし、奇数個の1を渡します。"
+   "mode": "misere_nim",
+   "title": "Misère Nim misere_nim_winning / misere_nim_winning_move",
+   "summary": "最後の石を取ると負けの Nim です。2 個以上の山が 2 つ以上あるうちは通常の Nim と同じで、1 つになったら 1 個の山を奇数個だけ相手に残します。",
+   "source": "game_theory/misere_nim.hpp",
+   "doc": "docs/game_theory/misere_nim.md"
   },
   {
    "page": "game_theory",
    "mode": "grundy",
-   "title": "Grundy数計算",
-   "summary": "トポロジカル順を逆にたどり、移動先のmexを求めます。"
+   "title": "Grundy 数 calculate_grundy / grundy_mex",
+   "summary": "入次数 0 の局面から Kahn 法でトポロジカル順を作り、終局の側から移動先の Grundy 数の mex を求めます。閉路があれば invalid_argument です。",
+   "source": "game_theory/grundy.hpp",
+   "doc": "docs/game_theory/grundy.md"
   },
   {
    "page": "game_theory",
-   "mode": "dag",
-   "title": "DAGゲーム",
-   "summary": "独立な駒のGrundy数をXORし、一成分の勝ち手を復元します。"
+   "mode": "dag_game",
+   "title": "DAG ゲーム DAGGame（独立な駒の和）",
+   "summary": "各駒の局面の Grundy 数の XOR で勝ち負けを決め、Grundy 数を XOR が 0 になる値へ下げる移動先を探します。",
+   "source": "game_theory/dag_game.hpp",
+   "doc": "docs/game_theory/dag_game.md"
+  },
+  {
+   "page": "game_theory",
+   "mode": "periodic_grundy",
+   "title": "周期的な Grundy 数列 subtraction_grundy / detect_grundy_period",
+   "summary": "引き算ゲームの Grundy 数を mex で並べ、最大の手と同じ長さの並びが繰り返すことから周期を証明します。観測列の周期の候補も探します。",
+   "source": "game_theory/periodic_grundy.hpp",
+   "doc": "docs/game_theory/periodic_grundy.md"
+  },
+  {
+   "page": "game_theory",
+   "mode": "graph_game",
+   "title": "閉路のあるゲーム graph_game（retrograde 解析）",
+   "summary": "終局を負けとして逆辺をたどり、負けへ動ければ勝ち、移動先が全部勝ちなら負け、残りを引き分けとして remoteness も求めます。",
+   "source": "game_theory/graph_game.hpp",
+   "doc": "docs/game_theory/graph_game.md"
+  },
+  {
+   "page": "game_theory",
+   "mode": "partizan_game",
+   "title": "partizan game PartizanGameArena（和・負号・比較）",
+   "summary": "Left と Right の選択肢を ID で持つ arena で、和 {G^L + H, G + H^L | …}・負号・定義どおりの再帰の比較と勝敗を計算します。",
+   "source": "game_theory/partizan_game.hpp",
+   "doc": "docs/game_theory/partizan_game.md"
+  },
+  {
+   "page": "game_theory",
+   "mode": "omega_rational",
+   "title": "Q(ω) OmegaRational（ω を含む超現実数の有理関数）",
+   "summary": "ω の有理関数を多項式の互除法で約分して分母をモニックにし、分子の最高次の係数で符号・大小を、次数で有限・無限小を決めます。",
+   "source": "game_theory/omega_rational.hpp",
+   "doc": "docs/optimization_extensions/omega_rational.md"
+  },
+  {
+   "page": "game_theory",
+   "mode": "nim_product",
+   "title": "nim 積 nim_product",
+   "summary": "16 × 16 の表を mex の定義から作り、64 → 32 → 16 ビットと半分に分ける Karatsuba 風の 3 回の積と X² = X ⊕ 2^(w/2 − 1) で nim 積を求めます。",
+   "source": "game_theory/nim_product.hpp",
+   "doc": "docs/game_theory/nim_product.md"
+  },
+  {
+   "page": "game_theory",
+   "mode": "nimber",
+   "title": "nimber Nimber（GF(2^64) の四則と累乗・平方根）",
+   "summary": "足し算を XOR、掛け算を nim 積とする体 GF(2^64) で、逆元 a^(2^64 − 2) の二分累乗と 63 回の 2 乗による平方根を追います。",
+   "source": "game_theory/nimber.hpp",
+   "doc": "docs/game_theory/nimber.md"
   },
   {
    "page": "heuristic_search",

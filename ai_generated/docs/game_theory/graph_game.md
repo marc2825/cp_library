@@ -7,7 +7,7 @@ documentation_of: //game_theory/graph_game.hpp
 
 閉路を持つ有限局面グラフを通常ルールで解析し、勝ち・負け・引き分けを分類します。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#graph_game) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/game_theory/index.html#graph_game) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

@@ -5466,7 +5466,7 @@
       "verification": "unknown",
       "source": "ai_generated/game_theory/all.hpp",
       "documentation": "ai_generated/docs/game_theory/README.md",
-      "description": "追加のB-20（有理関数Q(ω)の超現実数）は追加API・使用例・検証にまとめています。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。",
+      "description": "追加のB-20（有理関数Q(ω)の超現実数）は追加API・使用例・検証にまとめています（図解はこのカテゴリのゲーム理論の図解にあります）。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。",
       "keywords": [
         "game_theory",
         "ゲーム理論"

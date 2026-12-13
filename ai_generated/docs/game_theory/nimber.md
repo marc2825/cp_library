@@ -7,7 +7,7 @@ documentation_of: //game_theory/nimber.hpp
 
 既存uint64のnim積に、加減算・冪・逆元・除算・平方根を加えます。
 
-[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/b_21_25/index.html#nimber) / [一次資料と設計判断](../b_21_25/references.md)
+[カテゴリ索引](README.md) / [28項目の一覧](../b_21_25/README.md) / [操作できる図解](../../visualizations/game_theory/index.html#nimber) / [一次資料と設計判断](../b_21_25/references.md)
 
 ## API・使用条件
 

@@ -52,9 +52,10 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='minimum_enclosing_circle')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  await evaluate("document.getElementById('mode').value='graph_game';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='グラフゲーム（閉路・引き分け）'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({moves:[[1],[],[2]]})");await click('run');assert.deepEqual(JSON.parse(await evaluate("document.getElementById('result').textContent")),[1,-1,0]);
-  await evaluate("document.getElementById('input').value=JSON.stringify({moves:[[3]]})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
+  // グラフゲームはゲーム理論のページへ移したので、残るモードで切り替えと入力の誤りを確かめる
+  await evaluate("document.getElementById('mode').value='temperature_control';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='温度制御・採用率の較正'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({losses:[1,3],target:0.4,initial:2,gain:1,windows:[[0,1]]})");await click('run');await check("document.getElementById('input-error').textContent===''");
+  await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
   // 選択肢は移していないモードだけで、既定はその先頭（文字列の図解は文字列アルゴリズムのページへ移した）
   await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/b_21_25/index.html')).href+'?case=kept'});
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");

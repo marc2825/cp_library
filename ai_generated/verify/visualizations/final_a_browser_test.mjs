@@ -50,10 +50,10 @@ try{
     await check('document.documentElement.scrollWidth<=391');if(mode==='common_substring')await shot('mobile');
     await command('Emulation.setDeviceMetricsOverride',{width:1280,height:1050,deviceScaleFactor:1,mobile:false});
   }
-  await evaluate("document.getElementById('mode').value='periodic_grundy';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='周期的Grundy数列の検出'");
-  await evaluate("document.getElementById('input').value=JSON.stringify({moves:[1,1000],terms:20,index:'1000000'})");await click('run');
-  assert.equal(JSON.parse(await evaluate("document.getElementById('result').textContent")).value,null);
-  await evaluate("document.getElementById('input').value=JSON.stringify({moves:[0],terms:20})");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
+  // 周期的Grundy数列・Nim Product はゲーム理論のページへ移したので、残るモードで切り替えと入力の誤りを確かめる
+  await evaluate("document.getElementById('mode').value='tabu';document.getElementById('mode').dispatchEvent(new Event('change'))");await wait("document.getElementById('title').textContent==='Tabu Search'");
+  await evaluate("document.getElementById('input').value=JSON.stringify({scores:[4,3,5,1],edges:[[1,2],[0],[3],[2]],start:0,tenure:1,steps:4,goal:'minimize'})");await click('run');await check("document.getElementById('input-error').textContent===''");
+  await evaluate("document.getElementById('input').value='{'");await click('run');await check("document.getElementById('input-error').textContent.length>0");await click('sample');
   // 選択肢は移していないモードだけで、既定はその先頭（文字列の図解は文字列アルゴリズムのページへ移した）
   await command('Page.navigate',{url:pathToFileURL(path.join(root,'visualizations/final_a/index.html')).href+'?case=kept'});
   await wait("document.readyState==='complete'&&document.getElementById('mode')?.value.length>0");

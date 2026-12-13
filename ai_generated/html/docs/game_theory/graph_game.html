@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../game_theory/graph_game.hpp"><code>game_theory/graph_game.hpp</code></a></p><h1 id="グラフゲーム閉路引き分け">グラフゲーム（閉路・引き分け）</h1>
 <p>閉路を持つ有限局面グラフを通常ルールで解析し、勝ち・負け・引き分けを分類します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#graph_game">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/game_theory/index.html#graph_game">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>graph_game(vector&lt;vector&lt;int&gt;&gt; moves)</code>→<code>{status,move,remoteness}</code>。GraphGameStatusはlose/win/draw。</p>
 <p>終局は手番側の負け。一手で1本の辺を移動し、同じ局面の再訪を許します。履歴依存の禁止規則は状態に含めてください。moveは勝ち手または引き分けを保つ手、敗勢は-1。remotenessは勝つ側が短縮し負け側が延長する終局距離、drawは-1。重複辺・自己辺可。</p>

@@ -7,7 +7,7 @@ documentation_of: //game_theory/nim_product.hpp
 
 uint64_t全域でnim積を計算します。nim加算はXORで、この積と合わせて有限体をなします。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#nim_product) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/game_theory/index.html#nim_product) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

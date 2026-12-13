@@ -1,6 +1,6 @@
 # 3.24 ゲーム理論
 
-追加のB-20（有理関数Q(ω)の超現実数）は[追加API・使用例・検証](../optimization_extensions/README.md)にまとめています。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。
+追加のB-20（有理関数Q(ω)の超現実数）は[追加API・使用例・検証](../optimization_extensions/README.md)にまとめています（図解はこのカテゴリの[ゲーム理論の図解](../../visualizations/game_theory/index.html#omega_rational)にあります）。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。
 
 [ライブラリ一覧](../../README.md) / [全図解](../../visualizations/index.html) / [一次資料・設計判断](references.md)
 
@@ -9,9 +9,9 @@ Nim、Misère Nim、Grundy数、DAGゲームのS項目を[game_theory/all.hpp](.
 | 説明・usage | 計算量 | 図解 |
 |---|---|---|
 | [Nim](nim.md) | O(n) 時間・O(1) 作業領域 | [操作](../../visualizations/game_theory/index.html#nim) |
-| [Misère Nim](misere_nim.md) | O(n) 時間・O(1) 作業領域 | [操作](../../visualizations/game_theory/index.html#misere) |
+| [Misère Nim](misere_nim.md) | O(n) 時間・O(1) 作業領域 | [操作](../../visualizations/game_theory/index.html#misere_nim) |
 | [Grundy数計算](grundy.md) | mex: O(k) 時間・O(k) 領域、DAG: O(V+E) 時間・O(V) 作業領域 | [操作](../../visualizations/game_theory/index.html#grundy) |
-| [DAGゲーム・独立和と勝ち手](dag_game.md) | 構築 O(V+E) 時間・O(V+E) 保持領域 | [操作](../../visualizations/game_theory/index.html#dag) |
+| [DAGゲーム・独立和と勝ち手](dag_game.md) | 構築 O(V+E) 時間・O(V+E) 保持領域 | [操作](../../visualizations/game_theory/index.html#dag_game) |
 
 ## 共通仕様
 
@@ -43,21 +43,21 @@ node verify/visualizations/game_theory_browser_test.mjs --browser /path/to/chrom
 
 C++では6山までの19,531列を通常／misèreの完全ゲーム木と比較。21,845列のmex、5頂点までの順序付きDAG全1,100個＋350並べ替え多重DAG、各グラフの全単体・3成分までの積ゲームを照合します。合法な勝ち手、任意targetへの手、終局、到達不能閉路、重複・負値・64ビット極値、20万山・20万頂点・20万成分・mex、1,500頂点の密DAGと100万重複辺も含みます。
 
-図解は4モード。XORの途中、Misèreの終盤、トポロジカル順とmex、独立な駒のXORと勝ち手を操作できます。64ビットの山はBigIntで保持し、合法手や勝ち手の後を再解析できます。
+図解は[ゲーム理論の図解](../../visualizations/game_theory/index.html)の 10 件です（Nim・Misère Nim・Grundy 数・DAG ゲーム・周期的な Grundy 数列、閉路のあるゲーム・partizan game・Q(ω)、nim 積・nimber）。C++ と同じ手順で、石数と nimber は BigInt で uint64 の全域を、Q(ω) は BigInt の分数で計算します。C++ ドライバと例・乱択入力（約 9 万件）で値・勝ち手・例外の種類を突き合わせています（`node verify/visualizations/game_theory_model_test.js`）。
 
-図解モデルは5,366入力・93,244スナップショット・3,057合法勝ち手、19拒否条件を独立解で検証します。
+図解のモデルテストは C++ の出力 148 件とページの例 53 件のほか、山・駒の局面の総当たり（Nim・Misère Nim・DAG ゲーム）・メモ化した再帰の mex・漸化式の直接の延長（周期）・勝ち負けと remoteness の定義の不動点（閉路のあるゲーム）・mex の定義から作った nim 積の表と体の公理・ゲーム木を実際に指す勝敗（partizan game）・大きな有理数での値の評価（Q(ω)）と、乱択で 7,287 回比べます。
 
 ## 3.21〜3.25 A項目の補完
 
-- [Nim Product](nim_product.md) / [操作できる図解](../../visualizations/final_a/index.html#nim_product)
-- [周期的Grundy数列の検出](periodic_grundy.md) / [操作できる図解](../../visualizations/final_a/index.html#periodic_grundy)
+- [Nim Product](nim_product.md) / [操作できる図解](../../visualizations/game_theory/index.html#nim_product)
+- [周期的Grundy数列の検出](periodic_grundy.md) / [操作できる図解](../../visualizations/game_theory/index.html#periodic_grundy)
 
 [追加APIの条件・検証一覧](../final_a/README.md)。`python3 verify/run_final_a.py` / `--sanitize` / `make verify-final-a`。
 
 ## 3.21〜3.25 B項目
 
-- [Nimberの体演算](nimber.md) / [操作できる図解](../../visualizations/b_21_25/index.html#nimber)
-- [グラフゲーム（閉路・引き分け）](graph_game.md) / [操作できる図解](../../visualizations/b_21_25/index.html#graph_game)
-- [Partizan Gameの基本操作](partizan_game.md) / [操作できる図解](../../visualizations/b_21_25/index.html#partizan_game)
+- [Nimberの体演算](nimber.md) / [操作できる図解](../../visualizations/game_theory/index.html#nimber)
+- [グラフゲーム（閉路・引き分け）](graph_game.md) / [操作できる図解](../../visualizations/game_theory/index.html#graph_game)
+- [Partizan Gameの基本操作](partizan_game.md) / [操作できる図解](../../visualizations/game_theory/index.html#partizan_game)
 
 [全28項目のAPI・条件・比較検証](../b_21_25/README.md)。`python3 verify/run_b_21_25.py` / `--sanitize` / `make verify-b-21-25`。

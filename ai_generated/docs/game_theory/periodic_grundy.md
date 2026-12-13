@@ -7,7 +7,7 @@ documentation_of: //game_theory/periodic_grundy.hpp
 
 観測列の反復候補を探し、有限の引き算ゲームでは十分な窓一致から未来の周期も証明します。
 
-[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/final_a/index.html#periodic_grundy) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
+[カテゴリ索引](README.md) / [操作できる図解](../../visualizations/game_theory/index.html#periodic_grundy) / [追加APIと検証](../final_a/README.md) / [一次資料](../final_a/references.md)
 
 ## API・条件
 

@@ -424,7 +424,7 @@ C++は公開ヘッダ単位、Pythonは公開関数・クラス単位です。�
 
 | 機能 / API / 検索語 | 説明 | 所属 / 実装状態 / 検証状態 | 実装 | ドキュメント |
 |---|---|---|---|---|
-| all / ゲーム理論：all / game_theory / ゲーム理論 | 追加のB-20（有理関数Q(ω)の超現実数）は追加API・使用例・検証にまとめています。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。 | ai_generated / implemented / unknown | [Source](game_theory/all.hpp) | [Docs](docs/game_theory/README.md) |
+| all / ゲーム理論：all / game_theory / ゲーム理論 | 追加のB-20（有理関数Q(ω)の超現実数）は追加API・使用例・検証にまとめています（図解はこのカテゴリのゲーム理論の図解にあります）。Q(ω)とall.hppには任意精度演算用のBoostヘッダが必要です。 | ai_generated / implemented / unknown | [Source](game_theory/all.hpp) | [Docs](docs/game_theory/README.md) |
 | dag game / DAGゲーム・独立和と勝ち手 / game_theory / graph / グラフ / ゲーム理論 | DAGGame(moves)またはDAGGame(directed_graph)は、移動先とGrundy数を保持して問い合わせに答えます。入力検査はGrundy計算と同じです。構築後は変更せず、別のグラフを解くときは作り直します。size()、transitions()、grundy()、topological_order()の配列取得はconst参照です。 | ai_generated / implemented / unknown | [Source](game_theory/dag_game.hpp) | [Docs](docs/game_theory/dag_game.md) |
 | graph game / グラフゲーム（閉路・引き分け） / game_theory / graph / グラフ / ゲーム理論 | 閉路を持つ有限局面グラフを通常ルールで解析し、勝ち・負け・引き分けを分類します。 | ai_generated / implemented / unknown | [Source](game_theory/graph_game.hpp) | [Docs](docs/game_theory/graph_game.md) |
 | grundy / Grundy数計算 / game_theory / ゲーム理論 | grundy_mex(values)は非負int列に含まれない最小の非負整数を返します。空のmexは0、重複は無視します。値がINT_MAXでも、その値の大きさの配列は確保せず、要素数kまでの印だけを持ちます。負値はinvalid_argument、長さがINT_MAXを超えればlength_errorです。 | ai_generated / implemented / unknown | [Source](game_theory/grundy.hpp) | [Docs](docs/game_theory/grundy.md) |

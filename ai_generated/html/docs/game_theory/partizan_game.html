@@ -20,7 +20,7 @@
 <nav class="toc" aria-label="このページの目次"><p class="toc-title">目次</p><ol><li class="toc-h2"><a href="#api使用条件">API・使用条件</a></li><li class="toc-h2"><a href="#usage">usage</a></li><li class="toc-h2"><a href="#計算量">計算量</a></li><li class="toc-h2"><a href="#使用する問題検証">使用する問題・検証</a></li></ol></nav><main id="content" class="markdown-body">
 <p class="doc-target">対象ファイル：<a href="../../../game_theory/partizan_game.hpp"><code>game_theory/partizan_game.hpp</code></a></p><h1 id="partizan-gameの基本操作">Partizan Gameの基本操作</h1>
 <p>左右で異なる選択肢を持つ有限short gameを保持し、和・負号・差・ゲーム値の部分順序を計算します。</p>
-<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/b_21_25/index.html#partizan_game">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
+<p><a href="README.html">カテゴリ索引</a> / <a href="../b_21_25/README.html">28項目の一覧</a> / <a href="../../../visualizations/game_theory/index.html#partizan_game">操作できる図解</a> / <a href="../b_21_25/references.html">一次資料と設計判断</a></p>
 <h2 id="api使用条件">API・使用条件 <a class="heading-anchor" href="#api使用条件" aria-label="この見出しへのリンク">#</a></h2>
 <p><code>PartizanGameArena(max_nodes=100000,max_birthday=128)</code>、<code>make(left_ids,right_ids)</code>、<code>integer/add/negate/subtract/compare/outcome</code>、<code>less_equal/node/size</code>。ID 0は零。</p>
 <p>子は既存IDのみなのでDAG。makeは同じ構文を共有しますが、戦略的に等価な異なるIDを同じ正規形へ簡約しません。compareはless/equal/greater/fuzzy、outcomeはleft/right/previous/next wins。birthdayは0..256まで。予算超過はlength_error、部分的に生成したノードは残ります。nodeの参照は次の生成で無効になる場合があります。超限・loopy partizanは対象外。</p>
