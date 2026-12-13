@@ -12,15 +12,13 @@ documentation_of: //computational_geometry/voronoi.hpp
 
 真の非有界辺をsegment/ray/lineで返す。origin+t·direction、tは[0,1]/[0,∞)/全実数。共円三角形間の長さ0の双対辺は省略。有限cellは明示矩形内で、sorted unique siteごと。重複対応はdelaunayのmap参照。
 
-C++17、namespace `cp::geometry`。整数・有理・浮動の型を分離しています。`rational::Scalar`は既存BigRational、`rational::Point`は任意精度の有理点で、`exact::Point`（int64）や旧`exact::RationalPoint`から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。
-
-浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
+C++17、namespace `cp::geometry::rational`。`rational::Point`は座標が任意精度の有理数`BigRational`（`rational::Scalar`）の点で、`exact::Point`（int64）や`exact::RationalPoint`から明示的に変換できます。EPSを使わず厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
 
 ## 原理・計算量
 
 Delaunayの隣接三角形の外心を結び、凸包辺には外向きのrayを付ける。cellは隣接siteとの垂直二等分線で切断する。
 
-Delaunay構築＋双対O(n log n)。有限cell切断はΣ degree²、最悪O(n²)演算、全cellの出力O(n)。
+Delaunay構築（最悪O(n² log n)）＋双対O(n log n)。有限cell切断はΣ degree²、最悪O(n²)演算、全cellの出力O(n)。
 
 ## 使用例
 

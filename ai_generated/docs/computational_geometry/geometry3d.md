@@ -10,11 +10,9 @@ documentation_of: //computational_geometry/geometry3d.hpp
 
 `spatial::Point/Line/Segment/Plane/Sphere`、dot/cross/projection/distance/intersection、`spatial::exact::convex_hull`、`spatial::convex_hull`。
 
-ユーザー承認済み範囲。Lineはorigin/direction、Planeはnormal·x=offset。交差は直線×平面、平面×平面、直線×球、平面×球、球×球。距離は点対、直線/線分/平面対点、直線対直線。凸包は厳密有理座標、dimension=-1/0/1/2/3、外向き三角形とvolume。浮動点の凸包も実際のdyadic値で厳密計算する。
+Lineはorigin/direction、Planeはnormal·x=offset。交差は直線×平面、平面×平面、直線×球、平面×球、球×球。距離は点対、直線/線分/平面対点、直線対直線。凸包は厳密有理座標、dimension=-1/0/1/2/3、外向き三角形とvolume（facesの頂点には、凸包の辺や面の上にある端点でない入力点が入ることがある。どれが入るかは整列後の挿入順で決まる。次元2ではfacesはboundaryの凸多角形をboundary[0]から扇形に分けた三角形で、volumeは0）。浮動点の凸包も実際のdyadic値で厳密計算する。
 
-C++17、namespace `cp::geometry`。整数・有理・浮動の型を分離しています。`rational::Scalar`は既存BigRational、`rational::Point`は任意精度の有理点で、`exact::Point`（int64）や旧`exact::RationalPoint`から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。
-
-浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
+C++17、namespace `cp::geometry::spatial`。浮動小数点の基本操作はlong doubleと絶対Tolerance（既定1e-10）を使い、丸め・underflowをすべて検出する保証はありません。凸包は`spatial::exact`の任意精度の有理数で厳密に計算します。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
 
 ## 原理・計算量
 

@@ -26,6 +26,15 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+0 0
+2 0
+2 2
+0 2
+```
+
 [実行できる例](../../examples/computational_geometry/convex_hull.cpp)。整数・浮動小数点の型とnamespaceは混ぜず、使用する方を明示してください。
 
 ## 条件・計算量

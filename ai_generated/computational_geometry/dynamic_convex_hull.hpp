@@ -1,7 +1,15 @@
 #pragma once
 #include "detail/robust_hull.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <iterator>
+#include <limits>
 #include <list>
 #include <map>
+#include <optional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::exact {
 // Fully dynamic multiset with block hulls. B is explicit; updates O(n/B + B log B).
 class DynamicConvexHull {

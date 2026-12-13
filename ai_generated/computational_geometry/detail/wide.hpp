@@ -4,6 +4,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 namespace cp { namespace geometry { namespace exact {
 // GCC/Clangの128ビット整数。すべての演算で範囲を検査する。

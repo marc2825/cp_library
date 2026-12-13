@@ -12,9 +12,7 @@ documentation_of: //computational_geometry/robust_predicates.hpp
 
 整数はint64全域をBigIntへ拡張。浮動は実際に表現された有限radix-2 long doubleの値を判定する。外向きintervalで符号を確定できなければ厳密dyadic有理数へ切替。incircleはabcがCCWなら円内が正、CWなら逆。fast-math不可。
 
-C++17、namespace `cp::geometry`。整数・有理・浮動の型を分離しています。`rational::Scalar`は既存BigRational、`rational::Point`は任意精度の有理点で、`exact::Point`（int64）や旧`exact::RationalPoint`から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。
-
-浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
+C++17、namespace `cp::geometry::robust`。整数の入力も浮動小数点の入力も符号を厳密に返し、EPSは使いません。BigIntのためBoost.Multiprecisionのヘッダを使いますが、追加リンクは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
 
 ## 原理・計算量
 

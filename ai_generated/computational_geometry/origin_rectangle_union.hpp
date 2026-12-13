@@ -1,7 +1,9 @@
 #pragma once
 #include "../basic_utility/big_integer.hpp"
 #include <cstdint>
+#include <iterator>
 #include <map>
+#include <stdexcept>
 namespace cp::geometry::exact {
 // Inserts [0,x] x [0,y], x,y >= 0. Skyline x increases, y strictly decreases.
 class OriginRectangleUnion {

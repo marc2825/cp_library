@@ -1,5 +1,8 @@
 #pragma once
 #include "rational/kernel.hpp"
+#include <cstddef>
+#include <utility>
+#include <vector>
 namespace cp::geometry::rational {
 // Canonicalizes convex vertex sets. Handles empty/point/segment intersections exactly.
 inline std::vector<Point> convex_polygon_intersection(std::vector<Point> a, std::vector<Point> b) {

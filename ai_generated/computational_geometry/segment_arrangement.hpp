@@ -1,7 +1,12 @@
 #pragma once
 #include "rational/kernel.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <map>
 #include <numeric>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::rational {
 struct SegmentCrossing {
     std::size_t first, second;

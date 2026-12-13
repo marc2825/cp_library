@@ -1,6 +1,11 @@
 #pragma once
 #include "segment_arrangement.hpp"
+#include <algorithm>
+#include <cstddef>
 #include <set>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::rational {
 namespace embedding_detail {
 // A point strictly on the left, before the first other boundary along the normal ray.

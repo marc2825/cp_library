@@ -1,5 +1,6 @@
 #pragma once
 #include "primitives.hpp"
+#include <cstdint>
 namespace cp { namespace geometry { namespace exact {
 struct Kernel {
     using P=Point;using Metric=Wide;

@@ -1,8 +1,12 @@
 #pragma once
 #include "rational/kernel.hpp"
+#include <algorithm>
 #include <array>
+#include <cstddef>
 #include <deque>
 #include <numeric>
+#include <stdexcept>
+#include <vector>
 namespace cp::geometry::rational {
 // Simple ring without holes. Triangles are CCW and refer to original input indices.
 inline std::vector<std::array<std::size_t, 3>> triangulate_polygon(const std::vector<Point> &polygon) {

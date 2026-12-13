@@ -1,6 +1,7 @@
 #pragma once
 #include <algorithm>
 #include <optional>
+#include <stdexcept>
 #include "point.hpp"
 namespace cp { namespace geometry { namespace exact {
 struct Segment {Point a,b;};

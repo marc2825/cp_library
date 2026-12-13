@@ -1,5 +1,11 @@
 #pragma once
 #include "delaunay.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <map>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::rational {
 struct VoronoiEdge {
     enum class Kind { segment, ray, line };

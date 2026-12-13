@@ -1,5 +1,8 @@
 #pragma once
 #include "circle_intersection.hpp"
+#include <algorithm>
+#include <cmath>
+#include <vector>
 namespace cp::geometry::floating {
 struct CommonTangent {
     Point normal;

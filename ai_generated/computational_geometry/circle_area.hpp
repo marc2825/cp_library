@@ -1,5 +1,10 @@
 #pragma once
 #include "circle_intersection.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <utility>
+#include <vector>
 namespace cp::geometry::floating {
 inline long double circle_intersection_area(const Circle &a, const Circle &b) {
     validate(a);
@@ -44,8 +49,10 @@ inline long double circle_polygon_intersection_area(const Circle &circle, const 
         std::sort(ts.begin(), ts.end());
         for (std::size_t j = 1; j < ts.size(); ++j) {
             const auto p = a + v * ts[j - 1], q = a + v * ts[j], mid = a + v * ((ts[j - 1] + ts[j]) / 2);
-            const auto part =
-                norm_squared(mid) <= r2 ? cross(p, q) : finite(r2 * std::atan2(cross(p, q), dot(p, q)));
+            // A line that does not cross the open disc (height2 <= 0, e.g. a tangent edge) lies outside it.
+            const auto part = height2 > 0 && norm_squared(mid) <= r2
+                                  ? cross(p, q)
+                                  : finite(r2 * std::atan2(cross(p, q), dot(p, q)));
             sum = finite(sum + part);
         }
     }

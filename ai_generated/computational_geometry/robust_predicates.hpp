@@ -1,7 +1,9 @@
 #pragma once
 #include "../basic_utility/binary_rational.hpp"
 #include "rational/kernel.hpp"
+#include <algorithm>
 #include <array>
+#include <cmath>
 #include <limits>
 
 namespace cp::geometry::robust {

@@ -12,9 +12,7 @@ documentation_of: //computational_geometry/circle_area.hpp
 
 包含・内外接・同一円・点円を処理し、非負面積を返す。有限の尺度で使用する。
 
-C++17、namespace `cp::geometry`。整数・有理・浮動の型を分離しています。`rational::Scalar`は既存BigRational、`rational::Point`は任意精度の有理点で、`exact::Point`（int64）や旧`exact::RationalPoint`から明示変換できます。Boostヘッダが必要ですが追加リンクは不要です。既存128bitのexact APIの契約は変更していません。
-
-浮動APIは既存long double・絶対Toleranceを使用し、有限かつ区別可能な尺度が条件です。丸め・underflowをすべて検出する保証はありません。H-14と厳密有理APIはEPSを使う浮動幾何とは別です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
+C++17、namespace `cp::geometry::floating`。Toleranceは取らず、long doubleの値をそのまま比べます。有限で区別できる尺度の入力が条件で、丸め・underflowをすべて検出する保証はありません。外部ライブラリは不要です。各ヘッダまたはcomputational_geometry/all.hppから利用できます。
 
 ## 原理・計算量
 

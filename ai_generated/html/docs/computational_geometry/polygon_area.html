@@ -33,6 +33,9 @@ int main(){
     std::cout&lt;&lt;e::to_string(e::signed_area2(p))&lt;&lt;' '&lt;&lt;e::polygon_area(p).str()&lt;&lt;'\n';
 }
 </code></pre>
+<p>出力:</p>
+<pre><code class="language-text">3 3/2
+</code></pre>
 <p><a href="../../../examples/computational_geometry/polygon_area.cpp">実行できる例</a>。整数・浮動小数点の型とnamespaceは混ぜず、使用する方を明示してください。</p>
 <h2 id="条件計算量">条件・計算量 <a class="heading-anchor" href="#条件計算量" aria-label="この見出しへのリンク">#</a></h2>
 <p>O(n) 時間・O(1) 追加領域。整数はGCC/Clangの検査付き128ビット演算です。有理数の正規化・比較にはO(log M)の整数演算を要し、上の計算量はこれを基本演算一回として数えています。中間値の範囲・浮動小数点の誤差と例外は<a href="README.html#%E6%95%B0%E5%80%A4%E3%81%A8%E5%A2%83%E7%95%8C%E3%81%AE%E5%A5%91%E7%B4%84">共通仕様</a>を参照してください。</p>

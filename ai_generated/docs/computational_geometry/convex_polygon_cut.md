@@ -29,6 +29,13 @@ int main(){
 }
 ```
 
+出力:
+
+```text
+8/3
+7/6
+```
+
 [実行できる例](../../examples/computational_geometry/convex_polygon_cut.cpp)。整数・浮動小数点の型とnamespaceは混ぜず、使用する方を明示してください。
 
 ## 条件・計算量

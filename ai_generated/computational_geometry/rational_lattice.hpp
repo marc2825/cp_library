@@ -1,5 +1,10 @@
 #pragma once
 #include "rational/kernel.hpp"
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 namespace cp::geometry::rational {
 namespace lattice_detail {
 inline BigInt floor_div(const BigInt &a, const BigInt &b) {
