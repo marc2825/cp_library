@@ -126,7 +126,8 @@ def random_int_tuple(rng, ranges, *, distinct=False, predicate=None, attempts=10
     Exhaustion is an error, not a proof of infeasibility. Prefer constructive
     ordered tuples, intervals and sums for rare constraints.
     """
-    ranges = list(ranges)
+    # JSON gives [low, high] lists; tuples keep the distinct check's set() hashable.
+    ranges = [tuple(r) for r in ranges]
     for low, high in ranges:
         _bounds(low, high)
     if type(attempts) is not int or attempts < 1:

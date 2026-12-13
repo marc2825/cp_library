@@ -22,14 +22,14 @@ print(dag(rng, 5, 7).edges)
 print(simple_polygon(rng, 6, bound=20))
 ```
 
-リポジトリルートから実行します。同じ[使用例ファイル](../../examples/development/random_data.py)は `python3 -m examples.development.random_data` で動きます。[生成器の外部コマンド例](../../examples/development/generate.py)はseedを第1引数に受け取り、[stress tester](stress.md)へそのまま接続できます。
+`ai_generated/` で実行します。同じ[使用例ファイル](../../examples/development/random_data.py)は `python3 -m examples.development.random_data` で動きます。[生成器の外部コマンド例](../../examples/development/generate.py)はseedを第1引数に受け取り、[stress tester](stress.md)へそのまま接続できます。
 
 ## API
 
 | API | 条件・結果 |
 |---|---|
 | `Random(seed)` | seedをmod 2^64で正規化。SplitMix64の状態を保持。 |
-| `next_u64()` / `below(n)` / `integer(lo,hi)` | uint64乱数、0以上n未満、両端含む整数。1≤n≤2^64。剰余バイアスを棄却法で除く。 |
+| `next_u64()` / `below(n)` / `integer(lo,hi)` | uint64乱数、0以上n未満、両端含む整数。`below` は1≤n≤2^64、`integer` は幅に上限のない任意精度（幅が2^64以下なら `below` と同じ乱数列）。どちらも剰余バイアスを棄却法で除く。 |
 | `shuffle(list)` / `sample(values,k)` | in-place Fisher–Yates / コピーから重複なし抽選。 |
 | `tree(rng,n)` | n≥0。ラベルをshuffleした後、各頂点をそれ以前のランダムな親へ接続。 |
 | `forest(rng,n,components)` | 木からn−components辺を選ぶ。空グラフは(0,0)。 |

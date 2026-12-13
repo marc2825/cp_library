@@ -19,17 +19,19 @@
 <div class="page">
 <main id="content" class="markdown-body">
 <h1 id="一次資料設計判断">一次資料・設計判断</h1>
-<p>2026-10-20確認。<a href="README.html">一覧</a>。出典の固定版・ローカルハッシュは <a href="../../../verification/provenance.json">JSON台帳</a> に保存します。</p>
+<p>2026-10-20確認、2026-12-06に台帳の11レコードに合わせて更新。<a href="README.html">一覧</a>。出典の固定版・ローカルハッシュは <a href="../../../verification/provenance.json">JSON台帳</a> に保存します。</p>
 <ul>
 <li><a href="https://gcc.gnu.org/onlinedocs/libstdc++/manual/debug_mode_using.html">GCC libstdc++ Debug Mode: Using</a>：<code>_GLIBCXX_DEBUG</code>、翻訳単位間の標準コンテナABI、一部コンテナの検査範囲。</li>
 <li><a href="https://github.com/atcoder/ac-library/blob/864245a00b00dd008d1abfdc239618fdb7d139da/LICENSE">ACLの取り込み版LICENSE</a>：既存記録の固定commitとCC0原文。同梱原文は <a href="../../../docs/range_query/ACL-LICENSE.txt">ACL-LICENSE.txt</a>。</li>
-<li><a href="https://github.com/kth-competitive-programming/kactl/blob/b3548e973f8772010c1ef84e6d427c749733fd2c/content/geometry/ManhattanMST.h">KACTL ManhattanMSTの今回確認版</a>：chilli / Takanori MAEHARA、ファイル単位のCC0表記。</li>
-<li><a href="https://github.com/ei1333/library/blob/088b4c8b49f85194099305d998e7113dc3d5dd2e/LICENSE">Luzhiledの今回確認版LICENSE</a>：Unlicense。<a href="../../../verification/licenses/Unlicense.txt">同梱コピー</a>。</li>
+<li><a href="https://github.com/kth-competitive-programming/kactl/blob/b3548e973f8772010c1ef84e6d427c749733fd2c/content/geometry/ManhattanMST.h">KACTL ManhattanMSTの今回確認版</a>：chilli / Takanori MAEHARA、ファイル単位のCC0表記。同じ版の<a href="https://github.com/kth-competitive-programming/kactl/blob/b3548e973f8772010c1ef84e6d427c749733fd2c/content/graph/EdgeColoring.h">EdgeColoring.h</a>（Vizingの辺彩色）も同じCC0表記です。</li>
+<li><a href="https://github.com/ei1333/library/blob/088b4c8b49f85194099305d998e7113dc3d5dd2e/LICENSE">Luzhiledの今回確認版LICENSE</a>：Unlicense。三重辺連結成分と<a href="https://github.com/ei1333/library/blob/088b4c8b49f85194099305d998e7113dc3d5dd2e/structure/dynamic-tree/lazy-top-tree.hpp">lazy-top-tree.hpp</a>（Top Tree）に適用します。<a href="../../../verification/licenses/Unlicense.txt">同梱コピー</a>。</li>
 <li><a href="https://github.com/noshi91/Library/blob/991c68f07261b88f1fb90abe1d588844d710ec38/README.md">noshi91/Libraryの今回確認版README</a>：CC0表記。取り込み時のcommitは残っていません。</li>
-<li><a href="https://github.com/NyaanNyaan/library/blob/b3981adc80a800b2584980b01821324ea6c77183/LICENSE">Nyaanの今回確認版LICENSE</a>：旧FastIOの出典確認用。取り込み版を意味しません。</li>
-<li><a href="https://www.boost.org/LICENSE_1_0.txt">Boost Software License 1.0</a>：Boostは外部ヘッダ依存であり、ソースの同梱ではありません。</li>
+<li><a href="https://github.com/iwiwi/radix-heap/blob/f54eba0a19782c67a9779c28263a7ce680995eda/README.md#licence">iwiwi/radix-heapの取り込み版</a>：<code>radix_heap.h</code> の取り込みcommitとMIT表記。<a href="../../../verification/licenses/iwiwi-radix-heap-MIT.txt">同梱コピー</a>。</li>
+<li><a href="https://raw.githubusercontent.com/hitonanode/cplib-cpp/master/LICENSE">hitonanode/cplib-cppのLICENSE</a>：Permutation TreeのMIT表記。取り込み版のcommitは残っていません。<a href="../../../verification/licenses/hitonanode-MIT.txt">同梱コピー</a>。</li>
+<li><a href="https://github.com/tko919/library/blob/3925f75892c0705fb22d6e3f892ae1b5b4fac32d/LICENSE">tko919/libraryの取り込み版LICENSE</a>：静的区間LIS（<code>DataStructure/rangelis.hpp</code>）のCC0表記。<a href="../../../verification/licenses/tko919-CC0.txt">同梱コピー</a>。</li>
+<li><a href="https://www.boost.org/LICENSE_1_0.txt">Boost Software License 1.0</a>：多倍長整数のBoost.Multiprecisionは外部ヘッダ依存で、ソースは同梱しません。重み付き一般マッチングは<a href="https://github.com/boostorg/graph/blob/54a94911e68dccf5812b32d018566566700499f3/include/boost/graph/maximum_weighted_matching.hpp">Boost.Graphのmaximum_weighted_matching.hpp</a>の移植で、<a href="../../../verification/licenses/Boost-1.0.txt">同梱コピー</a>を置いています。</li>
 </ul>
-<p>上流リポジトリのcommitと元コードのSHA-256は公式GitHub API / rawファイルから読み取り取得しました。今回は移植コードを新たに取り込まず、既存のコード・帰属記録を整理しています。元の取り込み版が不明なものやライセンス確認が残るものは未確認の状態を保持しています。</p>
+<p>上流リポジトリのcommitと元コードのSHA-256は公式GitHub API / rawファイルから読み取り取得しました。元の取り込み版が不明なもの（KACTL ManhattanMST・Luzhiledの三重辺連結成分・noshi91・hitonanode）は <code>imported_revision</code> をnullとし、理由を <code>revision_note</code> に残しています。</p>
 </main>
 </div>
 <footer class="site-footer"><p><a href="../../../docs/development_records/references.md">docs/development_records/references.md</a> から生成しました。内容の修正は Markdown 側で行い、<code>make docs-html</code> で再生成してください。</p></footer>

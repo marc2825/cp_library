@@ -23,7 +23,7 @@ python3 -m tools.cp_tools.stress --config examples/development/stress.json --see
 
 JSONの `generator` / `fast` / `naive` は文字列のargv配列です。shellは介しません。生成器の引数中の `{seed}` だけを整数に置換します。`cwd` は設定ファイルからの相対パス、`timeout` は各プロセスの正の秒数（既定2）、`compare` は `tokens`（既定）または `exact`。tokensはASCII空白で分割したbyte列の完全一致で、数値誤差比較は行いません。
 
-Python APIは `load_config(path)`、`execute(argv, data, cwd, timeout)`、`run_case(config, seed, saved_input=None)`、`compare(a,b,mode)`、`save_failure(...)`。`Result`はargv、終了コード（起動失敗時None）、timeout、経過時間、bytesのstdout/stderrを保持します。
+Python APIは `load_config(path)`、`execute(argv, data, cwd, timeout, *, cancel=None)`、`run_case(config, seed, saved_input=None)`、`compare(a,b,mode)`、`save_failure(...)`。`Result`はargv、終了コード（起動失敗時None）、timeout、経過時間、bytesのstdout/stderrと、`cancel`（`threading.Event` など）で打ち切ったかを示すcancelledを保持します。
 
 保存ディレクトリはseedが同じでも一意です。`input.txt`、各プロセスの `.stdout` / `.stderr`、`case.json`（format version 1）を保存します。replayは保存入力で両解を再実行し、生成器が失敗したケースだけは生成器からやり直します。replayは元の保存内容を書き換えず、修正後に一致すれば0を返します。環境変数・実行ファイル本体は保存しないため、実行環境とcwd内のプログラムは利用者が保持してください。
 

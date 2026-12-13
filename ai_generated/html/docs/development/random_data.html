@@ -31,7 +31,7 @@ print(undirected_graph(rng, 8, 10, components=2).text(one_based=True))
 print(dag(rng, 5, 7).edges)
 print(simple_polygon(rng, 6, bound=20))
 </code></pre>
-<p>リポジトリルートから実行します。同じ<a href="../../../examples/development/random_data.py">使用例ファイル</a>は <code>python3 -m examples.development.random_data</code> で動きます。<a href="../../../examples/development/generate.py">生成器の外部コマンド例</a>はseedを第1引数に受け取り、<a href="stress.html">stress tester</a>へそのまま接続できます。</p>
+<p><code>ai_generated/</code> で実行します。同じ<a href="../../../examples/development/random_data.py">使用例ファイル</a>は <code>python3 -m examples.development.random_data</code> で動きます。<a href="../../../examples/development/generate.py">生成器の外部コマンド例</a>はseedを第1引数に受け取り、<a href="stress.html">stress tester</a>へそのまま接続できます。</p>
 <h2 id="api">API <a class="heading-anchor" href="#api" aria-label="この見出しへのリンク">#</a></h2>
 <div class="table-wrap"><table>
 <thead>
@@ -47,7 +47,7 @@ print(simple_polygon(rng, 6, bound=20))
 </tr>
 <tr>
 <td><code>next_u64()</code> / <code>below(n)</code> / <code>integer(lo,hi)</code></td>
-<td>uint64乱数、0以上n未満、両端含む整数。1≤n≤2^64。剰余バイアスを棄却法で除く。</td>
+<td>uint64乱数、0以上n未満、両端含む整数。<code>below</code> は1≤n≤2^64、<code>integer</code> は幅に上限のない任意精度（幅が2^64以下なら <code>below</code> と同じ乱数列）。どちらも剰余バイアスを棄却法で除く。</td>
 </tr>
 <tr>
 <td><code>shuffle(list)</code> / <code>sample(values,k)</code></td>

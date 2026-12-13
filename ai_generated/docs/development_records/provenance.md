@@ -6,7 +6,7 @@
 python3 -m tools.cp_tools.provenance --output build/catalog/provenance.json
 ```
 
-明示的に移植・帰属の記録があるものを一元管理します。ACLのSegtree/LazySegtree、KACTLのManhattan MST、Luzhiledの三重辺連結成分、noshi91のLARSCH、旧FastIO2種とiwiwiのRadix Heap、Boostへの依存を8レコード・10ファイルとして登録しています。コードの帰属コメントと既存のreferences.mdは保持します。
+明示的に移植・帰属の記録があるものを一元管理します。ACLのSegtree/LazySegtree、KACTLのManhattan MSTとVizingの辺彩色、Luzhiled（ei1333）の三重辺連結成分とTop Tree、noshi91のLARSCH、iwiwiのRadix Heap、hitonanodeのPermutation Tree、tko919の静的区間LIS、Boostの重み付き一般マッチング（移植）と多倍長整数（外部依存）を11レコードとして登録しています。対象はヘッダ14ファイルと図解のモデル1ファイル（`visualizations/graph_extensions/model.js`）です。コードの帰属コメントと既存のreferences.mdは保持します。
 
 | フィールド | 意味 |
 |---|---|
@@ -19,7 +19,7 @@ python3 -m tools.cp_tools.provenance --output build/catalog/provenance.json
 | `local_sha256` | 対応するローカルファイルと現在のSHA-256 |
 | `changes` / `reviewed_at` | 主な改変内容と確認日 |
 
-ACLの取り込み版は既存記録の `864245a00b00dd008d1abfdc239618fdb7d139da` です。他の過去の取り込み版は、今回確認した最新側のcommitから推測しません。固定URLは後日の比較用です。旧yosupo FastIOとiwiwi Radix Heapのライセンスは未確認として `NOASSERTION` を記録しています。
+ACLの取り込み版は既存記録の `864245a00b00dd008d1abfdc239618fdb7d139da` です。他の過去の取り込み版は、今回確認した最新側のcommitから推測しません。固定URLは後日の比較用です。登録した11レコードはどれもライセンスを確認済みです（CC0-1.0・MIT・Unlicense・BSL-1.0）。
 
 リポジトリのライセンスはルートの[LICENSE](../../../LICENSE)（CC0 1.0）で、この台帳に登録したファイルと出典が記載されたコードは対象外です（[一覧](../../../THIRD_PARTY_NOTICES.md)）。この台帳自体はライセンスを設定するものではありません。個別監査を終えていないファイルは `unreviewed` / `NOASSERTION` として生成台帳に残します。外部コードを含まないことや再配布条件を確認済みという意味にはなりません。references.mdにあるアルゴリズムの参考資料と、ソースの取り込み・実行依存を区別してください。
 

@@ -1,4 +1,4 @@
-"""Run from repository root: python3 examples/development/generate.py 42."""
+"""Run from ai_generated/ (or any folder): python3 examples/development/generate.py 42."""
 from pathlib import Path
 import sys
 

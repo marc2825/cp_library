@@ -91,12 +91,13 @@ def main():
     reference = json.loads(run([sys.executable, "verify/development/visualization_reference.py"],
         input=json.dumps([case["input"] for case in fixtures])))
     assert reference == [case["result"] for case in fixtures], "stale visualization reference"
-    print("visualization: 200 Python reference cases passed", flush=True)
+    print("visualization: 200 Python reference cases passed (development_model_test.js reads the same file)", flush=True)
     example = (ROOT / "examples/development/random_data.py").read_text()
     documented = (ROOT / "docs/development/random_data.md").read_text().split("```python\n", 1)[1].split("```", 1)[0]
     assert example.strip() == documented.strip(), "random data usage example differs from documentation"
     run([sys.executable, "-m", "examples.development.random_data"])
     print(run([sys.executable, "verify/development/test_tools.py", "-v"]), end="", flush=True)
+    print(run([sys.executable, "verify/development/bundle_random_test.py", "--compiler", args.compiler]), end="", flush=True)
     print(run([sys.executable, "verify/development/test_contest.py", "--compiler", args.compiler,
                *(["--sanitize"] if args.sanitize else [])]), end="", flush=True)
     with tempfile.TemporaryDirectory(prefix="cp-development-") as td:

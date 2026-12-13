@@ -205,8 +205,10 @@
           const local = this.find(inc[2], dirname(path), inc[1] === '"');
           if (local !== null) {
             this.edges.push([path, local]);
-            this.on("include", {path, line: m.line, name: inc[2], quoted: inc[1] === '"', local, depth, unconditional: unconditional && depth === 0});
-            replacement = this.expand(local, unconditional && depth === 0);
+            // ファイル全体を囲む guard の #ifndef は条件に数えない（bundle.py の depth == int(whole_guard)）
+            const base = wholeGuard ? 1 : 0;
+            this.on("include", {path, line: m.line, name: inc[2], quoted: inc[1] === '"', local, depth, base, unconditional: unconditional && depth === base});
+            replacement = this.expand(local, unconditional && depth === base);
             this.on("back", {path, local});
           } else if (inc[1] === '"') throw new BundleError(`missing quoted include ${pyRepr(inc[2])} in ${path}`);
           else this.on("system", {path, line: m.line, name: inc[2]});
@@ -277,7 +279,7 @@
           {file: name}, state(d.path, current));
       } else if (type === "include") {
         current = [d.path, d.local];
-        emit(`${name} ${d.line} 行目：#include ${d.quoted ? `"${d.name}"` : `<${d.name}>`}`, `${d.quoted ? `"…" なので ${fs.rel(dirname(d.path)) || "."}（このファイルのフォルダ）、cwd、-I の順に` : "<…> なので cwd と -I の順に"}探し、${fs.rel(d.local)} が見つかりました。この行をその展開に置き換えます。${d.depth ? `条件の深さ ${d.depth} の中なので、展開しても「無条件に展開済み」にはしません（先の #if 0 で消えても、後の include で本文が残るように）。` : ""}`,
+        emit(`${name} ${d.line} 行目：#include ${d.quoted ? `"${d.name}"` : `<${d.name}>`}`, `${d.quoted ? `"…" なので ${fs.rel(dirname(d.path)) || "."}（このファイルのフォルダ）、cwd、-I の順に` : "<…> なので cwd と -I の順に"}探し、${fs.rel(d.local)} が見つかりました。この行をその展開に置き換えます。${d.depth > d.base ? `条件の深さ ${d.depth - d.base} の中なので、展開しても「無条件に展開済み」にはしません（先の #if 0 で消えても、後の include で本文が残るように）。` : d.base ? "ファイル全体を囲む guard の #ifndef の中ですが、これは条件に数えません（このファイルの本文が読まれるなら、この include も読まれます）。" : ""}`,
           {file: name, include: fs.rel(d.local)}, state(d.path, current));
       } else if (type === "system") {
         emit(`${name} ${d.line} 行目：#include <${d.name}>`, `cwd と -I に ${d.name} がないので、システムのヘッダとしてそのまま残します。`, {file: name}, state(d.path));

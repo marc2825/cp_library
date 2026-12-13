@@ -70,6 +70,21 @@ int main() { return value(); }
 === a.hpp
 #pragma once
 inline int value() { return 0; }`;
+  const GUARD_BODY = `=== main.cpp
+#include "a.hpp"
+#include "b.hpp"
+int main() { return a + b; }
+=== a.hpp
+#ifndef A_HPP
+#define A_HPP
+#include "b.hpp"
+const int a = 1;
+#endif
+=== b.hpp
+#ifndef B_HPP
+#define B_HPP
+const int b = 2;
+#endif`;
   const CYCLE = `=== main.cpp
 #include "a.hpp"
 int main() { return a() + b(); }
@@ -213,6 +228,7 @@ int main() {}`;
       resultLabels: {status: "結果", lines: "出力の行数", expanded: "展開を呼んだ回数", dependencies: "読んだファイル", error: "標準エラー"},
       examples: [{name: "ひし形の依存（common.hpp は 1 回だけ展開）", input: {files: DIAMOND, source: "main.cpp", include: ""}},
         {name: "#if 0 の中の include（後の include でもう一度展開）", input: {files: CONDITIONAL, source: "main.cpp", include: ""}},
+        {name: "guard の中の include（ファイル全体の guard は条件に数えない）", input: {files: GUARD_BODY, source: "main.cpp", include: ""}},
         {name: "guard 付きの循環（guarded cycle）", input: {files: CYCLE, source: "main.cpp", include: ""}},
         {name: "X-macro（guard のないヘッダは毎回展開）", input: {files: XMACRO, source: "main.cpp", include: ""}},
         {name: "コメント・文字列・raw string の中の偽の include と行継続", input: {files: TRICKY, source: "main.cpp", include: ""}},
@@ -222,7 +238,7 @@ int main() {}`;
         {name: "マクロによる include 名（エラー）", input: {files: MACRO, source: "main.cpp", include: ""}}],
       points: ["行末の \\ による行の継続を先につなぎ、コメント・文字列・raw string・文字リテラルの中を除いた行頭の指令だけを見ます。桁区切りの 1'000'000 は文字リテラルと見なしません。",
         "#pragma once のヘッダは CP_BUNDLE_<パスの SHA-256> の #ifndef / #define で囲み、ファイル全体を囲む通常の #ifndef / #define guard はそのまま残します。guard 付きのヘッダは、条件の外で一度展開したら次からは「// already included」とだけ書きます。",
-        "#if などの中の include も展開しますが、「展開済み」にはしません。先の分岐が #if 0 でも、後の include で本文が残るようにするためです（本文は複数回現れますが、guard でコンパイルは 1 回）。",
+        "#if などの中の include も展開しますが、「展開済み」にはしません。先の分岐が #if 0 でも、後の include で本文が残るようにするためです（本文は複数回現れますが、guard でコンパイルは 1 回）。ファイル全体を囲む guard の #ifndef は条件に数えません。",
         "展開中のファイルをまた include したら、guard 付きなら「// guarded cycle」で止め、guard がなければ BundleError です。マクロによる include 名・include_next・見つからない \"…\" も BundleError で、CLI は終了コード 2 になります。"],
       omissions: ["図は 10 個までの仮のファイル（合わせて 4000 文字）で、/work を cwd にします。--check（展開した結果のコンパイル）・-o・--dependencies は図にしていません。", PYTHON],
     }),

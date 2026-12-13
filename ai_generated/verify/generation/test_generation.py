@@ -378,7 +378,8 @@ class ConfigurationTests(unittest.TestCase):
 
     def test_json_types(self):
         examples = [
-            ("tuple", {"ranges":[[1,10],[20,30]]}), ("ordered_tuple", {"length":3,"min":0,"max":10}),
+            ("tuple", {"ranges":[[1,10],[20,30]]}), ("tuple", {"ranges":[[1,3]]*3,"distinct":True}),
+            ("tuple", {"ranges":[[1,10],[1,10]],"distinct":True}), ("ordered_tuple", {"length":3,"min":0,"max":10}),
             ("interval", {"min":1,"max":10}), ("intervals", {"count":3,"min":1,"max":10}),
             ("string", {"length":10,"mode":"palindrome"}), ("brackets", {"pairs":10}),
             ("matrix", {"height":3,"width":3,"min":0,"max":1,"ones":4}),
@@ -393,6 +394,12 @@ class ConfigurationTests(unittest.TestCase):
             spec = {"variables":[{"name":"X","type":kind,**options}],"output":[]}
             with self.subTest(kind=kind):
                 self.assertEqual(config.generate_cases(spec), config.generate_cases(spec))
+        # JSON ranges are lists; distinct must work for them as for Python tuples.
+        for ranges in ([[1, 3]] * 3, [[1, 10], [1, 10]]):
+            spec = {"variables":[{"name":"T","type":"tuple","ranges":ranges,"distinct":True}],"output":[]}
+            for case in config.generate_cases(spec, count=50):
+                self.assertEqual(len(set(case["T"])), len(ranges))
+                self.assertTrue(all(lo <= x <= hi for x, (lo, hi) in zip(case["T"], ranges)))
         literal = {"variables":[{"name":"X","type":"const","value":"=literal"}],"output":[{"line":["X"]}]}
         self.assertEqual(config.generate_text(literal), "1\n=literal\n")
 
