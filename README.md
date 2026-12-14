@@ -6,6 +6,8 @@
 
 [実装済み機能一覧・検索](ai_generated/FEATURES.md) / [テストケース生成](ai_generated/docs/development/generation.md)
 
+**Web 版（GitHub Pages、制作途中）**：[文書](https://marc2825.github.io/cp_library/) / [図解一覧](https://marc2825.github.io/cp_library/visualizations/index.html)
+
 | フォルダ | 内容 |
 |---|---|
 | [depricated/](depricated/) | 旧ライブラリ（手動実装、未完成） |
