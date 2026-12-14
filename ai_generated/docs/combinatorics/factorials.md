@@ -9,6 +9,8 @@ $$
 f[n]=n!\bmod m,\qquad g[n]=(n!)^{-1}\bmod m
 $$
 
+0! から max_n! までの階乗の表と、その逆元の表（FactorialTable）を mod m で前計算します。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#factorial) / [実装](../../combinatorics/factorials.hpp) / [参考資料](references.md)
 
 ## usage

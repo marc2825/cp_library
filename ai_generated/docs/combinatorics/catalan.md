@@ -9,6 +9,8 @@ $$
 C_n=\binom{2n}{n}-\binom{2n}{n+1}
 $$
 
+Catalan 数 C_n mod m を、二項係数の差として求めます。表は FactorialTable と PascalBinomial のどちらでも使えます。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#catalan) / [実装](../../combinatorics/catalan.hpp) / [参考資料](references.md)
 
 ## usage

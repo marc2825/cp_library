@@ -9,6 +9,8 @@ $$
 \binom{n}{k}=\frac{n!}{k!(n-k)!},\qquad \binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}
 $$
 
+二項係数 C(n,k) mod m を、階乗の表（FactorialTable）か Pascal の三角形の表（PascalBinomial）から求めます。Pascal 版は逆元を使わないので、合成数の法でも使えます。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#binomial) / [実装](../../combinatorics/binomial.hpp) / [参考資料](references.md)
 
 ## usage

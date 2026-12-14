@@ -9,6 +9,8 @@ $$
 {}_nH_k=\binom{n+k-1}{k}
 $$
 
+n 種類から重複を許して k 個選ぶ方法の数（重複組合せ）nHk mod m を、二項係数に直して求めます。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#multiset) / [実装](../../combinatorics/multiset_combination.hpp) / [参考資料](references.md)
 
 ## usage

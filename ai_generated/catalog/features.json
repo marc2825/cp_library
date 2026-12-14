@@ -1514,7 +1514,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/combinatorics/binomial.hpp",
       "documentation": "ai_generated/docs/combinatorics/binomial.md",
-      "description": "$$ \\binom{n}{k}=\\frac{n!}{k!(n-k)!},\\qquad \\binom{n}{k}=\\binom{n-1}{k-1}+\\binom{n-1}{k} $$",
+      "description": "二項係数 C(n,k) mod m を、階乗の表（FactorialTable）か Pascal の三角形の表（PascalBinomial）から求めます。Pascal 版は逆元を使わないので、合成数の法でも使えます。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1619,7 +1619,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/combinatorics/catalan.hpp",
       "documentation": "ai_generated/docs/combinatorics/catalan.md",
-      "description": "$$ C_n=\\binom{2n}{n}-\\binom{2n}{n+1} $$",
+      "description": "Catalan 数 C_n mod m を、二項係数の差として求めます。表は FactorialTable と PascalBinomial のどちらでも使えます。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1724,7 +1724,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/combinatorics/factorials.hpp",
       "documentation": "ai_generated/docs/combinatorics/factorials.md",
-      "description": "$$ f[n]=n!\\bmod m,\\qquad g[n]=(n!)^{-1}\\bmod m $$",
+      "description": "0! から max_n! までの階乗の表と、その逆元の表（FactorialTable）を mod m で前計算します。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1766,7 +1766,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/combinatorics/inclusion_exclusion.hpp",
       "documentation": "ai_generated/docs/combinatorics/inclusion_exclusion.md",
-      "description": "$$ |\\bigcup_i A_i|=\\sum_{S\\ne\\emptyset}(-1)^{|S|+1}|\\bigcap_{i\\in S}A_i| $$",
+      "description": "最大 63 個の集合について、和集合や「どれにも属さない」部分の大きさを包除原理で求めます。選んだ集合の共通部分の大きさを返すコールバックを渡します。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1829,7 +1829,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/combinatorics/multiset_combination.hpp",
       "documentation": "ai_generated/docs/combinatorics/multiset_combination.md",
-      "description": "$$ {}_nH_k=\\binom{n+k-1}{k} $$",
+      "description": "n 種類から重複を許して k 個選ぶ方法の数（重複組合せ）nHk mod m を、二項係数に直して求めます。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -1892,7 +1892,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/combinatorics/permutation_combination.hpp",
       "documentation": "ai_generated/docs/combinatorics/permutation_combination.md",
-      "description": "$$ {}_nP_k=\\frac{n!}{(n-k)!},\\qquad {}_nC_k=\\frac{{}_nP_k}{k!} $$",
+      "description": "異なる n 個から k 個を選んで並べる順列 nPk と、順序を無視する組合せ nCk を mod m で求めます。",
       "keywords": [
         "combinatorics",
         "組合せ論"
@@ -11215,7 +11215,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/dirichlet_convolution.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/dirichlet_convolution.md",
-      "description": "$$ c(n)=\\sum_{ij=n}a(i)b(j)=\\sum_{d\\mid n}a(d)b(n/d) $$",
+      "description": "正整数の組(i,j)を i*j<=N の範囲で走査し、積a[i]*b[j]をc[i*j]へ加えます。通常の多項式畳み込みはi+j、こちらはi*jで出力先を決めます。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -11299,7 +11299,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/divisor_mobius_transform.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/divisor_mobius_transform.md",
-      "description": "$$ f(n)=\\sum_{d\\mid n}\\mu(n/d)F(d) $$",
+      "description": "約数ゼータ変換の各更新を、素数もkも逆順で減算して戻します。μ(n)の表を明示的に構築する必要はありません。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -11320,7 +11320,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/divisor_zeta_transform.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/divisor_zeta_transform.md",
-      "description": "$$ F(n)=\\sum_{d\\mid n}f(d) $$",
+      "description": "素数pごとに f[k*p]+=f[k] をkの小さい順で行います。同じ素数の冪に沿って値が伝わるので、2,4,8のような鎖でも約数を一度ずつ足せます。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -11341,7 +11341,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/gcd_convolution.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/gcd_convolution.md",
-      "description": "$$ c(k)=\\sum_{\\gcd(i,j)=k}a(i)b(j) $$",
+      "description": "倍数ゼータ変換した2列を要素ごとに掛け、倍数メビウス変換で戻します。変換後の積は「iもjもkの倍数」、つまりGCDがkの倍数である全ての組を集めています。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -11362,7 +11362,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/lcm_convolution.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/lcm_convolution.md",
-      "description": "$$ c(k)=\\sum_{\\mathrm{lcm}(i,j)=k}a(i)b(j) $$",
+      "description": "約数ゼータ変換した2列を要素ごとに掛け、約数メビウス変換で戻します。変換後の積は「iもjもkの約数」、つまりLCMがkの約数である全ての組を集めています。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -11446,7 +11446,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/multiple_mobius_transform.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/multiple_mobius_transform.md",
-      "description": "$$ f(n)=\\sum_{k\\ge1,\\,kn\\le N}\\mu(k)F(kn) $$",
+      "description": "倍数ゼータ変換の各更新を、素数を逆順・kを小さい順で減算して戻します。GCD畳み込みの「GCDがnの倍数」の集計から「GCDがnちょうど」を復元します。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -11467,7 +11467,7 @@
       "verification": "partially_tested",
       "source": "ai_generated/number_theory_convolution/multiple_zeta_transform.hpp",
       "documentation": "ai_generated/docs/number_theory_convolution/multiple_zeta_transform.md",
-      "description": "$$ F(n)=\\sum_{k\\ge1,\\,kn\\le N}f(kn) $$",
+      "description": "素数pごとに f[k]+=f[k*p] をkの大きい順で行います。pの高い冪から低い冪へ値を渡すことで、上限以下の倍数を一度ずつ集めます。",
       "keywords": [
         "number_theory_convolution",
         "高度な数論"
@@ -18808,7 +18808,7 @@
       "public_api": [
         "main"
       ],
-      "line": 409,
+      "line": 415,
       "role": "public_api",
       "verification_note": "実行証跡未登録"
     },

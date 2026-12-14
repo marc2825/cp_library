@@ -9,6 +9,8 @@ $$
 {}_nP_k=\frac{n!}{(n-k)!},\qquad {}_nC_k=\frac{{}_nP_k}{k!}
 $$
 
+異なる n 個から k 個を選んで並べる順列 nPk と、順序を無視する組合せ nCk を mod m で求めます。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#permutation) / [実装](../../combinatorics/permutation_combination.hpp) / [参考資料](references.md)
 
 ## usage

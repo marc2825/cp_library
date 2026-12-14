@@ -69,6 +69,7 @@ pre:hover .copy-button, .copy-button:focus-visible, .copy-button[data-state] { o
 
 .math { margin: 0 0 20px; padding: 10px 18px; background: var(--now-soft); color: var(--ink); border-radius: 10px; overflow-x: auto; }
 .math math { margin: 0; font-size: 1.15em; font-family: math, "STIX Two Math", "Cambria Math", "Latin Modern Math", serif; }
+.math mi.greek { font-style: italic; }
 
 .table-wrap { margin: 0 0 20px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .markdown-body table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.6; }
