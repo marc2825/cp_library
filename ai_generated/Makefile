@@ -84,7 +84,7 @@ verify-stdlib-debug:
 
 # ブラウザで読むページの生成。Markdown や visualizations/entries.json を変えたら make site。
 # docs-html には markdown-it-py が必要（python3 -m pip install markdown-it-py）。
-.PHONY: site feature-catalog docs-html visualization-index check-site verify-site-browser
+.PHONY: site feature-catalog docs-html visualization-index check-site verify-site-browser pages
 # 機能カタログを先に作り直す（ヘッダを変えると実行記録が失効し、検証状態が変わるため）。FEATURES.html はその後に作る。
 site: feature-catalog docs-html visualization-index
 
@@ -100,6 +100,10 @@ visualization-index:
 check-site:
 	python3 tools/build_docs_html.py --check
 	python3 tools/build_visualization_index.py --check
+
+# GitHub Pages に置くサイトを build/pages に組み立て、リンク切れを確かめる（公開は .github/workflows/pages.yml）。
+pages:
+	python3 tools/build_pages.py
 
 # 例：make verify-site-browser CHROMIUM=/path/to/chromium
 verify-site-browser:

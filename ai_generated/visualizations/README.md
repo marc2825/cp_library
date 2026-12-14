@@ -1,7 +1,7 @@
 # インタラクティブ図解
 
 **[図解一覧を開く](index.html)** — `visualizations/index.html` をブラウザで直接開きます。サーバー・ビルド・外部通信は不要です。
-GitHub 上では HTML が表示されないため、手元に clone して開いてください。
+Web 版は [GitHub Pages の図解一覧](https://marc2825.github.io/cp_library/visualizations/index.html) で開けます。GitHub のファイル表示では HTML が描画されないため、手元で見るときは clone して開いてください。
 
 - 開き方の例：Windows（WSL）は `explorer.exe "$(wslpath -w visualizations/index.html)"`、macOS は `open visualizations/index.html`、Linux は `xdg-open visualizations/index.html`。
 - 一覧では分野別の目次、検索（日本語・英名・略称。ひらがな・全角も可）、A–Z 索引から各図解へ移動できます。`index.html?q=segtree` のように検索語を付けて開くこともできます。

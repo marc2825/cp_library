@@ -1,0 +1,47 @@
+# ai_generated/ の文書（html/）と図解（visualizations/）を GitHub Pages に置く。
+# サイトは ai_generated/tools/build_pages.py が組み立てる（制作途中のバナー、ヘッダなどへのリンクを GitHub へ向け直す）。
+# pull request では組み立てとリンクの確認だけを行い、main への push で公開する。
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["ai_generated/**", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["ai_generated/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site
+        run: python3 ai_generated/tools/build_pages.py --out _site --ref main
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

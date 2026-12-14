@@ -3,7 +3,7 @@
   "path_base": "repository_root",
   "registration_unit": "C++ public headers (internal detail excluded); Python public top-level definitions and class methods",
   "summary": {
-    "ai_generated": 852,
+    "ai_generated": 853,
     "depricated": 44
   },
   "evidence": "current",
@@ -18809,6 +18809,29 @@
         "main"
       ],
       "line": 409,
+      "role": "public_api",
+      "verification_note": "実行証跡未登録"
+    },
+    {
+      "id": "tool.build_pages.main",
+      "name": "main",
+      "name_ja": "開発補助・差分テスト・検証：main",
+      "category": "development",
+      "language": "Python",
+      "area": "ai_generated",
+      "status": "implemented",
+      "verification": "unknown",
+      "source": "ai_generated/tools/build_pages.py",
+      "documentation": "ai_generated/docs/development/README.md",
+      "description": "build_pages.main",
+      "keywords": [
+        "development",
+        "開発補助・差分テスト・検証"
+      ],
+      "public_api": [
+        "main"
+      ],
+      "line": 169,
       "role": "public_api",
       "verification_note": "実行証跡未登録"
     },

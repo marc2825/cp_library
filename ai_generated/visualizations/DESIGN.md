@@ -188,6 +188,7 @@
 | [assets/figures.js](assets/figures.js) | 共通の図（段に並べた区間・配列・格子・カード・表・木とグラフ・区間の横棒・平面の点と長方形） |
 | [assets/adapters.js](assets/adapters.js) | 旧ページの計算モデル（`range_query/legacy/*/model.js` の `build` / `trace`）を手順の列に変える。区間クエリのページだけが使う。操作の区切りは、操作列の先頭 k 個だけで動かした結果と比べて求める |
 | [assets/entries.js](assets/entries.js) | 「図解を名前で開く」の検索用データ。`tools/build_visualization_index.py` が `entries.json` から作る |
+| [assets/doc-links.js](assets/doc-links.js) | `.md` へのリンクを `html/` の変換済みページへ向け直す。GitHub Pages 版（`<meta name="cp-source-base">` があるページ）では、ヘッダなどサイトに置かないファイルへのリンクを GitHub のファイル表示へ向ける |
 
 各ページの `app.js` は図解ごとの定義（入力欄、操作、例、押さえること、図で省略していること、図の描き方）だけを持ちます。定義の項目は `viewer.js` の先頭にまとめています。
 
@@ -206,6 +207,7 @@
 - ページは分野ごとにまとめ直し、`b_1_6` のような作業バッチ単位のページは残しません。URL が変わるページは、[entries.json](entries.json) と一覧、`docs/` からのリンクを同じ変更で直します。
 - 各ページの browser test（`verify/visualizations/*_browser_test.mjs`）は要素の id に依存しています。載せ替えるときは id を保つか、同じ変更でテストを直します。
 - 変更後は `make site` で一覧と `html/` を作り直し、`make check-site` を通します。
+- GitHub Pages 版は `tools/build_pages.py` が組み立て、各ページの `body` の先頭に「制作途中」のバナー（`data-persist` 付き）を入れます。`viewer.js` は枠を作るときにこの要素を残します。`body` を作り直す処理を足すときも残してください。手元では `make pages` で `build/pages` に組み立てて確かめられます。
 
 ## 採用しなかった案
 
