@@ -83,6 +83,7 @@ TEX_OPERATORS = {"mid": "∣", "ne": "≠", "neq": "≠", "in": "∈", "notin": 
                  "ldots": "…", "cdots": "⋯", "dots": "…", "pm": "±", "setminus": "∖", "subseteq": "⊆"}
 TEX_LARGE = {"sum": "∑", "prod": "∏", "bigcup": "⋃", "bigcap": "⋂"}
 TEX_SPACES = {",": "0.1667em", ";": "0.2778em", "quad": "1em", "qquad": "2em", " ": "0.25em"}
+TEX_GREEK = set("αβγδεζηθικλμνξοπρστυφχψω")
 TEX_TOKEN = re.compile(r"\\([A-Za-z]+|.)|(\d+(?:\.\d+)?)|(\s+)|(.)", re.S)
 
 
@@ -137,7 +138,12 @@ def tex_to_mathml(tex: str) -> str:
         if command in "{}|":
             return f'<mo stretchy="false">{html.escape(command)}</mo>'
         if command in TEX_IDENTIFIERS:
-            return f"<mi>{TEX_IDENTIFIERS[command]}</mi>"
+            value = TEX_IDENTIFIERS[command]
+            if value in TEX_GREEK:
+                # 1 文字の <mi> はブラウザが数学用イタリックの文字（μ なら U+1D707）に置き換えるが、数式用の
+                # フォントが無い環境（多くの Linux・Android）では字形が無く □ になる。通常の文字を CSS で斜体にする。
+                return f'<mi mathvariant="normal" class="greek">{value}</mi>'
+            return f"<mi>{value}</mi>"
         if command in TEX_OPERATORS:
             return f"<mo>{TEX_OPERATORS[command]}</mo>"
         if command in TEX_LARGE:

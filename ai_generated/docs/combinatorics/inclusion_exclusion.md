@@ -9,6 +9,8 @@ $$
 |\bigcup_i A_i|=\sum_{S\ne\emptyset}(-1)^{|S|+1}|\bigcap_{i\in S}A_i|
 $$
 
+最大 63 個の集合について、和集合や「どれにも属さない」部分の大きさを包除原理で求めます。選んだ集合の共通部分の大きさを返すコールバックを渡します。
+
 [カテゴリ索引](README.md) / [操作できる図解](../../visualizations/combinatorics/index.html#inclusion) / [実装](../../combinatorics/inclusion_exclusion.hpp) / [参考資料](references.md)
 
 ## usage
