@@ -1,6 +1,6 @@
 # ai_generated/ の文書（html/）と図解（visualizations/）を GitHub Pages に置く。
 # サイトは ai_generated/tools/build_pages.py が組み立てる（制作途中のバナー、ヘッダなどへのリンクを GitHub へ向け直す）。
-# pull request では組み立てとリンクの確認だけを行い、main への push で公開する。
+# pull request では組み立てとリンクの確認だけを行い、main への push で公開して、公開版の中身を確かめる。
 name: Pages
 
 on:
@@ -42,6 +42,21 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # 公開されたファイルが組み立てた中身と同じかを全件確かめる。2026-12-14 の初回デプロイでは、配信側で
+  # 半数ほどのファイルが 0 バイトになった。失敗したら「Re-run all jobs」でデプロイし直す。
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare the published site with the build
+        run: python3 ai_generated/tools/build_pages.py --out _site --ref main --verify "${{ needs.deploy.outputs.page_url }}"

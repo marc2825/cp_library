@@ -14,6 +14,7 @@ visualizations/ は変更しません。
 
   python3 tools/build_pages.py                  # build/pages に出力
   python3 tools/build_pages.py --out ../_site --repo-url https://github.com/OWNER/REPO --ref main
+  python3 tools/build_pages.py --verify https://OWNER.github.io/REPO/   # 公開中のサイトが同じ中身か確かめる
 
 必要なもの：Python 3.10 以上と git（標準ライブラリだけで動きます）。
 """
@@ -22,6 +23,8 @@ from __future__ import annotations
 __all__ = ["main"]
 
 import argparse
+import concurrent.futures
+import gzip
 import html
 import os
 import posixpath
@@ -29,6 +32,8 @@ import re
 import shutil
 import subprocess
 import sys
+import time
+import urllib.request
 from pathlib import Path
 from urllib.parse import quote, unquote
 
@@ -166,11 +171,55 @@ class Site:
         return problems
 
 
+def fetch(url: str, encoding: str) -> bytes:
+    request = urllib.request.Request(url, headers={"Accept-Encoding": encoding, "User-Agent": "cp-library-pages-check"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        data = response.read()
+        return gzip.decompress(data) if response.headers.get("Content-Encoding") == "gzip" else data
+
+
+def verify_live(out: Path, base_url: str, rounds: int, delay: float) -> list[str]:
+    """公開中のサイトの全ファイルを、圧縮なし・gzip の両方で取得して出力先と比べる。
+
+    GitHub Pages は配信側の不具合で中身が 0 バイトのファイルを返したことがある（2026-12-14、半数ほど）。
+    配信網への反映待ちもあるので、食い違ったファイルだけを delay 秒おきに rounds 回まで取り直す。
+    """
+    base = base_url.rstrip("/") + "/"
+    names = sorted(path.relative_to(out).as_posix() for path in out.rglob("*") if path.is_file())
+
+    def mismatches(name: str) -> list[str]:
+        want, found = (out / name).read_bytes(), []
+        for encoding in ("identity", "gzip"):
+            try:
+                got = fetch(base + quote(name), encoding)
+                if got != want:
+                    found.append(f"{encoding}: {len(got)} / {len(want)} バイト")
+            except (OSError, ValueError) as error:
+                found.append(f"{encoding}: {error}")
+        return found
+
+    pending: dict[str, list[str]] = {name: [] for name in names}
+    for attempt in range(rounds):
+        if attempt:
+            time.sleep(delay)
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            results = dict(zip(pending, pool.map(mismatches, pending)))
+        pending = {name: found for name, found in results.items() if found}
+        print(f"公開版の確認 {attempt + 1}/{rounds}：{len(names)} ファイル中 {len(pending)} 件が食い違い")
+        if not pending:
+            return []
+    return [f"{name}（{'、'.join(found)}）" for name, found in pending.items()]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", type=Path, default=ROOT / "build" / "pages", help="出力先（中身は作り直す）")
     parser.add_argument("--repo-url", default=None, help="GitHub のリポジトリ URL（既定：GITHUB_REPOSITORY か origin）")
     parser.add_argument("--ref", default="main", help="ソースへのリンクに使うブランチ（既定：main）")
+    parser.add_argument("--verify", metavar="URL", default=None,
+                        help="組み立てた後、この URL で公開中のサイトが出力先と同じ中身かを確かめる")
+    parser.add_argument("--verify-rounds", type=int, default=6, help="食い違いを取り直す回数（既定：6）")
+    parser.add_argument("--verify-delay", type=float, default=30.0, help="取り直しの間隔（秒、既定：30）")
     args = parser.parse_args(argv)
     out = args.out.resolve()
     if out == ROOT or ROOT.is_relative_to(out) or any(out.is_relative_to(ROOT / d) for d in SITE_DIRS):
@@ -182,7 +231,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"リンク先がサイトにありません: {problem}", file=sys.stderr)
     pages = sum(name.endswith(".html") for name in site.present)
     print(f"{out}: {len(site.present)} files ({pages} pages){'' if not problems else f', {len(problems)} broken links'}")
-    return 1 if problems else 0
+    if problems:
+        return 1
+    if args.verify:
+        differing = verify_live(out, args.verify, max(1, args.verify_rounds), args.verify_delay)
+        for line in differing[:50]:
+            print(f"公開版が出力と違います: {line}", file=sys.stderr)
+        if differing:
+            print(f"公開版の {len(differing)} ファイルが出力と違います。デプロイし直してください。", file=sys.stderr)
+            return 1
+    return 0
 
 
 if __name__ == "__main__":
